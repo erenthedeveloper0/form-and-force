@@ -20,8 +20,13 @@ Usage:
 The build fails (exit 1) on a missing source, a Markdown file under docs/ that
 no page lists, a link or anchor that does not resolve, a duplicate id, or a
 reference to anything outside the site.
+
+Every reference to a file under assets/ or files/ carries ?v= and the first ten
+hex digits of that file's SHA-256, so a deploy never pairs new pages with a
+stylesheet, script or image a browser kept from the deploy before.
 """
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -410,7 +415,50 @@ class Site:
         write(out, "sitemap.xml", self.sitemap())
         write(out, ".nojekyll", "")
         write(out, MARKER, "built by site/build.py\n")
+        self.fingerprint(out)
         self.check_output(out)
+
+    def fingerprint(self, out):
+        """Version every local reference to a file under assets/ or files/ by that file's hash.
+
+        GitHub Pages lets a browser keep each file for ten minutes under the same
+        name, so after a deploy new pages could otherwise run on the stylesheet or
+        script cached from the deploy before. The files are hashed leaves first:
+        images, fonts and data, then the stylesheets and script that refer to
+        them, then the pages. A file that does not change keeps its address and
+        its place in the cache.
+        """
+        hashes = {}
+        for folder in ("assets", "files"):
+            for dirpath, _, names in os.walk(os.path.join(out, folder)):
+                for n in names:
+                    rel = os.path.relpath(os.path.join(dirpath, n), out).replace(os.sep, "/")
+                    if not rel.endswith((".css", ".js")):
+                        hashes[rel] = digest(os.path.join(out, rel))
+        for css in ("assets/site.css", "assets/landing.css"):
+            def versioned(m, css=css):
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(css), m.group(2)))
+                return f"url({m.group(1)}{m.group(2)}?v={hashes[target]}{m.group(1)})" if target in hashes else m.group(0)
+            text = re.sub(r"url\(([\"']?)([^\"')?#]+)\1\)", versioned, read_out(out, css))
+            write(out, css, text)
+            hashes[css] = digest(os.path.join(out, css))
+        script = read_out(out, "assets/site.js")
+        index = "assets/search-index.json`"
+        if script.count(index) != 1:
+            self.errors.append(f"site/theme/site.js: expected one fetch of {index[:-1]}, found {script.count(index)}")
+        write(out, "assets/site.js", script.replace(index, f"assets/search-index.json?v={hashes['assets/search-index.json']}`"))
+        hashes["assets/site.js"] = digest(os.path.join(out, "assets/site.js"))
+        base = re.escape(self.nav.get("base", "/"))
+        ref = re.compile(r'((?:href|src|srcset|data-deck)=")((?:\.\./)*|' + base + r')((?:assets|files)/[^"?#\s]+)"')
+        for dirpath, _, names in os.walk(out):
+            for n in names:
+                if n.endswith(".html"):
+                    rel = os.path.relpath(os.path.join(dirpath, n), out)
+                    text = read_out(out, rel)
+                    new = ref.sub(lambda m: f'{m.group(1)}{m.group(2)}{m.group(3)}?v={hashes[m.group(3)]}"'
+                                  if m.group(3) in hashes else m.group(0), text)
+                    if new != text:
+                        write(out, rel, new)
 
     def not_found(self, template, chrome):
         base = self.nav.get("base", "/")
@@ -457,6 +505,7 @@ class Site:
             if re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", ref) or ref.startswith("//"):
                 continue    # external: checked on demand by tooling/check_external_links.py, never in a build
             path, _, frag = ref.partition("#")
+            path = path.partition("?")[0]    # ?v= versions a file; the file itself must exist
             target = posixpath.normpath(posixpath.join(posixpath.dirname(page), urllib.parse.unquote(path))) if path else page
             if path.endswith("/") or target == ".":
                 target = posixpath.normpath(posixpath.join(target, "index.html"))    # a folder serves its index.html
@@ -485,6 +534,16 @@ class Collector(HTMLParser):
                 self.refs.append(a[key])
         if a.get("srcset"):
             self.refs.append(a["srcset"].split()[0])
+
+
+def digest(path):
+    with open(path, "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:10]
+
+
+def read_out(out, rel):
+    with open(os.path.join(out, rel), encoding="utf-8") as fh:
+        return fh.read()
 
 
 def write(out, rel, text):

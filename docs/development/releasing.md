@@ -1,6 +1,6 @@
 # Releasing
 
-For maintainers. A release is ready only when the release gate shows no FAIL and no BLOCKED items. Nothing in this repository publishes anything by itself: tags, releases, the GitHub Pages site and any directory submission are all deliberate steps taken by a maintainer.
+For maintainers. A release is ready only when the release gate shows no FAIL and no BLOCKED items. Tags, releases and any directory submission are deliberate steps taken by a maintainer. The GitHub Pages site is the one thing published automatically: every push to `main` tests, builds and deploys it.
 
 ## Repository settings
 
@@ -38,7 +38,7 @@ Form & Force follows [Semantic Versioning](https://semver.org/). Before 1.0, a m
 4. Commit, then tag. `claude plugin tag` creates a `form-and-force--v<version>` tag after checking that `plugin.json` and the marketplace entry agree. A plain `git tag v<version>` also works.
 5. Push the commit and the tag. Users get the new version with `claude plugin update form-and-force@form-and-force`.
 6. Attach `dist/form-and-force-<version>.zip` to a GitHub release for people who upload the skill to claude.ai. The ZIP is byte-for-byte reproducible: anyone can rebuild it from the tag with `python3 tooling/package_skill.py` and compare the SHA-256 printed by the gate.
-7. Optionally, run the **Documentation site** workflow so the published documentation matches the release.
+7. The documentation site deploys itself when the release reaches `main`. Check that the **Documentation site** run for that push succeeded.
 
 Never rename the plugin (`form-and-force`): existing installs are recorded under that name. Change `displayName` if the label needs to change.
 

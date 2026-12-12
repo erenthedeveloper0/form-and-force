@@ -148,16 +148,30 @@ class Mutations(unittest.TestCase):
         self.assertError("workflow security", "references secrets")
         self.assertError("workflow security", "paid model evaluations")
 
-    def test_pages_grants_only_in_the_manual_pages_workflow(self):
+    def test_pages_grants_only_in_the_pages_workflow_on_main(self):
         self.assertFalse(errors(self.root, "workflow security"), "the real pages workflow must pass as it is")
         pages = ".github/workflows/pages.yml"
         original = read(self.root, pages)
-        write(self.root, pages, original.replace("  workflow_dispatch:\n", "  workflow_dispatch:\n  push:\n    branches: [main]\n", 1))
-        self.assertError("workflow security", "pages.yml", "only in the manual Pages workflow")
+        self.assertIn("  push:\n    branches: [main]\n", original)
+        self.assertIn("    if: github.ref == 'refs/heads/main'\n", original)
+        widened = {
+            "a pull request trigger": original.replace("  workflow_dispatch:\n", "  workflow_dispatch:\n  pull_request:\n", 1),
+            "a push to another branch": original.replace("branches: [main]", "branches: [main, dev]", 1),
+            "a push with no branch filter": original.replace("  push:\n    branches: [main]\n", "  push:\n", 1),
+            "a scheduled run": original.replace("  workflow_dispatch:\n", "  workflow_dispatch:\n  schedule:\n    - cron: '0 0 * * *'\n", 1),
+            "a deploy not guarded to main": original.replace("    if: github.ref == 'refs/heads/main'\n", "", 1),
+        }
+        for what, text in widened.items():
+            with self.subTest(what):
+                self.assertNotEqual(text, original)
+                write(self.root, pages, text)
+                self.assertError("workflow security", "pages.yml", "only in the Pages workflow, started by a push to main")
+        write(self.root, pages, original.replace("  push:\n    branches: [main]\n", "  push:\n    branches:\n      - main\n", 1))
+        self.assertFalse(errors(self.root, "workflow security"), "a block-style branch list naming only main is the same rule")
         write(self.root, pages, original)
         ci = ".github/workflows/ci.yml"
         write(self.root, ci, read(self.root, ci) + "    permissions:\n      pages: write\n")
-        self.assertError("workflow security", "ci.yml", "only in the manual Pages workflow")
+        self.assertError("workflow security", "ci.yml", "only in the Pages workflow")
 
     def test_secret_detected_but_not_printed(self):
         fake = "sk-" + "ant-" + "api03-" + "A1b2C3d4E5f6G7h8I9j0K1l2"

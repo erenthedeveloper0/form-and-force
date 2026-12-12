@@ -4,6 +4,7 @@
 Free and offline. The build runs into a temporary directory; nothing under the
 repository is written.
 """
+import hashlib
 import json
 import os
 import re
@@ -125,6 +126,41 @@ class Build(unittest.TestCase):
                     self.assertIn(f'content="0; url={target}"', text, old)
                     canonical = origin + re.sub(r"(^|/)index\.html$", r"\1", page["url"])
                     self.assertIn(f'<link rel="canonical" href="{canonical}">', text, old)
+
+    def test_every_asset_reference_carries_its_files_hash(self):
+        # GitHub Pages lets browsers keep a file for ten minutes under one name. Without a version in
+        # each address, a deploy can pair new pages with the old stylesheet: no colour tokens, no fold
+        # image, a black crest. Each reference must name the hash of the file it gets.
+        with tempfile.TemporaryDirectory() as out:
+            result = run([sys.executable, os.path.join(ROOT, "site", "build.py"), "--out", out])
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            base = json.loads(Path(ROOT, "site", "nav.json").read_text(encoding="utf-8"))["base"]
+
+            def check(origin, ref):
+                path, _, version = ref.partition("?v=")
+                target = (path[len(base):] if path.startswith(base)
+                          else os.path.normpath(os.path.join(os.path.dirname(origin), path)).replace(os.sep, "/"))
+                if not target.startswith(("assets/", "files/")):
+                    return 0
+                digest = hashlib.sha256(Path(out, target).read_bytes()).hexdigest()[:10]
+                self.assertEqual(version, digest, f"{origin}: {ref} must carry ?v={digest}")
+                return 1
+
+            checked = 0
+            for page in Path(out).rglob("*.html"):
+                rel = page.relative_to(out).as_posix()
+                for ref in re.findall(r'(?:href|src|srcset|data-deck)="([^"#]+)', page.read_text(encoding="utf-8")):
+                    if not re.match(r"[a-z][a-z0-9+.-]*:", ref):
+                        checked += check(rel, ref)
+            for css in ("assets/site.css", "assets/landing.css"):
+                for ref in re.findall(r"url\([\"']?([^\"')]+)", Path(out, css).read_text(encoding="utf-8")):
+                    if not ref.startswith("data:"):
+                        checked += check(css, ref)
+            script = Path(out, "assets", "site.js").read_text(encoding="utf-8")
+            index = re.search(r"\$\{root\}(assets/search-index\.json\?v=[0-9a-f]+)`", script)
+            self.assertIsNotNone(index, "the search index is fetched by its versioned address")
+            checked += check("index.html", index.group(1))
+            self.assertGreater(checked, 400, "every page's stylesheet, script, icons and fonts were checked")
 
     def test_a_broken_link_or_an_unlisted_page_fails_the_build(self):
         with tempfile.TemporaryDirectory() as tmp:

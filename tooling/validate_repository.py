@@ -556,11 +556,13 @@ def check_syntax(root, files):
     return out
 
 
-# The one exception to read-only workflows: the manual Pages deployment needs
-# these two job-level grants to publish. It is allowed only in this file, and
-# only while the workflow can be started by hand and by nothing else.
+# The one exception to read-only workflows: the Pages deployment needs these two
+# job-level grants to publish. They are allowed only in this file, only while it
+# is started by a push to main or by hand (never by a pull request), and only
+# while its deploy is guarded to run from main.
 PAGES_WORKFLOW = ".github/workflows/pages.yml"
 PAGES_GRANT = re.compile(r"^\s+(pages|id-token):\s*write\s*$")
+PAGES_MAIN_ONLY = "if: github.ref == 'refs/heads/main'"
 
 
 def workflow_triggers(text):
@@ -572,13 +574,34 @@ def workflow_triggers(text):
     return set(re.findall(r"^  ([a-z_]+):", m.group(1), re.M))
 
 
+def push_branches(text):
+    """The branch filter of the top-level `push:` trigger, or None when it has none."""
+    m = re.search(r"^  push:[ \t]*\n((?:    .*\n)*)", text, re.M)
+    if not m:
+        return None
+    block = m.group(1)
+    flow = re.search(r"^    branches:\s*\[([^\]]*)\]", block, re.M)
+    if flow:
+        return [b.strip().strip("'\"") for b in flow.group(1).split(",") if b.strip()]
+    items = re.search(r"^    branches:\s*\n((?:      - .*\n)+)", block, re.M)
+    return [b.strip().strip("'\"") for b in re.findall(r"- (.*)", items.group(1))] if items else None
+
+
+def pages_may_deploy(text):
+    """Started only by a push to main or by hand, with its deploy guarded to main."""
+    triggers = workflow_triggers(text)
+    return (bool(triggers) and triggers <= {"push", "workflow_dispatch"}
+            and ("push" not in triggers or push_branches(text) == ["main"])
+            and PAGES_MAIN_ONLY in text)
+
+
 def check_workflows(root, files):
     out = []
     flows = [rel for rel in files if rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml"))]
     for rel in flows:
         text = read_text(root, rel)
         lines = text.split("\n")
-        manual_pages = rel == PAGES_WORKFLOW and workflow_triggers(text) == {"workflow_dispatch"}
+        pages_deploy = rel == PAGES_WORKFLOW and pages_may_deploy(text)
         if "pull_request_target" in text:
             out.append(err(rel, "pull_request_target must not be used (runs untrusted code with privileges)"))
         if not re.search(r"^permissions:", text, re.M):
@@ -586,9 +609,10 @@ def check_workflows(root, files):
         for i, line in enumerate(lines, 1):
             code = line.split("#", 1)[0]
             if re.search(r":\s*write\b|write-all", code):
-                if manual_pages and PAGES_GRANT.match(code):
+                if pages_deploy and PAGES_GRANT.match(code):
                     continue
-                why = ("pages and id-token may be granted write only in the manual Pages workflow"
+                why = ("pages and id-token may be granted write only in the Pages workflow, started by a push to main "
+                       f"or by hand, with its deploy guarded by \"{PAGES_MAIN_ONLY}\""
                        if PAGES_GRANT.match(code) else "write permission granted; this repository's workflows need read only")
                 out.append(err(f"{rel}:{i}", why))
             if "secrets." in code:
