@@ -2,7 +2,9 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.3] - 2026-12-12
+
+The documentation site gets a landing page of its own and moves under `docs/`, and every address it had before redirects to the new one. The skill, its tools and the creative method are unchanged: what installs is the same as 0.2.2 apart from the version number.
 
 ### Changed
 - **The site has a landing page, and the documentation moved under `docs/`.** The root is now a dark landing page built from the brand's fold, cut into slabs, with the method in its own order: why it exists, then Decide (a hand dealt from `deck.json`, and dealt again in the browser), Build (the eight tools), Judge (the ten gates, ten dimensions and four verdicts), then how to install it and its status. Every word on it comes from `SKILL.md`, the references, the README or the documentation. The documentation is at `docs/`, and every address it had before still answers, with a redirect that keeps the `#section`.

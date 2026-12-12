@@ -219,7 +219,7 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.2.2, pre-1.0.** The method, the references and the tools are complete and covered by tests.
+**0.2.3, pre-1.0.** The method, the references and the tools are complete and covered by tests.
 What is missing is evidence that the method improves outcomes.
 
 ### Working today
