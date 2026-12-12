@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **The site has a landing page, and the documentation moved under `docs/`.** The root is now a dark landing page built from the brand's fold, cut into slabs, with the method in its own order: why it exists, then Decide (a hand dealt from `deck.json`, and dealt again in the browser), Build (the eight tools), Judge (the ten gates, ten dimensions and four verdicts), then how to install it and its status. Every word on it comes from `SKILL.md`, the references, the README or the documentation. The documentation is at `docs/`, and every address it had before still answers, with a redirect that keeps the `#section`.
+- **The documentation's design** is rebuilt on the brand: a fixed rail with each page's sections, which becomes a sheet on narrow screens, a band with the current section, numbered positions within each section, previous and next pages, edit links, and a layout for the skill's own files that shows them as they ship, front matter included. Search is an accessible combobox. Code blocks name their language and can be copied without their prompts. Emphasis is set by weight, since the brand's typeface has no italic.
+- **The site's metadata**: canonical links, absolute Open Graph images, a sitemap and structured data on the landing page.
+
+### Fixed
+- **A warning colour outside the brand's tokens** (`#c9a227`) is gone from the site; warnings are set apart by weight, not colour.
+- **SKILL.md's front matter** rendered on the site as a stray rule and a false heading. It is shown as a labelled block.
+- **The table of contents** escaped `&` twice in headings such as "Working on Form & Force".
+
 ## [0.2.2] - 2026-11-16
 
 The skill's tools keep one command-line contract and no longer pass a mistyped path in silence, and the component atlas is numbered and indexed. Around the skill, the repository is reorganised, gains an identity built from the maintainer's storyboard, a documentation site and complete project documents. The creative method is unchanged.
