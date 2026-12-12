@@ -27,14 +27,16 @@ Which file to use where. Paths are relative to the repository root.
 
 ## Documentation
 
-The documentation site ([`site/`](../../site/)) copies what it needs from `brand/` when it is built. Nothing is duplicated in the repository.
+The site ([`site/`](../../site/)), a landing page with the documentation under `docs/`, copies what it needs from `brand/` when it is built. Nothing is duplicated in the repository.
 
 | Where | File |
 |---|---|
 | Header logo | `brand/identity/lockup/form-and-force-compact-currentcolor.svg`, inlined so it follows the theme |
+| Landing page's closing lockup | `brand/identity/lockup/form-and-force-horizontal-currentcolor.svg`, inlined |
 | Favicon | `brand/identity/icon/favicon.svg`, with `favicon.ico` as the fallback |
 | iOS home screen | `brand/identity/icon/apple-touch-icon.png` |
-| Home page background | `brand/graphics/form-and-force-fold-dark.webp` and `-fold-light.webp` |
+| Landing page hero | `brand/graphics/form-and-force-fold-dark.webp`, cut into slabs, each moved along its length; its glint is the composition's one glint |
+| Landing page closing card | `brand/graphics/form-and-force-fold-drift.webp`, with the lockup on the right, clear of the crest |
 | Open Graph and Twitter card | `brand/applications/github/form-and-force-social-preview.jpg` |
 | Fonts | `brand/fonts/*.woff2` |
 | Colours | `brand/source/tokens.json` (`theme.dark`, `theme.light`) |

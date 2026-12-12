@@ -97,7 +97,7 @@ Every fact that appears in more than one place has one owner, and a check that c
 
 **Verification.** Four kinds, kept apart ([testing](docs/development/testing.md)): deterministic checks run in CI on every pull request; browser checks run locally when Playwright is available; model evaluations run only when a person pays for them; human judgement is never automated and never reported as a test result.
 
-**Presentation.** `brand/build.mjs` renders the identity from its sources; `site/build.py` renders the documentation, with the brand's tokens and fonts, into `dist/site/`, which a manual workflow can deploy.
+**Presentation.** `brand/build.mjs` renders the identity from its sources; `site/build.py` renders a landing page (`site/landing.py`, from the skill's own sources) and the documentation under `docs/`, with the brand's tokens and fonts, into `dist/site/`, which a manual workflow can deploy.
 
 ## Where to add things
 

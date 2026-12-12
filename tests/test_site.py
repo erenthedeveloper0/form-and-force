@@ -6,6 +6,7 @@ repository is written.
 """
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -86,9 +87,44 @@ class Build(unittest.TestCase):
             css = Path(out, "assets", "site.css").read_text(encoding="utf-8")
             self.assertNotIn("/* TOKENS */", css)
             self.assertIn("--accent:", css)
-            home = Path(out, "index.html").read_text(encoding="utf-8")
-            self.assertNotIn("{{", home, "an unfilled template slot")
-            self.assertNotRegex(home, r'(href|src)="https?://(?!github\.com)[^"]*\.(css|js|woff2?)"', "the site loads nothing from other hosts")
+            for page in [Path(out, "index.html"), Path(out, "docs", "index.html"), Path(out, "404.html")]:
+                text = page.read_text(encoding="utf-8")
+                self.assertNotIn("{{", text, f"an unfilled template slot in {page.name}")
+                self.assertNotRegex(text, r'(href|src)="https?://(?!github\.com)[^"]*\.(css|js|woff2?)"', "the site loads nothing from other hosts")
+
+    def test_the_landing_page_and_the_documentation_under_docs(self):
+        with tempfile.TemporaryDirectory() as out:
+            result = run([sys.executable, os.path.join(ROOT, "site", "build.py"), "--out", out])
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            nav = json.loads(Path(ROOT, "site", "nav.json").read_text(encoding="utf-8"))
+            origin = nav["site"]
+            landing = Path(out, "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="docs/index.html"', landing, "the landing page leads to the documentation")
+            self.assertIn(f'<link rel="canonical" href="{origin}">', landing)
+            self.assertIn(f'<meta property="og:image" content="{origin}assets/social-preview.jpg">', landing)
+            # The landing page says only what the repository says: every script in SKILL.md's table is listed.
+            skill = Path(ROOT, "skills", "form-and-force", "SKILL.md").read_text(encoding="utf-8")
+            scripts = set(re.findall(r"^\| `scripts/(\S+?\.mjs)", skill, re.M))
+            self.assertEqual(len(scripts), 8)
+            for name in scripts:
+                self.assertIn(f"<code>{name}</code>", landing)
+            docs_home = Path(out, "docs", "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<link rel="canonical" href="{origin}docs/">', docs_home)
+            sitemap = Path(out, "sitemap.xml").read_text(encoding="utf-8")
+            self.assertIn(f"<loc>{origin}</loc>", sitemap)
+            self.assertIn(f"<loc>{origin}docs/guides/motion.html</loc>", sitemap)
+            self.assertNotIn(f"<loc>{origin}guides/motion.html</loc>", sitemap, "a redirect is not a page")
+            # Every address the documentation had before it moved under docs/ still answers, with a redirect.
+            for section in nav["sections"]:
+                for page in section["pages"]:
+                    old = page["url"][len("docs/"):]
+                    if old == "index.html":
+                        continue
+                    text = Path(out, old).read_text(encoding="utf-8")
+                    target = os.path.relpath(page["url"], os.path.dirname(old) or ".").replace(os.sep, "/")
+                    self.assertIn(f'content="0; url={target}"', text, old)
+                    canonical = origin + re.sub(r"(^|/)index\.html$", r"\1", page["url"])
+                    self.assertIn(f'<link rel="canonical" href="{canonical}">', text, old)
 
     def test_a_broken_link_or_an_unlisted_page_fails_the_build(self):
         with tempfile.TemporaryDirectory() as tmp:

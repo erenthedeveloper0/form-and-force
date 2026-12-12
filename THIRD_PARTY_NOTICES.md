@@ -22,7 +22,7 @@ The OFL allows the fonts to be used, embedded in documents such as the documenta
 
 ### The GitHub mark
 
-The documentation site's header links to the repository with the GitHub mark, as GitHub's logo guidelines allow for linking to GitHub. It is GitHub's trademark and is not covered by this repository's licence.
+The site's landing page links to the repository with the GitHub mark in its top bar, as GitHub's logo guidelines allow for linking to GitHub. It is GitHub's trademark and is not covered by this repository's licence.
 
 ### The brand storyboard
 

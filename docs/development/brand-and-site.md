@@ -56,12 +56,14 @@ The validator accepts an image, video or font only with recorded provenance. A r
 docs/**/*.md ─────────────┐
 skills/form-and-force/*.md ┤
 brand/**/*.md, research/*.md, root documents ──► site/build.py ──► dist/site/
-site/nav.json (order) ────┤        │                                ├── *.html, 404.html
-site/theme/ (template, CSS, JS)    ├── site/markdown.py             ├── assets/ (CSS with brand tokens, JS, fonts, icons, folds)
-brand/ (tokens, fonts, logo) ──────┘                                └── assets/search-index.json
+site/nav.json (order) ────┤        │                                ├── index.html (the landing page)
+site/theme/ (templates, CSS, JS)   ├── site/markdown.py             ├── docs/**/*.html, 404.html
+brand/ (tokens, fonts, logo) ──────┘   site/landing.py              ├── assets/ (CSS with brand tokens, JS, fonts, icons, folds, deck.json)
+                                                                    ├── assets/search-index.json, sitemap.xml
+                                                                    └── redirects from the addresses used before docs/
 ```
 
-Every page is a Markdown file that is also read on GitHub. `site/nav.json` decides the order and the URL of each. Links between Markdown files become links between pages, links to other repository files go to GitHub, and images are copied into the site. The theme's colours come from `brand/source/tokens.json` and its fonts from `brand/fonts/`, so the site cannot drift from the brand.
+The site's root is a landing page; the documentation lives under `docs/`. Every documentation page is a Markdown file that is also read on GitHub. `site/nav.json` decides the order and the URL of each. Links between Markdown files become links between pages, links to other repository files go to GitHub, and images are copied into the site. The theme's colours come from `brand/source/tokens.json` and its fonts from `brand/fonts/`, so the site cannot drift from the brand.
 
 ```bash
 python3 site/build.py --check         # build in a temporary directory and report problems only (CI)
@@ -69,9 +71,13 @@ python3 site/build.py                 # build into dist/site/
 python3 site/build.py --serve         # build, then serve at http://localhost:8000/
 ```
 
-The build fails on a missing source, a `docs/` page not in the navigation, a link or anchor that does not resolve, or a duplicate id. External links are not fetched; the [external link audit](testing.md#external-link-audit-on-demand) checks them on demand.
+The landing page (`site/landing.py`, `site/theme/landing.html`, `site/theme/landing.css`) writes nothing of its own: the loop and the tools come from `SKILL.md`, the hand from `deck.json`, the gates from `floor.md`, the dimensions and verdicts from `jury.md`, the causes from `docs/introduction.md`, and the status from the README and the compatibility reference, so it cannot drift from them. It is always dark. Its hero is the brand's dark fold, cut into slabs that each move the fold along their length.
 
-The site needs no JavaScript to read. Script adds the theme switch (system, light, dark), the mobile menu, copy buttons, the current section in the table of contents, and search over every page and section, including all 180 atlas entries. Search loads its index on first use, so the pages work offline from `file://` except for search; `--serve` gives the full site.
+Every address the documentation had before it moved under `docs/` (`guides/motion.html`, for example) is written as a small page that sends the reader to the new one, keeping any `#section`, and names it as canonical. The sitemap lists only the real pages.
+
+The build fails on a missing source, a `docs/` page not in the navigation, a link or anchor that does not resolve, a duplicate id, or a page without exactly one `h1`. External links are not fetched; the [external link audit](testing.md#external-link-audit-on-demand) checks them on demand.
+
+The site needs no JavaScript to read: the navigation opens as a sheet from a plain link, and the landing page's hand is dealt when the site is built. Script adds the theme switch (system, light, dark) to the documentation, focus handling for the navigation sheet, copy buttons, the current section in the navigation, a fresh hand dealt in the browser by `deal.mjs`'s rules, and search over every page and section, including all 180 atlas entries (`/`, or Cmd or Ctrl and K). Search loads its index on first use, so the pages work offline from `file://` except for search; `--serve` gives the full site. Under reduced motion nothing travels: the landing page's arrival, the slabs' answer to the pointer and the page transitions are off, and states change in place.
 
 ### Publishing
 
@@ -80,4 +86,4 @@ The site is not published automatically. The manual **Documentation site** workf
 1. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions** (once).
 2. In **Actions → Documentation site**, choose **Run workflow** on `main`.
 
-The site is then at `https://erenthedeveloper0.github.io/form-and-force/`. CI builds and checks the site on every pull request, but only this manual workflow deploys it.
+The landing page is then at `https://erenthedeveloper0.github.io/form-and-force/` and the documentation at `https://erenthedeveloper0.github.io/form-and-force/docs/`. CI builds and checks the site on every pull request, but only this manual workflow deploys it.

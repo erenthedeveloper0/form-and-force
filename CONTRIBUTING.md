@@ -34,7 +34,7 @@ On Windows, use `py` in place of `python3`.
 | The deck | `skills/form-and-force/scripts/deck.json` | Lenses are questions and structures are principles. A card never names a colour, typeface or size. Ids are stored in people's history files: never rename them |
 | Templates | `skills/form-and-force/assets/` | |
 | Documentation | `docs/`, listed in `site/nav.json` | Every page reads on GitHub and builds into the site. Generated tables sit between `<!-- generated:… -->` markers; run `python3 tooling/sync_docs.py` instead of editing them |
-| The site's look and behaviour | `site/theme/`, `site/build.py`, `site/markdown.py` | Colours and fonts come from `brand/`, not from the theme |
+| The site's look and behaviour | `site/theme/`, `site/build.py`, `site/landing.py`, `site/markdown.py` | Colours and fonts come from `brand/`, not from the theme |
 | The brand | `brand/source/`, `brand/build.mjs`, `brand/guidelines/` | Never edit a generated file by hand; rebuild it ([brand and site](docs/development/brand-and-site.md)) |
 | Research | `research/` | See below |
 | Repository tooling | `tooling/*.py` | Standard library only, Python 3.11 syntax |

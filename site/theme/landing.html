@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" class="landing" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020204">
+<meta property="og:site_name" content="Form &amp; Force">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image}}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Form &amp; Force: Decide. Build. Judge.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fold-dark.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/landing.css">
+<script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('ff-landed')&&matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('arrive');sessionStorage.setItem('ff-landed','1');setTimeout(function(){d.classList.remove('arrive')},3200)}}catch(e){}})(document.documentElement)</script>
+<script src="assets/site.js" defer></script>
+{{jsonld}}
+</head>
+<body class="layout-landing" data-root="./">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <a class="top-mark" href="./" aria-label="Form &amp; Force home">{{logo}}</a>
+  <nav class="top-nav" aria-label="Site">
+    <ul>
+      <li><a href="docs/index.html">Documentation</a></li>
+      <li><a href="docs/guides/creative-direction.html">Guides</a></li>
+      <li><a href="docs/reference/tools.html">Reference</a></li>
+      <li><a href="docs/skill/index.html">The skill</a></li>
+      <li><a href="docs/project/changelog.html">Changelog</a></li>
+    </ul>
+  </nav>
+  <div class="top-tools">
+    <button class="search-open top-search" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><span class="top-search-label">Search the docs</span><kbd class="shortcut" aria-hidden="true">⌘ K</kbd></button>
+    <a class="top-docs" href="docs/index.html">Docs</a>
+    <a class="top-github" href="{{repository}}" rel="noopener" aria-label="Form &amp; Force on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  </div>
+</header>
+<main id="content" tabindex="-1">
+{{main}}
+</main>
+<footer class="closing">
+  <div class="wrap closing-inner">
+    <p class="closing-tagline">Decide. Build. Judge.</p>
+    <div class="closing-lockup">{{lockup}}</div>
+    <ul class="closing-links">
+      <li><a href="docs/index.html">Documentation</a></li>
+      <li><a href="{{repository}}" rel="noopener">Source on GitHub</a></li>
+      <li><a href="docs/project/changelog.html">Changelog</a></li>
+      <li><a href="docs/project/roadmap.html">Roadmap</a></li>
+      <li><a href="docs/development/contributing.html">Contributing</a></li>
+    </ul>
+    <p class="closing-meta">Form &amp; Force {{version}} · MIT License · No telemetry</p>
+  </div>
+</footer>
+<dialog class="search" aria-label="Search the documentation">
+  <form method="dialog" class="search-form" role="search">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+    <input type="search" placeholder="Search guides, tools, references and the atlas" aria-label="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-autocomplete="list">
+    <button type="submit" class="search-close" value="close">Esc</button>
+  </form>
+  <p class="search-status" role="status" aria-live="polite"></p>
+  <ol class="search-results" id="site-search-results" role="listbox" aria-label="Results"></ol>
+</dialog>
+</body>
+</html>
