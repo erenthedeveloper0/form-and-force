@@ -24,7 +24,7 @@ Five documents the agent fills in, in [`skills/form-and-force/assets/`](../../sk
 
 ## Jury brief
 
-[`jury-brief.md`](../../skills/form-and-force/assets/jury-brief.md). What a juror in a fresh context receives with the evidence, and nothing else until the cold read is written: the cold read from the images only, the facts and filmstrips, then the direction brief, the ten dimensions, findings in five parts, and the four verdicts. It keeps the person who wrote the rationale out of the judgement.
+[`jury-brief.md`](../../skills/form-and-force/assets/jury-brief.md). What a juror in a fresh context receives with the evidence, and nothing else until the cold read is written: the cold read from the images only, the facts and filmstrips, then the direction brief and the uniqueness report, the eight dimensions out of 100, findings in five parts, and the verdict computed by `jury_score.mjs`. It keeps the person who wrote the rationale out of the judgement.
 
 ## Handoff report
 

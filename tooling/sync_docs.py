@@ -70,6 +70,12 @@ def generate(name):
         return table(["Structure", "Family", "Registers", "Principle"],
                      [[f"**{a['name']}** (`{a['id']}`)", f"`{a['family']}`", ", ".join(levels[n] for n in a["registers"]), a["principle"]]
                       for a in d["archetypes"]])
+    if name == "deck-narrative-families":
+        return table(["Family", "What its narratives do"], [[f"`{k}`", v] for k, v in d["narrativeFamilies"].items()])
+    if name == "deck-narratives":
+        return table(["Narrative", "Family", "Registers", "Principle"],
+                     [[f"**{n['name']}** (`{n['id']}`)", f"`{n['family']}`", ", ".join(levels[k] for k in n["registers"]), n["principle"]]
+                      for n in d["narratives"]])
     if name == "deck-media":
         return table(["Lead medium", "Needs", "From register", "What carries the frame"],
                      [[f"**{m['name']}** (`{m['id']}`)", ", ".join(f"`{n}`" for n in m["needs"]) or "nothing", levels[m["minRegister"]], m["note"]]

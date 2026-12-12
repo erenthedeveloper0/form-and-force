@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "about": "Fixture: a jury record that jury_score.mjs scores as SHIP at 86.5/100. The judgement is invented, for the berth-planner fixture direction. Used by tests/test_design_intelligence.py, which derives each failing case from this file.",
+  "scope": "L",
+  "register": "composed",
+  "mode": "saas-marketing",
+  "round": 1,
+  "redirects": 0,
+  "newDirection": true,
+  "juror": { "context": "fresh", "sawRationaleBeforeColdRead": false },
+  "evidence": {
+    "browser": true,
+    "viewports": ["1440x900", "1280x800", "1024x768", "768x1024", "390x844"],
+    "fullPage": true,
+    "files": ["first.jpg", "flatplan.jpg", "sheet.jpg", "report.json"],
+    "states": ["navigation open at 390", "focus walk at 1440, 30 stops", "the arrivals form with an invalid draught"],
+    "motion": ["strip.jpg for the plan re-solving after a drag"],
+    "reducedMotion": true,
+    "floor": { "status": "PASS" },
+    "uniqueness": { "status": "PASS" }
+  },
+  "coldRead": {
+    "what": "Software for planning where ships tie up in a small harbour",
+    "attitude": "exact, dry, unhurried",
+    "remember": "the whole week's berth plan filling the first screen",
+    "blur": "a field of horizontal bars with one bright outline",
+    "next": "one day of the plan, closer",
+    "peak": "flatplan screen 3, the clash resolved",
+    "swappable": "none: each screen is a later day of the same plan",
+    "phone": "composed: the plan turns to a single berth at a time"
+  },
+  "twinTest": {
+    "outcome": "structural",
+    "differences": ["flatplan: the page is organised as one week of the plan, not hero, features, proof, pricing", "first.jpg at 1440: no headline over the plan; the plan is the opening"],
+    "competitorSwap": "fails: the berths and the tide column are this harbour's"
+  },
+  "uniqueness": {
+    "identity": "first.jpg: a harbour's berth plan, read in five seconds",
+    "memorable": "the bars drawn at the vessels' true lengths",
+    "interaction": "strip.jpg: dragging a walk-in re-solves the plan in place; right for a planning tool",
+    "mistakenFor": "nothing in the category shows the plan itself; a generic logistics dashboard would not"
+  },
+  "scores": {
+    "originality": { "band": "distinguished", "points": 18, "evidence": ["first.jpg at 1440: the plan is the first screen, no headline stack", "uniqueness report: closest stock page at 22%, opening measured as artefact"] },
+    "specificity": { "band": "distinguished", "points": 13, "evidence": ["flatplan screens 1 to 5: every screen is a day of this harbour's plan", "first.jpg: berth numbers match the bollards in the brief's photographs"] },
+    "art-direction": { "band": "distinguished", "points": 13, "evidence": ["flatplan: one line weight and one ground on every screen", "sheet.jpg at 768: the plan's grid carries the type"] },
+    "composition": { "band": "strong", "points": 12, "evidence": ["design facts at 1440: fold scale 7.1×, no layout run above 2", "flatplan screen 3 is the peak"] },
+    "typography": { "band": "distinguished", "points": 9, "evidence": ["report.json type facts: two families, four working sizes", "first.jpg: labels set at the size of the bars they name"] },
+    "authenticity": { "band": "distinguished", "points": 9, "evidence": ["the week shown is the client's real arrival log (report.json media facts)", "the quote slot is labelled at screen 6 of the flatplan, not invented"] },
+    "motion": { "band": "strong", "points": 8, "evidence": ["strip.jpg: the plan re-solves in 240 ms, interruptible at frame 3", "reduced-motion frame: the plan updates without travel"] },
+    "craft": { "band": "distinguished", "points": 4.5, "evidence": ["sheet.jpg at 390 and 1024: no collisions or overflow", "focus walk: every stop visible"] }
+  },
+  "critical": {
+    "broken-functionality": false,
+    "responsive-failure": false,
+    "unusable-navigation": false,
+    "accessibility-defect": false,
+    "fabricated-claims": false,
+    "fake-proof": false,
+    "dead-interactions": false,
+    "layout-defects": false,
+    "visual-inconsistency": false,
+    "unfinished-sections": false,
+    "missing-content": false,
+    "direction-mismatch": false,
+    "generic-template": false
+  },
+  "findings": [
+    { "category": "typography", "severity": "minor", "level": "execution", "viewport": "1440x900", "where": "first.jpg at 1440, the tide column", "seen": "tide heights set at 11 px, below the 12 px the labels use", "why": "the tide is the second thing read and is set smaller than the third", "change": "set tide heights at the label size, 12 px, tabular figures" }
+  ],
+  "verdict": "SHIP",
+  "reason": ""
+}

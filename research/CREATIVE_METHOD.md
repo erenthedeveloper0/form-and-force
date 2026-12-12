@@ -2,6 +2,8 @@
 
 Version 0.1.0 produced work that was coherent, stable and free of the obvious defaults, and still predictable. This note records the diagnosis, what the 0.2.0 method does about it, where each idea came from, and what remains unproven. It separates three kinds of statement: **verified** (read in a source or measured here), **observed** (seen in the old skill's own design or output), and **reasoned** (a design decision that follows from the first two and has not been tested).
 
+> **Later change.** 0.3 keeps the dealing, the sketches and the cold jury described here, and changes how the jury marks: eight dimensions out of 100, where each mark encodes a word band and the verdict is computed from the marks, with guards against the risks rows 3 and 8 name (the builder is refused as juror, and a verdict more lenient than the marks is refused). Why, and what it does not prove, is in [design intelligence](DESIGN_INTELLIGENCE.md#the-scoring-tension).
+
 ## Diagnosis of 0.1.0
 
 | # | Cause | Kind | Evidence |

@@ -18,7 +18,8 @@ Different kinds of project need different priorities, a different key frame and 
 13. Redesign or audit of an existing product
 14. Restrained business and service sites
 15. Prototype and exploration
-16. Budgets at a glance
+16. Documentation and developer reference
+17. Budgets at a glance
 
 ---
 
@@ -40,8 +41,9 @@ Different kinds of project need different priorities, a different key frame and 
 | An existing site or app to improve | Redesign, plus the underlying mode | The underlying mode's |
 | A local firm, clinic, trade, public body, "simple and clear" | Restrained business | Quiet to Composed |
 | "Explore", "prototype", "concepts" | Prototype | Any |
+| Docs, API reference, guides, a changelog, a developer portal | Documentation | Quiet to Composed |
 
-The register in the table is where to start. The brief decides ([direction.md](direction.md) §3).
+The register in the table is where to start. The brief decides ([direction.md](direction.md) §3). Each mode's id for `route.mjs --mode` and for the uniqueness gate is in `scripts/routes.json`; `route.mjs modes` lists them.
 
 ## 2. Brand and marketing site
 - **Excellent means** a visitor understands what this is, why it is different and what to do next, said in a way only this organisation could say it.
@@ -97,7 +99,8 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Proof:** named customers with permission, specific outcomes with sources, security and compliance facts.
 - **Pricing:** compared by the job to be done; honest limits; an enterprise route; questions taken from real objections.
 - **The twin:** a headline over a gradient, a screenshot in a browser frame, three feature cards with icons, "trusted by" logos, a pricing table.
-- **Verify:** the twin test with a direct competitor's name; every number traced to a source.
+- **AI products and developer tools** have a twin of their own: a dark page, a glowing gradient or orb, a chat or terminal mock that shows no real output, "powered by AI" badges. Their real material is the output itself (a diff, a query and its result, a generated artefact with its input), and showing it at commanding scale is usually the device.
+- **Verify:** the twin test with a direct competitor's name; every number traced to a source; the uniqueness gate (`uniqueness.mjs`) against the centred and split-hero landing pages.
 
 ## 8. SaaS and web application
 - **Excellent means** the person reaches value quickly and every state is handled. Delight lives in feedback and flow.
@@ -168,7 +171,17 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Rules:** label it as a prototype; mark sample data; build only the paths that answer the question; record the question and the answer.
 - **Allowed:** stubbed back ends behind an explicit demo label. **Not allowed:** passing a prototype off as finished, or leaving placeholder media in anything shipped.
 
-## 16. Budgets at a glance
+## 16. Documentation and developer reference
+- **Excellent means** a reader finds the answer, trusts it and gets back to work, and the second visit is faster than the first.
+- **Key frame:** a reference page at real length, with navigation, a code sample and a table.
+- **Priorities:** search and orientation (where am I, what is next to this); exact language; code that can be copied and runs; versions stated; speed.
+- **Structure:** from the reader's tasks (start, look up, fix, upgrade), not from the organisation's chart. Every page answers one question.
+- **Motion layers:** feedback and continuity only.
+- **The twin:** a three-column template with a left tree, a right "on this page" rail, a hero with a search box and four cards linking to sections.
+- **Keep convention:** the left navigation, search, anchors on every heading, a visible version, the edit link.
+- **Verify:** a reader reaches a named answer from the home page in three actions; headings anchor; code samples copy; the page reads at 200% zoom.
+
+## 17. Budgets at a glance
 
 Starting points. Adjust to the direction and the audience and record the chosen budget.
 
@@ -187,3 +200,4 @@ Starting points. Adjust to the direction and the audience and record the chosen 
 | Experimental | Radical | all | the mechanic | lazy, after a poster | poster ≤ 2.5 s | sparse |
 | Restrained business | Quiet–Composed | feedback, continuity | 0 | ≤ 120 KB | ≤ 2.0 s | medium |
 | Design system | Quiet–Composed | tokens only | n/a | per component | n/a | n/a |
+| Documentation | Quiet–Composed | feedback, continuity | 0 | ≤ 120 KB | ≤ 2.0 s | reading first |

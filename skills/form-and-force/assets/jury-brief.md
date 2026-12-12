@@ -11,12 +11,15 @@ You are judging a piece of web work from what was actually rendered. You did not
 **Round:** <n> of <limit>
 
 **Evidence**
-- First screen at every width, with a blurred copy: <path to first.jpg>
+- First screen at every width, with a blurred copy: <path to first.jpg> (widths: <1440, 1280, 1024, 768, 390 for L and XL>)
 - Every screen in order: <path to flatplan.jpg>
 - Scroll and responsive detail, and the reduced-motion frame: <path to sheet.jpg>
-- Measured facts and the questions they raised: <the audit summary, pasted>
+- Measured facts, the page's signature and the questions they raised: <the audit summary, pasted>
+- The uniqueness report: <path to the uniqueness.mjs --json output>
+- States to look at: <navigation open at 390, the focus walk, hover on the main controls, an error or empty state>
 - Motion strips and what animated: <paths to each strip.jpg, with the printed inventory>
 - Floor results: <gates passed and failed, with the commands>
+- The record to fill: <path to .ff/jury.json, from jury_score.mjs template --scope <scope>>, with `juror.context` set to `fresh`
 
 **Do not open yet:** the direction brief at <path>. It is for step 3.
 
@@ -39,19 +42,32 @@ Do not edit these answers later.
 Answer each question the tools raised in one line: what the decision appears to be, or that there appears to be none. In each strip: what answered first, where movement comes from, what happens at the interruption mark, and whether content survives in the reduced strip.
 
 ## 3. Now open the direction brief
-Compare what was intended with what you saw. Every gap is a finding. Then run the twin test: list what this page does that the twin in the brief does not, counting only differences you can point to in the evidence. Say whether they are structural, first-screen only, or finish only.
+Compare what was intended with what you saw. Every gap is a finding. Then run the twin test: list what this page does that the twin in the brief does not, counting only differences you can point to in the evidence. Say whether they are structural, first-screen only, finish only, or worse than the twin.
 
-## 4. Mark ten dimensions
-Weak, competent, strong or exceptional, each with one line of evidence. "Competent" means nothing is wrong and nothing is notable.
+Read the uniqueness report and answer the four questions it leaves to you, from the images: what this subject's identity is, what is memorable, whether the interaction language is distinctive and right, and what other product's site it could be mistaken for.
 
-Identity · Concept · Composition · Typography · Coherence · Interaction · Motion · Craft · Usability · Technical quality
+## 4. Mark eight dimensions, out of 100
+For each, first the band in words (weak, competent, strong, distinguished, exceptional), then the points inside it, then evidence that points at an image, a width, a screen or a measured fact. "Competent" means nothing is wrong and nothing is notable: the mark the twin would get.
 
-Judge against the register above ([jury.md](../references/jury.md) §7). Restraint is not a fault in Quiet work. Spectacle is not a merit in any register.
+| Dimension | Points | Ship needs |
+|---|---|---|
+| Originality and structural uniqueness | 20 | 16 |
+| Subject specificity and identity | 15 | 12 |
+| Art direction and visual coherence | 15 | 11 |
+| Composition and layout | 15 | 11 |
+| Typography and information hierarchy | 10 | |
+| Content authenticity and product presentation | 10 | |
+| Motion and interaction | 10 | |
+| Craft, responsiveness and finish | 5 | |
+
+Then answer each of the thirteen disqualifiers ([jury.md](../references/jury.md) §6): `false`, or where and what is seen.
+
+Judge against the register above ([jury.md](../references/jury.md) §7). Restraint is not a fault in Quiet work. Spectacle is not a merit in any register. Do not raise a mark to reach a threshold, and do not lower one to end the loop.
 
 ## 5. Findings
 Each with five parts: **where** (image and place, fact, or strip frame) · **seen** · **why it weakens this work** · **change** · **level** (concept, system or execution). Rank concept first. "Improve the spacing" and "make it more premium" are not findings.
 
 ## 6. Verdict
-**Ship**, **Refine**, **Rework** or **Redirect**, with the reason in one sentence. You may reject the idea itself. A well-made weak idea is still a weak idea.
+**Ship**, **Refine**, **Rework** or **Redirect**, with the reason in one sentence. You may reject the idea itself. A well-made weak idea is still a weak idea. Then run `jury_score.mjs` on the record: it computes the verdict from your marks, and refuses one more lenient than they allow.
 
 List what you could not judge from the evidence you were given.

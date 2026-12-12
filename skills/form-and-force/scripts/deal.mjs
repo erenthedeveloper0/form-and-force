@@ -1,43 +1,49 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 // Deal a creative hand: for each key frame, one lens (a question that forces a
-// position out of the subject), one compositional structure and one lead medium.
-// Every frame in a hand comes from a different lens family and a different
-// structure family, so the frames differ in structure by construction.
+// position out of the subject), one compositional structure, one lead medium and
+// one narrative (how the whole page unfolds after the first screen). Every frame
+// in a hand comes from a different lens family, structure family and narrative
+// family, so the frames differ in structure by construction.
 //
 // Why a script decides this: an agent asked to "pick something original" picks
 // the most typical original thing, every time. Drawing at random, away from
 // what recent projects used, removes that choice. The deck holds questions and
 // structural principles only. It contains no palettes, fonts or layouts.
+// Narratives are drawn after the other cards, so a seed recorded before they
+// existed still deals the same lenses, structures and media.
 //
 // Usage:
 //   node deal.mjs hand --register quiet|composed|expressive|radical
 //                      [--frames 3] [--has photo,ui,data,object,video] [--seed <text>] [--json]
-//   node deal.mjs swap --frame <n> --part lens|structure|medium --reason "<why it cannot apply>"
-//   node deal.mjs record --device "<the formal idea in one line>" [--frame <n>]
+//   node deal.mjs swap --frame <n> --part lens|structure|medium|narrative --reason "<why it cannot apply>"
+//   node deal.mjs record --device "<the formal idea in one line>" [--frame <n>] [--direction .ff/direction.json]
 //                      [--type "Family A, Family B"] [--palette "<words or hex>"] [--motion "<character>"]
 //   node deal.mjs recent [--json]          what recent projects committed to
-//   node deal.mjs deck [registers|lenses|structures|media] [--json]
+//   node deal.mjs deck [registers|lenses|structures|narratives|media] [--json]
+//
+// record --direction reads the chosen frame's declared structure (its opening,
+// section kinds and lead medium; references/direction.md §9) from the direction
+// file, so the next project can be compared with this one.
 //
 // Structures are stored as `archetype` in deck.json, history and --json output,
 // and `--part archetype` and `deck archetypes` still work, so older notes and
 // histories stay valid.
 //
 // History: ~/.form-and-force/history.json (override with --history <file> or
-// FF_HISTORY; disable with --no-history). It stores ids, typeface names and the
-// one-line device you record, keyed by a hash of the project path. Nothing is
-// sent anywhere. Zero dependencies; Node 18+.
+// FF_HISTORY; disable with --no-history). It stores ids, typeface names, the
+// one-line device you record and the declared structure, keyed by a hash of the
+// project path (history.mjs). Nothing is sent anywhere. Zero dependencies; Node 18+.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { historyFile as resolveHistory, loadHistory as readHistory, projectId, saveHistory as writeHistory, today } from './history.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DECK = JSON.parse(fs.readFileSync(path.join(HERE, 'deck.json'), 'utf8'));
-const KEEP = 40;          // hands and commitments remembered
-const AVOID_HANDS = 2;    // lenses and archetypes from this many recent hands stay out of the draw
+const AVOID_HANDS = 2;    // lenses, structures and narratives from this many recent hands stay out of the draw
 const HAS = ['photo', 'ui', 'data', 'object', 'video'];
 
 const argv = process.argv.slice(2);
@@ -50,28 +56,10 @@ const opt = (name, fallback = null) => {
 const die = (msg, code = 2) => { console.error('deal: ' + msg); process.exit(code); };
 
 // ---- history -----------------------------------------------------------
-const historyFile = flag('no-history') ? null
-  : path.resolve(opt('history') || process.env.FF_HISTORY || path.join(os.homedir(), '.form-and-force', 'history.json'));
-const project = crypto.createHash('sha1').update(process.cwd()).digest('hex').slice(0, 8);
-const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };   // the local date
-
-function loadHistory() {
-  const empty = { version: 1, hands: [], committed: [] };
-  if (!historyFile) return empty;
-  try {
-    const data = JSON.parse(fs.readFileSync(historyFile, 'utf8'));
-    return { ...empty, ...data, hands: data.hands || [], committed: data.committed || [] };
-  } catch { return empty; }
-}
-function saveHistory(h) {
-  if (!historyFile) return null;
-  h.hands = h.hands.slice(-KEEP); h.committed = h.committed.slice(-KEEP);
-  try {
-    fs.mkdirSync(path.dirname(historyFile), { recursive: true });
-    fs.writeFileSync(historyFile, JSON.stringify(h, null, 1) + '\n');
-    return null;
-  } catch (e) { return `history not saved (${e.code || e.message}); the hand is still valid`; }
-}
+const historyFile = resolveHistory(argv);
+const project = projectId();
+const loadHistory = () => readHistory(historyFile);
+const saveHistory = (h) => { const note = writeHistory(historyFile, h); return note && `${note}; the hand is still valid`; };
 
 // ---- seeded randomness -------------------------------------------------
 function rng(seedText) {
@@ -102,6 +90,7 @@ function pickVariant(lens, staleVariants, rand) {
 const registerOf = (id) => DECK.registers.find((r) => r.id === id);
 const lensOf = (id) => DECK.lenses.find((l) => l.id === id);
 const archetypeOf = (id) => DECK.archetypes.find((a) => a.id === id);
+const narrativeOf = (id) => (DECK.narratives || []).find((x) => x.id === id);
 const mediumOf = (id) => DECK.media.find((m) => m.id === id);
 const ask = (lens, variant) => lens.ask.replace('{variant}', variant || '');
 
@@ -134,6 +123,7 @@ function stale(history) {
   return {
     lenses: new Set(frames.map((f) => f.lens)),
     archetypes: new Set(frames.map((f) => f.archetype)),
+    narratives: new Set(frames.map((f) => f.narrative).filter(Boolean)),
     variants: new Set(history.hands.slice(-8).flatMap((h) => h.frames.map((f) => f.variant)).filter(Boolean)),
   };
 }
@@ -159,6 +149,9 @@ function dealHand() {
     archetype: archetypes[i % archetypes.length].id,
     medium: media[i % media.length].id,
   }));
+  // Drawn last, from the same stream, so the cards above are what they were for a seed dealt before narratives existed.
+  const narratives = drawDistinct((DECK.narratives || []).filter((x) => x.registers.includes(reg.level)), n, old.narratives, rand);
+  frames.forEach((f, i) => { if (narratives.length) f.narrative = narratives[i % narratives.length].id; });
   const hand = { at: today(), project, register: reg.id, has, seed, frames };
   history.hands.push(hand);
   const note = saveHistory(history);
@@ -167,8 +160,9 @@ function dealHand() {
 
 function takenList(history) {
   return history.committed.slice(-6).reverse().map((c) => ({
-    at: c.at, sameProject: c.project === project, device: c.device, archetype: c.archetype, lens: c.lens,
+    at: c.at, sameProject: c.project === project, device: c.device, archetype: c.archetype, lens: c.lens, narrative: c.narrative || null,
     type: c.type || [], palette: c.palette || null, motion: c.motion || null,
+    opening: (c.rendered && c.rendered.hero) || (c.signature && c.signature.hero) || null,
   }));
 }
 
@@ -185,7 +179,8 @@ function swap() {
   const part = opt('part') === 'structure' ? 'archetype' : opt('part');
   const reason = (opt('reason') || '').trim();
   if (!(n >= 1 && n <= hand.frames.length)) die(`--frame takes 1 to ${hand.frames.length}`);
-  if (!['lens', 'archetype', 'medium'].includes(part)) die('--part takes lens, structure or medium');
+  if (!['lens', 'archetype', 'medium', 'narrative'].includes(part)) die('--part takes lens, structure, medium or narrative');
+  if (part === 'narrative' && !hand.frames[0].narrative) die('this hand was dealt before narratives existed: deal a new hand');
   if (reason.length < 12) die('--reason must say why the dealt card cannot apply to this project (12+ characters). "I prefer another" is not a reason.');
   if ((hand.swaps || []).some((s) => s.frame === n)) die(`frame ${n} has already had its one swap. Answer the cards you hold, or deal a new hand.`);
   const rand = rng(opt('seed') || crypto.randomBytes(8).toString('hex'));
@@ -203,6 +198,11 @@ function swap() {
     const allowed = DECK.archetypes.filter((a) => a.registers.includes(reg.level));
     const pool = allowed.filter((a) => !taken.has(a.family));
     frame.archetype = shuffle(pool.length ? pool : allowed.filter((a) => a.id !== was), rand)[0].id;
+  } else if (part === 'narrative') {
+    const taken = new Set(others.map((f) => narrativeOf(f.narrative)?.family).concat(narrativeOf(frame.narrative)?.family));
+    const allowed = DECK.narratives.filter((x) => x.registers.includes(reg.level));
+    const pool = allowed.filter((x) => !taken.has(x.family));
+    frame.narrative = shuffle(pool.length ? pool : allowed.filter((x) => x.id !== was), rand)[0].id;
   } else {
     const pool = DECK.media.filter((m) => m.minRegister <= reg.level && m.needs.every((x) => (hand.has || []).includes(x)) && m.id !== was);
     if (!pool.length) die('no other medium is available for this register and --has list');
@@ -224,11 +224,27 @@ function record() {
   const entry = {
     at: today(), project, register: hand ? hand.register : opt('register'), device,
     lens: frame ? frame.lens : opt('lens'), archetype: frame ? frame.archetype : opt('archetype'),
+    narrative: frame && frame.narrative ? frame.narrative : opt('narrative'),
     type: (opt('type') || '').split(',').map((s) => s.trim()).filter(Boolean),
     palette: opt('palette'), motion: opt('motion'),
   };
+  const directionFile = opt('direction');
+  let directionNote = null;
+  if (directionFile) {
+    let doc;
+    try { doc = JSON.parse(fs.readFileSync(directionFile, 'utf8')); } catch (e) { die(`--direction: cannot read ${directionFile} (${e.code || e.message})`); }
+    const chosen = (doc.frames || []).find((f) => f.label === doc.chosen) || (n >= 1 ? (doc.frames || [])[n - 1] : null);
+    if (!chosen || !chosen.signature) die('--direction: the file names no chosen frame with a declared signature (references/direction.md §7)');
+    const keep = ['hero', 'heroMedia', 'ctaPair', 'alignment', 'lead', 'sequence'];
+    entry.signature = Object.fromEntries(keep.filter((k) => chosen.signature[k] !== undefined).map((k) => [k, chosen.signature[k]]));
+    // The direction file is what was checked and boarded, so its cards are the ones recorded. Say when they differ from the deal.
+    const declared = { lens: chosen.lens, archetype: chosen.structure || chosen.archetype, narrative: chosen.narrative };
+    const differs = frame ? Object.keys(declared).filter((k) => declared[k] && frame[k] && declared[k] !== frame[k]) : [];
+    for (const k of Object.keys(declared)) if (declared[k]) entry[k] = declared[k];
+    if (differs.length) directionNote = `frame ${chosen.label} of the direction file differs from dealt frame ${n} in ${differs.map((k) => (k === 'archetype' ? 'structure' : k)).join(', ')}; the direction file's cards were recorded`;
+  }
   history.committed.push(entry);
-  const note = saveHistory(history);
+  const note = [directionNote, saveHistory(history)].filter(Boolean).join('; ') || null;
   return { entry, note };
 }
 
@@ -265,19 +281,28 @@ function printHand({ hand, note, taken }) {
     L.push(wrap(`Trap: ${arch.risk}`, '    '));
     L.push(`  Lead medium: ${med.name}`);
     L.push(wrap(med.note, '    '));
+    const nar = f.narrative && narrativeOf(f.narrative);
+    if (nar) {
+      L.push(`  Narrative: ${nar.name}  [${nar.family}]  the visitor's verb: ${nar.verb}`);
+      L.push(wrap(nar.principle, '    '));
+      L.push(wrap(`Scroll: ${nar.scroll}`, '    '));
+      L.push(wrap(`Decide: ${nar.decide}`, '    '));
+      L.push(wrap(`Trap: ${nar.risk}`, '    '));
+    }
   });
   L.push('');
   L.push('How to play it');
   L.push(wrap('1. Answer each lens from a mined fact of this project, in the form the card asks for. One or two lines per frame. No fact, no answer.', '  '));
   L.push(wrap('2. Write each answer as a device: "<fact>, therefore <rule you could see in a screenshot>".', '  '));
-  L.push(wrap('3. Sketch every frame before preferring one (sketch_board.mjs). Choose by looking, not by which one is easiest to defend.', '  '));
-  L.push(wrap('4. A card that truly cannot apply may be swapped once per frame: deal.mjs swap --frame <n> --part lens|structure|medium --reason "...".', '  '));
-  L.push(wrap('5. When a direction is chosen: deal.mjs record --frame <n> --device "..." --type "..." --palette "..." --motion "...".', '  '));
+  L.push(wrap('3. Declare each frame in .ff/direction.json and run direction_check.mjs before sketching: frames that are the twin, or each other, are caught there.', '  '));
+  L.push(wrap('4. Sketch every frame before preferring one (sketch_board.mjs). Choose by looking, not by which one is easiest to defend.', '  '));
+  L.push(wrap('5. A card that truly cannot apply may be swapped once per frame: deal.mjs swap --frame <n> --part lens|structure|medium|narrative --reason "...".', '  '));
+  L.push(wrap('6. When a direction is chosen: deal.mjs record --frame <n> --direction .ff/direction.json --device "..." --type "..." --palette "..." --motion "...".', '  '));
   if (taken.length) {
     L.push('');
     L.push('Recently committed on your projects. Treat as taken unless this client owns them:');
     for (const t of taken) {
-      const bits = [t.type.length ? `type ${t.type.join(' + ')}` : null, t.palette ? `palette ${t.palette}` : null, t.archetype ? `structure ${t.archetype}` : null, t.motion ? `motion ${t.motion}` : null].filter(Boolean);
+      const bits = [t.type.length ? `type ${t.type.join(' + ')}` : null, t.palette ? `palette ${t.palette}` : null, t.archetype ? `structure ${t.archetype}` : null, t.narrative ? `narrative ${t.narrative}` : null, t.opening ? `opening ${t.opening}` : null, t.motion ? `motion ${t.motion}` : null].filter(Boolean);
       L.push(`  ${t.at}${t.sameProject ? ' (this project)' : ''}: ${bits.join(' · ') || t.device}`);
     }
   }
@@ -296,6 +321,7 @@ function printDeck(section) {
   if (!section || section === 'registers') show('REGISTERS', DECK.registers.map((r) => `  ${r.id.padEnd(11)} ${r.motto}  For: ${r.for}`));
   if (!section || section === 'lenses') show('LENSES', DECK.lenses.map((l) => `  ${l.id.padEnd(18)} [${l.family}]  ${l.name}${l.variants ? ` (${l.variants.length} variants)` : ''}`));
   if (!section || section === 'archetypes') show('STRUCTURES', DECK.archetypes.map((a) => `  ${a.id.padEnd(14)} [${a.family}]  registers ${a.registers.join(',')}  ${a.principle}`));
+  if (!section || section === 'narratives') show('NARRATIVES', DECK.narratives.map((x) => `  ${x.id.padEnd(14)} [${x.family}]  registers ${x.registers.join(',')}  ${x.principle}`));
   if (!section || section === 'media') show('LEAD MEDIA', DECK.media.map((m) => `  ${m.id.padEnd(11)} needs ${m.needs.join(',') || 'nothing'}  ${m.note}`));
 }
 
@@ -306,13 +332,13 @@ if (cmd === 'hand' || cmd === 'swap') {
     const reg = registerOf(result.hand.register);
     console.log(JSON.stringify({
       register: reg, seed: result.hand.seed, historyFile, note: result.note, taken: result.taken, swaps: result.hand.swaps || [],
-      frames: result.hand.frames.map((f) => ({ lens: { ...lensOf(f.lens), ask: ask(lensOf(f.lens), f.variant), variant: f.variant, variants: undefined }, archetype: archetypeOf(f.archetype), medium: mediumOf(f.medium) })),
+      frames: result.hand.frames.map((f) => ({ lens: { ...lensOf(f.lens), ask: ask(lensOf(f.lens), f.variant), variant: f.variant, variants: undefined }, archetype: archetypeOf(f.archetype), medium: mediumOf(f.medium), narrative: f.narrative ? narrativeOf(f.narrative) : null })),
     }, null, 2));
   } else printHand(result);
 } else if (cmd === 'record') {
   const { entry, note } = record();
   if (asJson) console.log(JSON.stringify({ recorded: entry, historyFile, note }, null, 2));
-  else console.log(`Recorded: ${entry.device}\n  ${[entry.archetype && `structure ${entry.archetype}`, entry.type.length && `type ${entry.type.join(' + ')}`, entry.palette && `palette ${entry.palette}`, entry.motion && `motion ${entry.motion}`].filter(Boolean).join(' · ') || '(no details given)'}${note ? '\nnote: ' + note : ''}`);
+  else console.log(`Recorded: ${entry.device}\n  ${[entry.archetype && `structure ${entry.archetype}`, entry.narrative && `narrative ${entry.narrative}`, entry.signature && `opening ${entry.signature.hero}`, entry.type.length && `type ${entry.type.join(' + ')}`, entry.palette && `palette ${entry.palette}`, entry.motion && `motion ${entry.motion}`].filter(Boolean).join(' · ') || '(no details given)'}${note ? '\nnote: ' + note : ''}`);
 } else if (cmd === 'recent') {
   const taken = takenList(loadHistory());
   if (asJson) console.log(JSON.stringify({ historyFile, taken }, null, 2));
@@ -321,7 +347,7 @@ if (cmd === 'hand' || cmd === 'swap') {
 } else if (cmd === 'deck') {
   const named = argv[1] && !argv[1].startsWith('--') ? argv[1] : null;
   const section = named === 'structures' ? 'archetypes' : named;
-  if (section && !DECK[section]) die(`deck takes registers, lenses, structures or media, not "${named}"`);
+  if (section && !DECK[section]) die(`deck takes registers, lenses, structures, narratives or media, not "${named}"`);
   if (asJson) console.log(JSON.stringify(section ? DECK[section] : DECK, null, 2));
   else printDeck(section);
 } else {

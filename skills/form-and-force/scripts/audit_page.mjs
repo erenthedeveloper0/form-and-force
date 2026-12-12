@@ -14,7 +14,9 @@
 //   node audit_page.mjs <url|file> [more urls] [options]
 // Options:
 //   --out <dir>            Output directory (default: <tmp>/ff-audit/<slug>-<time>)
-//   --viewports <list>     Comma list WxH (default 390x844,1440x900)
+//   --viewports <list>     Comma list WxH (default 390x844,1440x900), or a preset:
+//                          jury = 390x844,768x1024,1024x768,1280x800,1440x900 (the widths
+//                          jury_score.mjs asks of an L or XL review)
 //   --scroll-shots <n>     Screenshots while wheel-scrolling per viewport (default 4)
 //   --plan-tiles <n>       Screens sampled for the flatplan and pacing facts (default 14; 0 skips design facts)
 //   --wait <ms>            Settle time after load (default 2500)
@@ -77,6 +79,14 @@ if (!opts.urls.length) {
 }
 
 // "/pricing" after an http(s) URL is a route on that origin; other bare paths are local files.
+// Named sets of widths. "jury" is the set references/jury.md §4 reads at L and XL.
+const PRESETS = { jury: '390x844,768x1024,1024x768,1280x800,1440x900', quick: '390x844,1440x900' };
+if (PRESETS[opts.viewports]) opts.viewports = PRESETS[opts.viewports];
+if (!/^\d+x\d+(,\d+x\d+)*$/i.test(opts.viewports)) {
+  console.error(`audit_page: --viewports takes WxH,WxH or one of ${Object.keys(PRESETS).join(', ')}; got "${opts.viewports}".`);
+  process.exit(2);
+}
+
 const firstHttp = opts.urls.find((u) => /^https?:\/\//i.test(u));
 const toUrl = (u) => resolveUrl(u, firstHttp);
 
@@ -163,14 +173,28 @@ const COLLECT = ({ isMobile, deviceWidth }) => {
   // Mobile browsers zoom out to fit over-wide content (innerWidth grows), so compare with the device width.
   out.layoutViewportWidth = window.innerWidth;
   out.horizontalOverflowPx = Math.max(0, Math.max(de.scrollWidth, window.innerWidth) - deviceWidth);
+  // Which elements push the page wider than the device, and by how much. An element inside a
+  // container that clips or scrolls sideways does not widen the page, so it is not named. Of a nest of
+  // offenders only the outermost is named, with a count of the ones inside it: that is where the fix goes.
   out.overflowOffenders = [];
+  out.overflowDetail = [];
   if (out.horizontalOverflowPx > 1) {
+    const clipped = (el) => { for (let e = el.parentElement; e && e !== document.body && e !== de; e = e.parentElement) { const ox = getComputedStyle(e).overflowX; if (ox !== 'visible') return true; } return false; };
+    const found = [];
     for (const el of document.body.querySelectorAll('*')) {
       const r = el.getBoundingClientRect();
-      if (r.right > deviceWidth + 2 && r.width > 0 && getComputedStyle(el).position !== 'fixed') {
-        out.overflowOffenders.push(`${sel(el)} right=${Math.round(r.right)}`);
-        if (out.overflowOffenders.length >= 6) break;
+      if (r.right > deviceWidth + 2 && r.width > 0 && getComputedStyle(el).position !== 'fixed' && !clipped(el)) {
+        found.push({ el, r });
+        if (found.length >= 200) break;
       }
+    }
+    const set = new Set(found.map((f) => f.el));
+    const roots = found.filter((f) => { for (let e = f.el.parentElement; e; e = e.parentElement) if (set.has(e)) return false; return true; });
+    for (const f of roots.slice(0, 6)) {
+      const nested = found.filter((g) => g.el !== f.el && f.el.contains(g.el)).length;
+      const excess = Math.round(f.r.right - deviceWidth);
+      out.overflowDetail.push({ el: sel(f.el), right: Math.round(f.r.right), width: Math.round(f.r.width), excess, nested });
+      out.overflowOffenders.push(`${sel(f.el)} right=${Math.round(f.r.right)} (${excess}px past the ${deviceWidth}px edge, ${Math.round(f.r.width)}px wide${nested ? `, ${nested} inside it also past` : ''})`);
     }
   }
 
@@ -180,6 +204,10 @@ const COLLECT = ({ isMobile, deviceWidth }) => {
     missingAlt: imgs.filter((i) => !i.hasAttribute('alt')).map((i) => sel(i) + ' ' + (i.currentSrc || i.src).split('/').pop().slice(0, 40)).slice(0, 8),
     missingDimensions: imgs.filter((i) => !i.getAttribute('width') && !i.getAttribute('height') && getComputedStyle(i).aspectRatio === 'auto').length,
     lazyAboveFold: imgs.filter((i) => i.loading === 'lazy' && i.getBoundingClientRect().top < window.innerHeight && i.getBoundingClientRect().top >= 0).length,
+    // Fetched and finished, but nothing decoded: a missing file, a wrong path or a format the browser cannot read.
+    broken: imgs.filter((i) => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.getAttribute('src'))).map((i) => `${sel(i)} ${(i.currentSrc || i.getAttribute('src') || '').split('/').pop().slice(0, 50)}`).slice(0, 8),
+    // Still waiting after the settle time, though on screen and not lazy: slow, or never arriving.
+    pending: imgs.filter((i) => !i.complete && i.loading !== 'lazy').length,
   };
 
   const controls = [...document.querySelectorAll('a[href],button,[role=button],[role=link],input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])')];
@@ -202,10 +230,17 @@ const COLLECT = ({ isMobile, deviceWidth }) => {
   }
 
   const fam = (q) => { const el = document.querySelector(q); return el ? getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim() : null; };
+  const faces = [...document.fonts].map((f) => ({ family: f.family.replace(/["']/g, ''), status: f.status }));
+  const declared = new Set(faces.map((f) => f.family));
+  const loadedFams = new Set(faces.filter((f) => f.status === 'loaded').map((f) => f.family));
   out.fonts = {
     body: fam('body'), h1: fam('h1'), h2: fam('h2'), button: fam('button'), nav: fam('nav a'),
-    loaded: [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))].slice(0, 12),
+    loaded: [...loadedFams].slice(0, 12),
+    // A face the page declared that could not be fetched or decoded.
+    failed: [...new Set(faces.filter((f) => f.status === 'error').map((f) => f.family))].slice(0, 8),
   };
+  // A role whose first family is one the page declared but never loaded is showing a fallback face.
+  out.fonts.fallback = ['body', 'h1', 'h2', 'button', 'nav'].filter((k) => out.fonts[k] && declared.has(out.fonts[k]) && !loadedFams.has(out.fonts[k])).map((k) => `${k} asks for ${out.fonts[k]}`);
 
   // Palette and contrast sampling (heuristic: ignores background images, gradients, and overlap).
   const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
@@ -343,6 +378,8 @@ async function auditViewport(browser, url, vp, dir, label) {
     result.loadTimeout = true;
   }
   await sleep(opts.wait);
+  // Fonts settle before anything is measured, or a fallback face is measured as the design.
+  await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))])).catch(() => {});
   const shot = async (name) => {
     const f = path.join(dir, `${label}-${name}.jpg`);
     try { await page.screenshot({ path: f, type: 'jpeg', quality: 72 }); result.shots.push(f); } catch (e) { result.shotError = String(e.message || e).split('\n')[0]; }
@@ -513,6 +550,10 @@ function summarize(r) {
     flag(v.unnamedControls?.length, `controls without accessible name: ${v.unnamedControls.slice(0, 5).join(', ')}`);
     flag(v.images?.missingAlt?.length, `images missing alt: ${v.images.missingAlt.length}`);
     flag(v.images?.lazyAboveFold, `lazy-loaded images above the fold: ${v.images.lazyAboveFold}`);
+    flag(v.images?.broken?.length, `broken images (loaded, nothing decoded): ${v.images.broken.slice(0, 4).join(', ')}`);
+    flag(v.images?.pending, `images still loading after the settle time: ${v.images.pending}`);
+    flag(v.fonts?.failed?.length, `font faces that failed to load: ${v.fonts.failed.join(', ')}`);
+    flag(v.fonts?.fallback?.length, `showing a fallback face: ${v.fonts.fallback.join('; ')}`);
     flag(v.smallTargets?.count, `targets < 24px (WCAG 2.5.8 candidates): ${v.smallTargets?.count} e.g. ${(v.smallTargets?.samples || []).slice(0, 3).join(', ')}`);
     flag(v.contrast?.belowAA, `text below AA contrast (heuristic): ${v.contrast?.belowAA}/${v.contrast?.checked} e.g. ${(v.contrast?.samples || []).slice(0, 2).join('; ')}`);
     flag(v.zoomBlocked, 'viewport meta blocks zoom');

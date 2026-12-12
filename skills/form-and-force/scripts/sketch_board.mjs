@@ -3,7 +3,10 @@
 // Put rendered key frames side by side so a direction is chosen by looking.
 // Shoots each sketch (a local HTML file or a URL) at a wide and a narrow
 // viewport, adds a blurred greyscale thumbnail of each (the squint test), and
-// measures whether the frames really differ in structure or only in content.
+// measures whether the frames really differ in structure or only in content:
+// by pixels (the layout grid of the first screen) and by structure (each frame's
+// design signature: opening kind, media placement, alignment, lead medium,
+// section order; see design_facts.mjs). uniqueness.mjs reads board.json.
 //
 // Usage:
 //   node sketch_board.mjs <a.html> <b.html> [c.html ...] [options]
@@ -22,7 +25,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, stamp, toUrl } from './browser.mjs';
-import { DOM_FACTS, PIXEL_FACTS, TEXT_COLLISIONS, describeDesign } from './design_facts.mjs';
+import { DOM_FACTS, PIXEL_FACTS, TEXT_COLLISIONS, compareSignatures, describeDesign, describeSignature } from './design_facts.mjs';
 
 const args = process.argv.slice(2);
 const opts = { targets: [], out: null, viewports: '1440x900,390x844', labels: null, wait: 900, scroll: false, json: false };
@@ -97,7 +100,7 @@ if (measured.length) {
   const helper = await browser.newPage({ viewport: { width: 400, height: 300 } });
   const pixels = await helper.evaluate(PIXEL_FACTS, measured.map((f) => dataUri(f.shots[wideKey][0])));
   await helper.close();
-  measured.forEach((f, i) => { f.grid = pixels[i].grid; const fold = { ...pixels[i] }; delete fold.grid; f.fold = fold; f.read = describeDesign(f.dom, fold, null); });
+  measured.forEach((f, i) => { f.grid = pixels[i].grid; const fold = { ...pixels[i] }; delete fold.grid; f.fold = fold; f.read = describeDesign(f.dom, fold, null); f.signature = f.read.signature; });
 }
 const pairs = [];
 for (let i = 0; i < measured.length; i++) for (let j = i + 1; j < measured.length; j++) {
@@ -106,8 +109,12 @@ for (let i = 0; i < measured.length; i++) for (let j = i + 1; j < measured.lengt
   const sameFaces = a.dom.type.families[0] && a.dom.type.families[0].split(' ')[0] === (b.dom.type.families[0] || '').split(' ')[0];
   const sameGround = a.fold.ground === b.fold.ground;
   const scaleGap = Math.abs((a.dom.type.foldScaleRatio || 0) - (b.dom.type.foldScaleRatio || 0));
+  const structure = compareSignatures(a.signature, b.signature);
   pairs.push({ pair: `${a.label}/${b.label}`, layoutSimilarity: similarity, sameLeadFace: !!sameFaces, sameGround, scaleGap: Number(scaleGap.toFixed(1)),
-    tooClose: similarity >= 0.8 && scaleGap < 2 });
+    structureSimilarity: structure ? structure.similarity : null, shared: structure ? structure.shared : [], differs: structure ? structure.differs : [],
+    tooClose: similarity >= 0.8 && scaleGap < 2,
+    // Different pixels, the same organisation: the same opening kind, media placement and alignment in new clothes.
+    sameStructure: !!structure && structure.similarity >= 0.8 });
 }
 
 const column = (f) => {
@@ -133,7 +140,9 @@ const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS}
 const board = await renderHtml(browser, html, path.join(dir, 'board.jpg'), { quality: 76 });
 await browser.close();
 
-const report = { board, dir, frames: frames.map((f) => ({ label: f.label, source: f.source, shots: f.shots, errors: f.errors, collisions: f.collisions, facts: f.dom ? { type: f.dom.type, layering: f.dom.layering, media: f.dom.media, firstScreen: f.fold } : null, questions: f.read ? f.read.questions : [] })), pairs };
+// The facts kept are the ones the signature is computed from, so uniqueness.mjs can recompute it rather than trust it.
+const keep = (d, fold) => ({ viewport: d.viewport, type: d.type, structure: d.structure, hero: d.hero, repetition: d.repetition, surfaces: d.surfaces, layering: d.layering, media: d.media, motion: d.motion, firstScreen: fold });
+const report = { board, dir, frames: frames.map((f) => ({ label: f.label, source: f.source, shots: f.shots, errors: f.errors, collisions: f.collisions, facts: f.dom ? keep(f.dom, f.fold) : null, signature: f.signature || null, questions: f.read ? f.read.questions : [] })), pairs };
 fs.writeFileSync(path.join(dir, 'board.json'), JSON.stringify(report, null, 2));
 
 if (opts.json) console.log(JSON.stringify(report, null, 2));
@@ -142,12 +151,17 @@ else {
   for (const f of frames) {
     console.log(`\n${f.label}  ${f.source}`);
     if (f.read) for (const line of f.read.lines.filter((x) => /^(type|scale|alignment|layering|media|first screen)/.test(x))) console.log('   ' + line);
+    if (f.signature) console.log('   ' + describeSignature(f.signature));
     for (const [width, hits] of Object.entries(f.collisions)) console.log(`  ? text sits on text at ${width}: ${hits[0]}${hits.length > 1 ? ` (+${hits.length - 1} more)` : ''}. Composed, or a collision?`);
     for (const e of f.errors.slice(0, 2)) console.log('  ! ' + e);
   }
   if (pairs.length) {
     console.log('\nDo the frames differ in structure?');
-    for (const p of pairs) console.log(`   ${p.pair}: layout similarity ${p.layoutSimilarity}${p.sameGround ? ' · same ground' : ''}${p.sameLeadFace ? ' · same lead typeface' : ''} · scale gap ${p.scaleGap}×${p.tooClose ? '   <- the same composition with different content: resketch one of them' : ''}`);
+    for (const p of pairs) {
+      console.log(`   ${p.pair}: layout similarity ${p.layoutSimilarity}${p.sameGround ? ' · same ground' : ''}${p.sameLeadFace ? ' · same lead typeface' : ''} · scale gap ${p.scaleGap}× · structure ${p.structureSimilarity ?? '?'}${p.tooClose ? '   <- the same composition with different content: resketch one of them' : p.sameStructure ? '   <- the same organisation in new clothes: resketch one of them' : ''}`);
+      if (p.sameStructure || p.tooClose) { if (p.shared.length) console.log(`      shared: ${p.shared.slice(0, 4).join('; ')}`); }
+      else if (p.differs.length) console.log(`      differ in: ${p.differs.slice(0, 4).join('; ')}`);
+    }
   }
   console.log('\nBefore choosing, answer for each frame from the image alone: what is the one thing it does that the others do not?');
 }

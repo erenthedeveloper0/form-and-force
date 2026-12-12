@@ -60,6 +60,17 @@ Build the **truth inventory** at the same time: which proof really exists (named
 
 List the **material in hand** as well: photography, product interface, data, objects or models, film. This list is passed to the dealer as `--has`. Most projects have less than the first idea assumes, and an idea that depends on assets nobody has is not a direction.
 
+**The subject model.** Write all of it into `subject` in `.ff/direction.json` (`direction_check.mjs template` prints the shape), so it can be checked rather than remembered:
+
+| Field | Holds |
+|---|---|
+| `facts` | Each with an id (`F1`…), its kind (`mechanism`, `measures`, `artefacts`, `vernacular`, `material`, `ritual`, `shape`, `equity`, `tension`, `unsaid`: the rows above), the text, its source, and its **status**: `fact` (seen in a source), `assumption` (believed, not confirmed) or `unknown` (a question the work depends on) |
+| `truth` | Each proof, whether it exists, and the labelled slot that replaces it if not |
+| `material` | The material in hand: `photo`, `ui`, `data`, `object`, `video` |
+| `audience`, `primaryAction`, `differentiator` | Who comes and what they know; the one thing they should be able to do; the id of the fact that sets this subject apart |
+
+Keep the three statuses apart. A device may rest on a fact. It may not rest on an assumption without saying so, and never on an unknown: an unknown is a question for the user, or a reason to choose a device that does not need the answer.
+
 ## 3. Set the register
 
 The register says how far this project should go. It decides what counts as bold, and it is how the jury later tells restraint from timidity.
@@ -96,9 +107,10 @@ node "${CLAUDE_SKILL_DIR}/scripts/deal.mjs" hand --register <register> --has <ph
 Each frame in the hand holds:
 - a **lens**: a question that forces a position out of the subject, from one of eight families (truth, inversion, transposition, scale and time, viewpoint, material, constraint, system);
 - a **structure**: a compositional principle for the key frame, from one of six families (axis, mass, field, sequence, layer, edge);
+- a **narrative**: how the whole page unfolds after its first screen, from one of six families (order, argument, immersion, index, object, contrast). The structure decides the key frame; the narrative decides what the second to the last screens are organised as, so the device cannot stop at the hero. Each card says what to decide, what the scroll does, and the trap;
 - a **lead medium**: what carries the frame, limited to material the project has or that can be made in code.
 
-Frames in one hand never share a lens family or a structure family, so the sketches differ in structure by construction. The dealer remembers recent hands and commitments in `~/.form-and-force/history.json` and steers away from them, and it prints what your recent projects committed to (typefaces, palettes, structures). Treat those as taken unless this client owns them. That file is how consecutive projects stop resembling each other.
+Frames in one hand never share a lens family, a structure family or a narrative family, so the sketches differ in structure by construction. The dealer remembers recent hands and commitments in `~/.form-and-force/history.json` and steers away from them, and it prints what your recent projects committed to (typefaces, palettes, structures). Treat those as taken unless this client owns them. That file is how consecutive projects stop resembling each other.
 
 Rules for playing a hand:
 
@@ -110,7 +122,7 @@ Rules for playing a hand:
    - *Behaviour*: it behaves by the artefact's rules, including what those rules forbid.
 
    Stop at structure or behaviour. A skin is decoration with a story attached.
-4. **A card that truly cannot apply may be swapped once per frame**, with the reason: `deal.mjs swap --frame <n> --part lens|structure|medium --reason "..."`. "It is hard" is not a reason. "The project has no measurable quantity" is.
+4. **A card that truly cannot apply may be swapped once per frame**, with the reason: `deal.mjs swap --frame <n> --part lens|structure|narrative|medium --reason "..."`. "It is hard" is not a reason. "The project has no measurable quantity" is.
 5. **The structure and the medium are obligations for the sketch.** They are not suggestions. If the lens answer and the structure fight, that friction is where unfamiliar compositions come from. Resolve it; do not drop a card.
 
 To read the full deck: `deal.mjs deck`. Do not browse it to pick favourites. That defeats the purpose.
@@ -143,6 +155,14 @@ Four quick tests. A device that fails two is not worth a sketch; answer the lens
 
 Truth still applies: a device may not depend on proof, people or numbers that do not exist.
 
+**Then run the check.** Write each frame into `frames` in the direction file: its cards, position and device, the fact ids it cites, the first-order answer it climbed past, the thumbnail and extension answers, what it forbids, its focal point, hierarchy, interaction and scroll, and its **declared structure** (`signature`: the kind of opening, where the picture sits, the lead medium, the alignment, and the order of section kinds). Write the twin's structure the same way.
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/direction_check.mjs" .ff/direction.json --scope <M|L|XL>
+```
+
+It fails a frame whose device cites no fact or only assumptions, reads as a mood, has a thumbnail answer that is a colour or a font, extends to fewer than four aspects, forbids nothing, or asks for a medium the project does not have. It fails a hand whose frames share a family, or whose declared structures are as close as one composition (0.75 or more), or a frame declared as close to the twin. It warns when a frame is organised like one of your recent projects. A FAIL names the frame and the reason; answer that lens again. A PASS means the frames are worth drawing, not that they are good: that is decided on the board.
+
 ## 8. Sketch key frames and choose by looking
 
 A key frame is the single screen that has to prove the device. It is usually the first screen. Sometimes it is the moment the product is first used, or an index.
@@ -161,7 +181,7 @@ A key frame is the single screen that has to prove the device. It is usually the
 node "${CLAUDE_SKILL_DIR}/scripts/sketch_board.mjs" .ff/frames/a.html .ff/frames/b.html .ff/frames/c.html
 ```
 
-This writes `board.jpg` (each frame at wide and narrow widths, plus a blurred thumbnail) and reports measured differences between frames. If two frames measure as the same composition, one of them did not obey its cards. Resketch it.
+This writes `board.jpg` (each frame at wide and narrow widths, plus a blurred thumbnail) and `board.json`, and reports measured differences between frames twice: by pixels (the layout of the first screen) and by structure (each frame's measured signature, compared field by field). If two frames measure as the same composition, or as the same organisation in new clothes, one of them did not obey its cards. Resketch it. `uniqueness.mjs .ff/board/board.json --mode <id>` adds whether a frame measures as the category's stock page.
 
 **View the board and choose by looking.** Answer from the image, before re-reading any rationale:
 
@@ -174,16 +194,20 @@ This writes `board.jpg` (each frame at wide and narrow widths, plus a blurred th
 
 Choose the frame that wins on what is seen. Do not choose the one that is easiest to justify, or the one that took longest. A hybrid is allowed only if it still states one device in one sentence. Two half-devices are worse than either.
 
-If no frame clears the register's floor, do not pick the least bad. Deal again, or return to §2: weak frames usually mean thin facts.
+If no frame clears the register's floor, do not pick the least bad. Reject them all, say so, and deal again, or return to §2: weak frames usually mean thin facts. The next deal avoids the cards of the last two hands.
 
 Show the board to the user when they are available and the scope is L or XL: a direction is a decision they may want to make. Recommend one, and say what each alternative would have given them. If they are not available, proceed with your choice and report it.
 
 ## 9. Commit
 
+Set `chosen` (the frame's label), `board` (the path to `board.json`) and `justified` in the direction file, and run `direction_check.mjs` once more: it now also checks that the chosen frame was boarded and that the reasons for any kept default are real sentences. `justified` maps an id to a reason: the id of a stock page the build may resemble (`centred-landing`, `split-landing`, `banner-grid`, `metric-dashboard`), or of a scan trigger (`stock-cta-pair`, `icon-card-grid`), with the fact that makes it right for this subject. `uniqueness.mjs` and `slop_scan.mjs --direction` read it. A reason is a fact, not "it converts".
+
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/deal.mjs" record --frame <n> --device "<the device in one line>" \
+node "${CLAUDE_SKILL_DIR}/scripts/deal.mjs" record --frame <n> --direction .ff/direction.json --device "<the device in one line>" \
      --type "<families>" --palette "<words or values>" --motion "<character>"
 ```
+
+`--direction` stores the chosen frame's declared structure and narrative in the history, so the next project's check and gate can see it. The history stays on this machine, holds no page content, and steers; it never bans a structure.
 
 Then write the direction brief ([assets/direction-brief.md](../assets/direction-brief.md)): register, position, device, the frame, what the device forbids, and the twin it must beat. Keep it to one screen of text. It is the reference every later decision is checked against, and it is what you hand to the jury last, not first.
 

@@ -59,15 +59,19 @@ FRAME A
     …
   Lead medium: The working thing
     …
+  Narrative: Objection  [argument]  the visitor's verb: question
+    …
 FRAME B
   Lens: Invert the convention  [inversion]
   Structure: Console  [field]
   Lead medium: Real data
+  Narrative: Before and after  [contrast]  the visitor's verb: compare
   …
 FRAME C
   Lens: Change the tone of voice  [viewpoint]
   Structure: Specimen  [mass]
   Lead medium: Drawn in code
+  Narrative: Specimen  [object]  the visitor's verb: try
   …
 ```
 
@@ -87,14 +91,16 @@ them side by side. Then it builds, clears ten hard gates, and judges what it bui
 
 An agent's design work is usually competent and predictable: a centred hero, three cards, a violet
 gradient, a fade-up on every section. Telling it to be original moves it to the most typical
-original thing. The [research](research/CREATIVE_METHOD.md) traces this to three causes, and Form &
-Force answers each with a mechanism instead of an instruction:
+original thing. The [research](research/CREATIVE_METHOD.md) traces this to three causes, and the
+[0.3 diagnosis](research/DESIGN_INTELLIGENCE.md) adds a fourth. Form & Force answers each with a
+mechanism instead of an instruction:
 
 | Cause | Mechanism |
 | --- | --- |
 | Asked to choose, a model chooses the most typical thing, including the most typical "original" one | The choices that decide distinctiveness are **dealt** by a script, at random, away from what recent projects used |
 | Directions described in prose sound different and render the same | A direction is **drawn** before it is chosen: rough frames, rendered side by side, chosen by looking |
 | Whoever wrote the rationale finds the result convincing | The work is **judged cold**, from screenshots, against the page anyone would have made |
+| Different directions converge on the same page, project after project | The built page's **structure is measured** and compared with the stock pages and with recent projects, as a warning the jury must answer |
 
 The skill has no look of its own. A public-service form, a trading dashboard and an immersive launch
 each get their own answer, and three projects made with it should not resemble one another.
@@ -107,18 +113,18 @@ carrying the force. A form is what a force leaves behind.
 ## How it works
 
 ```text
-read → register → twin → hand → sketches on a board → commit
+read → register → twin → hand → check → sketches on a board → commit
      → derive the language from the chosen frame → build
-     → floor (hard gates) → jury (rendered evidence) → ship | refine | rework | redirect
+     → floor (hard gates) → uniqueness → jury (scored, cold) → ship | refine | rework | redirect
 ```
 
-1. **Read** the repository and the subject: the stack, the real proof, the material in hand, fifteen or more concrete facts.
+1. **Read** the repository and the subject: the stack, the real proof, the material in hand, fifteen or more concrete facts, each marked as a fact, an assumption or an unknown.
 2. **Set the register** (Quiet, Composed, Expressive or Radical) and write down **the twin**: the page any competent agent would make.
-3. **Deal a hand**: a lens, a compositional structure and a lead medium for each key frame.
-4. **Sketch** each frame, put them on one board, and **choose by looking**.
+3. **Deal a hand**: a lens, a compositional structure, a lead medium and a narrative for each key frame, then **check** the written directions before anything is drawn.
+4. **Sketch** each frame, put them on one board, and **choose by looking**, or reject them all and deal again.
 5. **Derive** composition, type, colour, imagery and motion from the chosen frame, and **build** in the project's stack.
-6. **Clear the floor**: ten pass-or-fail gates for accessibility, function, responsiveness, performance and honesty.
-7. **Sit the jury** on the rendered page: a cold read, a test against the twin, ten dimensions marked with evidence, and a verdict that can send the work back to the idea.
+6. **Clear the floor**: ten pass-or-fail gates for accessibility, function, responsiveness, performance and honesty, then the **uniqueness gate**, which compares the built page's structure with the stock pages, the committed direction and recent projects.
+7. **Sit the jury** on the rendered page at five widths: a cold read, a test against the twin, eight dimensions marked out of 100 with evidence, and a verdict computed from the marks that can send the work back to the idea.
 
 The loop scales to the job: a one-line fix gets a short pass, a flagship site gets all of it. Every
 step and every word the method uses is explained in [How it works](docs/how-it-works.md).
@@ -127,13 +133,13 @@ step and every word the method uses is explained in [How it works](docs/how-it-w
 
 | Part | What it gives the agent | Read more |
 | --- | --- | --- |
-| Creative direction | A deck of 26 lenses and 17 structures dealt away from recent projects; directions written as *a fact, therefore a rule you could see in a screenshot* | [Guide](docs/guides/creative-direction.md) |
+| Creative direction | A deck of 26 lenses, 17 structures and 12 narratives dealt away from recent projects; directions written as *a fact, therefore a rule you could see in a screenshot*, and checked before they are drawn | [Guide](docs/guides/creative-direction.md) |
 | Visual exploration | Key frames sketched as standalone pages and compared wide, narrow and blurred, with a measure of whether they really differ | [Guide](docs/guides/visual-exploration.md) |
 | Design language | Composition, typography, colour, imagery, coded visuals and design-system tokens, derived from the chosen frame | [Guide](docs/guides/design-language.md) |
 | Motion | A gate that can say no, one character that generates every duration and curve, a designed reduced-motion version, and a filmstrip of the result | [Guide](docs/guides/motion.md) |
 | Component atlas | 180 components with their job, states, behaviour and tests, searched one at a time, never copied | [Reference](docs/reference/component-atlas.md) |
 | The floor | Ten hard gates: WCAG 2.2 AA, no overflow, visible focus, reduced motion, real controls, no fabricated proof, performance budgets | [Guide](docs/guides/quality.md) |
-| The jury | A cold read from the first screen, the twin test, ten dimensions with evidence, and four verdicts | [Guide](docs/guides/quality.md#the-jury) |
+| The jury | A cold read from the first screen, the twin test, eight dimensions out of 100 with evidence, and four verdicts computed from the marks | [Guide](docs/guides/quality.md#the-jury) |
 
 Every decision cites a fact about the subject. Nothing is invented: missing testimonials, logos and
 numbers become labelled slots. The agent works in your stack and keeps your uncommitted work, and its
@@ -143,19 +149,23 @@ report says what ran, what passed and what was not verified.
 
 ## Tools
 
-Eight command-line tools ship inside the skill. They are free, offline and need nothing beyond Node;
+Twelve command-line tools ship inside the skill. They are free, offline and need nothing beyond Node;
 the four rendered tools also use a local Playwright.
 
 | Tool | Stage | Browser | What it does |
 | --- | --- | --- | --- |
+| `route` | Size | No | Prints the references and sections a task should read, from the task's mode and scope |
 | `inspect_repo` | Read | No | Inventories the stack, tokens, routes, motion code and uncommitted work, without opening secret files |
-| `slop_scan` | Read, floor | No | Finds failures and default patterns in source and templates, and states what it did not read |
-| `deal` | Direct | No | Deals lenses, structures and media, and remembers what recent projects committed to |
+| `slop_scan` | Read, floor | No | Finds failures and default patterns in source and templates, in context, and states what it did not read |
+| `deal` | Direct | No | Deals lenses, structures, media and narratives, and remembers what recent projects committed to |
+| `direction_check` | Direct | No | Checks written directions before they are sketched: facts, distinct cards, a device you could see, history echoes |
 | `motion_tokens` | Derive | No | Generates durations, curves, a spring, travel and stagger from one motion character |
 | `sketch_board` | Direct | Yes | Renders sketches side by side, wide, narrow and blurred, and measures whether they differ |
-| `audit_page` | Floor, jury | Yes | First screen, flatplan, design facts, keyboard walk, reduced motion, overflow, LCP and CLS |
+| `audit_page` | Floor, jury | Yes | First screen, flatplan, design facts and structure, keyboard walk, reduced motion, overflow by element, broken images and fonts, LCP and CLS |
+| `uniqueness` | Floor | No | Compares a page's or a board's structure with the stock pages, the committed direction and recent projects |
 | `motion_strip` | Jury | Yes | A moment in slow motion as a filmstrip, interrupted and reversed, with what really animated |
 | `contact_sheet` | Jury | Yes | Any folder of screenshots as one labelled sheet |
+| `jury_score` | Jury | No | Checks the jury's marks against the evidence and computes the verdict from them |
 
 Every tool prints its usage with `--help`. Arguments, outputs and exit codes are in the
 [tools reference](docs/reference/tools.md).
@@ -229,7 +239,7 @@ What is missing is evidence that the method improves outcomes.
 - **18 references** covering direction, composition, typography, colour and imagery, creative
   coding, motion, experience flow, components, accessibility, responsive design, performance and
   security, and **5 templates** the agent fills in.
-- **Eight tools** with one command-line contract, four of them working in a real browser.
+- **Twelve tools** with one command-line contract, four of them working in a real browser.
 - **A distribution** that installs as a Claude Code plugin from GitHub or a clone, and builds a
   standalone ZIP that is byte-for-byte reproducible.
 
@@ -312,7 +322,7 @@ verification, from free tests to human judgement.
 skills/form-and-force/   the skill: everything that ships to users
   SKILL.md               the operating manual
   references/            18 references: method, craft, motion, components, engineering
-  scripts/               8 tools, 2 shared modules and the deck
+  scripts/               12 tools, 3 shared modules, the deck and the reading routes
   assets/                5 templates the agent fills in
 .claude-plugin/          plugin manifest, one-plugin marketplace, listing icon
 docs/                    the documentation, readable here and built into the site

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "The creative deck that deal.mjs deals from. Lenses are questions that force a position out of the subject. Archetypes are structural principles for a key frame. Neither describes a look: every answer must come from a fact of the project. Edit with care: ids are stored in people's history files.",
+  "about": "The creative deck that deal.mjs deals from. Lenses are questions that force a position out of the subject. Archetypes are structural principles for a key frame. Narratives are structural principles for the whole page: how it unfolds after the first screen. Neither describes a look: every answer must come from a fact of the project. Edit with care: ids are stored in people's history files.",
   "registers": [
     {
       "id": "quiet",
@@ -474,6 +474,198 @@
       "principle": "The composition is larger than the viewport and says so. Elements enter and leave across the edges, and what is cut off implies the rest.",
       "decide": "Which edges are crossed and by what, what is never cut (anything a visitor must read), and how the cut changes with width.",
       "risk": "Careless clipping. Each cut is chosen, and nothing essential is lost at any width."
+    }
+  ],
+  "narrativeFamilies": {
+    "order": "The page follows the subject's own sequence: a process or a passage of time, in its real order and proportion.",
+    "argument": "The page makes a case: a claim, its evidence and the visitor's doubts, in the order that persuades.",
+    "immersion": "The page is a place the visitor enters, or a thing disclosed by degrees under the visitor's control.",
+    "index": "The page is something the visitor uses to find: everything present, ordered by a real dimension.",
+    "object": "One thing carries the page: examined from many sides, or running live as its own demonstration.",
+    "contrast": "The page is organised around a difference: a change of state, or a change of distance to the subject."
+  },
+  "narratives": [
+    {
+      "id": "procedure",
+      "family": "order",
+      "name": "Procedure",
+      "registers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "principle": "Each section is one step of the subject's real process, in order and at its real proportion, and the visitor can always see where they are in the sequence.",
+      "decide": "What the steps are, which step is longest, and where the visitor may leave the sequence.",
+      "risk": "A numbered features list. The steps have to be the subject's own sequence, sized by how long they really take.",
+      "scroll": "Scrolling advances through the steps; position in the sequence is always visible.",
+      "verb": "advance"
+    },
+    {
+      "id": "chronicle",
+      "family": "order",
+      "name": "Chronicle",
+      "registers": [
+        2,
+        3,
+        4
+      ],
+      "principle": "The page runs in time: a day, a season or the life of the object. Sections are moments, spaced by their real intervals.",
+      "decide": "The span, the unit of time, and what visibly changes from one moment to the next.",
+      "risk": "A company timeline of milestones. The time has to be the subject's own tempo, not the organisation's history.",
+      "scroll": "Scrolling is the passage of time; intervals are felt in the spacing.",
+      "verb": "follow"
+    },
+    {
+      "id": "claim-evidence",
+      "family": "argument",
+      "name": "Claim and evidence",
+      "registers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "principle": "One claim is stated once and then proved. Each section is a piece of evidence, from the strongest to the most specific.",
+      "decide": "The claim in one sentence, the order of proof, and what is shown rather than asserted.",
+      "risk": "Feature cards with adjectives. Evidence is a measurement, a document, a demonstration or a named source.",
+      "scroll": "Scrolling accumulates proof; nothing repeats the claim.",
+      "verb": "verify"
+    },
+    {
+      "id": "objection",
+      "family": "argument",
+      "name": "Objection",
+      "registers": [
+        1,
+        2,
+        3
+      ],
+      "principle": "The page answers the visitor's real doubts in the order they arise. Each section names the doubt before it answers it.",
+      "decide": "The doubts, worded from the visitor's side, their order, and which one the page is built around.",
+      "risk": "An FAQ at the bottom. Here the objections organise the whole page.",
+      "scroll": "Scrolling moves from the first doubt to the last; each answer is complete before the next doubt.",
+      "verb": "question"
+    },
+    {
+      "id": "one-world",
+      "family": "immersion",
+      "name": "One world",
+      "registers": [
+        3,
+        4
+      ],
+      "principle": "The visitor enters one place with its own rules. Sections are rooms or regions of it, and a conventional way out is always present.",
+      "decide": "The world's rules, how its regions are reached, and the exit that is never more than one action away.",
+      "risk": "A themed skin over a stock page. The world's rules have to change navigation and layout, not only decoration.",
+      "scroll": "Movement through the page is movement through the place.",
+      "verb": "explore"
+    },
+    {
+      "id": "reveal",
+      "family": "immersion",
+      "name": "Reveal",
+      "registers": [
+        2,
+        3,
+        4
+      ],
+      "principle": "The page withholds, then discloses: each section shows more of one thing until the whole is seen, under the visitor's control.",
+      "decide": "What is withheld, in how many steps, and how the visitor controls the pace.",
+      "risk": "Scroll-triggered fades. What is withheld has to be content, and the reveal has to be the visitor's to drive or skip.",
+      "scroll": "Scrolling or acting uncovers the subject a part at a time.",
+      "verb": "uncover"
+    },
+    {
+      "id": "catalogue",
+      "family": "index",
+      "name": "Catalogue",
+      "registers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "principle": "The page is an index the visitor uses. Everything is present at once, and sorting, filtering or searching is the main interaction.",
+      "decide": "The items, the sort order, the count, and the one way to narrow it that matters most.",
+      "risk": "A grid of identical cards. An index has an order, a count and a way to narrow it.",
+      "scroll": "Scrolling is browsing; the interaction is narrowing.",
+      "verb": "find"
+    },
+    {
+      "id": "atlas",
+      "family": "index",
+      "name": "Atlas",
+      "registers": [
+        2,
+        3,
+        4
+      ],
+      "principle": "Content is placed by a real dimension of the subject (location, size, time or category), so position on the page carries meaning.",
+      "decide": "The dimension, its scale, and what the visitor learns from where something sits.",
+      "risk": "A map as decoration. The placement has to carry information the visitor uses.",
+      "scroll": "Moving across the page moves along the dimension.",
+      "verb": "locate"
+    },
+    {
+      "id": "examination",
+      "family": "object",
+      "name": "Examination",
+      "registers": [
+        2,
+        3,
+        4
+      ],
+      "principle": "One thing is examined from many sides. Each section is a view, a cut, a scale or a detail of the same object, and each shows something the last did not.",
+      "decide": "The object, the views, their order, and what each view reveals.",
+      "risk": "The same product shot repeated. Every view has to add knowledge.",
+      "scroll": "Scrolling turns, cuts or approaches the object.",
+      "verb": "inspect"
+    },
+    {
+      "id": "specimen",
+      "family": "object",
+      "name": "Specimen",
+      "registers": [
+        1,
+        2,
+        3
+      ],
+      "principle": "The product or system presents itself by running: every section is a working instance with real or labelled sample data.",
+      "decide": "Which instances run, with what data, and what the visitor does with each.",
+      "risk": "A demo video or a screenshot. The specimen has to work in the page.",
+      "scroll": "Scrolling moves between working instances; each one responds to input.",
+      "verb": "try"
+    },
+    {
+      "id": "before-after",
+      "family": "contrast",
+      "name": "Before and after",
+      "registers": [
+        1,
+        2,
+        3
+      ],
+      "principle": "The page is organised around a change. Each section sets the state before against the state after, at the same scale.",
+      "decide": "What changes, the unit of comparison, and how the pair is aligned so the difference is the figure.",
+      "risk": "One comparison slider in a hero. The pairing has to govern every section.",
+      "scroll": "Scrolling moves through pairs; the difference stays in the same place.",
+      "verb": "compare"
+    },
+    {
+      "id": "scale-shift",
+      "family": "contrast",
+      "name": "Scale shift",
+      "registers": [
+        2,
+        3,
+        4
+      ],
+      "principle": "Each section changes the distance to the subject: from the whole to a part, or from a part to the system it belongs to.",
+      "decide": "The levels of scale, their order, and what becomes knowable at each.",
+      "risk": "A zoom animation. The change of distance has to change what is known.",
+      "scroll": "Scrolling changes the distance to the subject.",
+      "verb": "zoom"
     }
   ],
   "media": [

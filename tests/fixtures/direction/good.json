@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "about": "Fixture: a direction file that passes direction_check.mjs at scope L. The subject is invented (a berth-planning tool for a small harbour). Used by tests/test_design_intelligence.py, which derives each failing case from this file.",
+  "project": "Fixture berth planner",
+  "scope": "L",
+  "mode": "saas-marketing",
+  "register": "composed",
+  "subject": {
+    "audience": "Harbour masters at small ports who plan berths on a whiteboard today",
+    "primaryAction": "Load this week's arrivals and see the berth plan they produce",
+    "differentiator": "F3",
+    "facts": [
+      { "id": "F1", "kind": "mechanism", "text": "A berth is assigned from the vessel's length, draught and arrival tide", "source": "the product's planning screen", "status": "fact" },
+      { "id": "F2", "kind": "measures", "text": "The harbour has six berths between 90 and 240 metres long", "source": "the client's harbour plan", "status": "fact" },
+      { "id": "F3", "kind": "measures", "text": "A plan for a week of arrivals is computed in under two seconds", "source": "the product's own benchmark log", "status": "fact" },
+      { "id": "F4", "kind": "artefacts", "text": "Harbour masters plan on a magnetic whiteboard drawn to scale", "source": "three interviews in the brief", "status": "fact" },
+      { "id": "F5", "kind": "artefacts", "text": "Every vessel arrives with a pre-arrival notice listing length and draught", "source": "the brief", "status": "fact" },
+      { "id": "F6", "kind": "vernacular", "text": "The trade calls an unplanned arrival a walk-in and a clash a double-booking", "source": "interview notes", "status": "fact" },
+      { "id": "F7", "kind": "vernacular", "text": "Times are written in twenty-four hour local time with the tide height beside them", "source": "the client's arrival log", "status": "fact" },
+      { "id": "F8", "kind": "ritual", "text": "Every morning at six the plan is read aloud on the harbour radio channel", "source": "interview notes", "status": "fact" },
+      { "id": "F9", "kind": "ritual", "text": "A clash is resolved by moving the smaller vessel to the outer berth", "source": "interview notes", "status": "fact" },
+      { "id": "F10", "kind": "shape", "text": "The content is a plan in two dimensions: berth length against time", "source": "the product's planning screen", "status": "fact" },
+      { "id": "F11", "kind": "shape", "text": "A week holds between forty and seventy arrivals at this harbour", "source": "the client's arrival log", "status": "fact" },
+      { "id": "F12", "kind": "tension", "text": "Planning is done days ahead and tides change the plan within hours", "source": "the brief", "status": "fact" },
+      { "id": "F13", "kind": "tension", "text": "The tool must be exact and the harbour masters distrust screens", "source": "interview notes", "status": "fact" },
+      { "id": "F14", "kind": "unsaid", "text": "Competitors never show the plan itself, only charts about it", "source": "three competitor sites read for the brief", "status": "fact" },
+      { "id": "F15", "kind": "equity", "text": "The client's harbour uses yellow mooring bollards painted with berth numbers", "source": "photographs in the brief", "status": "fact" },
+      { "id": "F16", "kind": "material", "text": "Pre-arrival notices are faxed by some agents", "source": "one interview", "status": "assumption" },
+      { "id": "F17", "kind": "equity", "text": "Whether the harbour authority allows its name on the site", "source": "", "status": "unknown" }
+    ],
+    "truth": [
+      { "proof": "Customer quotes", "exists": false, "slot": "a labelled slot for a harbour master's quote, pending permission" },
+      { "proof": "The real planning interface", "exists": true, "slot": "" },
+      { "proof": "A week of real arrivals", "exists": true, "slot": "" }
+    ],
+    "material": ["ui", "data"]
+  },
+  "twin": {
+    "lines": [
+      "Structure: centred hero with two buttons, a logo strip, three feature cards, a testimonial, pricing, a final call to action",
+      "Type: one geometric sans at three sizes",
+      "Palette: white with a blue accent",
+      "Imagery: a tilted dashboard screenshot under the headline",
+      "Motion: fade-up on every section"
+    ],
+    "signature": { "hero": "centred-stack", "heroMedia": "below", "lead": "type", "alignment": "centred", "sequence": ["hero", "logos", "card-row", "quote", "pricing", "cta"] }
+  },
+  "frames": [
+    {
+      "label": "A",
+      "lens": "figure-ground",
+      "structure": "texture",
+      "narrative": "before-after",
+      "medium": "data",
+      "position": "The plan is the product; a chart about the plan is a competitor's evasion.",
+      "device": "A week holds forty to seventy arrivals in six berths (F2, F11), therefore the first screen is the whole week's plan drawn to scale, every vessel a bar of its true length.",
+      "facts": ["F2", "F11", "F14"],
+      "firstOrder": "A whiteboard texture behind a headline",
+      "thumbnail": "a dense field of horizontal bars filling the frame, no headline above it",
+      "focal": "the one double-booking, outlined",
+      "hierarchy": ["the week's plan", "the clash", "the action to load arrivals"],
+      "interaction": "drag a walk-in onto a berth and see the plan re-solve",
+      "scroll": "each screen moves one day forward through the same plan",
+      "signature": { "hero": "artefact", "heroMedia": "behind", "lead": "drawing", "alignment": "multi-axis", "sequence": ["hero", "index", "media", "form"] },
+      "extends": { "grid": "the grid is berth length against hours", "type": "labels are set at the size of the bars they name", "motion": "only the plan moves, when it re-solves", "interaction": "every control acts on the plan", "copy": "every sentence names a berth or a tide" },
+      "forbids": ["feature cards", "charts that summarise the plan instead of showing it"],
+      "sketch": ".ff/frames/a.html"
+    },
+    {
+      "label": "B",
+      "lens": "one-light",
+      "structure": "strata",
+      "narrative": "reveal",
+      "medium": "drawing",
+      "position": "A harbour is planned around the tide, not the calendar.",
+      "device": "Tides change the plan within hours (F12), therefore the page is layered by tide height, and the visitor's scroll raises the water over the berths.",
+      "facts": ["F12", "F7"],
+      "firstOrder": "A wave illustration",
+      "thumbnail": "horizontal bands of different depths, one line of words at the waterline",
+      "focal": "the waterline",
+      "hierarchy": ["the tide height", "the berths it closes", "the plan that follows"],
+      "interaction": "scrub the tide and watch berths close",
+      "scroll": "the water rises screen by screen",
+      "signature": { "hero": "offset", "heroMedia": "none", "lead": "drawing", "alignment": "single-axis", "sequence": ["hero", "media", "text", "media", "form"] },
+      "extends": { "grid": "bands by tide height", "colour": "depth is the only colour change", "motion": "the water level is the only motion", "navigation": "sections are named by tide height" },
+      "forbids": ["photographs of boats", "a centred headline"],
+      "sketch": ".ff/frames/b.html"
+    },
+    {
+      "label": "C",
+      "lens": "one-of-each",
+      "structure": "specimen",
+      "narrative": "atlas",
+      "medium": "interface",
+      "position": "Every vessel is a different problem, and the tool treats each one separately.",
+      "device": "Every vessel arrives with a notice of its length and draught (F5), therefore the page is an index of real notices, each one opening into the plan it produced.",
+      "facts": ["F5", "F1"],
+      "firstOrder": "A grid of ship icons",
+      "thumbnail": "a tall list of notices in a single column, one open",
+      "focal": "the open notice",
+      "hierarchy": ["the notice", "the berth it was given", "why"],
+      "interaction": "open a notice and see its berth",
+      "scroll": "the list scrolls; the open notice stays",
+      "signature": { "hero": "index", "heroMedia": "none", "lead": "interface", "alignment": "single-axis", "sequence": ["hero", "index", "split", "text", "form"] },
+      "extends": { "grid": "one column of notices and one of the plan", "type": "set as the notices are set", "interaction": "open, compare, assign", "copy": "the notices' own fields" },
+      "forbids": ["a hero image", "a logo strip"],
+      "sketch": ".ff/frames/c.html"
+    }
+  ],
+  "chosen": null,
+  "board": null,
+  "justified": {}
+}

@@ -36,6 +36,7 @@ Requirements: Python 3.11 or newer. Node 18 or newer is strongly recommended. No
 | `test_package_skill.py` | Packaging and archive verification: contents, reproducibility, unsafe paths, unwanted files, static imports |
 | `test_skill_scripts.py` | The static scan on the bundled fixture and on generated projects (links built by string concatenation, every template format, coverage and exit codes), the repository inventory, the eval scaffolds, and the command-line contract every tool keeps (`--help`, missing directories, unknown options) |
 | `test_creative_method.py` | The method's mechanisms, below |
+| `test_design_intelligence.py` | The 0.3 mechanisms, below: reading routes, narratives, the direction check, the structural signature, the uniqueness gate, the jury's computed verdict, the contextual scan rules |
 | `test_library.py` | The component atlas's entry format, index and cross-references; every reference's Contents against its sections |
 | `test_brand.py` | Interface colour contrast from `tokens.json`; that the colour guide states every value; that every rendered brand file matches its recorded hash; that the SVGs are current and self-contained; that the skill carries no brand colours or typefaces |
 | `test_site.py` | The Markdown renderer, and a full site build with its link checks |
@@ -52,6 +53,16 @@ Requirements: Python 3.11 or newer. Node 18 or newer is strongly recommended. No
 - **The motion tokens** stay inside the bands printed in the skill for all sixteen characters and at the extremes; bound characters never overshoot; no two characters are identical; every token a recipe uses is one the generator emits.
 - **The design-facts thresholds**, replayed on facts recorded from the fixture pages: the default page is questioned, the directed page is not, and every question reads as a question.
 - **The documents:** every `file §N` pointer resolves, every script named exists and is routed from `SKILL.md`, every question a tool can raise is explained in a reference, the retired method's files and terms do not return, and the jury stays separate from the floor.
+- **The rubric** is one table: the weights and ship minimums in `jury_score.mjs` match the table in `jury.md` §6, the jury brief and the report template.
+
+`test_design_intelligence.py` checks the mechanisms added in 0.3, each with a passing and a failing case:
+
+- **Routing:** `route.mjs check` passes on the repository and fails on a copy with an orphan reference or a section pointer that does not resolve; every route names real files; the knowledge map in `ARCHITECTURE.md` classifies every reference the way `routes.json` loads it.
+- **Narratives:** every card is complete, every register can be dealt a hand, a seed replays the same hand, a narrative can be swapped once with a reason, and `deal.mjs record --direction` records the direction file's cards.
+- **The direction check**, from a good direction file (`tests/fixtures/direction/good.json`) altered one fault at a time: a mood instead of a device, facts that are only assumptions, too few facts, two frames from one family or one structure, a frame that is the twin in a new skin, a missing medium, a thumbnail that describes only style, a short justification, a history echo (a warning, never a failure).
+- **The signature**, from recorded facts: each fixture page is named for its kind of opening and its nearest stock page; a page close to a stock page fails at the registers that must reach and only warns at Quiet; a justified closeness passes; a mismatch with the declared direction is reported; a signature edited by hand is ignored; `--remember` stores structure and no content; a missing report is BLOCKED.
+- **The jury's verdict:** a complete record ships; the builder as juror is refused; a cold self-review warns; each minimum and each disqualifier level forces its verdict; a lenient or a stricter verdict than the marks is refused; marks outside their word band, vague findings, missing widths and full-page captures are refused; a failed uniqueness gate needs a system finding; rounds are compared.
+- **The scan in context:** the stock call-to-action pair and the icon-card grid are raised on the default fixture and not on near misses; a justification moves an A finding aside and cannot excuse a C one.
 
 ### How the checks decide what is published
 
@@ -63,7 +74,7 @@ A check that cannot run is reported as **NOT RUN**, never as passed. Without Nod
 
 ## 2. Browser checks (free, optional)
 
-`tests/test_rendered_tools.py` opens a real browser on the pages in `tests/fixtures/pages/`: a deliberately default page, a directed one, one that collides at 390 px, and two motion pages (habitual and engineered). It runs the audit, the sketch board and the motion strip on them and checks which questions are raised, that evidence files are written, that failures are reported plainly, and that a missing Playwright is an instruction, not a crash.
+`tests/test_rendered_tools.py` opens a real browser on the pages in `tests/fixtures/pages/`: a deliberately default page, a directed one, one that collides at 390 px, two motion pages (habitual and engineered), five pages of different kinds for the structural signature (a split SaaS landing, an editorial page, a dashboard, a type-led portfolio and a product page led by the working thing), and a page with planted defects (a missing image, a missing font, a row too wide for its container and a shelf that scrolls on purpose). It runs the audit, the sketch board and the motion strip on them and checks which questions are raised, that each page's signature names it for what it is, that defects are reported by element and by pixel, that evidence files are written, that failures are reported plainly, and that a missing Playwright is an instruction, not a crash.
 
 The repository never installs Playwright. Point `FF_PLAYWRIGHT_DIR` at a directory that has it:
 

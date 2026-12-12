@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Fixture page: defects a renderer can see and a source scan cannot. A missing image, a face that
+     never loads, a row wider than a phone, and a sideways scroller that is clipped on purpose (which
+     must not be named). Invented content; used by tests/test_rendered_tools.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture page: rendered defects</title>
+<style>
+  @font-face { font-family: "Missing Display"; src: url("no-such-face.woff2") format("woff2"); font-display: swap; }
+  body { margin: 0; font: 17px/1.5 Georgia, serif; color: #1d1b18; background: #f3efe6; }
+  main { padding: 24px; }
+  h1 { font-family: "Missing Display", Georgia, serif; font-size: 44px; margin: 0 0 16px; }
+  .too-wide { width: 620px; height: 40px; background: #b9472b; }
+  .too-wide span { display: inline-block; width: 700px; }
+  .shelf { overflow-x: auto; white-space: nowrap; }
+  .shelf div { display: inline-block; width: 300px; height: 80px; margin-right: 12px; background: #d8cfbd; }
+  img { display: block; width: 200px; height: 120px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kiln log, week 31</h1>
+  <p>Three firings, one cracked plate, and a glaze that ran.</p>
+  <img src="no-such-photo.jpg" alt="The cracked plate" width="200" height="120">
+  <div class="too-wide"><span>A row of tiles laid wider than the phone.</span></div>
+  <div class="shelf" aria-label="Glaze tests"><div></div><div></div><div></div></div>
+</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Research ledger
 
-Working document behind the `form-and-force` skill. Every row records what was read or observed, how it was verified, and which skill file it shaped. Sections A to G were researched on 2026-10-22. Section H was added on 2026-11-10 with the 0.2.0 method.
+Working document behind the `form-and-force` skill. Every row records what was read or observed, how it was verified, and which skill file it shaped. Sections A to G were researched on 2026-10-22. Section H was added on 2026-11-10 with the 0.2.0 method, and section I on 2026-12-12 with the 0.3 design-intelligence layer.
 
 **Verification labels**
 - **Verified**: read directly from the primary source, or measured with `audit_page.mjs` on the live site.
@@ -18,6 +18,7 @@ Working document behind the `form-and-force` skill. Every row records what was r
 - F. Performance and quality
 - G. Measured corpus observations (own captures)
 - H. The creative method (0.2.0)
+- I. Design intelligence (0.3)
 
 ---
 
@@ -142,8 +143,20 @@ Sources behind the method that replaced the concept engine. How they were used, 
 | H7 | What separates motion that works from motion that feels designed? | [emilkowalski/skills](https://github.com/emilkowalski/skills): emil-design-eng, animate, review-animations, choreograph, find-animation-opportunities, apple-design, animation-vocabulary | source read | 2026-11-10 | A gate that asks frequency before purpose; interruption through transitions and springs; origin-aware surfaces; nothing from scale 0; asymmetric timing; casting and relating movers; a required list of what does not move. | Verified (source) | `motion-direction.md` §2, §5, §6, §10; `motion-craft.md`; the questions in `motion_strip.mjs` | Its values are one designer's house values. Here they are bands, and tokens are derived per project |
 | H8 | Do the design-facts measures separate decisions from defaults? | Own measurement of 19 reference sites and 11 templates | measured | 2026-11-10 to 11 | Five questions separate well; two are inverted; two were removed; the instrument is blind to a template with a photograph. | Verified (measured) | `jury.md` §8, `design_facts.mjs` | [INSTRUMENT_CALIBRATION.md](INSTRUMENT_CALIBRATION.md) |
 
+## I. Design intelligence (0.3)
+
+Sources and measurements behind the subject model, narrative cards, direction check, structural signature, uniqueness gate and scored jury. How they were used is in [DESIGN_INTELLIGENCE.md](DESIGN_INTELLIGENCE.md).
+
+| # | Question | Source | Type | Date | Finding | Status | Informs | Caveats |
+|---|---|---|---|---|---|---|---|---|
+| I1 | What does Taste enforce, and how, at its current commit? | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) `main` at `952435f6` (v2.5.1 and seven commits), MIT, © 2026 Leonxlnx | source read | 2026-12-12 | A house standard (a named bar, house rules) enforced by a finish gate run as a `Stop` hook, with rounds, reasoned waivers and detection of checker gaming; hero layouts, palettes and type dealt from libraries away from recent deals; widths 1440, 1024, 768, 390; a copy lint; a headline stress test. CI checks front matter, encoding and syntax; no behavioural tests of the checkers were found | Verified (source) | `jury_score.mjs` (rounds, computed verdict), `justified` (waivers), `checker-gaming`, `fragment-headline`, `stock-cta-pair`, the jury widths | Read once. Its "44-site test" (CHANGELOG 2.5.1) is self-reported and unverified. Mechanisms re-implemented; nothing copied. Supersedes H6 for current behaviour |
+| I2 | Does a structural signature tell the category's stock pages from directed ones? | Own measurement: seven fixture pages in `tests/fixtures/pages`, 1440 by 900, recorded in `tests/fixtures/facts` | measured | 2026-12-12 | Both stock fixtures match their stock page (100% and 89%); the five others match none at 40% or more; `stock-sequence` is raised on both stock fixtures and on none of the others | Verified (measured, fixtures only) | `design_facts.mjs` signature and templates, `uniqueness.mjs`, `jury.md` §5 and §8 | Circular: invented fixtures written by the classifier's author. Not run on the reference corpus |
+| I3 | What did 0.2.3 see on the twin with a picture? | Own measurement: the 0.2.3 tools (commit `99cf96d`) on `split-saas.html` | measured | 2026-12-12 | `moulds`, `no-feedback` and a false `text-collision` from text inside closed `<details>`; nothing that names the page as a template | Verified (measured) | The signature and `stock-sequence`; the `TEXT_COLLISIONS` fix | One fixture |
+| I4 | Can a numeric jury score be kept without the builder raising it? | Reasoned from H4 and from diagnosis 8 of [CREATIVE_METHOD.md](CREATIVE_METHOD.md) | reasoning | 2026-12-12 | Keep the number as an encoding of a band in words, refuse the builder as juror, require evidence per mark, compute the verdict, refuse marks that contradict measurements | Inferred | `jury.md` §3, §6, §10; `jury_score.mjs` | Not measured. A fresh context of the same model is not an independent judge |
+
 ## Open disputes recorded
 
 - **Gradient backgrounds.** Recommended in B6 (2025) and flagged in B5 (current). Resolution: neither "use" nor "avoid"; a gradient needs a material or brand reason (Stripe's ribbon is a brand asset).
 - **One-word accent in headlines.** Flagged in B5 as a tell, but used to good effect on Lando Norris (serif/sans word swap) and as a two-tone continuation on Stripe and Linear. Resolution: allowed when the accent encodes meaning (a brand voice, a sentence hierarchy), not as default flair.
+- **A numeric jury score.** Removed in 0.2.0 because a self-scored number drifts up (H4); restored in 0.3 on different terms (I4). Resolution: the number encodes a band in words, the builder cannot be the juror, and a script computes the verdict and refuses one more lenient than the marks.
 - **Award-score thresholds.** Third-party claims of "8.0 for SOTD" conflict with the official page, which sets no fixed cutoff. Resolution: use the official text.

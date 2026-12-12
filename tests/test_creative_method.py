@@ -328,6 +328,18 @@ class Documents(unittest.TestCase):
                         for n in range(int(a), int(b or a) + 1):
                             checked += 1
                             self.assertIn(n, sections[m.group(1)], f"{name}:{i} points at {m.group(1)} §{n}, which does not exist")
+        # The reading routes point at sections too: SKILL.md hands its routing table to routes.json.
+        routes = json.loads((SCRIPTS / "routes.json").read_text(encoding="utf-8"))
+        entries = [*routes["always"], *(r for need in routes["needs"].values() for r in need["refs"]),
+                   *(r for mode in routes["modes"] for r in mode["add"])]
+        for entry in entries:
+            for a, b in re.findall(r"§\s?(\d+)(?:[–-](\d+))?", entry.get("sections", "")):
+                for n in range(int(a), int(b or a) + 1):
+                    checked += 1
+                    self.assertIn(n, sections[Path(entry["ref"]).stem], f"routes.json points at {entry['ref']} §{n}, which does not exist")
+        for mode in routes["modes"]:
+            checked += 1
+            self.assertIn(mode["section"], sections["project-modes"], f"routes.json mode {mode['id']}")
         self.assertGreater(checked, 50)
 
     def test_every_script_named_in_the_skill_exists_and_every_tool_is_routed(self):
@@ -357,17 +369,39 @@ class Documents(unittest.TestCase):
 
     def test_jury_is_separate_from_the_floor_and_can_reject_the_idea(self):
         jury, floor = self.md["references/jury.md"], self.md["references/floor.md"]
+        brief, report = self.md["assets/jury-brief.md"], self.md["assets/report-template.md"]
         for verdict in ("Ship", "Refine", "Rework", "Redirect"):
             self.assertIn(f"**{verdict}**", jury)
-            self.assertIn(verdict, self.md["assets/jury-brief.md"])
-        for dim in ("Identity", "Concept", "Composition", "Typography", "Coherence", "Interaction", "Motion", "Craft",
-                    "Usability", "Technical"):
-            self.assertIn(dim, jury)
-            self.assertIn(dim, self.md["assets/jury-brief.md"])
-            self.assertIn(dim, self.md["assets/report-template.md"])
+            self.assertIn(verdict, brief)
         self.assertEqual(len(re.findall(r"^\| G\d+ \|", floor, re.M)), 10, "ten hard gates")
-        self.assertIsNone(re.search(r"\b\d{1,3}\s?(/|out of)\s?(10|100)\b", jury), "the jury marks in words, never a numeric score")
         self.assertIn("This skill's own attractor", floor)
+        # A number encodes a band named in words; the script, not the builder, derives the verdict.
+        self.assertIn("The words are the judgement", jury)
+        self.assertIn("**`builder` is refused.**", jury)
+
+    def test_the_rubric_is_one_table_in_the_tool_and_the_documents(self):
+        out = node("jury_score.mjs", "rubric", "--json")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        rubric = json.loads(out.stdout)
+        self.assertEqual(sum(d["weight"] for d in rubric["rubric"]), 100)
+        self.assertEqual(rubric["passTotal"], 86)
+        self.assertEqual({d["id"]: d["min"] for d in rubric["rubric"] if d["min"] is not None},
+                         {"originality": 16, "specificity": 12, "art-direction": 11, "composition": 11})
+        self.assertEqual(len(rubric["disqualifiers"]), 13)
+        jury, brief = self.md["references/jury.md"], self.md["assets/jury-brief.md"]
+        table = jury.split("## 6. ", 1)[1].split("## 7. ", 1)[0]
+        for d in rubric["rubric"]:
+            first = d["name"].split(" and ")[0].split(",")[0]
+            row = next((line for line in table.split("\n") if line.startswith("| **") and first.lower() in line.split("|")[1].lower()), None)
+            self.assertIsNotNone(row, f"jury.md §6 has no row for {d['name']}")
+            cells = [c.strip() for c in row.strip("|").split("|")]
+            self.assertEqual(cells[1], str(d["weight"]), d["id"])
+            self.assertEqual(cells[2], "" if d["min"] is None else str(d["min"]), d["id"])
+            self.assertIn(f"| {d['weight']} |", next(line for line in brief.split("\n") if line.startswith("| ") and first.lower() in line.split("|")[1].lower()), d["id"])
+            self.assertIn(f"/{d['weight']}", self.md["assets/report-template.md"])
+        for d in rubric["disqualifiers"]:
+            self.assertIn(d["name"].split(" ")[-1].lower(), table.lower(), d["name"])
+        self.assertIn("**86 or more**", jury)
 
 
 if __name__ == "__main__":

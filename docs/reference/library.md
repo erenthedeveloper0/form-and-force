@@ -1,6 +1,6 @@
 # Reference library
 
-The skill's knowledge lives in eighteen references and five templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual; it routes each stage and each kind of task to the references it needs, so the agent never reads the library whole. This page maps the library for people.
+The skill's knowledge lives in eighteen references and five templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
 
 ## How it is organised
 
@@ -12,11 +12,11 @@ How the work is decided, gated and judged. These shape every engagement.
 
 | Reference | What it is for | Loaded |
 |---|---|---|
-| [project-modes.md](../../skills/form-and-force/references/project-modes.md) | Fourteen modes, each with its usual register, key frame, budgets and the page a competent agent would make by default | At the start: one section, for the project's mode |
+| [project-modes.md](../../skills/form-and-force/references/project-modes.md) | Fifteen modes, each with its usual register, key frame, budgets and the page a competent agent would make by default | At the start: one section, for the project's mode |
 | [repository-workflow.md](../../skills/form-and-force/references/repository-workflow.md) | Inspecting a project, protecting existing work, the dependency policy, running checks, greenfield setup | At the start of any build |
 | [direction.md](../../skills/form-and-force/references/direction.md) | The creative method: facts, register, twin, hand, devices, sketches, the board, committing, being sent back | Required for M, L and XL work |
 | [floor.md](../../skills/form-and-force/references/floor.md) | The ten hard gates, failures fixed without exception, the registry of defaults including the skill's own, running the scan | Before hand-over, and for audits |
-| [jury.md](../../skills/form-and-force/references/jury.md) | Judging the rendered work: evidence, cold read, twin test, ten dimensions, reading the design facts, findings, verdicts | After the floor, and for critiques |
+| [jury.md](../../skills/form-and-force/references/jury.md) | Judging the rendered work: evidence by scope, who judges, cold read, twin test and the uniqueness gate, eight dimensions out of 100 and the disqualifiers, reading the design facts, findings, computed verdicts | After the floor, and for critiques |
 
 ### Design craft
 

@@ -1,0 +1,272 @@
+{
+ "viewport": "1440x900",
+ "type": {
+  "families": [
+   "Helvetica Neue 100%"
+  ],
+  "familyCount": 1,
+  "sizeCount": 4,
+  "workingSizes": 3,
+  "sizes": [
+   "18px 54%",
+   "30px 29%",
+   "15px 15%",
+   "245px 1%"
+  ],
+  "weights": [
+   "400 99%",
+   "700 1%"
+  ],
+  "bodyPx": 18,
+  "display": {
+   "px": 244.8,
+   "vw": 17,
+   "text": "InesVarga",
+   "family": "Helvetica Neue",
+   "weight": 700,
+   "tracking": -0.04,
+   "leading": 0.82,
+   "widthShare": 1,
+   "crossesFrame": false
+  },
+  "foldDisplay": {
+   "px": 244.8,
+   "vw": 17,
+   "text": "InesVarga",
+   "family": "Helvetica Neue",
+   "weight": 700,
+   "tracking": -0.04,
+   "leading": 0.82,
+   "widthShare": 1,
+   "crossesFrame": false
+  },
+  "scaleRatio": 13.6,
+  "foldScaleRatio": 13.6,
+  "centredShare": 0,
+  "uppercaseShare": 0,
+  "trackedCapsLabels": 0,
+  "measureChars": 74,
+  "textStartLines": [
+   "52% (50%)",
+   "2% (35%)",
+   "0% (14%)"
+  ],
+  "textChars": 721,
+  "charsPerScreen": 327
+ },
+ "structure": {
+  "blockCount": 3,
+  "heightsVh": [
+   0.95,
+   0.81,
+   0.44
+  ],
+  "heightCv": 0.29,
+  "heightRange": "0.44–0.95",
+  "layoutSignatures": 2,
+  "longestSameLayoutRun": 2,
+  "groundChanges": 0,
+  "grounds": 1,
+  "blocks": [
+   {
+    "el": "section",
+    "heightVh": 0.95,
+    "chars": 95,
+    "ground": "rgb(233,230,223)",
+    "signature": "0",
+    "media": 0,
+    "density": 8,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 1,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
+   },
+   {
+    "el": "section",
+    "heightVh": 0.81,
+    "chars": 322,
+    "ground": "rgb(233,230,223)",
+    "signature": "0",
+    "media": 0,
+    "density": 31,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 0,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 10,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
+   },
+   {
+    "el": "section.about",
+    "heightVh": 0.44,
+    "chars": 304,
+    "ground": "rgb(233,230,223)",
+    "signature": "6",
+    "media": 0,
+    "density": 53,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 0,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
+   }
+  ],
+  "pageScreens": 2.2
+ },
+ "repetition": {
+  "groups": 1,
+  "largest": 10,
+  "textCardGroups": 0,
+  "textCards": 0,
+  "samples": [
+   {
+    "where": "ol",
+    "count": 10,
+    "size": "1382x73",
+    "perRow": 1,
+    "chrome": false,
+    "card": false,
+    "textOnly": true,
+    "icons": false
+   }
+  ]
+ },
+ "surfaces": {
+  "radii": [],
+  "distinctRadii": 0,
+  "shadows": 0,
+  "blurs": 0,
+  "gradients": 0
+ },
+ "layering": {
+  "overlapPairs": 0,
+  "typeOverMedia": 0,
+  "fullBleed": 0,
+  "crossingFrame": 0,
+  "textCollisions": 0,
+  "collisionSamples": []
+ },
+ "media": {
+  "img": 0,
+  "svg": 0,
+  "canvas": 0,
+  "video": 0,
+  "areaShare": 0,
+  "firstScreenShare": 0
+ },
+ "motion": {
+  "elementsWithTransition": 0,
+  "durationsMs": [],
+  "distinctDurations": 0,
+  "easings": [],
+  "transitionAll": 0,
+  "controls": 11,
+  "controlsWithTransition": 0,
+  "controlsOver300ms": 0,
+  "runningAnimations": 0,
+  "animationEasings": [],
+  "layoutPropertiesAnimated": []
+ },
+ "hero": {
+  "headingPx": 244.8,
+  "headingVw": 17,
+  "headingAlign": "start",
+  "headingWidthShare": 0.42,
+  "centreOffset": -0.27,
+  "ctas": 0,
+  "ctaPair": false,
+  "mediaShare": 0,
+  "mediaKind": null,
+  "mediaRelation": null,
+  "fullBleed": false,
+  "links": 1,
+  "tool": 0
+ },
+ "firstScreen": {
+  "ground": "rgb(233,230,225)",
+  "groundShare": 0.85,
+  "ink": 0.1,
+  "chroma": 0,
+  "hues": [],
+  "luminance": 230,
+  "contrast": 189,
+  "centroid": [
+   0.23,
+   0.35
+  ],
+  "offCentre": 0.31,
+  "symmetry": 0.01,
+  "edges": {
+   "top": 0,
+   "right": 0.01,
+   "bottom": 0.1,
+   "left": 0.02
+  },
+  "edgesTouched": 0,
+  "halves": {
+   "left": 0.19,
+   "right": 0.01,
+   "top": 0.18,
+   "bottom": 0.02
+  }
+ },
+ "pacing": {
+  "screens": 3,
+  "inkPerScreen": [
+   0.1,
+   0.05,
+   0.1
+  ],
+  "inkRange": 0.05,
+  "groundChanges": 0,
+  "grounds": 1,
+  "chromaPerScreen": [
+   0,
+   0,
+   0
+  ],
+  "meanSymmetry": 0.15,
+  "symmetricScreens": 0,
+  "selfSimilarity": 0.34,
+  "twinScreens": 0
+ }
+}

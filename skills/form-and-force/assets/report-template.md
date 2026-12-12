@@ -27,7 +27,8 @@ Group by purpose. List meaningful files only.
 | Tests | | |
 | Build | | |
 | Static scan, before → after | `slop_scan.mjs . --strict` | C: x→y · B: x→y · A: x→y · coverage: complete / partial / incomplete (files not read) |
-| Rendered audit | `audit_page.mjs <urls> --viewports …` | flags raised and resolved; paths to first, flatplan and sheet |
+| Rendered audit | `audit_page.mjs <urls> --viewports jury` | flags raised and resolved (overflow, broken images, fonts, errors); paths to first, flatplan and sheet |
+| Uniqueness gate | `uniqueness.mjs <report.json> --direction .ff/direction.json` | PASS / PARTIAL / FAIL / BLOCKED, the closest stock page and its share, warnings answered |
 | Motion strips | `motion_strip.mjs <url> --trigger …` | questions raised and the answer to each |
 | Keyboard pass, by hand | | done on <routes> / not done |
 | Screen reader, by hand | | done with <which> / **not done** |
@@ -40,25 +41,25 @@ Hard gates not passed, each with the reason:
 ## The jury
 ```
 Register:                               Round:   of
-Judged by: a fresh context / the builder, cold / the user
+Judged by: fresh (subagent / second session) / the user / cold-self (independence reduced)
+Evidence: widths · flatplan · states · reduced motion
 Cold read:
-Twin test: structural / first screen only / finish only
+Twin test: structural / first screen only / finish only / worse
+Uniqueness:
 
- 1 Identity
- 2 Concept
- 3 Composition
- 4 Typography
- 5 Coherence
- 6 Interaction
- 7 Motion
- 8 Craft
- 9 Usability
-10 Technical
+  /20  originality
+  /15  specificity
+  /15  art-direction
+  /15  composition
+  /10  typography
+  /10  authenticity
+  /10  motion
+   /5  craft
+  /100 · disqualifiers open:     · findings:   concept ·   system ·   execution
 
-Findings:   concept ·   system ·   execution
-Verdict:
+JURY (computed by jury_score.mjs):
 ```
-Each mark carries one line of evidence. Each finding: where · seen · why it weakens this work · change · level.
+Each mark carries its band and the evidence it points at. Each finding: where · seen · why it weakens this work · change · level. Paste the script's verdict line; never write one it did not compute.
 
 Dimensions judged without rendered evidence, if any:
 

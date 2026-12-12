@@ -13,10 +13,11 @@ References are the skill's knowledge. The agent loads one only when `SKILL.md` r
    - a `## Contents` list that matches the sections, if it runs over 100 lines;
    - questions and principles, not answers: no example palettes, typeface pairings or token values;
    - claims that trace to the [research ledger](../../research/RESEARCH_LEDGER.md), or that say they are reasoned.
-3. **Route to it from `SKILL.md`**: link it in the stage that needs it, and add it to the "Load only what the task needs" table if a task should load or skip it. The validator fails a reference that `SKILL.md` does not link. Keep `SKILL.md` under its token budget (a test fails past about 4,500 tokens); move detail into the reference, not the manual.
-4. **Point at sections** from other files as `name.md §N`. A test resolves every pointer.
-5. **Add it to the site and the map**: an entry in `site/nav.json` under "The skill", and a row in [docs/reference/library.md](../reference/library.md).
-6. **Check:** `python3 tooling/validate_repository.py`, `python3 -m unittest discover -s tests`, `python3 site/build.py --check`, `python3 tooling/package_skill.py`.
+3. **Route to it.** Link it from the stage in `SKILL.md` that needs it, and add it to [`routes.json`](../../skills/form-and-force/scripts/routes.json): under `always` if every task of some scope reads it, under a `needs` entry if a kind of work does (motion, forms, type…), or in a mode's `add` list. Give each line the stage it is read before, its sections and why. `node skills/form-and-force/scripts/route.mjs check` fails a reference no route reaches, a section that does not exist, and a mode that both adds and skips a file; the validator fails a reference that `SKILL.md` does not link. Keep `SKILL.md` under its token budget (a test fails past about 4,500 tokens); move detail into the reference, not the manual.
+4. **Classify it** in the knowledge map in [ARCHITECTURE.md](../../ARCHITECTURE.md#knowledge-map): a test checks that a reference marked conditional is not read by every task.
+5. **Point at sections** from other files as `name.md §N`. A test resolves every pointer.
+6. **Add it to the site and the map**: an entry in `site/nav.json` under "The skill", and a row in [docs/reference/library.md](../reference/library.md).
+7. **Check:** `python3 tooling/validate_repository.py`, `python3 -m unittest discover -s tests`, `python3 site/build.py --check`, `python3 tooling/package_skill.py`.
 
 ## An atlas entry
 
@@ -34,9 +35,10 @@ The deck (`skills/form-and-force/scripts/deck.json`) is the dealer's source.
 
 - **Lenses** are questions. Give a lens an `id`, `family`, `name`, `ask` (the question), `answer` (the form the answer takes), `restraint` (how it applies in a restrained register) and `trap`. Optional `variants` fill the `{variant}` slot in the question.
 - **Structures** (stored under `archetypes`) are compositional principles: `id`, `family`, `name`, `registers` (the levels 1–4 that may be dealt it), `principle`, `decide` and `risk`.
+- **Narratives** are the order a page is read in: `id`, `family` (one of `narrativeFamilies`), `name`, `registers`, `principle`, `decide`, `risk`, `scroll` (what scrolling does) and `verb` (what the visitor does). Narratives are drawn after the other cards from the same random stream, so adding one changes no lens, structure or medium of an existing seed, but may change the narratives it deals.
 - **Never** name a colour, a typeface or a size on a card: a test fails the deck if one appears.
 - **Never rename an id.** Ids are stored in people's history files.
-- Keep every register able to deal four structures from different families; a test checks it.
+- Keep every register able to deal four structures, and a full hand of narratives, from different families; tests check both.
 - Run `python3 tooling/sync_docs.py` to regenerate [the deck reference](../reference/deck.md).
 
 ## A tool
@@ -47,6 +49,12 @@ The deck (`skills/form-and-force/scripts/deck.json`) is the dealer's source.
 4. Route it from `SKILL.md`'s scripts table and the stage that uses it. A test fails if a tool is missing from the table.
 5. Any question the tool can raise must be explained in `jury.md` or `motion-craft.md`; a test checks it.
 6. Add tests in `tests/test_skill_scripts.py` (or `test_rendered_tools.py` for browser behaviour), and document it in [the tools reference](../reference/tools.md).
+
+## A stock page or a scan rule
+
+The uniqueness gate compares a page's structure with the stock pages in `TEMPLATES` in `design_facts.mjs`. A new stock page is a signature (the kind of opening, the section sequence, the lead medium and the other fields of `designSignature`) of a page any competent agent would make for some kind of project. Add one only when a recorded fixture shows the existing ones miss it: record the page under `tests/fixtures/pages/`, add its facts with `FF_UPDATE_FACTS=1`, and add a test that names it. Report the measurement in [design intelligence](../../research/DESIGN_INTELLIGENCE.md).
+
+A static scan rule in `slop_scan.mjs` needs a positive and a negative case in `tests/test_design_intelligence.py`, a severity (A asks for a reason, C is a failure), and a row in `floor.md` §11. A rule that can be justified by a direction must be A.
 
 ## A template
 

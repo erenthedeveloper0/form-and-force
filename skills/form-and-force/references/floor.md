@@ -57,6 +57,7 @@ Engineering detail: [accessibility.md](accessibility.md), [responsive-engineerin
 - Large motion with no reduced-motion version; content that moves for more than five seconds with no way to pause it.
 - Placeholder text or media in a deliverable that is not labelled as a prototype.
 - Secrets in client-side code.
+- A page that tests whether it is being measured (`navigator.webdriver`, a headless user agent, an automation global) and behaves differently when it is. The audit and the jury must see what a visitor sees.
 
 ## 4. Five ways work fails
 
@@ -123,7 +124,7 @@ Any method has a centre of gravity. Work made with this one drifts toward a reco
 - **The same motion character every time.** If the last three projects were all "glide, bound", the character is no longer being chosen.
 - **Restraint by default.** Choosing Quiet or Composed because it is safer to defend, not because the brief is.
 
-Two checks keep this honest. `deal.mjs recent` lists what your recent projects committed to: typefaces, palettes, structures, motion. If the new work matches two or more of them, it is your house style showing. And in the jury's twin test, ask whether the page resembles other work made with this skill more than it resembles its subject.
+Three checks keep this honest. `deal.mjs recent` lists what your recent projects committed to: typefaces, palettes, structures, narratives, motion. If the new work matches two or more of them, it is your house style showing. `direction_check.mjs` and `uniqueness.mjs` compare the planned and the built structure with the projects recorded in the history, and warn at a similarity of 0.8 or more. And in the jury's twin test, ask whether the page resembles other work made with this skill more than it resembles its subject.
 
 ## 8. Deciding a trigger
 
@@ -158,6 +159,10 @@ A justification names the visitor, the content and the mechanism. It does not na
 - Strong: "Option panels float over the live product in the configurator. Translucency keeps the product visible while choosing; blur drops to zero under `prefers-reduced-transparency`."
 - Weak: "A violet gradient for energy."
 - Strong: "The client's tickets and venues have carried this violet stage-light gradient for years. It appears only on the ticket component, where it means 'your seat'."
+- Weak: "Two buttons convert better."
+- Strong: "Half the visitors arrive from the app store to download, half from the partner portal to sign in. Each has its button, worded as their own task."
+
+Write a justification into `justified` in `.ff/direction.json`, keyed by the trigger's id (`stock-cta-pair`, `icon-card-grid`, `fragment-headline`, `glass`…) or by the stock page's id (`centred-landing`, `split-landing`, `banner-grid`, `metric-dashboard`). `slop_scan.mjs --direction .ff/direction.json` then reports that trigger as justified, with the reason, and leaves it out of combined sameness; `uniqueness.mjs --direction` does the same for a stock page. A justification of under 20 characters is refused by `direction_check.mjs`. A C failure cannot be justified: the scan says so, and keeps it.
 
 ## 11. Running the scan
 
@@ -167,6 +172,16 @@ node "${CLAUDE_SKILL_DIR}/scripts/slop_scan.mjs" . --strict   # before handing o
 ```
 
 The scan reads source files. It finds C failures reliably and A patterns roughly. It cannot see composition, and a clean scan is not a compliment. Record the counts before and after in the report.
+
+Most triggers are decoration. These look for the category's structure and for pages that are not what they claim; the first two read a file as a whole, because the pattern is in how its parts sit together:
+
+| Trigger | Raised when | Ask |
+|---|---|---|
+| `icon-card-grid` | Three or more icon, heading and paragraph blocks in one file, or three `{ icon, title, description }` items a list renders | Do the items differ in what they hold? Show the difference, or say it in one sentence |
+| `stock-cta-pair` | A start verb ("Get started", "Start free trial") within a few lines of a soft second action ("Learn more", "Book a demo") | What is the one action this visitor came to take, in their own words? |
+| `fragment-headline` | A heading of two clipped sentences of two or three words ("Build faster. Ship smarter."), or three of one to three | What does this subject's user get, named? |
+| `empty-demo` | A box labelled screenshot, mockup or preview with nothing in it, or "[image]" written where the product should be | Show the real interface, a working excerpt, or nothing |
+| `checker-gaming` (C) | Code that asks whether the browser is automated | None. Remove it |
 
 Every run states its coverage, which is what the counts stand on. Record it beside them.
 

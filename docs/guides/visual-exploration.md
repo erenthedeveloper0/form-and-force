@@ -18,7 +18,7 @@ A key frame is the single screen that has to prove a device, usually the first s
 node scripts/sketch_board.mjs .ff/frames/a.html .ff/frames/b.html .ff/frames/c.html
 ```
 
-The board renders each frame at a wide and a narrow viewport (1440 × 900 and 390 × 844 by default), adds a blurred greyscale thumbnail of each (the squint test), and writes `board.jpg`. It also measures whether the frames differ in structure or only in content. If two frames measure as the same composition, one of them did not obey its cards, and it is sketched again.
+The board renders each frame at a wide and a narrow viewport (1440 × 900 and 390 × 844 by default), adds a blurred greyscale thumbnail of each (the squint test), and writes `board.jpg`. It also measures whether the frames differ in structure or only in content, twice: by pixels (the layout of the first screen) and by structure (each frame's signature: the kind of opening, where the picture sits, the alignment, the lead medium, the sections). If two frames measure as the same composition, or as the same organisation in new clothes, one of them did not obey its cards, and it is sketched again. `uniqueness.mjs` reads the board's `board.json` and adds whether a frame measures as the category's stock page.
 
 Options worth knowing: `--scroll` adds the second screen of each frame, `--labels` names the columns, and passing the current page's URL first gives a before-and-after board. All options are in the [tools reference](../reference/tools.md#sketch_board).
 
@@ -33,7 +33,7 @@ The choice is made from the image, before anyone re-reads a rationale. The agent
 5. Which frame could carry ten more screens without repeating or collapsing?
 6. Which frame is at the right height for the register?
 
-It chooses what wins on what is seen, not what is easiest to justify or took longest. A hybrid is allowed only if it still states one device in one sentence. If no frame clears the register's floor, it deals again instead of picking the least bad.
+It chooses what wins on what is seen, not what is easiest to justify or took longest. A hybrid is allowed only if it still states one device in one sentence. If no frame clears the register's floor, it rejects them all and deals again instead of picking the least bad.
 
 **You see the board** on large work (L and XL scope) when you are available. The agent recommends one frame and says what each alternative would have given you. If you are not available, it proceeds with its choice and reports it.
 
@@ -41,8 +41,9 @@ It chooses what wins on what is seen, not what is easiest to justify or took lon
 
 Explorations fail when they are recolourings of one layout. Three things prevent that:
 
-- **The deal.** Frames never share a lens family or a structure family.
-- **The measurement.** The board flags frames that measure as the same composition.
+- **The deal.** Frames never share a lens, structure or narrative family.
+- **The check.** Before anything is drawn, `direction_check.mjs` compares the frames' declared structures with each other and with the twin.
+- **The measurement.** The board flags frames that measure as the same composition, or as the same structure.
 - **The blur.** A frame whose only difference is colour or typeface has no distinct shape in the squint thumbnail.
 
 ## From the chosen frame to a system

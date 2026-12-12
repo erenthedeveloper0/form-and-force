@@ -11,9 +11,12 @@
 // JSP and others) are counted and reported as not scanned. Every report states
 // its coverage, so a zero never stands for a file that nobody read.
 //
-// Usage: node slop_scan.mjs [dir] [--json] [--max <n per rule>] [--strict]
-//   --strict  for CI and pre-handoff gates: exit 1 when any C finding exists,
-//             exit 2 when there is none but template files were not scanned
+// Usage: node slop_scan.mjs [dir] [--json] [--max <n per rule>] [--strict] [--direction <file>]
+//   --strict     for CI and pre-handoff gates: exit 1 when any C finding exists,
+//                exit 2 when there is none but template files were not scanned
+//   --direction  the project's .ff/direction.json: an A trigger whose id is a key of its
+//                "justified" object is reported as justified, with the reason, and no
+//                longer counts toward combined sameness. A C finding cannot be justified.
 // Zero dependencies. Never prints matched secret values.
 
 import fs from 'node:fs';
@@ -25,7 +28,8 @@ if (argv.includes('--help') || argv.includes('-h')) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(0);
 }
-const root = path.resolve(argv.find((a) => !a.startsWith('--') && !/^\d+$/.test(a)) || '.');
+const valueOf = new Set(['--max', '--direction'].map((f) => argv.indexOf(f) + 1).filter((i) => i > 0));
+const root = path.resolve(argv.find((a, i) => !a.startsWith('--') && !valueOf.has(i)) || '.');
 if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
   console.error(`slop_scan: ${root} is not a directory. See --help.`);
   process.exit(2);
@@ -34,6 +38,13 @@ const asJson = argv.includes('--json');
 const strict = argv.includes('--strict');
 const maxIdx = argv.indexOf('--max');
 const MAX = maxIdx >= 0 ? Number(argv[maxIdx + 1]) || 5 : 5;
+const dirIdx = argv.indexOf('--direction');
+let justified = {};
+if (dirIdx >= 0) {
+  const file = argv[dirIdx + 1];
+  try { justified = JSON.parse(fs.readFileSync(file, 'utf8')).justified || {}; }
+  catch (e) { console.error(`slop_scan: cannot read --direction ${file}: ${String(e.message).split('\n')[0]}`); process.exit(2); }
+}
 
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'out', 'coverage', '.turbo', '.vercel', '.netlify', '.svelte-kit', '.nuxt', '.output', '.astro', 'vendor', '.cache', 'storybook-static', '__snapshots__', '.ff-audit']);
 const EXT = /\.(tsx?|jsx?|mjs|cjs|vue|svelte|astro|html?|css|scss|sass|less|mdx?)$/i;
@@ -222,9 +233,15 @@ const LINE_RULES = [
   { id: 'focus-removed', cat: 'A', sev: 'high', title: 'Focus outline removed: verify a visible replacement', why: 'Hidden focus fails WCAG 2.4.7. Static scan cannot see container rings or carets; confirm with audit_page.mjs keyboard probe.', re: /\b(?:focus:)?outline-none\b|:focus\s*\{[^}]*outline\s*:\s*(?:none|0)\b/, unless: /focus-visible|focus:ring|focus-within:ring|ring-\d|focus:border|focus:shadow|focus:underline|outline-offset|focus:outline-\d/ },
   { id: 'zoom-blocked', cat: 'C', sev: 'high', title: 'Viewport blocks zoom', why: 'user-scalable=no / maximum-scale=1 blocks low-vision users (WCAG 1.4.4).', re: /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i },
   { id: 'positive-tabindex', cat: 'C', sev: 'high', title: 'Positive tabindex', why: 'Breaks natural focus order (WCAG 2.4.3).', re: /tab[iI]ndex\s*=\s*(?:\{\s*[1-9]|["'][1-9])/ },
+  // Code that asks whether a browser is automated, so the page can behave differently when it is measured.
+  { id: 'checker-gaming', cat: 'C', sev: 'high', title: 'The page tests whether it is being measured', why: 'navigator.webdriver, a headless user agent or an automation global changes what the audit and the jury see; the page must behave the same for every visitor.', re: /\bnavigator\.webdriver\b|HeadlessChrome|\/headless\/i?\.test\(\s*navigator|\bwindow\.(?:__playwright\w*|__pwInitScripts|__ff)\b|\b(?:_phantom|callPhantom|__nightmare)\b/ },
   { id: 'client-secret', cat: 'C', sev: 'high', title: 'Possible secret in client-side code', why: 'Anything bundled for the browser is public.', re: /(?:NEXT_PUBLIC_|VITE_|PUBLIC_)\w*(?:SECRET|PRIVATE|PASSWORD)\w*|\bsk_live_[0-9a-zA-Z]{10,}|\bAKIA[0-9A-Z]{16}\b|-----BEGIN (?:RSA )?PRIVATE KEY/, secret: true },
 
   // A — review triggers (justify or replace)
+  // Two or three clipped sentences as the headline: "Build faster. Ship smarter."
+  { id: 'fragment-headline', cat: 'A', sev: 'review', title: 'Slogan made of clipped fragments', why: 'Two sentences of two or three words ("Build faster. Ship smarter."), or three of one to three are the category\'s slogan form. A headline that names this subject\'s user, object or result seldom needs it.', re: /<h[12]\b[^>]*>\s*(?:(?:[A-Z][\w'’-]*(?:\s+[\w'’-]+){1,2}[.!]\s*(?:<br\s*\/?>\s*)?){2}|(?:[A-Z][\w'’-]*(?:\s+[\w'’-]+){0,2}[.!]\s*(?:<br\s*\/?>\s*)?){3})<\/h[12]>/ },
+  // An empty frame where the product should be.
+  { id: 'empty-demo', cat: 'A', sev: 'high', title: 'An empty or labelled frame stands in for the product', why: 'A box marked screenshot, mockup or preview with nothing real in it promises evidence the page does not give. Show the real interface, a working excerpt, or nothing.', re: /\b(?:screenshot|mockup|dashboard preview|product (?:image|shot)|image|video|demo) (?:placeholder|goes here|coming soon)\b|\[(?:screenshot|image|video|demo|mockup)\]|class(?:Name)?=["'][^"']*\b(?:mockup|screenshot|placeholder|demo-frame|preview-box)\b[^"']*["'][^>]*>\s*<\/div>/i },
   { id: 'copy-cliche', cat: 'A', sev: 'review', title: 'Generic marketing phrase', why: 'Untestable claims that fit any company; name the user, task, object and result instead.', re: COPY_CLICHES },
   { id: 'unverified-claim', cat: 'A', sev: 'review', title: 'Quantified claim / social proof to verify', why: 'Numbers, ratings and "trusted by" must come from the client, with a source.', re: /\b\d[\d,.]*\s*[kKmM]?\+?\s*(?:users|customers|teams|companies|businesses|developers|downloads|reviews)\b|\btrusted by\b|\b\d+(?:\.\d+)?x (?:faster|more|better)\b|\b(?:4\.\d|5\.0)\s*(?:\/\s*5|stars?|rating)\b|★★★★/i },
   { id: 'violet-gradient-tw', cat: 'A', sev: 'review', title: 'Purple/violet/indigo gradient (utility classes)', why: 'The most common unexamined AI default; keep only if the brand demands it.', re: /\b(?:from|via|to)-(?:purple|violet|indigo|fuchsia)-\d{2,3}\b/ },
@@ -252,7 +269,29 @@ const TAG_RULES = [
   { id: 'autoplay-unmuted', cat: 'C', sev: 'high', title: 'Autoplay video without muted', why: 'Browsers block it; unexpected audio harms users (WCAG 1.4.2).', tags: /^video$/, test: (a) => /\bauto[pP]lay\b/.test(a) && !/\bmuted\b/.test(a) },
 ];
 
+// Contextual rules: a pattern recognised from several parts of a file, not one line.
+const CONTEXT_RULES = {
+  cta: { id: 'stock-cta-pair', cat: 'A', sev: 'review', title: 'The category\'s call-to-action pair', why: 'A start verb with a soft second action ("Get started" and "Learn more") is what every page in the category offers. Name the one action this subject\'s visitor came to take, in its own words.' },
+  cards: { id: 'icon-card-grid', cat: 'A', sev: 'review', title: 'Icon, heading and paragraph, repeated', why: 'Three or more identical feature cards with an icon each is the category\'s grid. Do the items differ in what they hold? If they do, show that difference; if they do not, they may be one sentence.' },
+};
+
 // Per-file conditions
+// The category's call-to-action pair: a start verb and a soft second action, side by side.
+const CTA_START = /\b(?:Get started(?: (?:for free|free|today|now))?|Start (?:your )?free trial|Start for free|Try (?:it )?(?:for )?free|Sign up(?: free| for free)?|Join (?:the )?waitlist)\b/gi;
+const CTA_SOFT = /\b(?:Learn more|Book a demo|Request a demo|Watch (?:the )?demo|See how it works|Contact sales|Talk to sales|View (?:the )?docs|See pricing)\b/i;
+function ctaPairs(text) {
+  const hits = [];
+  for (const m of text.matchAll(CTA_START)) {
+    const near = text.slice(Math.max(0, m.index - 300), m.index + m[0].length + 300);
+    if (CTA_SOFT.test(near)) hits.push({ index: m.index, text: `${m[0]} + ${near.match(CTA_SOFT)[0]}` });
+  }
+  return hits;
+}
+// Icon, short heading, short paragraph, repeated: the feature grid of a category page. Counted in markup
+// and in the data that a list renders from ({ icon, title, description } objects).
+const ICON_CARD = /(?:<svg\b|<[A-Z]\w*Icon\b|<(?:Check|Zap|Shield\w*|Lock|Star|Sparkles?|Rocket|Globe|Clock|Users?|Layers|BarChart\w*|Cpu|Cloud|Heart|Bolt|Gauge|Workflow)\b[^>]*\/>|<i\s+class=["'][^"']*\b(?:icon|fa-|bi-|ph-)|<span[^>]*class=["'][^"']*\bicon\b)[\s\S]{0,400}?<h[3-5]\b[\s\S]{0,300}?<p\b/g;
+const ICON_DATA = /\{\s*(?:\w+\s*:\s*[^,{}]+,\s*)*icon\s*:\s*[^,{}]+,\s*(?:\w+\s*:\s*[^,{}]+,\s*)*(?:title|name|heading)\s*:[^{}]+(?:description|desc|text|body|copy)\s*:[^{}]+\}/g;
+
 const FILE_RULES = [
   { id: 'gsap-no-cleanup', cat: 'C', sev: 'high', title: 'GSAP in React effect without context/revert', why: 'Leaks tweens/ScrollTriggers on unmount and double-runs under Strict Mode. Use useGSAP() or gsap.context().revert().', test: (t) => /from\s+['"]gsap['"]/.test(t) && /\buse(?:Layout)?Effect\b/.test(t) && !/useGSAP|gsap\.context|\.revert\(\)|\.kill\(\)/.test(t) },
   { id: 'three-no-dispose', cat: 'A', sev: 'high', title: 'WebGLRenderer without any dispose()', why: 'three.js never frees GPU memory automatically; dispose geometries, materials, textures, render targets and the renderer.', test: (t) => /new\s+(?:THREE\.)?WebGLRenderer\b/.test(t) && !/\.dispose\(\)/.test(t) },
@@ -301,6 +340,15 @@ for (const file of files) {
     }
   }
   for (const r of FILE_RULES) if (!isTest && r.test(text)) add(r, file, 1, '(file-level)');
+  if (!isTest && isUi) {
+    const lineAt = (i) => text.slice(0, i).split('\n').length;
+    const pairs = ctaPairs(markup);
+    if (pairs.length) add(CONTEXT_RULES.cta, file, lineAt(pairs[0].index), pairs[0].text);
+    const cards = [...markup.matchAll(ICON_CARD)];
+    const data = [...text.matchAll(ICON_DATA)];
+    if (cards.length >= 3) add(CONTEXT_RULES.cards, file, lineAt(cards[0].index), `${cards.length} icon + heading + paragraph blocks in this file`);
+    else if (data.length >= 3) add(CONTEXT_RULES.cards, file, lineAt(data[0].index), `${data.length} { icon, title, description } items rendered as a list`);
+  }
   if (!isTest && (template || /\.(tsx|jsx|vue|svelte|astro|html?|mdx)$/i.test(file))) {
     for (const m of markup.matchAll(TAG_RE)) {
       // These rules look for an attribute that is missing. A template that prints attributes into the tag may supply it.
@@ -348,8 +396,13 @@ if (shadcnCfg) {
   if (/--primary:\s*(?:oklch\(0\.205 0 0\)|222\.2 47\.4% 11\.2%)/.test(css) || /--radius:\s*(?:0\.625rem|0\.5rem)/.test(css)) P('default-theme-tokens', 'A', 'review', 'Component-library theme tokens appear unchanged', 'Default tokens make the product look like the library demo; derive tokens from the art direction.', 'components.json present with stock --primary/--radius values');
 }
 
-const all = [...findings.values(), ...projectFindings];
-const violetKinds = ['violet-gradient-tw', 'violet-gradient-css', 'gradient-text', 'glass', 'glow', 'orb', 'emoji-icon', 'stock-ai-icons', 'pill-badge', 'template-stack', 'entrance-everywhere', 'uniform-radius', 'default-theme-tokens', 'eyebrow', 'arrow-suffix'];
+const found = [...findings.values(), ...projectFindings];
+// Justified A triggers are kept, with their reason, out of the counts. A C finding is a defect and cannot be argued away.
+const justifiedFindings = [], refusedJustifications = [];
+for (const f of found) if (justified[f.id]) (f.cat === 'C' ? refusedJustifications : justifiedFindings).push(f);
+for (const f of justifiedFindings) f.justified = String(justified[f.id]);
+const all = found.filter((f) => !justifiedFindings.includes(f));
+const violetKinds = ['icon-card-grid', 'stock-cta-pair', 'fragment-headline', 'violet-gradient-tw', 'violet-gradient-css', 'gradient-text', 'glass', 'glow', 'orb', 'emoji-icon', 'stock-ai-icons', 'pill-badge', 'template-stack', 'entrance-everywhere', 'uniform-radius', 'default-theme-tokens', 'eyebrow', 'arrow-suffix'];
 const sameness = all.filter((f) => violetKinds.includes(f.id));
 if (sameness.length >= 3) all.push({ id: 'combined-sameness', cat: 'B', sev: 'high', title: 'Several high-sameness defaults combined', why: 'Each may be defensible alone; together they produce the generic look. Write a justification per pattern or replace them (see references/floor.md §5 and §10).', count: sameness.length, samples: [sameness.map((s) => s.id).join(', ')] });
 
@@ -380,12 +433,12 @@ const coverage = {
   },
   skipped: named(skipped),
 };
-const summary = { root, filesScanned: scanned.length, coverage: coverage.status, C: all.filter((f) => f.cat === 'C').length, B: all.filter((f) => f.cat === 'B').length, A: all.filter((f) => f.cat === 'A').length };
+const summary = { root, filesScanned: scanned.length, coverage: coverage.status, C: all.filter((f) => f.cat === 'C').length, B: all.filter((f) => f.cat === 'B').length, A: all.filter((f) => f.cat === 'A').length, justified: justifiedFindings.length };
 const count = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 const unread = `${count(unscanned.length, 'template file')} ${unscanned.length === 1 ? 'was' : 'were'} not scanned`;
 
 if (asJson) {
-  console.log(JSON.stringify({ summary, coverage, findings: all }, null, 2));
+  console.log(JSON.stringify({ summary, coverage, findings: all, justified: justifiedFindings, refusedJustifications: refusedJustifications.map((f) => f.id) }, null, 2));
 } else {
   const perExt = (o) => Object.entries(o).map(([ext, n]) => `${ext} ×${n}`).join(', ');
   const some = (items) => items.slice(0, MAX).map((i) => `${i.file} (${i.reason})`).join(', ') + (items.length > MAX ? `, and ${items.length - MAX} more` : '');
@@ -408,6 +461,11 @@ if (asJson) {
     console.log(`      ${f.why}`);
     for (const s of f.samples) console.log(`      · ${s}`);
   }
+  if (justifiedFindings.length) {
+    console.log(`── JUSTIFIED IN THE DIRECTION ${'─'.repeat(28)}`);
+    for (const f of justifiedFindings) console.log(`[${f.sev}] ${f.title}  (${f.id}, ×${f.count})\n      justified: ${f.justified}`);
+  }
+  for (const f of refusedJustifications) console.log(`  ! ${f.id} is a C failure; the justification in the direction does not apply to it.`);
   if (!all.length) {
     console.log(coverage.status === 'empty' ? 'Nothing was scanned, so there is no result. This is not a pass.'
       : coverage.status === 'incomplete' ? `No triggers found in what was scanned. This is not a clean result: ${unread}.`

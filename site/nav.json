@@ -101,6 +101,7 @@
       "pages": [
         { "source": "research/README.md", "url": "docs/research/index.html", "title": "Research" },
         { "source": "research/CREATIVE_METHOD.md", "url": "docs/research/creative-method.html", "title": "Creative method" },
+        { "source": "research/DESIGN_INTELLIGENCE.md", "url": "docs/research/design-intelligence.html", "title": "Design intelligence" },
         { "source": "research/INSTRUMENT_CALIBRATION.md", "url": "docs/research/instrument-calibration.html", "title": "Instrument calibration" },
         { "source": "research/ANTI_SLOP_TAXONOMY.md", "url": "docs/research/anti-slop-taxonomy.html", "title": "Anti-slop taxonomy" },
         { "source": "research/TECHNICAL_FOUNDATIONS.md", "url": "docs/research/technical-foundations.html", "title": "Technical foundations" },
