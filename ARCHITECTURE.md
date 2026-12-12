@@ -32,7 +32,7 @@ Form & Force is a skill: a folder an agent loads, holding an operating manual, a
 | **Evidence** | `research/` | Sources, measurements and reasoning behind every rule; what could not be established | No |
 | **Verification** | `tests/`, `evals/` | Free deterministic and browser tests; paid, opt-in model evaluations with their fixtures | No |
 | **Documentation** | `docs/`, root `*.md` | Guides, references, development and project documents, readable on GitHub | No |
-| **Site** | `site/` | Builds the documentation website from the Markdown | No (published separately, by hand) |
+| **Site** | `site/` | Builds the documentation website from the Markdown | No (published to GitHub Pages on every push to `main`) |
 | **Identity** | `brand/` | The brand system: sources, guidelines, generated assets | No (used by the README, site and plugin listing) |
 | **Workshop** | `tooling/` | Validation, packaging, the release gate, eval wrappers, link audit, documentation sync | No |
 
@@ -97,7 +97,7 @@ Every fact that appears in more than one place has one owner, and a check that c
 
 **Verification.** Four kinds, kept apart ([testing](docs/development/testing.md)): deterministic checks run in CI on every pull request; browser checks run locally when Playwright is available; model evaluations run only when a person pays for them; human judgement is never automated and never reported as a test result.
 
-**Presentation.** `brand/build.mjs` renders the identity from its sources; `site/build.py` renders a landing page (`site/landing.py`, from the skill's own sources) and the documentation under `docs/`, with the brand's tokens and fonts, into `dist/site/`, which a manual workflow can deploy.
+**Presentation.** `brand/build.mjs` renders the identity from its sources; `site/build.py` renders a landing page (`site/landing.py`, from the skill's own sources) and the documentation under `docs/`, with the brand's tokens and fonts, into `dist/site/`, which the Pages workflow deploys on every push to `main`.
 
 ## Where to add things
 

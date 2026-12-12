@@ -1,24 +1,30 @@
 # SPDX-License-Identifier: MIT
 # Builds the documentation site from the repository's Markdown and deploys it to
-# GitHub Pages. Manual only: nothing is published until a maintainer runs it.
+# GitHub Pages on every push to main, so the published site always matches main.
+# It can also be run by hand. Pull requests never deploy: CI checks them.
 # Pages must be enabled once (Settings > Pages > Source: GitHub Actions).
 # The deploy job is the only place in this repository with write permissions,
-# and the validator allows them only while this workflow stays manual.
+# and the validator allows them only while this workflow is started by a push to
+# main or by hand.
 name: Documentation site
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# One deployment at a time. A push that arrives while one is deploying waits,
+# and a newer push replaces any that is still waiting, so the last push wins.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build the site
+    name: Test and build the site
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -32,6 +38,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Test the site builder and the Markdown renderer
+        run: python -m unittest discover -s tests -p "test_site.py" -v
+
       - name: Build the site and check every link
         run: python site/build.py --out dist/site
 
@@ -43,6 +52,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
