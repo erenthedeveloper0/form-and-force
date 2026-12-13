@@ -8,7 +8,7 @@ A critique system that looks at what was actually built, measures it against the
 3. Who judges
 4. The cold read
 5. The twin test and the uniqueness gate
-6. Eight dimensions, out of 100
+6. Nine dimensions, out of 100
 7. What each register demands
 8. Reading the design facts
 9. Writing a finding
@@ -38,6 +38,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/audit_page.mjs" <url> [more routes] --viewport
 node "${CLAUDE_SKILL_DIR}/scripts/uniqueness.mjs" <out>/report.json --direction .ff/direction.json --json > .ff/uniqueness.json
 node "${CLAUDE_SKILL_DIR}/scripts/motion_strip.mjs" <url> --trigger load --reduced
 node "${CLAUDE_SKILL_DIR}/scripts/motion_strip.mjs" <url> --trigger "<the signature interaction>" --interrupt 120
+node "${CLAUDE_SKILL_DIR}/scripts/interaction_check.mjs" <url> --plan .ff/interactions.json
 ```
 
 The widths depend on the scope. `--viewports jury` renders all five; `jury_score.mjs` refuses a record that misses one the scope needs.
@@ -59,6 +60,7 @@ The states are looked at, not assumed: the navigation open at 390, the keyboard 
 | Rendered defects | audit flags | Overflow with the element and the pixels past the edge, broken images, fonts that failed or fell back, console and page errors |
 | The uniqueness report | `uniqueness.mjs` | The page's structure against the category's stock pages, the chosen frame and earlier projects; measured answers to the ten questions |
 | `strip.jpg` and its inventory | motion strip | What moves, in what order, on what curve, and what happens when interrupted |
+| `interactions.json` | interaction check | Whether each planned trigger fired and returned, at each width and under reduced motion, repeated and interrupted; content left hidden; handlers or observers that piled up ([motion-craft.md](motion-craft.md) §15) |
 | Floor results | `slop_scan`, audit flags, build and tests | Gates passed or not |
 | The direction brief | written at commitment | Register, position, device, what it forbids, the twin. Read last. |
 
@@ -96,6 +98,7 @@ Then open `flatplan.jpg` and add:
 6. **Where is the peak?** Which screen is the most intense.
 7. **Which screens could be swapped without anyone noticing?**
 8. **Does the phone column look composed, or stacked?**
+9. **Can a visitor do what they came for** (find the work, the price, the contact, the route to buy) **without first learning the page's idea?** (`task`)
 
 Only now read the direction brief and compare. Each gap between what was intended and what was seen is a finding. An attitude nobody could have guessed from the picture is not in the picture. An unmemorable first screen is a concept-level finding, however polished it is.
 
@@ -138,20 +141,23 @@ A match is a fact about structure, not a verdict about quality: a Quiet page can
 9. Does it closely resemble the standard AI-generated category template?
 10. Does it repeat this system's own previous output without a reason?
 
-## 6. Eight dimensions, out of 100
+## 6. Nine dimensions, out of 100
 
 Mark each dimension first in words, with a **band**, then with the points inside that band, then with evidence that points at something a reader can open: an image and a place on it, a width, a screen of the flatplan, a strip, a measured fact. The words are the judgement. The number encodes it, so marks can be added up and a threshold applied the same way every time.
 
 | Dimension | Points | Ship needs | The question | Look at |
 |---|---|---|---|---|
-| **Originality** and structural uniqueness | 20 | 16 | Is the composition its own: non-obvious decisions, structurally different from the category and from earlier work, a memorable identity? | Cold read 3–4; the twin test; the uniqueness report |
-| **Subject specificity** and identity | 15 | 12 | Is the product communicated, does the composition reflect the subject, and could it not be another company's site? | Cold read 1–2; the competitor swap; the devices against their facts |
-| **Art direction** and visual coherence | 15 | 11 | Does one concept hold across image, type, colour, space and story? | Screens side by side in `flatplan.jpg`; one rule or several |
-| **Composition** and layout | 15 | 11 | Hierarchy, balance, rhythm, grid, space; a first screen with impact; the whole page as considered as its first screen? | `first.jpg`, `flatplan.jpg`; facts on scale, alignment, pacing, repetition |
-| **Typography** and information hierarchy | 10 | | Suitable faces, clear roles, display and text contrast, proportion, readability, precise setting? | Type facts; display tracking and leading; line breaks; the system's size |
-| **Content authenticity** and product presentation | 10 | | Real content and product, accurate claims, demonstrations that work, specific images and examples? | The truth inventory against the page; every number and quote; every control |
-| **Motion and interaction** | 10 | | Timing, easing, intent, coherence, interruption, reduced motion, performance? | `strip.jpg`, the inventory and its questions; the focus walk; the list of things that do not move |
-| **Craft**, responsiveness and finish | 5 | | Precision at every width and every state, small details, completion? | `sheet.jpg`; the rendered defects; edges, states, focus, empty and error states, the narrow screen |
+| **Art direction** and visual impact | 16 | 12 | Does one concept hold across image, type, colour, space and story, with the force to be remembered: a first screen and a peak that land? | Screens side by side in `flatplan.jpg`; cold read 3–4; one rule or several |
+| **Composition** and layout quality | 14 | 10 | Hierarchy, balance, rhythm, grid, space; sections composed for their content and varied within one system; the whole page as considered as its first screen? | `first.jpg`, `flatplan.jpg`; facts on scale, alignment, pacing, repetition |
+| **Motion** and transitions | 16 | 12 | Is there a motion system with a character: entrances, scroll, feedback and transitions choreographed by role, every trigger firing, interruptible, reduced motion designed, smooth? | `strip.jpg` and its questions; `interactions.json`; the reduced-motion frame; the list of things that do not move |
+| **Imagery** and media direction | 12 | | Are the media chosen and directed for this subject: what each image says, its crop and focal point, its relation to the type, its sequence; real, lawful, sharp and in proportion? | The media plan against the page; image facts (out of proportion, shown larger than the file); crops at 390 |
+| **Component** and interaction craftsmanship | 12 | 9 | Do the components work completely (every state, keyboard, touch, focus, interruption, clean-up) and look built for this project rather than pasted from a library? | `interactions.json`; the focus walk; the states looked at; hover and touch |
+| **Subject specificity** and site coherence | 10 | 8 | Is the subject communicated with real content and accurate claims, do decisions connect to its facts, are the conventions the visitor needs kept, and could it not be another company's site? | Cold read 1–2 and 9; the competitor swap; the truth inventory; the conventions kept in the brief |
+| **Typography** and hierarchy | 7 | | Suitable faces, clear roles, display and text contrast, proportion, readability, precise setting? | Type facts; display tracking and leading; line breaks; the system's size |
+| **Originality** and distinctiveness | 5 | | Is the composition its own, structurally different from the category template and from earlier work, distinctive where the subject earns it? | The twin test; the uniqueness report |
+| **Responsive**, accessible and technical finish | 8 | | Precision at every width and state, accessible beyond the floor, fast, no rendered defects, nothing unfinished? | `sheet.jpg`; the rendered defects; edges, states, focus, empty and error states, the narrow screen |
+
+The weights say where excellence shows: art direction, motion and composition carry 46 points, imagery and components 24. Originality is 5 because distinctiveness is not a goal of its own: it is how art direction, composition and specificity look when they come from this subject, and those dimensions already mark it. Distinctiveness bought at the visitor's expense (a metaphor worn over every section, conventions bent for no reason) loses points in specificity and coherence rather than gaining them in originality.
 
 Ship needs **86 or more**, every minimum met, and no disqualifier open. The thresholds were set before calibration on real projects, are recorded in the research, and are never lowered to end a loop.
 
@@ -164,29 +170,30 @@ Ship needs **86 or more**, every minimum met, and no disqualifier open. The thre
 | **exceptional** | 95% and over | Rare |
 
 Rules the script enforces:
-- **The points sit inside the band named.** 15 of 20 is strong; calling it distinguished is refused.
-- **Every mark cites evidence**; distinguished and exceptional cite two pieces; motion marked strong or above cites a strip or the reduced-motion frame. "Looks clean" or "feels premium" is a feeling, and is refused.
-- **Nothing may be weak.** A weak mark blocks ship in every register.
+- **The points sit inside the band named.** 12 of 16 is strong; calling it distinguished is refused.
+- **Every mark cites evidence**; distinguished and exceptional cite two pieces; motion marked strong or above cites a strip or the reduced-motion frame; components marked strong or above cite what was operated (the interaction check, the keyboard, touch, focus, a state). "Looks clean" or "feels premium" is a feeling, and is refused.
+- **Nothing may be weak.** A weak mark blocks ship in every register, and weak originality sends the work back to the hand.
 - **Exceptional is rare.** More than two exceptional dimensions are refused: mark them again more slowly.
-- **Marks cannot contradict the evidence.** Originality at its minimum is refused when the twin test found finish only, or when the uniqueness gate measured a template.
+- **Marks cannot contradict the evidence.** Originality marked strong is refused when the twin test found finish only, or when the uniqueness gate measured a template. Components marked strong are refused when the interaction check failed, and a failed check must be recorded as a disqualifier (or its plan corrected and the check run again).
+- **The whole site is judged.** A record for L or XL work is refused without the flatplan read, and a strong first screen does not lift the marks of the sections below it.
 
 **Disqualifiers.** Answer each in `critical`: `false`, or where it is and what is seen. Any one open prevents ship, whatever the total, and its level decides where the work goes back to.
 
 | Level | Disqualifiers |
 |---|---|
-| Execution | Broken core functionality · a major responsive failure · navigation that cannot be used · a serious accessibility defect · fabricated product claims · fake testimonials, logos, people or statistics · advertised interactions that do nothing · severe layout defects |
+| Execution | Broken core functionality · a major responsive failure · navigation that cannot be used · a serious accessibility defect · fabricated product claims · fake testimonials, logos, people or statistics · advertised interactions that do nothing · animation that leaves content hidden, stuck or broken (broken animation states) · severe layout defects |
 | System | Major visual inconsistency · unfinished or empty sections · essential product content missing · a major mismatch between the chosen direction and the build |
 | Concept | Generic template output with no project-specific reason |
 
 `jury_score.mjs rubric` prints this section's numbers; a test keeps them and this table in step.
 
-Where the earlier ten dimensions went: Creative identity and Concept are now Originality and Subject specificity; Coherence is Art direction; Interaction and Motion are one dimension; Usability and Technical quality are the floor and the execution disqualifiers, where they were never traded anyway.
+This is the second version of the rubric. The first had eight dimensions led by originality at 20 points; in practice that rewarded novelty for its own sake and under-weighted what a visitor feels most: motion, imagery and the components they operate. Content authenticity is now part of subject specificity (and its failures are disqualifiers); craft is the finish dimension. `jury_score.mjs` refuses a record marked on the first version and says so.
 
 ## 7. What each register demands
 
 The thresholds are the same in every register. The register changes what earns a band, not the bar.
 
-| Register | Originality and specificity come from | Art direction and composition come from | Motion and interaction |
+| Register | Specificity and originality come from | Art direction and composition come from | Motion, transitions and components |
 |---|---|---|---|
 | **Quiet** | One conviction, specific to the subject, held exactly: a type system you could recite, language that is precise. Not spectacle | One rule held everywhere; space that is composed rather than left | Feedback only, and excellent. Strong without a single entrance is possible |
 | **Composed** | A device visible from the first screen to the last; real evidence at commanding scale | One peak; conventions kept only where they serve | Modest if what exists is exact |
@@ -257,9 +264,9 @@ Rank findings by level first (concept, then system, then execution), and inside 
 | Verdict | When | Next |
 |---|---|---|
 | **Ship** | 86 or more, every minimum met, nothing weak, no disqualifier open, the floor passes | Report |
-| **Refine** | Direction and system hold; the total is under 86, or a dimension without a minimum is weak, or execution findings or disqualifiers remain, or the floor has not passed | Fix them, regather the affected evidence, judge those dimensions again |
-| **Rework** | The device is right, and the system built from it does not carry it: first-screen only, art direction or composition under its minimum, a system disqualifier, or a build that does not match the chosen frame | Return to the chosen frame and re-derive composition, type or motion ([direction.md](direction.md) §10) |
-| **Redirect** | No idea of its own: a twin test of finish only or worse, originality or specificity under its minimum, generic template output, or a concept finding | Return to the hand: the runner-up frame, or a new deal |
+| **Refine** | Direction and system hold; the total is under 86, or components are under their minimum, or a dimension without a minimum is weak, or execution findings or disqualifiers remain (a failed interaction check among them), or the floor has not passed | Fix them, regather the affected evidence, judge those dimensions again |
+| **Rework** | The device is right, and the system built from it does not carry it: first-screen only, art direction, composition or motion under its minimum, a system disqualifier, or a build that does not match the chosen frame | Return to the chosen frame and re-derive composition, type or motion ([direction.md](direction.md) §10) |
+| **Redirect** | No idea of its own: a twin test of finish only or worse, weak originality, specificity under its minimum, generic template output, or a concept finding | Return to the hand: the runner-up frame, or a new deal |
 
 `jury_score.mjs` applies this table in order from the bottom up, so the most serious condition wins, and exits 0 only on ship. It refuses a record whose stated verdict is more lenient than the one computed; a stricter verdict needs one sentence of reason. Without rendered evidence the verdict is provisional and the visual jury is BLOCKED (exit 3), never a pass. With `--previous`, it names the findings that survived a round of changes and the marks that fell.
 
@@ -310,18 +317,20 @@ Evidence: 1440, 1280, 1024, 768, 390 · flatplan · states: nav at 390, focus wa
 Cold read: "A freight software company; exact, dry, confident. I remember the gate queue drawn to scale."
 Twin test: structural (the page is organised as one yard seen from above; the twin is hero, features, proof, pricing)
 Uniqueness: PASS (closest stock page: split-hero landing at 31%; opening matches the chosen frame)
+Interactions: FAIL (11 of 12 passed; the filter drawer does not return focus at 390)
 
-  17/20 distinguished  originality     first.jpg 1440: the plan view reads at thumbnail size; signature: opens as an artefact, no stock section
-  13/15 distinguished  specificity     the to-scale yard recurs on 5 of 7 flatplan screens; competitor swap fails
-  12/15 strong         art-direction   flatplan: one line weight and one ground throughout
-  12/15 strong         composition     fold scale 9.4×; one peak at screen 4; no layout run above 2
-   7/10 strong         typography      two working sizes too close (18 and 20 px), report.json type facts
-   8/10 strong         authenticity    every figure traced to the customer's export; quote slot labelled, not invented
-   8/10 strong         motion          strip.jpg: 3 movers, lead first; interruption retargets; reduced frame static
-   4/5  strong         craft           sheet 390: caption collides with the rule at screen 5
-  81/100 · disqualifiers: none open · findings: 0 concept · 0 system · 3 execution
+  13.5/16 strong         art-direction   flatplan: one line weight and one ground throughout; first.jpg 1440: the plan reads at thumbnail size
+  11.5/14 strong         composition     fold scale 9.4×; one peak at screen 4; no layout run above 2
+  12.5/16 strong         motion          strip.jpg: 3 movers, lead first; interruption retargets; reduced frame static
+     9/12 strong         imagery         the yard drawn from the customer's export; image facts: nothing out of proportion
+     8/12 competent      components      interactions.json: the filter drawer keeps focus behind it at 390; the gate tabs pass by keyboard
+     9/10 distinguished  specificity     the to-scale yard recurs on 5 of 7 flatplan screens; competitor swap fails
+     5/7  strong         typography      two working sizes too close (18 and 20 px), report.json type facts
+     4/5  strong         originality     signature: opens as an artefact, no stock section
+     6/8  strong         finish          sheet 390: caption collides with the rule at screen 5
+  78.5/100 · disqualifiers: dead-interactions open (the drawer at 390) · findings: 0 concept · 0 system · 3 execution
 
-JURY: REFINE · 81/100 is below 86 → fixed in this round, judged again → SHIP 87/100
+JURY: REFINE · 78.5/100 is below 86; components 8/12 below 9 → fixed in this round, judged again → SHIP 87/100
 Open: screen-reader pass not performed; real customer quote pending (slot labelled)
 ```
 

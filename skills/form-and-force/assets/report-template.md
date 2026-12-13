@@ -14,7 +14,7 @@ For a fix or a review with no new direction, replace this section with one line 
 ## What changed
 Group by purpose. List meaningful files only.
 - Foundations (tokens, global styles, fonts):
-- Components (new or changed):
+- Components (new or changed), and which concerns each owns (state, focus, gestures, clean-up):
 - Pages and routes:
 - Motion (character, tokens, sequences; what deliberately does not move):
 - Dependencies added, each with its reason, and removed:
@@ -30,6 +30,7 @@ Group by purpose. List meaningful files only.
 | Rendered audit | `audit_page.mjs <urls> --viewports jury` | flags raised and resolved (overflow, broken images, fonts, errors); paths to first, flatplan and sheet |
 | Uniqueness gate | `uniqueness.mjs <report.json> --direction .ff/direction.json` | PASS / PARTIAL / FAIL / BLOCKED, the closest stock page and its share, warnings answered |
 | Motion strips | `motion_strip.mjs <url> --trigger …` | questions raised and the answer to each |
+| Interaction check | `interaction_check.mjs <url> --plan .ff/interactions.json` | PASS / FAIL: n of m interactions passed at which widths, probe failures, listeners or observers that grew |
 | Keyboard pass, by hand | | done on <routes> / not done |
 | Screen reader, by hand | | done with <which> / **not done** |
 | Reduced motion, reviewed | | |
@@ -46,15 +47,17 @@ Evidence: widths · flatplan · states · reduced motion
 Cold read:
 Twin test: structural / first screen only / finish only / worse
 Uniqueness:
+Interactions:
 
-  /20  originality
-  /15  specificity
-  /15  art-direction
-  /15  composition
-  /10  typography
-  /10  authenticity
-  /10  motion
-   /5  craft
+  /16  art-direction
+  /14  composition
+  /16  motion
+  /12  imagery
+  /12  components
+  /10  specificity
+   /7  typography
+   /5  originality
+   /8  finish
   /100 · disqualifiers open:     · findings:   concept ·   system ·   execution
 
 JURY (computed by jury_score.mjs):

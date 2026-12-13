@@ -65,9 +65,15 @@ Weak motion defines the middle and neglects the ends. For anything above a simpl
 
 Sequences of two or more movers are cast and timed in a **motion score** ([template](../reference/templates.md#motion-score)) before they are coded.
 
+## One system, six roles
+
+A page with motion in five places and no system has five ideas about time. The agent plans motion as one system with six roles: **entrance** (what the page is and where to look first), **scroll** (change and progression as the reader moves), **interaction** (answering the person at once), **navigation** (how two views relate), **media** (images and film carrying time) and **exit** (leaving faster than arriving). They share one character and differ in amplitude, and on any screen one role leads while the others stay still. The plan is written per section in the page plan, so motion follows the composition instead of being added to it.
+
+Before anything moves on an event, every trigger is listed in the motion score's **trigger inventory**: the element, the trigger (load, scroll entry or progress, hover, pointer, click or tap, key, focus, drag, route change, state change, media or form event), its states before, during and after, its conditions, what it depends on, its clean-up, and what replaces it on a narrow screen ([motion-direction.md §13](../../skills/form-and-force/references/motion-direction.md#13-the-motion-system-roles-and-triggers)). GSAP is not added by default: CSS, the Web Animations API and View Transitions come first, and a library is added when the work needs what only it does, with one owner for scroll.
+
 ## Scroll, transitions and the signature moment
 
-Scroll is directed, not decorated: scrubbed scenes explain a mechanism, pins are short, and every state is reachable and readable without script. View transitions keep their bearings. Each project has at most one or two signature moments, and the register decides whether it has any. The implementation recipes (CSS transitions, the Web Animations API, View Transitions and FLIP, ScrollTrigger, springs and gestures) and the lifecycles of GSAP, Motion and Lenis, with cleanup, are in [motion-craft.md](../../skills/form-and-force/references/motion-craft.md).
+Scroll is directed, not decorated: scrubbed scenes explain a mechanism, pins are short, and every state is reachable and readable without script. View transitions keep their bearings. With client-side routing, every piece of motion has a lifecycle: torn down when its view leaves, set up again when it returns, focus moved and the title changed on arrival, and a second navigation during a transition wins cleanly. Most broken motion on otherwise finished sites is a missing half of that cycle ([motion-craft.md §16](../../skills/form-and-force/references/motion-craft.md#16-route-transitions-and-re-initialisation)). Each project has at most one or two signature moments, and the register decides whether it has any. The implementation recipes (CSS transitions, the Web Animations API, View Transitions and FLIP, ScrollTrigger, springs and gestures) and the lifecycles of GSAP, Motion and Lenis, with cleanup, are in [motion-craft.md](../../skills/form-and-force/references/motion-craft.md).
 
 ## Reduced motion is a designed version
 
@@ -88,6 +94,17 @@ Spacing between frames is the easing. Order and overlap are the choreography. Fr
 
 A strip cannot show how it feels at speed, under a thumb, or on the fiftieth use. The report says which of those a person checked on a device.
 
+## Prove that it fires every time
+
+A strip shows one moment once. Motion breaks in practice after a route change, on the third open, at 390 wide, under reduced motion, or when the visitor reverses halfway. The interaction check does those things:
+
+```bash
+node scripts/interaction_check.mjs template > .ff/interactions.json     # the trigger inventory, then edit it
+node scripts/interaction_check.mjs <url> --plan .ff/interactions.json   # every width, repeated, interrupted, reduced
+```
+
+Each interaction is played once, repeated, and interrupted, at every width and with reduced motion, waiting until nothing is animating after each step. Between cycles it counts listeners, observers, intervals, GSAP tweens and ScrollTriggers, so a view that sets up again without cleaning up is named. Without an inventory it still finds handlers attached twice, content that never appears, and disclosures, tabs and dialogs that do not open, close or keep focus. A failure is a defect to fix; the jury cannot mark the components strong while one is open ([quality](quality.md#the-interaction-check)).
+
 ## For the agent
 
-[motion-direction.md](../../skills/form-and-force/references/motion-direction.md) · [motion-craft.md](../../skills/form-and-force/references/motion-craft.md) · [motion-score.md](../../skills/form-and-force/assets/motion-score.md) · [performance-engineering.md §7](../../skills/form-and-force/references/performance-engineering.md#7-motion-and-rendering-cost)
+[motion-direction.md](../../skills/form-and-force/references/motion-direction.md) · [motion-craft.md](../../skills/form-and-force/references/motion-craft.md) · [motion-score.md](../../skills/form-and-force/assets/motion-score.md) · [page-plan.md](../../skills/form-and-force/assets/page-plan.md) · [performance-engineering.md §7](../../skills/form-and-force/references/performance-engineering.md#7-motion-and-rendering-cost)

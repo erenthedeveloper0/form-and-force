@@ -148,6 +148,24 @@
    ]
   },
   {
+   "stage": "derive",
+   "ref": "references/craft-curriculum.md",
+   "why": "Twelve disciplines of award-level work as principles, each with how it fails. Read the ones this page touches.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "derive",
+   "ref": "assets/page-plan.md",
+   "why": "The section ledger, the media plan and the conventions kept, written before building so the device reaches past the first screen without becoming a costume.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
    "stage": "build",
    "ref": "references/component-atlas.md",
    "why": "Each component's job, states and tests. Search it by heading; never read it whole and never take designs from it.",
@@ -159,11 +177,34 @@
    "how": "grep -n \"^### \" references/component-atlas.md | grep -i \"<component>\""
   },
   {
+   "stage": "build",
+   "ref": "references/component-craft.md",
+   "sections": "§1–4, §10",
+   "why": "The interaction foundation under a visual layer made for this project; the questions before building; the finish checklist.",
+   "scopes": [
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
    "stage": "floor",
    "ref": "references/floor.md",
    "why": "The ten hard gates, the failures fixed without exception, the registry of defaults and how to justify a trigger.",
    "scopes": [
     "S",
+    "M",
+    "L",
+    "XL",
+    "review"
+   ]
+  },
+  {
+   "stage": "floor",
+   "ref": "references/motion-craft.md",
+   "sections": "§15",
+   "why": "Prove every trigger fires: interaction_check.mjs at every width, repeated, interrupted and under reduced motion.",
+   "scopes": [
     "M",
     "L",
     "XL",
@@ -261,8 +302,8 @@
     {
      "stage": "derive",
      "ref": "references/motion-direction.md",
-     "sections": "§2, §5",
-     "why": "The gate (should this move at all), the life of one interaction, choreography.",
+     "sections": "§2, §5, §13",
+     "why": "The gate (should this move at all), the life of one interaction, and the motion system with its trigger inventory.",
      "scopes": [
       "S",
       "M",
@@ -384,6 +425,37 @@
     }
    ]
   },
+  "transitions": {
+   "about": "Page or route transitions, client-side routing, or motion that must be set up again for each view.",
+   "refs": [
+    {
+     "stage": "derive",
+     "ref": "references/motion-direction.md",
+     "sections": "§9",
+     "why": "What a transition between two views should say about how they relate.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "build",
+     "ref": "references/motion-craft.md",
+     "sections": "§9, §15–16",
+     "why": "View Transitions and FLIP, the set-up and clean-up cycle per route, and proving it with the interaction check.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    }
+   ]
+  },
   "component": {
    "about": "A custom component, or a change to one.",
    "refs": [
@@ -424,6 +496,18 @@
       "review"
      ],
      "how": "grep -n \"^### \" references/component-atlas.md | grep -i \"<component>\""
+    },
+    {
+     "stage": "build",
+     "ref": "references/component-craft.md",
+     "why": "Both layers of an interactive component, its family's premium version and foundation, and the finish checklist.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
     }
    ]
   },
@@ -495,8 +579,8 @@
     {
      "stage": "derive",
      "ref": "references/colour-and-imagery.md",
-     "sections": "§5–9",
-     "why": "Choosing the medium, art-directing photographs, and what to do with none.",
+     "sections": "§5–9, §12–14",
+     "why": "Choosing the medium, art-directing photographs, and what to do with none; the media plan, sourcing and rights, and presenting images.",
      "scopes": [
       "S",
       "M",

@@ -37,8 +37,8 @@ Binary. All must pass, or the report says exactly which did not and why.
 | G4 | No horizontal overflow at 360 to 430 px; zoom is not blocked | `audit_page.mjs` |
 | G5 | Every primary task completes by keyboard; focus is visible, never obscured, never on something invisible | Audit focus walk and a manual pass |
 | G6 | One `h1` and landmarks per page; every control has a name; images have alt text | Audit and a manual pass |
-| G7 | The reduced-motion version keeps all content and controls, and large motion is replaced | Reduced frame in `sheet.jpg`, `motion_strip.mjs --reduced`, and a manual pass |
-| G8 | Every visible control does something real, or is a labelled, bounded demo | A walk through the flows |
+| G7 | The reduced-motion version keeps all content and controls, and large motion is replaced | Reduced frame in `sheet.jpg`, `motion_strip.mjs --reduced`, the interaction check's reduced pass, and a manual pass |
+| G8 | Every visible control does something real, or is a labelled, bounded demo | `interaction_check.mjs` with the trigger inventory, and a walk through the flows |
 | G9 | No fabricated proof and no unsupported claims | Content checked against the truth inventory |
 | G10 | The performance budget for the mode is met in the lab, or the overage is explained with a plan | Audit LCP and CLS; a trace where available |
 

@@ -238,6 +238,40 @@ class DirectionCheck(Temp):
         self.fails_with(doc, r"thumbnail test: .* is a colour or a typeface")
         self.fails_with(doc, r"justified stock-cta-pair")
 
+    def test_a_device_worn_over_every_section_is_a_costume(self):
+        doc = copy.deepcopy(self.good)
+        doc["frames"][0]["spend"] = ["hero", "index", "media", "form"]
+        self.fails_with(doc, r"frame A: the device is at full strength in every section \(4/4\)")
+        doc["register"] = "Radical"
+        code, report = self.check(doc)
+        self.assertEqual(code, 0, "Radical may spend its device everywhere")
+        doc = copy.deepcopy(self.good)
+        doc["frames"][0]["spend"] = ["hero", "index", "media"]
+        code, report = self.check(doc)
+        self.assertEqual(code, 0, "past the register's usual share is a warning, never a failure")
+        self.assertTrue(any("more than a composed page usually spends" in i["text"] for i in report["issues"] if i["level"] == "warn"))
+        self.assertEqual(report["frames"][0]["spent"], "3/4")
+
+    def test_conventions_are_kept_or_bent_with_a_reason(self):
+        doc = copy.deepcopy(self.good)
+        del doc["subject"]["expectations"]
+        self.fails_with(doc, r"subject: 0 visitor expectation\(s\) written; L work names 3")
+        doc = copy.deepcopy(self.good)
+        for e in doc["subject"]["expectations"]:
+            e["keep"] = False
+        self.fails_with(doc, r"every expectation is bent: the visitor has nothing to stand on")
+        doc = copy.deepcopy(self.good)
+        doc["subject"]["expectations"][0]["why"] = ""
+        self.fails_with(doc, r"expectation \"The product itself.*no reason")
+        doc = copy.deepcopy(self.good)
+        doc["frames"][1]["restraint"] = []
+        self.fails_with(doc, r"frame B: no restraint")
+        doc["frames"][2]["spend"] = ["pricing"]
+        self.fails_with(doc, r"frame C: spend names pricing, which the declared sequence")
+        doc = copy.deepcopy(self.good)
+        doc["register"] = "bold"
+        self.fails_with(doc, r"register: \"bold\" is not quiet, composed, expressive or radical")
+
     def test_a_structure_recent_projects_used_is_a_warning_never_a_ban(self):
         history = {"version": 2, "hands": [], "committed": [{"at": "2026-11-01", "project": "elsewhere", "signature": self.good["frames"][0]["signature"]}]}
         Path(self.history).write_text(json.dumps(history), encoding="utf-8")
@@ -379,36 +413,77 @@ class JuryScore(Temp):
         self.assertTrue(any("independence reduced" in w for w in result["warnings"]))
 
     def test_thresholds_decide_the_verdict(self):
-        r = self.mark(copy.deepcopy(self.ship), "originality", 15, "strong")
+        r = self.mark(copy.deepcopy(self.ship), "specificity", 7.5, "strong")
         self.assertEqual(self.computed(dict(r, verdict="REDIRECT")), "REDIRECT")
-        r = self.mark(copy.deepcopy(self.ship), "composition", 10, "competent")
-        self.assertEqual(self.computed(dict(r, verdict="REWORK")), "REWORK")
-        r = self.mark(copy.deepcopy(self.ship), "typography", 7, "strong")   # 84.5 in all
+        r = self.mark(copy.deepcopy(self.ship), "originality", 2, "weak")
+        self.assertEqual(self.computed(dict(r, verdict="REDIRECT")), "REDIRECT", "weak originality is a concept failure")
+        for dim, points in (("composition", 9.5), ("art-direction", 11.5), ("motion", 11.5)):
+            band = "competent" if points / {"composition": 14, "art-direction": 16, "motion": 16}[dim] < 0.7 else "strong"
+            r = self.mark(copy.deepcopy(self.ship), dim, points, band)
+            with self.subTest(dimension=dim):
+                self.assertEqual(self.computed(dict(r, verdict="REWORK")), "REWORK")
+        r = self.mark(copy.deepcopy(self.ship), "components", 8.5, "strong")
+        r = self.mark(r, "finish", 8, "exceptional")
+        r = self.mark(r, "imagery", 11.5, "exceptional")
+        r["scores"]["imagery"]["evidence"].append("first.jpg at 390: the plan crops to one berth, its focal bar kept")
+        _, result = self.score(dict(r, verdict="REFINE"))
+        self.assertEqual((result["computed"], result["total"]), ("REFINE", 87), "a component floor holds whatever the total")
+        r = self.mark(copy.deepcopy(self.ship), "typography", 5, "strong")   # 85.5 in all
         self.assertEqual(self.computed(dict(r, verdict="REFINE")), "REFINE")
-        r = self.mark(copy.deepcopy(self.ship), "craft", 2, "weak")
-        r = self.mark(r, "originality", 20, "exceptional")
-        r["scores"]["originality"]["evidence"].append("uniqueness report: no stock section after the opening")
+        r = self.mark(copy.deepcopy(self.ship), "finish", 3.5, "weak")
+        r = self.mark(r, "art-direction", 16, "exceptional")
+        r = self.mark(r, "composition", 14, "exceptional")
         _, result = self.score(dict(r, verdict="REFINE"))
         self.assertEqual(result["computed"], "REFINE", "nothing may be weak, whatever the total")
-        self.assertIn("craft", result["weak"])
+        self.assertIn("finish", result["weak"])
+
+    def test_a_record_on_the_old_rubric_is_refused_with_a_pointer(self):
+        r = copy.deepcopy(self.ship)
+        r["scores"]["craft"] = r["scores"].pop("finish")
+        r["scores"].pop("imagery")
+        self.invalid(r, r"eight-dimension rubric \(version 1\)")
+        self.assertEqual(len(self.score(r)[1]["errors"]), 1, "the pointer stands alone, not under errors that only follow from it")
+
+    def test_the_interaction_check_binds_the_component_mark(self):
+        report = {"status": "FAIL", "interactions": [{"id": "menu", "status": "FAIL"}], "probes": [{"id": "reveal", "status": "FAIL"}]}
+        r = copy.deepcopy(self.ship)
+        r["evidence"]["interactions"] = {"file": self.dump("interactions.json", report)}
+        self.invalid(r, r"the interaction check failed \(menu, reveal\): record critical.dead-interactions")
+        r["critical"]["broken-animation-states"] = {"where": "flatplan screen 4", "seen": "the second section stays at opacity 0"}
+        self.invalid(r, r"components is marked strong or above while the interaction check failed")
+        r = self.mark(r, "components", 8, "competent")
+        r["verdict"] = "REFINE"
+        code, result = self.score(r)
+        self.assertEqual((code, result["computed"], result["interactions"]), (1, "REFINE", "FAIL"))
+        r = copy.deepcopy(self.ship)
+        r["scores"]["components"]["evidence"] = ["first.jpg at 1440: the controls are drawn with the plan's line weight"]
+        self.invalid(r, r"components: a strong mark or better cites what was operated")
+        r = copy.deepcopy(self.ship)
+        del r["evidence"]["interactions"]
+        code, result = self.score(r)
+        self.assertEqual(code, 0)
+        self.assertTrue(any("interaction check did not run" in w for w in result["warnings"]))
 
     def test_disqualifiers_send_the_work_back_to_their_level(self):
-        for key, level in (("dead-interactions", "REFINE"), ("unfinished-sections", "REWORK"), ("generic-template", "REDIRECT"),
-                           ("direction-mismatch", "REWORK")):
+        for key, level in (("dead-interactions", "REFINE"), ("broken-animation-states", "REFINE"), ("unfinished-sections", "REWORK"),
+                           ("generic-template", "REDIRECT"), ("direction-mismatch", "REWORK")):
             r = copy.deepcopy(self.ship)
             r["critical"][key] = {"where": "flatplan screen 4", "seen": "described plainly"}
             r["verdict"] = level
             with self.subTest(disqualifier=key):
                 self.assertEqual(self.computed(r), level)
 
-    def test_a_twin_of_finish_only_cannot_carry_a_passing_originality(self):
+    def test_a_twin_of_finish_only_cannot_carry_a_strong_originality(self):
         r = copy.deepcopy(self.ship)
         r["twinTest"]["outcome"] = "finish"
-        self.invalid(r, r"Both cannot be true")
+        self.invalid(r, r"originality is marked strong or above. Both cannot be true")
+        r = self.mark(r, "originality", 3, "competent")
+        r["verdict"] = "REDIRECT"
+        self.assertEqual(self.score(r)[1]["computed"], "REDIRECT")
 
     def test_a_verdict_more_lenient_than_the_marks_is_refused(self):
-        r = self.mark(copy.deepcopy(self.ship), "composition", 10, "competent")
-        self.invalid(r, r"more lenient than the marks allow \(REWORK")
+        r = self.mark(copy.deepcopy(self.ship), "composition", 9.5, "competent")
+        self.invalid(r, r"more lenient than the marks allow \(REWORK: composition 9.5/14 below 10")
         r["verdict"] = "REDIRECT"
         self.invalid(r, r"stricter than the marks")
         r["reason"] = "The device fails at 390, which the marks undercount."
@@ -417,7 +492,7 @@ class JuryScore(Temp):
     def test_marks_must_sit_in_their_band_and_point_at_evidence(self):
         r = copy.deepcopy(self.ship)
         r["scores"]["composition"]["band"] = "distinguished"
-        self.invalid(r, r"composition: 12/15 is strong, not distinguished")
+        self.invalid(r, r"composition: 11.5/14 is strong, not distinguished")
         r = copy.deepcopy(self.ship)
         r["scores"]["typography"]["evidence"] = ["looks clean and feels premium", "nice"]
         self.invalid(r, r"is a feeling, not evidence")
@@ -437,6 +512,9 @@ class JuryScore(Temp):
         r = copy.deepcopy(self.ship)
         r["evidence"]["fullPage"] = False
         self.invalid(r, r"a hero screenshot is not enough")
+        r = copy.deepcopy(self.ship)
+        r["coldRead"]["task"] = ""
+        self.invalid(r, r"the flatplan read is incomplete \(peak, swappable, phone, task\)")
 
     def test_no_browser_is_blocked_never_a_pass(self):
         r = copy.deepcopy(self.ship)
@@ -461,6 +539,35 @@ class JuryScore(Temp):
         self.assertEqual(len(result["persisting"]), 1)
         r = dict(copy.deepcopy(self.ship), round=3)
         self.invalid(r, r"past the limit of 2")
+
+
+@require(NODE, "node")
+class MalformedInput(Temp):
+    """Valid JSON that is not a record (null, a number, an array) once crashed four tools with a stack trace."""
+
+    def test_records_that_are_not_objects_are_refused_plainly(self):
+        for value in ("null", "3", '"text"', "[]"):
+            path = os.path.join(self.tmp, "record.json")
+            Path(path).write_text(value, encoding="utf-8")
+            for script, args, code in (("jury_score.mjs", [path], 2), ("direction_check.mjs", [path, "--history", self.history], 2),
+                                       ("deal.mjs", ["record", "--frame", "1", "--device", "berths drawn to scale", "--direction", path, "--history", self.history], 2)):
+                with self.subTest(script=script, value=value):
+                    out = tool(script, *args)
+                    self.assertEqual(out.returncode, code, out.stdout + out.stderr)
+                    self.assertNotIn("    at ", out.stderr, "a stack trace instead of a message")
+                    self.assertRegex(out.stderr, r"is not a (jury record|direction file)")
+            with self.subTest(script="uniqueness.mjs", value=value):
+                out = tool("uniqueness.mjs", path, "--history", self.history)
+                self.assertIn(out.returncode, (2, 3), out.stdout + out.stderr)
+                self.assertNotIn("    at ", out.stderr)
+
+    def test_the_register_is_read_in_any_case_and_a_wrong_one_is_named(self):
+        out = tool("deal.mjs", "hand", "--register", "Composed", "--has", "ui", "--history", self.history, "--json")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(json.loads(out.stdout)["register"]["id"], "composed")
+        out = tool("deal.mjs", "hand", "--register", "loud", "--has", "ui", "--history", self.history)
+        self.assertEqual(out.returncode, 2)
+        self.assertIn('(got "loud")', out.stderr)
 
 
 @require(NODE, "node")

@@ -6,7 +6,9 @@
 //      and measured design facts (scale, alignment, pacing, repetition, balance,
 //      colour, layering, motion inventory) with questions for the critique.
 //   2. What an auditor checks: console errors, overflow, focus visibility, target
-//      size, landmarks, reduced-motion response, LCP/CLS, libraries.
+//      size, landmarks, reduced-motion response, LCP/CLS, libraries; content that
+//      never becomes visible on screen (with full and with reduced motion), and
+//      images stretched out of proportion or shown larger than their files.
 // Heuristic checks flag candidates for review; they do not certify anything, and
 // design facts are facts, not verdicts.
 //
@@ -36,6 +38,7 @@ import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, renderHtml, sleep, slug, stamp, toUrl as resolveUrl } from './browser.mjs';
 import { makeSheet } from './contact_sheet.mjs';
 import { DOM_FACTS, PIXEL_FACTS, TEXT_COLLISIONS, describeDesign, pacing } from './design_facts.mjs';
+import { IMAGE_FACTS, revealPass } from './page_probes.mjs';
 
 const args = process.argv.slice(2);
 const opts = {
@@ -170,6 +173,17 @@ const COLLECT = ({ isMobile, deviceWidth }) => {
   out.skipLink = !!(firstLink && firstLink.tagName === 'A' && /^#/.test(firstLink.getAttribute('href') || '') && /skip|content|main/i.test(firstLink.textContent || ''));
 
   const de = document.documentElement;
+  // A page that scrolls inside an element instead of the document: the flatplan and the scroll shots then see
+  // one screen. Named, so the evidence is not mistaken for a one-screen page.
+  out.nestedScroller = null;
+  if (Math.max(de.scrollHeight, document.body.scrollHeight) <= window.innerHeight + 10) {
+    for (const el of document.body.querySelectorAll('*')) {
+      if (el.clientHeight < window.innerHeight * 0.6 || el.scrollHeight < el.clientHeight + 200) continue;
+      if (!/auto|scroll/.test(getComputedStyle(el).overflowY)) continue;
+      out.nestedScroller = { el: sel(el), scrollHeight: el.scrollHeight };
+      break;
+    }
+  }
   // Mobile browsers zoom out to fit over-wide content (innerWidth grows), so compare with the device width.
   out.layoutViewportWidth = window.innerWidth;
   out.horizontalOverflowPx = Math.max(0, Math.max(de.scrollWidth, window.innerWidth) - deviceWidth);
@@ -405,6 +419,9 @@ async function auditViewport(browser, url, vp, dir, label) {
       result.design.layering.textCollisions = distinct.size;
       result.design.layering.collisionSamples = result.plan.collisions.slice(0, 4);
     } catch (e) { result.designError = String(e.message || e).split('\n')[0]; }
+    // Defects a still can hide: content that stays invisible on screen, and pictures shown badly.
+    try { result.unrevealed = await revealPass(page, vp.height); } catch (e) { result.unrevealedError = String(e.message || e).split('\n')[0]; }
+    try { result.imagePresentation = await page.evaluate(IMAGE_FACTS); } catch { /* reported as not measured */ }
   }
   result.consoleErrors = log.consoleErrors; result.pageErrors = log.pageErrors;
   await ctx.close();
@@ -510,6 +527,7 @@ async function auditReduced(browser, url, vp, dir) {
     await page.screenshot({ path: f, type: 'jpeg', quality: 72 });
     res.shot = f;
     await wheelScroll(page, vp, false);
+    if (opts.planTiles > 0) res.unrevealed = await revealPass(page, vp.height).catch(() => null);   // a reveal that reduced motion switched off but left hidden
     Object.assign(res, await page.evaluate(() => {
       const a = document.getAnimations ? document.getAnimations() : [];
       return { runningAnimations: a.filter((x) => x.playState === 'running').length, reducedMotionQueriesJS: window.__ff ? window.__ff.mq.filter((q) => /reduced-motion/.test(q)).length : null };
@@ -546,12 +564,16 @@ function summarize(r) {
     flag(v.consoleErrors?.length, `console errors (${v.consoleErrors.length}): ${v.consoleErrors.slice(0, 2).join(' | ')}`);
     flag(v.httpErrors?.length, `HTTP errors: ${v.httpErrors.slice(0, 3).join(' | ')}`);
     flag(v.horizontalOverflowPx > 1, `horizontal overflow ${v.horizontalOverflowPx}px${v.layoutViewportWidth > parseInt(v.viewport) ? ' (mobile browser zoomed out to ' + v.layoutViewportWidth + 'px)' : ''}: ${(v.overflowOffenders || []).slice(0, 3).join('; ')}`);
+    flag(v.nestedScroller, `the document does not scroll: ${v.nestedScroller?.el} scrolls ${v.nestedScroller?.scrollHeight}px inside it, so the flatplan, scroll shots and reveal check saw one screen. Judge the rest by hand, and say so`);
     flag(v.h1Count !== 1, `h1 count = ${v.h1Count}`);
     flag(v.unnamedControls?.length, `controls without accessible name: ${v.unnamedControls.slice(0, 5).join(', ')}`);
     flag(v.images?.missingAlt?.length, `images missing alt: ${v.images.missingAlt.length}`);
     flag(v.images?.lazyAboveFold, `lazy-loaded images above the fold: ${v.images.lazyAboveFold}`);
     flag(v.images?.broken?.length, `broken images (loaded, nothing decoded): ${v.images.broken.slice(0, 4).join(', ')}`);
     flag(v.images?.pending, `images still loading after the settle time: ${v.images.pending}`);
+    flag(v.unrevealed?.count, `content never revealed: ${v.unrevealed?.count} element(s) still invisible when scrolled into view and given time to settle: ${(v.unrevealed?.samples || []).slice(0, 3).join('; ')}`);
+    flag(v.imagePresentation?.distorted?.length, `images out of proportion (object-fit: fill): ${(v.imagePresentation?.distorted || []).slice(0, 2).join('; ')}`);
+    flag(v.imagePresentation?.soft?.length, `images shown larger than their files: ${(v.imagePresentation?.soft || []).slice(0, 2).join('; ')}`);
     flag(v.fonts?.failed?.length, `font faces that failed to load: ${v.fonts.failed.join(', ')}`);
     flag(v.fonts?.fallback?.length, `showing a fallback face: ${v.fonts.fallback.join('; ')}`);
     flag(v.smallTargets?.count, `targets < 24px (WCAG 2.5.8 candidates): ${v.smallTargets?.count} e.g. ${(v.smallTargets?.samples || []).slice(0, 3).join(', ')}`);
@@ -589,6 +611,7 @@ function summarize(r) {
     const d = r.viewports[r.viewports.length - 1]?.motion || {};
     L.push(`-- reduced motion: running anims ${d.runningAnimations} → ${r.reduced.runningAnimations ?? '?'}; CSS rules=${d.reducedMotionCssRules} (unreadable sheets ${d.unreadableStylesheets}); JS queries=${r.reduced.reducedMotionQueriesJS}`);
     flag(!d.reducedMotionCssRules && !r.reduced.reducedMotionQueriesJS, 'no prefers-reduced-motion handling detected in readable CSS or matchMedia calls');
+    flag(r.reduced.unrevealed?.count, `under reduced motion, content stays hidden: ${(r.reduced.unrevealed?.samples || []).slice(0, 3).join('; ')}`);
   }
   return L.join('\n');
 }

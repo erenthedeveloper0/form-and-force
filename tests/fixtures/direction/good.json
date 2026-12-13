@@ -33,7 +33,13 @@
       { "proof": "The real planning interface", "exists": true, "slot": "" },
       { "proof": "A week of real arrivals", "exists": true, "slot": "" }
     ],
-    "material": ["ui", "data"]
+    "material": ["ui", "data"],
+    "expectations": [
+      { "what": "The product itself, shown before any sign-up", "keep": true, "why": "harbour masters distrust screens (F13), so the plan has to earn trust by being seen" },
+      { "what": "Pricing reachable from the navigation", "keep": true, "why": "small ports buy against a budget set a year ahead and qualify themselves on price" },
+      { "what": "A sign-in link for existing customers", "keep": true, "why": "the people who return daily are the ones who already use it" },
+      { "what": "A strip of customer logos under the headline", "keep": false, "why": "no harbour has given permission yet; a labelled quote slot stands in" }
+    ]
   },
   "twin": {
     "lines": [
@@ -64,6 +70,8 @@
       "signature": { "hero": "artefact", "heroMedia": "behind", "lead": "drawing", "alignment": "multi-axis", "sequence": ["hero", "index", "media", "form"] },
       "extends": { "grid": "the grid is berth length against hours", "type": "labels are set at the size of the bars they name", "motion": "only the plan moves, when it re-solves", "interaction": "every control acts on the plan", "copy": "every sentence names a berth or a tide" },
       "forbids": ["feature cards", "charts that summarise the plan instead of showing it"],
+      "spend": ["hero", "index"],
+      "restraint": ["the top navigation: Product, Pricing, Sign in", "pricing as a plain table"],
       "sketch": ".ff/frames/a.html"
     },
     {
@@ -84,6 +92,8 @@
       "signature": { "hero": "offset", "heroMedia": "none", "lead": "drawing", "alignment": "single-axis", "sequence": ["hero", "media", "text", "media", "form"] },
       "extends": { "grid": "bands by tide height", "colour": "depth is the only colour change", "motion": "the water level is the only motion", "navigation": "sections are named by tide height" },
       "forbids": ["photographs of boats", "a centred headline"],
+      "spend": ["hero"],
+      "restraint": ["the sign-up form and the pricing table stay plain"],
       "sketch": ".ff/frames/b.html"
     },
     {
@@ -104,6 +114,8 @@
       "signature": { "hero": "index", "heroMedia": "none", "lead": "interface", "alignment": "single-axis", "sequence": ["hero", "index", "split", "text", "form"] },
       "extends": { "grid": "one column of notices and one of the plan", "type": "set as the notices are set", "interaction": "open, compare, assign", "copy": "the notices' own fields" },
       "forbids": ["a hero image", "a logo strip"],
+      "spend": ["index", "split"],
+      "restraint": ["navigation, pricing and sign-in as any software site has them"],
       "sketch": ".ff/frames/c.html"
     }
   ],

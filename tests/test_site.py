@@ -106,7 +106,7 @@ class Build(unittest.TestCase):
             # The landing page says only what the repository says: every script in SKILL.md's table is listed.
             skill = Path(ROOT, "skills", "form-and-force", "SKILL.md").read_text(encoding="utf-8")
             scripts = set(re.findall(r"^\| `scripts/(\S+?\.mjs)", skill, re.M))
-            self.assertEqual(len(scripts), 12)
+            self.assertEqual(len(scripts), 14)
             for name in scripts:
                 self.assertIn(f"<code>{name}</code>", landing)
             docs_home = Path(out, "docs", "index.html").read_text(encoding="utf-8")

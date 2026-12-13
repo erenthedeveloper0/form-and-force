@@ -12,6 +12,7 @@ When the skill runs on an existing project, the first behaviour is investigation
 7. Running checks
 8. Greenfield projects
 9. Reporting
+10. Feedback between stages, and lessons kept
 
 ---
 
@@ -127,3 +128,29 @@ Use assets/report-template.md. Include:
 - Decisions that need the user (real proof assets, legal copy, brand approvals).
 
 Never claim a command passed unless it ran and passed.
+
+## 10. Feedback between stages, and lessons kept
+
+Work improves fastest when each stage hands the next what it learned, briefly. After each milestone of M work and above (the committed direction, the opening, each major section, a component, the motion and transitions, the narrow screens, the final inspection), write one checkpoint:
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/feedback.mjs" add --stage hero --source browser \
+  --keep "the plan reads at thumbnail size at 1440 and 390" \
+  --fix "headline wraps to four lines at 390; set it at 9vw" --next "carry the plan grid into the day sections"
+node "${CLAUDE_SKILL_DIR}/scripts/feedback.mjs" next --stage section     # before starting the next stage
+```
+
+- **Evidence only.** A checkpoint names its source: the browser, the audit, a strip, the interaction check, a test, the jury, a comparison or the user. An impression is not a source.
+- **Short.** At most five observations, about 120 tokens. Only what is new and actionable; the tool drops what was already recorded and says when an open fix has come back.
+- **Defects and suggestions apart.** `--fix` is an observed defect; `--suggest` is a matter of taste and is labelled as one. `--keep` records what works, so the next change does not undo it.
+- **Build on success.** A stage that worked is not restarted. Close fixes with `feedback.mjs done f2` once they are made and checked; `add --from .ff/jury.json` or `--from interactions.json` turns a record into a checkpoint without retyping it.
+
+**Lessons that outlast the project.** When a stage teaches something that would help the next project, record it as one sentence with its evidence and class (general, component, motion, technical, or project):
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/feedback.mjs" learn "Stagger reveals in reading order, not DOM order, when narrow layouts reorder" \
+  --class motion --evidence "jury finding at 390: captions arrived before their images"
+node "${CLAUDE_SKILL_DIR}/scripts/feedback.mjs" recall --stage motion --mode studio   # at the start of a stage
+```
+
+Project lessons (this client's preferences) stay in the project's `.ff/lessons.json`. The others go to a small store on this machine beside the history, as candidates; a candidate becomes a principle only when a second project confirms it or a person does (`--confirmed`). Similar lessons merge, candidates expire after six months, principles retire after eighteen without confirmation, the store keeps a fixed budget, and `retire <id>` removes one that proved wrong. Recall returns only principles and this project's lessons, at most five, chosen by stage and mode. Nothing leaves the machine, `--no-history` turns the store off, and a general lesson never names a client or holds an address.

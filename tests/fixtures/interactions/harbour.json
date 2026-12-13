@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "viewports": ["1280x800", "390x844"],
+  "reduced": true,
+  "interactions": [
+    {
+      "id": "menu",
+      "why": "the main navigation: opens on the press, moves focus in, closes on Escape and gives focus back",
+      "kind": "click",
+      "do": ["click:#menu-button"],
+      "expect": ["visible:#menu", "attr:#menu-button[aria-expanded=true]", "focus-in:#menu"],
+      "undo": ["key:Escape"],
+      "expectUndone": ["hidden:#menu", "attr:#menu-button[aria-expanded=false]", "focus:#menu-button"],
+      "repeat": 3
+    },
+    {
+      "id": "work-route",
+      "why": "the work view after a client-side route change, and back again",
+      "kind": "route",
+      "do": ["click:main a[href='#/work']"],
+      "expect": ["url~=#/work", "visible:main figure", "revealed"],
+      "undo": ["back"],
+      "expectUndone": ["text:main h1~=Moorings", "revealed"],
+      "repeat": 3,
+      "interrupt": false
+    }
+  ]
+}

@@ -9,6 +9,8 @@ One screen of text. Written at commitment ([direction.md](../references/directio
 | **Position** | <one sentence a competitor would not say. It excludes something.> |
 | **Device** | <fact>, therefore <a rule someone could see in a screenshot> |
 | **It forbids** | <the tempting things this device rules out> |
+| **Where it is spent** | <the sections at full strength; everywhere else it shows as a trace> |
+| **Conventions kept** | <what the visitor expects and gets, and each convention bent, with its reason> |
 | **The frame** | <path to the chosen sketch> · lens <name> · structure <name> · narrative <name> · lead medium <name> |
 | **Its structure** | <the declared signature: the opening kind, where the picture sits, the lead medium, the order of section kinds. `uniqueness.mjs` checks the build against it> |
 | **Runner-up** | <the frame to reconsider first if the jury redirects> |

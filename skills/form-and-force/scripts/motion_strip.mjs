@@ -90,7 +90,9 @@ if (opts.exit && opts.exit !== 'undo' && (!exitWith || exitWith.kind === 'load' 
 if (opts.interrupt !== null && !(opts.interrupt >= 0)) fail('--interrupt takes a time in ms');
 if (trigger.kind === 'scroll' && !/^\d+-\d+$/.test(trigger.arg)) fail('scroll takes <from>-<to> in px, for example scroll:0-2400');
 if (!(opts.rate > 0 && opts.rate <= 1)) fail('--rate takes a number above 0 and up to 1');
-if (!(opts.frames >= 2 && opts.frames <= 40)) fail('--frames takes 2 to 40');
+if (!(Number.isInteger(opts.frames) && opts.frames >= 2 && opts.frames <= 40)) fail('--frames takes a whole number from 2 to 40');
+if (opts.span !== null && !(opts.span > 0)) fail('--span takes a time in ms above 0');
+if (!(opts.wait >= 0)) fail('--wait takes a time in ms');
 let vp;
 try { [vp] = parseViewports(opts.viewport); } catch (e) { fail(e.message); }
 const span = opts.span || (trigger.kind === 'load' ? 1800 : 900);
@@ -219,11 +221,12 @@ async function capture(browser, reduced) {
     const m = /^(\d+)-(\d+)$/.exec(trigger.arg);
     const from = Number(m[1]), to = Number(m[2]);
     await page.evaluate(() => window.__ffShift && window.__ffShift(true)).catch(() => {});
+    const clip = await clipFor(page);                               // --clip <selector> frames one element; the default is the viewport
     for (let k = 0; k < opts.frames; k++) {
       const y = Math.round(from + ((to - from) * k) / (opts.frames - 1));
       await page.evaluate((v) => window.scrollTo(0, v), y);
       await sleep(260);
-      await shoot(`y=${y}`, null);
+      await shoot(`y=${y}`, clip);
     }
   } else {
     const step = span / (opts.frames - 1);
@@ -231,6 +234,10 @@ async function capture(browser, reduced) {
     if (trigger.kind === 'load') {
       await cdp.send('Animation.setPlaybackRate', { playbackRate: opts.rate }).catch(() => {});
       await page.goto(url, { waitUntil: 'commit', timeout: 45000 });
+      if (opts.clip && opts.clip !== 'viewport') {                  // framed where the element first appears
+        await page.waitForSelector(opts.clip, { state: 'attached', timeout: 8000 }).catch(() => {});
+        clip = await clipFor(page);
+      }
       t0 = Date.now();
     } else {
       await page.goto(url, { waitUntil: 'load', timeout: 45000 });

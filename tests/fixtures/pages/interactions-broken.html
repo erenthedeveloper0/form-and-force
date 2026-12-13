@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Works: interactions with planted defects</title>
+<!-- A calibration fixture for interaction_check.mjs and audit_page.mjs. It looks
+     like interactions-sound.html, and every control has a defect of a kind seen
+     in real builds:
+       - the menu is initialised twice, so each press toggles it twice and it never opens;
+       - the accordion says it is expanded while its panel stays closed;
+       - the tabs ignore the arrow keys;
+       - the dialog opens without moving focus into it, and Escape does nothing;
+       - the reveal observer looks for a class nobody uses, so content stays invisible;
+       - under reduced motion the reveal script stops, and the content it hides stays hidden;
+       - every route change adds a listener and an observer and removes neither,
+         and the new view's reveals are never set up. -->
+<style>
+  :root { --dur: 180ms; --ease: cubic-bezier(.2, .7, .2, 1); }
+  body { margin: 0; font: 17px/1.5 system-ui, sans-serif; color: #1b1b1b; background: #f4f1ea; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; position: relative; }
+  #menu { position: absolute; right: 24px; top: 64px; background: #1b1b1b; padding: 12px 18px; opacity: 0; visibility: hidden; transition: opacity var(--dur) var(--ease), visibility 0s linear var(--dur); }
+  #menu.open { opacity: 1; visibility: visible; transition: opacity var(--dur) var(--ease), visibility 0s; }
+  #menu a { display: block; color: #f4f1ea; padding: 6px 0; }
+  main { padding: 0 24px 80px; max-width: 760px; }
+  section { min-height: 70vh; padding-top: 40px; }
+  .js .reveal:not(.in) { opacity: 0; }
+  .reveal { transition: opacity 240ms var(--ease); }
+  .accordion-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur) var(--ease); }
+  .accordion-panel > div { overflow: hidden; }
+  .accordion-panel.is-open { grid-template-rows: 1fr; }
+  #archive { display: none; position: fixed; inset: 20% 20% auto; background: #fff; padding: 24px; border: 1px solid #1b1b1b; }
+  #archive.shown { display: block; }
+  button { font: inherit; min-height: 44px; padding: 0 14px; }
+</style>
+</head>
+<body>
+<header>
+  <a href="#/">Harbour Works</a>
+  <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main"><a href="#/work">Work</a><a href="#/">Studio</a><a href="#/">Contact</a></nav>
+</header>
+<main id="view"></main>
+<script>
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const views = {
+    '/': `<section><h1 class="reveal">Moorings, cranes and the people who work them</h1>
+      <p class="reveal">We document working harbours: the berths, the tides, the shifts.</p>
+      <p><a href="#/work">See the work</a></p>
+      <button type="button" class="accordion-button" aria-expanded="false" aria-controls="faq">What do we photograph?</button>
+      <div class="accordion-panel" id="faq"><div><p>The quay at low water, every crane on the berth, the change of shift at six.</p></div></div></section>
+      <section><h2 class="reveal">Three harbours, one method</h2>
+      <div role="tablist" aria-label="Harbours">
+        <button role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">Rotterdam</button>
+        <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Hamburg</button>
+        <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Antwerp</button></div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1"><p>Forty berths, photographed at the same hour.</p></div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>The Elbe at the turn of the tide.</p></div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p>A night shift, from the first crane to the last.</p></div></section>
+      <section><p class="reveal late">Every photograph is dated and placed on the quay where it was taken.</p>
+      <button type="button" id="open-dialog" aria-haspopup="dialog" aria-controls="archive">Request the archive</button>
+      <div id="archive" role="dialog" aria-labelledby="archive-title"><h2 id="archive-title">The archive</h2><p>Sent as a list of dated files.</p>
+      <button type="button" id="close-dialog">Close</button></div></section>`,
+    '/work': `<section><h1 class="reveal">Work</h1><p class="reveal">Rotterdam, Hamburg and Antwerp, 2019 to 2026.</p>
+      <figure class="reveal"><p>Berth 7 at 06:00, before the change of shift.</p></figure><p><a href="#/">Back to the studio</a></p></section>`,
+  };
+
+  function setupReveals(root) {
+    if (reduce) return;                                   // defect: stops the reveal, leaves the hiding CSS in force
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); }));
+    root.querySelectorAll('.reveal:not(.late)').forEach((el) => io.observe(el));
+    root.querySelectorAll('.revea1').forEach((el) => io.observe(el));   // defect: a class nobody uses, so .late never reveals
+  }
+  function setupControls(root) {
+    root.querySelectorAll('.accordion-button').forEach((b) => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', open);   // defect: the CSS reads .is-open
+    }));
+    root.querySelectorAll('[role=tablist]').forEach((list) => {
+      const tabs = [...list.querySelectorAll('[role=tab]')];
+      list.addEventListener('click', (e) => {
+        const tab = e.target.closest('[role=tab]'); if (!tab) return;
+        tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+      });                                                 // defect: no arrow keys
+    });
+    const opener = root.querySelector('#open-dialog');
+    if (opener) opener.addEventListener('click', () => document.getElementById('archive').classList.add('shown'));   // defect: focus stays outside; no Escape
+  }
+  function route() {
+    const view = document.getElementById('view');
+    view.innerHTML = views[location.hash.slice(1) || '/'] || views['/'];
+    if (!window.__first) { setupReveals(view); window.__first = true; }   // defect: later views never get their reveals
+    setupControls(view);
+    window.addEventListener('resize', () => view.dataset.w = innerWidth);   // defect: added on every route, never removed
+    new IntersectionObserver(() => {}).observe(view);                      // defect: a new observer on every route
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // defect: the menu is initialised twice, so one press toggles it open and closed again.
+  function initMenu() {
+    const button = document.getElementById('menu-button'), menu = document.getElementById('menu');
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open)); menu.classList.toggle('open', open);
+    });
+  }
+  initMenu();
+  document.addEventListener('DOMContentLoaded', initMenu);
+</script>
+</body>
+</html>

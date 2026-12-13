@@ -18,7 +18,9 @@ From [SKILL.md §5](../../skills/form-and-force/SKILL.md#5-build):
 
 - Real content, real routes, every state: loading, empty, error, success, disabled, long text.
 - Native elements first (`button`, `a`, `dialog`, `details`, form controls). ARIA patterns only where native elements cannot do the job.
-- Carry the device past the first screen.
+- Carry the device past the first screen, where the direction said to spend it, and keep the conventions it said to keep.
+- Compose each section from its content: the visitor's question it answers decides its layout, and no two neighbours share a composition by habit. For L and XL work the page plan holds one row per section and one per image before code is written.
+- Images are directed, sourced lawfully and presented at their ratio and focal point; a missing photograph becomes a labelled slot, never a stock substitute or a fabricated screenshot.
 - Compose the narrow screen again. Hover is never the only way to learn or do anything.
 - Motion uses the generated tokens, one owner per animated property, the settled state as the base style, and cleanup for every listener, observer, loop, timeline and GPU resource.
 - No fabricated proof: missing testimonials, logos, metrics or screenshots become labelled slots.
@@ -37,6 +39,14 @@ grep -n -A 16 "^### Pricing tables" references/component-atlas.md
 ```
 
 For custom components it writes a spec first, with a state inventory and a typed contract ([template](../reference/templates.md#component-spec)).
+
+## Components in two layers
+
+[component-craft.md](../../skills/form-and-force/references/component-craft.md)
+
+Every interactive component is built as two layers. The **interaction foundation** is the same quality bar on every project: one state written once and read by both the CSS and the ARIA, pointer events, focus that moves only when asked and returns, native elements first, hover never the only way, animations that start from the current value and never queue, clean-up when the view goes away, gestures with keyboard equivalents, and loading, empty and error states. The **visual construction** belongs to this project alone: its shape, material, type and motion come from the device and the design language, never from a library demo.
+
+The foundation is built and tested first, with the visuals stripped away, then dressed. Before choosing a pattern the agent answers what the content is, what the visitor does with it, and what visual problem the component solves. Each component ends with a finish checklist, and the interaction check proves its states at every width ([quality](quality.md#the-interaction-check)).
 
 ## Engineering references
 

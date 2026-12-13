@@ -79,6 +79,18 @@ These are limits, not bugs, and they are why the cold read and the twin test jud
 5. **Sampling.** Pixel facts and collisions see ten to fourteen screens per width. One lab run, unthrottled.
 6. **The groups themselves.** Thirty pages, sorted by judgement, measured once. The counts support "this question is noisy" or "this question separates". They do not support thresholds finer than the ones in use.
 
+## The page probes, 0.4
+
+0.4 added in-page probes the audit and the interaction check share (`page_probes.mjs`): content on screen that never becomes visible, images out of proportion or shown larger than their files, and counts of what a page attaches. They were run on the two interaction fixtures, a media fixture and eleven live sites ([SITE_STUDY.md](SITE_STUDY.md)).
+
+| Probe | Before calibration | Changed | After |
+|---|---|---|---|
+| Unrevealed content | Two live sites raised it falsely: images of a cursor trail, hidden at rest and absolutely positioned; pictures drawn by a WebGL canvas over hidden source images | Ignore absolutely and fixed positioned decorations up to the element that hides them, and anything under a canvas wider than 40 px | Neither site raises it; the broken fixture still does (an observer on a misspelt selector, and reduced motion left hidden) |
+| Images shown larger than their files | Inline images were named by their whole data address | Named "(inline)" | One live site raises it, truly: a 1440 px cover image shown at 1872 px |
+| One-screen pages | Three live sites measured exactly one screen tall | The audit reports the inner scroller it found | The flatplan's single screen is no longer presented as the page |
+
+Hover, drag and consent dialogs are still not exercised on live sites; the probes ask, and the jury looks.
+
 ## Reproducing it
 
 Run the command above for each URL into its own `--out` directory, then count the question ids in each `report.json` (`viewports[].design.read.questions`). Screenshots of third-party sites are not kept in this repository (see [README.md](README.md#third-party-material)). The fixture pages and their recorded facts are in `tests/fixtures/`, and `tests/test_rendered_tools.py` re-measures them when a browser is available.
