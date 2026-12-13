@@ -124,7 +124,7 @@ read → register → twin → hand → check → sketches on a board → commit
 4. **Sketch** each frame, put them on one board, and **choose by looking**, or reject them all and deal again.
 5. **Derive** composition, type, colour, imagery and motion from the chosen frame, and **build** in the project's stack.
 6. **Clear the floor**: ten pass-or-fail gates for accessibility, function, responsiveness, performance and honesty, then the **uniqueness gate**, which compares the built page's structure with the stock pages, the committed direction and recent projects.
-7. **Sit the jury** on the rendered page at five widths: a cold read, a test against the twin, eight dimensions marked out of 100 with evidence, and a verdict computed from the marks that can send the work back to the idea.
+7. **Sit the jury** on the rendered page at five widths: a cold read, a test against the twin, nine dimensions marked out of 100 with evidence (motion, art direction and composition weigh most), and a verdict computed from the marks that can send the work back to the idea.
 
 The loop scales to the job: a one-line fix gets a short pass, a flagship site gets all of it. Every
 step and every word the method uses is explained in [How it works](docs/how-it-works.md).
@@ -139,7 +139,7 @@ step and every word the method uses is explained in [How it works](docs/how-it-w
 | Motion | A gate that can say no, one character that generates every duration and curve, a designed reduced-motion version, and a filmstrip of the result | [Guide](docs/guides/motion.md) |
 | Component atlas | 180 components with their job, states, behaviour and tests, searched one at a time, never copied | [Reference](docs/reference/component-atlas.md) |
 | The floor | Ten hard gates: WCAG 2.2 AA, no overflow, visible focus, reduced motion, real controls, no fabricated proof, performance budgets | [Guide](docs/guides/quality.md) |
-| The jury | A cold read from the first screen, the twin test, eight dimensions out of 100 with evidence, and four verdicts computed from the marks | [Guide](docs/guides/quality.md#the-jury) |
+| The jury | A cold read from the first screen, the twin test, nine dimensions out of 100 with evidence, the interaction check, and four verdicts computed from the marks | [Guide](docs/guides/quality.md#the-jury) |
 
 Every decision cites a fact about the subject. Nothing is invented: missing testimonials, logos and
 numbers become labelled slots. The agent works in your stack and keeps your uncommitted work, and its
@@ -236,10 +236,10 @@ What is missing is evidence that the method improves outcomes.
 
 - **The full method**, from reading the subject to the jury's verdict, routed by `SKILL.md` so a
   small fix reads little and a full site reads everything it needs.
-- **18 references** covering direction, composition, typography, colour and imagery, creative
+- **20 references** covering direction, composition, typography, colour and imagery, creative
   coding, motion, experience flow, components, accessibility, responsive design, performance and
-  security, and **5 templates** the agent fills in.
-- **Twelve tools** with one command-line contract, four of them working in a real browser.
+  security, and **6 templates** the agent fills in.
+- **Fourteen tools** with one command-line contract, five of them working in a real browser.
 - **A distribution** that installs as a Claude Code plugin from GitHub or a clone, and builds a
   standalone ZIP that is byte-for-byte reproducible.
 
@@ -321,9 +321,9 @@ verification, from free tests to human judgement.
 ```text
 skills/form-and-force/   the skill: everything that ships to users
   SKILL.md               the operating manual
-  references/            18 references: method, craft, motion, components, engineering
-  scripts/               12 tools, 3 shared modules, the deck and the reading routes
-  assets/                5 templates the agent fills in
+  references/            20 references: method, craft, motion, components, engineering
+  scripts/               14 tools, 4 shared modules, the deck and the reading routes
+  assets/                6 templates the agent fills in
 .claude-plugin/          plugin manifest, one-plugin marketplace, listing icon
 docs/                    the documentation, readable here and built into the site
 site/                    the documentation site's builder and theme

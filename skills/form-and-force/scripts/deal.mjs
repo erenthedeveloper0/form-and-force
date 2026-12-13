@@ -129,7 +129,9 @@ function stale(history) {
 }
 
 function dealHand() {
-  const reg = registerOf(opt('register'));
+  const given = opt('register');
+  const reg = registerOf(given && given.toLowerCase());
+  if (!reg && given) die(`--register takes ${DECK.registers.map((r) => r.id).join(' | ')} (got "${given}").`);
   if (!reg) die(`--register is required: ${DECK.registers.map((r) => r.id).join(' | ')}.\nSet it from the brief before dealing (references/direction.md); the script will not choose it for you.`);
   const n = Number(opt('frames', 3));
   if (!Number.isInteger(n) || n < 1 || n > 4) die('--frames takes 1 to 4');
@@ -222,7 +224,7 @@ function record() {
   const n = Number(opt('frame'));
   const frame = hand && n >= 1 && n <= hand.frames.length ? hand.frames[n - 1] : null;
   const entry = {
-    at: today(), project, register: hand ? hand.register : opt('register'), device,
+    at: today(), project, register: hand ? hand.register : (opt('register') || '').toLowerCase() || null, device,
     lens: frame ? frame.lens : opt('lens'), archetype: frame ? frame.archetype : opt('archetype'),
     narrative: frame && frame.narrative ? frame.narrative : opt('narrative'),
     type: (opt('type') || '').split(',').map((s) => s.trim()).filter(Boolean),
@@ -233,6 +235,7 @@ function record() {
   if (directionFile) {
     let doc;
     try { doc = JSON.parse(fs.readFileSync(directionFile, 'utf8')); } catch (e) { die(`--direction: cannot read ${directionFile} (${e.code || e.message})`); }
+    if (!doc || typeof doc !== 'object' || Array.isArray(doc)) die(`--direction: ${directionFile} is not a direction file (a JSON object)`);
     const chosen = (doc.frames || []).find((f) => f.label === doc.chosen) || (n >= 1 ? (doc.frames || [])[n - 1] : null);
     if (!chosen || !chosen.signature) die('--direction: the file names no chosen frame with a declared signature (references/direction.md §7)');
     const keep = ['hero', 'heroMedia', 'ctaPair', 'alignment', 'lead', 'sequence'];

@@ -63,6 +63,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Gates** need a reason, a skip and keyboard access.
 - **Lifespan:** campaign sites decay. Plan a static archive and a sunset date.
 - **The twin:** a dark page, a large object rotating, a word-by-word statement.
+- **Keep convention:** a way to skip or leave the experience; the facts of the campaign (what, when, where, how to take part) reachable without playing it.
 - **Verify:** time to meaningful content on a mid-range phone; share previews; sound muted by default.
 
 ## 4. Studio, agency and portfolio
@@ -72,6 +73,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Signature:** one authored mechanic that proves the studio's own craft. A borrowed format proves someone else's.
 - **The twin:** a minimal white grid of thumbnails with video on hover; or a dark page with an "Enter" gate and a custom cursor.
 - **Keep convention:** a fast, complete index; a direct link to every project; readable text.
+- **A voice is not a costume.** A studio with an editorial or architectural voice is still a studio: work, services, people and contact must read as what they are. Spend the device on the index and the cases, not on renaming the navigation.
 - **Verify:** can someone on a phone reach a relevant case in two actions? Does each case state its outcome?
 
 ## 5. Luxury and premium brand
@@ -91,6 +93,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Product page essentials:** price, variants, stock, delivery and returns, size help, real imagery at full fidelity, a persistent add-to-cart on phones, reviews only if real.
 - **The twin:** a hero carousel, a grid of identical cards, a hover-only second image.
 - **Never:** fake scarcity, invented reviews, key images hidden in a carousel.
+- **Keep convention:** the cart in its usual corner, product photography at full fidelity, prices and variants where shoppers look for them, the checkout as plain as a form can be.
 - **Verify:** add-to-cart and checkout end to end (a bounded mock if there is no back end), error and out-of-stock states, input delay on variant switching.
 
 ## 7. SaaS marketing site
@@ -100,6 +103,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Pricing:** compared by the job to be done; honest limits; an enterprise route; questions taken from real objections.
 - **The twin:** a headline over a gradient, a screenshot in a browser frame, three feature cards with icons, "trusted by" logos, a pricing table.
 - **AI products and developer tools** have a twin of their own: a dark page, a glowing gradient or orb, a chat or terminal mock that shows no real output, "powered by AI" badges. Their real material is the output itself (a diff, a query and its result, a generated artefact with its input), and showing it at commanding scale is usually the device.
+- **Keep convention:** navigation with product, pricing and sign-in; a visible primary action on every screen; security, pricing and contact one step away.
 - **Verify:** the twin test with a direct competitor's name; every number traced to a source; the uniqueness gate (`uniqueness.mjs`) against the centred and split-hero landing pages.
 
 ## 8. SaaS and web application
@@ -109,6 +113,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Motion layers:** feedback and continuity only. Nothing triggered from the keyboard animates. 80 to 250 ms.
 - **The device** usually lives in the interaction model, the shape of the data and the typography of numbers and labels.
 - **The twin:** the component library's demo: a sidebar, a top bar, cards with soft shadows.
+- **Keep convention:** the platform's own controls and shortcuts, standard form behaviour, undo where a mistake costs work. People learn the product, not a metaphor.
 - **Verify:** state inventories complete; tasks completed by keyboard alone; a second screen that is consistent with the first; input delay under realistic data sizes.
 
 ## 9. Dashboard, admin and data-heavy interface
@@ -118,6 +123,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Motion layers:** feedback, and continuity that preserves object constancy (bars that change length, rows that reorder). No arrival animation on every load.
 - **Charts** are chosen by task (compare, trend, distribution, composition, relationship), labelled directly, encoded redundantly, with a table alternative.
 - **The twin:** a row of metric cards with sparklines, neon charts on black, a "live" pulse.
+- **Keep convention:** charts that read as charts, tables that sort and filter as tables do, units and time ranges always visible.
 - **Verify:** realistic volumes (thousands of rows, virtualised); empty and error panels; keyboard movement through grids; number formatting and locale.
 
 ## 10. Editorial, publication and long-form story
@@ -127,6 +133,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Scroll stories:** text leads and graphics follow. Every step is reachable by keyboard and by link. A static version tells the same story.
 - **Motion layers:** narrative inside the story's graphics; almost nothing in the reading chrome.
 - **The twin:** a parallax hero photograph, paragraphs that fade up, a drop cap.
+- **Keep convention:** a headline, a byline and a date; reading text in one column at a comfortable measure; links that look like links.
 - **Verify:** a measure of 45 to 75 characters; reading one-handed on a phone; the reduced-motion story intact; an acceptable reader or print view.
 
 ## 11. Experimental, immersive and generative
@@ -135,6 +142,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Priorities:** the idea, the first five seconds, the mechanic, performance on target devices, a parallel accessible layer with the same content, a reduced-motion version.
 - **Engineering:** device tiers and quality scaling; loops paused when hidden; resources disposed; sound opt-in; a poster frame; a no-WebGL fallback ([creative-coding.md](creative-coding.md)).
 - **The twin:** particles that form a logo; an exploded product render; a neon grid; a blob that follows the pointer.
+- **Keep convention:** an escape hatch: a plain route to the same content, and controls that say what they do.
 - **Verify:** in a headed browser and on a real mid-range phone (headless GPUs stall); stable memory across navigation; frame time; the fallback path.
 
 ## 12. Design system and component library
@@ -142,6 +150,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Key frame:** a specimen page that uses the system to document itself.
 - **Priorities:** token architecture (primitive, role, component); accessible primitives with documented states; composition patterns; generated motion tokens; theming; documentation that demonstrates.
 - **The twin:** renamed library defaults, one radius and one shadow, pages of static swatches.
+- **Keep convention:** platform semantics for every primitive (a button is a button), documented states, names a developer would guess.
 - **Verify:** every component in every state; keyboard support; right-to-left and long text; dark mode; reduced motion; a visual regression baseline.
 
 ## 13. Redesign or audit of an existing product
@@ -164,6 +173,7 @@ The register in the table is where to start. The brief decides ([direction.md](d
 - **Priorities:** the task (hours, prices, contact, booking, eligibility); plain language; speed; accessibility well beyond the minimum.
 - **Do not** add an effect, a concept or a scroll sequence to make it more impressive. Overwrought is a failure here.
 - **The twin:** a stock photograph, "Welcome to", three service cards, a contact form.
+- **Keep convention:** opening hours, prices, address and contact where people look first; a phone number that dials; plain navigation labels.
 - **Verify:** the main task completed on a phone in under a minute; the page readable at 200% zoom; nothing invented.
 
 ## 15. Prototype and exploration

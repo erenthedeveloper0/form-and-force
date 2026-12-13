@@ -92,6 +92,18 @@ One project can hold two registers on different routes: a storefront's story pag
 
 Every register has a floor and two failures, printed with every hand: **timid** (under-reaching for the register) and **overwrought** (over-reaching). Both are failures. A Quiet page that looks like a component demo has failed as surely as a brochure site that scroll-jacks.
 
+### Conventions to keep, and where the device is spent
+
+A device is a lens on the subject, not a costume for the whole site. An agency with an editorial voice is still an agency: a visitor comes to see the work, understand the services and make contact, and a site turned entirely into a magazine (issue numbers on the navigation, a masthead for a contact page, every case study set as a feature) has traded the visitor's task for the metaphor. That is the overwrought failure, and it starts in the plan.
+
+Before the hand is dealt, write what the subject's visitors expect from this kind of site (`subject.expectations`): three to six expectations at L and XL, two at M. For each, decide whether the page **keeps** it, and why. Keep what the visitor's task depends on (findable navigation, the primary action, prices, contact, readable text, the route to purchase); the mode's "Keep convention" line in [project-modes.md](project-modes.md) is the starting list. Bend a convention only for a reason taken from the subject, and write the reason.
+
+Then every frame says where its device is spent:
+- **`spend`**: the sections, by kind from the frame's declared sequence, where the device is at full strength. Usually the opening and one or two scenes that carry the subject's own material.
+- **`restraint`**: what the frame keeps conventional on purpose, so the device has a ground to stand on.
+
+Elsewhere the device shows as a trace: the grid it set, the type it chose, a rule of copy. How much may be spent is the register's decision, not a fixed share: a Quiet page spends its device in one place, a Composed page in a few, an Expressive page in most scenes, a Radical page anywhere, as long as it keeps an escape hatch (a plain route to the same content). `direction_check.mjs` fails a non-Radical frame that spends its device in every section or keeps nothing conventional, and warns when it spends more than its register usually does. The jury reads the same plan as **subject specificity and site coherence** ([jury.md](jury.md) §6): distinctiveness that costs the visitor their task is not distinctiveness.
+
 ## 4. Write down the twin
 
 Before dealing, describe in five lines the page any competent agent would produce from this brief: its structure, its type, its palette, its imagery, its motion. This is the **twin**. Be honest and specific. It is usually good, and that is the problem.
@@ -155,13 +167,13 @@ Four quick tests. A device that fails two is not worth a sketch; answer the lens
 
 Truth still applies: a device may not depend on proof, people or numbers that do not exist.
 
-**Then run the check.** Write each frame into `frames` in the direction file: its cards, position and device, the fact ids it cites, the first-order answer it climbed past, the thumbnail and extension answers, what it forbids, its focal point, hierarchy, interaction and scroll, and its **declared structure** (`signature`: the kind of opening, where the picture sits, the lead medium, the alignment, and the order of section kinds). Write the twin's structure the same way.
+**Then run the check.** Write each frame into `frames` in the direction file: its cards, position and device, the fact ids it cites, the first-order answer it climbed past, the thumbnail and extension answers, what it forbids, its focal point, hierarchy, interaction and scroll, where the device is spent and what stays conventional (`spend`, `restraint`: §3), and its **declared structure** (`signature`: the kind of opening, where the picture sits, the lead medium, the alignment, and the order of section kinds). Write the twin's structure the same way.
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/scripts/direction_check.mjs" .ff/direction.json --scope <M|L|XL>
 ```
 
-It fails a frame whose device cites no fact or only assumptions, reads as a mood, has a thumbnail answer that is a colour or a font, extends to fewer than four aspects, forbids nothing, or asks for a medium the project does not have. It fails a hand whose frames share a family, or whose declared structures are as close as one composition (0.75 or more), or a frame declared as close to the twin. It warns when a frame is organised like one of your recent projects. A FAIL names the frame and the reason; answer that lens again. A PASS means the frames are worth drawing, not that they are good: that is decided on the board.
+It fails a frame whose device cites no fact or only assumptions, reads as a mood, has a thumbnail answer that is a colour or a font, extends to fewer than four aspects, forbids nothing, asks for a medium the project does not have, or (outside Radical) spends its device in every section or keeps nothing conventional. It fails a hand whose frames share a family, or whose declared structures are as close as one composition (0.75 or more), or a frame declared as close to the twin. It warns when a frame is organised like one of your recent projects. A FAIL names the frame and the reason; answer that lens again. A PASS means the frames are worth drawing, not that they are good: that is decided on the board.
 
 ## 8. Sketch key frames and choose by looking
 

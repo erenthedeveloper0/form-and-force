@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships twelve command-line tools, three shared modules and two data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the four rendered tools, which is resolved at run time and never installed by the tools themselves.
+The skill ships fourteen command-line tools, four shared modules and two data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the five rendered tools, which is resolved at run time and never installed by the tools themselves.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -10,7 +10,7 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 |---|---|
 | **Runtime** | Node 18 or newer |
 | **Help** | Every tool prints its usage with `--help` or `-h` and exits 0, without opening a browser or writing anything |
-| **Exit codes** | 0 success; 1 a failure the tool exists to report (a C finding under `--strict`, a trigger that could not be reached, a direction or a page that fails its check, a verdict other than ship); 2 a usage error, a missing input, a missing browser, incomplete coverage under `--strict`, or an invalid jury record; 3 blocked (`uniqueness` and `jury_score`, when there is no rendered evidence to judge) |
+| **Exit codes** | 0 success; 1 a failure the tool exists to report (a C finding under `--strict`, a trigger that could not be reached, a direction or a page that fails its check, an interaction that did not fire, a verdict other than ship, a feedback checkpoint refused); 2 a usage error, a missing input, a missing browser, incomplete coverage under `--strict`, or an invalid jury record; 3 blocked (`uniqueness` and `jury_score`, when there is no rendered evidence to judge) |
 | **Network** | None of their own. The rendered tools load only the URLs and files you pass |
 | **Secrets** | No tool opens `.env` or credential files. `inspect_repo` lists that they exist; `slop_scan` reports a secret by file and line, never its value |
 | **Output** | Text for people by default; `--json` for machines where noted. Rendered output goes to the system's temporary directory unless `--out` is given |
@@ -28,7 +28,9 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 | [`audit_page`](#audit_page) | Yes | Read, floor, jury |
 | [`uniqueness`](#uniqueness) | No (reads the audit's or the board's output) | Floor, jury |
 | [`motion_strip`](#motion_strip) | Yes | Jury |
+| [`interaction_check`](#interaction_check) | Yes | Floor, jury |
 | [`jury_score`](#jury_score) | No | Jury |
+| [`feedback`](#feedback) | No | After each milestone |
 | [`contact_sheet`](#contact_sheet) | Yes | Jury |
 
 ## route
@@ -104,7 +106,7 @@ Narratives are drawn last from the same random stream, so a seed from before nar
 
 Every command accepts `--history <file>` and `--no-history`. The history is `~/.form-and-force/history.json` unless `FF_HISTORY` or `--history` says otherwise ([configuration](configuration.md#the-dealers-history)). In `deck.json`, the history and `--json` output a structure is stored under the key `archetype`; `--part archetype` and `deck archetypes` are accepted as older spellings.
 
-Exit 0, or 2 on a usage error (a missing register, a weak reason, a second swap on one frame).
+The register is read without regard to case (`--register Quiet` is `quiet`). A history or direction file that is not a JSON object is refused rather than read as empty. Exit 0, or 2 on a usage error (a missing or unknown register, a weak reason, a second swap on one frame, an unreadable file).
 
 ## direction_check
 
@@ -117,13 +119,14 @@ node scripts/direction_check.mjs template      # a blank direction file
 
 | Checks | Fails when |
 |---|---|
-| The subject | Too few facts with status `fact` for the scope (8 for M, 15 for L and XL), from too few kinds of source (4, 6); a status other than fact, assumption or unknown; no truth inventory |
+| The subject | Too few facts with status `fact` for the scope (8 for M, 15 for L and XL), from too few kinds of source (4, 6); a status other than fact, assumption or unknown; no truth inventory; too few conventions of the category written down with a keep-or-bend decision and a reason (`subject.expectations`: 2 at M, 3 at L and XL); every one of them bent, outside Radical |
 | The twin | Not written in five lines; no declared structure |
 | Each frame | A card that is not in the deck; no narrative at L or XL; a medium needing material the project lacks; no position; a device not written as "fact, therefore rule", made of mood words, citing no fact, or citing only assumptions and unknowns; no first-order answer; a thumbnail answer that is a colour or a typeface; a device shaping fewer than four aspects; nothing forbidden; no focal point or hierarchy; a declared structure that is invalid, too short at L or XL, led by a medium the dealt medium cannot produce, or as close as 0.7 to the twin's |
+| Where the device is spent | A frame with no `restraint` (what it leaves plain); a `spend` naming a section its declared structure does not have; outside Radical, a device spent in every section. Spending it in more sections than the register usually allows (Quiet a quarter, Composed half, Expressive three quarters) warns |
 | The hand | Two frames sharing a lens, structure or narrative family; two declared structures as close as 0.75 (0.6 warns) |
 | The choice | A chosen label that is not a frame; a board that measured two frames as one composition; a justification under 20 characters |
 
-A frame organised like one recorded for another project (0.8 or more) is a warning, never a failure. Exit 0 PASS, 1 FAIL, 2 a usage error or an unreadable file.
+A frame organised like one recorded for another project (0.8 or more) is a warning, never a failure. The register must be one of the four. The conventions and the spend bound how far the idea is pushed: a page that bends everything a visitor expects is a costume, not a direction ([direction.md §3](../../skills/form-and-force/references/direction.md#conventions-to-keep-and-where-the-device-is-spent)). Exit 0 PASS, 1 FAIL, 2 a usage error, an unreadable file or one that is not a JSON object.
 
 ## motion_tokens
 
@@ -186,7 +189,9 @@ node scripts/audit_page.mjs <url|file> [more urls or /routes] [options]
 | `--chromium <path>` | Browser executable (or `FF_CHROMIUM_PATH`) |
 | `--json` | Print the full report as JSON |
 
-A path starting with `/` after an `http(s)` URL is a route on the same origin. Writes `first.jpg` (the first screen at each width, with a blurred copy), `flatplan.jpg` (every screen in order), `sheet.jpg` (the scroll and responsive contact sheet) and `report.json`: console errors, overflow (the outermost offending elements, each with how far it runs past the edge, leaving out anything inside a container that clips or scrolls sideways), broken images, font faces that failed to load and the roles left on a fallback face, focus visibility, target size, landmarks, headings, the reduced-motion response, LCP and CLS from one lab run, libraries detected, design facts with the page's structural signature, and the questions they raise. It waits for fonts before measuring. Exit 0, or 2 on a usage error (including an unknown option or viewport preset) or a missing browser.
+A path starting with `/` after an `http(s)` URL is a route on the same origin. Writes `first.jpg` (the first screen at each width, with a blurred copy), `flatplan.jpg` (every screen in order), `sheet.jpg` (the scroll and responsive contact sheet) and `report.json`: console errors, overflow (the outermost offending elements, each with how far it runs past the edge, leaving out anything inside a container that clips or scrolls sideways), broken images, font faces that failed to load and the roles left on a fallback face, focus visibility, target size, landmarks, headings, the reduced-motion response, LCP and CLS from one lab run, libraries detected, design facts with the page's structural signature, and the questions they raise. It waits for fonts before measuring.
+
+Three checks look for defects a still image can hide. Content that never becomes visible: each screen is scrolled into view, given time to settle, and anything still transparent, clipped or pushed off its place is listed (`unrevealed`), with full motion and again under reduced motion, where a reveal that was switched off but left hidden is the usual cause. Images out of proportion (`object-fit: fill` on a picture of a different shape) and images shown more than about 1.3 times larger than their files on the device's pixel ratio (`imagePresentation`). And a page whose document does not scroll because an element scrolls inside it (`nestedScroller`): the flatplan and the scroll shots then saw one screen, and the summary says so instead of treating the page as one screen long. Exit 0, or 2 on a usage error (including an unknown option or viewport preset) or a missing browser.
 
 ## uniqueness
 
@@ -238,7 +243,37 @@ node scripts/motion_strip.mjs <url|file> --trigger <what> [options]
 | `--out <dir>` | Default: `<tmp>/ff-motion/<slug>-<time>` |
 | `--json` | Print the inventory as JSON |
 
-Writes `strip.jpg` and `motion.json`, including layout shift during the moment and each animation's declared delay. CSS animations, transitions and the Web Animations API are slowed through the DevTools playback rate, and JavaScript clocks are scaled by the same factor; video and network time are not. Exit 0; 1 when the trigger's element cannot be reached within 8 seconds; 2 on a usage error or a missing browser.
+Writes `strip.jpg` and `motion.json`, including layout shift during the moment and each animation's declared delay. `--clip` is honoured for `load` and `scroll` as well as for element triggers. A malformed trigger (`scroll:` without a range, `hover:` without a selector), an unknown `--exit`, and numbers out of range for `--span`, `--frames`, `--rate` or `--interrupt` are refused as usage errors before a browser opens. CSS animations, transitions and the Web Animations API are slowed through the DevTools playback rate, and JavaScript clocks are scaled by the same factor; video and network time are not. Exit 0; 1 when the trigger's element cannot be reached within 8 seconds; 2 on a usage error or a missing browser.
+
+## interaction_check
+
+Checks that interactions work by doing them, in a real browser. It reads the trigger inventory (`.ff/interactions.json`: each designed interaction, the actions that start it, the state it must reach, the way back and the state after that) and plays each one once, repeated, interrupted, at every width and under reduced motion. It also runs generic probes that need no inventory.
+
+```bash
+node scripts/interaction_check.mjs <url|file> [--plan .ff/interactions.json] [--viewports 1440x900,390x844]
+     [--no-reduced] [--no-probes] [--repeat <n>] [--settle <ms>] [--out <dir>] [--json]
+node scripts/interaction_check.mjs template      # a blank inventory, with every action and check it understands
+```
+
+| Pass | Fails when |
+|---|---|
+| Once | A check after a step does not hold: the menu is not visible, focus did not move, `aria-expanded` was not set, the URL did not change |
+| Repeated | Something accumulates from one cycle to the next: event listeners, observers, intervals, GSAP tweens, ScrollTriggers |
+| Interrupted | The way in and the way back without waiting in between, then the way in again, leave the page in an invalid state |
+| Widths | Any of the above at a narrow width, emulated as a touch device where hover does not exist |
+| Reduced motion | Any of the above with `prefers-reduced-motion: reduce`, at the widest width each interaction is planned for |
+
+| Probe | Fails when |
+|---|---|
+| Load | Errors on load |
+| Double initialisation | The same handler is attached twice to one element |
+| Rest | Animation frames are requested while nothing should move |
+| Reveal | Content never becomes visible on screen |
+| Disclosures | The page's own disclosure buttons, tabs and dialog triggers do not open, or do not close again, slowly or quickly |
+
+Actions: `click:<sel>` (a tap at a touch width), `hover:<sel>`, `unhover`, `focus:<sel>`, `blur`, `key:<Key>`, `type:<sel>=<text>`, `scroll:<px|sel|bottom>`, `drag:<sel>:<dx>,<dy>`, `goto:<path|url>`, `back`, `forward`, `reload`, `resize:<WxH>`, and `wait:<ms>` as a last resort (at most 3000). Checks: `visible:`, `hidden:`, `attr:<sel>[name=value]` (or `[name]`, `[!name]`), `focus:`, `focus-in:`, `text:<sel>~=<words>`, `count:<sel>=<n>`, `url~=<part>`, `in-view:`, `revealed` and `settled`.
+
+After each action it waits until nothing finite is animating (CSS, Web Animations, GSAP), up to `--settle`, instead of sleeping a fixed time. Motion driven by a hand-written `requestAnimationFrame` loop is invisible to that wait: give those steps a `wait:`. The inventory's grammar is in [motion-craft.md §15](../../skills/form-and-force/references/motion-craft.md#15-proving-that-every-trigger-fires). An interaction with a `viewports` list is run only at those widths; one whose widths were all left out of the run is reported NOT RUN, never passed. A hover at a touch width without a `touch` path is NOT RUN too, with a note. Writes `interactions.json` (its path is what the jury record cites). Exit 0 every check passed, 1 an interaction or a probe failed, 2 a usage error, an unreadable inventory or a missing browser.
 
 ## jury_score
 
@@ -250,7 +285,25 @@ node scripts/jury_score.mjs template [--scope M|L|XL|review]   # a blank record
 node scripts/jury_score.mjs rubric [--json]                    # the rubric, thresholds, bands and disqualifiers
 ```
 
-The record holds who judged, what evidence they saw, the cold read, the twin test, the jury's answers to the uniqueness questions, a band, points and evidence for each of eight dimensions, the thirteen disqualifiers and the findings ([jury.md §6](../../skills/form-and-force/references/jury.md#6-eight-dimensions-out-of-100)). The record is refused (INVALID) when the juror is the builder, the cold read came after the rationale, evidence misses a width or state the scope needs, a mark sits outside its band or cites nothing a reader could open, a finding is vague, a disqualifier is unanswered, the marks contradict the twin test or the uniqueness report, or the stated verdict is more lenient than the computed one. With `--previous`, it names the findings that survived a round and the marks that fell. Exit 0 SHIP, 1 REFINE, REWORK or REDIRECT, 2 INVALID, 3 BLOCKED (no rendered evidence: the verdict is provisional).
+The record holds who judged, what evidence they saw, the cold read (including what the visitor was trying to do), the twin test, the jury's answers to the uniqueness questions, a band, points and evidence for each of nine dimensions, the fourteen disqualifiers and the findings ([jury.md §6](../../skills/form-and-force/references/jury.md#6-nine-dimensions-out-of-100)).
+
+| Dimension | Weight | Minimum to ship |
+|---|---|---|
+| Art direction | 16 | 12 |
+| Composition | 14 | 10 |
+| Motion | 16 | 12 |
+| Imagery and media | 12 | |
+| Components and interaction | 12 | 9 |
+| Specificity and coherence | 10 | 8 |
+| Typography | 7 | |
+| Originality | 5 | |
+| Finish | 8 | |
+
+The ship threshold is 86. The record is refused (INVALID) when the juror is the builder, the cold read came after the rationale or (outside scope M) names no task, evidence misses a width or state the scope needs, a mark sits outside its band or cites nothing a reader could open, a finding is vague, a disqualifier is unanswered, the marks contradict the twin test or the uniqueness report, or the stated verdict is more lenient than the computed one.
+
+The interaction check binds the record. `evidence.interactions` gives its status, or the path of its JSON report. When it failed, the failure must be recorded as one of the disqualifiers it can prove (dead interactions, broken animation states, broken functionality, unusable navigation, an accessibility defect) and components and interaction cannot be marked strong. A components mark of strong or above must cite what was operated: keyboard, focus, touch, states or the check itself.
+
+The verdict follows the cause. REDIRECT for a concept finding or disqualifier, a twin test that found differences of finish only (or found the twin better), weak originality, or specificity under its minimum. REWORK for a system finding or disqualifier, a twin test that fails only on the first screen, or art direction, composition or motion under its minimum. REFINE for a total under 86, components under its minimum, any weak dimension, an execution disqualifier, or a failed floor. A record written for the first rubric (eight dimensions, with craft and authenticity) is refused with a pointer to `template`, because its weights cannot be converted honestly. With `--previous`, it names the findings that survived a round and the marks that fell. Exit 0 SHIP, 1 REFINE, REWORK or REDIRECT, 2 INVALID, 3 BLOCKED (no rendered evidence: the verdict is provisional).
 
 ## contact_sheet
 
@@ -262,12 +315,38 @@ node scripts/contact_sheet.mjs <dir> [--out sheet.jpg] [--height 300]
 
 Exit 0, or 2 when `dir` is not a directory or no browser is available.
 
+## feedback
+
+Feedback between stages, and the lessons that outlast a project. Nothing leaves the machine.
+
+```bash
+node scripts/feedback.mjs add --stage <stage> --source <source> [--keep "…"] [--fix "…"] [--suggest "…"] [--learn "…"] [--next "…"]
+node scripts/feedback.mjs add --from <.ff/jury.json | interactions.json> [--stage <stage>]
+node scripts/feedback.mjs done <f1 f2…>
+node scripts/feedback.mjs next [--stage <stage>] [--mode <id>]
+node scripts/feedback.mjs show
+node scripts/feedback.mjs learn "<lesson>" --class <class> --evidence "<what showed it>" [--tags a,b] [--confirmed] [--replaces <id>]
+node scripts/feedback.mjs recall [--stage <stage>] [--mode <id>] [--tags a,b] [--limit 5] [--candidates]
+node scripts/feedback.mjs lessons [--all]
+node scripts/feedback.mjs retire <id> --reason "…"
+```
+
+A checkpoint follows a milestone (stages `direction`, `hero`, `section`, `component`, `motion`, `responsive`, `final`) and names the evidence it came from (`browser`, `audit`, `strip`, `interactions`, `test`, `jury`, `comparison`, `user`). It holds at most five observations in about 120 tokens, as KEEP (what works and must survive), FIX (an observed defect, open until `done`; a suggestion is marked as one and kept apart), LEARN and NEXT. A checkpoint that is too long, vague, or written without a source is refused. A fix seen again is reported as persisting, not stored twice. `--from` drafts a checkpoint from a jury record's findings or an interaction report's failures. `next` hands the next stage its open fixes, the last NEXT and the few lessons that apply.
+
+| Lesson class | Kept in |
+|---|---|
+| `project` (this client's preferences) | `.ff/lessons.json`, in the project |
+| `general`, `component`, `motion`, `technical` | `~/.form-and-force/lessons.json`, beside the history |
+
+A lesson enters the shared store as a candidate. It becomes a principle when a second project confirms it, or when a person does (`--confirmed`). Lessons whose words are 60% alike merge. A general lesson that contains a URL, an email address or a file path is refused, so nothing about one client travels to the next. The store keeps a budget of 40 principles, 60 candidates and 20 retired lessons; unconfirmed candidates expire after 180 days and principles after 540, and `retire` removes one that proved wrong. `recall` returns only the few that match the stage, mode and tags. Every command accepts `--dir <project>`, `--lessons <file>` and `--no-history` ([configuration](configuration.md#the-lessons-store)). Exit 0, 1 a refused checkpoint or lesson, 2 a usage error or an unreadable file.
+
 ## Shared modules
 
 | Module | Used by | Does |
 |---|---|---|
 | `browser.mjs` | The rendered tools, and the brand renderer (`brand/build.mjs`) | Resolves Playwright, launches Chromium, parses viewports, renders boards and sheets |
 | `design_facts.mjs` | `audit_page`, `sketch_board`, `uniqueness`, `direction_check` | Measures the rendered page and phrases what it finds as questions. Calibrated on 19 reference sites and 11 templates ([instrument calibration](../../research/INSTRUMENT_CALIBRATION.md)). Also builds the structural signature, compares two signatures, and holds the category's stock pages; those were calibrated on fixture pages only ([design intelligence](../../research/DESIGN_INTELLIGENCE.md)) |
-| `history.mjs` | `deal`, `direction_check`, `uniqueness` | Reads and writes the local history ([configuration](configuration.md#the-dealers-history)) |
+| `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
+| `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |
 | `routes.json` | `route` | The reading routes: what every job of a scope reads, and what each mode and need adds or skips |

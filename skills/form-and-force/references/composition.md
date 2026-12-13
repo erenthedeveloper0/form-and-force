@@ -14,6 +14,8 @@ Composition is art direction, and it is decided before components exist. This fi
 9. The narrow screen is a second composition
 10. Faults, and how to see them
 11. Layout mechanics in CSS
+12. Composing every section from its content
+13. The section ledger
 
 ---
 
@@ -182,3 +184,42 @@ Three checks cost nothing: blur it (is there a shape), shrink it to a thumbnail 
 - Logical properties (`margin-inline`, `inset-block`) keep a composition intact in right-to-left languages.
 - `text-wrap: balance` for headings and `text-wrap: pretty` for body, as enhancements.
 - Stress the frame before trusting it: the longest real headline, a translated string, zoom to 200%, and no images.
+
+## 12. Composing every section from its content
+
+The first screen gets the attention and the sections below get the template. The jury judges the whole site, so every section is composed, and composed from what it holds, not from the kind of section it resembles.
+
+Read the shape of the content first, then choose the composition:
+
+| The content is | Compose it as | Not as |
+|---|---|---|
+| A process with an order | One axis the eye travels: a path, a numbered column, a timeline that keeps its spacing true | Three cards with icons |
+| A comparison | Side by side on one shared axis or scale, the difference made visible | Two paragraphs |
+| A set of real equals | An index or a list with one strong attribute per row; a grid only when the items are images | A grid of identical cards holding only words |
+| One object or product | Scale and space around it; detail crops beside the whole | A small image in a split hero |
+| A number that is real and sourced | At display scale, with its unit, its period and its source in the same view | A counter animating from zero, or any number without a source |
+| A quotation | As a document: the words, a named person, their role, the context | Five stars and a first name |
+| A catalogue or archive | Filters that work, a dense grid, a way to compare | A carousel that hides most of it |
+| A story | A cadence of text and image at changing distances (far, middle, near) | The same image-left, text-right block repeated |
+| A form or a task | Plain, at reading width, every state designed | A decorated form inside a hero |
+
+**One system, many compositions.** Fix what makes the site one thing: the grid and its margins, type roles, colour roles, the motion character, the treatment of edges and images. Vary what makes each section its own: structure, scale, density, ground, image distance, where the largest element sits. A site where every section shares a structure is a template; a site where sections share nothing is a scrapbook.
+
+**Never invent the content a composition wants.** A statistics band without statistics, a logo strip without permission, a team grid without the team: if the material does not exist, the section is a different section, or a labelled slot ([experience-flow.md](experience-flow.md) §8).
+
+## 13. The section ledger
+
+For L and XL work, write the page as a ledger before building, one row per section, in [assets/page-plan.md](../assets/page-plan.md). It extends the flatplan (§5) from pacing to decisions:
+
+| Column | Answers |
+|---|---|
+| Job | The visitor's question this section answers |
+| Content shape | From the table in §12 |
+| Composition | The structure chosen, and what changes from the previous section |
+| Largest element | What the eye lands on |
+| Media | Which image or medium, from the media plan ([colour-and-imagery.md](colour-and-imagery.md) §12) |
+| Device | Full strength, trace or none (the frame's `spend`: [direction.md](direction.md) §3) |
+| Motion | Its role and what leads (motion-direction §13) |
+| At 390 | What the narrow composition does (§9) |
+
+Read the ledger down each column before any code. A column with one value all the way down is a decision made once and copied: in the composition column it is a template, in the device column it is a costume, in the motion column it is a habit. After building, compare the ledger with `flatplan.jpg`; a section that drifted from its row is a finding.

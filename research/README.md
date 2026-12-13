@@ -11,6 +11,8 @@ The evidence behind the Form & Force skill. Nothing in this folder ships in the 
 | [CREATIVE_METHOD.md](CREATIVE_METHOD.md) | Why the 0.2.0 method replaced the concept engine: the diagnosis, the mechanism for each cause, what was learned from other projects and what was left, and what is unproven. |
 | [DESIGN_INTELLIGENCE.md](DESIGN_INTELLIGENCE.md) | Why 0.3 added the subject model, narrative cards, the direction check, the structural signature, the uniqueness gate and the scored jury: the diagnosis of 0.2.3, Taste read from its source with a comparative matrix, the signature's calibration on fixtures, and the scoring tension. |
 | [INSTRUMENT_CALIBRATION.md](INSTRUMENT_CALIBRATION.md) | The design-facts instrument measured on 19 reference sites and 11 templates: what separated them, what did not, what was changed, and what it cannot see. |
+| [SITE_STUDY.md](SITE_STUDY.md) | Twelve award-recognised sites studied whole, section by section: where each spends its idea, what it keeps conventional, and where the audit could not see (0.4). |
+| [COMPONENT_RESEARCH.md](COMPONENT_RESEARCH.md) | How a premium component resource structures interactive components, from its public pages only, within its licence: families, behaviours, gaps, and what the skill took (0.4). |
 | [RESEARCH_GAPS.md](RESEARCH_GAPS.md) | What the research could not establish. |
 | [SOURCE_STATUS.md](SOURCE_STATUS.md) | Verification status of inaccessible or partly accessible sources, with dates and what was inspected. |
 | `captures/<site>/report.json` | Measured output of `skills/form-and-force/scripts/audit_page.mjs` for each corpus site. |

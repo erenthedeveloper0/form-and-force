@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Regression tests for the tools that open a browser: the page audit, the
-sketch board and the motion strip, run on the fixture pages in
-tests/fixtures/pages.
+sketch board, the motion strip and the interaction check, run on the fixture
+pages in tests/fixtures/pages.
 
 They need Playwright with Chromium, which this repository never installs. Set
 FF_PLAYWRIGHT_DIR to a directory that has it (see docs/development/testing.md) and they
@@ -26,6 +26,20 @@ PW = playwright_dir()
 # Fixture pages whose structure the signature is tested on: two stock pages and four that are not.
 SIGNED = ("split-saas", "editorial", "dashboard", "portfolio-type", "product-artefact")
 needs_browser = unittest.skipUnless(PW, "set FF_PLAYWRIGHT_DIR to a Playwright install to run the rendered-tool tests")
+
+
+def jpeg_size(path):
+    """(width, height) from a JPEG's frame header, without an image library."""
+    data = Path(path).read_bytes()
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        if data[i + 1] in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    return None
 
 
 def tool(script, *args):
@@ -227,11 +241,118 @@ class MotionStrip(Rendered):
         self.assertTrue(report["touch"])
         self.assertEqual(report["runs"][0]["animations"], [])
 
+    def test_clip_frames_one_element_for_load_and_scroll(self):
+        report = self.strip("motion-crafted.html", "--trigger", "load", "--clip", "h1", "--span", "300")
+        width, height = jpeg_size(Path(report["dir"], "full-00.jpg"))
+        self.assertLess((width, height), (1440, 900), "--clip <selector> was ignored for load")
+        self.assertLess(height, 900)
+
     def test_failures_are_reported_plainly(self):
+        for bad in (("--frames", "1"), ("--frames", "3.5"), ("--span", "0"), ("--wait", "-5")):
+            out = tool("motion_strip.mjs", PAGES / "motion-crafted.html", "--trigger", "load", *bad)
+            self.assertEqual(out.returncode, 2, bad)
+            self.assertNotIn("    at ", out.stderr, bad)
         self.assertEqual(tool("motion_strip.mjs", "no-such-page.html", "--trigger", "load").returncode, 2)
         self.assertEqual(tool("motion_strip.mjs", PAGES / "motion-crafted.html", "--trigger", "wiggle").returncode, 2)
         self.assertEqual(tool("motion_strip.mjs", PAGES / "motion-crafted.html", "--trigger", "load", "--exit", "undo").returncode, 2)
         self.assertEqual(tool("motion_strip.mjs", PAGES / "motion-crafted.html", "--trigger", "load", "--bogus").returncode, 2)
+
+
+@needs_browser
+class PagePresentation(Rendered):
+    """The audit's facts about images and about content that never becomes visible."""
+
+    def audit(self, page, *extra):
+        out = tool("audit_page.mjs", PAGES / page, "--out", Path(self.tmp, page), "--wait", "300", "--scroll-shots", "1",
+                   "--focus-steps", "3", "--plan-tiles", "6", "--json", *extra)
+        return self.json(out)[0]
+
+    def test_distorted_and_soft_images_are_named_and_a_sound_one_is_not(self):
+        report = self.audit("media-presentation.html", "--viewports", "1440x900", "--no-reduced")
+        facts = report["viewports"][0]["imagePresentation"]
+        distorted, soft = " ".join(facts["distorted"]), " ".join(facts["soft"])
+        self.assertIn("stretched", distorted)
+        self.assertIn("soft", soft)
+        self.assertNotIn("sound", distorted + soft)
+
+    def test_content_left_hidden_is_found_with_and_without_reduced_motion(self):
+        broken = self.audit("interactions-broken.html", "--viewports", "1440x900")
+        self.assertTrue(broken["viewports"][0]["unrevealed"]["count"], "the .late reveal is never observed")
+        self.assertIn("late", " ".join(broken["viewports"][0]["unrevealed"]["samples"]))
+        self.assertTrue(broken["reduced"]["unrevealed"]["count"], "reduced motion leaves the reveals hidden")
+        sound = self.audit("interactions-sound.html", "--viewports", "1440x900")
+        self.assertEqual(sound["viewports"][0]["unrevealed"]["count"], 0)
+        self.assertEqual(sound["reduced"]["unrevealed"]["count"], 0)
+
+
+@needs_browser
+class InteractionCheck(Rendered):
+    """The inventory played on a sound page and on one with planted defects."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        plan = Path(ROOT, "tests", "fixtures", "interactions", "harbour.json")
+        cls.reports = {}
+        for name in ("interactions-sound", "interactions-broken"):
+            out = tool("interaction_check.mjs", PAGES / f"{name}.html", "--plan", plan, "--out", Path(cls.tmp, name), "--json")
+            cls.reports[name] = (out.returncode, json.loads(out.stdout) if out.stdout.lstrip().startswith("{") else None, out.stderr)
+
+    def failures(self, name):
+        _, report, _ = self.reports[name]
+        runs = {(r["id"], r["viewport"], r["motion"]): " | ".join(r["failures"]) for r in report["interactions"] if r["status"] == "FAIL"}
+        probes = [f"{p['id']}: {p['text']}" for p in report["probes"] if p["status"] == "FAIL"]
+        return runs, probes
+
+    def test_the_sound_page_passes_everything(self):
+        code, report, err = self.reports["interactions-sound"]
+        self.assertEqual(code, 0, err[-600:] or json.dumps(report, indent=1)[:2000])
+        self.assertEqual(report["status"], "PASS")
+        self.assertEqual(report["summary"]["passed"], report["summary"]["interactions"])
+        self.assertTrue(any(r["motion"] == "reduced" for r in report["interactions"]), "reduced motion was not run")
+        self.assertTrue(any(p["status"] == "PASS" and p["id"].startswith("disclosure") for p in report["probes"]))
+        self.assertTrue(Path(report["dir"], "interactions.json").is_file())
+
+    def test_every_planted_defect_is_found(self):
+        code, report, _ = self.reports["interactions-broken"]
+        self.assertEqual((code, report["status"]), (1, "FAIL"))
+        runs, probes = self.failures("interactions-broken")
+        text = " || ".join([*runs.values(), *probes])
+        self.assertIn(("work-route", "1280x800", "full"), runs)
+        self.assertRegex(text, r"grew|→", "the route's listeners and observers grow every cycle")
+        self.assertTrue(any(p.startswith("handlers") for p in probes), "the menu is initialised twice")
+        self.assertTrue(any(p.startswith("reveal") and "reduced" not in p for p in probes), "the .late reveal is never observed")
+        self.assertTrue(any(p.startswith("reveal") and "reduced motion" in p for p in probes), "reduced motion leaves content hidden")
+        self.assertTrue(any(p.startswith("disclosure") for p in probes), "the accordion's state and its panel disagree")
+        self.assertTrue(any(p.startswith("tabs") for p in probes), "the tabs ignore the arrow keys")
+        self.assertTrue(any(p.startswith("dialog") for p in probes), "the dialog keeps no focus and ignores Escape")
+
+    def test_a_failure_leaves_a_picture(self):
+        _, report, _ = self.reports["interactions-broken"]
+        shots = [r["shot"] for r in report["interactions"] if r.get("shot")]
+        self.assertTrue(shots and all(Path(s).is_file() for s in shots))
+
+    def test_an_interaction_for_one_width_is_run_there_or_reported_as_not_run(self):
+        plan = json.loads(Path(ROOT, "tests", "fixtures", "interactions", "harbour.json").read_text())
+        plan["interactions"][0]["viewports"] = ["390x844"]
+        plan["interactions"][1]["viewports"] = ["375x812"]
+        plan["interactions"][1]["repeat"] = 1
+        path = Path(self.tmp, "narrow.json")
+        path.write_text(json.dumps(plan))
+        out = tool("interaction_check.mjs", PAGES / "interactions-sound.html", "--plan", path, "--viewports", "1280x800,390x844",
+                   "--no-probes", "--out", Path(self.tmp, "narrow"), "--json")
+        report = json.loads(out.stdout)
+        runs = {(r["id"], r["viewport"], r["motion"]): r["status"] for r in report["interactions"]}
+        self.assertEqual(runs.get(("menu", "390x844", "reduced")), "PASS", "the reduced run goes to the widths the interaction is for")
+        self.assertEqual(runs.get(("work-route", "375x812", "full")), "NOT RUN", "an interaction no width reached is not passed in silence")
+        self.assertEqual(report["summary"]["notRun"], 1)
+
+    def test_refusals_need_no_browser_time(self):
+        self.assertEqual(tool("interaction_check.mjs", PAGES / "interactions-sound.html", "--repeat", "0").returncode, 2)
+        self.assertEqual(tool("interaction_check.mjs", PAGES / "interactions-sound.html", "--plan", Path(self.tmp, "missing.json")).returncode, 2)
+        self.assertEqual(tool("interaction_check.mjs", PAGES / "interactions-sound.html", "--bogus").returncode, 2)
+        template = json.loads(tool("interaction_check.mjs", "template").stdout)
+        self.assertTrue(template["interactions"])
 
 
 class WithoutABrowser(unittest.TestCase):
@@ -242,7 +363,8 @@ class WithoutABrowser(unittest.TestCase):
         with tempfile.TemporaryDirectory() as empty:
             env = {k: v for k, v in os.environ.items() if k != "FF_PLAYWRIGHT_DIR"}
             for script, args in (("audit_page.mjs", [PAGES / "directed.html"]), ("sketch_board.mjs", [PAGES / "directed.html"]),
-                                 ("motion_strip.mjs", [PAGES / "directed.html", "--trigger", "load"]), ("contact_sheet.mjs", [empty])):
+                                 ("motion_strip.mjs", [PAGES / "directed.html", "--trigger", "load"]), ("contact_sheet.mjs", [empty]),
+                                 ("interaction_check.mjs", [PAGES / "directed.html"])):
                 out = run([NODE, str(SCRIPTS / script), *map(str, args)], env=env, cwd=empty)
                 self.assertEqual(out.returncode, 2, script)
                 self.assertIn("Playwright not found", out.stderr, script)

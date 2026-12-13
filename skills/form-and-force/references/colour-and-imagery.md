@@ -14,6 +14,9 @@ What the surfaces are, what is shown on them, and where both come from. Covers c
 9. Icons and small graphics
 10. Delivery
 11. Faults
+12. The media plan
+13. Sourcing and rights
+14. Presenting images
 
 ---
 
@@ -190,3 +193,44 @@ Treat at build time when possible. Live filters on large images cost paint on ev
 | Centre crops at every breakpoint | Nobody looked at the phone |
 | Three or more media competing | No lead medium was chosen |
 | Text in boxes and nothing else | The asset problem was never faced (§6) |
+
+## 12. The media plan
+
+Images are decided before they are found. For every image or film on the page, write one row of the media plan in [assets/page-plan.md](../assets/page-plan.md):
+
+| Column | Answers |
+|---|---|
+| Says | What this image tells the visitor that the words cannot |
+| Subject | What it is of, precisely: "the kiln door at hour 31", not "pottery" |
+| Ratio and crop | Its aspect ratio from the page's ratio set (§7), and the crop |
+| Focal point | Where the subject sits, so every crop keeps it (`object-position`) |
+| With the type | Beside, under, over (with a measured scrim), or apart |
+| Still or moving | And why time matters, if it moves |
+| At 390 | The narrow crop, chosen by hand |
+| Source and licence | Where it comes from and on what terms (§13) |
+
+A plan with the same subject, distance and ratio in every row is a stock folder. A row whose "Says" is empty is decoration: cut it, or find what it should say. When no image exists for a row, the honest answers are a labelled slot, a different medium made in code ([§6](#6-when-there-are-no-assets)), or no image.
+
+## 13. Sourcing and rights
+
+Every image on a shipped page has a lawful source, recorded beside it in the plan.
+
+- **The client's own or commissioned work** is the first choice, and the only one that can show the real product, people and place.
+- **Licensed stock** only under a licence that covers the use, with the licence kept. Choose pictures that could plausibly be the client's; a stock face presented as a customer or an employee is fake proof.
+- **Public domain and open licences** with their conditions met (attribution where required, no endorsement implied).
+- **Generated images** only for illustration or texture, never as evidence: never a product screenshot, a customer, a team member, a place the client does not have, or a result the product did not produce.
+- **Never:** watermarked previews, images copied or hot-linked from other sites, screenshots of other companies' products, or another site's distinctive artwork used as a reference image in the build.
+
+Product screenshots are captured from the real product, with real or clearly labelled sample data. A mock that shows a feature which does not exist is a fabricated claim ([jury.md](jury.md) §6).
+
+## 14. Presenting images
+
+How an image sits in the page decides whether it reads as directed or placed.
+
+- **Hold the ratio set.** Frames use the plan's ratios through `aspect-ratio`; the image fills with `object-fit: cover` and keeps its subject with `object-position`. `object-fit: fill` on a different ratio distorts, and the audit reports it as an image out of proportion.
+- **Serve enough pixels.** Each image needs about its displayed width times the device pixel ratio. The audit reports images shown larger than their files; a soft hero is a finish defect, not a style.
+- **Text over images** needs a measured contrast at every width: a scrim, a ground, or a crop that leaves a quiet area. Check the narrow crop separately; the quiet area moves.
+- **Sequence and distance.** Alternate far, middle and near (§7); change scale between neighbours; let one image be very large.
+- **Responsive sources.** `srcset` and `sizes` for resolution, `<picture>` with `media` for a different crop (§10). Set dimensions so nothing shifts.
+- **Loading.** The first screen's image is eager with `fetchpriority="high"`; everything below is lazy. A reveal animation must never be the only way an image becomes visible: if the script fails, or reduced motion is on, the image is there. `interaction_check.mjs` and the audit report content that stays hidden.
+- **Motion in images** is a crop that opens, a slow scale, a film that plays when seen. Animate `clip-path` or `transform`, not dimensions, and stop loops off screen ([motion-craft.md](motion-craft.md) §7).

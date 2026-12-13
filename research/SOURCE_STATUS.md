@@ -90,6 +90,15 @@ A single run of `tooling/check_external_links.py` over the published Markdown fo
 
 This is a snapshot. Re-run the audit rather than relying on it.
 
+## Sources checked for 0.4, 2026-12-13
+
+| Source | Status | What was inspected |
+|---|---|---|
+| [Awwwards evaluation](https://www.awwwards.com/about-evaluation/) and FAQ | **Verified live and inspected** | Criteria and weights, jury size, dropped scores, thresholds; unchanged from 2026-10 (ledger J1) |
+| Awwwards developer guideline (a linked Google document) | **Inaccessible** | Requires a sign-in; not read. Developer criteria rest on A2 only |
+| [Osmo](https://www.osmo.supply/): home, collection, 13 resource pages, licence, terms | **Verified live and inspected** (public pages only) | Categories, resource descriptions, licence terms. Member-only pages and code were not read (ledger J5) |
+| Twelve sites of the whole-site study ([SITE_STUDY.md](SITE_STUDY.md)) | **Verified live and inspected** for eleven; **Inaccessible** for one (HTTP 403) | Rendered with `audit_page.mjs`; screenshots kept locally and not redistributed |
+
 ## Open items
 
 | Item | Status | Next step |

@@ -18,6 +18,7 @@ You are judging a piece of web work from what was actually rendered. You did not
 - The uniqueness report: <path to the uniqueness.mjs --json output>
 - States to look at: <navigation open at 390, the focus walk, hover on the main controls, an error or empty state>
 - Motion strips and what animated: <paths to each strip.jpg, with the printed inventory>
+- What was operated: <path to interactions.json from interaction_check.mjs, with its printed summary>
 - Floor results: <gates passed and failed, with the commands>
 - The record to fill: <path to .ff/jury.json, from jury_score.mjs template --scope <scope>>, with `juror.context` set to `fresh`
 
@@ -35,32 +36,34 @@ Open the flatplan and add:
 6. Which screen is the peak?
 7. Which screens could be swapped without anyone noticing?
 8. Does the phone column look composed, or stacked?
+9. Can a visitor do what they came for (find the work, the price, the contact, the route to buy) without first learning the page's idea?
 
 Do not edit these answers later.
 
 ## 2. The facts and the strips
-Answer each question the tools raised in one line: what the decision appears to be, or that there appears to be none. In each strip: what answered first, where movement comes from, what happens at the interruption mark, and whether content survives in the reduced strip.
+Answer each question the tools raised in one line: what the decision appears to be, or that there appears to be none. In each strip: what answered first, where movement comes from, what happens at the interruption mark, and whether content survives in the reduced strip. In the interaction report: which triggers failed, at which width, and whether anything stayed hidden or leaked after repeated use.
 
 ## 3. Now open the direction brief
 Compare what was intended with what you saw. Every gap is a finding. Then run the twin test: list what this page does that the twin in the brief does not, counting only differences you can point to in the evidence. Say whether they are structural, first-screen only, finish only, or worse than the twin.
 
 Read the uniqueness report and answer the four questions it leaves to you, from the images: what this subject's identity is, what is memorable, whether the interaction language is distinctive and right, and what other product's site it could be mistaken for.
 
-## 4. Mark eight dimensions, out of 100
+## 4. Mark nine dimensions, out of 100
 For each, first the band in words (weak, competent, strong, distinguished, exceptional), then the points inside it, then evidence that points at an image, a width, a screen or a measured fact. "Competent" means nothing is wrong and nothing is notable: the mark the twin would get.
 
 | Dimension | Points | Ship needs |
 |---|---|---|
-| Originality and structural uniqueness | 20 | 16 |
-| Subject specificity and identity | 15 | 12 |
-| Art direction and visual coherence | 15 | 11 |
-| Composition and layout | 15 | 11 |
-| Typography and information hierarchy | 10 | |
-| Content authenticity and product presentation | 10 | |
-| Motion and interaction | 10 | |
-| Craft, responsiveness and finish | 5 | |
+| Art direction and visual impact | 16 | 12 |
+| Composition and layout quality | 14 | 10 |
+| Motion and transitions | 16 | 12 |
+| Imagery and media direction | 12 | |
+| Component and interaction craftsmanship | 12 | 9 |
+| Subject specificity and site coherence | 10 | 8 |
+| Typography and hierarchy | 7 | |
+| Originality and distinctiveness | 5 | |
+| Responsive, accessible and technical finish | 8 | |
 
-Then answer each of the thirteen disqualifiers ([jury.md](../references/jury.md) §6): `false`, or where and what is seen.
+Judge the whole site, not the first screen: a strong opening over generic sections is marked on the sections. Then answer each of the fourteen disqualifiers ([jury.md](../references/jury.md) §6): `false`, or where and what is seen.
 
 Judge against the register above ([jury.md](../references/jury.md) §7). Restraint is not a fault in Quiet work. Spectacle is not a merit in any register. Do not raise a mark to reach a threshold, and do not lower one to end the loop.
 

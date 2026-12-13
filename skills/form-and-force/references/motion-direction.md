@@ -15,6 +15,7 @@ Motion is a language with a small vocabulary and strict grammar. This file is th
 10. Knowing when to stop
 11. Reduced motion is a designed version
 12. See it before you trust it
+13. The motion system: roles and triggers
 
 ---
 
@@ -300,3 +301,35 @@ The strip plays the moment ten times slower and lays the frames side by side, wi
 - **At a narrow width** (`--viewport 390x844`) the page is treated as a touch device: anything that only happened on hover will not happen.
 
 A strip cannot show how it feels at speed, under a thumb, or on the fiftieth use. Say in the report which of those were checked by a person on a device, and which were not.
+
+## 13. The motion system: roles and triggers
+
+A page with motion in five places and no system has five ideas about time. Plan motion as one system with six roles, each with its own job, then list every trigger before writing code.
+
+| Role | Its job | Usually | Never |
+|---|---|---|---|
+| **Entrance** | Say what the page is and where to look first | One composed arrival on the first screen; the lead before its supports | Every section fading up on load |
+| **Scroll** | Show change, progression or relation as the reader moves | Arrivals cast per scene; one scrubbed sequence where time is the content | Scroll-jacking the reading; a parallax on everything |
+| **Interaction** | Answer the person at once | Press, hover, focus, toggle, drag, in the tokens' response values | Answers slower than 300 ms on frequent controls |
+| **Navigation** | Say how two views relate (§9) | A cut, a directional move, a shared element | Replaying an intro on back |
+| **Media** | Let images and film carry time | A reveal that crops, a film that plays when seen and pauses when not | Autoplay with sound; a loop that never pauses |
+| **Exit** | Let things leave faster than they came | Shorter and quieter than the way in | An exit longer than the entrance |
+
+The roles share one character (§4) and differ in amplitude. Choreograph across them: on any screen, decide which role leads and keep the others still while it does. Write the plan per section in the page plan ([assets/page-plan.md](../assets/page-plan.md)) so the motion follows the composition instead of being added to it.
+
+**The trigger inventory.** Before building anything that moves on an event, list each trigger in [assets/motion-score.md](../assets/motion-score.md):
+
+| Field | Answer |
+|---|---|
+| Element | What it is attached to, by a selector that will exist in the build |
+| Trigger | Page load, scroll entry, scroll progress, hover, pointer movement, click or tap, key, focus, drag, route change, state change, media event, form event |
+| States | The state before, while active, and after (what remains) |
+| Conditions | Width, input type (hover exists or not), reduced motion, data present |
+| Depends on | Fonts, images, a library, another trigger |
+| Clean-up | What is undone when the element or the view goes away |
+| Narrow screen | What replaces hover; what changes at 390 |
+| Reduced motion | The designed version, not just "off" |
+
+Each designed interaction then becomes one entry in `.ff/interactions.json`, which `interaction_check.mjs` plays at every width, repeated, interrupted and under reduced motion ([motion-craft.md](motion-craft.md) §15). A trigger missing from the inventory is a trigger nobody will test.
+
+**Choosing the technology.** CSS transitions and keyframes for states and arrivals; Web Animations for sequences that must be interrupted from script; scroll-driven animations or a light observer for scroll arrivals; GSAP when there are timelines with many members, scrubbed scroll scenes, or physics the project needs; a smooth-scroll library only with a reason ([motion-craft.md](motion-craft.md) §2). Never add GSAP by default, never run two scroll libraries, and never let two systems own one property.

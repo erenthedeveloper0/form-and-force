@@ -17,6 +17,8 @@ How to build the motion decided in [motion-direction.md](motion-direction.md). E
 12. Library lifecycles: GSAP, Motion, Lenis
 13. Performance and cleanup
 14. Testing motion
+15. Proving that every trigger fires
+16. Route transitions and re-initialisation
 
 ---
 
@@ -445,3 +447,54 @@ three.js and React Three Fiber lifecycles are in [creative-coding.md](creative-c
 | `too-many-movers` | Nothing was cast as still | A field whose marks are the content |
 | `nothing-moved` | No CSS or Web Animations ran | The gate said no; the motion is driven from script; or it is a touch viewport and the motion was hover-only |
 | `reduced-still-moves` | Large travel survives reduced motion | Never |
+
+## 15. Proving that every trigger fires
+
+A strip shows how one moment moves. It does not show that the moment happens every time: after a route change, on the third open, at 390 wide, under reduced motion, or when the visitor reverses halfway. Those are where motion breaks in practice, and they are checked by doing them.
+
+Write the **trigger inventory** while planning the motion ([assets/motion-score.md](../assets/motion-score.md)), and keep its executable half in `.ff/interactions.json`: for each designed interaction, the actions that start it, the state it must reach, the way back, and the state after that.
+
+```bash
+node "${CLAUDE_SKILL_DIR}/scripts/interaction_check.mjs" template > .ff/interactions.json   # then edit it
+node "${CLAUDE_SKILL_DIR}/scripts/interaction_check.mjs" <url> --plan .ff/interactions.json
+```
+
+It plays each interaction at every width (narrow widths as touch devices, where `hover` does not exist and `touch` steps replace it), then again with reduced motion. Each one runs once, then repeated (three cycles by default when there is a way back), then interrupted (the way in and the way back with no wait, then the way in again). After every action it waits until nothing finite is animating instead of sleeping. Between cycles it counts what the page has attached: listeners, observers, intervals, GSAP tweens and ScrollTriggers. Growth from one cycle to the next is a leak, and the report names what grew.
+
+Without an inventory it still runs the generic probes: errors on load, the same handler attached twice to one element, animation frames requested at rest, content on screen that never becomes visible (scrolled through and focused), and the page's disclosure buttons, tabs and dialogs operated and reversed, slowly and quickly.
+
+| Failure | Usual cause | Fix |
+|---|---|---|
+| A handler attached twice | The set-up ran twice: an inline script and a `DOMContentLoaded` handler, a framework effect without clean-up, a route hook that re-runs | One owner for initialisation; guard with a flag or return a clean-up |
+| Listeners or observers grow per route | A view's set-up never undone on leave | Every set-up returns its clean-up; the router calls it before the next view (§16) |
+| Content never revealed | The observer watches a selector that matches nothing, or a threshold a short screen never reaches, or set-up ran for the first view only | Observe what the CSS hides; a threshold of 0 to 0.2; set up again on each view |
+| Hidden under reduced motion | The script returns early under reduced motion while the CSS still hides content until the script reveals it | Hide only inside `@media (prefers-reduced-motion: no-preference)`, or reveal everything on the early return |
+| State and ARIA disagree | The script toggles one class and the CSS reads another; `aria-expanded` changes and the panel does not | One state, written once, read by both: an attribute the CSS selects on |
+| Fails only when interrupted | A timeline that cannot reverse, a `transitionend` that never fires, a lock never released | Animate from the current value; treat `transitionend` as optional; release locks on cancel |
+| Hover works, a tap does nothing | The behaviour lives only in `:hover` or `mouseenter` | A tap or focus path, or the content visible without hover |
+
+A FAIL is a defect to fix, not a number to note. The jury reads the same report: a failure left open is recorded as `dead-interactions` or `broken-animation-states` ([jury.md](jury.md) §6). When the check itself is wrong (a selector in the plan that no longer exists, or a step that needs a `wait` because a hand-written animation loop is invisible to the settle check), correct the plan and run it again; never mark around it.
+
+## 16. Route transitions and re-initialisation
+
+Client-side routing turns one page into many, and every piece of motion code then has a lifecycle: set up when a view enters, torn down when it leaves, set up again when it returns. Most broken motion on otherwise finished sites is a missing half of that cycle.
+
+**The cycle, whatever the router**
+1. **Leave:** stop what is running and undo what was set up: `ctx.revert()` for a GSAP context, the view's ScrollTriggers killed, observers disconnected, listeners removed, loops cancelled, WebGL resources disposed.
+2. **Swap:** the new content is in the document. Scroll to the top, or to the restored position on back and forward.
+3. **Enter:** set up for the new view only, then `ScrollTrigger.refresh()` once the new content has laid out (after fonts and images that change its height).
+4. **Announce and focus:** move focus to the new view's heading or main region (`tabindex="-1"`) and change the title. A screen reader user must know the page changed.
+
+**By router**
+- **Barba, Swup, Taxi:** run the cycle in their hooks (leave, enter, content replaced). The old view's scripts keep running unless you stop them, so the clean-up is always yours. Do not transition to the page already shown.
+- **Astro with view transitions:** component scripts run once; set up per page on `astro:page-load` and clean up on `astro:before-swap`. Persisted elements keep their listeners: do not set them up again.
+- **Next.js, Remix, React Router:** set-up and clean-up live in the component that owns the view (`useGSAP` with a scope, or an effect that returns its clean-up). Layouts persist across routes, so motion in a layout is set up once. Strict Mode mounts twice in development: the cheapest leak test there is.
+- **Plain history or hash routing:** keep the current view's clean-up function and call it before rendering the next view.
+
+**Transitions themselves**
+- A page transition is a cut, a cover, a wipe or a shared element ([motion-direction.md](motion-direction.md) §9). It finishes, or can be skipped, within about 600 ms, and does not replay when the browser restores a page on back and forward.
+- A second navigation during a transition wins: the first one's leave and enter are cancelled cleanly, and the page never rests between two views.
+- Under reduced motion the swap is a cut or a short fade, and every set-up still runs: reduced motion changes the movement, not the lifecycle.
+- A smooth-scroll library needs the same cycle: jump to the top without animation on swap, recompute its size after enter, and destroy it only when leaving the site's shell.
+
+Prove the cycle with an interaction that navigates and comes back three times (`"kind": "route"` in the inventory, §15). Equal counts of listeners and observers after every cycle mean the clean-up works.

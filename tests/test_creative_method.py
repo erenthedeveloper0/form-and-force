@@ -386,8 +386,9 @@ class Documents(unittest.TestCase):
         self.assertEqual(sum(d["weight"] for d in rubric["rubric"]), 100)
         self.assertEqual(rubric["passTotal"], 86)
         self.assertEqual({d["id"]: d["min"] for d in rubric["rubric"] if d["min"] is not None},
-                         {"originality": 16, "specificity": 12, "art-direction": 11, "composition": 11})
-        self.assertEqual(len(rubric["disqualifiers"]), 13)
+                         {"art-direction": 12, "composition": 10, "motion": 12, "components": 9, "specificity": 8})
+        self.assertEqual(rubric["version"], 2)
+        self.assertEqual(len(rubric["disqualifiers"]), 14)
         jury, brief = self.md["references/jury.md"], self.md["assets/jury-brief.md"]
         table = jury.split("## 6. ", 1)[1].split("## 7. ", 1)[0]
         for d in rubric["rubric"]:

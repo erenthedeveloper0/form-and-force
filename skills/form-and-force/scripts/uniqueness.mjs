@@ -47,7 +47,13 @@ const VALUED = ['--direction', '--mode', '--register', '--against', '--history']
 for (const a of argv) if (a.startsWith('--') && !VALUED.includes(a) && !['--json', '--remember', '--no-history'].includes(a)) die(`unknown option ${a}. See --help.`);
 const input = argv.find((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1]));
 if (!input) die('pass the report.json from audit_page.mjs or the board.json from sketch_board.mjs');
-const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { die(`cannot read ${f} (${e.code || e.message})`); } return null; };
+// A report from audit_page.mjs is an object (or, from an older audit, an array of them); a direction file is an object.
+const readJson = (f, array = false) => {
+  let doc;
+  try { doc = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { die(`cannot read ${f} (${e.code || e.message})`); }
+  if (!doc || typeof doc !== 'object' || (Array.isArray(doc) && !array)) die(`${f} is not ${array ? 'a report or a board' : 'a direction file'} (a JSON object)`);
+  return doc;
+};
 
 // The widest viewport with design facts: structure is judged where the layout has room to differ.
 function signatureOfReport(r) {
@@ -59,7 +65,7 @@ function signatureOfReport(r) {
   return designSignature(v.design, v.design.firstScreen);
 }
 
-const raw = readJson(input);
+const raw = readJson(input, true);
 const isBoard = raw && Array.isArray(raw.frames) && !raw.viewports && raw.board;
 const direction = opt('direction') ? readJson(opt('direction')) : null;
 const register = (opt('register') || (direction && direction.register) || '').toLowerCase();
@@ -183,7 +189,7 @@ if (!hfile) add('history', 'NOT RUN', 'history disabled (--no-history)');
 else if (echoes.length) add('history', 'WARN', echoes.map((e) => `organised like the project ${e.kind} on ${e.at} (similarity ${e.similarity}: ${e.shared.slice(0, 3).join('; ')})`).join(' · '));
 else add('history', 'PASS', `no recorded project is organised alike (${otherSignatures(history, project).length} compared)`);
 for (const other of many('against')) {
-  const c = compareSignatures(sig, signatureOfReport(readJson(other)));
+  const c = compareSignatures(sig, signatureOfReport(readJson(other, true)));
   if (!c) add(`against ${other}`, 'NOT RUN', 'that report has no design facts');
   else add(`against ${other}`, c.similarity >= 0.85 ? 'WARN' : 'PASS', `similarity ${c.similarity}${c.shared.length ? `: ${c.shared.slice(0, 4).join('; ')}` : ''}`);
 }

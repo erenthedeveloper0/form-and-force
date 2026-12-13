@@ -7,7 +7,7 @@ Asked to "audit this" or "critique this", Form & Force reviews what exists and r
 1. **Reads** the repository, if there is one: `inspect_repo.mjs` for the stack and git state, `slop_scan.mjs` for failures and default patterns, with its coverage stated.
 2. **Gathers rendered evidence** with `audit_page.mjs` on the routes that matter, at narrow and wide widths, and filmstrips of the entrance and the main interactions with `motion_strip.mjs`.
 3. **Runs the floor** on what exists: each of the ten gates passes or fails, with evidence.
-4. **Sits the jury**: cold read, twin test, the uniqueness gate, eight dimensions marked out of 100 with evidence, the disqualifiers, findings with a location and a change, and a verdict computed by `jury_score.mjs` from the record.
+4. **Sits the jury**: cold read, twin test, the uniqueness gate, the interaction check, nine dimensions marked out of 100 with evidence, the disqualifiers, findings with a location and a change, and a verdict computed by `jury_score.mjs` from the record.
 5. **Reports** the findings in order of level (concept, system, execution) and severity. It does not change code unless you ask.
 
 ## Asking for a review
@@ -25,7 +25,7 @@ Say whether you want **a report only** or **fixes for the failures** (C findings
 
 ## What a review can reach
 
-A review can conclude that a clean, well-built page has no idea of its own. That is the purpose of the twin test: a page whose only differences from the twin are of finish fails the concept dimension however well it is executed. The eval case `jury-rejects-the-twin` exists to test exactly this behaviour.
+A review can conclude that a clean, well-built page has no idea of its own. That is the purpose of the twin test: a page whose only differences from the twin are of finish is sent back to the hand (redirect) however well it is executed. The eval case `jury-rejects-the-twin` exists to test exactly this behaviour.
 
 ## What it cannot see
 

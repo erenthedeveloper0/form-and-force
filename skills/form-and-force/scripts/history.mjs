@@ -61,3 +61,53 @@ export function otherSignatures(history, project) {
   }
   return out.slice(-12);
 }
+
+// ---- lessons ----------------------------------------------------------------
+// What earlier projects taught, kept beside the history (feedback.mjs writes and
+// recalls them). A lesson is one sentence with its evidence; it becomes a
+// principle only when two projects confirmed it, or a person did. Project-specific
+// preferences never come here: they stay in the project's .ff/lessons.json.
+// File: ~/.form-and-force/lessons.json, or --lessons <file>, or FF_LESSONS;
+// --no-history disables it, as it disables the history.
+
+export const LESSON_LIMITS = { principles: 40, candidates: 60, retired: 20, candidateDays: 180, principleDays: 540 };
+
+export function lessonsFile(argv) {
+  if (argv.includes('--no-history')) return null;
+  const i = argv.indexOf('--lessons');
+  const given = i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : null;
+  return path.resolve(given || process.env.FF_LESSONS || path.join(os.homedir(), '.form-and-force', 'lessons.json'));
+}
+
+export function loadLessons(file) {
+  const empty = { version: 1, lessons: [] };
+  if (!file) return empty;
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return { ...empty, ...data, lessons: Array.isArray(data.lessons) ? data.lessons : [] };
+  } catch { return empty; }
+}
+
+const ageDays = (date) => { const t = Date.parse(date); return Number.isFinite(t) ? (Date.now() - t) / 86400000 : 0; };
+
+// Keeps the store small and current: stale candidates go, old principles retire, budgets hold.
+export function pruneLessons(data) {
+  const L = LESSON_LIMITS;
+  for (const x of data.lessons) if (x.status === 'principle' && ageDays(x.last) > L.principleDays) { x.status = 'retired'; x.retired = `not confirmed for ${L.principleDays} days`; }
+  let kept = data.lessons.filter((x) => !(x.status === 'candidate' && ageDays(x.last) > L.candidateDays));
+  const by = (status) => kept.filter((x) => x.status === status).sort((a, b) => String(b.last).localeCompare(String(a.last)) || (b.seen || 0) - (a.seen || 0));
+  const principles = by('principle'), candidates = by('candidate'), retired = by('retired');
+  for (const x of principles.slice(L.principles)) { x.status = 'retired'; x.retired = 'over the budget of principles'; }
+  kept = [...principles.slice(0, L.principles), ...candidates.slice(0, L.candidates), ...[...retired, ...principles.slice(L.principles)].slice(0, L.retired)];
+  data.lessons = kept;
+  return data;
+}
+
+export function saveLessons(file, data) {
+  if (!file) return null;
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(pruneLessons(data), null, 1) + '\n');
+    return null;
+  } catch (e) { return `lessons not saved (${e.code || e.message})`; }
+}

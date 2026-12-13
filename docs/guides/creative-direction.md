@@ -44,6 +44,12 @@ It is set from evidence: what a mistake costs the visitor, how often they return
 
 **How you can help:** if you know the register, say so. The agent uses yours.
 
+### Distinctive where it counts
+
+A direction can be too strong. An editorial design agency's site that turns every section into a magazine spread (masthead navigation, a contents page for a project list, issue numbers on case studies) has stopped serving the people who came to hire it. Distinctiveness is bounded by what the visitor relies on, and there is no target percentage of novelty.
+
+So the agent writes down the category's conventions a visitor expects (that the work is easy to find, that a case study reads in order, that contact is one step away) and keeps or bends each one, with a reason. Then it says where the device is spent: the sections that carry it in full, and what it leaves plain. In a Quiet register the device lives in a quarter of the page or less; in Composed, about half; in Expressive, three quarters; only Radical may spend it everywhere. `direction_check.mjs` fails a direction that bends every convention or spends its device in every section, outside Radical. A generic page still fails, at the twin test and the uniqueness gate: the bound is on costume, not on ambition.
+
 ## 3. The twin
 
 Before any idea, the agent writes five lines describing the page any competent agent would produce from your brief: its structure, type, palette, imagery and motion. This is the **twin**. It is usually good, and that is the problem. It is not banned; it is the benchmark the work has to beat, and the jury checks it at the end.
@@ -109,4 +115,4 @@ The jury can return **rework** (the device is right, the system built from it is
 
 ## For the agent
 
-[direction.md](../../skills/form-and-force/references/direction.md) (the method) · [project-modes.md](../../skills/form-and-force/references/project-modes.md) (usual register, key frame and twin by mode) · [direction-brief.md](../../skills/form-and-force/assets/direction-brief.md) (template)
+[direction.md](../../skills/form-and-force/references/direction.md) (the method) · [project-modes.md](../../skills/form-and-force/references/project-modes.md) (usual register, key frame, twin and conventions to keep by mode) · [direction-brief.md](../../skills/form-and-force/assets/direction-brief.md) and [page-plan.md](../../skills/form-and-force/assets/page-plan.md) (templates) · [craft-curriculum.md](../../skills/form-and-force/references/craft-curriculum.md) (the twelve disciplines of a finished site)

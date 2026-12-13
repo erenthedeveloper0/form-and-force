@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "about": "Fixture: a jury record that jury_score.mjs scores as SHIP at 86.5/100. The judgement is invented, for the berth-planner fixture direction. Used by tests/test_design_intelligence.py, which derives each failing case from this file.",
   "scope": "L",
   "register": "composed",
@@ -17,7 +17,8 @@
     "motion": ["strip.jpg for the plan re-solving after a drag"],
     "reducedMotion": true,
     "floor": { "status": "PASS" },
-    "uniqueness": { "status": "PASS" }
+    "uniqueness": { "status": "PASS" },
+    "interactions": { "status": "PASS" }
   },
   "coldRead": {
     "what": "Software for planning where ships tie up in a small harbour",
@@ -27,7 +28,8 @@
     "next": "one day of the plan, closer",
     "peak": "flatplan screen 3, the clash resolved",
     "swappable": "none: each screen is a later day of the same plan",
-    "phone": "composed: the plan turns to a single berth at a time"
+    "phone": "composed: the plan turns to a single berth at a time",
+    "task": "yes: pricing, sign-in and the arrivals form are where a software site keeps them"
   },
   "twinTest": {
     "outcome": "structural",
@@ -41,14 +43,15 @@
     "mistakenFor": "nothing in the category shows the plan itself; a generic logistics dashboard would not"
   },
   "scores": {
-    "originality": { "band": "distinguished", "points": 18, "evidence": ["first.jpg at 1440: the plan is the first screen, no headline stack", "uniqueness report: closest stock page at 22%, opening measured as artefact"] },
-    "specificity": { "band": "distinguished", "points": 13, "evidence": ["flatplan screens 1 to 5: every screen is a day of this harbour's plan", "first.jpg: berth numbers match the bollards in the brief's photographs"] },
-    "art-direction": { "band": "distinguished", "points": 13, "evidence": ["flatplan: one line weight and one ground on every screen", "sheet.jpg at 768: the plan's grid carries the type"] },
-    "composition": { "band": "strong", "points": 12, "evidence": ["design facts at 1440: fold scale 7.1×, no layout run above 2", "flatplan screen 3 is the peak"] },
-    "typography": { "band": "distinguished", "points": 9, "evidence": ["report.json type facts: two families, four working sizes", "first.jpg: labels set at the size of the bars they name"] },
-    "authenticity": { "band": "distinguished", "points": 9, "evidence": ["the week shown is the client's real arrival log (report.json media facts)", "the quote slot is labelled at screen 6 of the flatplan, not invented"] },
-    "motion": { "band": "strong", "points": 8, "evidence": ["strip.jpg: the plan re-solves in 240 ms, interruptible at frame 3", "reduced-motion frame: the plan updates without travel"] },
-    "craft": { "band": "distinguished", "points": 4.5, "evidence": ["sheet.jpg at 390 and 1024: no collisions or overflow", "focus walk: every stop visible"] }
+    "art-direction": { "band": "distinguished", "points": 14.5, "evidence": ["flatplan: one line weight and one ground on every screen", "first.jpg at 1440: the whole week's plan is the opening, read at thumbnail size"] },
+    "composition": { "band": "strong", "points": 11.5, "evidence": ["design facts at 1440: fold scale 7.1×, no layout run above 2", "flatplan screen 3 is the peak"] },
+    "motion": { "band": "strong", "points": 13.5, "evidence": ["strip.jpg: the plan re-solves in 240 ms, interruptible at frame 3", "reduced-motion frame: the plan updates without travel"] },
+    "imagery": { "band": "strong", "points": 10, "evidence": ["first.jpg: the plan is drawn from the client's arrival log, bars at true length", "report.json media facts: no stock photograph; the one photograph of the bollards is the client's"] },
+    "components": { "band": "strong", "points": 10, "evidence": ["interaction check: the menu, the day tabs and the arrivals form pass at 1440 and 390, with reduced motion", "keyboard: a walk-in can be placed with the arrow keys"] },
+    "specificity": { "band": "distinguished", "points": 9, "evidence": ["flatplan screens 1 to 5: every screen is a day of this harbour's plan", "first.jpg: berth numbers match the bollards in the brief's photographs"] },
+    "typography": { "band": "distinguished", "points": 6, "evidence": ["report.json type facts: two families, four working sizes", "first.jpg: labels set at the size of the bars they name"] },
+    "originality": { "band": "distinguished", "points": 4.5, "evidence": ["first.jpg at 1440: the plan is the first screen, no headline stack", "uniqueness report: closest stock page at 22%, opening measured as artefact"] },
+    "finish": { "band": "distinguished", "points": 7.5, "evidence": ["sheet.jpg at 390 and 1024: no collisions or overflow", "focus walk: every stop visible"] }
   },
   "critical": {
     "broken-functionality": false,
@@ -58,6 +61,7 @@
     "fabricated-claims": false,
     "fake-proof": false,
     "dead-interactions": false,
+    "broken-animation-states": false,
     "layout-defects": false,
     "visual-inconsistency": false,
     "unfinished-sections": false,

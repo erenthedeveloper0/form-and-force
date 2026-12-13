@@ -1,6 +1,6 @@
 # Reference library
 
-The skill's knowledge lives in eighteen references and five templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
+The skill's knowledge lives in twenty references and six templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
 
 ## How it is organised
 
@@ -13,10 +13,11 @@ How the work is decided, gated and judged. These shape every engagement.
 | Reference | What it is for | Loaded |
 |---|---|---|
 | [project-modes.md](../../skills/form-and-force/references/project-modes.md) | Fifteen modes, each with its usual register, key frame, budgets and the page a competent agent would make by default | At the start: one section, for the project's mode |
-| [repository-workflow.md](../../skills/form-and-force/references/repository-workflow.md) | Inspecting a project, protecting existing work, the dependency policy, running checks, greenfield setup | At the start of any build |
-| [direction.md](../../skills/form-and-force/references/direction.md) | The creative method: facts, register, twin, hand, devices, sketches, the board, committing, being sent back | Required for M, L and XL work |
+| [repository-workflow.md](../../skills/form-and-force/references/repository-workflow.md) | Inspecting a project, protecting existing work, the dependency policy, running checks, greenfield setup, feedback between stages and the lessons kept | At the start of any build |
+| [direction.md](../../skills/form-and-force/references/direction.md) | The creative method: facts, register, the conventions to keep and where the device is spent, twin, hand, devices, sketches, the board, committing, being sent back | Required for M, L and XL work |
 | [floor.md](../../skills/form-and-force/references/floor.md) | The ten hard gates, failures fixed without exception, the registry of defaults including the skill's own, running the scan | Before hand-over, and for audits |
-| [jury.md](../../skills/form-and-force/references/jury.md) | Judging the rendered work: evidence by scope, who judges, cold read, twin test and the uniqueness gate, eight dimensions out of 100 and the disqualifiers, reading the design facts, findings, computed verdicts | After the floor, and for critiques |
+| [jury.md](../../skills/form-and-force/references/jury.md) | Judging the rendered work: evidence by scope, who judges, cold read, twin test and the uniqueness gate, nine dimensions out of 100 and the disqualifiers, reading the design facts, findings, computed verdicts | After the floor, and for critiques |
+| [craft-curriculum.md](../../skills/form-and-force/references/craft-curriculum.md) | How award juries judge and how this skill differs; twelve disciplines of a finished site (art direction, composition, typography, imagery, colour, motion, transitions, interaction, components, responsive, performance, content), each as a principle, why it works, when it applies, how to build it and how it fails; what not to learn from winners | When deriving the language for L and XL work |
 
 ### Design craft
 
@@ -24,9 +25,9 @@ How the language is derived from the chosen frame. Only what the direction uses 
 
 | Reference | What it is for |
 |---|---|
-| [composition.md](../../skills/form-and-force/references/composition.md) | Seven forces, three reads, building each structure, the grid as a decision, the flatplan, image and text, density, the narrow screen as a second composition, CSS layout mechanics |
+| [composition.md](../../skills/form-and-force/references/composition.md) | Seven forces, three reads, building each structure, the grid as a decision, the flatplan, image and text, density, the narrow screen as a second composition, CSS layout mechanics, composing each section from its content, the section ledger |
 | [typography.md](../../skills/form-and-force/references/typography.md) | Voice before typeface, a map of voices, pairing, the type system, display and text craft, variable fonts, type as image and interaction, responsive type, loading and licences |
-| [colour-and-imagery.md](../../skills/form-and-force/references/colour-and-imagery.md) | Colour strategies with proportions, where colour comes from, building the system, material and light, choosing a medium, working with no assets, art-directing photographs, delivery |
+| [colour-and-imagery.md](../../skills/form-and-force/references/colour-and-imagery.md) | Colour strategies with proportions, where colour comes from, building the system, material and light, choosing a medium, working with no assets, art-directing photographs, delivery, the media plan, sourcing and rights, presenting images |
 | [creative-coding.md](../../skills/form-and-force/references/creative-coding.md) | SVG, Canvas 2D, fragment shaders, three.js and React Three Fiber, product scenes, scroll-linked scenes, pointer systems, budgets, fallbacks and testing. Only when a coded medium is dealt or chosen |
 | [experience-flow.md](../../skills/form-and-force/references/experience-flow.md) | Journeys, the experience map, continuity between sections, functional interaction, state inventories, content truth and placeholders |
 
@@ -34,13 +35,14 @@ How the language is derived from the chosen frame. Only what the direction uses 
 
 | Reference | What it is for |
 |---|---|
-| [motion-direction.md](../../skills/form-and-force/references/motion-direction.md) | Five kinds of motion, the gate, layers by register, character and generated tokens, the life of one interaction, choreography, scroll, the signature moment, transitions, reduced motion, seeing it slowly |
-| [motion-craft.md](../../skills/form-and-force/references/motion-craft.md) | Values by job, choosing the tool, the reduced path, recipes for feedback, overlays, text and image reveals, groups, View Transitions and FLIP, scroll, gestures and springs, GSAP, Motion and Lenis lifecycles, cleanup, testing |
+| [motion-direction.md](../../skills/form-and-force/references/motion-direction.md) | Five kinds of motion, the gate, layers by register, character and generated tokens, the life of one interaction, choreography, scroll, the signature moment, transitions, reduced motion, seeing it slowly, the motion system's roles and triggers |
+| [motion-craft.md](../../skills/form-and-force/references/motion-craft.md) | Values by job, choosing the tool, the reduced path, recipes for feedback, overlays, text and image reveals, groups, View Transitions and FLIP, scroll, gestures and springs, GSAP, Motion and Lenis lifecycles, cleanup, testing, proving that every trigger fires, route transitions and re-initialisation |
 
 ### Components
 
 | Reference | What it is for |
 |---|---|
+| [component-craft.md](../../skills/form-and-force/references/component-craft.md) | Building a component in two layers, the interaction foundation and the visual construction; reasoning from the content before choosing a pattern; navigation, image and media, sliders, marquees and scroll, disclosure, tabs, filters and forms, buttons, hover, cursors, text and loaders; the finish checklist and the traps |
 | [component-architecture.md](../../skills/form-and-force/references/component-architecture.md) | Principles, custom component specifications, tokens in three tiers, variation, building on libraries, state machines, TypeScript contracts, file organisation, documentation and tests |
 | [component-atlas.md](../../skills/form-and-force/references/component-atlas.md) | 180 components: job, common default, ways out, states, build notes, tests and severity. Searched for one component at a time ([atlas reference](component-atlas.md)) |
 
@@ -65,7 +67,7 @@ From `SKILL.md`'s routing table:
 
 | Task | Read | Skip |
 |---|---|---|
-| Fix or add one interaction or animation | motion-direction §2, §5 · motion-craft · `motion_strip` before and after | Direction, composition, colour |
+| Fix or add one interaction or animation | motion-direction §2, §5, §13 · motion-craft · `motion_strip` and `interaction_check` before and after | Direction, composition, colour |
 | A scroll scene, shader, canvas or 3D piece | motion-direction §7 · creative-coding · performance-engineering | The atlas |
 | A dashboard, application screen or admin tool | project-modes §8–9 · direction §11 · typography §4–6 · composition §8 · experience-flow | creative-coding, arrival and narrative motion |
 | A brand, luxury, studio or campaign page | Every stage: composition, typography, colour-and-imagery, motion-direction | creative-coding unless a coded medium is used |

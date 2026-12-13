@@ -61,10 +61,19 @@ Cast as still, and why:
 | What it hands on to | |
 | Fallbacks: touch, keyboard, reduced motion, no script, a slow device | |
 
+## Trigger inventory
+Every trigger, by role (entrance, scroll, interaction, navigation, media, exit: [motion-direction.md](../references/motion-direction.md) §13). Each designed interaction is then one entry in `.ff/interactions.json` for `interaction_check.mjs` ([motion-craft.md](../references/motion-craft.md) §15).
+
+| Element | Trigger | Before → active → after | Conditions | Depends on | Clean-up | At 390 | Reduced motion |
+|---|---|---|---|---|---|---|---|
+| | page load · scroll entry · scroll progress · hover · pointer · click · key · focus · drag · route change · state change · media event · form event | | width, input, data | fonts, images, a library, another trigger | what is undone on leave | what replaces hover | the designed version |
+
 ## Seen
 | Moment | Command | Strip | Questions raised, and the answer |
 |---|---|---|---|
 | Entrance | `motion_strip.mjs <url> --trigger load --reduced` | | |
 | | `motion_strip.mjs <url> --trigger "click:<selector>" --interrupt 120 --exit undo` | | |
+
+| Every trigger | `interaction_check.mjs <url> --plan .ff/interactions.json` | | which failed, where, and the fix |
 
 Not checked by a person on a device:
