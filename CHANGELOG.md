@@ -2,9 +2,9 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-12
 
-Design intelligence. The method gains what 0.2.3 lacked to keep projects apart and to make the jury's judgement checkable: reading routes held as data, a narrative card in every hand, a check on written directions before they are drawn, a structural signature of the built page with a uniqueness gate, and a jury that marks eight dimensions out of 100 and has its verdict computed from the marks. The diagnosis, the comparison with another public design skill, and what is still unproven are in [design intelligence](research/DESIGN_INTELLIGENCE.md). This changes the method, so the next release is a minor version. No paid evaluation has been run on it.
+Design intelligence. The method gains what 0.2.3 lacked to keep projects apart and to make the jury's judgement checkable: reading routes held as data, a narrative card in every hand, a check on written directions before they are drawn, a structural signature of the built page with a uniqueness gate, and a jury that marks eight dimensions out of 100 and has its verdict computed from the marks. The diagnosis, the comparison with another public design skill, and what is still unproven are in [design intelligence](research/DESIGN_INTELLIGENCE.md). The method changes, so this is a minor version. No paid model evaluation has been run on it.
 
 ### Added
 - **Reading routes** (`scripts/routes.json`, `scripts/route.mjs`). Which reference is read, which sections, before which stage, for each scope, mode and kind of work. `route.mjs check` proves that every reference and template is reachable, that every section named exists, and that no mode both adds and skips a file. `SKILL.md` is a router: its loading table is replaced by the route.
