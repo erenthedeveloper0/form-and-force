@@ -75,7 +75,25 @@
     "ground": "image",
     "signature": "1|4|5|6 c",
     "media": 0,
-    "density": 24
+    "density": 24,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 2,
+     "headings": 1,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
    },
    {
     "el": "section",
@@ -84,7 +102,25 @@
     "ground": "rgb(255,255,255)",
     "signature": "1|2|5|8 c",
     "media": 0,
-    "density": 42
+    "density": 42,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 4,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 3,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
    },
    {
     "el": "section",
@@ -93,7 +129,25 @@
     "ground": "rgb(255,255,255)",
     "signature": "1|2|5|8 c",
     "media": 0,
-    "density": 42
+    "density": 42,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 4,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 3,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
    },
    {
     "el": "section",
@@ -102,7 +156,25 @@
     "ground": "rgb(255,255,255)",
     "signature": "1|2|5|8 c",
     "media": 0,
-    "density": 40
+    "density": 40,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 4,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 3,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
    },
    {
     "el": "section.hero",
@@ -111,7 +183,25 @@
     "ground": "image",
     "signature": "1|4|5 c",
     "media": 0,
-    "density": 23
+    "density": 23,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 1,
+     "headings": 1,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
    }
   ],
   "pageScreens": 2.6
@@ -129,7 +219,8 @@
     "perRow": 3,
     "chrome": false,
     "card": true,
-    "textOnly": true
+    "textOnly": true,
+    "icons": false
    },
    {
     "where": "div.grid",
@@ -138,7 +229,8 @@
     "perRow": 3,
     "chrome": false,
     "card": true,
-    "textOnly": true
+    "textOnly": true,
+    "icons": false
    },
    {
     "where": "div.grid",
@@ -147,7 +239,8 @@
     "perRow": 3,
     "chrome": false,
     "card": true,
-    "textOnly": true
+    "textOnly": true,
+    "icons": false
    },
    {
     "where": "main",
@@ -156,7 +249,8 @@
     "perRow": 1,
     "chrome": false,
     "card": false,
-    "textOnly": true
+    "textOnly": true,
+    "icons": false
    }
   ]
  },
@@ -201,6 +295,21 @@
   "runningAnimations": 0,
   "animationEasings": [],
   "layoutPropertiesAnimated": []
+ },
+ "hero": {
+  "headingPx": 44,
+  "headingVw": 3.1,
+  "headingAlign": "center",
+  "headingWidthShare": 0.39,
+  "centreOffset": 0,
+  "ctas": 2,
+  "ctaPair": true,
+  "mediaShare": 0,
+  "mediaKind": null,
+  "mediaRelation": null,
+  "fullBleed": false,
+  "links": 2,
+  "tool": 0
  },
  "firstScreen": {
   "ground": "rgb(250,249,254)",

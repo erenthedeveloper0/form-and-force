@@ -6,13 +6,14 @@ It is an [Agent Skill](https://agentskills.io/specification): a folder of instru
 
 ## The problem
 
-Ask a capable agent for a website and you get competent, predictable work: a centred hero, three feature cards, a violet gradient, a tasteful serif, a fade-up on every section. Ask it to be original and you get the most typical original thing. The research behind this project ([creative method](../research/CREATIVE_METHOD.md)) traces this to three causes:
+Ask a capable agent for a website and you get competent, predictable work: a centred hero, three feature cards, a violet gradient, a tasteful serif, a fade-up on every section. Ask it to be original and you get the most typical original thing. The research behind this project ([creative method](../research/CREATIVE_METHOD.md)) traces this to three causes, and a fourth shows across projects ([design intelligence](../research/DESIGN_INTELLIGENCE.md)):
 
 | Cause | What happens |
 |---|---|
 | **The mode** | Asked to choose, a model chooses the most typical option, including the most typical "unusual" one |
 | **Words** | Directions described in prose sound different and render as the same page |
 | **Self-defence** | Whoever wrote the rationale finds the result convincing |
+| **Repetition** | One agent, project after project, converges on the same few page structures, whatever their surface |
 
 Instructions alone do not fix these. "Be bold" and lists of things to avoid move the output to the nearest thing not on the list.
 
@@ -24,7 +25,8 @@ Each cause gets a mechanism, not an instruction.
 |---|---|
 | The mode | The choices that decide distinctiveness are **dealt** by a script, at random, away from what recent projects used |
 | Words | A direction is **drawn** before it is chosen: rough key frames, rendered side by side, chosen by looking |
-| Self-defence | The built page is **judged cold**, from screenshots, against the page any competent agent would have made |
+| Self-defence | The built page is **judged cold**, from screenshots, against the page any competent agent would have made; a script checks the jury's marks against the evidence and computes the verdict |
+| Repetition | Every page's structure is **measured** (its opening, where the picture sits, the order of its sections) and compared with the category's stock pages and with earlier projects |
 
 Around those mechanisms sits a full method: reading the repository and the subject, setting how ambitious the project should be, deriving composition, type, colour and motion from the chosen frame, building in the project's own stack, and clearing ten hard gates for accessibility, function, responsiveness, performance and honesty. [How it works](how-it-works.md) walks through it.
 

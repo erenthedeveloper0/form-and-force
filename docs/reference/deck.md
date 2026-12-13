@@ -1,6 +1,6 @@
 # The deck
 
-`deal.mjs` deals from [`deck.json`](../../skills/form-and-force/scripts/deck.json): four registers, 26 lenses in 8 families, 17 structures in 6 families and 8 lead media. The deck holds questions and structural principles only. A card never names a colour, a typeface or a size, and a test enforces it.
+`deal.mjs` deals from [`deck.json`](../../skills/form-and-force/scripts/deck.json): four registers, 26 lenses in 8 families, 17 structures in 6 families, 12 narratives in 6 families and 8 lead media. The deck holds questions and structural principles only. A card never names a colour, a typeface or a size, and a test enforces it.
 
 This page lists the deck so people can understand a hand. **Agents should not browse it to pick favourites**: the point of dealing is that the choice is not made by preference ([direction.md §5](../../skills/form-and-force/references/direction.md#5-deal-the-hand-and-answer-it)). The tables are generated from `deck.json` by `tooling/sync_docs.py`; edit the deck, not these tables. `node scripts/deal.mjs deck` prints the same content, with every card's full text.
 
@@ -100,6 +100,38 @@ A structure is a compositional principle for the key frame. Each card also lists
 | **Aperture** (`aperture`) | `layer` | Composed, Expressive, Radical | A framed opening inside a quiet page looks onto something richer: a scene, a film, a live view, a deep image. The opening's shape and position are the composition. |
 | **Perimeter** (`perimeter`) | `edge` | Composed, Expressive, Radical | Content lives at the edges and corners of the frame. The centre is kept empty or given to one thing. The frame itself becomes the layout. |
 | **Off-frame** (`off-frame`) | `edge` | Composed, Expressive, Radical | The composition is larger than the viewport and says so. Elements enter and leave across the edges, and what is cut off implies the rest. |
+<!-- /generated -->
+
+## Narratives
+
+A narrative is the order the page is read in: what comes first, what the visitor learns next, and what the page leaves them with. Each card also lists the decisions it requires, its trap and what scrolling does. The frames of one hand are dealt from different narrative families, and the narratives of the last two hands stay out of the draw.
+
+<!-- generated:deck-narrative-families -->
+| Family | What its narratives do |
+|---|---|
+| `order` | The page follows the subject's own sequence: a process or a passage of time, in its real order and proportion. |
+| `argument` | The page makes a case: a claim, its evidence and the visitor's doubts, in the order that persuades. |
+| `immersion` | The page is a place the visitor enters, or a thing disclosed by degrees under the visitor's control. |
+| `index` | The page is something the visitor uses to find: everything present, ordered by a real dimension. |
+| `object` | One thing carries the page: examined from many sides, or running live as its own demonstration. |
+| `contrast` | The page is organised around a difference: a change of state, or a change of distance to the subject. |
+<!-- /generated -->
+
+<!-- generated:deck-narratives -->
+| Narrative | Family | Registers | Principle |
+|---|---|---|---|
+| **Procedure** (`procedure`) | `order` | Quiet, Composed, Expressive, Radical | Each section is one step of the subject's real process, in order and at its real proportion, and the visitor can always see where they are in the sequence. |
+| **Chronicle** (`chronicle`) | `order` | Composed, Expressive, Radical | The page runs in time: a day, a season or the life of the object. Sections are moments, spaced by their real intervals. |
+| **Claim and evidence** (`claim-evidence`) | `argument` | Quiet, Composed, Expressive, Radical | One claim is stated once and then proved. Each section is a piece of evidence, from the strongest to the most specific. |
+| **Objection** (`objection`) | `argument` | Quiet, Composed, Expressive | The page answers the visitor's real doubts in the order they arise. Each section names the doubt before it answers it. |
+| **One world** (`one-world`) | `immersion` | Expressive, Radical | The visitor enters one place with its own rules. Sections are rooms or regions of it, and a conventional way out is always present. |
+| **Reveal** (`reveal`) | `immersion` | Composed, Expressive, Radical | The page withholds, then discloses: each section shows more of one thing until the whole is seen, under the visitor's control. |
+| **Catalogue** (`catalogue`) | `index` | Quiet, Composed, Expressive, Radical | The page is an index the visitor uses. Everything is present at once, and sorting, filtering or searching is the main interaction. |
+| **Atlas** (`atlas`) | `index` | Composed, Expressive, Radical | Content is placed by a real dimension of the subject (location, size, time or category), so position on the page carries meaning. |
+| **Examination** (`examination`) | `object` | Composed, Expressive, Radical | One thing is examined from many sides. Each section is a view, a cut, a scale or a detail of the same object, and each shows something the last did not. |
+| **Specimen** (`specimen`) | `object` | Quiet, Composed, Expressive | The product or system presents itself by running: every section is a working instance with real or labelled sample data. |
+| **Before and after** (`before-after`) | `contrast` | Quiet, Composed, Expressive | The page is organised around a change. Each section sets the state before against the state after, at the same scale. |
+| **Scale shift** (`scale-shift`) | `contrast` | Composed, Expressive, Radical | Each section changes the distance to the subject: from the whole to a part, or from a part to the system it belongs to. |
 <!-- /generated -->
 
 ## Lead media

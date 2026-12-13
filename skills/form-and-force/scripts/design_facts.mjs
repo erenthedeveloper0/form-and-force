@@ -128,7 +128,7 @@ export const DOM_FACTS = () => {
   };
 
   // ---- repetition: sibling groups that share one mould ----
-  const groups = [];
+  const groups = [], groupEls = [];
   for (const parent of all) {
     if (parent.children.length < 3 || parent.children.length > 60) continue;
     if (/^(TABLE|THEAD|TBODY|TFOOT|TR|DL|SELECT)$/.test(parent.tagName)) continue;      // rows and cells are data
@@ -139,7 +139,8 @@ export const DOM_FACTS = () => {
       if (r.width * r.height < 9000 || !c.textContent.trim()) continue;
       const key = `${c.tagName}.${(typeof c.className === 'string' ? c.className : '').trim().split(/\s+/).sort().join('.')}|${Math.round(r.width / 8)}`;
       const media = [...c.querySelectorAll('img,video,canvas,picture,svg')].some((m) => { const q = m.getBoundingClientRect(); return q.width >= 96 && q.height >= 96; });
-      (by[key] = by[key] || []).push({ r, media, chars: c.textContent.replace(/\s+/g, ' ').trim().length });
+      const icon = [...c.querySelectorAll('img,svg')].some((m) => { const q = m.getBoundingClientRect(); return q.width >= 14 && q.width < 96 && q.height < 96; });
+      (by[key] = by[key] || []).push({ r, media, icon, chars: c.textContent.replace(/\s+/g, ' ').trim().length });
     }
     for (const list of Object.values(by)) {
       if (list.length < 3) continue;
@@ -150,14 +151,95 @@ export const DOM_FACTS = () => {
       // A card is a box: roughly as wide as it is tall, three or more to a row, holding a heading's worth of words and a sentence.
       // Full-width rows of a list are an index, which is a structure in its own right.
       const boxy = aspect >= 0.45 && aspect <= 3.2 && h[0] >= 90 && w * h[0] >= vw * vh * 0.02;
-      groups.push({ where: tag(parent), count: list.length, size: `${Math.round(w)}x${Math.round(h[0])}`, perRow, chrome,
-        card: boxy && perRow >= 3 && !chrome && list.every((x) => x.chars >= 40 && x.chars <= 700), textOnly: list.every((x) => !x.media) });
+      const g = { where: tag(parent), count: list.length, size: `${Math.round(w)}x${Math.round(h[0])}`, perRow, chrome,
+        card: boxy && perRow >= 3 && !chrome && list.every((x) => x.chars >= 40 && x.chars <= 700), textOnly: list.every((x) => !x.media),
+        icons: list.filter((x) => x.icon && !x.media).length >= list.length * 0.6 };
+      groups.push(g);
+      groupEls.push({ parent, g });
     }
   }
   const textCards = groups.filter((g) => g.card && g.textOnly);
   const repetition = { groups: groups.length, largest: groups.reduce((a, g) => Math.max(a, g.count), 0),
     textCardGroups: textCards.length, textCards: textCards.reduce((a, g) => a + g.count, 0),
     samples: groups.sort((a, b) => (b.card && b.textOnly) - (a.card && a.textOnly) || b.count - a.count).slice(0, 5) };
+
+  // ---- what each block holds, and the first screen's composition ----
+  // Raw counts only. design_facts.mjs names the kinds from them in Node (blockKind, heroKind), so the
+  // rules can be read, tested and changed without a browser.
+  const chromeOf = (el) => !!el.closest('nav,header,footer,[role=navigation],[role=banner],[role=contentinfo]');
+  const buttonish = (el) => {
+    const r = el.getBoundingClientRect(); const words = (el.innerText || el.textContent || '').trim();
+    if (!words || words.length > 32 || r.height < 28 || r.height > 88 || r.width > vw * 0.5) return false;
+    const cs = getComputedStyle(el); const bg = cs.backgroundColor.match(/rgba?\(([^)]+)\)/);
+    const p = bg ? bg[1].split(/[\s,/]+/).filter(Boolean).map(Number) : null;
+    const filled = p && (p.length < 4 || p[3] > 0.3) && `rgb(${p[0]},${p[1]},${p[2]})` !== ground(el.parentElement || el);
+    const bordered = parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== 'none' && parseFloat(cs.borderLeftWidth) >= 1;
+    return el.tagName === 'BUTTON' || !!filled || bordered;
+  };
+  const visibleIn = (q, box) => Math.max(0, Math.min(q.right, box.right) - Math.max(q.left, box.left)) * Math.max(0, Math.min(q.bottom, box.bottom) - Math.max(q.top, box.top));
+  const bgImageEls = all.filter((el) => { const q = el.getBoundingClientRect(); return q.width * q.height >= vw * vh * 0.04 && /url\(/.test(getComputedStyle(el).backgroundImage); });
+  const mediaBoxes = (root) => [...root.querySelectorAll(mediaSel), ...bgImageEls.filter((e) => root.contains(e))]
+    .map((e) => ({ e, q: e.getBoundingClientRect(), kind: /url\(/.test(getComputedStyle(e).backgroundImage) && !/^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME)$/i.test(e.tagName) ? 'background' : e.tagName.toLowerCase() }))
+    .filter((m) => m.q.width >= 96 && m.q.height >= 64);
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blockEls[i], r = b.getBoundingClientRect(), area = Math.max(1, r.width * r.height);
+    const media = mediaBoxes(b);
+    const mediaArea = Math.min(area, media.reduce((a, m) => a + visibleIn(m.q, r), 0));
+    const small = [...b.querySelectorAll('img,svg')].map((e) => e.getBoundingClientRect()).filter((q) => q.height >= 12 && q.height <= 80 && q.width <= 240);
+    const rows = {}; for (const q of small) { const k = Math.round(q.top / 16); rows[k] = (rows[k] || 0) + 1; }
+    const cardGroups = groupEls.filter((x) => x.g.card && b.contains(x.parent));
+    const big = media.sort((m, n) => n.q.width * n.q.height - m.q.width * m.q.height)[0];
+    const words = runs.filter((x) => b.contains(x.el) && x.chars >= 8);
+    const textMid = words.length ? words.reduce((a, x) => a + (x.left + x.right) / 2, 0) / words.length : null;
+    const text = (b.innerText || '').slice(0, 20000);
+    blocks[i].parts = {
+      mediaShare: round(mediaArea / area), mediaCount: media.length,
+      // Which side the largest picture sits on, relative to the block's words: a split is one picture beside words.
+      mediaSide: big && textMid !== null && big.q.width < r.width * 0.75 ? ((big.q.left + big.q.right) / 2 > textMid ? 'right' : 'left') : null,
+      logoRow: Math.max(0, ...Object.values(rows)),
+      buttons: [...b.querySelectorAll('a[href],button')].filter(buttonish).length,
+      headings: b.querySelectorAll('h1,h2,h3').length,
+      quotes: b.querySelectorAll('blockquote,q').length,
+      prices: (text.match(/[$€£¥]\s?\d|\d\s?[€£]|\/\s?(?:mo|month|yr|year)\b|per (?:month|year|seat|user)\b/gi) || []).length,
+      faq: b.querySelectorAll('details').length + b.querySelectorAll('dt').length,
+      inputs: b.querySelectorAll('input:not([type=hidden]),select,textarea').length,
+      tables: b.querySelectorAll('table,[role=grid],[role=table]').length,
+      listItems: b.querySelectorAll('li').length,
+      cards: cardGroups.reduce((a, x) => Math.max(a, x.g.count), 0),
+      cardMedia: cardGroups.some((x) => !x.g.textOnly), cardIcons: cardGroups.some((x) => x.g.icons),
+      footer: b.tagName === 'FOOTER' || b.getAttribute('role') === 'contentinfo',
+    };
+  }
+  let hero = null;
+  if (foldDisplay) {
+    const range = document.createRange(); range.selectNodeContents(foldDisplay.el);
+    const tb = range.getBoundingClientRect();
+    const foldBox = { left: 0, right: vw, top: -sy, bottom: vh - sy };
+    const fm = mediaBoxes(document.body).filter((m) => !chromeOf(m.e) && getComputedStyle(m.e).position !== 'fixed')
+      .map((m) => ({ ...m, seen: visibleIn(m.q, foldBox) })).filter((m) => m.seen > 0).sort((m, n) => n.seen - m.seen);
+    const lead = fm[0] || null;
+    let relation = null;
+    if (lead) {
+      const q = lead.q;
+      const over = visibleIn(q, tb) / Math.max(1, tb.width * tb.height);
+      relation = over >= 0.5 ? 'behind' : q.left >= tb.right - 8 ? 'right' : q.right <= tb.left + 8 ? 'left' : q.top >= tb.bottom - 8 ? 'below' : q.bottom <= tb.top + 8 ? 'above' : 'overlap';
+    }
+    const ctas = [...document.querySelectorAll('a[href],button')].filter((el) => { const q = el.getBoundingClientRect(); return q.top + sy < vh && q.bottom + sy > 0 && !chromeOf(el) && buttonish(el); }).map((el) => el.getBoundingClientRect());
+    let pair = false;
+    for (let i = 0; i < ctas.length && !pair; i++) for (let j = i + 1; j < ctas.length; j++) {
+      const a = ctas[i], c = ctas[j]; const gap = Math.max(a.left, c.left) - Math.min(a.right, c.right);
+      if (Math.abs(a.top - c.top) < 14 && gap >= -2 && gap <= 72) { pair = true; break; }
+    }
+    const inFoldBody = (sel) => [...document.querySelectorAll(sel)].filter((el) => { const q = el.getBoundingClientRect(); return q.width > 0 && q.top + sy < vh && q.bottom + sy > 0 && !chromeOf(el); }).length;
+    hero = {
+      headingPx: round(foldDisplay.size, 1), headingVw: round((foldDisplay.size / vw) * 100, 1), headingAlign: foldDisplay.align,
+      headingWidthShare: round(tb.width / vw), centreOffset: round(((tb.left + tb.right) / 2 - vw / 2) / vw),
+      ctas: ctas.length, ctaPair: pair,
+      mediaShare: lead ? round(Math.min(1, lead.seen / (vw * vh))) : 0, mediaKind: lead ? lead.kind : null, mediaRelation: relation,
+      fullBleed: !!(lead && lead.q.width >= vw * 0.95 && lead.seen >= vw * vh * 0.55),
+      links: inFoldBody('a[href]'), tool: inFoldBody('input:not([type=hidden]),select,textarea,table,[role=grid]'),
+    };
+  }
 
   // ---- surfaces, layering, media ----
   const radii = {}; let shadows = 0, blurs = 0, gradients = 0;
@@ -235,7 +317,7 @@ export const DOM_FACTS = () => {
     runningAnimations: anims.filter((a) => a.playState === 'running').length, animationEasings: top(animEases, 4).map(([e, c]) => `${e} ×${c}`),
     layoutPropertiesAnimated: [...layoutProps],
   };
-  return { viewport: `${vw}x${vh}`, type, structure, repetition, surfaces, layering, media, motion };
+  return { viewport: `${vw}x${vh}`, type, structure, repetition, surfaces, layering, media, motion, hero };
 };
 
 // Text set on top of other text, in the current viewport. Returns the distinct
@@ -254,6 +336,7 @@ export const TEXT_COLLISIONS = () => {
     const text = node.textContent.replace(/\s+/g, ' ').trim();
     const el = node.parentElement;
     if (text.length < 2 || !el || el.closest('svg,script,style,noscript,template,select,option')) continue;
+    if (el.closest('details:not([open])') && !el.closest('summary')) continue;   // a closed disclosure's content is not on screen
     seen++;
     let clip = { l: 0, t: 0, r: vw, b: vh }, visible = true;
     for (let e = el; e && e.nodeType === 1 && visible; e = e.parentElement) {
@@ -405,5 +488,190 @@ export function describeDesign(dom, fold, pace) {
   if (m.easings.length && m.easings.every((e) => /^(ease|ease-in-out|linear) ×/.test(e))) ask('default-easing', 'Only browser-default easing curves are in use. What is this project\'s motion character, and which curve expresses it?');
   if (m.layoutPropertiesAnimated.length) ask('layout-animation', `Animations change ${m.layoutPropertiesAnimated.slice(0, 4).join(', ')}. Can transform, opacity or clip-path do the same job?`);
   if (m.controls >= 6 && m.controlsWithTransition === 0 && m.runningAnimations === 0) ask('no-feedback', 'No control declares a transition. Instant state changes are a legitimate decision: are hover, focus, pressed and disabled states all designed?');
-  return { lines: L, questions: Q };
+  const sig = designSignature(dom, fold);
+  L.push(describeSignature(sig));
+  const after = sig ? sig.sequence.slice(1).filter((k) => k !== 'footer') : [];
+  const stock = after.filter((k) => STOCK_SECTIONS.includes(k));
+  if (after.length >= 3 && sig.stockShare >= 0.75) ask('stock-sequence', `${stock.length} of the ${after.length} sections after the opening are stock kinds (${[...new Set(stock)].join(', ')}). Did the content decide this order, or the category?`);
+  else if (after.length >= 3 && sig.stockShare >= 0.6 && !['centred-stack', 'split', 'unknown'].includes(sig.hero)) ask('opening-only', `The page opens as ${sig.hero}, and ${stock.length} of the ${after.length} sections after it are stock kinds. Does the idea reach past the first screen?`);
+  return { lines: L, questions: Q, signature: sig };
+}
+
+// ---- the design signature ----------------------------------------------
+// A small, inspectable description of a page's structure: how it opens, what
+// carries it, what each section is, and its surface and motion habits. It is
+// built from the facts above, and the same field names are used when a
+// direction is declared before anything is built (direction_check.mjs), so a
+// plan and a render can be compared. A signature says whether two pages are
+// organised alike. It does not measure originality and never ranks anything.
+
+export const HERO_KINDS = {
+  'centred-stack': 'a centred headline with supporting copy and actions stacked under it',
+  split: 'words on one side and one picture on the other',
+  'full-bleed-media': 'a picture or film filling the screen with the words on it',
+  'type-mass': 'display type at a scale that composes the frame on its own',
+  artefact: 'one object, interface or drawing at commanding scale, the words subordinate',
+  index: 'a field, list or index of many items from the first screen',
+  offset: 'asymmetric words and space, no dominant picture',
+  tool: 'a working interface: inputs, tables or controls first',
+  unknown: 'not measured',
+};
+export const SECTION_KINDS = {
+  hero: 'the opening', 'card-row': 'a row of identical text cards', 'media-cards': 'a row of identical cards with pictures',
+  split: 'words beside one picture', media: 'a picture, film or drawing leading the section', text: 'running text',
+  index: 'a table or long list', quote: 'a quotation or testimonial', logos: 'a strip of logos', pricing: 'priced plans',
+  faq: 'questions and answers', form: 'a form', cta: 'a short call to action', footer: 'the footer', other: 'none of the above',
+};
+// Section kinds every template page is assembled from. A sequence built mostly from them is the category's stock order.
+export const STOCK_SECTIONS = ['card-row', 'media-cards', 'logos', 'quote', 'pricing', 'faq', 'cta'];
+export const LEAD_MEDIA = ['type', 'image', 'film', 'drawing', 'canvas', 'interface'];
+
+export function heroKind(dom) {
+  const h = dom && dom.hero; if (!h) return 'unknown';
+  const scale = (dom.type && dom.type.foldScaleRatio) || 0;
+  const centred = Math.abs(h.centreOffset) <= 0.06 && (h.headingAlign === 'center' || h.headingWidthShare < 0.5);
+  if (h.tool >= 3) return 'tool';
+  if (h.mediaShare >= 0.55 && (h.mediaRelation === 'behind' || h.fullBleed)) return 'full-bleed-media';
+  const beside = h.mediaRelation === 'left' || h.mediaRelation === 'right';
+  if (h.mediaShare >= 0.45 && beside && h.headingWidthShare < 0.35) return 'artefact';
+  if (h.mediaShare >= 0.12 && beside) return 'split';
+  const wide = parseInt(dom.viewport, 10) >= 900;      // on a phone a 36px headline is already 9vw
+  if (scale >= 6 || (wide && h.headingVw >= 9)) return 'type-mass';
+  if (centred && h.mediaShare < 0.55 && h.mediaRelation !== 'left' && h.mediaRelation !== 'right') return 'centred-stack';
+  if (h.mediaShare >= 0.3) return 'artefact';
+  if (h.links >= 10) return 'index';
+  return 'offset';
+}
+
+export function blockKind(b, i) {
+  const p = b.parts || {};
+  if (p.footer || /^footer\b/.test(b.el)) return 'footer';
+  if (i === 0) return 'hero';
+  if (p.inputs >= 2) return 'form';
+  if (p.tables || p.listItems >= 8) return 'index';
+  if (p.faq >= 3) return 'faq';
+  if (p.prices >= 2 && (p.cards >= 2 || p.buttons >= 2)) return 'pricing';
+  if (p.quotes >= 1 && b.chars < 1500) return 'quote';
+  if (p.logoRow >= 4 && b.chars < 400) return 'logos';
+  if (p.cards >= 3) return p.cardMedia ? 'media-cards' : 'card-row';
+  if (p.mediaShare >= 0.45) return 'media';
+  if (p.mediaShare >= 0.12 && p.mediaSide) return 'split';
+  if (b.heightVh <= 0.8 && p.buttons >= 1 && b.chars < 400) return 'cta';
+  if (b.chars >= 600) return 'text';
+  return 'other';
+}
+
+export function designSignature(dom, fold) {
+  if (!dom || !dom.type) return null;
+  const t = dom.type, m = dom.media, mo = dom.motion, s = dom.structure;
+  const sequence = (s.blocks || []).map(blockKind);
+  const after = sequence.slice(1).filter((k) => k !== 'footer');
+  const lead = m.canvas > 0 ? 'canvas' : m.video > 0 && m.firstScreenShare >= 0.1 ? 'film'
+    : m.img > 0 && (m.firstScreenShare >= 0.15 || m.areaShare >= 0.12) ? 'image'
+      : m.svg > 0 && (m.firstScreenShare >= 0.15 || m.areaShare >= 0.1) ? 'drawing' : 'type';
+  const lines = (t.textStartLines || []).length;
+  return {
+    version: 1,
+    viewport: dom.viewport,
+    hero: heroKind(dom),
+    heroMedia: dom.hero ? dom.hero.mediaRelation || 'none' : 'unknown',
+    ctaPair: !!(dom.hero && dom.hero.ctaPair),
+    alignment: t.centredShare >= 0.55 ? 'centred' : lines >= 3 ? 'multi-axis' : 'single-axis',
+    lead,
+    sequence,
+    stockShare: after.length ? Number((after.filter((k) => STOCK_SECTIONS.includes(k)).length / after.length).toFixed(2)) : null,
+    cardRows: sequence.filter((k) => k === 'card-row').length + (dom.repetition.textCardGroups > sequence.filter((k) => k === 'card-row').length ? 1 : 0),
+    surface: dom.surfaces.distinctRadii === 1 && dom.surfaces.shadows >= 6 ? 'one-surface' : dom.surfaces.shadows <= 1 && dom.surfaces.distinctRadii <= 1 ? 'flat' : 'varied',
+    ground: !fold ? 'unknown' : fold.luminance < 90 ? 'dark' : fold.chroma >= 0.3 ? 'colour' : 'light',
+    motion: mo.elementsWithTransition === 0 && mo.runningAnimations === 0 ? 'still'
+      : mo.easings.length && mo.easings.every((e) => /^(ease|ease-in-out|linear) ×/.test(e)) ? 'default' : 'designed',
+  };
+}
+
+const KIND_WORDS = (k) => HERO_KINDS[k] ? `${k} (${HERO_KINDS[k]})` : k;
+function editSimilarity(a, b) {
+  if (!a.length && !b.length) return 1;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return 1 - d[a.length][b.length] / Math.max(a.length, b.length);
+}
+// Weights: how much each field says about whether two pages are organised alike.
+const FIELDS = [
+  ['hero', 0.22, (v) => `the same opening: ${KIND_WORDS(v)}`],
+  ['heroMedia', 0.08, (v) => `the picture sits in the same place relative to the headline (${v})`],
+  ['ctaPair', 0.04, (v) => (v ? 'two calls to action side by side in the opening' : 'no paired calls to action')],
+  ['alignment', 0.1, (v) => `the same alignment (${v})`],
+  ['lead', 0.12, (v) => `the same lead medium (${v})`],
+  ['sequence', 0.26, null],
+  ['surface', 0.06, (v) => `the same surface language (${v})`],
+  ['ground', 0.06, (v) => `the same ground (${v})`],
+  ['motion', 0.06, (v) => `the same motion habit (${v})`],
+];
+// Compare two signatures field by field. Fields either side leaves unknown are left out and the weights renormalised.
+export function compareSignatures(a, b) {
+  if (!a || !b) return null;
+  let sum = 0, weight = 0; const shared = [], differs = [];
+  for (const [key, w, say] of FIELDS) {
+    const x = a[key], y = b[key];
+    if (x === undefined || y === undefined || x === null || y === null || x === 'unknown' || y === 'unknown') continue;
+    weight += w;
+    if (key === 'sequence') {
+      if (!Array.isArray(x) || !Array.isArray(y) || (!x.length && !y.length)) { weight -= w; continue; }
+      const s = editSimilarity(x, y); sum += w * s;
+      (s >= 0.6 ? shared : differs).push(`section order ${s >= 0.6 ? 'alike' : 'different'} (${x.join(' › ')} | ${y.join(' › ')})`);
+    } else if (x === y) { sum += w; shared.push(say(x)); } else differs.push(`${key}: ${x} | ${y}`);
+  }
+  return { similarity: weight ? Number((sum / weight).toFixed(2)) : null, shared, differs };
+}
+
+// The category's stock pages, described as features a signature can be tested for. These are the
+// structures an agent produces when nothing in the brief has been allowed to decide, not a list of
+// banned looks: a page can share them and be right, which is why a match is reported with its features
+// and the decision is the jury's. `modes` lists the project modes (project-modes.md) whose twin it is.
+const MARKETING = ['brand', 'campaign', 'studio', 'luxury', 'ecommerce', 'saas-marketing', 'editorial', 'restrained', 'experimental', 'prototype', 'documentation'];
+export const TEMPLATES = [
+  { id: 'centred-landing', name: 'the centred landing page', modes: MARKETING, features: [
+    ['hero', (v) => v === 'centred-stack', 3, 'a centred headline stack opens the page'],
+    ['ctaPair', (v) => v === true, 1, 'two calls to action side by side under it'],
+    ['alignment', (v) => v === 'centred', 1, 'most text is centred'],
+    ['stockShare', (v) => v !== null && v >= 0.6, 3, 'most sections after the opening are stock kinds'],
+    ['cardRows', (v) => v >= 2, 1, 'two or more rows of identical text cards'],
+    ['surface', (v) => v === 'one-surface', 1, 'one radius and a shadow on most surfaces'],
+  ] },
+  { id: 'split-landing', name: 'the split-hero landing page', modes: MARKETING, features: [
+    ['hero', (v) => v === 'split', 3, 'words on one side of the opening, one picture on the other'],
+    ['ctaPair', (v) => v === true, 1, 'two calls to action side by side'],
+    ['stockShare', (v) => v !== null && v >= 0.6, 3, 'most sections after the opening are stock kinds'],
+    ['cardRows', (v) => v >= 1, 1, 'a row of identical text cards'],
+    ['alignment', (v) => v !== 'multi-axis', 1, 'text starts on one or two lines only'],
+  ] },
+  { id: 'banner-grid', name: 'the full-bleed banner over a grid of cards', modes: ['brand', 'studio', 'luxury', 'ecommerce', 'restrained', 'editorial'], features: [
+    ['hero', (v) => v === 'full-bleed-media', 2, 'a full-bleed picture with the headline on it'],
+    ['sequence', (v) => v.includes('media-cards'), 2, 'a grid of identical picture cards'],
+    ['stockShare', (v) => v !== null && v >= 0.5, 2, 'half or more of the sections are stock kinds'],
+    ['alignment', (v) => v !== 'multi-axis', 1, 'text starts on one or two lines only'],
+  ] },
+  { id: 'metric-dashboard', name: 'the metric-cards dashboard', modes: ['saas-app', 'dashboard'], features: [
+    ['hero', (v) => v === 'tool' || v === 'offset', 1, 'controls or a title bar first'],
+    ['cardRows', (v) => v >= 1, 2, 'a row of identical metric cards'],
+    ['sequence', (v) => v.includes('index'), 1, 'a table below the cards'],
+    ['surface', (v) => v === 'one-surface', 1, 'one radius and a shadow on every panel'],
+  ] },
+];
+
+// How closely a signature matches each template that applies to the mode, best first, with the features it shares.
+export function matchTemplates(sig, mode) {
+  if (!sig) return [];
+  return TEMPLATES.filter((t) => !mode || t.modes.includes(mode)).map((t) => {
+    let got = 0, total = 0; const matched = [];
+    for (const [key, test, w, say] of t.features) { total += w; const v = sig[key]; if (v !== undefined && v !== null && v !== 'unknown' && test(v)) { got += w; matched.push(say); } }
+    return { id: t.id, name: t.name, score: Number((got / total).toFixed(2)), matched, of: t.features.length };
+  }).sort((a, b) => b.score - a.score);
+}
+
+// One readable line for a signature.
+export function describeSignature(sig) {
+  if (!sig) return 'signature: not measured';
+  return `signature: opens ${sig.hero}${sig.heroMedia && sig.heroMedia !== 'none' ? ` (picture ${sig.heroMedia})` : ''}${sig.ctaPair ? ' with paired actions' : ''} · lead ${sig.lead} · ${sig.alignment} · sections ${sig.sequence.join(' › ') || 'n/a'}${sig.stockShare !== null ? ` · stock ${Math.round(sig.stockShare * 100)}%` : ''} · surface ${sig.surface} · ground ${sig.ground} · motion ${sig.motion}`;
 }

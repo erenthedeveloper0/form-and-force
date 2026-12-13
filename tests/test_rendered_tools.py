@@ -23,6 +23,8 @@ SCRIPTS = Path(ROOT, "skills", "form-and-force", "scripts")
 PAGES = Path(ROOT, "tests", "fixtures", "pages")
 FACTS = Path(ROOT, "tests", "fixtures", "facts")
 PW = playwright_dir()
+# Fixture pages whose structure the signature is tested on: two stock pages and four that are not.
+SIGNED = ("split-saas", "editorial", "dashboard", "portfolio-type", "product-artefact")
 needs_browser = unittest.skipUnless(PW, "set FF_PLAYWRIGHT_DIR to a Playwright install to run the rendered-tool tests")
 
 
@@ -50,14 +52,14 @@ class AuditPage(Rendered):
     def setUpClass(cls):
         super().setUpClass()
         cls.reports = {}
-        for name in ("generic", "directed", "collision"):
+        for name in ("generic", "directed", "collision", *SIGNED):
             out = tool("audit_page.mjs", PAGES / f"{name}.html", "--out", Path(cls.tmp, name), "--wait", "300",
                        "--scroll-shots", "1", "--focus-steps", "5", "--plan-tiles", "8", "--json")
             assert out.returncode == 0, out.stderr[-600:]
             cls.reports[name] = json.loads(out.stdout)[0]
         if os.environ.get("FF_UPDATE_FACTS") == "1":
             FACTS.mkdir(parents=True, exist_ok=True)
-            for name in ("generic", "directed"):
+            for name in ("generic", "directed", *SIGNED):
                 design = dict(cls.view(name, "1440x900")["design"])
                 design.pop("read", None)
                 (FACTS / f"{name}.json").write_text(json.dumps(design, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -99,10 +101,50 @@ class AuditPage(Rendered):
         self.assertEqual(self.view("directed", "1440x900")["design"]["type"]["bodyPx"], 17)
         self.assertEqual(self.view("directed", "1440x900")["design"]["repetition"]["textCardGroups"], 0, "table rows are not cards")
 
+    def test_the_signature_names_each_page_for_what_it_is(self):
+        heroes = {name: self.view(name, "1440x900")["design"]["read"]["signature"]["hero"] for name in ("generic", "directed", *SIGNED)}
+        self.assertEqual(heroes["generic"], "centred-stack")
+        self.assertEqual(heroes["split-saas"], "split")
+        self.assertEqual(heroes["directed"], "type-mass")
+        self.assertEqual(heroes["portfolio-type"], "type-mass")
+        self.assertEqual(heroes["dashboard"], "tool")
+        self.assertEqual(heroes["product-artefact"], "artefact")
+        self.assertIn("stock-sequence", self.questions("split-saas"), "the twin with a picture in it is seen")
+        for name in ("directed", "editorial", "dashboard", "portfolio-type", "product-artefact"):
+            self.assertNotIn("stock-sequence", self.questions(name), name)
+
     def test_text_collision_is_seen_only_where_it_happens(self):
         self.assertIn("text-collision", self.questions("collision", "390x844"))
         self.assertNotIn("text-collision", self.questions("collision", "1440x900"))
         self.assertEqual(self.view("directed", "390x844")["design"]["layering"]["textCollisions"], 0)
+
+
+@needs_browser
+class RenderedDefects(Rendered):
+    """Defects only a renderer sees, each planted in tests/fixtures/pages/defects.html."""
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        out = tool("audit_page.mjs", PAGES / "defects.html", "--out", Path(cls.tmp, "defects"), "--wait", "300", "--viewports", "quick",
+                   "--scroll-shots", "1", "--focus-steps", "3", "--plan-tiles", "2", "--json")
+        assert out.returncode == 0, out.stderr[-600:]
+        cls.report = json.loads(out.stdout)[0]
+        cls.narrow = next(v for v in cls.report["viewports"] if v["viewport"] == "390x844")
+
+    def test_a_missing_image_is_broken(self):
+        self.assertEqual(len(self.narrow["images"]["broken"]), 1)
+        self.assertIn("no-such-photo.jpg", self.narrow["images"]["broken"][0])
+
+    def test_a_face_that_never_loads_is_named_with_the_role_it_leaves_on_a_fallback(self):
+        self.assertEqual(self.narrow["fonts"]["failed"], ["Missing Display"])
+        self.assertEqual(self.narrow["fonts"]["fallback"], ["h1 asks for Missing Display"])
+
+    def test_overflow_names_the_outermost_element_and_its_excess(self):
+        detail = self.narrow["overflowDetail"]
+        self.assertEqual(len(detail), 1, "the clipped shelf widens nothing and is not named")
+        self.assertTrue(detail[0]["el"].startswith("div.too-wide"))
+        self.assertEqual(detail[0]["excess"], detail[0]["right"] - 390)
+        self.assertGreaterEqual(detail[0]["nested"], 1)
 
 
 @needs_browser
@@ -119,6 +161,12 @@ class SketchBoard(Rendered):
         self.assertLess(pairs["A/B"]["layoutSimilarity"], 0.5)
         self.assertTrue(Path(report["board"]).is_file())
         self.assertEqual([f["label"] for f in report["frames"]], ["A", "B", "C"])
+        self.assertGreaterEqual(pairs["B/C"]["structureSimilarity"], 0.8)
+        self.assertTrue(pairs["B/C"]["sameStructure"])
+        self.assertLess(pairs["A/B"]["structureSimilarity"], 0.5)
+        board = Path(self.tmp, "board", "board.json")
+        gate = json.loads(tool("uniqueness.mjs", board, "--no-history", "--json").stdout)
+        self.assertEqual(next(c["status"] for c in gate["checks"] if c["id"] == "frames B/C"), "FAIL")
 
     def test_refusals_need_no_browser_time(self):
         self.assertEqual(tool("sketch_board.mjs").returncode, 2)

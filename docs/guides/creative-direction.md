@@ -25,7 +25,9 @@ Two lists are built at the same time:
 - **The truth inventory:** which proof really exists. Named customers, sourced numbers, quotes with permission, real screenshots, real photography. Anything missing becomes a designed, labelled slot. It is never invented.
 - **The material in hand:** photography, product interface, data, objects or models, film. A direction that depends on assets nobody has is not a direction.
 
-**How you can help:** give the agent facts it cannot find (numbers, processes, history, what customers actually do) and say which proof exists and may be used.
+All of it is written into a **subject model** in `.ff/direction.json`, where each fact is marked `fact` (seen in a source), `assumption` (believed, not confirmed) or `unknown` (a question the work depends on), with its source. A device may rest on a fact, and never only on guesses. The model also names the audience, the one action the visitor must be able to take, and the fact that sets this subject apart.
+
+**How you can help:** give the agent facts it cannot find (numbers, processes, history, what customers actually do), say which proof exists and may be used, and answer the unknowns it lists.
 
 ## 2. The register
 
@@ -54,13 +56,14 @@ The choices that decide distinctiveness are dealt by a script, because a model a
 node scripts/deal.mjs hand --register composed --has photo,data
 ```
 
-Each key frame gets three cards:
+Each key frame gets four cards:
 
 - a **lens**: a question that forces a position out of the subject ("What is the true size of the thing, unrounded?");
-- a **structure**: a compositional principle for the frame (*spine*, *specimen*, *index*, *stage*…);
+- a **structure**: a compositional principle for the key frame (*spine*, *specimen*, *index*, *stage*…);
+- a **narrative**: how the whole page unfolds after its first screen (*procedure*, *claim and evidence*, *atlas*, *before and after*…), so the idea does not stop at the hero;
 - a **lead medium**: what carries the frame, limited to material the project has or that can be made in code.
 
-No two frames in a hand share a lens family or a structure family, so the sketches differ in structure by construction. The dealer keeps a history in `~/.form-and-force/history.json` and steers away from recent hands, and it prints what your recent projects committed to so the next one does not repeat them. The full deck is listed in [the deck reference](../reference/deck.md).
+No two frames in a hand share a lens, structure or narrative family, so the sketches differ in structure by construction. The dealer keeps a history in `~/.form-and-force/history.json` and steers away from recent hands, and it prints what your recent projects committed to so the next one does not repeat them. The full deck is listed in [the deck reference](../reference/deck.md).
 
 A card that truly cannot apply may be swapped once per frame, with a reason: "the project has no measurable quantity" is a reason; "it is hard" is not.
 
@@ -74,15 +77,25 @@ The answer is written as a device: *a fact, therefore a rule you could see in a 
 
 A device must pass at least three of four tests before it is sketched: it is recognisable as a thumbnail, it shapes more than the hero, it forbids something tempting, and it suits the register.
 
+Each frame is then written into the direction file with its **declared structure**: the kind of opening, where the picture sits, the lead medium, the alignment, and the order of its sections. A check reads the file before anything is drawn:
+
+```bash
+node scripts/direction_check.mjs .ff/direction.json --scope L
+```
+
+It rejects a device with no fact behind it, a device that is a mood ("premium, cinematic"), a thumbnail answer that is a colour or a font, a device that shapes fewer than four aspects of the page, a medium the project does not have, frames that share a family, frames whose declared structures are one composition, and a frame declared like the twin. It warns when a frame is organised like one of your recent projects. A pass means the frames are worth drawing, not that they are good: that is decided on the board.
+
 ## 6. Sketch, board, commit
 
 Each device is drawn as a rough key frame and compared with the others on one board. That stage has its own guide: [visual exploration](visual-exploration.md).
 
-Once a frame is chosen, the agent records it so future hands avoid it, and writes a one-screen direction brief ([template](../reference/templates.md#direction-brief)):
+If no frame clears the register's floor, all of them are rejected and the hand is dealt again. Once a frame is chosen, the agent sets it in the direction file, records it so future hands avoid it, and writes a one-screen direction brief ([template](../reference/templates.md#direction-brief)):
 
 ```bash
-node scripts/deal.mjs record --frame 2 --device "<the device in one line>" --type "<families>" --palette "<strategy>" --motion "<character>"
+node scripts/deal.mjs record --frame 2 --direction .ff/direction.json --device "<the device in one line>" --type "<families>" --palette "<strategy>" --motion "<character>"
 ```
+
+`--direction` stores the chosen frame's declared structure in the history, so the next project's check, and the uniqueness gate on the built page, can compare with it. The history holds structure and ids only, stays on your machine, and steers; it never bans a structure.
 
 ## When you already have a direction or a brand
 

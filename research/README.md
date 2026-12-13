@@ -9,6 +9,7 @@ The evidence behind the Form & Force skill. Nothing in this folder ships in the 
 | [ANTI_SLOP_TAXONOMY.md](ANTI_SLOP_TAXONOMY.md) | Classification of generic-design failure patterns. |
 | [TECHNICAL_FOUNDATIONS.md](TECHNICAL_FOUNDATIONS.md) | Motion, accessibility and performance foundations. |
 | [CREATIVE_METHOD.md](CREATIVE_METHOD.md) | Why the 0.2.0 method replaced the concept engine: the diagnosis, the mechanism for each cause, what was learned from other projects and what was left, and what is unproven. |
+| [DESIGN_INTELLIGENCE.md](DESIGN_INTELLIGENCE.md) | Why 0.3 added the subject model, narrative cards, the direction check, the structural signature, the uniqueness gate and the scored jury: the diagnosis of 0.2.3, Taste read from its source with a comparative matrix, the signature's calibration on fixtures, and the scoring tension. |
 | [INSTRUMENT_CALIBRATION.md](INSTRUMENT_CALIBRATION.md) | The design-facts instrument measured on 19 reference sites and 11 templates: what separated them, what did not, what was changed, and what it cannot see. |
 | [RESEARCH_GAPS.md](RESEARCH_GAPS.md) | What the research could not establish. |
 | [SOURCE_STATUS.md](SOURCE_STATUS.md) | Verification status of inaccessible or partly accessible sources, with dates and what was inspected. |

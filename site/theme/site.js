@@ -341,8 +341,8 @@
   }
 
   // ------------------------------------------------------------ landing: a hand, dealt in the browser
-  // The same deck and rules as deal.mjs hand --has none --no-history: lenses and structures from distinct
-  // families, structures allowed at the register, lead media that need no material the project lacks.
+  // The same deck and rules as deal.mjs hand --has none --no-history: lenses, structures and narratives from
+  // distinct families, structures and narratives allowed at the register, lead media that need no material the project lacks.
   const hand = $('.hand[data-deck]');
   if (hand) {
     const dealButton = $('.deal-button');
@@ -361,10 +361,12 @@
       const lenses = distinct(deck.lenses, 3);
       const structures = distinct(deck.archetypes.filter((a) => a.registers.includes(reg.level)), 3);
       const media = shuffle(shuffle(deck.media.filter((m) => m.minRegister <= reg.level && !m.needs.length)).slice(0, 3));
+      const narratives = distinct((deck.narratives || []).filter((n) => n.registers.includes(reg.level)), 3);
       return lenses.map((lens, i) => ({
         lens,
         ask: lens.ask.replace('{variant}', lens.variants ? shuffle(lens.variants)[0] : ''),
         structure: structures[i % structures.length],
+        narrative: narratives[i % narratives.length],
         medium: media[i % media.length],
       }));
     };
@@ -385,19 +387,20 @@
       }
       const reg = deck.registers.find((r) => r.id === register);
       const frames = dealt(reg);
-      const rows = { lens: cells('lens'), structure: cells('structure'), medium: cells('medium') };
+      const rows = { lens: cells('lens'), structure: cells('structure'), narrative: cells('narrative'), medium: cells('medium') };
       frames.forEach((f, i) => {
         fill(rows.lens[i], f.lens.family, f.lens.name, f.ask);
         fill(rows.structure[i], f.structure.family, f.structure.name, f.structure.principle);
+        if (rows.narrative[i] && f.narrative) fill(rows.narrative[i], f.narrative.family, f.narrative.name, f.narrative.principle);
         fill(rows.medium[i], 'made in code', f.medium.name, f.medium.note);
       });
       if (command) command.textContent = `deal.mjs hand --register ${reg.id} --has none --no-history`;
       if (noteLead) noteLead.textContent = `This hand was dealt in your browser just now, for the ${reg.name} register.`;
-      if (dealStatus) dealStatus.textContent = `Dealt for ${reg.name}: ${frames.map((f, i) => `frame ${'ABC'[i]}, ${f.lens.name}, ${f.structure.name}, ${f.medium.name}`).join('; ')}.`;
+      if (dealStatus) dealStatus.textContent = `Dealt for ${reg.name}: ${frames.map((f, i) => `frame ${'ABC'[i]}, ${f.lens.name}, ${f.structure.name}, ${f.narrative ? f.narrative.name + ', ' : ''}${f.medium.name}`).join('; ')}.`;
       // The cards turn over along the light's path: by column left to right, the lowest row first.
       if (reduce.matches) return;
       const step = 70;
-      ['medium', 'structure', 'lens'].forEach((part, row) => rows[part].forEach((td, col) => {
+      ['medium', 'narrative', 'structure', 'lens'].forEach((part, row) => rows[part].forEach((td, col) => {
         for (const a of td.getAnimations()) a.cancel();
         td.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
           { duration: ms('--dur-move'), delay: col * step * 2 + row * step * 0.6, easing: 'cubic-bezier(0.225, 1, 0.383, 1)', fill: 'backwards' });

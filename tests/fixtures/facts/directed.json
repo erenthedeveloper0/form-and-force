@@ -74,7 +74,25 @@
     "ground": "rgb(255,255,255)",
     "signature": "2",
     "media": 0,
-    "density": 11
+    "density": 11,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 0,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
    },
    {
     "el": "table#times",
@@ -83,7 +101,25 @@
     "ground": "rgb(255,255,255)",
     "signature": "0|2|8",
     "media": 0,
-    "density": 60
+    "density": 60,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 0,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
    },
    {
     "el": "div.route",
@@ -92,7 +128,25 @@
     "ground": "rgb(255,255,255)",
     "signature": "0",
     "media": 1,
-    "density": 0
+    "density": 0,
+    "parts": {
+     "mediaShare": 1,
+     "mediaCount": 1,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 0,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
    }
   ],
   "pageScreens": 1.9
@@ -143,6 +197,21 @@
   "runningAnimations": 0,
   "animationEasings": [],
   "layoutPropertiesAnimated": []
+ },
+ "hero": {
+  "headingPx": 446.4,
+  "headingVw": 31,
+  "headingAlign": "start",
+  "headingWidthShare": 0.81,
+  "centreOffset": 0.04,
+  "ctas": 0,
+  "ctaPair": false,
+  "mediaShare": 0,
+  "mediaKind": null,
+  "mediaRelation": null,
+  "fullBleed": false,
+  "links": 0,
+  "tool": 1
  },
  "firstScreen": {
   "ground": "rgb(245,242,233)",

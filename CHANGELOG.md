@@ -2,6 +2,37 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-12
+
+Design intelligence. The method gains what 0.2.3 lacked to keep projects apart and to make the jury's judgement checkable: reading routes held as data, a narrative card in every hand, a check on written directions before they are drawn, a structural signature of the built page with a uniqueness gate, and a jury that marks eight dimensions out of 100 and has its verdict computed from the marks. The diagnosis, the comparison with another public design skill, and what is still unproven are in [design intelligence](research/DESIGN_INTELLIGENCE.md). The method changes, so this is a minor version. No paid model evaluation has been run on it.
+
+### Added
+- **Reading routes** (`scripts/routes.json`, `scripts/route.mjs`). Which reference is read, which sections, before which stage, for each scope, mode and kind of work. `route.mjs check` proves that every reference and template is reachable, that every section named exists, and that no mode both adds and skips a file. `SKILL.md` is a router: its loading table is replaced by the route.
+- **Narratives**: 12 cards in 6 families in `deck.json`, the order the page is read in. Every frame is dealt one, from a different family, away from the last two hands; `deal.mjs swap --part narrative` swaps one. Narratives are drawn after the other cards, so an existing seed deals the same lenses, structures and media as before.
+- **A subject model.** The facts are written as facts, assumptions and unknowns, and only facts can carry a device.
+- **`direction_check.mjs`**, run on `.ff/direction.json` before sketching: refuses a mood instead of a device, a device carried only by assumptions, too few facts, two frames from one family or one structure, a frame that is the twin in a new skin, a missing medium and a thumbnail that describes only style; warns when a direction repeats a recent project.
+- **A structural signature** from `design_facts.mjs`: the kind of opening, its media and calls to action, the alignment, the lead medium, the order of section kinds, the share of stock sections, card rows, surface, ground and motion. Compared, field by field, with four stock pages (centred landing, split landing, banner and grid, metric dashboard).
+- **`uniqueness.mjs`**, the uniqueness gate: compares a page's or a board's structure with the stock pages for its mode, the direction it was committed to and recent projects. A page close to a stock page fails at the registers that must reach unless the direction justifies it, and only warns at Quiet. `--remember` adds the built structure to the history.
+- **`jury_score.mjs`**: checks the jury's record (`.ff/jury.json`) against the evidence and computes the verdict. The builder is refused as juror; a mark must sit in the band its words name; a finding must name an element, a measurement and a change; missing widths are refused; a verdict more lenient or stricter than the marks is refused; rounds are compared.
+- **Two questions in `audit_page.mjs`**: a page whose sections follow the stock sequence, and a page whose only idea is its first screen.
+- **Contextual scan rules** in `slop_scan.mjs`: the stock call-to-action pair, the icon-card grid, the fragment headline, the empty demo, and a page that checks whether it is being measured (a failure). `--direction <file>` reads the direction's reasons for a finding; a C finding cannot be excused.
+- **Rendered defects** in `audit_page.mjs`: broken and still-loading images, font faces that failed to load and elements rendered in a fallback face, and overflow by element, with the pixels past the edge.
+- **`--viewports jury`** (1440, 1280, 1024, 768 and 390) and `--viewports quick` in `audit_page.mjs`.
+- **Tests:** `tests/test_design_intelligence.py`, a good direction file and a jury record as fixtures, five fixture pages of different kinds for the signature, and a page with planted defects.
+- **Documentation:** [design intelligence](research/DESIGN_INTELLIGENCE.md) in the research, the knowledge map in `ARCHITECTURE.md`, the narrative tables in the deck reference, and the four new tools in the tools reference.
+
+### Changed
+- **The jury marks eight dimensions out of 100**: originality 20, specificity 15, art direction 15, composition 15, typography 10, authenticity 10, motion 10, craft 5. It ships at 86 or more, with originality at least 16, specificity 12, art direction 11 and composition 11. Each mark encodes a word band, so the number never stands alone. Disqualifiers are graded by the verdict they force. The ten dimensions of 0.2.3 map onto the eight in `jury.md` §6.
+- **The jury's evidence** is set by scope: all five widths for large work, and the uniqueness report and the rendered defects for all of it.
+- **The sketch board** measures structure as well as pixels: each pair of frames gets a structural similarity and the fields it shares, and `board.json` keeps each frame's facts and signature so `uniqueness.mjs` can read it.
+- **`deal.mjs record --direction`** records the cards of the chosen frame from the direction file, its declared structure and its narrative, and says when they differ from the dealt hand.
+- **The history** stores each committed direction's narrative and declared structure, and the built page's structure. It stores no page text, no screenshots and no path, and it only ever warns.
+- **The register** changes what earns a mark, never the thresholds.
+
+### Fixed
+- **Text inside a closed `<details>`** was measured as colliding with what lay over it, although it is not on screen.
+- **Overflow offenders** listed every descendant of a wide element, and elements inside a container that scrolls on purpose. Only the outermost offender is named now, with how far past the edge it runs.
+
 ## [0.2.3] - 2026-12-12
 
 The documentation site gets a landing page of its own and moves under `docs/`, and every address it had before redirects to the new one. It now deploys itself from `main`, and a deploy can no longer leave a browser showing new pages with the previous stylesheet. The skill, its tools and the creative method are unchanged: what installs is the same as 0.2.2 apart from the version number.

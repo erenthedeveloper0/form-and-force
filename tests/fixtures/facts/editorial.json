@@ -1,0 +1,265 @@
+{
+ "viewport": "1440x900",
+ "type": {
+  "families": [
+   "Georgia 95%",
+   "system-ui 5%"
+  ],
+  "familyCount": 2,
+  "sizeCount": 5,
+  "workingSizes": 4,
+  "sizes": [
+   "19px 84%",
+   "20px 6%",
+   "14px 5%",
+   "36px 4%",
+   "64px 1%"
+  ],
+  "weights": [
+   "400 98%",
+   "600 2%"
+  ],
+  "bodyPx": 19,
+  "display": {
+   "px": 64,
+   "vw": 4.4,
+   "text": "The salt road",
+   "family": "Georgia",
+   "weight": 400,
+   "tracking": 0,
+   "leading": 1.02,
+   "widthShare": 0.32,
+   "crossesFrame": false
+  },
+  "foldDisplay": {
+   "px": 64,
+   "vw": 4.4,
+   "text": "The salt road",
+   "family": "Georgia",
+   "weight": 400,
+   "tracking": 0,
+   "leading": 1.02,
+   "widthShare": 0.32,
+   "crossesFrame": false
+  },
+  "scaleRatio": 3.4,
+  "foldScaleRatio": 3.4,
+  "centredShare": 0,
+  "uppercaseShare": 0,
+  "trackedCapsLabels": 0,
+  "measureChars": 53,
+  "textStartLines": [
+   "32% (84%)",
+   "0% (9%)",
+   "64% (7%)"
+  ],
+  "textChars": 1487,
+  "charsPerScreen": 476
+ },
+ "structure": {
+  "blockCount": 3,
+  "heightsVh": [
+   0.86,
+   0.7,
+   0.13
+  ],
+  "heightCv": 0.56,
+  "heightRange": "0.13–0.86",
+  "layoutSignatures": 3,
+  "longestSameLayoutRun": 1,
+  "groundChanges": 0,
+  "grounds": 1,
+  "blocks": [
+   {
+    "el": "section.open",
+    "heightVh": 0.86,
+    "chars": 97,
+    "ground": "rgb(245,241,234)",
+    "signature": "1|8",
+    "media": 1,
+    "density": 9,
+    "parts": {
+     "mediaShare": 0.5,
+     "mediaCount": 1,
+     "mediaSide": "left",
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 1,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
+   },
+   {
+    "el": "section.plate",
+    "heightVh": 0.7,
+    "chars": 0,
+    "ground": "rgb(245,241,234)",
+    "signature": "2",
+    "media": 1,
+    "density": 0,
+    "parts": {
+     "mediaShare": 0.82,
+     "mediaCount": 1,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 0,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
+   },
+   {
+    "el": "blockquote",
+    "heightVh": 0.13,
+    "chars": 54,
+    "ground": "rgb(245,241,234)",
+    "signature": "0",
+    "media": 0,
+    "density": 33,
+    "parts": {
+     "mediaShare": 0,
+     "mediaCount": 0,
+     "mediaSide": null,
+     "logoRow": 0,
+     "buttons": 0,
+     "headings": 0,
+     "quotes": 0,
+     "prices": 0,
+     "faq": 0,
+     "inputs": 0,
+     "tables": 0,
+     "listItems": 0,
+     "cards": 0,
+     "cardMedia": false,
+     "cardIcons": false,
+     "footer": false
+    }
+   }
+  ],
+  "pageScreens": 3.1
+ },
+ "repetition": {
+  "groups": 0,
+  "largest": 0,
+  "textCardGroups": 0,
+  "textCards": 0,
+  "samples": []
+ },
+ "surfaces": {
+  "radii": [],
+  "distinctRadii": 0,
+  "shadows": 0,
+  "blurs": 0,
+  "gradients": 0
+ },
+ "layering": {
+  "overlapPairs": 0,
+  "typeOverMedia": 0,
+  "fullBleed": 0,
+  "crossingFrame": 0,
+  "textCollisions": 0,
+  "collisionSamples": []
+ },
+ "media": {
+  "img": 2,
+  "svg": 0,
+  "canvas": 0,
+  "video": 0,
+  "areaShare": 0.32,
+  "firstScreenShare": 0.43
+ },
+ "motion": {
+  "elementsWithTransition": 0,
+  "durationsMs": [],
+  "distinctDurations": 0,
+  "easings": [],
+  "transitionAll": 0,
+  "controls": 0,
+  "controlsWithTransition": 0,
+  "controlsOver300ms": 0,
+  "runningAnimations": 0,
+  "animationEasings": [],
+  "layoutPropertiesAnimated": []
+ },
+ "hero": {
+  "headingPx": 64,
+  "headingVw": 4.4,
+  "headingAlign": "start",
+  "headingWidthShare": 0.26,
+  "centreOffset": 0.26,
+  "ctas": 0,
+  "ctaPair": false,
+  "mediaShare": 0.43,
+  "mediaKind": "img",
+  "mediaRelation": "left",
+  "fullBleed": false,
+  "links": 0,
+  "tool": 0
+ },
+ "firstScreen": {
+  "ground": "rgb(248,240,237)",
+  "groundShare": 0.52,
+  "ink": 0.45,
+  "chroma": 0,
+  "hues": [],
+  "luminance": 241,
+  "contrast": 155,
+  "centroid": [
+   0.34,
+   0.46
+  ],
+  "offCentre": 0.17,
+  "symmetry": 0.27,
+  "edges": {
+   "top": 0.06,
+   "right": 0,
+   "bottom": 0,
+   "left": 0
+  },
+  "edgesTouched": 0,
+  "halves": {
+   "left": 0.71,
+   "right": 0.19,
+   "top": 0.48,
+   "bottom": 0.42
+  }
+ },
+ "pacing": {
+  "screens": 4,
+  "inkPerScreen": [
+   0.45,
+   0.34,
+   0.53,
+   0.14
+  ],
+  "inkRange": 0.39,
+  "groundChanges": 2,
+  "grounds": 2,
+  "chromaPerScreen": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "meanSymmetry": 0.52,
+  "symmetricScreens": 0,
+  "selfSimilarity": 0.51,
+  "twinScreens": 0
+ }
+}

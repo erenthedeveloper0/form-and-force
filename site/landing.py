@@ -48,6 +48,9 @@ def table_rows(markdown, heading):
     return rows
 
 
+NUMBERS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
 def plain(cell):
     return re.sub(r"\*\*|`", "", cell).replace("\\|", "|").strip()
 
@@ -140,7 +143,7 @@ class Landing:
   <div class="wrap">
     <p class="eyebrow">Why it exists</p>
     <h2 id="why-title" class="statement"><span class="muted">{esc(lead.group(1))}.</span> {esc(lead.group(2))}</h2>
-    <p class="why-note">Instructions alone do not fix this. Each of the three causes gets a mechanism.</p>
+    <p class="why-note">Instructions alone do not fix this. Each of the {NUMBERS[len(rows)]} causes gets a mechanism.</p>
     <p class="why-more"><a class="lit" href="docs/introduction.html">Introduction</a></p>
     <ol class="causes">{"".join(rows)}</ol>
   </div>
@@ -169,12 +172,13 @@ class Landing:
         def cell(name, family, text):
             return (f'<td><span class="card-family">{esc(family)}</span><span class="card-name">{esc(name)}</span>'
                     f'<span class="card-text">{esc(text)}</span></td>')
-        lens = "".join(cell(l["name"], l["family"], l["ask"].replace("{variant}", v or "")) for l, v, _, _ in frames)
-        struct = "".join(cell(s["name"], s["family"], s["principle"]) for _, _, s, _ in frames)
-        media = "".join(cell(m["name"], "made in code", m["note"]) for _, _, _, m in frames)
+        lens = "".join(cell(l["name"], l["family"], l["ask"].replace("{variant}", v or "")) for l, v, _, _, _ in frames)
+        struct = "".join(cell(s["name"], s["family"], s["principle"]) for _, _, s, _, _ in frames)
+        narr = "".join(cell(n["name"], n["family"], n["principle"]) for _, _, _, n, _ in frames)
+        media = "".join(cell(m["name"], "made in code", m["note"]) for _, _, _, _, m in frames)
         lead = ("Each key frame is dealt a lens, a question that forces a position out of the subject, a structure, a compositional "
-                "principle, and a lead medium limited to material the project really has. Frames in one hand never share a lens "
-                "family or a structure family.")
+                "principle for the first screen, a narrative, how the rest of the page unfolds, and a lead medium limited to "
+                "material the project really has. Frames in one hand never share a lens, structure or narrative family.")
         return f'''<section class="phase decide" id="decide" data-n="01" aria-labelledby="decide-title">
   <div class="wrap">
     {self.phase_head("decide", "01", "Decide", steps, lead, '<a class="lit" href="docs/guides/creative-direction.html">Creative direction</a> <a class="lit" href="docs/reference/deck.html">The deck</a>')}
@@ -188,11 +192,12 @@ class Landing:
       <p class="visually-hidden" id="deal-status" role="status"></p>
       <div class="hand" data-deck="assets/deck.json">
         <table aria-describedby="deal-note">
-          <caption class="visually-hidden">A dealt hand: three frames, each with a lens, a structure and a lead medium</caption>
+          <caption class="visually-hidden">A dealt hand: three frames, each with a lens, a structure, a narrative and a lead medium</caption>
           <thead><tr><td></td>{head}</tr></thead>
           <tbody>
             <tr data-part="lens"><th scope="row">Lens</th>{lens}</tr>
             <tr data-part="structure"><th scope="row">Structure</th>{struct}</tr>
+            <tr data-part="narrative"><th scope="row">Narrative</th>{narr}</tr>
             <tr data-part="medium"><th scope="row">Lead medium</th>{media}</tr>
           </tbody>
         </table>
@@ -215,11 +220,12 @@ class Landing:
         structures = distinct([a for a in d["archetypes"] if level in a["registers"]], 3)
         made = [m for m in d["media"] if not m["needs"] and m["minRegister"] <= level]
         rand.shuffle(made)
+        narratives = distinct([n for n in d["narratives"] if level in n["registers"]], 3)
         out = []
         for i in range(3):
             lens = lenses[i]
             variant = rand.choice(lens["variants"]) if lens.get("variants") else None
-            out.append((lens, variant, structures[i % len(structures)], made[i % len(made)]))
+            out.append((lens, variant, structures[i % len(structures)], narratives[i % len(narratives)], made[i % len(made)]))
         return out
 
     def build(self, steps):
@@ -249,7 +255,7 @@ class Landing:
         gates = [(plain(r[0]), self.inline(r[1].replace("§3", "[§3](floor.md#3-failures-fix-without-exception)"), FLOOR))
                  for r in table_rows(self.read(FLOOR), "2. Hard gates")]
         jury = self.read(JURY)
-        dims = [plain(r[1]) for r in table_rows(jury, "6. Ten dimensions")]
+        dims = [f"{plain(r[0])} · {plain(r[1])}" for r in table_rows(jury, "6. Eight dimensions, out of 100")]
         verdicts = [(plain(r[0]), plain(r[1])) for r in table_rows(jury, "10. Verdicts and the loop")]
         gate_items = "".join(f'<li><span class="k">{esc(g)}</span><span class="v">{text}</span></li>' for g, text in gates)
         dim_items = "".join(f'<li><span class="k">{i + 1:02d}</span><span class="v">{esc(d)}</span></li>' for i, d in enumerate(dims))
@@ -265,7 +271,7 @@ class Landing:
     </div>
     <div class="ledger">
       <div><h3 class="label">The floor: ten hard gates, never traded</h3><ol class="pairs gates">{gate_items}</ol></div>
-      <div><h3 class="label">The jury: ten dimensions, marked from rendered evidence</h3><ol class="pairs dims">{dim_items}</ol></div>
+      <div><h3 class="label">The jury: eight dimensions, out of 100, marked from rendered evidence</h3><ol class="pairs dims">{dim_items}</ol></div>
     </div>
   </div>
 </section>'''

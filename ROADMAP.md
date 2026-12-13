@@ -10,6 +10,8 @@ The method is argued, not measured. Closing that gap comes before adding to it.
 - **A blind human comparison** of pages made by 0.1.0 and the current method for the same briefs, using the protocol in [testing](docs/development/testing.md#4-human-judgement).
 - **A live-session test** of the plugin: the skill loading and running end to end in Claude Code, not only installing.
 - **Testing the other surfaces:** a claude.ai upload and the Skills API with the release ZIP.
+- **Calibrating the jury's thresholds** (86 overall, the four minimums) against human juries on the same pages. They are reasoned, not measured ([design intelligence](research/DESIGN_INTELLIGENCE.md#what-is-not-proven)).
+- **Calibrating the structural signature** on a wider set of real pages than the fixtures: re-capturing the reference corpus and the stock pages agents make, so the similarity at which the uniqueness gate warns is measured, not chosen.
 
 ## Next: coverage
 
@@ -17,6 +19,8 @@ The method is argued, not measured. Closing that gap comes before adding to it.
 - **Windows:** run the free checks and the tools on Windows and fix what breaks.
 - **Templates the scan cannot read** (Pug, Haml, Slim, Razor, JSP, HEEx, Go HTML): rules for the most common, so fewer projects end with incomplete coverage.
 - **Headed rendering for WebGL:** an option for the rendered tools to use a headed browser, for experiences that stall headless.
+- **A finish gate:** an optional Claude Code hook that stops a session from reporting a design finished before the floor, the uniqueness gate and `jury_score.mjs` have run. Considered from the comparison with another design skill; deferred until the free checks have been used on real projects.
+- **A stress test for the first screen:** long names, translated headlines and missing images, rendered at every jury width.
 - **Research upkeep:** a manual browser check of the Deep Beauty reference, and a periodic external link audit ([research gaps](research/RESEARCH_GAPS.md)).
 
 ## Later: considered, not started
