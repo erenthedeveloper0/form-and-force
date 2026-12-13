@@ -137,7 +137,14 @@ const errors = [], warnings = [];
 const filled = (v) => typeof v === 'string' && v.trim().length > 0 && !/^<.*>$/.test(v.trim()) && !/ \| /.test(v);
 const scope = String(j.scope || '').toUpperCase();
 if (!ROUNDS[scope]) errors.push('scope must be M, L, XL or review (S work has no jury: the floor and a look are enough)');
-if (j.scores && (j.scores.craft || j.scores.authenticity) && !j.scores.imagery) errors.push(`this record was marked on the eight-dimension rubric (version 1). Mark it again on the current one (version ${RUBRIC_VERSION}: jury_score.mjs rubric), from the same evidence`);
+// A record on the first rubric cannot be read against this one: say so alone, rather than under a dozen errors
+// that only follow from it.
+if (j.scores && (j.scores.craft || j.scores.authenticity) && !j.scores.imagery) {
+  const why = `this record was marked on the eight-dimension rubric (version 1). Mark it again on the current one (version ${RUBRIC_VERSION}: jury_score.mjs rubric, or a blank record from jury_score.mjs template), from the same evidence`;
+  if (argv.includes('--json')) console.log(JSON.stringify({ status: 'INVALID', rubric: RUBRIC_VERSION, verdict: null, errors: [why], warnings: [], notes: [] }, null, 2));
+  else console.log(`jury_score: ${file}\n  x ${why}\nJURY: INVALID. The record cannot be scored on this rubric.`);
+  process.exit(2);
+}
 
 // ---- who judged ----
 const juror = j.juror || {};

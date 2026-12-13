@@ -442,6 +442,7 @@ class JuryScore(Temp):
         r["scores"]["craft"] = r["scores"].pop("finish")
         r["scores"].pop("imagery")
         self.invalid(r, r"eight-dimension rubric \(version 1\)")
+        self.assertEqual(len(self.score(r)[1]["errors"]), 1, "the pointer stands alone, not under errors that only follow from it")
 
     def test_the_interaction_check_binds_the_component_mark(self):
         report = {"status": "FAIL", "interactions": [{"id": "menu", "status": "FAIL"}], "probes": [{"id": "reveal", "status": "FAIL"}]}

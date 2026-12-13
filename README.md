@@ -229,7 +229,7 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.3.0, pre-1.0.** The method, the references and the tools are complete and covered by tests.
+**0.4.0, pre-1.0.** The method, the references and the tools are complete and covered by tests.
 What is missing is evidence that the method improves outcomes.
 
 ### Working today
@@ -248,7 +248,7 @@ What is missing is evidence that the method improves outcomes.
 | Surface | Status |
 | --- | --- |
 | Claude Code plugin, from GitHub | Install verified with Claude Code 2.1.322 at 0.2.1 (2026-11-12) |
-| Claude Code plugin, from a local clone | `claude plugin validate --strict .` passes, and install verified at 0.2.2 with Claude Code 2.1.325 (2026-11-16) |
+| Claude Code plugin, from a local clone | `claude plugin validate --strict .` passes, and install verified at 0.4.0 with Claude Code 2.1.325 (2026-12-13) |
 | Personal or project skill | Structure validated |
 | claude.ai upload or Skills API | The ZIP builds, verifies and reproduces; upload not tested |
 

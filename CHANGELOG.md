@@ -2,9 +2,9 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.4.0] - 2026-12-13
 
-Visual excellence and interaction reliability. 0.3.0 could reject a generic page; it could not tell a costume from a direction, and it could not tell whether an animation still worked after the first time. This version bounds how far an idea is pushed, re-weights the jury toward what makes a finished site excellent, proves that interactions fire by doing them, adds what the method lacked about components, sections, images and transitions, and lets the work learn between stages and between projects without the instructions growing. The method changes, so the next release is a minor version. No paid model evaluation has been run on it.
+Visual excellence and interaction reliability. 0.3.0 could reject a generic page; it could not tell a costume from a direction, and it could not tell whether an animation still worked after the first time. This version bounds how far an idea is pushed, re-weights the jury toward what makes a finished site excellent, proves that interactions fire by doing them, adds what the method lacked about components, sections, images and transitions, and lets the work learn between stages and between projects without the instructions growing. The method changes, so this is a minor version. No paid model evaluation has been run on it.
 
 ### Added
 - **Bounded distinctiveness.** The direction file names the category's conventions a visitor relies on and keeps or bends each with a reason (`subject.expectations`), and each frame says where its device is spent (`spend`) and what it leaves plain (`restraint`). `direction_check.mjs` fails a device spent in every section, or every convention bent, outside Radical, and warns above the register's usual share. An editorial agency's site can read as editorial without becoming a magazine ([direction.md §3](skills/form-and-force/references/direction.md#conventions-to-keep-and-where-the-device-is-spent)). Every project mode names the conventions it keeps.
