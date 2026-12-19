@@ -158,7 +158,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/start.mjs" choose <X> --css <styles folder>/ff
 
 The board measures each sketch against the kit's fifteen layouts, its three experiences and your earlier projects. One that stands like any of them fails, and the layout is named: redraw it from the idea. Choose by looking, not by the critic's order. For XL the user sees the board.
 
-`choose` is the only step that writes to your history. From there the gate holds the page to the chosen treatment and its sketch.
+`choose` is the only step that writes to your history. From there the gate holds the page to the chosen treatment and its sketch: mark the element that carries each beat with `data-beat="SIG"`, `data-beat="J1"` and so on. The signature and every later section that is not quiet have to be there, and so does the line the idea needs when it is the owner's own.
 
 ## 10. When it does not hold
 

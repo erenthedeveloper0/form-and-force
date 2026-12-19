@@ -488,13 +488,22 @@ function checkProposal() {
   const order = treatments.map((t, i) => ({ t, label: LABELS[i] }));
   const seedOf = (t) => (concepts.seeds || []).find((s) => s.id === t.seed) || {};
   const sound = !results.concept.some((i) => i.level === 'fail');
+  const aboutSubject = (i) => /^(?:subject|register|fact |expectation|twin)/.test(i.where);
+  if (!sound) {
+    // The subject is read on its own too: thin facts must not hide behind an idea that fails for another reason.
+    const tmp = path.join(FF, 'subject-only.json');
+    writeJson(tmp, { ...direction, scope, mode: MODE[site], register: reg, chosen: null, frames: [] });
+    const d = spawnSync(process.execPath, [path.join(HERE, 'direction_check.mjs'), tmp, '--scope', scope, '--json', '--no-history'], { encoding: 'utf8', cwd: ROOT });
+    fs.rmSync(tmp, { force: true });
+    try { for (const i of JSON.parse(d.stdout).issues) if (i.level === 'fail' && /^subject/.test(i.where)) open.push({ step: 'subject', ...i }); } catch { /* the whole check below says so */ }
+  }
   if (sound && !open.length) {
     const doc = { ...direction, scope, mode: MODE[site], register: reg, chosen: null, twin: { lines: SITES[site].twin.lines, signature: SITES[site].twin.signature, ...(site === r.site ? direction.twin : {}) },
       frames: order.map(({ t, label }) => treatmentFrame({ label, treatment: t, concept: { from: seedOf(t).from }, kit: kitOf(t), type: null, palette: null, motion: null }, ctx)) };
     writeJson(path.join(FF, 'direction.json'), doc);
     const d = spawnSync(process.execPath, [path.join(HERE, 'direction_check.mjs'), path.join(FF, 'direction.json'), '--scope', scope, '--json', ...historyArgs()], { encoding: 'utf8', cwd: ROOT });
     let out = null; try { out = JSON.parse(d.stdout); } catch { die(`direction_check.mjs failed: ${(d.stderr || d.stdout).trim().split('\n')[0]}`); }
-    for (const i of out.issues) (/^(?:subject|register|fact |expectation|twin)/.test(i.where) ? open : results.concept).push({ step: /^(?:subject|register|fact |expectation|twin)/.test(i.where) ? 'subject' : 'concept', ...i });
+    for (const i of out.issues) (aboutSubject(i) ? open : results.concept).push({ step: aboutSubject(i) ? 'subject' : 'concept', ...i });
   }
 
   // Three tries a step, then the dealt answer.
@@ -502,6 +511,7 @@ function checkProposal() {
   const failed = (step) => results[step].filter((i) => i.level === 'fail');
   const openSubject = open.filter((i) => i.level === 'fail');
   for (const step of STEPS) if (failed(step).length) {
+    if (step === 'concept' && openSubject.length) continue;   // an idea cannot hold on a subject that has not been read
     req.tries[step] = (req.tries[step] || 0) + 1;
     if (req.tries[step] >= TRIES) fallbacks.push({ step, tries: req.tries[step], why: failed(step).slice(0, 3).map((i) => `${i.where}: ${i.text}`) });
   }
