@@ -323,6 +323,16 @@ class Signature(Temp):
                 else:
                     self.assertNotEqual(self.status(result, "template"), "FAIL", json.dumps(result["checks"], indent=1))
 
+    def test_a_change_of_direction_passes_only_when_it_is_recorded_with_its_reason(self):
+        frame = {"label": "A", "signature": {"hero": "artefact"}}
+        for built, status in ((None, "FAIL"), ({"hero": "type-mass"}, "FAIL"), ({"hero": "type-mass", "why": "better"}, "FAIL"),
+                              ({"hero": "type-mass", "why": "The object became the name itself once the sketch was drawn at full size."}, "PASS"),
+                              ({"hero": "split", "why": "The object became the name itself once the sketch was drawn at full size."}, "FAIL")):
+            with self.subTest(built=built):
+                direction = self.dump("direction.json", {"chosen": "A", "frames": [{**frame, **({"built": built} if built else {})}]})
+                _, result = self.gate(report_from("directed"), "--direction", direction, "--mode", "saas-marketing", "--register", "expressive")
+                self.assertEqual(self.status(result, "direction"), status)
+
     def test_the_twin_with_a_picture_is_no_longer_invisible(self):
         _, result = self.gate(report_from("split-saas"), "--mode", "saas-marketing", "--register", "composed")
         self.assertGreaterEqual(result["signature"]["stockShare"], 0.75)

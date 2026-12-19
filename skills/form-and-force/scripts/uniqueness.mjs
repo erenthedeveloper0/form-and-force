@@ -163,7 +163,9 @@ else {
   const chosen = (direction.frames || []).find((f) => f.label === direction.chosen);
   if (!chosen || !chosen.signature) add('direction', 'NOT RUN', 'the direction file names no chosen frame with a declared signature');
   else {
-    const d = chosen.signature, gaps = [];
+    // What the build changed on purpose stays beside what was proposed: frame.built = { hero, lead, sequence, why }.
+    const built = chosen.built && typeof chosen.built === 'object' && String(chosen.built.why || '').trim().split(/\s+/).length >= 8 ? chosen.built : null;
+    const d = { ...chosen.signature, ...(built ? { ...(built.hero && { hero: built.hero }), ...(built.lead && { lead: built.lead }), ...(built.sequence && { sequence: built.sequence }) } : {}) }, gaps = [];
     if (d.hero && d.hero !== sig.hero) gaps.push(`the direction declares ${HERO_KINDS[d.hero] ? `${d.hero} (${HERO_KINDS[d.hero]})` : d.hero}, and the rendered first screen is ${sig.hero} (${HERO_KINDS[sig.hero] || 'unclassified'})`);
     if (d.lead && d.lead !== 'interface' && d.lead !== sig.lead) gaps.push(`the planned lead medium is ${d.lead} and the page measures as ${sig.lead}`);
     let order = null;
@@ -172,8 +174,8 @@ else {
       if (order && order.similarity !== null && order.similarity < 0.5) gaps.push(`the section order drifted (planned ${d.sequence.join(' › ')}, built ${sig.sequence.join(' › ')})`);
     }
     LAST.directionGap = gaps;
-    if (!gaps.length) add('direction', 'PASS', `the build keeps the chosen frame's structure (${chosen.label}: ${d.hero}${order && order.similarity !== null ? `, section order similarity ${order.similarity}` : ''})`);
-    else add('direction', d.hero && d.hero !== sig.hero ? 'FAIL' : 'WARN', `${gaps.join('; ')}. The jury reads this as a mismatch between direction and implementation unless the change was a decision, recorded.`);
+    if (!gaps.length) add('direction', 'PASS', `the build keeps the chosen frame's structure (${chosen.label}: ${d.hero}${order && order.similarity !== null ? `, section order similarity ${order.similarity}` : ''})${built ? `, as changed by decision: ${built.why.trim()}` : ''}`);
+    else add('direction', d.hero && d.hero !== sig.hero ? 'FAIL' : 'WARN', `${gaps.join('; ')}. The jury reads this as a mismatch between direction and implementation unless the change was a decision, recorded on the chosen frame in the direction file: "built": { "hero": "…", "why": "<what changed and what it serves>" }.`);
   }
 }
 

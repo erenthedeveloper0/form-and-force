@@ -58,7 +58,7 @@ The states are looked at, not assumed: the navigation open at 390, the keyboard 
 | `sheet.jpg` | audit | Scroll detail per width and the reduced-motion frame |
 | Design facts, signature and questions | audit summary, `report.json` | Scale, type economy, alignment, pacing, repetition, balance, colour, layering, media, declared motion; the page's structure as a signature |
 | Rendered defects | audit flags | Overflow with the element and the pixels past the edge, broken images, fonts that failed or fell back, console and page errors |
-| The uniqueness report | `uniqueness.mjs` | The page's structure against the category's stock pages, the chosen frame and earlier projects; measured answers to the ten questions |
+| The uniqueness report | `uniqueness.mjs` | The page's structure against the category's stock pages, the chosen frame and earlier projects; measured answers to the ten questions. A build that left its frame on purpose says so on the frame in `direction.json`: `"built": { "hero": "…", "why": "…" }` |
 | `strip.jpg` and its inventory | motion strip | What moves, in what order, on what curve, and what happens when interrupted |
 | `interactions.json` | interaction check | Whether each planned trigger fired and returned, at each width and under reduced motion, repeated and interrupted; content left hidden; handlers or observers that piled up ([motion-craft.md](motion-craft.md) §15) |
 | Floor results | `slop_scan`, audit flags, build and tests | Gates passed or not |

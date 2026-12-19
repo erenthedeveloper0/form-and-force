@@ -366,6 +366,23 @@ class InteractionCheck(Rendered):
         shots = [r["shot"] for r in report["interactions"] if r.get("shot")]
         self.assertTrue(shots and all(Path(s).is_file() for s in shots))
 
+    def test_an_opening_is_not_called_a_loop_at_rest_and_a_still_version_can_be_stated(self):
+        page = Path(self.tmp, "opening.html")
+        loop = "<!doctype html><html lang=en><title>t</title><main><button id=b onclick=\"this.dataset.on=1\">Go</button></main><script>const a=performance.now();(function f(t){if(%s)requestAnimationFrame(f)})(a)</script>"
+        plan = Path(self.tmp, "opening.json")
+        step = {"id": "go", "do": ["click:#b"], "expect": ["attr:#b[data-on=1]"], "repeat": 1, "interrupt": False}
+        plan.write_text(json.dumps({"interactions": [{**step, "reduced": "Both states are shown as two still pictures."}]}))
+        for until, noted in (("t-a<4200", False), ("true", True)):
+            page.write_text(loop % until)
+            out = tool("interaction_check.mjs", page, "--plan", plan, "--viewports", "1280x800", "--out", Path(self.tmp, f"opening-{noted}"), "--json")
+            report = json.loads(out.stdout)
+            self.assertEqual(any(p["id"] == "idle" for p in report["probes"]), noted, until)
+            still = [r for r in report["interactions"] if r["motion"] == "reduced"]
+            self.assertEqual([r["status"] for r in still], ["NOT RUN"])
+            self.assertIn("two still pictures", still[0]["notes"][0])
+        plan.write_text(json.dumps({"interactions": [{**step, "reduced": False}]}))
+        self.assertEqual(tool("interaction_check.mjs", page, "--plan", plan).returncode, 2, "the exception has to say why")
+
     def test_an_interaction_for_one_width_is_run_there_or_reported_as_not_run(self):
         plan = json.loads(Path(ROOT, "tests", "fixtures", "interactions", "harbour.json").read_text())
         plan["interactions"][0]["viewports"] = ["390x844"]

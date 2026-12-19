@@ -34,7 +34,9 @@
 //   revealed (nothing on screen left invisible) · settled (nothing finite still animating)
 //
 // Motion driven by a hand-written requestAnimationFrame loop is invisible to the
-// settle check: give those steps a wait. Exit: 0 every check passed · 1 an
+// settle check: give those steps a wait. An interaction that has nothing to
+// operate under reduced motion says so with "reduced": "<what is shown instead>"
+// and is reported as not run there. Exit: 0 every check passed · 1 an
 // interaction or a probe failed · 2 usage, an unreadable inventory or a missing
 // browser. Playwright is resolved as in audit_page.mjs. Zero dependencies; Node 18+.
 
@@ -127,9 +129,10 @@ const inventory = plan.interactions.map((x, i) => {
   const list = (k, fn) => (x[k] === undefined ? null : Array.isArray(x[k]) ? x[k].map((v) => fn(v, `${where} ${k}`)) : die(`${where}: ${k} is a list`));
   const it = { id: x.id, why: x.why || '', kind: x.kind || '', before: list('before', parseAction) || [], do: list('do', parseAction), expect: list('expect', parseCheck) || [],
     undo: list('undo', parseAction), expectUndone: list('expectUndone', parseCheck) || [], touch: list('touch', parseAction), touchUndo: list('touchUndo', parseAction),
-    repeat: x.repeat === undefined ? null : Number(x.repeat), interrupt: x.interrupt, viewports: x.viewports || null };
+    repeat: x.repeat === undefined ? null : Number(x.repeat), interrupt: x.interrupt, viewports: x.viewports || null, reduced: x.reduced === undefined ? null : x.reduced };
   if (!it.do || !it.do.length) die(`${where} has nothing to do ("do": the actions that trigger it)`);
   if (!it.expect.length) die(`${where} checks nothing ("expect": the state it must reach)`);
+  if (it.reduced !== null && !(typeof it.reduced === 'string' && it.reduced.trim().split(/\s+/).length >= 5)) die(`${where}: reduced is a sentence saying what the page shows instead when there is nothing to operate under reduced motion (leave it out to run the interaction there too)`);
   if (it.repeat !== null && !(Number.isInteger(it.repeat) && it.repeat >= 1 && it.repeat <= 10)) die(`${where}: repeat takes 1 to 10`);
   return it;
 });
@@ -355,7 +358,10 @@ async function runProbes(browser, vp, reduced) {
   const tap = (sel) => (touch ? page.tap(sel, { timeout: 3000 }) : page.click(sel, { timeout: 3000 }));
   const at = await life(page);
   if (at && at.duplicates.length) add('handlers', 'FAIL', `the same code is attached more than once to one element for one event: ${at.duplicates.slice(0, 4).join(', ')}. Usually a second initialisation: make the setup idempotent, or clean up before running it again`);
-  const rest = await page.evaluate(LIFECYCLE_READ, { idleMs: 1000 }).catch(() => null);
+  const atRest = () => page.evaluate(LIFECYCLE_READ, { idleMs: 1000 }).catch(() => null);
+  let rest = await atRest();
+  // An opening drawn by a hand-written loop is invisible to the settle check: look again once it has had time to end.
+  if (rest && rest.rafPerSecond > 20) { await sleep(4000); rest = await atRest(); }
   if (rest && rest.rafPerSecond > 20) add('idle', 'NOTE', `${rest.rafPerSecond} animation frames a second are requested with nothing happening. A loop that runs at rest costs battery: is something moving that should, or should it stop when idle or off screen?`);
   if (!reduced) {
     const rev = await revealPass(page, vp.height).catch(() => null);
@@ -454,7 +460,7 @@ try {
   if (withReduced) {
     if (probes) report.probes.push(...(await runProbes(browser, viewports[0], true)).filter((p) => p.id === 'reveal' || p.status === 'FAIL'));
     // Each interaction once more with reduced motion, at the widest width it is meant for.
-    for (const it of inventory) { const vp = viewports.find((v) => appliesAt(it, v)); if (vp) report.interactions.push(await runInteraction(browser, it, vp, true)); }
+    for (const it of inventory) { const vp = viewports.find((v) => appliesAt(it, v)); if (vp) report.interactions.push(it.reduced ? { id: it.id, viewport: label(vp), motion: 'reduced', status: 'NOT RUN', failures: [], notes: [`the inventory says there is nothing to operate under reduced motion: ${it.reduced.trim()}`] } : await runInteraction(browser, it, vp, true)); }
   }
 } finally { await browser.close(); await opened.close(); }
 // An interaction planned only for widths that were not checked has not passed: it was not run.

@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import time
 import unittest
@@ -461,6 +462,36 @@ const [scripts, dir] = process.argv.slice(1), load = (f) => JSON.parse(require('
             self.assertTrue(any(i["step"] == "subject" and "facts" in i["text"] for i in got["issues"]))
         self.assertFalse((self.ff / "plan.json").exists(), "four tries at an idea do not deal around a subject nobody read")
 
+    def test_choose_takes_a_folder_for_the_tokens_and_brings_the_typefaces_home(self):
+        self.answered()
+        plan = self.check()[1]
+        Path(self.dir, "styles").mkdir()
+        # A font service in a file: no test goes to the network.
+        stub = Path(self.dir, "service.cjs")
+        stub.write_text("""
+globalThis.fetch = async (url) => {
+  const u = new URL(url);
+  if (process.env.FF_SERVICE_DOWN) return new Response('', { status: 503 });
+  if (/woff2$/.test(u.pathname)) return new Response(Buffer.from('wOF2 ' + u.pathname));
+  const names = [...u.searchParams].filter(([k]) => /^(family|f\\[\\])$/.test(k)).map(([, v]) => v.split(/[:@]/)[0]);
+  const face = (n, set) => `/* ${set} */\\n@font-face { font-family: '${n}'; font-style: normal; font-weight: 400; src: url(https://fonts.test/${encodeURIComponent(n)}-${set}.woff2) format('woff2'); unicode-range: U+0000-00FF; }`;
+  return new Response(names.map((n) => face(n, 'cyrillic') + face(n, 'latin')).join('\\n'));
+};
+""".replace("\\\\", "\\"), encoding="utf-8")
+        env = {**self.env, "NODE_OPTIONS": f"--require {stub}"}
+        out = node("start.mjs", "choose", "A", "--css", "styles", "--fonts", "styles/fonts", "--history", self.history, cwd=self.dir, env=env)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        css = Path(self.dir, "styles", "ff-tokens.css").read_text(encoding="utf-8")
+        got = sorted(p.name for p in Path(self.dir, "styles", "fonts").iterdir())
+        self.assertTrue(got and all(n.endswith("-latin.woff2") for n in got), got)
+        for name in got:
+            self.assertIn(f'url("fonts/{name}")', css.replace("url('", 'url("').replace("')", '")').replace("./", ""))
+        self.assertIn(plan["frames"][0]["type"]["display"], css)
+        self.assertNotRegex(css, r"https://", "the typefaces are in the project, so nothing is linked")
+        down = node("start.mjs", "choose", "A", "--css", "styles", "--fonts", "styles/none", "--history", self.history, cwd=self.dir, env={**env, "FF_SERVICE_DOWN": "1"})
+        self.assertEqual(down.returncode, 0, down.stderr)
+        self.assertRegex(down.stdout + down.stderr + Path(self.dir, "styles", "ff-tokens.css").read_text(encoding="utf-8"), r"fonts not downloaded|answered 503")
+
     def test_only_a_choice_is_remembered_and_the_next_run_stays_away_from_it(self):
         self.answered()
         plan = self.check()[1]
@@ -611,6 +642,22 @@ class RenderedClones(Job):
         self.assertRegex(text, r"A CLONE: .*index-table")
         board = load(Path(self.dir, ".ff", "board", "board.json"))
         self.assertEqual([f["clone"]["status"] == "CLONE" for f in board["frames"]], [True, False])
+
+
+    def test_a_picture_that_fills_both_screens_does_not_make_two_layouts_the_same(self):
+        code = """
+import { rasterSimilarity, CLONE } from '%s';
+const n = 480, full = '9'.repeat(160) + '0'.repeat(320), none = '0'.repeat(n);
+const at = (r0, r1, c0, c1) => [...Array(n)].map((_, i) => { const r = Math.floor(i / 16), c = i %% 16; return r >= r0 && r < r1 && c >= c0 && c < c1 ? '9' : '0'; }).join('');
+const page = (d, t) => ({ d, t, m: full, b: '' });
+const a = page(at(7, 9, 1, 9), at(1, 2, 1, 4)), same = page(at(7, 9, 1, 9), at(1, 2, 1, 4)), other = page(at(1, 4, 8, 15), at(8, 9, 11, 15));
+console.log(JSON.stringify([rasterSimilarity(a, same).score, rasterSimilarity(a, other).score, CLONE.renderedWarn, CLONE.rendered]));
+""" % (SCRIPTS / "layout_signature.mjs").as_uri()
+        out = subprocess.run([NODE, "--input-type=module", "-e", code], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        same, other, warn, clone = json.loads(out.stdout)
+        self.assertGreaterEqual(same, clone)
+        self.assertLess(other, warn)
 
 
 # ---------------------------------------------------------------- no picture travels from the kit

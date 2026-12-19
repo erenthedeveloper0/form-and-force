@@ -105,8 +105,9 @@ Hover, drag and consent dialogs are still not exercised on live sites; the probe
 | Source (no browser) | 0.55, warns at 0.35 | lowest 1.0 | lowest 0.74 | 95th percentile 0.11, highest 0.96 | 18 of 18 re-dressed, 18 of 18 edited |
 
 - **What it misses.** The rendered signature passes six edited layouts: broadsheet, index-table, overlap-pair, specimen-sheet, strata-bands and swiss-axis. The source signature catches all six, so both are run when a browser is there.
-- **The highest scores between two different layouts are true.** Three experiences are built on compositions: index-table and studio-index (0.91), margin-column and margin-longread (0.90), monolith-open and aperture-chronicle (0.85). The next highest pair is 0.61, under the warning.
-- **Not measured.** The thresholds come from the kit's own pages and edits made by a script. How often a sketch written from scratch comes near a kit layout by chance is known only from the sites built for this release.
+- **The highest scores between two different layouts are true.** Three experiences are built on compositions: index-table and studio-index (0.91), margin-column and margin-longread (0.90), monolith-open and aperture-chronicle (0.75). The next highest pair is 0.61, under the warning.
+- **One false alarm was found in a real build, and corrected.** A sketch drawn from nothing for VisionPilot scored 0.76 against aperture-chronicle, because a picture filled the screen in both. A picture that fills both screens stands nowhere in particular, so it now counts for a fifth of its weight and the words on it decide. The sketch scores 0.68, a warning; the other two sketches of that build score 0.39 and 0.19. Re-dressed copies of the two kit layouts that open on a full picture still score 0.98, and the table above did not change.
+- **Not measured.** The thresholds come from the kit's own pages and edits made by a script. How often a sketch written from scratch comes near a kit layout by chance is known only from the sites built for this release: so far three sketches of one build.
 
 ## Reproducing it
 

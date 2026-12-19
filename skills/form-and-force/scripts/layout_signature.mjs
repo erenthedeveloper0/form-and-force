@@ -108,6 +108,7 @@ const soften = (s, from) => {   // a 3 by 3 average inside one screen, so a bloc
   return out;
 };
 const overlap = (a, b) => { let lo = 0, hi = 0; for (let i = 0; i < a.length; i++) { lo += Math.min(a[i], b[i]); hi += Math.max(a[i], b[i]); } return hi ? lo / hi : null; };
+const FILLED = 0.2;
 const mass = (a) => a.reduce((x, y) => x + y, 0);
 // How much two screens place the same kinds of thing in the same places, 0 to 1. Each kind counts by how much of the screens it takes.
 function screenSimilarity(a, b, screen) {
@@ -115,7 +116,9 @@ function screenSimilarity(a, b, screen) {
   for (const k of ['d', 't', 'm']) {
     const x = soften(a[k], screen * COLS * ROWS), y = soften(b[k], screen * COLS * ROWS), s = overlap(x, y);
     if (s === null) continue;
-    const w = Math.sqrt(Math.max(mass(x), mass(y))) * (k === 't' ? 0.7 : 1);
+    // A picture that fills both screens stands nowhere in particular: the words on it say whether the layout is the same.
+    const fills = k === 'm' && Math.min(mass(x), mass(y)) >= 0.9 * 9 * COLS * ROWS;
+    const w = Math.sqrt(Math.max(mass(x), mass(y))) * (k === 't' ? 0.7 : 1) * (fills ? FILLED : 1);
     sum += s * w; weight += w;
   }
   return weight ? sum / weight : null;
