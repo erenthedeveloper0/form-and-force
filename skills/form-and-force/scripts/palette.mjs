@@ -229,26 +229,40 @@ export function css(p, prefix = '--ff-') {
 // ---- CLI ---------------------------------------------------------------------
 if (process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })()) {
   const argv = process.argv.slice(2);
-  const opt = (n) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : null; };
+  const die = (m) => { console.error('palette: ' + m); process.exit(2); };
   if (argv.includes('--help') || argv.includes('-h')) {
     const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);
     console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     process.exit(0);
   }
+  const extra = argv[0] === 'check' ? argv.slice(3) : argv[0] === 'strategies' ? argv.slice(1) : [];
+  if (extra.length) die(`${argv[0]} takes no ${extra[0]}`);
   if (argv[0] === 'strategies') {
     for (const [id, s] of Object.entries(STRATEGIES)) console.log(`${id.padEnd(17)} ${s.registers.join('/').padEnd(26)} ${s.say}`);
     process.exit(0);
   }
   if (argv[0] === 'check') {
     const [a, b] = argv.slice(1);
-    if (!hexToOklch(a || '') || !hexToOklch(b || '')) { console.error('palette: check <hex> <hex>'); process.exit(2); }
+    if (!hexToOklch(a || '') || !hexToOklch(b || '')) die('check <hex> <hex>');
     const c = contrast(a, b);
     console.log(`${a} on ${b}: ${c.toFixed(2)}:1  ${c >= 7 ? 'AAA' : c >= 4.5 ? 'AA' : c >= 3 ? 'AA large / UI only' : 'FAIL'}`);
     process.exit(c >= 4.5 ? 0 : 1);
   }
-  const avoid = (opt('avoid') || '').split(',').filter(Boolean).map(Number);
-  const p = makePalette({ strategy: opt('strategy') || 'paper-and-signal', hue: opt('hue') != null ? Number(opt('hue')) : undefined, seed: opt('seed') || String(Date.now()), avoid });
-  if (argv.includes('--json')) console.log(JSON.stringify(p, null, 2));
+  const given = {}, takes = ['strategy', 'hue', 'seed', 'avoid'];
+  for (let i = 0; i < argv.length; i++) {
+    const name = argv[i].replace(/^--/, '');
+    if (argv[i] === '--json') given.json = true;
+    else if (!argv[i].startsWith('--') || !takes.includes(name)) die(`unknown ${argv[i].startsWith('-') ? 'option' : 'command'} ${argv[i]} (options: ${takes.map((n) => '--' + n).join(', ')}, --json; commands: strategies, check)`);
+    else if (argv[i + 1] === undefined || argv[i + 1].startsWith('--')) die(`--${name} needs a value`);
+    else given[name] = argv[++i];
+  }
+  const degrees = (v, n) => (/^\d+(\.\d+)?$/.test(v.trim()) && Number(v) <= 360 ? Number(v) : die(`--${n} takes degrees from 0 to 360, not "${v}"`));
+  const strategy = given.strategy ?? 'paper-and-signal';
+  if (!Object.hasOwn(STRATEGIES, strategy)) die(`unknown strategy "${strategy}": one of ${Object.keys(STRATEGIES).join(', ')}`);
+  const hue = given.hue === undefined ? undefined : degrees(given.hue, 'hue');
+  const avoid = given.avoid === undefined ? [] : given.avoid.split(',').map((v) => degrees(v, 'avoid'));
+  const p = makePalette({ strategy, hue, seed: given.seed ?? String(Date.now()), avoid });
+  if (given.json) console.log(JSON.stringify(p, null, 2));
   else {
     console.log(`${p.strategy} · hue ${p.hue}\n${p.say}\n`);
     for (const [k, v] of Object.entries(p.tokens)) console.log(`  ${k.padEnd(12)} ${v}`);

@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships twenty-two command-line tools, four shared modules and six data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">22</span> command-line tools, <span data-count="shared-modules">4</span> shared modules and <span data-count="data-tables">6</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -79,7 +79,7 @@ node scripts/palette.mjs check <ground hex> <ink hex>   # exit 0 at 4.5:1 or mor
 
 ## force
 
-F.O.R.C.E. retrieves, for a brief or a dealt frame, at most three references from the catalogue (`catalog.json`: the kit's parts, fifteen layouts, two treatments and three complete experiences) that fit it and complement each other, and prints a packet of what to take from each. How it ranks is in [kit.md §9](../../skills/form-and-force/references/kit.md#9-force-retrieving-references).
+F.O.R.C.E. retrieves, for a brief or a dealt frame, at most three references from the catalogue (`catalog.json`: the kit's parts, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> complete experiences) that fit it and complement each other, and prints a packet of what to take from each. How it ranks is in [kit.md §9](../../skills/form-and-force/references/kit.md#9-force-retrieving-references).
 
 ```bash
 node scripts/force.mjs fingerprint "<brief>" [--json]
@@ -149,14 +149,14 @@ As a Stop hook it keeps the session working until the gate passes, and never tra
 
 ## browser
 
-Finds a browser for the rendered tools, in order: the project's Playwright, `FF_PLAYWRIGHT_DIR`, then the skill's own cache (`~/.cache/form-and-force/playwright`, or under `$XDG_CACHE_HOME`). The browser is Playwright's Chromium when downloaded, else the Chrome, Edge, Chromium or Brave already installed, else `FF_CHROMIUM_PATH`.
+Finds a browser for the rendered tools, in order: the project's Playwright, `FF_PLAYWRIGHT_DIR`, then the skill's own cache (`~/.cache/form-and-force/playwright`, or under `$XDG_CACHE_HOME`). The browser is the one `FF_CHROMIUM_PATH` names, else Playwright's Chromium when downloaded, else a Chrome, Edge, Chromium or Brave already installed: in its usual place (for you or for everyone, beta and flatpak included) or on `PATH`.
 
 ```bash
 node scripts/browser.mjs doctor   # what is found, and what to run if nothing is
-node scripts/browser.mjs setup    # playwright-core into the cache (never globally, never into the project); Chromium only when no browser exists
+node scripts/browser.mjs setup    # playwright-core into the cache (never globally, never into the project); Chromium only when no browser here starts
 ```
 
-`setup` needs npm and the network once and changes nothing else. Exit 0, or 2 on an unknown command.
+`setup` installs one exact version of the driver, the one the tools are tested with. It needs npm and the network once and changes nothing else, and it says it is done only after a browser has started. Exit 0, or 2 with the reason when no browser starts, or on an unknown command.
 
 ## route
 
@@ -476,7 +476,7 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |
 | `routes.json` | `route` | The reading routes: what every job of a scope reads, and what each mode and need adds or skips |
-| `catalog.json` | `force`, `kit`, `start` | Every reference F.O.R.C.E. can hand over: 38 moments, 12 surfaces, 15 layouts, 2 treatments, 3 experiences, each with its job, principle, adaptation, limits, source and the pages that run it |
+| `catalog.json` | `force`, `kit`, `start` | Every reference F.O.R.C.E. can hand over: <span data-count="moments">38</span> moments, <span data-count="surfaces">12</span> surfaces, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments, <span data-count="experiences">3</span> experiences, each with its job, principle, adaptation, limits, source and the pages that run it |
 | `force.json` | `force` | The retrieval's taxonomy, aliases, constraints, profiles and weights, role rules and limits |
 | `sites.json` | `start`, `force` | Site-type playbooks: how a brief is recognised, the register a casual request means, the expected sections, the layouts and parts it opens with, and its twin |
 | `type.json` | `start` | Typefaces with their sources, licences and pairings; the common defaults are marked so they are dealt only when nothing else fits |

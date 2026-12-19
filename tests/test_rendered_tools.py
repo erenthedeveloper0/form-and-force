@@ -396,7 +396,9 @@ class WithoutABrowser(unittest.TestCase):
     def test_missing_playwright_is_an_instruction_not_a_crash(self):
         with tempfile.TemporaryDirectory() as empty, tempfile.TemporaryDirectory() as cache:
             # A machine that ran `browser.mjs setup` has Playwright in the user cache: point the cache elsewhere.
-            env = {**{k: v for k, v in os.environ.items() if k != "FF_PLAYWRIGHT_DIR"}, "XDG_CACHE_HOME": cache}
+            # One with a global install has it on NODE_PATH, or in the ~/.node_modules Node also searches.
+            env = {**{k: v for k, v in os.environ.items() if k not in ("FF_PLAYWRIGHT_DIR", "NODE_PATH")},
+                   "XDG_CACHE_HOME": cache, "HOME": cache, "USERPROFILE": cache}
             for script, args in (("audit_page.mjs", [PAGES / "directed.html"]), ("sketch_board.mjs", [PAGES / "directed.html"]),
                                  ("motion_strip.mjs", [PAGES / "directed.html", "--trigger", "load"]), ("contact_sheet.mjs", [empty]),
                                  ("interaction_check.mjs", [PAGES / "directed.html"])):

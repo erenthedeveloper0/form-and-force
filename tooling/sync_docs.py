@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Regenerate the documentation tables that are copies of a source of truth.
+"""Regenerate the documentation tables and counts that are copies of a source of truth.
 
 Some reference pages list what a data file or the skill already defines: the
 deck's registers, lenses, structures and media (scripts/deck.json), and the
@@ -9,9 +9,18 @@ between markers in the Markdown, so the prose around them stays hand-written:
 
     <!-- generated:deck-lenses -->  ...  <!-- /generated -->
 
+A number in a sentence (how many tools, references or kit parts there are) is
+counted from the files and sits in a span, which GitHub and the site both show
+as the number alone (an HTML comment inside a line would be printed by the site):
+
+    The skill ships with <span data-count="tools">22</span> command-line tools.
+
+Pages: README.md and the other Markdown files beside it, and everything under
+docs/. Neither form works inside a fenced code block, so write no counts there.
+
 Usage:
-  python3 tooling/sync_docs.py           rewrite every generated block
-  python3 tooling/sync_docs.py --check   exit 1 if any block differs from its source (CI)
+  python3 tooling/sync_docs.py           rewrite every generated block and count
+  python3 tooling/sync_docs.py --check   exit 1 if any differs from its source (CI)
 Standard library only.
 """
 import argparse
@@ -23,6 +32,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "skills", "form-and-force")
 BLOCK = re.compile(r"(<!-- generated:([a-z-]+) -->\n)(.*?)(<!-- /generated -->)", re.S)
+COUNT = re.compile(r'(<span data-count="([a-z-]+)">)([^<]*)(</span>)')
 
 
 def cell(text):
@@ -50,6 +60,31 @@ def atlas():
             sev = re.search(r"\*\*Severity:\*\*\s*(.+?)\.\s*\*\*Evidence", body)
             job = re.search(r"\*\*Job:\*\*\s*(.+)", body)
             yield int(parts[k]), parts[k + 1], name[4:].strip(), sev.group(1).strip() if sev else "", job.group(1).strip() if job else "See the entry"
+
+
+def counts():
+    """Every number the pages may state about the skill, from the files themselves."""
+    def files(folder, ext):
+        return sorted(n for n in os.listdir(os.path.join(SKILL, folder)) if n.endswith(ext))
+
+    def is_tool(name):
+        with open(os.path.join(SKILL, "scripts", name), encoding="utf-8") as fh:
+            return fh.read(2) == "#!"   # a tool is run; a shared module is only imported
+
+    with open(os.path.join(SKILL, "scripts", "catalog.json"), encoding="utf-8") as fh:
+        kinds = [e["kind"] for e in json.load(fh)["entries"]]
+    scripts = files("scripts", ".mjs")
+    tools = [n for n in scripts if is_tool(n)]
+    out = {
+        "references": len(files("references", ".md")),
+        "templates": len(files("assets", ".md")),
+        "tools": len(tools),
+        "shared-modules": len(scripts) - len(tools),
+        "data-tables": len(files("scripts", ".json")),
+    }
+    out.update({f"{kind}s": kinds.count(kind) for kind in ("moment", "surface", "composition", "treatment", "experience")})
+    out["parts"] = out["moments"] + out["surfaces"]
+    return {name: str(n) for name, n in out.items()}
 
 
 def generate(name):
@@ -86,18 +121,26 @@ def generate(name):
     raise KeyError(name)
 
 
-def sync(path, check):
+def pages():
+    yield from (os.path.join(ROOT, n) for n in sorted(os.listdir(ROOT)) if n.endswith(".md"))
+    for dirpath, _, names in os.walk(os.path.join(ROOT, "docs")):
+        yield from (os.path.join(dirpath, n) for n in sorted(names) if n.endswith(".md"))
+
+
+def sync(path, check, numbers):
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
     stale = []
 
-    def replace(m):
-        fresh = generate(m.group(2))
-        if m.group(3) != fresh:
-            stale.append(m.group(2))
-        return m.group(1) + fresh + m.group(4)
+    def replace(source):
+        def fresh(m):
+            new = source(m.group(2))
+            if m.group(3) != new:
+                stale.append(m.group(2))
+            return m.group(1) + new + m.group(4)
+        return fresh
 
-    new = BLOCK.sub(replace, text)
+    new = COUNT.sub(replace(numbers.__getitem__), BLOCK.sub(replace(generate), text))
     if stale and not check:
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(new)
@@ -106,24 +149,20 @@ def sync(path, check):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--check", action="store_true", help="report stale blocks without writing")
+    ap.add_argument("--check", action="store_true", help="report stale blocks and counts without writing")
     args = ap.parse_args(argv)
-    problems = 0
-    for dirpath, _, names in os.walk(os.path.join(ROOT, "docs")):
-        for n in sorted(names):
-            if not n.endswith(".md"):
-                continue
-            path = os.path.join(dirpath, n)
-            rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
-            try:
-                stale = sync(path, args.check)
-            except KeyError as e:
-                print(f"  ERROR {rel}: unknown generated block {e}")
-                problems += 1
-                continue
-            for block in stale:
-                print(f"  {'STALE' if args.check else 'UPDATED'} {rel}: {block}")
-            problems += len(stale) if args.check else 0
+    problems, numbers = 0, counts()
+    for path in pages():
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        try:
+            stale = sync(path, args.check, numbers)
+        except KeyError as e:
+            print(f"  ERROR {rel}: unknown generated block or count {e}")
+            problems += 1
+            continue
+        for name in stale:
+            print(f"  {'STALE' if args.check else 'UPDATED'} {rel}: {name}")
+        problems += len(stale) if args.check else 0
     print("sync_docs:", "FAIL (run python3 tooling/sync_docs.py)" if problems else "PASS")
     return 1 if problems else 0
 

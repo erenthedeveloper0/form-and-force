@@ -143,7 +143,7 @@ step and every word the method uses is explained in [How it works](docs/how-it-w
 | Visual exploration | Key frames sketched as standalone pages and compared wide, narrow and blurred, with a measure of whether they really differ | [Guide](docs/guides/visual-exploration.md) |
 | Design language | Composition, typography, colour, imagery, coded visuals and design-system tokens, derived from the chosen frame | [Guide](docs/guides/design-language.md) |
 | Motion | A gate that can say no, one character that generates every duration and curve, a designed reduced-motion version, and a filmstrip of the result | [Guide](docs/guides/motion.md) |
-| The kit | 38 GSAP moments and 12 WebGL and canvas surfaces mounted by data attributes, fifteen layouts, two treatments and three complete experiences, each played in a browser at two widths, reduced and after clean-up | [kit.md](skills/form-and-force/references/kit.md) |
+| The kit | <span data-count="moments">38</span> GSAP moments and <span data-count="surfaces">12</span> WebGL and canvas surfaces mounted by data attributes, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> complete experiences, each played in a browser at two widths, reduced and after clean-up | [kit.md](skills/form-and-force/references/kit.md) |
 | F.O.R.C.E. | Retrieval of at most three references per frame that fit the brief and complement each other: a structure, a motion and a visual direction, in a packet of about 800 tokens | [kit.md §9](skills/form-and-force/references/kit.md#9-force-retrieving-references) |
 | Imagery | Licensed photographs from open collections with their credits, and generated stills in the page's palette, labelled as sample | [Imagery sourcing](skills/form-and-force/references/imagery-sourcing.md) |
 | Component atlas | 180 components with their job, states, behaviour and tests, searched one at a time, never copied | [Reference](docs/reference/component-atlas.md) |
@@ -158,7 +158,7 @@ report says what ran, what passed and what was not verified.
 
 ## Tools
 
-Twenty-two command-line tools ship inside the skill. They need nothing beyond Node and work offline,
+The skill ships with <span data-count="tools">22</span> command-line tools. They need nothing beyond Node and work offline,
 except `assets` (open image collections) and `browser setup`; the rendered tools also use Playwright,
 which `browser` finds or installs into the skill's own cache.
 
@@ -257,11 +257,11 @@ were run on 0.4.0, to find out why it failed.
 
 - **The full method**, from reading the subject to the jury's verdict, routed by `SKILL.md` so a
   small fix reads little and a full site reads everything it needs.
-- **23 references** covering direction, composition, typography, colour and imagery, creative
+- **<span data-count="references">23</span> references** covering direction, composition, typography, colour and imagery, creative
   coding, motion, the kit, site types, imagery sourcing, experience flow, components, accessibility,
-  responsive design, performance and security, and **6 templates** the agent fills in.
-- **Twenty-two tools** with one command-line contract, seven of them working in a real browser.
-- **The kit**: 50 parts, fifteen layouts, two treatments and three experiences, and **F.O.R.C.E.**, which
+  responsive design, performance and security, and **<span data-count="templates">6</span> templates** the agent fills in.
+- **<span data-count="tools">22</span> tools** with one command-line contract; the rendered ones work in a real browser.
+- **The kit**: <span data-count="parts">50</span> parts, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> experiences, and **F.O.R.C.E.**, which
   retrieves the few that fit, benchmarked on 32 reviewed briefs.
 - **Two hooks** in the plugin: activation before the first file, and the finish gate.
 - **A distribution** that installs as a Claude Code plugin from GitHub or a clone, and builds a
@@ -352,9 +352,9 @@ verification, from free tests to human judgement.
 ```text
 skills/form-and-force/   the skill: everything that ships to users
   SKILL.md               the operating manual
-  references/            20 references: method, craft, motion, components, engineering
-  scripts/               14 tools, 4 shared modules, the deck and the reading routes
-  assets/                6 templates the agent fills in
+  references/            the reference library: method, craft, motion, components, engineering
+  scripts/               the tools, their shared modules and the data they read
+  assets/                the templates the agent fills in, and the kit
 .claude-plugin/          plugin manifest, one-plugin marketplace, listing icon
 docs/                    the documentation, readable here and built into the site
 site/                    the documentation site's builder and theme

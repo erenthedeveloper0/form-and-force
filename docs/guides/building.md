@@ -31,6 +31,8 @@ From [SKILL.md §5](../../skills/form-and-force/SKILL.md#5-build):
 
 The component atlas holds 180 components in 12 sections, from page templates and navigation to data grids, checkout and bottom sheets. Each entry says what the component is really for, the common default and why it fails, ways out (to re-derive, never to copy), when to keep the convention, how to decide, its content, motion, responsive and accessibility requirements, the states and edge cases to build, implementation notes, how to test it, and whether a failure is a review trigger (A) or a hard failure (C).
 
+Where the kit has a tested implementation, the entry names it: `drag-strip` for a carousel, `compare` for a before-and-after slider, `menu-overlay` for a full-screen menu, `hover-preview` for pictures shown from a list, `cursor` for a pointer follower, `marquee` for a running line, `page-transition` for the move between pages. `kit.mjs show <id>` prints a part's markup ([kit.md §3](../../skills/form-and-force/references/kit.md#3-the-parts-by-job)).
+
 The agent searches it for the one component it is building, and never reads it whole or takes designs from it:
 
 ```bash
