@@ -113,23 +113,83 @@ class Concepts(Job):
         self.broken(r"seed S1: is kept although it fails the swap test", swap)
         self.broken(r"treatment T1: is a swappable concept: S1 still works with .+'s name on it", swap)
 
-    OBVIOUS = [("The visitor throws a pot on a wheel by dragging the clay upwards", "F8"), ("A firing log of hours and degrees runs down the page as you scroll", "F1"), ("The kiln door opens on the finished shelf at the end of the opening", "F3"),
-               ("Glaze is poured over the headline and runs down the letters", "F3"), ("Forty pieces of one firing stand on one long shelf you push sideways", "F15"), ("The wordmark is stamped into wet clay like a foot mark", "F9"),
-               ("One cup is followed from a lump of clay to a breakfast table", "F8"), ("The cracked pieces are shown first and the good ones after", "F11")]
+    FIRST = {"the-visitors-hand": ("The visitor throws a pot on a wheel by dragging the clay upwards", "F8"), "the-trades-instrument": ("A firing log of hours and degrees runs the page as you scroll", "F1"),
+             "one-changed-law": ("Glaze runs uphill over the headline and dries there", "F9"), "raw-to-finished": ("One cup is followed from a lump of clay to a breakfast table", "F8"),
+             "follow-its-journey": ("A parcel of cups is packed, posted and unpacked in somebody's kitchen", "F15"), "done-to-this-page": ("The page cracks like a glaze when it is touched", "F11"),
+             "name-at-its-word": ("The wordmark is stamped into wet clay like a foot mark", "F9"), "the-way-in": ("A studio door opens on the finished shelf", "F3")}
 
-    def test_what_comes_to_mind_first_is_spent(self):
-        """Seven runs of one brief came back with the same three ideas, each under another dealt question."""
-        def spent(ideas, look=("mechanism", "shape", "unsaid", "equity")):
-            self.answered(request=lambda d: d.update(look=list(look)), concepts=lambda d: d.update(obvious=[{"idea": i, "fact": f} for i, f in ideas]))
-            got = self.concept()
-            return " | ".join(f"{i['where']}: {i['text']}" for i in got["issues"] if i["level"] == "fail")
-        self.assertEqual(spent(self.OBVIOUS), "")
-        self.assertRegex(spent(self.OBVIOUS[:5]), r"obvious: 5 obvious idea\(s\); before any seed, write the 8")
-        self.assertRegex(spent([(i, "F1") for i, _ in self.OBVIOUS]), r"stand on 1 fact\(s\)")
-        self.assertRegex(spent([("A ruler along the edge measures every pot before and after", "F4"), *self.OBVIOUS[1:]]), r"treatment T2: stands on F4, the fact behind an obvious idea")
-        title = load(FIXTURE / "concepts.json")["treatments"][0]["idea"]
-        self.assertRegex(spent([(title, "F1"), *self.OBVIOUS[1:]]), r"treatment T1: is one of your own obvious ideas in other words")
-        self.assertRegex(spent(self.OBVIOUS, look=("vernacular", "unsaid", "equity", "ritual")), r"0 of the three stand on a fact of the kinds this run looks at")
+    def today(self, first=None, look=("mechanism", "shape", "unsaid", "equity"), critic=None, treat=None, ideas=()):
+        """The recorded answer, held to the rules of a request made now: first answers, dealt kinds of fact, a critic who commits first."""
+        first = {**self.FIRST, **(first or {})}
+
+        def concepts(d):
+            d["first"] = [{"from": k, "idea": v[0], "fact": v[1]} for k, v in first.items() if v]
+            for t in d["treatments"]:
+                for x in t["execution"]:
+                    if x["with"] == "bespoke" and x.get("moves"):
+                        x["nearest"] = {"part": "pinned-steps", "lacks": "it changes pictures in steps and cannot follow one scale"}
+            if treat:
+                treat(d["treatments"])
+
+        def marks(d):
+            d["expected"] = ["A pot turns on a wheel behind the name", "The shelf of pots slides past sideways", "Glaze colours pour down the screen", "The potter's hands open a lump of clay", "A cup is held up to the light", "The kiln glows and goes dark"]
+            if critic:
+                critic(d)
+        self.answered(request=lambda d: (d.update(look=list(look)), d["recent"].update(ideas=list(ideas))), concepts=concepts, critic=marks)
+        return " | ".join(f"{i['where']}: {i['text']}" for i in self.concept()["issues"] if i["level"] == "fail")
+
+    def test_first_answers_are_spent(self):
+        """Ten runs of one brief came back with the same three ideas, each under another dealt question."""
+        self.assertEqual(self.today(), "")
+        self.assertRegex(self.today(first={"the-way-in": None, "name-at-its-word": None}), r"first: no first answer to name-at-its-word, the-way-in")
+        self.assertRegex(self.today(first={"the-way-in": ("A full-bleed hero photo of a hand shaping clay on the wheel", "F3")}), r"first answer to the-way-in is page furniture")
+        self.assertRegex(self.today(first={k: (v[0], "F1") for k, v in self.FIRST.items()}), r"stand on 1 fact\(s\)")
+        self.assertRegex(self.today(first={"one-changed-law": ("A ruler along the edge measures every mug before and after", "F4")}), r"treatment T2: stands on F4, the fact behind your first answer to one-changed-law")
+        idea = load(FIXTURE / "concepts.json")["treatments"][0]["idea"]
+        self.assertRegex(self.today(first={"the-way-in": (idea, "F1")}), r"treatment T1: is your first answer to the-way-in in other words")
+        self.assertRegex(self.today(look=("vernacular", "unsaid", "equity", "ritual")), r"0 of the three stand on a fact of the kinds this run looks at")
+
+    def test_an_idea_is_not_sold_twice(self):
+        idea = load(FIXTURE / "concepts.json")["treatments"][2]["idea"]
+        self.assertRegex(self.today(ideas=[idea]), r"treatment T3: is the idea of one of your recent projects")
+
+    def test_a_critic_who_expected_it_is_not_surprised(self):
+        idea = load(FIXTURE / "concepts.json")["treatments"][0]["idea"]
+
+        def foresaw(d):
+            d["expected"][0] = idea
+            d["scores"]["T1"]["surprise"]["mark"] = 5
+        self.assertRegex(self.today(critic=foresaw), r"T1 surprise: 5/5, but the critic expected it")
+        self.assertRegex(self.today(critic=lambda d: d.update(expected=[])), r"expected holds 0 idea\(s\)")
+        self.today()
+        self.assertEqual(node("concept_check.mjs", "critic-brief", cwd=self.dir, env=self.env).returncode, 0)
+        brief = (self.ff / "critic-brief.md").read_text(encoding="utf-8")
+        self.assertLess(brief.index("write down the six ideas"), brief.index("## T1"))
+        self.assertNotIn(self.FIRST["the-visitors-hand"][0], brief, "the critic does not read the author's own list")
+
+    def test_bespoke_motion_has_looked_at_the_kit(self):
+        def unread(ts):
+            for x in ts[0]["execution"]:
+                x.pop("nearest", None)
+        self.assertRegex(self.today(treat=unread), r"treatment T1: execution 1: bespoke motion names the kit part that comes nearest")
+
+    def test_the_same_idea_is_known_in_other_words(self):
+        """Thirty recorded treatments of one brief, sorted by hand into the ideas they are."""
+        script = """
+(async () => {
+  const { sameIdea } = await import(process.argv[1] + '/concept.mjs'), runs = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8')).runs;
+  const kind = (t) => (/shrink|12 ?percent|twelve|contracts|wet size|12%/i.test(t) ? 'shrinks' : /\\blog\\b|temperature|cooling curve|kiln time|cools/i.test(t) ? 'firing' : /pull|drag|throws? /i.test(t) ? 'throwing' : null);
+  const all = runs.flatMap((r, run) => r.frames.map((f) => ({ run, own: new Set(r.own), text: f.title + '. ' + f.idea }))).map((x) => ({ ...x, kind: kind(x.text) }));
+  let same = 0, caught = 0, other = 0, wrong = 0;
+  for (const a of all) for (const b of all) if (a.run !== b.run) { const hit = sameIdea(a.text, b.text, a.own); if (a.kind && a.kind === b.kind) { same++; caught += hit; } else { other++; wrong += hit; } }
+  console.log(JSON.stringify({ caught: caught / same, wrong: wrong / other, other }));
+})();"""
+        out = run([NODE, "-e", script, str(SCRIPTS), str(Path(ROOT, "tests", "fixtures", "variety", "ceramics-0.5.1.json"))])
+        self.assertEqual(out.returncode, 0, out.stderr)
+        r = json.loads(out.stdout)
+        self.assertGreater(r["caught"], 0.45)
+        self.assertLess(r["wrong"], 0.01)
+        self.assertGreater(r["other"], 400)
 
     def test_the_facts_to_look_at_change_from_run_to_run(self):
         looks = []
@@ -274,6 +334,16 @@ class Propose(Job):
         self.assertEqual(again.returncode, 1)
         self.assertIn("not ready to check", again.stderr)
         self.assertEqual(load(self.ff / "request.json")["tries"], {}, "an untouched template is not a try")
+
+    def test_the_few_choices_rest_in_turn(self):
+        script = "Promise.all([import(process.argv[1] + '/propose.mjs'), import(process.argv[1] + '/palette.mjs')]).then(([p, c]) => console.log(JSON.stringify({ fits: Object.fromEntries(p.REGISTERS.map((r) => [r, Object.values(c.STRATEGIES).filter((s) => s.registers.includes(r)).length])), runs: [...'abcdefghijkl'].map((s) => p.dealResting(s)) })))"
+        r = json.loads(run([NODE, "-e", script, str(SCRIPTS)]).stdout)
+        for register, n in r["fits"].items():
+            self.assertGreaterEqual(n, 3, f"{register}: three treatments spend colour three ways")
+            for x in r["runs"]:
+                self.assertGreaterEqual(n - len(x["strategies"][register]), 3, register)
+        self.assertGreaterEqual(len({tuple(sorted(x["strategies"]["radical"])) for x in r["runs"]}), 5)
+        self.assertGreaterEqual(len({tuple(sorted(x["actions"])) for x in r["runs"]}), 6)
 
     def test_a_field_of_yellow_is_yellow_and_not_mud(self):
         script = "import(process.argv[1] + '/palette.mjs').then((m) => console.log(JSON.stringify([86, 92, 112, 30, 250].map((hue) => { const p = m.makePalette({ strategy: 'colour-field', hue, seed: 's' }), c = m.hexToOklch(p.tokens.ground); return [c.L, c.C, m.contrast(p.tokens.ink, p.tokens.ground)]; }))))"

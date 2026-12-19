@@ -1,0 +1,508 @@
+{
+ "version": 1,
+ "release": "0.5.1-dev",
+ "brief": "Make me an Awwwards-grade one-page website for a small ceramics studio",
+ "model": "claude-sonnet-5-5",
+ "runs": [
+  {
+   "accepted": true,
+   "fallbacks": [],
+   "round": 1,
+   "own": [
+    "clay",
+    "throw",
+    "glaze",
+    "firin",
+    "kiln",
+    "potte"
+   ],
+   "frames": [
+    {
+     "move": "raw-to-finished",
+     "hero": "product",
+     "title": "Pull the Wall",
+     "idea": "A single vessel profile starts as a lump and the visitor's scroll pulls its wall up and thin, section by section, until it is the finished pot the page sells.",
+     "type": "Gloock + Hanken Grotesk",
+     "palette": "colour-field",
+     "motion": "wring-bound",
+     "parts": [],
+     "opens": "artefact / drawing / single-axis"
+    },
+    {
+     "move": "ten-times-closer",
+     "hero": "type",
+     "title": "Twelve Percent",
+     "idea": "The page opens at wet-clay size, with big margins and large type, and shrinks twelve percent as the pieces are fired, so the end of the page is literally smaller than its start.",
+     "type": "Italiana + Golos Text",
+     "palette": "duotone",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "index / type / multi-axis"
+    },
+    {
+     "move": "the-way-in",
+     "hero": "world",
+     "title": "Lid Lifts",
+     "idea": "The page opens in the heat of a closed kiln, glowing orange, and cools over the scroll until the lid lifts and the pieces are unpacked on a pale shelf.",
+     "type": "Big Shoulders Display + Red Hat Text",
+     "palette": "deep-ground",
+     "motion": "float-free",
+     "parts": [],
+     "opens": "full-bleed-media / canvas / centred"
+    }
+   ]
+  },
+  {
+   "accepted": true,
+   "fallbacks": [],
+   "round": 1,
+   "own": [
+    "fired",
+    "bisqu",
+    "glaze",
+    "cone",
+    "kiln",
+    "potte",
+    "studi",
+    "foot"
+   ],
+   "frames": [
+    {
+     "move": "name-at-its-word",
+     "hero": "world",
+     "title": "The Second Firing",
+     "idea": "The page is bisque until the visitor heats it: scrolling raises a cone-shaped temperature gauge and glaze colour melts into every piece.",
+     "type": "Boska + Hanken Grotesk",
+     "palette": "duotone",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "artefact / drawing / multi-axis"
+    },
+    {
+     "move": "the-visitors-hand",
+     "hero": "product",
+     "title": "Throw One",
+     "idea": "The visitor throws a pot on a wheel by dragging, and the profile they shape is the one the studio quotes to make.",
+     "type": "Hedvig Letters Serif + Onest",
+     "palette": "deep-ground",
+     "motion": "wring-free",
+     "parts": [],
+     "opens": "tool / canvas / centred"
+    },
+    {
+     "move": "the-unsaid",
+     "hero": "type",
+     "title": "The Kiln Log",
+     "idea": "The page opens on the studio's own kiln log, losses first, and the work is what survived.",
+     "type": "Libre Caslon Text + Public Sans",
+     "palette": "colour-field",
+     "motion": "dab-bound",
+     "parts": [],
+     "opens": "index / type / single-axis"
+    }
+   ]
+  },
+  {
+   "accepted": true,
+   "fallbacks": [],
+   "round": 1,
+   "own": [
+    "glaze",
+    "kiln",
+    "piece"
+   ],
+   "frames": [
+    {
+     "move": "one-changed-law",
+     "hero": "type",
+     "title": "Twelve Percent",
+     "idea": "Every object on the page is drawn at its wet, thrown size beside a fixed ruler, and scrolling fires the page: all of it contracts exactly 12 percent.",
+     "type": "Gloock + Familjen Grotesk",
+     "palette": "duotone",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "type-mass / type / multi-axis"
+    },
+    {
+     "move": "the-visitors-hand",
+     "hero": "product",
+     "title": "The Pull",
+     "idea": "The first screen is an empty wheel head; dragging up pulls a vessel profile out of the clay, and the profile you pulled becomes the navigation along the right edge.",
+     "type": "Libre Caslon Display + Atkinson Hyperlegible Next",
+     "palette": "deep-ground",
+     "motion": "float-free",
+     "parts": [],
+     "opens": "artefact / drawing / single-axis"
+    },
+    {
+     "move": "the-trades-instrument",
+     "hero": "world",
+     "title": "Cone Ten",
+     "idea": "The page is a kiln log: a temperature curve crosses the screen from room temperature to 1260 C and cool-down, and each section is a stage held on that curve.",
+     "type": "Big Shoulders Display + Public Sans",
+     "palette": "colour-field",
+     "motion": "dab-bound",
+     "parts": [],
+     "opens": "index / interface / multi-axis"
+    }
+   ]
+  },
+  {
+   "accepted": true,
+   "fallbacks": [],
+   "round": 1,
+   "own": [
+    "glaze",
+    "firin",
+    "kiln",
+    "pots",
+    "throw",
+    "small",
+    "studi"
+   ],
+   "frames": [
+    {
+     "move": "decisive-moment",
+     "hero": "world",
+     "title": "The Kiln Opens",
+     "idea": "Scrolling cools a 1260-degree kiln until the door cracks open on the pots that survived, because a potter cannot see a firing until it is over.",
+     "type": "Gloock + Familjen Grotesk",
+     "palette": "deep-ground",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "artefact / canvas / single-axis"
+    },
+    {
+     "move": "the-visitors-hand",
+     "hero": "product",
+     "title": "Pull the Wall",
+     "idea": "Dragging sideways on a spinning wheel pulls a pot's wall in or out and the profile you throw becomes the commission you can request.",
+     "type": "Anton + Newsreader",
+     "palette": "duotone",
+     "motion": "wring-free",
+     "parts": [],
+     "opens": "split / drawing / multi-axis"
+    },
+    {
+     "move": "name-at-its-word",
+     "hero": "brand",
+     "title": "Name Cracks",
+     "idea": "The wordmark is literally slow fire: glaze that crazes letter by letter, ticking as it cools, and the crackle returns as a texture when the page ends.",
+     "type": "Libre Caslon Display + Red Hat Text",
+     "palette": "colour-field",
+     "motion": "dab-bound",
+     "parts": [],
+     "opens": "offset / drawing / multi-axis"
+    }
+   ]
+  },
+  {
+   "accepted": true,
+   "fallbacks": [],
+   "round": 1,
+   "own": [
+    "clay",
+    "fired",
+    "firin",
+    "glaze",
+    "small",
+    "throw",
+    "kiln",
+    "pots",
+    "studi"
+   ],
+   "frames": [
+    {
+     "move": "the-visitors-hand",
+     "hero": "product",
+     "title": "Pull the wall",
+     "idea": "Dragging up on a turning lump of clay raises a pot wall under the visitor’s hand, and the pot they throw becomes the page’s first image.",
+     "type": "Zodiak + Familjen Grotesk",
+     "palette": "deep-ground",
+     "motion": "press-free",
+     "parts": [],
+     "opens": "artefact / drawing / multi-axis"
+    },
+    {
+     "move": "real-tempo",
+     "hero": "type",
+     "title": "Thirty-six hours",
+     "idea": "The page runs on kiln time: a cooling curve from 1260°C to room temperature is the scrollbar, and each section appears only as the temperature falls.",
+     "type": "Climate Crisis + Archivo",
+     "palette": "colour-field",
+     "motion": "glide-bound",
+     "parts": [],
+     "opens": "index / type / single-axis"
+    },
+    {
+     "move": "material-law",
+     "hero": "image",
+     "title": "Twelve percent",
+     "idea": "The page is clay: it begins at full size and wet-grey, and as it is scrolled the whole layout shrinks by twelve percent and fires pale, with the type tightening with it.",
+     "type": "Melodrama + Onest",
+     "palette": "duotone",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "full-bleed-media / image / multi-axis"
+    }
+   ]
+  },
+  {
+   "accepted": true,
+   "fallbacks": [],
+   "round": 1,
+   "own": [
+    "fired",
+    "throw",
+    "clay",
+    "hard",
+    "bisqu",
+    "glaze",
+    "kiln"
+   ],
+   "frames": [
+    {
+     "move": "the-way-in",
+     "hero": "brand",
+     "title": "Twelve Percent Smaller",
+     "idea": "The whole page is thrown 12% too big and shrinks as the pot dries and fires, ending small, pale and hard.",
+     "type": "Erode + Hanken Grotesk",
+     "palette": "deep-ground",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "type-mass / type / multi-axis"
+    },
+    {
+     "move": "name-at-its-word",
+     "hero": "brand",
+     "title": "Wait Until Dry",
+     "idea": "The name Kuru means dry, so the page opens wet and unreadable and dries as you wait; the wait is the entrance and ends inside the first screen.",
+     "type": "Melodrama + Rethink Sans",
+     "palette": "colour-field",
+     "motion": "float-bound",
+     "parts": [],
+     "opens": "artefact / canvas / centred"
+    },
+    {
+     "move": "the-trades-instrument",
+     "hero": "world",
+     "title": "The Kiln Log",
+     "idea": "A kiln log in real cone, temperature and hours columns runs the page, with each sample piece as one log entry.",
+     "type": "Newsreader + Hanken Grotesk",
+     "palette": "duotone",
+     "motion": "dab-bound",
+     "parts": [],
+     "opens": "index / interface / multi-axis"
+    }
+   ]
+  },
+  {
+   "accepted": true,
+   "fallbacks": [],
+   "round": 1,
+   "own": [
+    "stone",
+    "clay",
+    "firin",
+    "glaze",
+    "kiln",
+    "throw",
+    "potte",
+    "piece"
+   ],
+   "frames": [
+    {
+     "move": "actual-size",
+     "hero": "brand",
+     "title": "Wet Size",
+     "idea": "The studio name is set at wet size and contracts twelve percent as you scroll, the whole page shrinking like clay in the fire.",
+     "type": "Melodrama + Newsreader",
+     "palette": "colour-field",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "type-mass / type / single-axis"
+    },
+    {
+     "move": "raw-to-finished",
+     "hero": "world",
+     "title": "Kiln Log",
+     "idea": "A kiln log drives the page: scroll is time from cold clay to 1250 C and a two-day cool-down, with pyrometric cones bending at their marks.",
+     "type": "Michroma + Red Hat Text",
+     "palette": "deep-ground",
+     "motion": "wring-bound",
+     "parts": [],
+     "opens": "tool / drawing / multi-axis"
+    },
+    {
+     "move": "the-visitors-hand",
+     "hero": "product",
+     "title": "Pull Up",
+     "idea": "Dragging up pulls a vessel profile out of a spinning clay body, and the finished profile filters the studio's shop.",
+     "type": "Tanker + Hedvig Letters Sans",
+     "palette": "duotone",
+     "motion": "slash-bound",
+     "parts": [],
+     "opens": "artefact / canvas / single-axis"
+    }
+   ]
+  },
+  {
+   "accepted": true,
+   "fallbacks": [],
+   "round": 1,
+   "own": [
+    "glaze",
+    "firin",
+    "kiln",
+    "slow"
+   ],
+   "frames": [
+    {
+     "move": "monumental",
+     "hero": "type",
+     "title": "Wet Size, Fired Size",
+     "idea": "The whole page is built at wet size and shrinks 12 percent as you scroll, ending at the real fired scale of the pots.",
+     "type": "Boska + Switzer",
+     "palette": "colour-field",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "type-mass / type / single-axis"
+    },
+    {
+     "move": "driven-by-data",
+     "hero": "world",
+     "title": "The Firing Log",
+     "idea": "A kiln log runs the page: scrolling advances ten hours of a firing, and the measured temperature sets the colour of the ground from cold clay to white heat to cooled glaze.",
+     "type": "Big Shoulders Display + Familjen Grotesk",
+     "palette": "deep-ground",
+     "motion": "glide-bound",
+     "parts": [],
+     "opens": "tool / interface / multi-axis"
+    },
+    {
+     "move": "the-visitors-hand",
+     "hero": "product",
+     "title": "Pull The Wall",
+     "idea": "The visitor drags upward on a spinning lump of clay and the wall rises and thins, and if pulled too far the pot slumps and cracks like the many pots in every batch that fail; the profile that survives becomes the piece on offer.",
+     "type": "Melodrama + Author",
+     "palette": "duotone",
+     "motion": "flick-free",
+     "parts": [],
+     "opens": "artefact / drawing / centred"
+    }
+   ]
+  },
+  {
+   "accepted": true,
+   "fallbacks": [
+    {
+     "step": "palette",
+     "tries": 3,
+     "why": [
+      "treatment T1: the accent (#515ad2) is violet and indigo, the generated-tech default. If the subject really is this colour, say so in whyDefault.",
+      "treatment T1: the ground (#f6ebdc) is cream, the ground of most generated portfolios. If the subject really is this colour, say so in whyDefault."
+     ]
+    }
+   ],
+   "round": 1,
+   "own": [
+    "10",
+    "clay",
+    "firin",
+    "maker",
+    "kiln",
+    "piece",
+    "shelf",
+    "glaze",
+    "secon"
+   ],
+   "frames": [
+    {
+     "move": "one-changed-law",
+     "hero": "world",
+     "title": "Twelve Percent",
+     "idea": "The page is laid out at wet size and shrinks 12% as you scroll to the fired size, so the whole site becomes the object the studio makes.",
+     "type": "Libre Caslon Display + Hanken Grotesk",
+     "palette": "duotone",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "type-mass / type / single-axis"
+    },
+    {
+     "move": "native-grammar",
+     "hero": "world",
+     "title": "The Firing Log",
+     "idea": "The page is a kiln firing log: scroll drives a temperature curve from room temperature to 1260 C and every section is a real stage of the firing.",
+     "type": "Epilogue + Martian Mono",
+     "palette": "deep-ground",
+     "motion": "slash-bound",
+     "parts": [],
+     "opens": "tool / drawing / multi-axis"
+    },
+    {
+     "move": "the-mark-works",
+     "hero": "product",
+     "title": "Centre",
+     "idea": "Hands-on, slow work is sold through a fast, glassy screen, so the wordmark itself is clay: the visitor pulls the S of slip like a wall on the wheel by hand, and the profile they pull stays as the piece's outline.",
+     "type": "Melodrama + Commissioner",
+     "palette": "colour-field",
+     "motion": "wring-free",
+     "parts": [],
+     "opens": "artefact / drawing / single-axis"
+    }
+   ]
+  },
+  {
+   "accepted": true,
+   "fallbacks": [],
+   "round": 1,
+   "own": [
+    "throw",
+    "glaze",
+    "firin",
+    "maker",
+    "cone",
+    "bisqu",
+    "piece",
+    "kiln",
+    "wheel",
+    "studi"
+   ],
+   "frames": [
+    {
+     "move": "one-changed-law",
+     "hero": "type",
+     "title": "Wet size, fired size",
+     "idea": "The page is built at wet size and shrinks twelve percent as you scroll, because that is what clay does in the fire.",
+     "type": "Boska + Hanken Grotesk",
+     "palette": "colour-field",
+     "motion": "press-bound",
+     "parts": [],
+     "opens": "type-mass / type / multi-axis"
+    },
+    {
+     "move": "the-visitors-hand",
+     "hero": "product",
+     "title": "Throw the profile",
+     "idea": "The visitor drags up a spinning column of clay to throw a vessel, and that silhouette becomes the studio's mark and the divider between sections.",
+     "type": "Melodrama + Ranade",
+     "palette": "duotone",
+     "motion": "wring-free",
+     "parts": [],
+     "opens": "artefact / canvas / centred"
+    },
+    {
+     "move": "the-trades-instrument",
+     "hero": "world",
+     "title": "The firing log",
+     "idea": "Scroll is time through a kiln firing: temperature climbs to 1240 C, the ground goes from raw grey to glaze colour, and each section is a log entry.",
+     "type": "Big Shoulders Display + Red Hat Text",
+     "palette": "deep-ground",
+     "motion": "float-bound",
+     "parts": [],
+     "opens": "index / interface / single-axis"
+    }
+   ]
+  }
+ ]
+}

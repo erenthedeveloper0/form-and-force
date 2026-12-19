@@ -106,7 +106,7 @@ export FF_PLAYWRIGHT_DIR=~/.cache/ffpw
 
 ## What the skill writes on your machine
 
-- **The dealer's history:** `~/.form-and-force/history.json`. It holds the ids of dealt cards, and for each direction you record, its one-line device, typeface names, palette words and motion character, keyed by a hash of the project path. It is how consecutive projects are kept from resembling each other. Nothing is sent anywhere. Use `--no-history` to turn it off, or `FF_HISTORY` to move it.
+- **The dealer's history:** `~/.form-and-force/history.json`. It holds the ids of dealt cards, and for each direction you record or choose, its idea in one line, typeface names, palette words and motion character, keyed by a hash of the project path. It is how consecutive projects are kept from resembling each other. Nothing is sent anywhere. Use `--no-history` to turn it off, or `FF_HISTORY` to move it.
 - **The build's working files:** `.ff/` in the project: the plan, one sketch per frame, the direction, the evidence the tools recorded and the finish gate's state. Add `.ff/` to the project's ignore file.
 - **Tool output:** inside a build the rendered tools write under `.ff/evidence/`; elsewhere under the system's temporary directory, unless given `--out`.
 - **The skill's cache:** `~/.cache/form-and-force/`, for the browser driver after `setup` and F.O.R.C.E.'s catalogue index.

@@ -45,7 +45,7 @@ Write `unknown: <what you would ask>` where the project does not say. Never fill
 
 ## 3. Twelve seeds
 
-**First, spend the obvious.** In `obvious`, write the eight ideas that good designers would pitch first for this brief, each with the fact it stands on. Not the bad pages: the good ideas, and above all the ones you are already fond of. Asked the same brief, one model has the same favourites every time, so whatever comes first has been made before. No treatment may be one of them or stand on the same fact.
+**First, spend your first answers.** In `first`, answer eight fixed questions (the blank file lists them) with the first idea that comes to mind, one sentence each, with the fact it stands on. Write what you would be glad to build, not a bad page. Asked the same brief, one model has the same favourites every time: in ten recorded runs, thirty treatments were three ideas. No kept seed and no treatment may be one of these answers in other words, and no treatment may stand on their facts; a script compares them.
 
 `start.mjs` also names four kinds of fact this run looks at (`look` in `request.json`); two of the three treatments stand on a fact of one of those kinds. If the subject has none, the reading was too thin: go back to §2.
 
@@ -102,7 +102,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/concept_check.mjs" --stage treatments
 node "${CLAUDE_SKILL_DIR}/scripts/concept_check.mjs" critic-brief
 ```
 
-It writes `.ff/critic-brief.md`, which is all one fresh context reads: the brief, the subject and the treatments. Never the seeds, the kills or which one you like. The critic marks each from 1 to 5 on specificity, surprise, coherence, feasibility, restraint and access, with a reason for every mark, into `.ff/critic.json`. The script weighs the marks to 100, ranks, and holds each to a bar of 70 and its minimums.
+It writes `.ff/critic-brief.md`, which is all one fresh context reads: the brief, the subject and the treatments. Never the seeds, the kills or which one you like. Before it reads the treatments it writes down the six ideas it would pitch itself (`expected`); one that it expected cannot score above 2 for surprise. The critic marks each from 1 to 5 on specificity, surprise, coherence, feasibility, restraint and access, with a reason for every mark, into `.ff/critic.json`. The script weighs the marks to 100, ranks, and holds each to a bar of 70 and its minimums.
 
 `judge.who` is `fresh-context`, `user`, or `self-cold` when nothing else is possible: then the ranking is weak evidence, the report says so, and the board decides. XL work does not accept `self-cold`.
 
@@ -118,7 +118,7 @@ Now open the kit ([kit.md](kit.md) §3). Every beat (`O1…`, `SIG`, `J1…`) is
 | `composed` | Kit engines with other parts or layers of your own | `parts`, `tech`, `moves`, `job` |
 | `bespoke` | Code written for this beat, because no part does it | `tech`, `moves`, `job` |
 
-- Zero kit parts is a valid answer. A part without a job for its beat is refused.
+- Zero kit parts is a valid answer, reached by looking: bespoke motion names the part that comes nearest and what it lacks (`nearest`). A tested engine under your own layers (`composed`) usually beats the same engine rewritten. A part without a job for its beat is refused.
 - Compositions and experiences are references to study. Naming one as a part is refused.
 - The register's budget, parts that fight (`avoidWith`), one thing following the pointer, and what the brief ruled out all hold.
 
@@ -138,7 +138,7 @@ In `.ff/proposal.json`, first `fingerprint`: the site type, register, scope, aud
 
 Then one entry per treatment:
 
-- **`type`**: two or three pairings from the whole library, each tied to the idea, and a `pick`. A common face needs `whyCommon`, a face resting in this run `whyResting`, and the faces of recent projects are refused.
+- **`type`**: two or three pairings from the whole library, each tied to the idea, and a `pick`. A common face needs `whyCommon`, a face resting in this run `whyResting`, and the faces of recent projects are refused. Two movements and, in the louder registers, two colour strategies rest as well (`resting` in `request.json`).
 - **`palette`**: a strategy, a hue or exact `ground` and `accent`, and `materials`: the real thing the colour comes from. The script builds the tokens and corrects contrast. A default colour needs `whyDefault`. With `from: "brand"`, the owner's colours are binding.
 - **`motion`**: one of sixteen characters and a score for each sequence of two or more movers: who leads, who answers, when ([motion-direction.md](motion-direction.md)). Its curves reach GSAP and CSS from one set of tokens.
 - **`imagery`**: every picture with its source, where it comes from, its licence or label, its sizes, and `why` this image for this brand. An empty list is valid when the idea needs none. The kit's placeholders never enter a site.
@@ -168,7 +168,7 @@ The board measures each sketch against the kit's fifteen layouts, its three expe
 
 | What happens | Do |
 |---|---|
-| The idea you love is on the obvious list | Let it go. Ask what is true of this one that the list does not mention, and start there |
+| The idea you love is one of your first answers | Let it go. Ask what is true of this subject that none of them mentions, and start there |
 | Fewer than three seeds survive | Write more from unused moves. Never revive a killed one |
 | The idea needs a fact you do not have | Mark the assumption, label the sample, or choose another treatment |
 | The brief rules out motion, WebGL or libraries | The idea changes, not the rule: the constraint goes back to §3 |

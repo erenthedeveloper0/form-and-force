@@ -431,10 +431,11 @@ function printRequest(req) {
   L.push('\nQuestions this run has to answer, one seed each (dealt; the rest of the twelve are yours):');
   for (const p of req.prompts.filter((x) => x.must)) L.push(`  ${p.id.padEnd(20)} ${p.ask}`);
   L.push(`\nFacts this run looks at first (two of the three treatments stand on one of these kinds):\n  ${req.look.map((k) => `${k}: ${FACT_KINDS[k]}`).join('\n  ')}`);
+  L.push(`\nResting in this run: the movement of ${req.resting.actions.join(' and ')}${(req.resting.strategies[r.register] || []).length ? `; colour spent as ${req.resting.strategies[r.register].join(' or ')}` : ''}; and the faces listed in request.json.`);
   if (req.recent.faces.length || req.recent.moves.length) L.push(`\nTaken by your recent projects: ${[req.recent.moves.length ? `ideas ${req.recent.moves.join(', ')}` : '', req.recent.faces.length ? `faces ${req.recent.faces.join(', ')}` : '', req.recent.hues.length ? `hues ${req.recent.hues.join(', ')}` : '', req.recent.characters.length ? `motion ${req.recent.characters.join(', ')}` : ''].filter(Boolean).join(' · ')}`);
   L.push('\nNext (references/concept.md):');
   L.push('  1. .ff/direction.json  read the subject: fifteen facts, and the brand material');
-  L.push('  2. .ff/concepts.json   first the eight ideas any good designer would pitch (obvious): they and their facts are spent. Then twelve seeds, each tested and kept, pushed or killed. Then node concept_check.mjs --stage seeds');
+  L.push('  2. .ff/concepts.json   your first answer to each of eight fixed questions (first): those ideas and their facts are spent. Then twelve seeds, each tested and kept, pushed or killed. Then node concept_check.mjs --stage seeds');
   L.push('  3. .ff/concepts.json   the three strongest as treatments, beat by beat. Then node concept_check.mjs --stage treatments');
   L.push('  4. .ff/critic.json     node concept_check.mjs critic-brief, for one fresh context that marks them cold');
   L.push('  5. .ff/proposal.json   your reading of the brief, and type, palette, motion and imagery for each treatment (faces and rules in .ff/request.json)');
@@ -464,10 +465,10 @@ function checkProposal() {
   const reg = REGISTERS.includes(fp.register) ? fp.register : r.register, site = SITES[fp.site] ? fp.site : r.site, scope = ['L', 'XL'].includes(fp.scope) ? fp.scope : r.scope;
   const constraints = [...new Set([...(fp.constraints || []), ...(first.issues.some((i) => i.level === 'fail') ? r.constraints : [])])];
   const ctx = { site, register: reg, scope, subject, constraints, has: req.material.has, own: req.material.own, sample: req.material.sample, webgl: r.webgl && !constraints.includes('no-webgl'), brand: req.brand,
-    recent: req.recent, faces: req.faces, prompts: req.prompts, look: req.look || [], recentMoves: req.recent.moves, brandName: subject.brand && subject.brand.name && subject.brand.name.text };
+    recent: req.recent, faces: req.faces, prompts: req.prompts, look: req.look || [], resting: req.resting || {}, recentMoves: req.recent.moves, recentIdeas: req.recent.ideas || [], brandName: subject.brand && subject.brand.name && subject.brand.name.text };
   const cctx = { ...ctx };
   const treatments = Array.isArray(concepts.treatments) ? concepts.treatments : [];
-  const cr = checkCritic(critic, treatments, { scope, register: reg });
+  const cr = checkCritic(critic, treatments, { scope, register: reg, look: req.look || [], facts: subject.facts });
   const bar = cr.ranking.length && !cr.ranking.some((x) => x.passes) && (concepts.round || 1) < 2 ? [{ where: 'critic', level: 'fail', text: 'no treatment reaches the bar: write new seeds once ("round": 2) and escalate three new treatments (node concept_check.mjs says which marks were low)' }] : [];
   results.concept = [...checkSeeds(concepts, cctx), ...checkTreatments(concepts, cctx), ...cr.issues, ...bar].map((i) => ({ step: 'concept', ...i }));
 
@@ -715,7 +716,8 @@ async function choose() {
   const t = f.treatment || null, signatureParts = t ? [...new Set(t.execution.filter((x) => [].concat(x.beats).includes('SIG')).flatMap((x) => x.parts || []))] : kitIds(f).slice(0, 1);
   plan.chosen = { label: f.label, at: new Date().toISOString(), ...(t ? { treatment: t.id, idea: t.idea } : {}), moments: f.kit.moments.map((k) => k.id), surfaces: f.kit.surfaces.map((k) => k.id), kit: kitIds(f), type: f.type, palette: f.palette.tokens, motion: f.motion.action, character: f.motion.character,
     pictures: f.imagery.owed || null, refs: f.refs ? f.refs.selected.map((x) => x.id) : [] };
-  const cssFile = opt('css');
+  // A folder is as good as a file name: the tokens go into it.
+  const cssAt = opt('css'), cssFile = cssAt && !/\.css$/i.test(cssAt) ? path.join(cssAt, 'ff-tokens.css') : cssAt;
   let hosted = null, note = null;
   if (opt('fonts')) {
     const folder = path.resolve(opt('fonts'));
@@ -749,7 +751,7 @@ ${f.motion.css}
   if (doc) { doc.chosen = f.label; writeJson(dirFile, doc); }
   // Remembered now and not before: what was chosen is what the next project stays away from.
   const signature = df && df.signature && !String(df.signature.hero || '<').startsWith('<') ? df.signature : null;
-  const device = df && filled(df.device) ? df.device : t ? t.rule : `${f.lens.name} × ${f.structure.name} (${plan.site})`;
+  const device = df && filled(df.device) ? df.device : t ? `${t.title}. ${t.idea}` : `${f.lens.name} × ${f.structure.name} (${plan.site})`;
   const hue = hexToOklch(f.palette.tokens.accent);
   const saved = commitChoice(resolveHistory(argv), {
     at: today(), project: projectId(), register: plan.register, device, ...(t ? { concept: { from: f.concept.from, hero: f.concept.hero } } : { lens: f.lens.id, archetype: f.structure.id, narrative: f.narrative.id }),

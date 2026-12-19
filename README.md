@@ -282,7 +282,7 @@ Details, runtimes and known limits are in [Compatibility](docs/reference/compati
   certify accessibility or field performance ([instrument calibration](research/INSTRUMENT_CALIBRATION.md)).
 - **The rendered tools need a browser.** Heavy WebGL can stall headless, and a filmstrip cannot show
   how motion feels at speed or under a thumb.
-- **A local history.** The dealer keeps card ids, typeface names and a one-line device per project in
+- **A local history.** The skill keeps card ids, typeface names and the idea of each project in one line in
   `~/.form-and-force/history.json`, keyed by a hash of the path. Nothing is sent anywhere;
   `--no-history` turns it off.
 - **Not tested yet:** loading in a live session, the claude.ai upload, the Skills API and Windows.

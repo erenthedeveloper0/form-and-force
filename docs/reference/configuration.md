@@ -41,7 +41,7 @@ Form & Force has no configuration file. Its behaviour is set by the request you 
 
 ### The dealer's history
 
-The history is how consecutive projects stop resembling each other. For each hand it stores the card ids dealt; for each direction you record, the one-line device, the narrative card, the typeface names, palette words, motion character and the structure the direction declared; and, when `uniqueness.mjs --remember` runs, the structure of the built page: the kind of opening, the order of section kinds and the lead medium. It stores no page text, no screenshots and no path: entries are keyed by a hash of the project path, never the path itself.
+The history is how consecutive projects stop resembling each other. For each hand it stores the card ids dealt; for each direction you record or choose, its idea in one line, the narrative card, the typeface names, palette words, motion character and the structure the direction declared; and, when `uniqueness.mjs --remember` runs, the structure of the built page: the kind of opening, the order of section kinds and the lead medium. It stores no page text, no screenshots and no path: entries are keyed by a hash of the project path, never the path itself.
 
 The history only warns. `direction_check.mjs` and `uniqueness.mjs` name a direction or a page that repeats a recent one, so the repetition can be chosen on purpose; nothing is ever refused because of it.
 

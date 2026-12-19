@@ -29,7 +29,7 @@ export const STEPS = ['fingerprint', 'concept', 'type', 'palette', 'motion', 'im
 export const TRIES = 3;
 export const CHARACTERS = Object.keys(ACTIONS).flatMap((a) => [`${a}-bound`, `${a}-free`]);
 // How many of your last chosen projects each decision stays away from.
-export const WINDOW = { faces: 6, hues: 4, strategies: 1, characters: 3, moves: 4, parts: 2 };
+export const WINDOW = { faces: 6, hues: 4, strategies: 1, characters: 3, moves: 4, ideas: 12, parts: 2 };
 const SOURCES = ['project', 'licensed', 'generated', 'drawn', 'scene', 'video'];
 
 export function rng(seed) {
@@ -51,6 +51,7 @@ export function recentChoices(history, project = null) {
     strategies: [...new Set(last(WINDOW.strategies).map((c) => c.strategy || String(c.palette || '').split(' ')[0]).filter((s) => STRATEGIES[s]))],
     characters: [...new Set(last(WINDOW.characters).map((c) => c.character).filter(Boolean))],
     moves: [...new Set(last(WINDOW.moves).filter((c) => c.concept).map((c) => `${c.concept.from}:${c.concept.hero}`))],
+    ideas: last(WINDOW.ideas).filter((c) => c.concept && c.device).map((c) => c.device),
     parts: [...new Set(last(WINDOW.parts).flatMap((c) => c.signatureParts || []))],
   };
 }
@@ -87,7 +88,7 @@ const shape = (properties, optional = []) => ({ type: 'object', required: Object
 const MARK = shape({ mark: { type: 'number' }, why: str() });
 export const ANSWERS = {
   seed: shape({ id: str(), from: str(), hero: { enum: HEROES }, idea: str(12), tests: shape({ swap: any, twin: any, agents: any }), verdict: { enum: ['keep', 'kill', 'push'] } }),
-  obvious: list(shape({ idea: str(12), fact: str() }), CONCEPT.spread.obvious),
+  first: list(shape({ from: { enum: CONCEPT.spread.first }, idea: str(12), fact: str() }), CONCEPT.spread.first.length),
   treatment: shape({ id: str(), seed: str(), title: str(), idea: str(12), fact: str(), rule: str(12), position: str(), hero: shape({ kind: { enum: HEROES }, why: str() }), opening: list(shape({ at: str(), beat: str() })),
     signature: shape({ moment: str(), trigger: str(), mobile: str(), reduced: str(), keyboard: str() }), journey: list(shape({ section: str(), carries: str(), strength: str() })), copy: list(shape({ line: str() })),
     opens: shape({ hero: str(), lead: str(), alignment: str() }), execution: list(shape({ beats: list(str()), with: { enum: ['kit', 'composed', 'bespoke'] }, job: str() })), cost: any }),
@@ -98,6 +99,13 @@ export const ANSWERS = {
   motion: shape({ character: { enum: CHARACTERS }, why: str(), scores: list(shape({ beats: list(str()), cues: list(shape({ mover: str(), at: { type: 'number' }, for: { type: 'number' }, does: str() })) })) }),
   imagery: list(shape({ what: str(), source: { enum: SOURCES }, where: str(), why: str() }), 0),
 };
+
+// A run's own limits on the two choices that have few answers. Left open, ten runs of one brief all took the same three
+// strategies and the same heavy movement; so two actions rest in each run, and two strategies where four or more remain.
+export function dealResting(seed) {
+  const order = shuffle(Object.keys(STRATEGIES), rng(`${seed}:strategies`));
+  return { strategies: Object.fromEntries(REGISTERS.map((r) => { const fit = order.filter((id) => STRATEGIES[id].registers.includes(r)); return [r, fit.slice(0, Math.max(0, fit.length - 4))]; })), actions: shuffle(Object.keys(ACTIONS), rng(`${seed}:actions`)).slice(0, 2) };
+}
 
 export function buildRequest({ brief, seed, reading, site, webgl, has, own, sample, recent, brand, given }) {
   const [moments, surfaces] = BUDGET[reading.register];
@@ -113,8 +121,9 @@ export function buildRequest({ brief, seed, reading, site, webgl, has, own, samp
     recent,
     faces: dealFaces(seed, recent),
     strategies: Object.fromEntries(Object.entries(STRATEGIES).map(([id, s]) => [id, { registers: s.registers, say: s.say }])),
+    resting: dealResting(seed),
     characters: Object.fromEntries(Object.entries(ACTIONS).map(([id, a]) => [id, `${a.feel}; -bound is contained and never overshoots, -free settles with follow-through`])),
-    answers: { '.ff/direction.json': 'subject', '.ff/concepts.json': 'obvious, seeds, treatments', '.ff/critic.json': 'the critic\'s marks', '.ff/proposal.json': 'fingerprint, then type, palette, motion and imagery for each treatment' },
+    answers: { '.ff/direction.json': 'subject', '.ff/concepts.json': 'first, seeds, treatments', '.ff/critic.json': 'the critic\'s marks', '.ff/proposal.json': 'fingerprint, then type, palette, motion and imagery for each treatment' },
     schemas: { ...CONFIG.schemas.propose, ...ANSWERS },
     tries: {},
   };
@@ -218,6 +227,7 @@ export function checkPalette(pal, ctx) {
   const signal = value.oklch.accent.C > 0.05 ? value.oklch.accent.h : value.hue;
   if (!fromBrand && ctx.recent.hues.some((h) => hueGap(h, signal) < 25)) fail(`hue ${Math.round(signal)} is within 25° of one of your last ${WINDOW.hues} projects (${ctx.recent.hues.join(', ')})`);
   if (!fromBrand && ctx.recent.strategies.includes(p.strategy)) fail(`${p.strategy} is how your last project spent its colour`);
+  if (!fromBrand && ((ctx.resting || {}).strategies || {})[ctx.register]?.includes(p.strategy) && !said(p.whyResting, 6)) fail(`${p.strategy} rests in this run. Spend colour another way, or say in whyResting why this idea cannot`);
   if (ctx.taken.strategies.includes(p.strategy)) fail(`${p.strategy} already belongs to another treatment: colour is spent three different ways`);
   ctx.taken.strategies.push(p.strategy);
   if (value.fails.length) fail(`contrast fails for ${value.fails.join(', ')} and could not be corrected with these colours`);
@@ -232,6 +242,7 @@ export function checkMotion(mo, ctx) {
   if (ctx.register === 'quiet' && flow === 'free') fail('quiet work does not overshoot: choose a -bound character');
   if (!said(m.why, 6)) fail('say why the idea moves like this');
   if (ctx.recent.characters.includes(m.character)) fail(`${m.character} moved one of your last ${WINDOW.characters} projects`);
+  if (((ctx.resting || {}).actions || []).includes(action) && !said(m.whyResting, 6)) fail(`${action} rests in this run. Move the idea another way, or say in whyResting why it cannot`);
   if (ctx.taken.characters.includes(m.character)) fail(`${m.character} already moves another treatment`);
   ctx.taken.characters.push(m.character);
   const beats = ctx.beats.map((b) => b.id);

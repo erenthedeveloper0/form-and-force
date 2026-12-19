@@ -269,3 +269,34 @@ The first three cover most of the set and need no 3D, so they deserve the most c
 - **ATMOS** beyond its second scene was covered by a regional sign-up dialog. **Agrumea** inner pages, **Messenger** and **Bruno Simon** gameplay were not exercised.
 - Sound, hover, drag and real phone performance were not judged. Whether ERA's lead picture is a photograph or a render is not established.
 - FWA was searched only lightly; Godly and Framer Awards not at all.
+
+## (e) What ten runs of one brief had in common
+
+Measured on 2026-12-19, while the concept stage was being built. Ten separate headless sessions (Claude Sonnet 5.5, no browser, an empty history) got the brief "Make me an Awwwards-grade one-page website for a small ceramics studio" and stopped at the accepted proposal. The proposals are in `tests/fixtures/variety/ceramics-0.5.1.json`; `tooling/variety.mjs` counts them.
+
+| Distinct in 30 treatments | 0.5.0 (ten seeds) | These ten runs |
+|---|---|---|
+| Type pairs | 4 | 27 |
+| Motion characters | 6 | 10 |
+| First screens, as declared | 10 | 18 |
+| Palette strategies | 3 | 3 |
+| Ideas, by content | none to count | 8 |
+
+- **Three ideas filled 25 of the 30 treatments**: a pot is thrown by dragging (9 runs), the page shrinks by twelve per cent as clay does (8), a firing log runs the scroll (7 by the script's count, 10 by hand). They came back under whichever question was dealt. Counting the question and the hero, as the first version of the counter did, showed 20 "different" kinds and hid this.
+- **Dealing other questions does not change the answer.** The model brings its favourite to the question.
+- **Asking for the obvious ideas first did not work.** Runs 8 to 10 had to list eight ideas "any good designer would pitch first", which were then refused. They listed hero photographs, beige palettes and parallax, and escalated the same three favourites. Asked what is obvious, a model describes a bad page, not its own first thought.
+- **Every run spent colour the same three ways**, because the radical register allowed only three strategies and three treatments need three. Every run also used the same heavy movement once.
+- **No treatment used a part of the kit.** Nothing asked the model to look.
+
+Runs 1 to 7 finished before any change. Runs 8 to 10 were stopped early, and started again with the list of obvious ideas in place.
+
+What was changed because of this, and is **not yet measured on a model**:
+
+1. The first answers to eight fixed questions, the ones where the favourites turned up, are written before any seed. They and the facts they stand on are spent, and a script compares every kept seed and treatment with them.
+2. The critic writes down the six ideas it would pitch before it reads the treatments. One it expected cannot score above 2 of 5 for surprise.
+3. Each run is dealt four kinds of fact; two of the three treatments stand on one of them.
+4. Every register has three or more colour strategies, and two strategies and two movements rest in each run.
+5. Bespoke motion names the kit part that comes nearest and what it lacks.
+6. The chosen idea is kept in the local history, and a later project cannot repeat it.
+
+The comparison in 1, 2 and 6 is lexical: three telling words in common and a quarter of the shorter sentence, leaving out the subject's own vocabulary. On the recorded treatments it joins about half of the pairs that are the same idea and none of the pairs that are not. It will miss an idea that is reworded completely.

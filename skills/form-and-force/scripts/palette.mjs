@@ -113,12 +113,12 @@ export const STRATEGIES = {
   'paper-and-signal': {
     say: 'An almost colourless ground and ink; one saturated signal colour, used for one job only (the action, the index number, the live state).',
     ground: { L: [0.965, 0.985], C: [0.004, 0.01] }, ink: { L: [0.16, 0.22], C: [0.008, 0.02] }, accent: { L: [0.6, 0.72], C: [0.18, 0.25], shift: [-180, 180] },
-    registers: ['quiet', 'composed', 'expressive'],
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
   },
   'tinted-paper': {
     say: 'The ground itself is the colour: a pale, clearly tinted paper. Ink is a deep shade of a related hue; no separate accent.',
     ground: { L: [0.9, 0.94], C: [0.022, 0.04] }, ink: { L: [0.2, 0.27], C: [0.04, 0.08], shift: [0, 30] }, accent: { L: [0.42, 0.5], C: [0.1, 0.15], shift: [-30, 30] },
-    registers: ['composed', 'expressive'],
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
   },
   'deep-ground': {
     say: 'A dark ground with a hue in it (not neutral grey, not black), light ink and one bright accent.',
@@ -139,7 +139,7 @@ export const STRATEGIES = {
   'ink-on-stone': {
     say: 'A mid-light grey with a hue in it (stone, concrete, fog), near-black ink and a muted accent from the same family. Material, not colour.',
     ground: { L: [0.84, 0.89], C: [0.01, 0.025] }, ink: { L: [0.14, 0.19], C: [0.01, 0.02] }, accent: { L: [0.45, 0.55], C: [0.06, 0.1], shift: [-20, 20] },
-    registers: ['quiet', 'composed', 'expressive'],
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
   },
 };
 

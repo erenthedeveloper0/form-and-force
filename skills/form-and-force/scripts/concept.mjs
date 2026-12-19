@@ -72,31 +72,39 @@ export function checkSubject(subject) {
   return out;
 }
 
-// The ideas every good designer would pitch first. Asked the same brief, one model has the same favourites every time,
-// whichever question it is dealt (seven runs of one brief came back with the same three ideas: research/CONCEPT_RESEARCH.md). So it names them first, and they are spent.
+// The first answers. Asked the same brief, one model has the same favourites every time, whichever question it is dealt, and
+// asked for "obvious ideas" it lists bad pages and keeps the favourites (ten runs of one brief: research/CONCEPT_RESEARCH.md).
+// So it answers the eight questions where favourites turn up, first thing that comes to mind, and those answers are spent.
 export const FACT_KINDS = { mechanism: 'how it works', measures: 'its real numbers', artefacts: 'the things people here handle', vernacular: 'the words of the trade', material: 'what it is made of, and how that behaves', ritual: 'what people do around it', shape: 'how its content hangs together', equity: 'what it already owns: name, mark, place, history', tension: 'two true things that pull against each other', unsaid: 'what the category avoids showing' };
-export function checkObvious(doc, ctx) {
-  const out = [], fail = (text) => out.push({ where: 'obvious', level: 'fail', text });
+const ORDINARY = new Set([...stems('page website site screen visitor studio brand whole every first last scroll scrolls scrolling section opens opening')]);
+const numbered = (t) => String(t || '').toLowerCase().replace(/\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g, (w) => ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].indexOf(w) + 2).replace(/per ?cent\b|%/g, ' pct0 ');
+// The subject's own vocabulary says nothing about an idea: words that are in three or more of its facts.
+export const vocabulary = (facts) => { const n = {}; for (const f of facts || []) for (const s of stems(numbered(f.text))) n[s] = (n[s] || 0) + 1; return new Set(Object.keys(n).filter((s) => n[s] >= 3)); };
+// The same idea in other words: three or more telling words in common, a quarter of the shorter one. On 30 recorded treatments this
+// joins 55% of the pairs that are one idea and none of 287 that are not (tooling/variety.mjs).
+export function sameIdea(a, b, own = new Set()) {
+  const of = (t) => [...stems(numbered(t))].filter((s) => !own.has(s) && !ORDINARY.has(s)), A = of(a), B = new Set(of(b)), shared = A.filter((s) => B.has(s)).length;
+  return shared >= 3 && shared / Math.min(A.length, B.size) >= 0.25;
+}
+const FURNITURE = /\b(?:hero|full-bleed) (?:image|photo\w*|video|film)|\b(?:palette|serif|sans|masonry|grid of|parallax|newsletter|call to action|testimonials?|feature cards?|(?:photo|product) grid)\b/i;
+export const firstAnswers = (doc) => (Array.isArray(doc && doc.first) ? doc.first : []).filter((o) => o && filled(o.idea));
+export function checkFirst(doc, ctx) {
+  const out = [], fail = (text) => out.push({ where: 'first', level: 'fail', text });
   if (!(ctx.look || []).length) return out;
-  const list = (Array.isArray(doc && doc.obvious) ? doc.obvious : []).filter((o) => o && said(o.idea, 5) && !/^</.test(o.idea)), R = CONCEPT.spread;
-  if (list.length < R.obvious) fail(`${list.length} obvious idea(s); before any seed, write the ${R.obvious} ideas that good designers would pitch first for this brief, your own favourites included, each with the fact it stands on. They are spent: no treatment may be one of them.`);
-  else {
-    const known = new Set(((ctx.subject && ctx.subject.facts) || []).map((f) => f.id)), used = new Set(list.map((o) => o.fact).filter((f) => known.has(f)));
-    if (used.size < R.obviousFacts) fail(`the obvious ideas stand on ${used.size} fact(s) of direction.json; name the fact behind each ("fact": "F3"), ${R.obviousFacts} or more in all`);
-  }
+  const list = firstAnswers(doc), R = CONCEPT.spread, open = R.first.filter((id) => !list.some((o) => o.from === id && said(o.idea, 6)));
+  if (open.length) fail(`no first answer to ${open.join(', ')}. Before any seed, answer these questions with the first idea that comes to mind, as one sentence, each with the fact it stands on. They are spent: no treatment may be one of them`);
+  for (const o of list) if (FURNITURE.test(o.idea)) fail(`the first answer to ${o.from} is page furniture ("${String(o.idea).slice(0, 60)}"), not an idea. Write what you would be glad to build: what the visitor sees happen, and to what`);
+  const known = new Set(((ctx.subject && ctx.subject.facts) || []).map((f) => f.id)), used = new Set(list.map((o) => o.fact).filter((f) => known.has(f)));
+  if (!open.length && used.size < R.firstFacts) fail(`the first answers stand on ${used.size} fact(s) of direction.json; name the fact behind each ("fact": "F3"), ${R.firstFacts} or more in all`);
   return out;
 }
-const spentBy = (t, obvious) => {
-  const mine = stems(`${t.title} ${t.idea}`);
-  for (const o of obvious) { const s = [...stems(o.idea)]; if (s.length >= 4 && s.filter((w) => mine.has(w)).length / s.length >= 0.6) return o; }
-  return null;
-};
 
 export function checkSeeds(doc, ctx) {
   const out = [];
   const fail = (where, text) => out.push({ where, level: 'fail', text });
   const warn = (where, text) => out.push({ where, level: 'warn', text });
-  out.push(...checkObvious(doc, ctx));
+  out.push(...checkFirst(doc, ctx));
+  const own = vocabulary(ctx.subject && ctx.subject.facts), first = (ctx.look || []).length ? firstAnswers(doc) : [];
   const seeds = Array.isArray(doc && doc.seeds) ? doc.seeds : [];
   const R = CONCEPT.spread;
   if (seeds.length < R.seeds) fail('seeds', `${seeds.length} seed(s); write ${R.seeds} or more, one line each, before liking any of them`);
@@ -125,6 +133,8 @@ export function checkSeeds(doc, ctx) {
     if (!['keep', 'kill', 'push'].includes(s.verdict)) fail(at, 'verdict is keep, kill or push');
     else if (s.verdict === 'keep' && failed.length) fail(at, `is kept although it fails the ${failed.map((k) => CONCEPT.tests[k].name).join(' and the ')}: kill it, or push it further and write the new version`);
     else if (s.verdict === 'push' && !said(s.pushed, 8)) fail(at, 'was pushed further but "pushed" does not say what it became');
+    const again = s.verdict === 'keep' && first.find((o) => sameIdea(s.idea, o.idea, own));
+    if (again) fail(at, `is your first answer to ${again.from} in other words ("${String(again.idea).slice(0, 70)}"). It is spent: kill it, or push it until it is another idea`);
     const worn = clicheIn(`${s.idea || ''} ${s.verdict === 'push' ? '' : s.pushed || ''}`);
     if (worn.length && s.verdict !== 'kill' && !(s.cliche && worn.some((c) => c.id === s.cliche.id) && said(s.cliche.earned, 8))) {
       fail(at, `uses an exhausted move (${worn.map((c) => c.name).join(', ')}). ${worn[0].earnedIf} If that is true here, say so in cliche: { id: "${worn[0].id}", earned: "…" }; otherwise kill it.`);
@@ -157,6 +167,7 @@ export function checkTreatments(doc, ctx) {
   const facts = new Map(((ctx.subject && ctx.subject.facts) || []).map((f) => [f.id, f]));
   const index = loadIndex();
   const rules = rulesFor(ctx.constraints);
+  const own = vocabulary(ctx.subject && ctx.subject.facts), first = (ctx.look || []).length ? firstAnswers(doc) : [];
   if (list.length !== CONCEPT.treatments) add('treatments', 'fail', `${list.length} treatment(s); escalate exactly ${CONCEPT.treatments}, the strongest survivors`);
   const ids = new Set(), moves = new Map();
   for (const t of list) {
@@ -179,11 +190,10 @@ export function checkTreatments(doc, ctx) {
       if (fact.status === 'unknown') fail(`rests on ${t.fact}, which is marked unknown`);
       if (!meets(`${t.idea} ${t.rule} ${t.title}`, `${fact.text} ${ctx.brandName || ''}`)) fail(`is not visibly built on its fact: nothing in the idea or the rule mentions "${String(fact.text).slice(0, 80)}". Either cite the fact it really came from, or the idea is loose enough for any brand.`);
     }
-    if ((ctx.look || []).length) {
-      const obvious = Array.isArray(doc.obvious) ? doc.obvious : [], same = spentBy(t, obvious), onFact = obvious.find((o) => o && o.fact === t.fact);
-      if (same) fail(`is one of your own obvious ideas in other words ("${String(same.idea).slice(0, 80)}"). It is spent: escalate another survivor`);
-      else if (onFact) fail(`stands on ${t.fact}, the fact behind an obvious idea ("${String(onFact.idea).slice(0, 80)}"). That fact is spent: build on one nobody reaches for first, and write more facts if you have none`);
-    }
+    const text = `${t.title}. ${t.idea}`, same = first.find((o) => sameIdea(text, o.idea, own)), onFact = first.find((o) => o.fact && o.fact === t.fact), made = (ctx.recentIdeas || []).find((x) => sameIdea(text, x, own));
+    if (same) fail(`is your first answer to ${same.from} in other words ("${String(same.idea).slice(0, 80)}"). It is spent: escalate another survivor`);
+    else if (onFact) fail(`stands on ${t.fact}, the fact behind your first answer to ${onFact.from} ("${String(onFact.idea).slice(0, 80)}"). That fact is spent: build on one nobody reaches for first, and write more facts if you have none`);
+    if (made) fail(`is the idea of one of your recent projects ("${String(made).slice(0, 80)}"): a second client does not get the first one's idea`);
     if (!said(t.rule, 6)) fail('no rule: what would someone see in any screenshot of this site, because of the fact?');
     if (!filled(t.position)) fail('no position: one sentence a competitor would not say');
     if (!t.hero || !HEROES.includes(t.hero.kind)) fail(`hero.kind is one of ${HEROES.join(', ')}`);
@@ -245,7 +255,7 @@ export function usesGpu(t, index = loadIndex()) {
 }
 
 // Every beat is built by something, and nothing is there without a beat.
-function checkExecution(t, { index, rules, at, register, constraints }) {
+function checkExecution(t, { index, rules, at, register, constraints, look }) {
   const out = [];
   const fail = (text) => out.push({ where: at, level: 'fail', text }), warn = (text) => out.push({ where: at, level: 'warn', text });
   const map = Array.isArray(t.execution) ? t.execution : [];
@@ -262,6 +272,10 @@ function checkExecution(t, { index, rules, at, register, constraints }) {
     const parts = Array.isArray(x.parts) ? x.parts : [];
     if (x.with === 'kit' && parts.length !== 1) fail(`${n}: "kit" is one part used directly; more than one is "composed"`);
     if (x.with === 'composed' && !parts.length) fail(`${n}: "composed" names the kit parts it composes`);
+    if (x.with === 'bespoke' && x.moves && (look || []).length) {      // writing it yourself is a decision, not a way round reading the kit
+      const near = x.nearest || {};
+      if (!partOf(index, near.part) || !said(near.lacks, 5)) fail(`${n}: bespoke motion names the kit part that comes nearest and what it lacks for this beat: nearest: { part: "<id>", lacks: "…" } (node kit.mjs list)`);
+    }
     if (x.with === 'bespoke' && parts.length) fail(`${n}: bespoke code names no kit part; if it wraps one, it is "composed"`);
     if (!said(x.job, 5)) fail(`${n}: ${parts.length ? `${parts.join(', ')} has no job` : 'no job'}: say what it does for this beat. A part with no job is decoration.`);
     for (const id of parts) {
@@ -307,7 +321,7 @@ function checkExecution(t, { index, rules, at, register, constraints }) {
 // ---- the critic --------------------------------------------------------------------
 // One cold reading of the three treatments: marks of 1 to 5 on six questions, weighted to 100.
 export const JUDGES = ['fresh-context', 'user', 'self-cold'];
-export function checkCritic(critic, treatments, { scope = 'L', register = 'expressive' } = {}) {
+export function checkCritic(critic, treatments, { scope = 'L', register = 'expressive', look = [], facts = [] } = {}) {
   const out = [];
   const fail = (text) => out.push({ where: 'critic', level: 'fail', text }), warn = (text) => out.push({ where: 'critic', level: 'warn', text });
   if (!critic || typeof critic !== 'object') { fail('no critic\'s record (.ff/critic.json): node concept_check.mjs critic-brief prints what one fresh context reads and how it answers'); return { issues: out, ranking: [] }; }
@@ -316,7 +330,8 @@ export function checkCritic(critic, treatments, { scope = 'L', register = 'expre
   else if (judge.who === 'self-cold') (scope === 'XL' ? fail : warn)(scope === 'XL' ? 'XL work needs a critic who did not write the treatments: a fresh context or the user' : 'the author marked its own treatments: the ranking is weak evidence, so let the board decide');
   if ((judge.saw || []).some((x) => /seed|kill|rationale/i.test(x))) fail('the critic read the seeds or the rationale; it reads the brief, the subject model and the treatments only');
   const dims = CONCEPT.critic.dimensions;
-  const ranking = [];
+  const ranking = [], own = vocabulary(facts), expected = (Array.isArray(critic.expected) ? critic.expected : []).filter((x) => said(x, 6));
+  if (look.length && expected.length < 5) fail(`expected holds ${expected.length} idea(s): before reading the treatments the critic writes down the six it would pitch itself`);
   for (const t of treatments) {
     const marks = (critic.scores || {})[t.id];
     if (!marks) { fail(`no marks for ${t.id}`); continue; }
@@ -329,6 +344,8 @@ export function checkCritic(critic, treatments, { scope = 'L', register = 'expre
       const min = register === 'quiet' && d.id === 'surprise' ? 2 : d.min;
       if (m.mark < min) low.push(`${d.id} ${m.mark}/5 (needs ${min})`);
     }
+    const foreseen = expected.find((x) => sameIdea(`${t.title}. ${t.idea}`, x, own));
+    if (look.length && foreseen && marks.surprise && marks.surprise.mark > 2) fail(`${t.id} surprise: ${marks.surprise.mark}/5, but the critic expected it ("${foreseen.slice(0, 70)}"): 2 at most`);
     total = Math.round(total);
     if (ok) ranking.push({ id: t.id, total, passes: total >= CONCEPT.critic.bar && !low.length, low, specificity: marks.specificity.mark, surprise: marks.surprise.mark });
   }
@@ -338,14 +355,14 @@ export function checkCritic(critic, treatments, { scope = 'L', register = 'expre
 }
 
 // What the critic reads: the brief, the subject and the three treatments. Never the seeds, the kills or who preferred what.
-export function criticBrief({ brief, subject, treatments, register, obvious = [] }) {
+export function criticBrief({ brief, subject, treatments, register }) {
   const L = ['# Critic\'s brief', '', 'You are reading three treatments for one website. You did not write them. Read only this page; do not open the project\'s other files.', '',
     `**The brief:** ${brief}`, `**Register:** ${register}`, '', '## The subject', ''];
   const b = (subject && subject.brand) || {};
   if (b.name) L.push(`- name: ${b.name.text || ''} (literally: ${b.name.literal || '?'}; suggests: ${b.name.figurative || '?'})`);
   for (const k of ['mark', 'product', 'people', 'place', 'process', 'promise', 'audienceWorld']) if (filled(b[k])) L.push(`- ${k}: ${b[k]}`);
   for (const f of (subject && subject.facts) || []) L.push(`- ${f.id} (${f.status}): ${f.text}`);
-  if (obvious.length) L.push('', '## What anyone would pitch', '', 'The author wrote these down first as the obvious good ideas for this brief. A treatment that is one of them in other clothes gets 1 for surprise.', '', ...obvious.map((o) => `- ${o.idea}`));
+  L.push('', '## Stop here first', '', 'Before you read the treatments, write down the six ideas you would pitch for this brief and this subject, one sentence each: what the visitor sees happen, and to what. They go into `expected` as you wrote them, and you do not change them afterwards. A treatment you expected is not a surprise: it gets 1 or 2 for it.');
   for (const t of treatments) {
     L.push('', `## ${t.id}: ${t.title || ''}`, '', t.idea || '', '', `From ${t.fact}. In any screenshot: ${t.rule}`, `Hero: ${t.hero && t.hero.kind}. ${(t.hero && t.hero.why) || ''}`, '', 'Opening:');
     for (const x of t.opening || []) L.push(`- ${x.at}: ${x.beat}`);
@@ -356,7 +373,7 @@ export function criticBrief({ brief, subject, treatments, register, obvious = []
   }
   L.push('', '## Mark each treatment, 1 to 5', '', '1 is a page any agent makes, 3 is a good studio\'s competent day, 5 is the site people send each other. Give marks that separate the three. If you would not stop for any of them, say so in the marks.', '');
   for (const d of CONCEPT.critic.dimensions) L.push(`- **${d.id}**: ${d.ask}`);
-  L.push('', 'Write `.ff/critic.json` exactly in this form, with a reason of one sentence for each mark:', '', '```json', JSON.stringify({ judge: { who: 'fresh-context', saw: ['brief', 'subject', 'treatments'] }, scores: Object.fromEntries(treatments.slice(0, 1).map((t) => [t.id, Object.fromEntries(CONCEPT.critic.dimensions.map((d) => [d.id, { mark: 0, why: '' }]))])), note: 'the one thing that would make the best of them better' }, null, 1), '```', '');
+  L.push('', 'Write `.ff/critic.json` exactly in this form, with a reason of one sentence for each mark:', '', '```json', JSON.stringify({ judge: { who: 'fresh-context', saw: ['brief', 'subject', 'treatments'] }, expected: ['', '', '', '', '', ''], scores: Object.fromEntries(treatments.slice(0, 1).map((t) => [t.id, Object.fromEntries(CONCEPT.critic.dimensions.map((d) => [d.id, { mark: 0, why: '' }]))])), note: 'the one thing that would make the best of them better' }, null, 1), '```', '');
   return L.join('\n');
 }
 
@@ -364,7 +381,7 @@ export function criticBrief({ brief, subject, treatments, register, obvious = []
 export const TEMPLATE = {
   version: 1,
   round: 1,
-  obvious: [{ idea: '<a good idea that other strong designers would pitch first for this brief>', fact: 'F1' }],
+  first: CONCEPT.spread.first.map((from) => ({ from, idea: '<the first idea that comes to mind: what the visitor sees happen, and to what>', fact: 'F1' })),
   seeds: [{ id: 'S1', from: '<move or lens id>', hero: HEROES.join('|'), entrance: false, uses3d: false, idea: '<one sentence: what the visitor sees happen, and to what>',
     tests: { swap: { rival: '<a named competitor>', survives: true, why: '<what breaks when their name is on it>' }, twin: { survives: true, why: '<how it differs from the twin>' }, agents: { survives: true, why: '<why three other agents would not reach it from the brief>' } },
     cliche: null, verdict: 'keep|kill|push', pushed: null }],
@@ -376,6 +393,6 @@ export const TEMPLATE = {
     copy: [{ line: '', sample: true }],
     opens: { hero: Object.keys(HERO_KINDS).filter((k) => k !== 'unknown').join('|'), lead: LEAD_MEDIA.join('|'), alignment: 'centred|single-axis|multi-axis' },
     reads: ['<first>', '<second>', '<third>'], thumbnail: '', firstOrder: '<the obvious version you climbed past>', forbids: [''], keeps: [''],
-    execution: [{ beats: ['O1'], with: 'kit|composed|bespoke', parts: [], opts: {}, job: '<what it does for this beat>', tech: ['css'], moves: true, contract: Object.fromEntries(CONTRACT.map((k) => [k, ''])) }],
+    execution: [{ beats: ['O1'], with: 'kit|composed|bespoke', parts: [], opts: {}, job: '<what it does for this beat>', tech: ['css'], moves: true, nearest: { part: '<bespoke motion: the kit part that comes nearest>', lacks: '<what it cannot do for this beat>' }, contract: Object.fromEntries(CONTRACT.map((k) => [k, ''])) }],
     cost: { kb: 0, tier: 1, fallback: '' } }],
 };
