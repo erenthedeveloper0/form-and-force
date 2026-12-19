@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Placeholder: the whole place, 8:5</title>
+<!-- SPDX-License-Identifier: MIT. A drawn study of light and mass that holds a picture's place. Replace it with the picture. -->
+<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#b9c6c1"/><stop offset="0.55" stop-color="#dfe3da"/><stop offset="1" stop-color="#f3efe2"/></linearGradient><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="780" x2="0" y2="1000"><stop offset="0" stop-color="#7d8a85"/><stop offset="1" stop-color="#2a3534"/></linearGradient><linearGradient id="p0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="170" y2="260"><stop offset="0" stop-color="#0f2327"/><stop offset="1" stop-color="#28484c"/></linearGradient><linearGradient id="p1" gradientUnits="userSpaceOnUse" x1="170" y1="0" x2="380" y2="260"><stop offset="0" stop-color="#8fb0a8"/><stop offset="1" stop-color="#4d7672"/></linearGradient><linearGradient id="p2" gradientUnits="userSpaceOnUse" x1="380" y1="0" x2="600" y2="260"><stop offset="0" stop-color="#132a2e"/><stop offset="1" stop-color="#31575a"/></linearGradient><linearGradient id="p3" gradientUnits="userSpaceOnUse" x1="600" y1="0" x2="1020" y2="260"><stop offset="0" stop-color="#f1ecda"/><stop offset="1" stop-color="#b9b79f"/></linearGradient><linearGradient id="p4" gradientUnits="userSpaceOnUse" x1="1020" y1="0" x2="1190" y2="260"><stop offset="0" stop-color="#20383a"/><stop offset="1" stop-color="#46696a"/></linearGradient><linearGradient id="p5" gradientUnits="userSpaceOnUse" x1="1190" y1="0" x2="1370" y2="260"><stop offset="0" stop-color="#e0c796"/><stop offset="1" stop-color="#a1763f"/></linearGradient><linearGradient id="p6" gradientUnits="userSpaceOnUse" x1="1370" y1="0" x2="1600" y2="260"><stop offset="0" stop-color="#241d17"/><stop offset="1" stop-color="#6b4a2a"/></linearGradient></defs>
+<path d="M0 0H1600V1000H0Z" fill="url(#w)"/>
+<path d="M0 800H1600V1000H0Z" fill="url(#f)"/>
+<path d="M0 830L170 930L240 1050L70 950Z" fill="#0b1413" fill-opacity=".42"/>
+<path d="M170 930L380 790L450 910L240 1050Z" fill="#0b1413" fill-opacity=".42"/>
+<path d="M380 790L600 890L670 1010L450 910Z" fill="#0b1413" fill-opacity=".42"/>
+<path d="M600 890L1020 800L1090 920L670 1010Z" fill="#0b1413" fill-opacity=".42"/>
+<path d="M1020 800L1190 915L1260 1035L1090 920Z" fill="#0b1413" fill-opacity=".42"/>
+<path d="M1190 915L1370 790L1440 910L1260 1035Z" fill="#0b1413" fill-opacity=".42"/>
+<path d="M1370 790L1600 900L1670 1020L1440 910Z" fill="#0b1413" fill-opacity=".42"/>
+<path d="M0 150L170 70L170 930L0 830Z" fill="url(#p0)"/>
+<path d="M0 206.7L170 141.7M0 263.3L170 213.3M0 320L170 285M0 376.7L170 356.7M0 433.3L170 428.3M0 490L170 500M0 546.7L170 571.7M0 603.3L170 643.3M0 660L170 715M0 716.7L170 786.7M0 773.3L170 858.3" fill="none" stroke="#e9e4cf" stroke-opacity=".16" stroke-width="2"/>
+<path d="M170 70L380 215L380 790L170 930Z" fill="url(#p1)"/>
+<path d="M380 215L600 100L600 890L380 790Z" fill="url(#p2)"/>
+<path d="M380 262.9L600 165.8M380 310.8L600 231.7M380 358.8L600 297.5M380 406.7L600 363.3M380 454.6L600 429.2M380 502.5L600 495M380 550.4L600 560.8M380 598.3L600 626.7M380 646.2L600 692.5M380 694.2L600 758.3M380 742.1L600 824.2" fill="none" stroke="#e9e4cf" stroke-opacity=".16" stroke-width="2"/>
+<path d="M600 100L1020 190L1020 800L600 890Z" fill="url(#p3)"/>
+<path d="M1020 190L1190 60L1190 915L1020 800Z" fill="url(#p4)"/>
+<path d="M1020 240.8L1190 131.2M1020 291.7L1190 202.5M1020 342.5L1190 273.8M1020 393.3L1190 345M1020 444.2L1190 416.2M1020 495L1190 487.5M1020 545.8L1190 558.8M1020 596.7L1190 630M1020 647.5L1190 701.2M1020 698.3L1190 772.5M1020 749.2L1190 843.8" fill="none" stroke="#e9e4cf" stroke-opacity=".16" stroke-width="2"/>
+<path d="M1190 60L1370 205L1370 790L1190 915Z" fill="url(#p5)"/>
+<path d="M1370 205L1600 110L1600 900L1370 790Z" fill="url(#p6)"/>
+<path d="M1370 253.8L1600 175.8M1370 302.5L1600 241.7M1370 351.2L1600 307.5M1370 400L1600 373.3M1370 448.8L1600 439.2M1370 497.5L1600 505M1370 546.2L1600 570.8M1370 595L1600 636.7M1370 643.8L1600 702.5M1370 692.5L1600 768.3M1370 741.2L1600 834.2" fill="none" stroke="#e9e4cf" stroke-opacity=".16" stroke-width="2"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#1a2625"><text x="640" y="430" font-size="27" letter-spacing="3">PLACEHOLDER</text><text x="640" y="479.9" font-size="43">Your picture here:</text><text x="640" y="530.6" font-size="43">the whole</text><text x="640" y="581.4" font-size="43">place, 8:5</text></g>
+</svg>

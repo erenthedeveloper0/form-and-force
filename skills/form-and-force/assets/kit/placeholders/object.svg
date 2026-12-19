@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067" viewBox="0 0 1600 1067">
+<title>Placeholder: the object, square on, 3:2</title>
+<!-- SPDX-License-Identifier: MIT. A drawn study of light and mass that holds a picture's place. Replace it with the picture. -->
+<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1067"><stop offset="0" stop-color="#d2d7d6"/><stop offset="0.82" stop-color="#eef0ec"/><stop offset="0.83" stop-color="#c5cbc8"/><stop offset="1" stop-color="#e2e5e0"/></linearGradient><linearGradient id="o" gradientUnits="userSpaceOnUse" x1="300" y1="190" x2="800" y2="880"><stop offset="0" stop-color="#5d8073"/><stop offset="0.4" stop-color="#28493f"/><stop offset="1" stop-color="#0c1d19"/></linearGradient><linearGradient id="q" gradientUnits="userSpaceOnUse" x1="800" y1="190" x2="1300" y2="880"><stop offset="0" stop-color="#fbf6e8"/><stop offset="0.55" stop-color="#e0d9c4"/><stop offset="1" stop-color="#9c967f"/></linearGradient><radialGradient id="h" gradientUnits="userSpaceOnUse" cx="1050" cy="385" r="170" fx="1005" fy="335"><stop offset="0" stop-color="#3a2410"/><stop offset="0.55" stop-color="#8a5a26"/><stop offset="1" stop-color="#dcae63"/></radialGradient><radialGradient id="k" gradientUnits="userSpaceOnUse" cx="800" cy="890" r="620"><stop offset="0" stop-color="#0c1413" stop-opacity="0.6"/><stop offset="1" stop-color="#0c1413" stop-opacity="0"/></radialGradient><linearGradient id="e" gradientUnits="userSpaceOnUse" x1="300" y1="0" x2="1300" y2="0"><stop offset="0" stop-color="#0c1d19"/><stop offset="0.5" stop-color="#17312a"/><stop offset="0.5" stop-color="#8a846e"/><stop offset="1" stop-color="#5d5948"/></linearGradient></defs>
+<path d="M0 0H1600V1067H0Z" fill="url(#w)"/>
+<ellipse cx="800" cy="890" rx="640" ry="46" fill="url(#k)"/>
+<path d="M300 880V540A350 350 0 0 1 650 190H800V880Z" fill="url(#o)"/>
+<path d="M800 190H1300V880H800Z" fill="url(#q)"/>
+<path d="M300 850H1300V880H300Z" fill="url(#e)"/>
+<path d="M360 850V540A290 290 0 0 1 650 250H800M420 850V540A230 230 0 0 1 650 310H800M480 850V540A170 170 0 0 1 650 370H800M540 850V540A110 110 0 0 1 650 430H800M600 850V540A50 50 0 0 1 650 490H800" fill="none" stroke="#b9d0c2" stroke-opacity=".28" stroke-width="3"/>
+<path d="M300 560V540A350 350 0 0 1 650 190H1300" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="5"/>
+<circle cx="1050" cy="385" r="150" fill="url(#h)"/><circle cx="1050" cy="385" r="150" fill="none" stroke="#fffaf0" stroke-width="5"/>
+<path d="M800 190V880" fill="none" stroke="#071310" stroke-width="7"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#1c241f" text-anchor="middle"><text x="1050" y="640" font-size="26" letter-spacing="2.9">PLACEHOLDER</text><text x="1050" y="688.7" font-size="42">Your picture here:</text><text x="1050" y="738.3" font-size="42">the object,</text><text x="1050" y="787.8" font-size="42">square on, 3:2</text></g>
+</svg>

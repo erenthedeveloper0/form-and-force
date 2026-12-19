@@ -1910,7 +1910,9 @@
    ],
    "source": "assets/kit/moments/page-transition.js",
    "checkedIn": [
-    "assets/kit/gallery.html"
+    "assets/kit/gallery.html",
+    "assets/kit/experiences/aperture-chronicle.html",
+    "assets/kit/experiences/studio-index.html"
    ]
   },
   {
