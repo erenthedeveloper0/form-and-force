@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-18
 
 Execution. 0.4.0 had a sound method and still produced the same page as no skill at all: measured on real sessions, the skill was loaded for none of twelve ordinary requests, and when it was loaded its deal was run and then ignored, so the typeface, palette, layout and motion were chosen by the model while it wrote CSS (Instrument Serif, cream and terracotta, no images, no motion, in two different setups). This version makes the method execute: it is loaded by a hook before the first file, starts from one command that turns the brief into frames concrete enough to build, retrieves for each frame a few references that fit it (F.O.R.C.E.) including a layout its sketch starts from, builds from a tested kit of GSAP and WebGL parts, finds real or honestly generated pictures, and keeps the session open until the evidence says it is finished. The diagnosis, the measurements and what Taste does differently are in the [execution study](research/EXECUTION_STUDY.md). The method changes, so this is a minor version. One page was taken through every tool during development, to test the tools; no comparison and no paid model evaluation has been run on it.
 
