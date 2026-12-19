@@ -19,7 +19,7 @@
   {"id": "one-changed-law", "name": "One changed law", "input": "promise", "ask": "Take a law everyone lives under (weight, time, distance, light, noise, waiting). This business changes it. Build a first screen where that one law is different and all the others hold.", "answer": "The law, the visible consequence, and what it lets the visitor do.", "trap": "A floating, glowing nowhere. One law changes; the rest must stay exact or the change cannot be seen."},
   {"id": "what-it-leaves", "name": "What it leaves behind", "input": "promise, audienceWorld", "ask": "Do not show the product. Show a room, a street or a person an hour, a day or ten years after it did its work. What is different, and how would someone notice?", "answer": "The changed thing, and the one detail that proves who changed it.", "trap": "Happy people using nothing in particular."}
  ],
- "spread": {"seeds": 12, "brand": 2, "product": 2, "imageOrWorld": 2, "no3d": 2, "entrance": 1, "dealtMoves": 5, "dealtLenses": 3, "fromDealt": 2},
+ "spread": {"seeds": 12, "brand": 2, "product": 2, "imageOrWorld": 2, "no3d": 2, "entrance": 1, "dealtMoves": 5, "dealtLenses": 3, "fromDealt": 2, "obvious": 8, "obviousFacts": 4, "lookAt": 4, "fromLook": 2},
  "treatments": 3,
  "tests": {"swap": {"name": "swap test", "ask": "Put a named competitor's name on the idea. If it still works, it was never this brand's."}, "twin": {"name": "twin test", "ask": "Set it beside the page any agent makes for this brief (request.json, twin). If it is that page with an effect added, it fails."}, "agents": {"name": "three-agents test", "ask": "Give the same brief to three other agents. If one of them would arrive at this, it is the obvious answer."}},
  "cliches": [

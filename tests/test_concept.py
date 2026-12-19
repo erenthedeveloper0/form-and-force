@@ -113,6 +113,32 @@ class Concepts(Job):
         self.broken(r"seed S1: is kept although it fails the swap test", swap)
         self.broken(r"treatment T1: is a swappable concept: S1 still works with .+'s name on it", swap)
 
+    OBVIOUS = [("The visitor throws a pot on a wheel by dragging the clay upwards", "F8"), ("A firing log of hours and degrees runs down the page as you scroll", "F1"), ("The kiln door opens on the finished shelf at the end of the opening", "F3"),
+               ("Glaze is poured over the headline and runs down the letters", "F3"), ("Forty pieces of one firing stand on one long shelf you push sideways", "F15"), ("The wordmark is stamped into wet clay like a foot mark", "F9"),
+               ("One cup is followed from a lump of clay to a breakfast table", "F8"), ("The cracked pieces are shown first and the good ones after", "F11")]
+
+    def test_what_comes_to_mind_first_is_spent(self):
+        """Seven runs of one brief came back with the same three ideas, each under another dealt question."""
+        def spent(ideas, look=("mechanism", "shape", "unsaid", "equity")):
+            self.answered(request=lambda d: d.update(look=list(look)), concepts=lambda d: d.update(obvious=[{"idea": i, "fact": f} for i, f in ideas]))
+            got = self.concept()
+            return " | ".join(f"{i['where']}: {i['text']}" for i in got["issues"] if i["level"] == "fail")
+        self.assertEqual(spent(self.OBVIOUS), "")
+        self.assertRegex(spent(self.OBVIOUS[:5]), r"obvious: 5 obvious idea\(s\); before any seed, write the 8")
+        self.assertRegex(spent([(i, "F1") for i, _ in self.OBVIOUS]), r"stand on 1 fact\(s\)")
+        self.assertRegex(spent([("A ruler along the edge measures every pot before and after", "F4"), *self.OBVIOUS[1:]]), r"treatment T2: stands on F4, the fact behind an obvious idea")
+        title = load(FIXTURE / "concepts.json")["treatments"][0]["idea"]
+        self.assertRegex(spent([(title, "F1"), *self.OBVIOUS[1:]]), r"treatment T1: is one of your own obvious ideas in other words")
+        self.assertRegex(spent(self.OBVIOUS, look=("vernacular", "unsaid", "equity", "ritual")), r"0 of the three stand on a fact of the kinds this run looks at")
+
+    def test_the_facts_to_look_at_change_from_run_to_run(self):
+        looks = []
+        for seed in "abcdefgh":
+            self.assertEqual(self.start("Make me a website for a ceramics studio.", "--seed", seed, "--force", "--json").returncode, 0)
+            looks.append(tuple(sorted(load(self.ff / "request.json")["look"])))
+        self.assertTrue(all(len(x) == 4 for x in looks))
+        self.assertGreaterEqual(len(set(looks)), 6)
+
     def test_the_spread_is_held(self):
         def no_brand(doc):
             for s in doc["seeds"]:
@@ -248,6 +274,18 @@ class Propose(Job):
         self.assertEqual(again.returncode, 1)
         self.assertIn("not ready to check", again.stderr)
         self.assertEqual(load(self.ff / "request.json")["tries"], {}, "an untouched template is not a try")
+
+    def test_a_field_of_yellow_is_yellow_and_not_mud(self):
+        script = "import(process.argv[1] + '/palette.mjs').then((m) => console.log(JSON.stringify([86, 92, 112, 30, 250].map((hue) => { const p = m.makePalette({ strategy: 'colour-field', hue, seed: 's' }), c = m.hexToOklch(p.tokens.ground); return [c.L, c.C, m.contrast(p.tokens.ink, p.tokens.ground)]; }))))"
+        out = run([NODE, "-e", script, str(SCRIPTS)])
+        self.assertEqual(out.returncode, 0, out.stderr)
+        rows = json.loads(out.stdout)
+        for L, C, read in rows[:3]:
+            self.assertGreater(L, 0.82)
+            self.assertGreater(C, 0.14)
+            self.assertGreaterEqual(read, 7)
+        for L, _, _ in rows[3:]:
+            self.assertLess(L, 0.84, "the other hues keep their depth")
 
     def test_every_answer_has_a_schema_that_its_template_and_a_real_answer_fit(self):
         script = """

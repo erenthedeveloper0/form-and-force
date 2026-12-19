@@ -41,7 +41,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify } from './activate.mjs';
 import { HERO_KINDS, SECTION_KINDS } from './design_facts.mjs';
-import { BUDGET, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, partsOf, promptOf } from './concept.mjs';
+import { BUDGET, FACT_KINDS, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, partsOf, promptOf } from './concept.mjs';
 import { filterPool, fingerprint, loadIndex, query, recordRetrieval, registerFor, rememberChoice, scoreEntry, siteFor, withFrame } from './force.mjs';
 import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, today } from './history.mjs';
 import { ACTIONS, derive, toCss } from './motion_tokens.mjs';
@@ -430,10 +430,11 @@ function printRequest(req) {
   L.push(`\nThe twin to beat (what any agent makes for this):\n  ${req.twin.lines.join('\n  ')}`);
   L.push('\nQuestions this run has to answer, one seed each (dealt; the rest of the twelve are yours):');
   for (const p of req.prompts.filter((x) => x.must)) L.push(`  ${p.id.padEnd(20)} ${p.ask}`);
+  L.push(`\nFacts this run looks at first (two of the three treatments stand on one of these kinds):\n  ${req.look.map((k) => `${k}: ${FACT_KINDS[k]}`).join('\n  ')}`);
   if (req.recent.faces.length || req.recent.moves.length) L.push(`\nTaken by your recent projects: ${[req.recent.moves.length ? `ideas ${req.recent.moves.join(', ')}` : '', req.recent.faces.length ? `faces ${req.recent.faces.join(', ')}` : '', req.recent.hues.length ? `hues ${req.recent.hues.join(', ')}` : '', req.recent.characters.length ? `motion ${req.recent.characters.join(', ')}` : ''].filter(Boolean).join(' · ')}`);
   L.push('\nNext (references/concept.md):');
   L.push('  1. .ff/direction.json  read the subject: fifteen facts, and the brand material');
-  L.push('  2. .ff/concepts.json   twelve seeds, each tested and kept, pushed or killed. Then node concept_check.mjs --stage seeds');
+  L.push('  2. .ff/concepts.json   first the eight ideas any good designer would pitch (obvious): they and their facts are spent. Then twelve seeds, each tested and kept, pushed or killed. Then node concept_check.mjs --stage seeds');
   L.push('  3. .ff/concepts.json   the three strongest as treatments, beat by beat. Then node concept_check.mjs --stage treatments');
   L.push('  4. .ff/critic.json     node concept_check.mjs critic-brief, for one fresh context that marks them cold');
   L.push('  5. .ff/proposal.json   your reading of the brief, and type, palette, motion and imagery for each treatment (faces and rules in .ff/request.json)');
@@ -463,7 +464,7 @@ function checkProposal() {
   const reg = REGISTERS.includes(fp.register) ? fp.register : r.register, site = SITES[fp.site] ? fp.site : r.site, scope = ['L', 'XL'].includes(fp.scope) ? fp.scope : r.scope;
   const constraints = [...new Set([...(fp.constraints || []), ...(first.issues.some((i) => i.level === 'fail') ? r.constraints : [])])];
   const ctx = { site, register: reg, scope, subject, constraints, has: req.material.has, own: req.material.own, sample: req.material.sample, webgl: r.webgl && !constraints.includes('no-webgl'), brand: req.brand,
-    recent: req.recent, faces: req.faces, prompts: req.prompts, recentMoves: req.recent.moves, brandName: subject.brand && subject.brand.name && subject.brand.name.text };
+    recent: req.recent, faces: req.faces, prompts: req.prompts, look: req.look || [], recentMoves: req.recent.moves, brandName: subject.brand && subject.brand.name && subject.brand.name.text };
   const cctx = { ...ctx };
   const treatments = Array.isArray(concepts.treatments) ? concepts.treatments : [];
   const cr = checkCritic(critic, treatments, { scope, register: reg });

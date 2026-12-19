@@ -128,6 +128,7 @@ export const STRATEGIES = {
   'colour-field': {
     say: 'Whole screens of one saturated colour, with ink at the end of the scale that reads on it. Colour is the composition.',
     ground: { L: [0.72, 0.83], C: [0.09, 0.15] }, ink: { L: [0.12, 0.17], C: [0.01, 0.03] }, accent: { L: [0.95, 0.98], C: [0.005, 0.02] },
+    yellow: { L: [0.84, 0.88], C: [0.16, 0.18] },      // yellow is only yellow when it is light: at the depth of the other hues it is mud
     registers: ['expressive', 'radical'],
   },
   'duotone': {
@@ -178,7 +179,7 @@ export function makePalette({ strategy = 'paper-and-signal', hue, seed = 'palett
   const h = Number.isFinite(hue) ? hue : led !== undefined ? led : drawHue(rand, avoid, 40, st.ground.L[0] >= 0.9 && st.ground.C[1] >= 0.02);
   const shift = (part) => (part.shift && !Number.isFinite(hue) ? within(part.shift, rand) : part.shift && Math.min(...part.shift) >= 90 ? within(part.shift, rand) : 0);
   const at = (part, dh = 0) => fit(within(part.L, rand), within(part.C, rand), (h + dh + 360) % 360);
-  const ground = myGround || turn(at(st.ground));
+  const ground = myGround || turn(at(st.yellow && h >= 84 && h <= 115 ? st.yellow : st.ground));
   const g = myGround ? givenGround.toLowerCase() : hex(ground);
   // Any role with colour in it (a duotone ink, the accent) is turned out of a default band.
   const drawn = at(st.ink, shift(st.ink));

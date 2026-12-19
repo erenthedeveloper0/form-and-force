@@ -72,10 +72,31 @@ export function checkSubject(subject) {
   return out;
 }
 
+// The ideas every good designer would pitch first. Asked the same brief, one model has the same favourites every time,
+// whichever question it is dealt (seven runs of one brief came back with the same three ideas: research/CONCEPT_RESEARCH.md). So it names them first, and they are spent.
+export const FACT_KINDS = { mechanism: 'how it works', measures: 'its real numbers', artefacts: 'the things people here handle', vernacular: 'the words of the trade', material: 'what it is made of, and how that behaves', ritual: 'what people do around it', shape: 'how its content hangs together', equity: 'what it already owns: name, mark, place, history', tension: 'two true things that pull against each other', unsaid: 'what the category avoids showing' };
+export function checkObvious(doc, ctx) {
+  const out = [], fail = (text) => out.push({ where: 'obvious', level: 'fail', text });
+  if (!(ctx.look || []).length) return out;
+  const list = (Array.isArray(doc && doc.obvious) ? doc.obvious : []).filter((o) => o && said(o.idea, 5) && !/^</.test(o.idea)), R = CONCEPT.spread;
+  if (list.length < R.obvious) fail(`${list.length} obvious idea(s); before any seed, write the ${R.obvious} ideas that good designers would pitch first for this brief, your own favourites included, each with the fact it stands on. They are spent: no treatment may be one of them.`);
+  else {
+    const known = new Set(((ctx.subject && ctx.subject.facts) || []).map((f) => f.id)), used = new Set(list.map((o) => o.fact).filter((f) => known.has(f)));
+    if (used.size < R.obviousFacts) fail(`the obvious ideas stand on ${used.size} fact(s) of direction.json; name the fact behind each ("fact": "F3"), ${R.obviousFacts} or more in all`);
+  }
+  return out;
+}
+const spentBy = (t, obvious) => {
+  const mine = stems(`${t.title} ${t.idea}`);
+  for (const o of obvious) { const s = [...stems(o.idea)]; if (s.length >= 4 && s.filter((w) => mine.has(w)).length / s.length >= 0.6) return o; }
+  return null;
+};
+
 export function checkSeeds(doc, ctx) {
   const out = [];
   const fail = (where, text) => out.push({ where, level: 'fail', text });
   const warn = (where, text) => out.push({ where, level: 'warn', text });
+  out.push(...checkObvious(doc, ctx));
   const seeds = Array.isArray(doc && doc.seeds) ? doc.seeds : [];
   const R = CONCEPT.spread;
   if (seeds.length < R.seeds) fail('seeds', `${seeds.length} seed(s); write ${R.seeds} or more, one line each, before liking any of them`);
@@ -158,6 +179,11 @@ export function checkTreatments(doc, ctx) {
       if (fact.status === 'unknown') fail(`rests on ${t.fact}, which is marked unknown`);
       if (!meets(`${t.idea} ${t.rule} ${t.title}`, `${fact.text} ${ctx.brandName || ''}`)) fail(`is not visibly built on its fact: nothing in the idea or the rule mentions "${String(fact.text).slice(0, 80)}". Either cite the fact it really came from, or the idea is loose enough for any brand.`);
     }
+    if ((ctx.look || []).length) {
+      const obvious = Array.isArray(doc.obvious) ? doc.obvious : [], same = spentBy(t, obvious), onFact = obvious.find((o) => o && o.fact === t.fact);
+      if (same) fail(`is one of your own obvious ideas in other words ("${String(same.idea).slice(0, 80)}"). It is spent: escalate another survivor`);
+      else if (onFact) fail(`stands on ${t.fact}, the fact behind an obvious idea ("${String(onFact.idea).slice(0, 80)}"). That fact is spent: build on one nobody reaches for first, and write more facts if you have none`);
+    }
     if (!said(t.rule, 6)) fail('no rule: what would someone see in any screenshot of this site, because of the fact?');
     if (!filled(t.position)) fail('no position: one sentence a competitor would not say');
     if (!t.hero || !HEROES.includes(t.hero.kind)) fail(`hero.kind is one of ${HEROES.join(', ')}`);
@@ -204,6 +230,8 @@ export function checkTreatments(doc, ctx) {
   const kinds = new Set(list.map((t) => t.hero && t.hero.kind).filter(Boolean));
   if (list.length >= 2 && kinds.size < 2) add('treatments', 'fail', `all have the same hero (${[...kinds].join('')}): at least two different kinds of hero, or the choice is between finishes`);
   if (list.length === CONCEPT.treatments && list.every((t) => usesGpu(t, index))) add('treatments', 'fail', 'all three need WebGL: one of them has to stand without it, and be as strong');
+  const look = ctx.look || [], looked = list.filter((t) => facts.get(t.fact) && look.includes(facts.get(t.fact).kind)).length;
+  if (look.length && list.length === CONCEPT.treatments && looked < CONCEPT.spread.fromLook) add('treatments', 'fail', `${looked} of the three stand on a fact of the kinds this run looks at (${look.join(', ')}); at least ${CONCEPT.spread.fromLook}. These change from run to run, so that the same facts do not lead to the same site`);
   const must = new Set((ctx.prompts || []).filter((p) => p.must).map((p) => p.id));
   const fromDealt = list.filter((t) => seeds.get(t.seed) && must.has(seeds.get(t.seed).from)).length;
   if (must.size && list.length === CONCEPT.treatments && fromDealt < CONCEPT.spread.fromDealt) add('treatments', 'fail', `${fromDealt} of the three grow from a dealt prompt; at least ${CONCEPT.spread.fromDealt}. Your own favourite may be the third.`);
@@ -310,13 +338,14 @@ export function checkCritic(critic, treatments, { scope = 'L', register = 'expre
 }
 
 // What the critic reads: the brief, the subject and the three treatments. Never the seeds, the kills or who preferred what.
-export function criticBrief({ brief, subject, treatments, register }) {
+export function criticBrief({ brief, subject, treatments, register, obvious = [] }) {
   const L = ['# Critic\'s brief', '', 'You are reading three treatments for one website. You did not write them. Read only this page; do not open the project\'s other files.', '',
     `**The brief:** ${brief}`, `**Register:** ${register}`, '', '## The subject', ''];
   const b = (subject && subject.brand) || {};
   if (b.name) L.push(`- name: ${b.name.text || ''} (literally: ${b.name.literal || '?'}; suggests: ${b.name.figurative || '?'})`);
   for (const k of ['mark', 'product', 'people', 'place', 'process', 'promise', 'audienceWorld']) if (filled(b[k])) L.push(`- ${k}: ${b[k]}`);
   for (const f of (subject && subject.facts) || []) L.push(`- ${f.id} (${f.status}): ${f.text}`);
+  if (obvious.length) L.push('', '## What anyone would pitch', '', 'The author wrote these down first as the obvious good ideas for this brief. A treatment that is one of them in other clothes gets 1 for surprise.', '', ...obvious.map((o) => `- ${o.idea}`));
   for (const t of treatments) {
     L.push('', `## ${t.id}: ${t.title || ''}`, '', t.idea || '', '', `From ${t.fact}. In any screenshot: ${t.rule}`, `Hero: ${t.hero && t.hero.kind}. ${(t.hero && t.hero.why) || ''}`, '', 'Opening:');
     for (const x of t.opening || []) L.push(`- ${x.at}: ${x.beat}`);
@@ -335,6 +364,7 @@ export function criticBrief({ brief, subject, treatments, register }) {
 export const TEMPLATE = {
   version: 1,
   round: 1,
+  obvious: [{ idea: '<a good idea that other strong designers would pitch first for this brief>', fact: 'F1' }],
   seeds: [{ id: 'S1', from: '<move or lens id>', hero: HEROES.join('|'), entrance: false, uses3d: false, idea: '<one sentence: what the visitor sees happen, and to what>',
     tests: { swap: { rival: '<a named competitor>', survives: true, why: '<what breaks when their name is on it>' }, twin: { survives: true, why: '<how it differs from the twin>' }, agents: { survives: true, why: '<why three other agents would not reach it from the brief>' } },
     cliche: null, verdict: 'keep|kill|push', pushed: null }],

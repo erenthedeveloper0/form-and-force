@@ -5,15 +5,16 @@ Form & Force is a method with tools attached. This page follows one job from req
 ## The loop
 
 ```text
-read → register → twin → hand → check → sketches on a board → commit
+read → register → twin → questions → twelve seeds → three treatments → cold critic
+     → check → sketches on a board → commit
      → derive the language from the chosen frame → build
      → floor (hard gates) → uniqueness → jury (scored, cold) → ship | refine | rework | redirect
 ```
 
 1. **Read** the repository and the subject: the stack and its conventions, the design-defining files, and fifteen or more concrete facts about what the project is for.
 2. **Set the register** (Quiet, Composed, Expressive or Radical), and write down **the twin**: the page any competent agent would make from this brief.
-3. **Deal a hand**: for each key frame, a lens, a compositional structure, a narrative and a lead medium, dealt by a script. A check rejects frames with no fact behind them, or organised like the twin or like each other, before they are drawn.
-4. **Sketch** each frame as a rough standalone page, put them on one **board**, and **choose by looking**.
+3. **Find the idea.** A script asks eight questions that change from run to run, such as "What does this business have many of?" The agent answers with twelve or more one-sentence seeds, tests each one (would it work with a rival's name on it? would any agent reach it?) and kills the obvious ones. The three strongest become treatments: beat by beat, with a signature moment, a phone version, a still version and a keyboard path. A fresh reader marks them cold, and a script checks everything before anything is drawn.
+4. **Sketch** each treatment from nothing as a rough standalone page, put them on one **board**, and **choose by looking**. A sketch that stands like one of the kit's own layouts, or like an earlier project, is refused.
 5. **Derive** composition, typography, colour, imagery and motion from the chosen frame, and **build** in the project's stack.
 6. **Clear the floor**: ten hard gates for accessibility, function, responsiveness, performance and honesty.
 7. **Sit the jury** on the rendered page: a cold read, a test against the twin, the page's measured structure against the category's stock pages, ten dimensions marked out of 100 with evidence, and a verdict, computed by a script, that can send the work back to the idea.
@@ -38,8 +39,12 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
 | **Register** | How far this project should go. Quiet (the task is the experience), Composed (clear, with a point of view), Expressive (authored), Radical (a world with its own rules). It decides what counts as bold, and lets the jury tell restraint from timidity |
 | **Twin** | Five lines describing the page any competent agent would produce from the brief. It is not banned; it is the benchmark |
 | **Truth inventory** | Which proof really exists: named customers, sourced numbers, permitted quotes, real screenshots. Missing proof becomes a labelled slot |
-| **Material in hand** | What the project actually has: photography, interface, data, objects, film. It limits what the dealer can deal |
-| **Hand** | A set of key frames, each with four cards dealt by `deal.mjs`. No two frames share a lens, structure or narrative family |
+| **Material in hand** | What the project actually has: photography, interface, data, objects, film. It limits what a treatment may rely on |
+| **Move** | A way to turn a brand fact into an idea, asked as a question, such as "Read the name as if it were a plain description". 15 moves; five are dealt to each run, with three lenses |
+| **Seed** | One sentence with a verb: what the visitor sees happen, and to what. Kept, killed, or pushed into something better |
+| **Treatment** | A seed worked out beat by beat (`O1`…, `SIG`, `J1`…), with its rule, its signature moment, what carries it down the page and what builds each beat |
+| **Cold critic** | A fresh context, or the user, that reads only the brief, the subject and the treatments, and marks each on six criteria. The bar is 70 of 100 |
+| **Hand** | For one section or component (M), and when a step fails three times: key frames with four cards each, dealt by `deal.mjs`. No two frames share a lens, structure or narrative family |
 | **Lens** | A question that forces a position out of the subject, such as "What is the true size of the thing, unrounded?" 26 lenses in 8 families |
 | **Structure** | A compositional principle for the key frame, such as *spine* or *specimen*. 17 structures in 6 families |
 | **Narrative** | How the whole page unfolds after its first screen, such as *procedure*, *claim and evidence* or *atlas*. 12 narratives in 6 families |
@@ -59,16 +64,19 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
 ## Which tool serves which stage
 
 ```text
-            ┌──────────── the skill: SKILL.md + 23 references + 6 templates + the kit ───────────────────────┐
+            ┌──────────── the skill: SKILL.md + 24 references + 6 templates + the kit ───────────────────────┐
  prompt     activate ────── design work? load the skill first (the plugin's prompt hook)
- start      start ───────── site type, register, scope; frames with type, palette, motion, imagery
-            force ───────── per frame, the few references that fit; a layout seeds each sketch
+ start      start ───────── the brief, the twin, this run's questions, faces and rules; empty answers
  size       route ───────── the references this job reads, by stage; check validates the routes
  read       inspect_repo ── stack, tokens, routes, git state        slop_scan ── the baseline
             audit_page ──── the existing site as "before" evidence
- direct     deal ────────── hand │ swap │ record │ recent ── ~/.form-and-force/history.json
-            direction_check ─ the subject model and the frames, before anything is drawn
-            sketch_board ── frames side by side, measured                          (needs a browser)
+ direct     concept_check ─ the seeds, the treatments, the critic's brief and marks
+            start ───────── check-proposal: type, colour, motion, imagery; the plan and empty sketches
+            force ───────── the few references that fit one beat, when a part is needed
+            layout_signature ─ a sketch against the kit's layouts and your earlier projects
+            sketch_board ── the sketches side by side, measured                    (needs a browser)
+            deal ────────── for one section (M): hand │ swap │ record │ recent
+            direction_check ─ the subject model, and dealt frames before they are drawn
  derive     motion_tokens ─ durations, curves, spring, stagger from one character
  build      kit ─────────── add │ show │ check ── tested GSAP and WebGL parts, played at two widths
             assets ──────── licensed photographs with credits, or generated stills in the palette
@@ -83,14 +91,14 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
  report     report template ── commands with their actual results
 ```
 
-`design_facts.mjs`, `page_probes.mjs`, `history.mjs` and `evidence.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `deck.json`, `routes.json`, `catalog.json`, `force.json`, `sites.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
+`concept.mjs`, `propose.mjs`, `design_facts.mjs`, `page_probes.mjs`, `history.mjs` and `evidence.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `concept.json`, `layouts.json`, `deck.json`, `routes.json`, `catalog.json`, `force.json`, `sites.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
 
 ## How a build starts and ends
 
 In 0.4.0 the skill was loaded for none of twelve ordinary requests, and when it was loaded the agent ran the dealer and then built the page it would have built anyway ([execution study](../research/EXECUTION_STUDY.md)). Three things now carry the method from the request to the finished page without relying on the agent to remember it:
 
 1. **The prompt hook.** In the plugin, `activate.mjs` reads every prompt before Claude starts. A design request in ordinary words ("Make me a portfolio site.") gets one instruction: load the skill, with the scope. Anything else is left alone.
-2. **One command to start.** `start.mjs` reads the brief and the repository and writes the plan: the site type and its expectations, the register, three frames, and for each a type pairing, a palette, motion tokens, an imagery plan and the references F.O.R.C.E. retrieved for it. Each frame's sketch starts from a layout that fits it, already wired to its fonts, tokens and the kit, so the agent adapts a composition instead of filling an empty page.
+2. **An idea before a layout.** In 0.5.0 one command dealt the layout, typeface, palette and motion of three frames from fixed tables, and different projects came out polished and alike. Now `start.mjs` asks and the agent answers: `.ff/request.json` holds the questions and a schema for each answer, and `start.mjs check-proposal` refuses answers that break the brief, repeat a recent project, lean on a worn-out move or leave a beat with nothing to build it. Only an accepted proposal becomes a plan, with three sketch files that hold fonts, tokens and curves and no layout. If one step fails three times it is dealt as before and the plan says so; the subject is never dealt.
 3. **The finish gate.** At every stop, `gate.mjs` reads the evidence the tools recorded and keeps the session working until every check has run after the last change, each reference has a verdict and the jury ships the page. It never traps a session: a stop that changes nothing, a question to the user, and the user's own word end it.
 
 ## How the agent reads the skill

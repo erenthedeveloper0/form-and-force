@@ -65,7 +65,7 @@ const given = proposal.fingerprint || {}, reading = request.reading || {};
 const pick = (k) => (given[k] && !/^</.test(String(given[k])) ? given[k] : null) || reading[k];
 const register = String(pick('register') || direction.register || 'expressive').toLowerCase();
 const scope = opt('scope') || pick('scope') || direction.scope || 'L';
-const ctx = { subject: direction.subject || {}, register, scope, prompts: request.prompts || [], recentMoves: (request.recent && request.recent.moves) || [],
+const ctx = { subject: direction.subject || {}, register, scope, prompts: request.prompts || [], look: request.look || [], recentMoves: (request.recent && request.recent.moves) || [],
   constraints: [...new Set([...(reading.constraints || []), ...(given.constraints || [])])], brandName: direction.subject && direction.subject.brand && direction.subject.brand.name && direction.subject.brand.name.text };
 const treatments = Array.isArray(doc.treatments) ? doc.treatments : [];
 
@@ -73,7 +73,7 @@ if (cmd === 'critic-brief') {
   const open = checkTreatments(doc, ctx).filter((i) => i.level === 'fail');
   if (open.length) { console.error(`concept_check: the treatments are not ready for a critic (${open.length} open; first: ${open[0].where}: ${open[0].text}). Run: node concept_check.mjs --stage treatments`); process.exit(1); }
   const out = path.join(dir, 'critic-brief.md');
-  fs.writeFileSync(out, criticBrief({ brief: request.brief || direction.project || '', subject: ctx.subject, treatments, register }));
+  fs.writeFileSync(out, criticBrief({ brief: request.brief || direction.project || '', subject: ctx.subject, treatments, register, obvious: Array.isArray(doc.obvious) ? doc.obvious : [] }));
   console.log(`critic's brief: ${out}\nGive this file, and nothing else, to one fresh context (a subagent or a second session) or to the user. It writes ${path.join(dir, 'critic.json')}. Then: node concept_check.mjs`);
   process.exit(0);
 }

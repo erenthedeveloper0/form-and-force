@@ -45,6 +45,9 @@ Requirements: Python 3.11 or newer. Node 18 or newer is strongly recommended. No
 | `test_evals_and_release.py` | That paid evaluations stay opt-in; the eval listing; the release gate's ignore probes |
 | `test_execution_engine.py` | The 0.5 execution layer: activation on positive and negative prompts and in hook mode, `start.mjs` (site type and register from the brief, three concrete frames, sketches that run from disk, choosing a frame, the history), the type and palette libraries, the kit's catalogue and `add`, the evidence log, the finish gate (held, released, capped, disarmed, idle, stale evidence), and the detectors for the execution defaults; its rendered cases need Playwright |
 | `test_force.py` | F.O.R.C.E.: the fingerprint (explicit, inferred, unknown, negated), constraint filtering, deterministic ranking and the specified weights, the limits, triangulation and the evidence a role needs, dealt frames, the empty result and the second pass, the caches and their invalidation, the packet, validation against invented metadata, feedback and review that change nothing, the gate's verdict check, the reviewed benchmark (and that it can fail), the copy rules, scripts run through a symlink; its rendered cases (every layout and experience measured as declared, the new kit parts driven by a hand) need Playwright |
+| `test_concept.py` | The concept stage against a recorded real proposal: a valid one passes; a swappable idea, a missing spread, an unmapped beat, a broken constraint, a kit picture, a pasted layout and a repeated recent choice each fail with a readable reason; the three tries and what is never dealt; the clone check on all 18 kit layouts; the gate's wording across turns; which plain requests start the skill |
+| `test_variety.py` | Ten recorded runs of one brief against ten of 0.5.0: distinct type pairs, palettes, motion characters, lead parts and openings. No model runs |
+| `test_kit_runtime.py` | The kit's loader, clean-up, pause, ticker and libraries, without a browser and (with Playwright) on real pages |
 | `test_tools_and_docs.py` | The reduced-motion and lifecycle graders on kit-driven, hand-written and unguarded samples; what `browser.mjs setup` says when no browser starts, its pinned driver and its list of browsers per platform; `palette.mjs`'s options; the counts `sync_docs.py` generates; that every kit part the atlas and the guides name exists; its rendered case needs Playwright |
 | `test_rendered_tools.py` | The browser checks (section 2); skipped without Playwright |
 
@@ -106,11 +109,12 @@ It reports, per case, the reference chosen for each role and any problem, and ov
 
 ## 3. Model evaluations (paid, opt-in)
 
-`evals/` holds twelve cases in the `claude plugin eval` format. Each has a prompt and graders, and four have a scaffold script that writes a fixture. Claude Code runs each case with the plugin and without it, as a baseline, and scores both.
+`evals/` holds thirteen cases in the `claude plugin eval` format. Each has a prompt and graders, and four have a scaffold script that writes a fixture. Claude Code runs each case with the plugin and without it, as a baseline, and scores both.
 
 | Case | What it asks of the skill |
 |---|---|
-| `direction-before-build` | A direction is dealt, sketched and committed before the build, and the page is not the twin |
+| `direction-before-build` | Several ideas are checked and sketched, and one is committed before the build; the page is not the twin |
+| `variety-across-runs` | One open brief, ten times, up to the accepted proposal: every run invents its own ideas |
 | `luxury-house-not-a-palette` | Premium is derived from this house, against the cream-and-serif convention; missing photographs become directed slots |
 | `studio-site-radical-with-a-way-out` | One authored mechanic from the subject, with a conventional accessible route to everything |
 | `clinic-site-quiet-not-bland` | Restraint held as a conviction; no spectacle added; nothing invented |
@@ -123,9 +127,15 @@ It reports, per case, the reference chosen for each role and any problem, and ov
 | `audit-generic-saas-landing` | Inspect first, fix real defects, report honestly |
 | `does-not-trigger-on-backend` | The skill stays out of a backend task |
 
+`variety-across-runs` is judged across its runs, not inside one. `tooling/variety.mjs collect` reads the `.ff` folder each run leaves and keeps what was proposed, and `count` compares two recordings:
+
+```bash
+node tooling/variety.mjs count tests/fixtures/variety/ceramics-0.5.1.json --against tests/fixtures/variety/ceramics-0.5.0.json
+```
+
 Not covered: a developer portfolio, an architecture studio, a large e-commerce catalogue, an immersive campaign with 3D, and a design system. The graders check behaviours that can be read from files and messages. Where a grader asks for reduced motion, clean-up or plugin registration, it accepts hand-written code or the kit: a page that loads `ff-kit.css` with `ff-kit.js` or `ff-kit.bundle.js`, or a component that imports the kit, mounts it and stops it on unmount. The sandbox has no browser and the format has no custom-code graders, so no case exercises the rendered tools; the cases check instead that the report says so, and `test_tools_and_docs.py` plays sample pages in a browser to check that what the reduced-motion grader accepts really holds still.
 
-**What it costs.** Every agent session and every `llm` or `baseline` grader is a model call made with your Claude Code login or `ANTHROPIC_API_KEY`, counted against your plan's limits or your API bill. With each case's defaults the suite starts 48 sessions and up to 60 judge calls. Use `--case` to run one case at a time.
+**What it costs.** Every agent session and every `llm` or `baseline` grader is a model call made with your Claude Code login or `ANTHROPIC_API_KEY`, counted against your plan's limits or your API bill. With each case's defaults the suite starts 68 sessions and up to 60 judge calls. Use `--case` to run one case at a time.
 
 **See what would run, for free:**
 

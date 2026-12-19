@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { HERO_KINDS, LEAD_MEDIA, SECTION_KINDS, compareSignatures } from './design_facts.mjs';
 import { historyFile, loadHistory, otherSignatures, projectId } from './history.mjs';
 import { record } from './evidence.mjs';
+import { FACT_KINDS as KINDS } from './concept.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DECK = JSON.parse(fs.readFileSync(path.join(HERE, 'deck.json'), 'utf8'));
@@ -37,7 +38,7 @@ const opt = (name) => { const i = argv.indexOf('--' + name); return i >= 0 && ar
 const die = (msg) => { console.error('direction_check: ' + msg); process.exit(2); };
 
 // The kinds of fact a subject is read for (references/direction.md §2).
-const FACT_KINDS = ['mechanism', 'measures', 'artefacts', 'vernacular', 'material', 'ritual', 'shape', 'equity', 'tension', 'unsaid'];
+const FACT_KINDS = Object.keys(KINDS);
 const ASPECTS = ['grid', 'type', 'colour', 'image', 'motion', 'interaction', 'navigation', 'copy'];
 // Which measurable lead (design_facts.mjs) each dealt medium can produce.
 const MEDIUM_LEADS = { type: ['type'], drawing: ['drawing'], generative: ['canvas', 'drawing'], interface: ['interface', 'type', 'drawing', 'image'],

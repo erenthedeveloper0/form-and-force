@@ -23,12 +23,12 @@ Each cause gets a mechanism, not an instruction.
 
 | Cause | Mechanism |
 |---|---|
-| The mode | The choices that decide distinctiveness are **dealt** by a script, at random, away from what recent projects used |
-| Words | A direction is **drawn** before it is chosen: rough key frames, rendered side by side, chosen by looking |
+| The mode | The idea comes before the layout. The agent answers questions that **change from run to run**, writes twelve ideas, and kills every one that a rival could use or another agent would reach; a script refuses worn-out moves and repeats |
+| Words | A direction is **drawn** before it is chosen: three sketches written from nothing, rendered side by side, chosen by looking |
 | Self-defence | The built page is **judged cold**, from screenshots, against the page any competent agent would have made; a script checks the jury's marks against the evidence and computes the verdict |
 | Repetition | Every page's structure is **measured** (its opening, where the picture sits, the order of its sections) and compared with the category's stock pages and with earlier projects |
 
-Around those mechanisms sits a full method: reading the repository and the subject, setting how ambitious the project should be, deriving composition, type, colour and motion from the chosen frame, building in the project's own stack, and clearing ten hard gates for accessibility, function, responsiveness, performance and honesty. [How it works](how-it-works.md) walks through it.
+Around those mechanisms sits a full method: reading the repository and the subject, setting how ambitious the project should be, deriving composition, type, colour and motion from the chosen sketch, building in the project's own stack, and clearing ten hard gates for accessibility, function, responsiveness, performance and honesty. [How it works](how-it-works.md) walks through it.
 
 ## What makes it different
 

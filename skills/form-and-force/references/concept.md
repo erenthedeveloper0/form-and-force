@@ -45,6 +45,10 @@ Write `unknown: <what you would ask>` where the project does not say. Never fill
 
 ## 3. Twelve seeds
 
+**First, spend the obvious.** In `obvious`, write the eight ideas that good designers would pitch first for this brief, each with the fact it stands on. Not the bad pages: the good ideas, and above all the ones you are already fond of. Asked the same brief, one model has the same favourites every time, so whatever comes first has been made before. No treatment may be one of them or stand on the same fact.
+
+`start.mjs` also names four kinds of fact this run looks at (`look` in `request.json`); two of the three treatments stand on a fact of one of those kinds. If the subject has none, the reading was too thin: go back to §2.
+
 A seed is one sentence with a verb: what the visitor sees happen, and to what. Write twelve or more in `.ff/concepts.json` before liking any. Each answers a different question, named in `from`: a move (`node concept_check.mjs moves`) or a lens of the deck. The eight marked as dealt come first; they keep this run from repeating the last one.
 
 The spread is checked:
@@ -164,6 +168,7 @@ The board measures each sketch against the kit's fifteen layouts, its three expe
 
 | What happens | Do |
 |---|---|
+| The idea you love is on the obvious list | Let it go. Ask what is true of this one that the list does not mention, and start there |
 | Fewer than three seeds survive | Write more from unused moves. Never revive a killed one |
 | The idea needs a fact you do not have | Mark the assumption, label the sample, or choose another treatment |
 | The brief rules out motion, WebGL or libraries | The idea changes, not the rule: the constraint goes back to §3 |

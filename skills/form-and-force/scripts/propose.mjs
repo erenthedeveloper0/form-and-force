@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BUDGET, CONCEPT, HEROES, JUDGES, MOVES, filled } from './concept.mjs';
+import { BUDGET, CONCEPT, FACT_KINDS, HEROES, JUDGES, MOVES, filled } from './concept.mjs';
 import { CONFIG, SITES, validateAgainst } from './force.mjs';
 import { ACTIONS } from './motion_tokens.mjs';
 import { STRATEGIES, defaultBand, hexToOklch, isCream, makePalette } from './palette.mjs';
@@ -87,6 +87,7 @@ const shape = (properties, optional = []) => ({ type: 'object', required: Object
 const MARK = shape({ mark: { type: 'number' }, why: str() });
 export const ANSWERS = {
   seed: shape({ id: str(), from: str(), hero: { enum: HEROES }, idea: str(12), tests: shape({ swap: any, twin: any, agents: any }), verdict: { enum: ['keep', 'kill', 'push'] } }),
+  obvious: list(shape({ idea: str(12), fact: str() }), CONCEPT.spread.obvious),
   treatment: shape({ id: str(), seed: str(), title: str(), idea: str(12), fact: str(), rule: str(12), position: str(), hero: shape({ kind: { enum: HEROES }, why: str() }), opening: list(shape({ at: str(), beat: str() })),
     signature: shape({ moment: str(), trigger: str(), mobile: str(), reduced: str(), keyboard: str() }), journey: list(shape({ section: str(), carries: str(), strength: str() })), copy: list(shape({ line: str() })),
     opens: shape({ hero: str(), lead: str(), alignment: str() }), execution: list(shape({ beats: list(str()), with: { enum: ['kit', 'composed', 'bespoke'] }, job: str() })), cost: any }),
@@ -108,11 +109,12 @@ export function buildRequest({ brief, seed, reading, site, webgl, has, own, samp
     material: { has, own, sample },
     budget: { moments, surfaces, by: Object.fromEntries(REGISTERS.map((r) => [r, { moments: BUDGET[r][0], surfaces: BUDGET[r][1] }])) },
     prompts: dealPrompts(seed, recent),
+    look: shuffle(Object.keys(FACT_KINDS), rng(`${seed}:facts`)).slice(0, CONCEPT.spread.lookAt),
     recent,
     faces: dealFaces(seed, recent),
     strategies: Object.fromEntries(Object.entries(STRATEGIES).map(([id, s]) => [id, { registers: s.registers, say: s.say }])),
     characters: Object.fromEntries(Object.entries(ACTIONS).map(([id, a]) => [id, `${a.feel}; -bound is contained and never overshoots, -free settles with follow-through`])),
-    answers: { '.ff/direction.json': 'subject', '.ff/concepts.json': 'seeds, treatments', '.ff/critic.json': 'the critic\'s marks', '.ff/proposal.json': 'fingerprint, then type, palette, motion and imagery for each treatment' },
+    answers: { '.ff/direction.json': 'subject', '.ff/concepts.json': 'obvious, seeds, treatments', '.ff/critic.json': 'the critic\'s marks', '.ff/proposal.json': 'fingerprint, then type, palette, motion and imagery for each treatment' },
     schemas: { ...CONFIG.schemas.propose, ...ANSWERS },
     tries: {},
   };
