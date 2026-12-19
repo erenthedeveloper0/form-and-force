@@ -7,7 +7,8 @@ The hand-over for release 0.5.0, built on `overhaul/execution-engine`. Read this
 | | |
 |---|---|
 | Branch | `overhaul/execution-engine`, from `main` at `9f06cf6` (0.4.0) |
-| Pull request | Not opened yet. Base: `main` |
+| Commits | `e010eae` (the change), `b9da0dd` (Release 0.5.0), and this page's update |
+| Pull request | [#13](https://github.com/erenthedeveloper0/form-and-force/pull/13) into `main`, open, for the maintainer to review and merge |
 | Version | 0.5.0 in `plugin.json`, `pyproject.toml`, `SKILL.md` and `CHANGELOG.md` |
 | State | Implementation complete; what is not proven is listed below |
 
@@ -42,8 +43,8 @@ The hand-over for release 0.5.0, built on `overhaul/execution-engine`. Read this
 | Check | Result |
 |---|---|
 | `validate_repository.py`, `package_skill.py`, `sync_docs.py --check`, `site/build.py --check` | Passed |
-| Unit and regression tests | Passed |
-| The 36 browser-suite tests, playwright-core 1.66.1 driving Brave | Passed |
+| Unit and regression tests (338, of which 35 need a browser) | Passed |
+| Those 35 browser tests, playwright-core 1.66.1 driving Brave | Passed |
 | `claude plugin validate --strict .`, Claude Code 2.1.325 | Passed |
 | Retrieval benchmark | 32 of 32; precision 0.90, diversity 0.91, 793 tokens a packet |
 | Paid model evaluations, a blind comparison, an independent jury, Windows, real devices | Not run |
