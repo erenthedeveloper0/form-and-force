@@ -4,7 +4,7 @@ description: Designs, builds and judges distinctive websites end to end. Use whe
 license: MIT
 compatibility: Built for Claude Code (filesystem, shell, browser). Scripts need Node 18+. The rendered tools need Playwright and a Chromium-family browser; `scripts/browser.mjs setup` installs Playwright once into a user cache and uses the system's Chrome, Edge or Brave when there is one. The plugin's hooks load the skill on design requests and hold a started build until its finish gate passes.
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Form & Force

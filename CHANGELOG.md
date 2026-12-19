@@ -2,6 +2,37 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2026-12-19
+
+The concept engine. 0.5.0 made choices concrete by dealing them from fixed tables, and its sites were polished and alike: one brief over 40 seeds gave 4 type pairs, 3 palettes and the same signature part in 120 of 120 frames, on layouts pasted from the kit. Now the model invents an idea from the brand's own facts, scripts refuse the ones that would fit anybody, and the kit carries out the one that is chosen.
+
+### Added
+- **The concept stage** ([concept.md](skills/form-and-force/references/concept.md), `concept.mjs`, `concept.json`, `concept_check.mjs`). For a page or a site, `start.mjs` no longer deals three frames: it asks for at least a dozen ideas, each grown from a named fact of the subject by one of the recorded moves, keeps the ones that survive, and pushes three into full treatments with an opening, a signature moment and the places where the idea works again. A script refuses an idea that stands on no fact, three treatments that are one idea, a medium or an effect presented as an idea, and whatever the brief ruled out.
+- **First answers are spent.** The first answers to eight fixed questions are written down before any idea is kept, and a script refuses them, and the facts they stand on, under any other wording it recognises. Ten recorded runs of one brief filled 25 of 30 treatments with three ideas; this is the answer to that, and it is not yet measured on a model.
+- **A critic with a fresh eye.** It writes the six ideas it expects before it reads the treatments, then marks each one out of 100. Under 70, or expected, a treatment does not go on.
+- **The propose stage** (`propose.mjs`). Type, palette, motion and kit parts are proposed for each treatment with a reason, checked against the same libraries that used to be dealt, and dealt only where three tries fail, which the plan then says. `request.json` carries a schema for every answer.
+- **The anti-clone check** (`layout_signature.mjs`, `layouts.json`). Sketches start from an empty page. A sketch or a build that stands where one of the kit's layouts stands is refused, from its source and as rendered ([calibration](research/INSTRUMENT_CALIBRATION.md)).
+- **The idea in the jury** (`jury_score.mjs`, rubric version 3): a tenth mark for the concept, with a minimum of its own, and a cold read that has to name the idea from the page alone. Pictures with no reason to be on this brand's site disqualify it.
+- **`tooling/variety.mjs`** and the [variety eval](evals/variety-across-runs/prompt.md): how many different ideas, typefaces, palettes and movements the same brief gets across runs, counted by what the ideas say.
+- **Research:** [concept research](research/CONCEPT_RESEARCH.md), on how a brand fact becomes an idea, and what ten runs had in common.
+
+### Changed
+- **The finish gate goes by content, not by the clock**: evidence counts while the source it looked at has the same digest. It lets through a turn that changed nothing of the site, and checks that the idea's moments are on the page.
+- **Kit layouts and experiences are references to study.** Nothing copies them into a project any more.
+- **The history keeps the idea of each project**, and a later project cannot repeat it. Only a choice is remembered, not a proposal.
+- **Every register has three or more colour strategies.** The quiet register had two, so three different treatments could never pass.
+- **The uniqueness check** accepts a build that left its frame on purpose when the frame records what changed and why; the interaction check accepts a stated exception for reduced motion, and looks twice before it calls an opening a loop that never stops.
+
+### Removed
+- **The kit's 14 photographs.** They were public-domain pictures of space, deserts and ice, and they turned up on sites they had nothing to do with. Drawn placeholders say what belongs in each place, and a photograph or a film in the kit is now a validation error.
+
+### Fixed
+- **Activation**: a question or an engineering task with a design word in it ("Make the pricing page load faster") no longer starts the creative workflow, and the stop hook no longer blocks a plain answer.
+- **What the brief rules out** now holds through type, motion and parts: 0.5.0 gave GSAP and WebGL parts to briefs that had refused them, and the gate then asked for them.
+- **The kit's loader** is safe to import on a server, to mount twice, to pause and to unmount; springs, leave durations and stagger decay reach GSAP; the stream, trail and travelling-picture parts clean up after themselves; library files carry integrity hashes.
+- **Tools**: `browser.mjs setup` says it is done only when a browser has started, installs the exact driver version the tools are tested with, and finds a browser on `PATH`; `palette.mjs` and `sketch_board.mjs` refuse options they do not know, `start.mjs choose --css` takes a folder, and a yellow or pale colour field passes when it should.
+- **Evals**: graders failed pages that handle reduced motion and clean-up through the kit's own parts, and looked for steps that no longer exist.
+
 ## [0.5.0] - 2026-12-18
 
 Execution. 0.4.0 had a sound method and still produced the same page as no skill at all: measured on real sessions, the skill was loaded for none of twelve ordinary requests, and when it was loaded its deal was run and then ignored, so the typeface, palette, layout and motion were chosen by the model while it wrote CSS (Instrument Serif, cream and terracotta, no images, no motion, in two different setups). This version makes the method execute: it is loaded by a hook before the first file, starts from one command that turns the brief into frames concrete enough to build, retrieves for each frame a few references that fit it (F.O.R.C.E.) including a layout its sketch starts from, builds from a tested kit of GSAP and WebGL parts, finds real or honestly generated pictures, and keeps the session open until the evidence says it is finished. The diagnosis, the measurements and what Taste does differently are in the [execution study](research/EXECUTION_STUDY.md). The method changes, so this is a minor version. One page was taken through every tool during development, to test the tools; no comparison and no paid model evaluation has been run on it.

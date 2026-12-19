@@ -6,6 +6,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 The method is argued, not measured. Closing that gap comes before adding to it.
 
+- **The concept stage measured on a model.** Ten recorded runs of one brief found three ideas in 25 of 30 treatments, and the rules added because of it have not been run on a model yet ([concept research, section e](research/CONCEPT_RESEARCH.md)). The same ten runs, repeated, say whether they work.
 - **A generation benchmark of 0.5**: the comparison in the [execution study](research/EXECUTION_STUDY.md#1-what-was-measured) repeated on the current release, for a portfolio, a creative studio, an architecture studio, a SaaS landing page and an editorial site, with screenshots, judged blind. 0.5's changes are argued from the measured failure of 0.4.0, not yet measured themselves.
 - **Activation re-measured on a model** with the current classifier; the 12 of 12 was measured on an earlier version of the hook.
 - **A first model-evaluation run** on the current release, with and without the plugin, and its results published honestly, including the cases that fail ([testing](docs/development/testing.md#3-model-evaluations-paid-opt-in)).
@@ -16,6 +17,14 @@ The method is argued, not measured. Closing that gap comes before adding to it.
 - **Calibrating the bounds on distinctiveness:** the register's usual share of sections that carry the device (a quarter, half, three quarters) is reasoned from a dozen award-recognised sites, not measured across many.
 - **The interaction check on real projects:** it is proven on two fixture pages and a handful of public sites. Running it on real builds will show which probes raise false alarms (canvas-drawn content, custom scrollers, frameworks that attach handlers in unusual ways) and which defects it still misses.
 - **Calibrating the structural signature** on a wider set of real pages than the fixtures: re-capturing the reference corpus and the stock pages agents make, so the similarity at which the uniqueness gate warns is measured, not chosen.
+
+## Next releases: engines for the ideas
+
+The concept stage asks for ideas the kit has no part for. 0.5.1 deferred these on purpose: its own builds did not need them, and each needs the full part contract (a designed still, real text in the page, tiers, a pause off screen, a lost context survived, a clean unmount, a keyboard path, an entry in the catalogue).
+
+- **0.6, the native platform:** view transitions and scroll-driven animation where the browser has them, with the kit's GSAP parts as the fallback. With it, the moments that join one thing to the next: a loader that becomes the first screen, one stage shared by several sections, and choreography for a wordmark and for a thing assembled from its pieces.
+- **0.7, one family of surfaces:** the WebGL surfaces rewritten in TSL, so one source serves WebGPU and WebGL, with an atmosphere and a camera path that follows the scroll.
+- **0.8, objects and sound:** 3D models, sound with a control and a silent default, and image and film jobs handed to a generator the user already has.
 
 ## Next: coverage
 
