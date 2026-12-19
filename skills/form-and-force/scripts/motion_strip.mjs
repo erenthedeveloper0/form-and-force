@@ -29,7 +29,7 @@
 //                             so hover styles behind (hover: hover) correctly do not apply
 //   --reduced                 Add a second strip under prefers-reduced-motion: reduce
 //   --wait <ms>               Settle time after load before the trigger (default 1200)
-//   --out <dir>               Output directory (default: <tmp>/ff-motion/<slug>-<time>)
+//   --out <dir>               Output directory (default: .ff/evidence/motion/… in a build, else <tmp>/ff-motion/<slug>-<time>)
 //   --json                    Print the inventory as JSON
 //
 // Also measured: layout shift during the moment (something being pushed), and
@@ -42,9 +42,9 @@
 // Playwright is resolved as in audit_page.mjs (project first, then FF_PLAYWRIGHT_DIR).
 
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, slug, stamp, toUrl } from './browser.mjs';
+import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, slug, stamp, openTarget } from './browser.mjs';
+import { outDir } from './evidence.mjs';
 
 const args = process.argv.slice(2);
 const opts = { target: null, trigger: null, before: null, span: null, frames: 10, rate: 0.1, interrupt: null, exit: null, clip: null, viewport: '1440x900', reduced: false, wait: 1200, out: null, json: false };
@@ -97,8 +97,9 @@ let vp;
 try { [vp] = parseViewports(opts.viewport); } catch (e) { fail(e.message); }
 const span = opts.span || (trigger.kind === 'load' ? 1800 : 900);
 const narrow = vp.width < 900;
-const url = toUrl(opts.target);
-const dir = opts.out || path.join(os.tmpdir(), 'ff-motion', `${slug(url)}-${stamp()}`);
+const opened = await openTarget(opts.target);
+const url = opened.shown;
+const dir = opts.out || outDir('motion', `${slug(url)}-${stamp()}`);
 fs.mkdirSync(dir, { recursive: true });
 
 // Scales the page's JavaScript clocks. Installed before any page script.
@@ -216,7 +217,7 @@ async function capture(browser, reduced) {
   };
 
   if (trigger.kind === 'scroll') {
-    await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+    await page.goto(opened.url, { waitUntil: 'load', timeout: 45000 });
     await sleep(opts.wait);
     const m = /^(\d+)-(\d+)$/.exec(trigger.arg);
     const from = Number(m[1]), to = Number(m[2]);
@@ -233,14 +234,14 @@ async function capture(browser, reduced) {
     let clip = null, t0;
     if (trigger.kind === 'load') {
       await cdp.send('Animation.setPlaybackRate', { playbackRate: opts.rate }).catch(() => {});
-      await page.goto(url, { waitUntil: 'commit', timeout: 45000 });
+      await page.goto(opened.url, { waitUntil: 'commit', timeout: 45000 });
       if (opts.clip && opts.clip !== 'viewport') {                  // framed where the element first appears
         await page.waitForSelector(opts.clip, { state: 'attached', timeout: 8000 }).catch(() => {});
         clip = await clipFor(page);
       }
       t0 = Date.now();
     } else {
-      await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+      await page.goto(opened.url, { waitUntil: 'load', timeout: 45000 });
       await sleep(opts.wait);
       if (before) { await act(page, before); await sleep(700); }
       clip = await clipFor(page);
@@ -332,6 +333,7 @@ try {
   if (opts.reduced) runs.push(await capture(browser, true));
 } catch (e) {
   await browser.close().catch(() => {});
+  await opened.close();
   const line = String(e.message || e).split('\n')[0];
   console.error('motion_strip: ' + (/Timeout/i.test(line) ? `could not reach the trigger's element within 8 s (${line.slice(0, 120)}). Check the selector, and use --before if something has to be opened first.` : line));
   process.exit(1);
@@ -360,6 +362,7 @@ const perRow = runs[0].frames.length <= 8 ? runs[0].frames.length : Math.ceil(ru
 const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .strip{display:grid;grid-template-columns:repeat(${perRow},max-content);gap:6px} .strip img{height:${perRow > 6 ? 200 : 260}px}</style><h1>motion strip · ${esc(url)}</h1>${runs.map(strip).join('')}`;
 const sheet = await renderHtml(browser, html, path.join(dir, 'strip.jpg'), { quality: 74 });
 await browser.close();
+await opened.close();
 
 const report = { url, trigger: opts.trigger, before: opts.before, rate: opts.rate, spanMs: span, viewport: opts.viewport, strip: sheet, dir,
   touch: narrow, exit: opts.exit, hint,

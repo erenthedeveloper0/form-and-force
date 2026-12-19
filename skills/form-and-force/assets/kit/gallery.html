@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form &amp; Force kit: every part, mounted</title>
+<!-- The kit's own test page: each part on neutral styling, with public-domain NASA and NACA
+     photographs (photos/credits.json). It shows how the parts behave, never how a project should look. -->
+<style>
+  :root { --dur-scene: 900ms; --dur-move: 420ms; --dur-quick: 200ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-move: cubic-bezier(0.65, 0, 0.35, 1); --stagger-step: 70ms; --travel-lg: 40px;
+          --ff-c1: #ecebe6; --ff-c2: #1c1c1a; --ff-c3: #8d8a80; --ff-c4: #d2471f; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.5 system-ui, sans-serif; background: #f4f3ef; color: #1c1c1a; }
+  section, .block { min-height: 60vh; padding: 8vh 6vw; border-top: 1px solid #ccc; }
+  h1, h2 { font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.4em; }
+  h1 { font-size: clamp(48px, 9vw, 140px); line-height: 0.95; }
+  h2 { font-size: clamp(28px, 4vw, 56px); line-height: 1; }
+  .tag { font: 12px/1 ui-monospace, monospace; color: #666; margin-bottom: 1em; display: block; }
+  img { display: block; max-width: 100%; height: auto; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
+  .grid3 figure { margin: 0; aspect-ratio: 4 / 5; }
+  .grid3 img { width: 100%; height: 100%; object-fit: cover; }
+  [data-ff="pinned-steps"] { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: start; }
+  [data-ff="pinned-steps"] [data-ff-visuals] { aspect-ratio: 4 / 3; background: #ddd; order: 2; }
+  [data-ff="pinned-steps"].is-live { height: 100vh; }
+  [data-ff="pinned-steps"] ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 3vh; }
+  [data-ff="pinned-steps"]:not(.is-live) [data-ff-step-visual] img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  [data-ff="horizontal-track"] article { width: 34vw; }
+  [data-ff="horizontal-track"] article > div { aspect-ratio: 4 / 5; overflow: hidden; }
+  [data-ff="horizontal-track"] img { width: 100%; height: 100%; object-fit: cover; }
+  [data-ff="zoom-through"] [data-ff-window] { aspect-ratio: 16 / 9; }
+  [data-ff="zoom-through"] [data-ff-after] { position: relative; z-index: 2; color: #fff; padding: 6vh 6vw; }
+  [data-ff="zoom-through"].is-live [data-ff-after] { position: absolute; left: 0; bottom: 0; }
+  [data-ff="flip-index"] [data-ff-controls] { gap: 0.5em; margin-bottom: 1em; }
+  [data-ff="flip-index"] [aria-pressed="true"] { background: #1c1c1a; color: #fff; }
+  [data-ff-items] { list-style: none; padding: 0; margin: 0; }
+  [data-ff-items].is-list li { display: flex; justify-content: space-between; border-bottom: 1px solid #bbb; padding: 0.6em 0; }
+  [data-ff-items].is-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1vw; }
+  [data-ff-items].is-grid li { aspect-ratio: 1; background: #e3e1da; padding: 0.8em; }
+  [data-ff="hover-preview"] { list-style: none; padding: 0; margin: 0; }
+  [data-ff="hover-preview"] a { display: block; font-size: clamp(28px, 5vw, 72px); color: inherit; text-decoration: none; border-bottom: 1px solid #bbb; padding: 0.15em 0; }
+  [data-ff="image-trail"] { min-height: 80vh; display: grid; place-items: center; }
+  [data-ff="marquee"] span { font-size: clamp(32px, 6vw, 96px); padding-right: 0.6em; white-space: nowrap; }
+  [data-ff="draw-line"] svg { width: 100%; height: auto; stroke: #1c1c1a; fill: none; stroke-width: 2; }
+  [data-ff="noise-field"], [data-ff="contour"] { min-height: 80vh; color: #fff; display: grid; align-content: end; }
+  [data-ff="contour"] { color: #1c1c1a; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+  .duo figure, .duo a { margin: 0; aspect-ratio: 4 / 3; display: block; }
+  .duo img { width: 100%; height: 100%; object-fit: cover; }
+  [data-ff="point-field"] { font-size: clamp(80px, 16vw, 260px); line-height: 1; font-weight: 800; margin: 0; }
+  [data-ff="type-weight"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: clamp(60px, 12vw, 200px); line-height: 1; }
+  [data-ff="magnetic"] { display: inline-block; padding: 1.2em 2.4em; border-radius: 99px; background: #1c1c1a; color: #fff; text-decoration: none; }
+  [data-ff="observer-slides"] [data-ff-slide] { min-height: 70vh; display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center; padding: 8vh 6vw; background: #f4f3ef; }
+  [data-ff="observer-slides"] [data-ff-slide]:nth-child(2) { background: #e3e1da; } [data-ff="observer-slides"] [data-ff-slide]:nth-child(3) { background: #1c1c1a; color: #f4f3ef; }
+  [data-ff="observer-slides"] figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; } [data-ff="observer-slides"] figure img { width: 100%; height: 100%; object-fit: cover; }
+  [data-ff="observer-slides"] [data-ff-slides-count] { right: 6vw; bottom: 4vh; font: 12px/1 ui-monospace, monospace; margin: 0; }
+  [data-ff="shared-detail"] { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5vw; }
+  [data-ff="shared-detail"] a { color: inherit; text-decoration: none; display: grid; gap: 0.5em; } [data-ff="shared-detail"] img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  [data-ff="aperture-pass"] h2 { font-size: clamp(64px, 14vw, 220px); font-weight: 800; } [data-ff="aperture-pass"] [data-ff-aperture-media] { aspect-ratio: 16 / 9; }
+  [data-ff="aperture-pass"] [data-ff-after] { padding: 6vh 6vw; color: #fff; }
+  [data-ff="compare"] { max-width: 1100px; }
+  [data-ff="drag-strip"] [data-ff-track] a { width: 26vw; color: inherit; text-decoration: none; } [data-ff="drag-strip"] img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  [data-ff="scrub-type"] { font-size: clamp(28px, 3.6vw, 52px); line-height: 1.15; max-width: 22ch; --ff-muted: #6b6960; }
+  .treat { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; } .treat figure { margin: 0; aspect-ratio: 4 / 3; --ff-duo-dark: #2a1a4a; --ff-duo-light: #f2d9b3; }
+  .treat .ff-grain { aspect-ratio: 4 / 3; background: #e6ddcc; display: grid; place-items: center; font-size: clamp(28px, 4vw, 56px); }
+  @media (max-width: 899px) { [data-ff="shared-detail"] { grid-template-columns: repeat(2, 1fr); } [data-ff="drag-strip"] [data-ff-track] a { width: 64vw; } .treat, [data-ff="observer-slides"] [data-ff-slide] { grid-template-columns: 1fr; } }
+  @media (max-width: 899px) { .grid3, .duo, [data-ff="pinned-steps"] { grid-template-columns: 1fr; } [data-ff="horizontal-track"] article { width: 72vw; } [data-ff-items].is-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+</head>
+<body>
+<nav data-ff="menu-overlay" aria-label="Gallery" class="block" data-ff-opts='{"close":"Close"}'><button type="button" data-ff-menu-toggle>Menu</button><div data-ff-menu-panel><ul><li><a href="#top">Top of the gallery</a></li><li><a href="#index">The index</a></li><li><a href="#points">The points</a></li></ul><p>menu-overlay · a sample navigation</p></div></nav>
+<div data-ff="curtain-loader" data-ff-opts='{"once":false,"min":0.3,"max":1}'><span>Kit</span></div>
+<header class="block"><span class="tag">lines-mask · load</span><h1 data-ff="lines-mask" data-ff-opts='{"trigger":"load"}'>Every part of the kit, mounted on one page</h1></header>
+<section><span class="tag">clip-reveal · frame-drift</span><div class="grid3" data-ff="clip-reveal"><figure><img src="photos/fan-wall.webp" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1600" height="1205" loading="lazy"></figure><figure><img src="photos/paper-glider.webp" alt="A white dart of a glider hanging in a dark steel hall" width="1600" height="1342" loading="lazy"></figure><figure><img src="photos/drive-fan.webp" alt="A wooden fan with thin blades laid out like a star on a hangar floor" width="1600" height="1066" loading="lazy"></figure></div>
+  <div class="grid3" data-ff="frame-drift" style="margin-top:4vh"><figure><img src="photos/icefall.webp" alt="Glacier ice pouring through a valley, seen from orbit in pale blue" width="1500" height="1503" loading="lazy"></figure><figure><img src="photos/landing-craft.webp" alt="A landing craft mounted in the open mouth of a wind tunnel" width="1600" height="1238" loading="lazy"></figure><figure><img src="photos/drive-frame.webp" alt="Steel bracing rising in front of round concrete openings" width="1200" height="1301" loading="lazy"></figure></div></section>
+<section data-ff="pinned-steps"><div data-ff-visuals></div><ol>
+  <li data-ff-step><h2>Measure</h2><p>Two lines about the first step of a real process.</p><figure data-ff-step-visual><img src="photos/exhaust-cooler.webp" alt="Pipes and a round pressure vessel packed into one engineered mass" width="1600" height="1088" loading="lazy"></figure></li>
+  <li data-ff-step><h2>Draw</h2><p>Two lines about the second step.</p><figure data-ff-step-visual><img src="photos/fan-blades.webp" alt="A row of carved wooden fan blades laid side by side on a workshop bench" width="1600" height="1137" loading="lazy"></figure></li>
+  <li data-ff-step><h2>Build</h2><p>Two lines about the third step.</p><figure data-ff-step-visual><img src="photos/tunnel-bay.webp" alt="A cathedral of steel trusses around six round openings, the ground still bare earth" width="1360" height="835" loading="lazy"></figure></li></ol></section>
+<section data-ff="horizontal-track" aria-label="Horizontal track"><div data-ff-track>
+  <article><div><img data-ff-drift src="photos/fan-wall.webp" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1600" height="1205" loading="lazy"></div><h3>One</h3></article><article><div><img data-ff-drift src="photos/paper-glider.webp" alt="A white dart of a glider hanging in a dark steel hall" width="1600" height="1342" loading="lazy"></div><h3>Two</h3></article>
+  <article><div><img data-ff-drift src="photos/drive-fan.webp" alt="A wooden fan with thin blades laid out like a star on a hangar floor" width="1600" height="1066" loading="lazy"></div><h3>Three</h3></article><article><div><img data-ff-drift src="photos/icefall.webp" alt="Glacier ice pouring through a valley, seen from orbit in pale blue" width="1500" height="1503" loading="lazy"></div><h3>Four</h3></article>
+  <article><div><img data-ff-drift src="photos/landing-craft.webp" alt="A landing craft mounted in the open mouth of a wind tunnel" width="1600" height="1238" loading="lazy"></div><h3>Five</h3></article></div></section>
+<section data-ff="zoom-through"><div data-ff-window><img src="photos/ring-sections.webp" alt="Curved steel ring sections lying on open ground before they are lifted into place" width="1600" height="1048" loading="lazy"></div><div data-ff-after><h2>The detail becomes the world</h2></div></section>
+<section data-ff="flip-index"><span class="tag">flip-index</span><div data-ff-controls><button data-ff-layout="list">List</button><button data-ff-layout="grid">Grid</button><button data-ff-filter="*">All</button><button data-ff-filter="type">Type</button><button data-ff-filter="web">Web</button></div>
+  <ul data-ff-items class="is-list"><li data-ff-item data-tags="type">Specimen<span>2026</span></li><li data-ff-item data-tags="web">Archive<span>2025</span></li><li data-ff-item data-tags="type web">Index<span>2025</span></li><li data-ff-item data-tags="web">Atlas<span>2024</span></li><li data-ff-item data-tags="type">Grotesk<span>2024</span></li><li data-ff-item data-tags="web">Tide<span>2023</span></li></ul></section>
+<section data-ff="cursor" id="index"><span class="tag">hover-preview · cursor</span><ul data-ff="hover-preview"><li><a href="#one" data-ff-src="photos/fan-wall.webp" data-ff-alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" data-cursor="View">First project</a></li><li><a href="#two" data-ff-src="photos/paper-glider.webp" data-ff-alt="A white dart of a glider hanging in a dark steel hall" data-cursor="View">Second project</a></li><li><a href="#three" data-ff-src="photos/drive-fan.webp" data-ff-alt="A wooden fan with thin blades laid out like a star on a hangar floor" data-cursor="View">Third project</a></li></ul></section>
+<section data-ff="image-trail"><h2>Move across this section</h2><template data-ff-images><img src="photos/fan-wall.webp" alt="" width="1600" height="1205" loading="lazy"><img src="photos/paper-glider.webp" alt="" width="1600" height="1342" loading="lazy"><img src="photos/drive-fan.webp" alt="" width="1600" height="1066" loading="lazy"><img src="photos/icefall.webp" alt="" width="1500" height="1503" loading="lazy"></template></section>
+<div class="block"><span class="tag">marquee</span><div data-ff="marquee" aria-label="Disciplines"><div data-ff-row><span>Type</span><span>Motion</span><span>Interfaces</span><span>Systems</span></div></div></div>
+<figure class="block" data-ff="draw-line"><svg viewBox="0 0 800 200" role="img" aria-label="A route"><path d="M10 150 C 150 10, 250 190, 400 100 S 650 20, 790 120"/><line x1="10" y1="180" x2="790" y2="180"/></svg></figure>
+<section data-ff="noise-field"><h2>noise-field</h2></section>
+<section data-ff="contour"><h2>contour</h2></section>
+<section class="duo"><figure data-ff="dither"><img src="photos/exhaust-cooler.webp" alt="Pipes and a round pressure vessel packed into one engineered mass" width="1600" height="1088" loading="lazy"></figure><a data-ff="image-displace" href="#d"><img src="photos/fan-blades.webp" alt="A row of carved wooden fan blades laid side by side on a workshop bench" width="1600" height="1137" loading="lazy"></a></section>
+<section class="duo"><figure data-ff="image-dissolve" id="dissolve"><img src="photos/tunnel-bay.webp" alt="A cathedral of steel trusses around six round openings, the ground still bare earth" width="1360" height="835" loading="lazy"><img src="photos/ring-sections.webp" alt="Curved steel ring sections lying on open ground before they are lifted into place" width="1600" height="1048" loading="lazy"><img src="photos/drive-fan.webp" alt="A wooden fan with thin blades laid out like a star on a hangar floor" width="1600" height="1066" loading="lazy"></figure>
+  <ul><li><a data-ff-show="0" data-ff-for="dissolve" href="#a">Show A</a></li><li><a data-ff-show="1" data-ff-for="dissolve" href="#b">Show B</a></li><li><a data-ff-show="2" data-ff-for="dissolve" href="#c">Show C</a></li></ul></section>
+<section data-ff="ink-trail" id="points" style="--ff-c2:#d2471f"><h2 data-ff="point-field">Points</h2></section>
+<section><h2 data-ff="type-weight" data-ff-opts='{"min":150,"max":950,"width":[60,140]}'>Weight</h2><p><a data-ff="magnetic" href="#m"><span data-ff-label>Magnetic control</span></a></p></section>
+<section><span class="tag">scrub-type · scramble-text</span><p><span data-ff="scramble-text" data-ff-opts='{"trigger":"enter","chars":"upperCase"}'>Chapter 04</span></p>
+  <p data-ff="scrub-type">A statement that fills in as it is read: the reader's own scroll is the tempo, so nothing plays at them and the words arrive at the pace they are taken in.</p></section>
+<section data-ff="observer-slides" aria-label="Chapters" style="padding:0">
+  <article data-ff-slide><div><span class="tag">observer-slides · 1</span><h2>One gesture, one chapter</h2><p>The page still scrolls; a flick only chooses where it lands.</p></div><figure><img src="photos/icefall.webp" alt="Glacier ice pouring through a valley, seen from orbit in pale blue" width="1500" height="1503" loading="lazy"></figure></article>
+  <article data-ff-slide><div><span class="tag">observer-slides · 2</span><h2>The next one slides over</h2><p>The last chapter sinks back rather than wiping away.</p></div><figure><img src="photos/landing-craft.webp" alt="A landing craft mounted in the open mouth of a wind tunnel" width="1600" height="1238" loading="lazy"></figure></article>
+  <article data-ff-slide><div><span class="tag">observer-slides · 3</span><h2>Past the last, the page goes on</h2><p>Keys, the scrollbar and anchors work throughout.</p></div><figure><img src="photos/drive-frame.webp" alt="Steel bracing rising in front of round concrete openings" width="1200" height="1301" loading="lazy"></figure></article>
+  <p data-ff-slides-count></p></section>
+<section><span class="tag">shared-detail</span><ul data-ff="shared-detail" data-ff-opts='{"more":"Open the sample"}'>
+  <li><a href="#atlas" data-ff-detail-item><img src="photos/fan-wall.webp" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1600" height="1205" loading="lazy"><span>Atlas</span><template data-ff-detail><h2>Atlas</h2><p>Two lines on what the project was, in the studio's own words.</p></template></a></li>
+  <li><a href="#tide" data-ff-detail-item><img src="photos/paper-glider.webp" alt="A white dart of a glider hanging in a dark steel hall" width="1600" height="1342" loading="lazy"><span>Tide</span><template data-ff-detail><h2>Tide</h2><p>The second project's two lines.</p></template></a></li>
+  <li><a href="#grotesk" data-ff-detail-item><img src="photos/drive-fan.webp" alt="A wooden fan with thin blades laid out like a star on a hangar floor" width="1600" height="1066" loading="lazy"><span>Grotesk</span></a></li>
+  <li><a href="#archive" data-ff-detail-item><img src="photos/fan-blades.webp" alt="A row of carved wooden fan blades laid side by side on a workshop bench" width="1600" height="1137" loading="lazy"><span>Archive</span></a></li></ul></section>
+<section data-ff="aperture-pass" style="padding:0"><h2 data-ff-aperture-word>Atlas</h2><figure data-ff-aperture-media><img src="photos/ring-sections.webp" alt="Curved steel ring sections lying on open ground before they are lifted into place" width="1600" height="1048" loading="lazy"></figure><div data-ff-after><p>aperture-pass: through the letter, into the picture.</p></div></section>
+<section><span class="tag">compare</span><figure data-ff="compare" data-ff-opts='{"before":"July 1943","after":"June 1944"}'><img src="photos/fan-wall-frame.webp" alt="The same wall of six openings in 1943, when it was only steel frames and daylight" width="1600" height="1205" loading="lazy"><img src="photos/fan-wall.webp" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1600" height="1205" loading="lazy"></figure></section>
+<section data-ff="drag-strip" aria-label="Drag strip"><span class="tag">drag-strip</span><div data-ff-track>
+  <a href="#s1"><img src="photos/fan-wall.webp" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1600" height="1205" loading="lazy"><span>One</span></a><a href="#s2"><img src="photos/paper-glider.webp" alt="A white dart of a glider hanging in a dark steel hall" width="1600" height="1342" loading="lazy"><span>Two</span></a><a href="#s3"><img src="photos/drive-fan.webp" alt="A wooden fan with thin blades laid out like a star on a hangar floor" width="1600" height="1066" loading="lazy"><span>Three</span></a>
+  <a href="#s4"><img src="photos/icefall.webp" alt="Glacier ice pouring through a valley, seen from orbit in pale blue" width="1500" height="1503" loading="lazy"><span>Four</span></a><a href="#s5"><img src="photos/landing-craft.webp" alt="A landing craft mounted in the open mouth of a wind tunnel" width="1600" height="1238" loading="lazy"><span>Five</span></a><a href="#s6"><img src="photos/drive-frame.webp" alt="Steel bracing rising in front of round concrete openings" width="1200" height="1301" loading="lazy"><span>Six</span></a></div></section>
+<section class="treat"><figure class="ff-duotone"><img src="photos/fan-blades.webp" alt="A row of carved wooden fan blades laid side by side on a workshop bench" width="1600" height="1137" loading="lazy"></figure><div class="ff-grain"><span>ff-duotone · ff-grain</span></div></section>
+<footer class="block" data-ff="page-transition" data-ff-opts='{"label":"Gallery"}'><span class="tag">page-transition</span><p>Links to other pages of this site wipe a panel over the page; this gallery has one page, so it only mounts.</p></footer>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

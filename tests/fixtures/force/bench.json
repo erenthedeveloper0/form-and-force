@@ -1,0 +1,998 @@
+{
+  "about": "F.O.R.C.E. retrieval benchmark. Each case is a brief and what its author judged acceptable for it, case by case against catalog.json: for each role, every entry that can be defended for that brief, so a set is deliberately wider than any single pick; 'never' lists what the brief rules out. The author is the agent that built the kit, not a panel, and the sets were reviewed while reading the ranker's output, so they record judgement about fit, not the ranker's own scores. Run: node skills/form-and-force/scripts/force.mjs bench --file tests/fixtures/force/bench.json A case may also list 'relevant': entries acceptable as a supporting reference in any role; precision counts the selected entries found in the role sets or there.",
+  "cases": [
+    {
+      "id": "generic-portfolio",
+      "brief": "Make me a portfolio site.",
+      "expect": {
+        "site": "portfolio",
+        "unknown": [
+          "composition",
+          "direction",
+          "motion",
+          "triggers",
+          "tech"
+        ],
+        "roles": {
+          "structure": [
+            "index-table",
+            "contact-sheet",
+            "split-case",
+            "perimeter-frame",
+            "studio-index",
+            "salon-wall",
+            "swiss-axis",
+            "horizon-strip"
+          ],
+          "motion": [
+            "lines-mask",
+            "clip-reveal",
+            "flip-index",
+            "hover-preview",
+            "shared-detail",
+            "scramble-text",
+            "scrub-type",
+            "drag-strip",
+            "frame-drift",
+            "type-weight",
+            "title-river",
+            "one-of-many",
+            "staged-subject",
+            "horizontal-track",
+            "grid-entrance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "creative-developer",
+      "brief": "A portfolio for a creative developer who builds WebGL experiments",
+      "expect": {
+        "site": "portfolio",
+        "profile": "shader",
+        "wants": {
+          "tech": [
+            "webgl"
+          ]
+        },
+        "roles": {
+          "visual": [
+            "noise-field",
+            "contour",
+            "dither",
+            "image-displace",
+            "image-dissolve",
+            "ink-trail",
+            "liquid-reveal",
+            "disperse",
+            "set-in-words"
+          ],
+          "structure": [
+            "index-table",
+            "contact-sheet",
+            "split-case",
+            "perimeter-frame",
+            "studio-index",
+            "salon-wall",
+            "swiss-axis",
+            "horizon-strip"
+          ],
+          "motion": [
+            "lines-mask",
+            "clip-reveal",
+            "flip-index",
+            "hover-preview",
+            "shared-detail",
+            "scramble-text",
+            "scrub-type",
+            "drag-strip",
+            "frame-drift",
+            "type-weight",
+            "title-river",
+            "one-of-many",
+            "staged-subject",
+            "horizontal-track",
+            "grid-entrance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "creative-agency",
+      "brief": "Homepage for an AI agency, bold and experimental, with WebGL and scroll storytelling",
+      "expect": {
+        "profile": "shader",
+        "wants": {
+          "motion": [
+            "storytelling"
+          ],
+          "triggers": [
+            "scroll"
+          ],
+          "tech": [
+            "webgl"
+          ]
+        },
+        "roles": {
+          "visual": [
+            "noise-field",
+            "contour",
+            "dither",
+            "image-displace",
+            "image-dissolve",
+            "ink-trail",
+            "liquid-reveal",
+            "disperse",
+            "set-in-words"
+          ],
+          "motion": [
+            "draw-line",
+            "observer-slides",
+            "pinned-steps",
+            "scrub-type",
+            "horizontal-track",
+            "aperture-pass",
+            "zoom-through",
+            "staged-subject",
+            "path-traveller",
+            "title-river",
+            "depth-type"
+          ],
+          "structure": [
+            "perimeter-frame",
+            "index-table",
+            "studio-index",
+            "monolith-open",
+            "split-case",
+            "swiss-axis",
+            "horizon-strip"
+          ]
+        }
+      }
+    },
+    {
+      "id": "studio",
+      "brief": "Build a creative studio website.",
+      "expect": {
+        "site": "studio",
+        "roles": {
+          "structure": [
+            "index-table",
+            "perimeter-frame",
+            "split-case",
+            "studio-index",
+            "contact-sheet",
+            "monolith-open",
+            "swiss-axis",
+            "salon-wall",
+            "broadsheet"
+          ],
+          "motion": [
+            "curtain-loader",
+            "clip-reveal",
+            "lines-mask",
+            "frame-drift",
+            "shared-detail",
+            "flip-index",
+            "hover-preview",
+            "scrub-type",
+            "drag-strip",
+            "zoom-through",
+            "assemble",
+            "pinned-steps",
+            "title-river",
+            "one-of-many",
+            "staged-subject",
+            "slice-shift"
+          ]
+        },
+        "relevant": [
+          "frame-drift"
+        ]
+      }
+    },
+    {
+      "id": "saas",
+      "brief": "Landing page for a SaaS analytics product",
+      "expect": {
+        "site": "saas",
+        "profile": "saas",
+        "roles": {
+          "structure": [
+            "console-stage",
+            "strata-bands",
+            "specimen-sheet"
+          ],
+          "motion": [
+            "lines-mask",
+            "pinned-steps",
+            "draw-line",
+            "flip-index",
+            "scrub-type",
+            "observer-slides",
+            "assemble",
+            "path-traveller",
+            "shape-shift"
+          ]
+        }
+      }
+    },
+    {
+      "id": "architecture",
+      "brief": "Website for a small architecture studio in Lisbon",
+      "expect": {
+        "site": "studio",
+        "roles": {
+          "structure": [
+            "index-table",
+            "perimeter-frame",
+            "split-case",
+            "studio-index",
+            "contact-sheet",
+            "monolith-open",
+            "plan-key",
+            "horizon-strip",
+            "salon-wall",
+            "swiss-axis"
+          ],
+          "motion": [
+            "curtain-loader",
+            "clip-reveal",
+            "lines-mask",
+            "frame-drift",
+            "shared-detail",
+            "flip-index",
+            "hover-preview",
+            "scrub-type",
+            "drag-strip",
+            "zoom-through",
+            "to-drawing",
+            "staged-subject",
+            "one-of-many",
+            "slice-shift",
+            "title-river"
+          ]
+        },
+        "relevant": [
+          "frame-drift"
+        ]
+      }
+    },
+    {
+      "id": "editorial",
+      "brief": "An editorial long read about the history of a river",
+      "expect": {
+        "site": "editorial",
+        "wants": {
+          "direction": [
+            "editorial"
+          ],
+          "motion": [
+            "chronicle"
+          ]
+        },
+        "roles": {
+          "structure": [
+            "margin-column",
+            "strata-bands",
+            "overlap-pair",
+            "margin-longread",
+            "broadsheet"
+          ],
+          "motion": [
+            "draw-line",
+            "lines-mask",
+            "scrub-type",
+            "clip-reveal",
+            "pinned-steps",
+            "frame-drift",
+            "time-rail",
+            "path-traveller",
+            "telegram-type",
+            "staged-subject"
+          ]
+        }
+      }
+    },
+    {
+      "id": "webgl-hero",
+      "brief": "Add a WebGL hero to my homepage",
+      "expect": {
+        "profile": "shader",
+        "wants": {
+          "tech": [
+            "webgl"
+          ]
+        },
+        "roles": {
+          "visual": [
+            "noise-field",
+            "contour",
+            "dither",
+            "image-displace",
+            "image-dissolve",
+            "ink-trail",
+            "liquid-reveal",
+            "disperse",
+            "set-in-words"
+          ],
+          "structure": [
+            "monolith-open",
+            "perimeter-frame",
+            "horizon-strip",
+            "overlap-pair"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gsap-sequence",
+      "brief": "A GSAP scroll sequence that tells the product story step by step",
+      "expect": {
+        "wants": {
+          "motion": [
+            "procedure"
+          ],
+          "triggers": [
+            "scroll"
+          ],
+          "tech": [
+            "gsap"
+          ]
+        },
+        "roles": {
+          "motion": [
+            "pinned-steps",
+            "observer-slides",
+            "draw-line",
+            "scrub-type",
+            "horizontal-track",
+            "aperture-pass",
+            "staged-subject",
+            "path-traveller",
+            "to-drawing",
+            "shape-shift"
+          ],
+          "structure": [
+            "aperture-chronicle",
+            "strata-bands",
+            "console-stage",
+            "specimen-sheet",
+            "monolith-open",
+            "horizon-strip"
+          ]
+        },
+        "relevant": [
+          "telegram-type"
+        ]
+      }
+    },
+    {
+      "id": "typography",
+      "brief": "A typography-led website for a type foundry",
+      "expect": {
+        "wants": {
+          "composition": [
+            "typographic"
+          ],
+          "direction": [
+            "type"
+          ]
+        },
+        "roles": {
+          "structure": [
+            "perimeter-frame",
+            "specimen-sheet",
+            "monolith-open",
+            "index-table",
+            "swiss-axis",
+            "broadsheet"
+          ],
+          "motion": [
+            "type-weight",
+            "shared-detail",
+            "scrub-type",
+            "scramble-text",
+            "lines-mask",
+            "compare",
+            "telegram-type",
+            "depth-type",
+            "grid-entrance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "navigation",
+      "brief": "Make the navigation menu nicer",
+      "expect": {
+        "wants": {
+          "sections": [
+            "navigation"
+          ]
+        },
+        "roles": {
+          "motion": [
+            "menu-overlay"
+          ]
+        },
+        "relevant": [
+          "perimeter-frame"
+        ]
+      }
+    },
+    {
+      "id": "page-transitions",
+      "brief": "Add page transitions",
+      "expect": {
+        "wants": {
+          "motion": [
+            "transition"
+          ],
+          "triggers": [
+            "route"
+          ]
+        },
+        "roles": {
+          "motion": [
+            "page-transition"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gallery",
+      "brief": "A photography gallery for a wedding photographer",
+      "expect": {
+        "wants": {
+          "direction": [
+            "photo"
+          ]
+        },
+        "roles": {
+          "structure": [
+            "contact-sheet",
+            "split-case",
+            "index-table",
+            "salon-wall",
+            "horizon-strip"
+          ],
+          "motion": [
+            "clip-reveal",
+            "shared-detail",
+            "drag-strip",
+            "hover-preview",
+            "flip-index",
+            "image-trail",
+            "frame-drift",
+            "zoom-through",
+            "one-of-many",
+            "title-river",
+            "open-plane",
+            "horizontal-track"
+          ]
+        }
+      }
+    },
+    {
+      "id": "constrained",
+      "brief": "Portfolio site with no WebGL and no images, it has to be fast",
+      "expect": {
+        "constraints": [
+          "no-webgl",
+          "no-images"
+        ],
+        "never": [
+          "noise-field",
+          "contour",
+          "dither",
+          "image-displace",
+          "image-dissolve",
+          "ink-trail",
+          "clip-reveal",
+          "contact-sheet",
+          "split-case",
+          "hover-preview",
+          "image-trail",
+          "compare",
+          "shared-detail",
+          "liquid-reveal",
+          "lens",
+          "disperse",
+          "material-seam",
+          "set-in-words"
+        ],
+        "roles": {
+          "structure": [
+            "index-table",
+            "perimeter-frame",
+            "margin-column",
+            "broadsheet",
+            "swiss-axis"
+          ],
+          "motion": [
+            "lines-mask",
+            "type-weight",
+            "draw-line",
+            "scramble-text",
+            "scrub-type",
+            "flip-index",
+            "grid-entrance",
+            "telegram-type"
+          ]
+        }
+      }
+    },
+    {
+      "id": "negated-webgl",
+      "brief": "A portfolio for a motion designer, no WebGL please",
+      "expect": {
+        "site": "portfolio",
+        "constraints": [
+          "no-webgl"
+        ],
+        "never": [
+          "noise-field",
+          "contour",
+          "dither",
+          "image-displace",
+          "image-dissolve",
+          "ink-trail",
+          "liquid-reveal",
+          "lens",
+          "disperse",
+          "material-seam",
+          "set-in-words"
+        ],
+        "roles": {
+          "structure": [
+            "index-table",
+            "contact-sheet",
+            "split-case",
+            "perimeter-frame",
+            "studio-index",
+            "salon-wall",
+            "swiss-axis",
+            "horizon-strip"
+          ],
+          "motion": [
+            "lines-mask",
+            "clip-reveal",
+            "flip-index",
+            "hover-preview",
+            "shared-detail",
+            "scramble-text",
+            "scrub-type",
+            "drag-strip",
+            "frame-drift",
+            "type-weight",
+            "title-river",
+            "one-of-many",
+            "staged-subject",
+            "horizontal-track",
+            "grid-entrance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "restaurant",
+      "brief": "Website for a neighbourhood restaurant",
+      "expect": {
+        "site": "place",
+        "roles": {
+          "structure": [
+            "monolith-open",
+            "overlap-pair",
+            "strata-bands",
+            "aperture-chronicle",
+            "split-case",
+            "horizon-strip"
+          ],
+          "motion": [
+            "draw-line",
+            "clip-reveal",
+            "lines-mask",
+            "frame-drift",
+            "zoom-through",
+            "scrub-type",
+            "drag-strip",
+            "shared-detail",
+            "path-traveller",
+            "staged-subject"
+          ]
+        }
+      }
+    },
+    {
+      "id": "before-after",
+      "brief": "Site for a builder that shows renovations before and after",
+      "expect": {
+        "site": "service",
+        "wants": {
+          "motion": [
+            "before-after"
+          ]
+        },
+        "roles": {
+          "motion": [
+            "compare"
+          ],
+          "structure": [
+            "margin-column",
+            "split-case",
+            "strata-bands"
+          ]
+        },
+        "relevant": [
+          "draw-line",
+          "material-seam",
+          "to-drawing"
+        ]
+      }
+    },
+    {
+      "id": "quiet-service",
+      "brief": "A calm, simple site for a dental clinic",
+      "expect": {
+        "site": "service",
+        "never": [
+          "curtain-loader",
+          "cursor",
+          "image-trail",
+          "marquee",
+          "magnetic",
+          "assemble",
+          "depth-type",
+          "open-plane",
+          "disperse",
+          "liquid-reveal",
+          "one-of-many"
+        ],
+        "roles": {
+          "structure": [
+            "margin-column",
+            "split-case",
+            "strata-bands",
+            "margin-longread"
+          ],
+          "motion": [
+            "draw-line",
+            "lines-mask",
+            "clip-reveal",
+            "path-traveller",
+            "telegram-type",
+            "flip-index"
+          ]
+        }
+      }
+    },
+    {
+      "id": "docs",
+      "brief": "Documentation site for an open source command-line tool",
+      "expect": {
+        "site": "docs",
+        "roles": {
+          "structure": [
+            "margin-column",
+            "index-table",
+            "broadsheet"
+          ],
+          "motion": [
+            "flip-index",
+            "draw-line"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dashboard",
+      "brief": "An analytics dashboard for a logistics team",
+      "expect": {
+        "site": "dashboard",
+        "roles": {
+          "structure": [
+            "console-stage"
+          ]
+        },
+        "relevant": [
+          "draw-line"
+        ]
+      }
+    },
+    {
+      "id": "shop",
+      "brief": "Online shop for handmade ceramics",
+      "expect": {
+        "site": "commerce",
+        "roles": {
+          "structure": [
+            "specimen-sheet",
+            "contact-sheet",
+            "split-case",
+            "monolith-open",
+            "salon-wall"
+          ],
+          "motion": [
+            "clip-reveal",
+            "shared-detail",
+            "drag-strip",
+            "hover-preview",
+            "flip-index",
+            "frame-drift",
+            "zoom-through",
+            "one-of-many",
+            "staged-subject"
+          ]
+        },
+        "relevant": [
+          "material-seam",
+          "lens"
+        ]
+      }
+    },
+    {
+      "id": "product-object",
+      "brief": "A product page for a new mechanical keyboard",
+      "expect": {
+        "unknown": [
+          "triggers"
+        ],
+        "roles": {
+          "structure": [
+            "specimen-sheet",
+            "monolith-open",
+            "console-stage"
+          ],
+          "motion": [
+            "clip-reveal",
+            "zoom-through",
+            "compare",
+            "shared-detail",
+            "drag-strip",
+            "draw-line",
+            "staged-subject",
+            "to-drawing",
+            "assemble"
+          ]
+        },
+        "relevant": [
+          "lens",
+          "material-seam"
+        ]
+      }
+    },
+    {
+      "id": "frame-specimen",
+      "brief": "Make me a portfolio site.",
+      "frame": {
+        "label": "A",
+        "structure": "specimen",
+        "narrative": "examination",
+        "medium": "object"
+      },
+      "expect": {
+        "roles": {
+          "structure": [
+            "specimen-sheet"
+          ],
+          "motion": [
+            "compare",
+            "zoom-through",
+            "shared-detail",
+            "draw-line"
+          ]
+        },
+        "relevant": [
+          "lens",
+          "to-drawing"
+        ]
+      }
+    },
+    {
+      "id": "frame-counterweight",
+      "brief": "Make me a portfolio site.",
+      "frame": {
+        "label": "B",
+        "structure": "counterweight",
+        "narrative": "chronicle",
+        "medium": "photo"
+      },
+      "expect": {
+        "roles": {
+          "structure": [
+            "split-case"
+          ],
+          "motion": [
+            "drag-strip",
+            "frame-drift",
+            "clip-reveal",
+            "pinned-steps",
+            "horizontal-track",
+            "observer-slides",
+            "one-of-many",
+            "title-river"
+          ],
+          "visual": [
+            "clip-reveal",
+            "duotone",
+            "grain",
+            "frame-drift"
+          ]
+        }
+      }
+    },
+    {
+      "id": "named-liquid",
+      "brief": "A photographer's portfolio with a liquid cursor reveal",
+      "expect": {
+        "site": "portfolio",
+        "roles": {
+          "visual": [
+            "liquid-reveal"
+          ],
+          "structure": [
+            "contact-sheet",
+            "salon-wall",
+            "split-case",
+            "index-table",
+            "horizon-strip"
+          ]
+        }
+      }
+    },
+    {
+      "id": "named-particles",
+      "brief": "A homepage where the photograph disintegrates into particles as you scroll",
+      "expect": {
+        "roles": {
+          "visual": [
+            "disperse"
+          ],
+          "structure": [
+            "monolith-open",
+            "perimeter-frame",
+            "horizon-strip",
+            "overlap-pair"
+          ]
+        }
+      }
+    },
+    {
+      "id": "named-assemble",
+      "brief": "Landing page for a developer tool where the interface assembles itself",
+      "expect": {
+        "roles": {
+          "motion": [
+            "assemble"
+          ],
+          "structure": [
+            "console-stage",
+            "specimen-sheet",
+            "strata-bands"
+          ]
+        }
+      }
+    },
+    {
+      "id": "named-swiss",
+      "brief": "A Swiss minimalist site for a design studio",
+      "expect": {
+        "site": "studio",
+        "wants": {
+          "direction": [
+            "severe",
+            "minimal"
+          ]
+        },
+        "roles": {
+          "structure": [
+            "swiss-axis"
+          ],
+          "motion": [
+            "grid-entrance",
+            "pinned-steps",
+            "flip-index",
+            "hover-preview",
+            "shared-detail",
+            "title-river",
+            "scrub-type",
+            "zoom-through"
+          ]
+        }
+      }
+    },
+    {
+      "id": "named-timeline",
+      "brief": "A museum site with an interactive timeline of the bridge",
+      "expect": {
+        "roles": {
+          "motion": [
+            "time-rail"
+          ]
+        },
+        "relevant": [
+          "margin-longread",
+          "to-drawing",
+          "plan-key",
+          "broadsheet",
+          "margin-column"
+        ]
+      }
+    },
+    {
+      "id": "named-forbidden",
+      "brief": "A portfolio with a liquid cursor reveal, but no WebGL",
+      "expect": {
+        "constraints": [
+          "no-webgl"
+        ],
+        "never": [
+          "liquid-reveal",
+          "lens",
+          "disperse",
+          "noise-field"
+        ],
+        "roles": {
+          "structure": [
+            "index-table",
+            "contact-sheet",
+            "split-case",
+            "perimeter-frame",
+            "studio-index",
+            "salon-wall",
+            "swiss-axis",
+            "horizon-strip"
+          ]
+        }
+      }
+    },
+    {
+      "id": "architecture-portfolio",
+      "brief": "An architecture portfolio",
+      "expect": {
+        "site": "portfolio",
+        "roles": {
+          "structure": [
+            "plan-key",
+            "index-table",
+            "salon-wall",
+            "horizon-strip",
+            "split-case",
+            "swiss-axis"
+          ],
+          "motion": [
+            "to-drawing",
+            "staged-subject",
+            "title-river",
+            "one-of-many",
+            "shared-detail",
+            "hover-preview"
+          ]
+        }
+      }
+    },
+    {
+      "id": "premium-saas",
+      "brief": "A premium SaaS website",
+      "expect": {
+        "site": "saas",
+        "roles": {
+          "structure": [
+            "console-stage",
+            "strata-bands",
+            "specimen-sheet"
+          ],
+          "motion": [
+            "pinned-steps",
+            "draw-line",
+            "assemble",
+            "path-traveller",
+            "shape-shift",
+            "lines-mask"
+          ]
+        }
+      }
+    }
+  ]
+}

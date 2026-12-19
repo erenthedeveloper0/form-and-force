@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habits of a generated page</title>
+<!--
+  Test fixture: defects of habit that only show once a page is drawn. Pale words
+  on a pale picture (and the same words on their own ground, which are fine), a
+  row of large numbers, a soft glow, a box with nothing in it, borders round
+  everything, three sections in a row of one picture beside words, two long
+  texts with nothing to look at, and no second scene. Sample content throughout.
+-->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 Georgia, serif; color: #1c2321; background: #f4f6f5; }
+  section { padding: 90px 5vw; position: relative; }
+  h1 { font-size: 58px; line-height: 1.05; margin: 0; max-width: 14ch; } h2 { font-size: 32px; margin: 0 0 16px; }
+  .open { height: 620px; padding: 0; } .open img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pale { position: absolute; left: 5vw; top: 60px; color: #ffffff; font-size: 20px; margin: 0; }
+  .ground { position: absolute; left: 5vw; bottom: 0; padding: 20px; background: #1c2321; color: #ffffff; margin: 0; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; } .split img { width: 100%; height: auto; } .flip img { order: -1; }
+  .box { border: 1px solid #7a8a85; padding: 24px; margin-top: 20px; min-height: 130px; }
+  .stats { display: flex; gap: 80px; } .stats b { display: block; font-size: 52px; line-height: 1; }
+  .glow { position: absolute; right: 8vw; top: 30px; width: 420px; height: 300px; background: #b9e0d2; filter: blur(70px); }
+  .void { height: 320px; border: 1px solid #7a8a85; background: #e3e9e6; }
+</style>
+</head>
+<body>
+<main>
+<section class="open"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23e8e4da'/%3E%3Cpath d='M0 600 300 180 520 420 640 300 800 600z' fill='%23cfc7b6'/%3E%3C/svg%3E" alt="Sample landscape" width="800" height="600"><p class="pale">Pale words on a pale picture</p><h1 class="ground">Words on their own ground</h1></section>
+<section class="split "><div><h2>Part 1 of the sample</h2><p>Sample words beside one picture, the same arrangement as the section before it.</p><div class="box">A sample note in a border.</div></div><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23e8e4da'/%3E%3Cpath d='M0 600 300 180 520 420 640 300 800 600z' fill='%23cfc7b6'/%3E%3C/svg%3E" alt="Sample picture 1" width="800" height="600"></section>
+<section class="split flip"><div><h2>Part 2 of the sample</h2><p>Sample words beside one picture, the same arrangement as the section before it.</p><div class="box">A sample note in a border.</div></div><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23e8e4da'/%3E%3Cpath d='M0 600 300 180 520 420 640 300 800 600z' fill='%23cfc7b6'/%3E%3C/svg%3E" alt="Sample picture 2" width="800" height="600"></section>
+<section class="split "><div><h2>Part 3 of the sample</h2><p>Sample words beside one picture, the same arrangement as the section before it.</p><div class="box">A sample note in a border.</div></div><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23e8e4da'/%3E%3Cpath d='M0 600 300 180 520 420 640 300 800 600z' fill='%23cfc7b6'/%3E%3C/svg%3E" alt="Sample picture 3" width="800" height="600"></section>
+<section><h2>Numbers</h2><div class="stats"><p><b>98%</b>of samples</p><p><b>12k+</b>sample users</p><p><b>24/7</b>sample support</p></div><div class="box">A sample note in a border.</div><div class="box">Another sample note in a border.</div></section>
+<section><h2>How it is kept</h2><p>The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. </p><div class="box">A sample note in a border.</div><div class="box">Another sample note in a border.</div></section>
+<section><h2>How it is read</h2><p>The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. The workshop keeps its own records and has done so since the first order was taken. Every job is entered with the date it came in, the person who brought it, and what was wrong with it. </p><div class="box">A sample note in a border.</div></section>
+<section><div class="glow"></div><h2>What belongs here</h2><div class="void"></div></section>
+</main>
+</body>
+</html>

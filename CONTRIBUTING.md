@@ -46,7 +46,7 @@ Everything under `skills/form-and-force/` ships to users. Keep development notes
 1. Record each source in [research/RESEARCH_LEDGER.md](research/RESEARCH_LEDGER.md): the question, a link, the source type, the date, the finding, its status (Verified, Inferred or Disputed), and the skill file it informs.
 2. Describe only what you observed. If you inspected loading and scrolling but not hover or drag, say so, and mark the rest *(inferred)*.
 3. When a source is dead or blocked, follow the procedure in [research/SOURCE_STATUS.md](research/SOURCE_STATUS.md): check the original, look for an official successor and for an archive, and record what you found and when. Never invent a URL or an archive.
-4. Do not commit third-party screenshots, images, fonts or copied articles. The validator rejects media files that lack recorded licence provenance. Link to the source instead.
+4. Do not commit third-party screenshots, images, fonts or copied articles. The validator rejects media files that lack recorded licence provenance. Link to the source instead. The one exception is the kit's own photographs (`assets/kit/photos/`): public domain or CC0 only, each with its creator, title, source, licence and alternative text in `credits.json`.
 
 ## Checks before you push
 

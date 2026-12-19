@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: overlap-pair</title>
+<!-- F.O.R.C.E. composition "overlap-pair" (structure: overlap, oblique). Two pictures of one subject, the
+     whole and a detail, laid over each other so the detail explains the whole. The words keep their own corner and
+     touch neither. Pairs with frame-drift, image-dissolve, clip-reveal, liquid-reveal. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,100..900&amp;family=Tenor+Sans&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #e8dbe1; --ff-surface: #cbb3be; --ff-ink: #260d1a; --ff-muted: #6a4758; --ff-line: #c2a5b3; --ff-accent: #8c1d4f; --ff-accent-text: #8c1d4f; --ff-on-accent: #ffffff;
+          --font-display: 'Imbue', Georgia, serif; --font-text: 'Tenor Sans', system-ui, sans-serif; --font-mono: ui-monospace, monospace; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px; font: 400 12px/1.4 var(--font-text); color: var(--ff-muted); }
+  main h1 { --size: 10.4vw; }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="overlap-pair"] {
+    --gut: clamp(14px, 1.8vw, 28px); --size: 5.4vw; /* the headline keeps to four columns: set it to the face */
+    display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto repeat(9, minmax(0, 1fr)); column-gap: var(--gut); padding: 0 var(--gut); height: 100svh; min-height: 640px; box-sizing: border-box;
+    & .op-bar { grid-column: 1 / -1; grid-row: 1; display: flex; justify-content: space-between; gap: var(--gut); padding: 18px 0; font: 400 15px/1 var(--font-text); }
+    & .op-bar a { color: inherit; text-underline-offset: 0.3em; } & .op-bar a:first-child { text-decoration: none; }
+    & .op-whole { grid-column: 6 / -1; grid-row: 2 / 10; margin: 0 calc(-1 * var(--gut)) 0 0; }
+    & .op-detail { grid-column: 4 / 8; grid-row: 6 / -1; margin: 0; z-index: 2; outline: var(--gut) solid var(--ff-ground); }
+    & h1 { grid-column: 1 / 6; grid-row: 2 / 6; align-self: start; margin: 0; font: 400 clamp(44px, var(--size), 220px)/0.82 var(--font-display); letter-spacing: -0.02em; }
+    & h1 em { display: block; padding-left: 0.9em; font-style: normal; color: var(--ff-accent-text); }
+    & .op-cap { grid-column: 1 / 4; grid-row: 7 / -1; align-self: end; margin: 0 0 3vh; font: 400 15px/1.5 var(--font-text); color: var(--ff-muted); text-wrap: pretty; }
+    & .op-cap b { display: block; color: var(--ff-ink); font-weight: 400; font-size: 1.2em; margin-bottom: 0.3em; }
+    & .ff-ph { display: block; width: 100%; height: 100%; object-fit: cover; background: linear-gradient(to top right, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), linear-gradient(to top left, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), var(--ff-surface); }
+    @media (max-width: 760px) {
+      grid-template-columns: repeat(4, 1fr); grid-template-rows: none; grid-auto-rows: auto; height: auto; padding-bottom: 8vh;
+      & h1 { grid-column: 1 / -1; grid-row: 2; margin: 3vh 0; font-size: clamp(52px, 17vw, 84px); }
+      & .op-whole { grid-column: 1 / -1; grid-row: 3; aspect-ratio: 4 / 5; margin-left: calc(-1 * var(--gut)); }
+      & .op-detail { grid-column: 2 / -1; grid-row: 4; aspect-ratio: 1; margin: -26vw calc(-1 * var(--gut)) 0 0; }
+      & .op-cap { grid-column: 1 / -1; grid-row: 5; margin: 4vh 0 0; }
+    }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="overlap-pair">
+<header class="op-bar"><a href="#">House name (sample)</a><span>Collection, season</span><a href="#looks">All looks</a></header>
+  <h1>The whole <em>and the detail</em></h1>
+  <figure class="op-whole"><img class="ff-ph" src="../photos/drive-fan.webp" data-sample="the whole look or object, its lower-left corner quiet where the detail overlaps" alt="A wooden fan with thin blades laid out like a star on a hangar floor" width="1600" height="1400"></figure>
+  <figure class="op-detail"><img class="ff-ph" src="../photos/fan-blades.webp" data-sample="a close detail of the same subject (a seam, a texture)" alt="A row of carved wooden fan blades laid side by side on a workshop bench" width="1000" height="1100"></figure>
+  <p class="op-cap"><b>Look one</b>What it is made of and who made it, in one line a buyer can check. Sample.</p>
+</main>
+<p class="ff-credit">Photographs: NASA and NACA, public domain. Sample words throughout.</p>
+</body>
+</html>

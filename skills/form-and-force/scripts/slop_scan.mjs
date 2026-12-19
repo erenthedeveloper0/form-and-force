@@ -21,6 +21,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { record } from './evidence.mjs';
 
 const argv = process.argv.slice(2);
 if (argv.includes('--help') || argv.includes('-h')) {
@@ -46,7 +47,8 @@ if (dirIdx >= 0) {
   catch (e) { console.error(`slop_scan: cannot read --direction ${file}: ${String(e.message).split('\n')[0]}`); process.exit(2); }
 }
 
-const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'out', 'coverage', '.turbo', '.vercel', '.netlify', '.svelte-kit', '.nuxt', '.output', '.astro', 'vendor', '.cache', 'storybook-static', '__snapshots__', '.ff-audit']);
+// ff-kit is the Form & Force kit as kit.mjs add copied it: its cursor and pointer parts are the kit's own code, not the page's.
+const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'out', 'coverage', '.turbo', '.vercel', '.netlify', '.svelte-kit', '.nuxt', '.output', '.astro', 'vendor', '.cache', 'storybook-static', '__snapshots__', '.ff-audit', 'ff-kit']);
 const EXT = /\.(tsx?|jsx?|mjs|cjs|vue|svelte|astro|html?|css|scss|sass|less|mdx?)$/i;
 // Minified files, type declarations, lock files, and a repository's own documents. A document is Markdown:
 // README.md and SECURITY.md are left out, and pages/security.tsx or Agents.jsx is a page like any other.
@@ -219,7 +221,7 @@ const isVioletish = (c) => { const hs = hueSat(c); return !!hs && hs.s > 0.35 &&
 
 // ---- rules ----
 // cat: A = review trigger, C = failure. sev: info | review | high
-const COPY_CLICHES = /\b(unlock (?:your|the|new)|unleash|supercharg\w*|revolutioni[sz]\w*|game[- ]chang\w*|cutting[- ]edge|next[- ]gen(?:eration)?\b|seamless(?:ly)?|effortless(?:ly)?|elevate your|empower(?:s|ing)? (?:you|your|teams)|transform (?:your|the way)|take (?:\w+ )?to the next level|redefin\w+ (?:the|how)|harness the power|in today'?s (?:fast[- ]paced|digital)|world[- ]class|best[- ]in[- ]class|all[- ]in[- ]one (?:platform|solution)|everything you need|built for the future|the future of \w+|lightning[- ]fast|blazing(?:ly)?[- ]fast|reimagin\w+|unparalleled|state[- ]of[- ]the[- ]art|one[- ]stop[- ]shop|streamline your)\b/i;
+const COPY_CLICHES = /\b(unlock (?:your|the|new)|unleash|supercharg\w*|revolutioni[sz]\w*|game[- ]chang\w*|cutting[- ]edge|next[- ]gen(?:eration)?\b|seamless(?:ly)?|effortless(?:ly)?|elevate your|empower(?:s|ing)? (?:you|your|teams)|transform (?:your|the way)|take (?:\w+ )?to the next level|redefin\w+ (?:the|how)|harness the power|in today'?s (?:fast[- ]paced|digital)|world[- ]class|best[- ]in[- ]class|all[- ]in[- ]one (?:platform|solution)|everything you need|built for the future|the future of \w+|lightning[- ]fast|blazing(?:ly)?[- ]fast|reimagin\w+|unparalleled|state[- ]of[- ]the[- ]art|one[- ]stop[- ]shop|streamline your|whether you'?re an? |more than just an? |look no further|in a world where|it'?s not just about|your (?:one|go)[- ]stop|the ever[- ]evolving|where \w+ meets \w+|at the intersection of)\b/i;
 
 const LINE_RULES = [
   // C — failures
@@ -292,6 +294,36 @@ function ctaPairs(text) {
 const ICON_CARD = /(?:<svg\b|<[A-Z]\w*Icon\b|<(?:Check|Zap|Shield\w*|Lock|Star|Sparkles?|Rocket|Globe|Clock|Users?|Layers|BarChart\w*|Cpu|Cloud|Heart|Bolt|Gauge|Workflow)\b[^>]*\/>|<i\s+class=["'][^"']*\b(?:icon|fa-|bi-|ph-)|<span[^>]*class=["'][^"']*\bicon\b)[\s\S]{0,400}?<h[3-5]\b[\s\S]{0,300}?<p\b/g;
 const ICON_DATA = /\{\s*(?:\w+\s*:\s*[^,{}]+,\s*)*icon\s*:\s*[^,{}]+,\s*(?:\w+\s*:\s*[^,{}]+,\s*)*(?:title|name|heading)\s*:[^{}]+(?:description|desc|text|body|copy)\s*:[^{}]+\}/g;
 
+// ---- copy ----
+// Read on the words a visitor sees (text between tags, alt and aria-label), never on code. Residue is a
+// defect; the rest are triggers to answer, and a page dense with the generated register is over budget.
+const COPY_RULES = {
+  residue: { id: 'copy-residue', cat: 'C', sev: 'high', title: 'Generation residue or sample copy left in the page', why: 'Words from the tool that wrote the page (an assistant\'s aside, a bracketed slot, "insert … here", or a Form & Force composition\'s sample text) ship as broken content. Write the subject\'s own words.' },
+  words: { id: 'slop-words', cat: 'A', sev: 'review', title: 'Words of the generated register', why: 'Delve, tapestry, elevate, seamless, bespoke, leverage and their kin are what generated copy reaches for; each says nothing this subject could not share with any other. Use the plain word or the fact.' },
+  overBudget: { id: 'slop-words-over-budget', cat: 'C', sev: 'high', title: 'Copy written in the generated register', why: 'Six or more of the register\'s words on one page is not a choice of words; the page was not written for this subject. Rewrite it from the subject\'s facts.' },
+  frame: { id: 'contrast-frame', cat: 'A', sev: 'review', title: 'Headline framed as "not X, but Y"', why: 'The contrast frame ("Not a template. A system.", "It\'s not X, it\'s Y") is the generated headline\'s favourite form. Say what the subject is, in its own terms.' },
+  triplet: { id: 'triplet-headline', cat: 'A', sev: 'info', title: 'Headline made of three items', why: 'Three adjectives or nouns in a row ("Fast, simple and secure") is the slogan form; one true claim with its evidence reads as a decision.' },
+  headings: { id: 'generic-headings', cat: 'A', sev: 'review', title: 'Section headings any site could use', why: '"Our services", "Why choose us", "Selected work" name the category\'s sections, not this subject\'s. A heading that says what is in the section is information.' },
+  cast: { id: 'default-cast', cat: 'A', sev: 'review', title: 'A name from the default cast', why: 'Sarah Chen, Alex Rivera and their colleagues are the people generated testimonials and team pages invent. Every person named must be real and named by the client.' },
+};
+const RESIDUE = /\bAs an AI\b|\bI hope this helps\b|\bas of my (?:last|knowledge) (?:update|cutoff)\b|\bCertainly!? Here(?:'s| is)\b|\[(?:Your|Company|Client|Product|Brand|Insert|Add|Placeholder|Headline|Tagline|Name of)\b[^\]\n]{0,40}\]|\b(?:Insert|Add|Put) (?:your |the |a )?(?:copy|text|headline|tagline|image|logo|content|testimonial|quote) here\b|\((?:sample|samples)\)|\bReplace (?:this|it) (?:sample|with the)\b|\bSample (?:project|picture|caption|paragraph|body text|entries|content)\b/i;
+const SLOP_WORDS = /\b(?:delve[sd]?|delving|tapestry|elevat(?:e|es|ed|ing)|unlock(?:s|ed|ing)?|seamless(?:ly)?|cutting[- ]edge|world[- ]class|bespoke|leverag(?:e|es|ed|ing)|robust|holistic|synerg(?:y|ies)|empower(?:s|ed|ing)?|harness(?:es|ed|ing)?|meticulous(?:ly)?|unparalleled|game[- ]chang(?:er|ing)|revolutioni[sz](?:e|es|ed|ing)|transformative|testament to|realm of|embark(?:s|ed|ing)? on|effortless(?:ly)?|supercharg(?:e|es|ed|ing)|next[- ]level|ever[- ]evolving|pivotal|paramount|nestled|boasts?|vibrant|in the heart of|crafted with (?:care|passion|love))\b/gi;
+const GENERIC_HEADINGS = new Set(['our services', 'services', 'what we do', 'features', 'key features', 'why choose us', 'why us', 'about us', 'who we are', 'our story', 'our mission', 'our team', 'meet the team', 'testimonials', 'what our clients say', 'what people say', 'our work', 'selected work', 'recent work', 'featured work', 'featured projects', 'our projects', 'get in touch', 'contact us', "let's talk", 'lets talk', 'how it works', 'our process', 'our values', 'faq', 'faqs', 'frequently asked questions', 'ready to get started', 'pricing plans']);
+const DEFAULT_CAST = /\b(?:Sarah (?:Chen|Johnson|Mitchell|Kim)|Alex (?:Rivera|Chen|Morgan|Thompson)|Marcus (?:Chen|Johnson|Thompson|Webb)|Emily (?:Rodriguez|Chen|Carter|Watson)|Jordan (?:Lee|Blake|Rivera)|Priya (?:Patel|Sharma)|David (?:Kim|Chen|Park)|Michael (?:Chen|Torres)|Jessica (?:Martinez|Lee)|Maya (?:Patel|Rodriguez|Chen)|Elena (?:Rodriguez|Vasquez|Petrova)|Olivia (?:Bennett|Hart)|James (?:Wilson|Carter)|Lena (?:Fischer|Hart))\b/;
+const CONTRAST_FRAME = /^(?:it'?s |this is |we'?re |we are )?not (?:just |only |about |another )?[^.,;!?]{1,48}[.,;:\u2013\u2014-]\s*(?:(?:it'?s|we'?re|but|it is|we are)\s+)?[^.,;!?]{1,48}[.!]?$/i;
+const TRIPLET = /^[\w'\u2019-]+(?:\s[\w'\u2019-]+)?,\s+[\w'\u2019-]+(?:\s[\w'\u2019-]+)?,?\s+(?:and|&)\s+[\w'\u2019-]+(?:\s[\w'\u2019-]+)?[.!]?$/i;
+const decode = (t) => t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+function copyOf(raw) {
+  // Scripts, styles and comments are code, not copy; blanked to the same length so line numbers hold.
+  const markup = raw.replace(/<(script|style)\b[\s\S]*?<\/\1\s*>|<!--[\s\S]*?-->/gi, (m) => m.replace(/[^\n]/g, ' '));
+  const texts = [];
+  for (const m of markup.matchAll(/>([^<>{}]{2,600})</g)) { const t = decode(m[1]); if (/[a-z]{2}/i.test(t)) texts.push({ t, at: m.index }); }
+  for (const m of markup.matchAll(/\b(?:alt|aria-label|title|placeholder)\s*=\s*"([^"]{2,300})"/g)) texts.push({ t: decode(m[1]), at: m.index, attr: true });
+  const heads = [];
+  for (const m of markup.matchAll(/<h([1-6])\b[^>]*>([\s\S]{0,400}?)<\/h\1>/gi)) { const t = decode(m[2].replace(/<[^>]*>/g, ' ')); if (t) heads.push({ level: +m[1], t, at: m.index }); }
+  return { texts, heads };
+}
+
 const FILE_RULES = [
   { id: 'gsap-no-cleanup', cat: 'C', sev: 'high', title: 'GSAP in React effect without context/revert', why: 'Leaks tweens/ScrollTriggers on unmount and double-runs under Strict Mode. Use useGSAP() or gsap.context().revert().', test: (t) => /from\s+['"]gsap['"]/.test(t) && /\buse(?:Layout)?Effect\b/.test(t) && !/useGSAP|gsap\.context|\.revert\(\)|\.kill\(\)/.test(t) },
   { id: 'three-no-dispose', cat: 'A', sev: 'high', title: 'WebGLRenderer without any dispose()', why: 'three.js never frees GPU memory automatically; dispose geometries, materials, textures, render targets and the renderer.', test: (t) => /new\s+(?:THREE\.)?WebGLRenderer\b/.test(t) && !/\.dispose\(\)/.test(t) },
@@ -306,6 +338,16 @@ const add = (rule, file, line, text) => {
   const f = findings.get(rule.id); f.count++;
   if (f.samples.length < MAX) f.samples.push(`${path.relative(root, file)}:${line}${rule.secret ? '' : '  ' + text.trim().replace(/\s+/g, ' ').slice(0, 110)}`);
 };
+
+// The faces generated pages reach for by default: type.json's 'common' faces (the ones
+// start.mjs deals last) and the system and web defaults it never deals at all.
+const COMMON_FACES = (() => {
+  let lib = [];
+  try { lib = Object.entries(JSON.parse(fs.readFileSync(new URL('./type.json', import.meta.url), 'utf8')).faces).filter(([, f]) => f.common).map(([n]) => n); } catch {}
+  return [...new Set([...lib, 'Inter', 'Roboto', 'Open Sans', 'Lato', 'Arial', 'Poppins', 'Montserrat', 'Space Grotesk', 'Geist', 'DM Sans', 'Playfair Display', 'Instrument Serif'])]
+    .sort((a, b) => b.length - a.length);   // longest first, so 'Inter Tight' is not read as 'Inter'
+})();
+const COMMON_FACE_RE = new RegExp(`(?:font-family\\s*:\\s*['"]?|from\\s+['"]next\\/font\\/google['"][^\\n]*|import\\s*\\{\\s*|family=)(${COMMON_FACES.map((n) => n.replace(/ /g, '[ _+]')).join('|')})(?![\\w-])`, 'g');
 
 const agg = { bigMotion: false, entrance: 0, entranceFiles: new Set(), parallax: 0, cursor: 0, smooth: 0, motion: false, reduced: 0, sections: new Set(), radius: {}, fonts: new Set(), scrollTriggerUse: false, scrollTriggerReg: false, violetCss: 0 };
 const SECTION_NAMES = ['Hero', 'Features', 'FeatureGrid', 'Testimonials', 'Pricing', 'FAQ', 'Faq', 'CTA', 'Cta', 'LogoCloud', 'Logos', 'Stats', 'HowItWorks', 'Newsletter'];
@@ -348,6 +390,23 @@ for (const file of files) {
     const data = [...text.matchAll(ICON_DATA)];
     if (cards.length >= 3) add(CONTEXT_RULES.cards, file, lineAt(cards[0].index), `${cards.length} icon + heading + paragraph blocks in this file`);
     else if (data.length >= 3) add(CONTEXT_RULES.cards, file, lineAt(data[0].index), `${data.length} { icon, title, description } items rendered as a list`);
+    const { texts, heads } = copyOf(markup);
+    for (const x of texts) if (RESIDUE.test(x.t)) add(COPY_RULES.residue, file, lineAt(x.at), x.t);
+    const words = [];
+    for (const x of texts) if (!x.attr) for (const m of x.t.matchAll(SLOP_WORDS)) words.push({ w: m[0].toLowerCase(), at: x.at, t: x.t });
+    if (words.length) {
+      const distinct = [...new Set(words.map((w) => w.w))];
+      const over = words.length >= 6 && distinct.length >= 4;
+      add(over ? COPY_RULES.overBudget : COPY_RULES.words, file, lineAt(words[0].at), `${words.length} on this page (${distinct.slice(0, 8).join(', ')})${over ? ': over the budget of five' : ''}`);
+    }
+    for (const h of heads) {
+      if (h.level <= 3 && CONTRAST_FRAME.test(h.t)) add(COPY_RULES.frame, file, lineAt(h.at), h.t);
+      if (h.level <= 2 && TRIPLET.test(h.t)) add(COPY_RULES.triplet, file, lineAt(h.at), h.t);
+    }
+    const generic = heads.filter((h) => h.level >= 2 && h.level <= 3 && GENERIC_HEADINGS.has(h.t.toLowerCase().replace(/[.!?:]+$/, '')));
+    if (generic.length >= 2) add(COPY_RULES.headings, file, lineAt(generic[0].at), generic.map((h) => `"${h.t}"`).join(', '));
+    const cast = texts.find((x) => DEFAULT_CAST.test(x.t));
+    if (cast) add(COPY_RULES.cast, file, lineAt(cast.at), cast.t.match(DEFAULT_CAST)[0]);
   }
   if (!isTest && (template || /\.(tsx|jsx|vue|svelte|astro|html?|mdx)$/i.test(file))) {
     for (const m of markup.matchAll(TAG_RE)) {
@@ -372,7 +431,7 @@ for (const file of files) {
   const base = path.basename(file).replace(/\.\w+$/, '');
   for (const n of SECTION_NAMES) if (base === n || base === n + 'Section' || new RegExp(`(?:function|const)\\s+${n}(?:Section)?\\b`).test(text)) agg.sections.add(n.toLowerCase().replace('featuregrid', 'features'));
   for (const m of text.matchAll(/\brounded-(sm|md|lg|xl|2xl|3xl|full|none|\[[^\]]+\])/g)) agg.radius[m[1]] = (agg.radius[m[1]] || 0) + 1;
-  for (const m of text.matchAll(/(?:font-family\s*:\s*['"]?|from\s+['"]next\/font\/google['"][^\n]*|import\s*\{\s*)(Inter|Roboto|Open_Sans|Open Sans|Lato|Arial|Poppins|Montserrat|Space_Grotesk|Space Grotesk|Geist|DM_Sans|DM Sans|Playfair_Display|Playfair Display|Instrument_Serif|Instrument Serif)\b/g)) agg.fonts.add(m[1].replace('_', ' '));
+  for (const m of text.matchAll(COMMON_FACE_RE)) agg.fonts.add(m[1].replace(/[_+]/g, ' '));
 }
 
 const projectFindings = [];
@@ -402,7 +461,7 @@ const justifiedFindings = [], refusedJustifications = [];
 for (const f of found) if (justified[f.id]) (f.cat === 'C' ? refusedJustifications : justifiedFindings).push(f);
 for (const f of justifiedFindings) f.justified = String(justified[f.id]);
 const all = found.filter((f) => !justifiedFindings.includes(f));
-const violetKinds = ['icon-card-grid', 'stock-cta-pair', 'fragment-headline', 'violet-gradient-tw', 'violet-gradient-css', 'gradient-text', 'glass', 'glow', 'orb', 'emoji-icon', 'stock-ai-icons', 'pill-badge', 'template-stack', 'entrance-everywhere', 'uniform-radius', 'default-theme-tokens', 'eyebrow', 'arrow-suffix'];
+const violetKinds = ['icon-card-grid', 'stock-cta-pair', 'fragment-headline', 'slop-words', 'contrast-frame', 'triplet-headline', 'generic-headings', 'default-cast', 'violet-gradient-tw', 'violet-gradient-css', 'gradient-text', 'glass', 'glow', 'orb', 'emoji-icon', 'stock-ai-icons', 'pill-badge', 'template-stack', 'entrance-everywhere', 'uniform-radius', 'default-theme-tokens', 'eyebrow', 'arrow-suffix'];
 const sameness = all.filter((f) => violetKinds.includes(f.id));
 if (sameness.length >= 3) all.push({ id: 'combined-sameness', cat: 'B', sev: 'high', title: 'Several high-sameness defaults combined', why: 'Each may be defensible alone; together they produce the generic look. Write a justification per pattern or replace them (see references/floor.md §5 and §10).', count: sameness.length, samples: [sameness.map((s) => s.id).join(', ')] });
 
@@ -476,5 +535,6 @@ if (asJson) {
 // --strict: a C finding is exit 1, as it always was. Unread templates with no C finding are exit 2, so a
 // gate cannot take them for a pass and a caller can still tell the two apart.
 const exitCode = !strict ? 0 : summary.C > 0 ? 1 : coverage.status === 'incomplete' ? 2 : 0;
+record('slop scan', { target: root, strict, C: summary.C, A: summary.A, B: summary.B, coverage: coverage.status });
 if (exitCode === 2) console.error(`slop_scan --strict: no C finding, but coverage is incomplete: ${unread}. Exit 2.`);
 process.exit(exitCode);

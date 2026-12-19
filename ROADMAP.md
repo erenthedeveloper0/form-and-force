@@ -6,6 +6,8 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 The method is argued, not measured. Closing that gap comes before adding to it.
 
+- **A generation benchmark of 0.5**: the comparison in the [execution study](research/EXECUTION_STUDY.md#1-what-was-measured) repeated on the current release, for a portfolio, a creative studio, an architecture studio, a SaaS landing page and an editorial site, with screenshots, judged blind. 0.5's changes are argued from the measured failure of 0.4.0, not yet measured themselves.
+- **Activation re-measured on a model** with the current classifier; the 12 of 12 was measured on an earlier version of the hook.
 - **A first model-evaluation run** on the current release, with and without the plugin, and its results published honestly, including the cases that fail ([testing](docs/development/testing.md#3-model-evaluations-paid-opt-in)).
 - **A blind human comparison** of pages made by 0.1.0 and the current method for the same briefs, using the protocol in [testing](docs/development/testing.md#4-human-judgement).
 - **A live-session test** of the plugin: the skill loading and running end to end in Claude Code, not only installing.
@@ -21,7 +23,9 @@ The method is argued, not measured. Closing that gap comes before adding to it.
 - **Windows:** run the free checks and the tools on Windows and fix what breaks.
 - **Templates the scan cannot read** (Pug, Haml, Slim, Razor, JSP, HEEx, Go HTML): rules for the most common, so fewer projects end with incomplete coverage.
 - **Headed rendering for WebGL:** an option for the rendered tools to use a headed browser, for experiences that stall headless.
-- **A finish gate:** an optional Claude Code hook that stops a session from reporting a design finished before the floor, the uniqueness gate and `jury_score.mjs` have run. Considered from the comparison with another design skill; deferred until the free checks have been used on real projects.
+- **Timings in the gate:** the audit holds images and scripts to a weight limit in one run; loading and frame times measured over several loads are not judged yet.
+- **Section layouts, not only openings:** the catalogue's layouts compose a first screen and its continuation; a pricing page, a specification table and a long case study have no layout built for them yet, and F.O.R.C.E. says so instead of pretending.
+- **Retrieval beyond English:** the brief is read with English aliases; another language falls back to the site type's playbook.
 - **A stress test for the first screen:** long names, translated headlines and missing images, rendered at every jury width.
 - **Research upkeep:** a manual browser check of the Deep Beauty reference, and a periodic external link audit ([research gaps](research/RESEARCH_GAPS.md)).
 - **Eval cases for 0.4:** a bounded editorial agency site (convention kept where the visitor's task lives), and a menu and route change that must keep working after navigation.
@@ -37,6 +41,6 @@ The method is argued, not measured. Closing that gap comes before adding to it.
 - **A house style, theme or component library.** The skill has no look of its own, by design.
 - **Native iOS and Android guidance.** The method is for the web.
 - **Paid evaluations in CI**, or any check that needs a secret to run on a pull request.
-- **Telemetry.** The tools send nothing anywhere.
+- **Telemetry.** The tools send nothing about you or your project. The only network requests are the ones each tool names: the image search words (`assets.mjs`), the driver install (`browser.mjs setup`), and the libraries the kit's pages load from a CDN in the visitor's browser.
 
 Suggestions are welcome as [issues](https://github.com/erenthedeveloper0/form-and-force/issues). A suggestion that comes with evidence (a page the method handled badly, a measurement, a source) moves fastest.

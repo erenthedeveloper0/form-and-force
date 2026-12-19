@@ -1,0 +1,342 @@
+/* SPDX-License-Identifier: MIT
+   Form & Force kit: base styles for the parts. The settled state is the base style: without script, under
+   reduced motion, and 2.5 s after load whatever happens (.ff-safe), every part shows its content. A part
+   only hides what it will reveal while .ff-js is set and it has not mounted yet. No colours, fonts or radii
+   here: the page's own tokens style everything (--ff-c1..--ff-c4 feed the surfaces, falling back to the
+   page's text and background). */
+
+/* Arrivals: hidden for the moment between the module loading and the part mounting, never longer. */
+.ff-js:not(.ff-safe) [data-ff="lines-mask"]:not([data-ff-mounted]),
+.ff-js:not(.ff-safe) [data-ff="clip-reveal"]:not([data-ff-mounted]) > *,
+.ff-js:not(.ff-safe) [data-ff="assemble"]:not([data-ff-mounted]) [data-ff-piece],
+.ff-js:not(.ff-safe) [data-ff="grid-entrance"]:not([data-ff-mounted]) [data-ff-cell],
+.ff-js:not(.ff-safe) [data-ff="curtain-loader"]:not([data-ff-mounted]) ~ * { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .ff-js [data-ff] , .ff-js [data-ff] > *, .ff-js [data-ff-piece], .ff-js [data-ff-cell], .ff-js [data-ff="curtain-loader"] ~ * { visibility: visible !important; }
+}
+/* The menu's panel waits for the part, which then closes it; if the part never comes, the list shows. */
+.ff-js:not(.ff-safe) [data-ff="menu-overlay"]:not([data-ff-mounted]) [data-ff-menu-panel] { display: none; }
+
+/* SplitText masks (lines-mask) clip above and below a line, never at its sides, and leave room for accents and
+   tails at tight leading. SplitText sets overflow inline, so this has to win over it. */
+[data-ff="lines-mask"] .ff-line-mask { overflow: visible !important; clip-path: inset(-0.26em -100vw); }
+/* A hanging or indented first line belongs to the first line only, not to each line's own box. */
+[data-ff="lines-mask"] .ff-line-mask ~ .ff-line-mask { text-indent: 0; }
+[data-ff="type-weight"] .ff-char { display: inline-block; font-variation-settings: "wght" var(--w, 400), "wdth" var(--wd, 100); }
+
+/* Pinned steps: static rows by default; .is-live only on wide screens with motion. */
+[data-ff="pinned-steps"] [data-ff-step-visual] { margin: 0; }
+[data-ff="pinned-steps"].is-live [data-ff-visuals] { position: relative; }
+[data-ff="pinned-steps"].is-live [data-ff-step-visual] { position: absolute; inset: 0; }
+[data-ff="pinned-steps"].is-live [data-ff-step-visual] img,
+[data-ff="pinned-steps"].is-live [data-ff-step-visual] video { width: 100%; height: 100%; object-fit: cover; }
+
+/* Horizontal track: a native, snapping, keyboard-scrollable row until the part pins it. */
+[data-ff="horizontal-track"] [data-ff-track] { display: flex; gap: var(--ff-gap, 2vw); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+[data-ff="horizontal-track"] [data-ff-track] > * { flex: 0 0 auto; scroll-snap-align: start; }
+[data-ff="horizontal-track"].is-live [data-ff-track] { overflow: visible; scroll-snap-type: none; width: max-content; }
+[data-ff="horizontal-track"].is-live { overflow: hidden; }
+
+/* Zoom-through: the window is the whole frame until the part takes it over. */
+[data-ff="zoom-through"] [data-ff-window] { overflow: hidden; }
+[data-ff="zoom-through"] [data-ff-window] img, [data-ff="zoom-through"] [data-ff-window] video { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-ff="zoom-through"].is-live { height: 100svh; position: relative; overflow: hidden; }
+[data-ff="zoom-through"].is-live [data-ff-window] { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; will-change: clip-path; }
+
+/* Frames that let a picture drift inside them. */
+[data-ff="frame-drift"] figure, [data-ff="frame-drift"] [data-ff-frame] { overflow: hidden; }
+[data-ff="frame-drift"].is-live img { will-change: transform; }
+
+/* Flip index: controls appear only once the part works. */
+[data-ff="flip-index"] [data-ff-controls] { display: none; }
+[data-ff="flip-index"][data-ff-mounted]:not([data-ff-still]) [data-ff-controls] { display: flex; }
+[data-ff="flip-index"] [data-ff-item][hidden] { display: none !important; }
+
+/* Hover preview: the floating picture, and the inline thumbnails touch screens get instead. */
+.ff-hp-float { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; width: var(--ff-hp-w, 22vw); aspect-ratio: var(--ff-hp-ratio, 4 / 5); overflow: hidden; opacity: 0; visibility: hidden; }
+.ff-hp-float img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ff-hp-thumb { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 0.75em; }
+
+/* Image trail: pictures live in a layer over the section. */
+[data-ff="image-trail"] { position: relative; }
+.ff-trail-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.ff-trail-layer img { position: absolute; left: 0; top: 0; width: var(--ff-trail-w, 14vw); height: auto; opacity: 0; will-change: transform, opacity; }
+
+/* Marquee: the row wraps when it does not move. */
+[data-ff="marquee"] { overflow: hidden; position: relative; }
+[data-ff="marquee"] [data-ff-row] { display: flex; flex-wrap: wrap; gap: var(--ff-gap, 0.6em); }
+[data-ff="marquee"].is-live [data-ff-row] { flex-wrap: nowrap; width: max-content; }
+.ff-marquee-pause { position: absolute; right: 0.5rem; bottom: 0.5rem; z-index: 2; font: inherit; font-size: 0.75rem; }
+
+/* Curtain loader: only ever shown while script runs, gone under reduced motion. */
+[data-ff="curtain-loader"] { display: none; }
+/* Shown until the part lifts it; if the part never arrives, ff-safe (2.5 s) takes it away. */
+.ff-js:not(.ff-safe) [data-ff="curtain-loader"]:not([data-ff-done]), .ff-js [data-ff="curtain-loader"][data-ff-mounted]:not([data-ff-done]) { display: grid; position: fixed; inset: 0; z-index: 100; place-items: center; background: var(--ff-c1, Canvas); color: var(--ff-c2, CanvasText); }
+@media (prefers-reduced-motion: reduce) { .ff-js [data-ff="curtain-loader"] { display: none !important; } }
+
+/* Surfaces: a canvas over a fallback that is already the design. */
+[data-ff-surface], [data-ff="noise-field"], [data-ff="contour"], [data-ff="ink-trail"] { position: relative; }
+.ff-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+[data-ff="noise-field"], [data-ff="contour"] { background: radial-gradient(120% 90% at 20% 10%, var(--ff-c2, transparent), transparent 60%), var(--ff-c1, transparent); }
+[data-ff="noise-field"] > :not(canvas), [data-ff="contour"] > :not(canvas) { position: relative; z-index: 1; }
+[data-ff="image-displace"], [data-ff="dither"], [data-ff="image-dissolve"] { position: relative; overflow: hidden; }
+[data-ff="image-displace"].is-live > img, [data-ff="dither"].is-live > img { opacity: 0; }
+[data-ff="dither"]:not(.is-live) > img { filter: grayscale(1) contrast(1.3); }
+[data-ff="image-dissolve"] > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="image-dissolve"] > img:not(:first-of-type) { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-move, 0.45s) ease; }
+[data-ff="image-dissolve"] > img.is-on { opacity: 1; }
+[data-ff="image-dissolve"].is-live > img { opacity: 0 !important; }
+/* liquid-reveal: before it runs, and without motion, the two pictures stand split down the middle. */
+[data-ff="liquid-reveal"] { position: relative; overflow: hidden; margin: 0; touch-action: pan-y; }
+[data-ff="liquid-reveal"] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="liquid-reveal"] > img[data-ff-under] { clip-path: inset(0 0 0 50%); }
+[data-ff="liquid-reveal"].is-live > img { opacity: 0; clip-path: none; }
+.ff-lr-button { position: absolute; z-index: 1; left: 1rem; bottom: 1rem; min-height: 44px; padding: 0.5em 1em; border: 0; border-radius: 0; font: inherit; color: var(--ff-ink, #111); background: var(--ff-ground, #fff); cursor: pointer; }
+/* lens: the handle is the glass, for a finger and the keyboard. */
+[data-ff="lens"] { position: relative; overflow: hidden; margin: 0; }
+[data-ff="lens"] > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="lens"] > img[data-ff-under] { display: none; }
+[data-ff="lens"].is-live > img { opacity: 0; }
+.ff-lens-handle { position: absolute; z-index: 1; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; }
+.ff-lens-handle:focus-visible { outline: 3px solid var(--ff-accent, Highlight); outline-offset: 4px; }
+/* disperse: side by side until it runs; then the page's own picture stands at each end and the pieces fly between. */
+[data-ff="disperse"] { position: relative; overflow: hidden; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; }
+[data-ff="disperse"] > img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+[data-ff="disperse"].is-live > :is(img, [data-ff-word]) { grid-area: 1 / 1; }
+[data-ff="disperse"].is-live > img { position: absolute; inset: 0; }
+[data-ff="disperse"].is-live:not([data-ff-at="from"]) > :is(img, [data-ff-word]):not([data-ff-to]),
+[data-ff="disperse"].is-live:not([data-ff-at="to"]) > [data-ff-to] { opacity: 0; }
+[data-ff="disperse"] > [data-ff-play] { position: absolute; z-index: 1; left: 1rem; bottom: 1rem; min-height: 44px; }
+[data-ff="point-field"] { position: relative; }
+[data-ff="point-field"].is-live > :not(canvas) { opacity: 0; }
+.ff-ink-layer { position: fixed; inset: 0; pointer-events: none; z-index: 40; mix-blend-mode: var(--ff-ink-blend, multiply); }
+
+/* Page transitions between documents (multi-page sites): one cross-fade, a named element carried across. */
+/* Cross-document view transitions are opt-in (they cross-fade every same-origin navigation, and double up
+   with page-transition): a project that wants them adds @view-transition { navigation: auto; } itself. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-move, 0.4s); animation-timing-function: var(--ease-move, ease); }
+
+
+/* Motion-off control the parts honour (a pause toggle sets it on <html>). */
+html.ff-paused [data-ff] { animation-play-state: paused !important; }
+
+/* menu-overlay: the panel covers the screen; the button stays above it to close it. Without the
+   script none of this applies and the list is an ordinary one. */
+.ff-menu-panel { position: fixed; inset: 0; z-index: 90; overflow-y: auto; display: grid; align-content: center;
+  padding: clamp(24px, 6vw, 96px); background: var(--ff-menu-ground, var(--ff-ink, #111)); color: var(--ff-menu-ink, var(--ff-ground, #fff)); }
+.ff-menu-panel[hidden] { display: none; }
+.ff-menu-panel a { color: inherit; }
+.ff-menu [data-ff-menu-toggle] { position: relative; z-index: 91; }
+html.ff-menu-open { overflow: hidden; }
+html.ff-menu-open .ff-menu [data-ff-menu-toggle] { color: var(--ff-menu-ink, var(--ff-ground, #fff)); background: var(--ff-menu-ground, var(--ff-ink, #111)); border-color: currentColor; }
+
+/* cursor: a follower above everything, never in the way of a click. */
+.ff-cursor { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; width: var(--ff-cursor-size, 12px); height: var(--ff-cursor-size, 12px);
+  margin: calc(var(--ff-cursor-size, 12px) / -2) 0 0 calc(var(--ff-cursor-size, 12px) / -2); border-radius: 50%;
+  background: var(--ff-cursor-colour, var(--ff-ink, #111)); opacity: 0; visibility: hidden; display: grid; place-items: center; }
+.ff-cursor-blend { background: #fff; mix-blend-mode: difference; }
+.ff-cursor-label { font: 500 calc(var(--ff-cursor-size, 12px) * 0.2) / 1 var(--font-text, system-ui); color: var(--ff-ground, #fff); white-space: nowrap; opacity: 0; transition: opacity 120ms; }
+.ff-cursor-blend .ff-cursor-label { color: #000; }
+.ff-cursor[data-state="word"] .ff-cursor-label { opacity: 1; }
+.ff-cursor-none, .ff-cursor-none * { cursor: none; }
+.ff-cursor-none :is(input, textarea, select, [contenteditable="true"]) { cursor: auto; }
+
+/* page-transition: the panel that covers the page between two pages. html.ff-arrive is set by the
+   one line in the head, before the first paint; it lifts by itself if the script never comes. */
+.ff-veil { position: fixed; inset: 0; z-index: 110; pointer-events: none; display: grid; place-items: center;
+  background: var(--ff-veil, var(--ff-ink, #111)); color: var(--ff-ground, #fff); clip-path: inset(100% 0% 0% 0%); visibility: hidden; }
+.ff-veil-label { font: 400 clamp(20px, 3vw, 44px) / 1 var(--font-display, system-ui); }
+html.ff-arrive::before { content: ""; position: fixed; inset: 0; z-index: 110; background: var(--ff-veil, var(--ff-ink, #111)); animation: ff-arrive-off 0.3s 1.4s forwards; }
+@keyframes ff-arrive-off { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { html.ff-arrive::before { display: none; } }
+
+/* SplitText measures real line breaks: balanced wrapping on a split host moves them after the split. lines-mask holds
+   the balanced breaks itself, and the heading is balanced again once it has settled. */
+.ff-js [data-ff="lines-mask"].is-split, .ff-js [data-ff="scrub-type"] { text-wrap: wrap; }
+
+/* Text kept for assistive technology while a copy beside it moves (scramble-text). */
+.ff-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.ff-scramble { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* observer-slides: ordinary sections until the part makes them one pinned screen. */
+[data-ff="observer-slides"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="observer-slides"].is-live [data-ff-slide] { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+[data-ff="observer-slides"].is-live [data-ff-slide] :is(img, video) { will-change: transform; }
+[data-ff="observer-slides"] [data-ff-slides-count]:empty { display: none; }
+[data-ff="observer-slides"].is-live [data-ff-slides-count] { position: absolute; z-index: 5; }
+
+/* compare: side by side without the part; one frame divided by a line with it. */
+[data-ff="compare"] { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ff-gap, 2vw); margin: 0; }
+[data-ff="compare"] > :is(img, picture), [data-ff="compare"] .ff-compare-stage > :is(img, picture) { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="compare"].is-live { display: block; }
+.ff-compare-stage { position: relative; display: grid; aspect-ratio: var(--ff-compare-ratio, 3 / 2); overflow: hidden; touch-action: pan-y; cursor: ew-resize; user-select: none; }
+.ff-compare-stage > :is(img, picture) { grid-area: 1 / 1; -webkit-user-drag: none; }
+.ff-compare-stage > :is(img, picture):nth-of-type(2) { clip-path: inset(0 0 0 var(--ff-cut, 50%)); }
+.ff-compare-line { position: absolute; top: 0; bottom: 0; left: var(--ff-cut, 50%); width: 2px; margin-left: -1px; background: var(--ff-ground, #fff); pointer-events: none; }
+.ff-compare-line::after { content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px solid var(--ff-ground, #fff); }
+.ff-compare-stage:has(.ff-compare-range:focus-visible) .ff-compare-line::after { outline: 3px solid var(--ff-accent, Highlight); outline-offset: 3px; }
+.ff-compare-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.ff-compare-tag { position: absolute; bottom: 0.75rem; z-index: 1; padding: 0.2em 0.5em; font: 500 0.75rem/1.2 var(--font-mono, ui-monospace, monospace); background: var(--ff-ground, #fff); color: var(--ff-ink, #111); }
+.ff-compare-before { left: 0.75rem; } .ff-compare-after { right: 0.75rem; }
+
+/* shared-detail: the dialog the picture travels into. */
+.ff-detail { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: clamp(16px, 4vw, 56px);
+  background: transparent; color: var(--ff-ink, CanvasText); overflow: auto; }
+.ff-detail[open] { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(16px, 4vw, 64px); align-items: center; }
+.ff-detail::backdrop { background: transparent; }
+.ff-detail-ground { position: fixed; inset: 0; z-index: -1; background: var(--ff-ground, Canvas); }
+.ff-detail-figure { margin: 0; height: calc(100svh - 2 * clamp(16px, 4vw, 56px)); display: grid; place-items: center; min-width: 0; }
+.ff-detail-figure img { display: block; object-fit: cover; max-width: 100%; }
+.ff-detail-close { position: fixed; top: clamp(12px, 2vw, 28px); right: clamp(12px, 2vw, 28px); z-index: 2; font: inherit; }
+.ff-detail-body { max-width: 46ch; }
+@media (max-width: 760px) { .ff-detail[open] { grid-template-columns: 1fr; align-content: start; } .ff-detail-figure { height: 58svh; } }
+
+/* aperture-pass: the plate with the word cut out covers the picture while the part runs. */
+[data-ff="aperture-pass"] [data-ff-aperture-media] { margin: 0; }
+[data-ff="aperture-pass"] [data-ff-aperture-media] :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="aperture-pass"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="aperture-pass"].is-live [data-ff-aperture-media] { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; }
+[data-ff="aperture-pass"].is-live [data-ff-aperture-word] { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-ff="aperture-pass"].is-live [data-ff-after] { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; }
+.ff-aperture-plate { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.ff-aperture-fill { fill: var(--ff-ground, Canvas); }
+
+/* drag-strip: a native scroller that a mouse can also throw. */
+[data-ff="drag-strip"] [data-ff-track] { position: relative; display: flex; gap: var(--ff-gap, 2vw); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+[data-ff="drag-strip"] [data-ff-track] > * { flex: 0 0 auto; scroll-snap-align: start; }
+[data-ff="drag-strip"].is-live [data-ff-track] { cursor: grab; scrollbar-width: thin; }
+[data-ff="drag-strip"].is-dragging [data-ff-track] { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+[data-ff="drag-strip"] img { -webkit-user-drag: none; }
+
+/* assemble: the makers, the boxes they mark out, and the way past them. */
+.ff-build { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: visible; }
+.ff-build svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ff-build rect { fill: none; stroke: var(--ff-maker, var(--ff-accent, currentColor)); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ff-maker { position: absolute; left: 0; top: 0; color: var(--ff-maker, var(--ff-accent, currentColor)); will-change: transform; }
+.ff-maker.is-plain { width: 18px; height: 18px; margin: -9px 0 0 -9px; background: linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat, linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat; }
+.ff-build-skip { position: absolute; right: 1rem; bottom: 1rem; z-index: 21; min-width: 44px; min-height: 44px; padding: 0.4em 0.9em; border: 0; font: inherit; font-size: 0.875rem; color: var(--ff-ground, Canvas); background: var(--ff-ink, CanvasText); cursor: pointer; }
+
+/* grid-entrance: the layout's own column lines. A block waiting off to the side must not widen the page. */
+[data-ff="grid-entrance"] { overflow-x: clip; }
+.ff-grid-lines { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.ff-grid-lines i { position: absolute; top: 0; bottom: 0; width: 1px; background: currentColor; opacity: 0.55; transform-origin: 50% 0; }
+
+/* staged-subject: ordinary sections until it runs, then one stage the scenes share. */
+[data-ff="staged-subject"] [data-ff-seat] { margin: 0; overflow: hidden; }
+[data-ff="staged-subject"] [data-ff-seat] :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="staged-subject"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="staged-subject"].is-live [data-ff-scene] { position: absolute; inset: 0; pointer-events: none; }
+[data-ff="staged-subject"].is-live [data-ff-scene][data-ff-now] { pointer-events: auto; z-index: 2; }
+[data-ff="staged-subject"].is-live [data-ff-seat] { opacity: 0; }   /* its picture is in the travelling frame; here it keeps the seat, and its description for a screen reader */
+.ff-subject { position: absolute; left: 0; top: 0; z-index: 1; overflow: hidden; contain: strict; }
+.ff-subject :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* depth-type: a column of large type until the reader walks into it. */
+[data-ff="depth-type"] [data-ff-deep] { margin: 0; }
+[data-ff="depth-type"] [data-ff-end] { margin: 0; }
+[data-ff="depth-type"] [data-ff-end] :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="depth-type"].is-live { position: relative; height: 100svh; overflow: hidden; perspective: var(--ff-lens, 900px); perspective-origin: 50% 50%; }
+[data-ff="depth-type"].is-live [data-ff-deep] { position: absolute; left: 50%; top: 50%; z-index: 1; width: max-content; max-width: 88vw; text-align: center; backface-visibility: hidden; }
+[data-ff="depth-type"].is-live [data-ff-end] { position: absolute; inset: 0; }
+
+/* path-traveller: the whole route and every place until it runs. */
+.ff-route-ahead { opacity: 0.22; }
+.ff-route-stop { fill: var(--ff-ground, Canvas); stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ff-route-stop.is-passed { fill: currentColor; }
+[data-ff="path-traveller"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="path-traveller"].is-live [data-ff-stop] { opacity: 0.3; transition: opacity var(--dur-move, 0.45s) ease; }
+[data-ff="path-traveller"].is-live [data-ff-stop]:is(.is-here, :focus-within) { opacity: 1; }
+
+/* time-rail: a list until the rail exists, then one entry at a time on one stage. */
+[data-ff="time-rail"] [data-ff-entries] { list-style: none; margin: 0; padding: 0; }
+[data-ff="time-rail"].is-live [data-ff-entries] { display: grid; }
+[data-ff="time-rail"].is-live [data-ff-at] { grid-area: 1 / 1; overflow: hidden; }
+.ff-rail { position: relative; height: 72px; touch-action: pan-y; }
+.ff-rail::before { content: ""; position: absolute; left: 0; right: 0; top: 20px; border-top: 1px solid; }
+.ff-rail input { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 44px; margin: 0; opacity: 0; cursor: ew-resize; }
+.ff-rail-ticks { position: absolute; inset: 0; font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
+.ff-rail-ticks i { position: absolute; top: 14px; padding-top: 20px; font-style: normal; border-left: 1px solid; padding-left: 5px; line-height: 1; }
+.ff-rail-ticks i.is-past { border-left-width: 3px; }
+.ff-rail-ticks i.is-last { transform: translateX(-100%); border-left: 0; border-right: 1px solid; padding: 20px 5px 0 0; } .ff-rail-ticks i.is-last.is-past { border-right-width: 3px; }
+.ff-rail-hand { position: absolute; top: 4px; width: 14px; height: 34px; margin-left: -7px; background: var(--ff-accent, currentColor); }
+.ff-rail:has(input:focus-visible) .ff-rail-hand { outline: 3px solid var(--ff-accent, Highlight); outline-offset: 3px; }
+
+/* open-plane: the plain grid the page gives it, until it is a table to push about. */
+[data-ff="open-plane"] [data-ff-plane] { list-style: none; margin: 0; padding: 0; }
+[data-ff="open-plane"]:not(.is-live) [data-ff-plane] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 3vw 2vw; align-items: end; }
+[data-ff="open-plane"] img { display: block; width: 100%; height: auto; }
+[data-ff="open-plane"].is-live { position: relative; height: var(--ff-plane-h, 100svh); overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+[data-ff="open-plane"].is-live.is-dragging { cursor: grabbing; }
+[data-ff="open-plane"].is-live.is-touch { overflow: auto; touch-action: auto; height: 84svh; }
+[data-ff="open-plane"].is-live [data-ff-plane] { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+[data-ff="open-plane"].is-live [data-ff-plane] > * { position: absolute; }
+[data-ff="open-plane"] [data-ff-list] { position: absolute; z-index: 3; right: 1rem; bottom: 1rem; min-height: 44px; }
+[data-ff="open-plane"]:not(.is-live) { position: relative; }
+[data-ff="open-plane"]:not(.is-live) [data-ff-list] { position: sticky; float: right; }
+
+/* slice-shift: both pictures side by side until the strips take over. */
+[data-ff="slice-shift"] { position: relative; overflow: hidden; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+[data-ff="slice-shift"] > img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+[data-ff="slice-shift"].is-live > img { position: absolute; inset: 0; opacity: 0; }
+.ff-slices, .ff-slices > div { position: absolute; overflow: hidden; } .ff-slices { inset: 0; }
+.ff-slices > div > div, .ff-slice-face { position: absolute; width: 100%; height: 100%; } .ff-slice-face { overflow: hidden; left: 0; top: 0; }
+.ff-slice-face img { position: absolute; max-width: none; object-fit: cover; }
+
+/* one-of-many: the wall as the page lays it out; while it runs the host is one screen. */
+[data-ff="one-of-many"] figure { margin: 0; overflow: hidden; }
+[data-ff="one-of-many"] figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="one-of-many"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="one-of-many"].is-live [data-ff-wall] { position: absolute; inset: 0; will-change: auto; }
+[data-ff="one-of-many"].is-live [data-ff-one] { position: relative; z-index: 1; }
+[data-ff="one-of-many"].is-live [data-ff-after] { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; }
+
+/* material-seam: a strip along the picture's lower edge, reaching into the page. */
+[data-ff="material-seam"] { position: relative; z-index: 1; }
+[data-ff="material-seam"] > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ff-seam { position: absolute; left: 0; right: 0; pointer-events: none; }
+
+/* set-in-words: the canvas lies over the picture only. */
+[data-ff="set-in-words"] { margin: 0; }
+[data-ff="set-in-words"] > img { display: block; width: 100%; height: auto; }
+
+/* plate-register */
+[data-ff="plate-register"] { position: relative; margin: 0; }
+[data-ff="plate-register"] > img { display: block; width: 100%; }
+.ff-plates { position: absolute; isolation: isolate; background: #fff; overflow: hidden; } .ff-plates[data-on="light"] { background: #000; }
+.ff-plates > div { position: absolute; inset: 0; }
+.ff-plates > i { position: absolute; width: 22px; height: 22px; background: linear-gradient(currentColor, currentColor) 50% / 1px 100% no-repeat, linear-gradient(currentColor, currentColor) 50% / 100% 1px no-repeat; color: #000; } .ff-plates > i::after { content: ""; position: absolute; inset: 5px; border: 1px solid; border-radius: 50%; } .ff-plates[data-on="light"] > i { color: #fff; }
+
+/* telegram-type: each word its own box while it moves. */
+[data-ff="telegram-type"] :is(.ff-key, .ff-rest) { display: inline-block; }
+
+/* to-drawing: the drawing lies exactly on the photograph. */
+[data-ff="to-drawing"] { margin: 0; }
+[data-ff="to-drawing"] [data-ff-sheet] { position: relative; overflow: hidden; }
+[data-ff="to-drawing"] [data-ff-sheet] > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="to-drawing"] [data-ff-sheet] > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ff-edge { position: absolute; background: currentColor; opacity: 0; pointer-events: none; } .ff-edge[data-way="x"] { top: 0; bottom: 0; width: 2px; margin-left: -1px; } .ff-edge[data-way="y"] { left: 0; right: 0; height: 2px; margin-top: -1px; }
+
+/* title-river: the title over an ordinary grid until the stream runs. */
+[data-ff="title-river"] [data-ff-stream] { list-style: none; margin: 0; padding: 0; }
+[data-ff="title-river"]:not(.is-live) [data-ff-stream] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 200px), 1fr)); gap: 1rem; }
+[data-ff="title-river"] [data-ff-stream] img { display: block; width: 100%; height: auto; }
+[data-ff="title-river"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="title-river"].is-live [data-ff-stream] { position: absolute; inset: 0; z-index: 1; }
+[data-ff="title-river"].is-live [data-ff-stream] > * { position: absolute; left: 0; top: 0; }
+[data-ff="title-river"] [data-ff-bank] { display: inline-block; }
+
+/* Treatments: classes, no script; they read the page's tokens.
+   ff-duotone maps a photograph's darks to one colour and its lights to another. */
+.ff-duotone { position: relative; isolation: isolate; overflow: hidden; background: var(--ff-duo-light, var(--ff-ground, #fff)); }
+.ff-duotone :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(var(--ff-duo-contrast, 1.15)); mix-blend-mode: multiply; }
+.ff-duotone::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--ff-duo-dark, var(--ff-ink, #111)); mix-blend-mode: lighten; }
+/* ff-grain: a still print grain over a surface that is about paper, film or print. Never animated. */
+.ff-grain { position: relative; isolation: isolate; }
+.ff-grain::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--ff-grain, 0.14); mix-blend-mode: var(--ff-grain-blend, multiply);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 160px 160px; }
+
+/* Printing shows the settled page, whatever a part was doing. */
+@media print {
+  [data-ff], [data-ff] * { clip-path: none !important; visibility: visible !important; opacity: 1 !important; transform: none !important; }
+  .ff-aperture-plate, .ff-cursor, .ff-veil, .ff-trail-layer, .ff-ink-layer, .ff-canvas { display: none !important; }
+}

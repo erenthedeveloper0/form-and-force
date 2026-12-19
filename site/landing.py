@@ -75,7 +75,7 @@ class Landing:
 
     def phases(self):
         """The three lines of SKILL.md's loop: deciding, building, judging. Each a list of steps."""
-        m = re.search(r"```\n(read → .+?)\n```", self.skill, re.S)
+        m = re.search(r"```\n((?:start|read) → .+?)\n```", self.skill, re.S)
         lines = [ln.strip().lstrip("→").strip() for ln in m.group(1).split("\n")]
         return [[s.strip() for s in ln.split("→")] for ln in lines]
 

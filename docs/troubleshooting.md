@@ -16,7 +16,7 @@ A release reaches users only when the `version` in `.claude-plugin/plugin.json` 
 ## The skill does not load
 
 **Claude answers without using the skill.**
-It loads when a request is about designing, building, animating or reviewing web interfaces. Invoke it explicitly with `/form-and-force:form-and-force` (as a personal skill, `/form-and-force`). `/plugin` inside a session shows whether the plugin is enabled.
+In the plugin, the prompt hook decides: test what it makes of your words with `node skills/form-and-force/scripts/activate.mjs "<your prompt>"`. It leaves engineering tasks, questions, writing and reports that something is broken alone on purpose. Check that `FF_ACTIVATE` is not `off`, and that `/plugin` shows the plugin enabled (a ZIP or a copied skill has no hooks and loads from its description). Invoke it explicitly with `/form-and-force:form-and-force` (as a personal skill, `/form-and-force`).
 
 **A copied skill is not found.**
 The folder must be named `form-and-force` and contain `SKILL.md` directly: `~/.claude/skills/form-and-force/SKILL.md`, not `~/.claude/skills/skills/form-and-force/`.
@@ -27,7 +27,7 @@ Upload the ZIP built by `tooling/package_skill.py` or attached to a release, not
 ## The rendered tools
 
 **"Playwright not found."**
-The rendered tools never install anything. Install Playwright in the project (`npm i -D playwright && npx playwright install chromium`) or in a scratch directory, and point `FF_PLAYWRIGHT_DIR` at it ([installation](installation.md#optional-rendered-tools)). Never install it globally.
+Run `node skills/form-and-force/scripts/browser.mjs setup` once: it installs the driver into the skill's own cache and uses the browser you have. `browser.mjs doctor` says what it finds. Or install Playwright in the project or a directory of your own and point `FF_PLAYWRIGHT_DIR` at it ([installation](installation.md#optional-rendered-tools)). Never install it globally.
 
 **"Could not launch Chromium."**
 Run `npx playwright install chromium` in the directory where Playwright is installed, or set `FF_CHROMIUM_PATH` to an existing Chromium or Chrome for Testing binary. On Linux, `npx playwright install --with-deps chromium` also installs the system libraries.
@@ -62,6 +62,20 @@ That is the history at work: the dealer steers away from the last two hands and 
 
 **A swap is refused.**
 A swap needs a reason of at least twelve characters that says why the card cannot apply to this project, and each frame may be swapped once.
+
+## Upgrading from 0.4.0
+
+**The session keeps going after Claude says it is done.**
+That is the finish gate: a build `start.mjs` began is finished when the evidence says so. Claude is told what has not run, in order, with the command for each. If you accept the work as it is, say so; Claude records your words with `gate.mjs --done` and the gate lets the session end. It never blocks more than eight times, never blocks a stop that changes nothing, and never blocks a question to you. `FF_GATE=off` turns it off everywhere.
+
+**The gate asks for a verdict on references.**
+F.O.R.C.E. handed the chosen frame a few references; after the build, each gets one word (used, adapted, unused, redundant, failed or generic): `node force.mjs feedback <ids> --verdict <word>`. The verdicts are kept for a person to review and never change the ranking on their own.
+
+**`start.mjs` refuses to start.**
+A plan already exists in `.ff/`. `start.mjs show` prints it; `--force` deals a new one over it.
+
+**`slop_scan` reports `copy-residue` or `slop-words-over-budget`.**
+Both are defects: text a tool left in the page (an assistant's aside, a bracketed slot, a layout's sample caption), or a page written in the generated register. Write the subject's words. Sample content you keep on purpose is labelled as a sample in a way the visitor reads, not with the layout's placeholder text.
 
 ## Upgrading from 0.3.0
 

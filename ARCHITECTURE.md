@@ -13,12 +13,13 @@ Form & Force is a skill: a folder an agent loads, holding an operating manual, a
                     │  skills/form-and-force/                                                   │
                     │    SKILL.md ............ method: the stages, what to load, when to stop    │
                     │    references/ ......... knowledge: method, craft, motion, components,     │
-                    │                          engineering (20 files, flat, linked from SKILL.md) │
-                    │    assets/ ............. templates the agent fills in (6)                  │
-                    │    scripts/ ............ instruments: 14 Node tools, 4 modules, 2 tables    │
+                    │                          engineering (23 files, flat, linked from SKILL.md) │
+                    │    assets/ ............. templates the agent fills in (6), and the kit:     │
+                    │                          motion and WebGL parts, layouts, experiences       │
+                    │    scripts/ ............ instruments: 22 Node tools, 4 modules, 6 tables    │
                     └────────────────────────────────────────────────────────────────────────────┘
         evidence ▲              ▲ verification            ▲ delivery              ▲ explanation & identity
-   research/     │   tests/  evals/                .claude-plugin/          docs/  site/  brand/
+   research/     │   tests/  evals/                .claude-plugin/ hooks/   docs/  site/  brand/
    why it says   │   free checks · browser         plugin + marketplace;    Markdown pages, the
    what it says  │   checks · paid model evals     tooling/package_skill    site built from them,
                  │   (human judgement: protocols)  builds the ZIP           the identity
@@ -28,7 +29,7 @@ Form & Force is a skill: a folder an agent loads, holding an operating manual, a
 | Domain | Directory | Responsibility | Ships to users |
 |---|---|---|---|
 | **The skill** | `skills/form-and-force/` | The method, the knowledge, the templates and the tools an agent uses | Yes: in the plugin and the ZIP |
-| **Delivery** | `.claude-plugin/` | The plugin manifest, the one-plugin marketplace, the listing icon | Yes: in the plugin |
+| **Delivery** | `.claude-plugin/`, `hooks/` | The plugin manifest, the one-plugin marketplace, the listing icon, and the two hooks: activation before the first file, the finish gate at every stop | Yes: in the plugin (the ZIP has no hooks: a personal skill or an upload is loaded by its description) |
 | **Evidence** | `research/` | Sources, measurements and reasoning behind every rule; what could not be established | No |
 | **Verification** | `tests/`, `evals/` | Free deterministic and browser tests; paid, opt-in model evaluations with their fixtures | No |
 | **Documentation** | `docs/`, root `*.md` | Guides, references, development and project documents, readable on GitHub | No |
@@ -44,6 +45,8 @@ The skill's layout follows the [Agent Skills specification](https://agentskills.
 - **The knowledge** is `references/`. It is flat on purpose: every file is one link from `SKILL.md`, files point at each other by section number (`jury.md §8`), and the agent's search commands assume one directory. The grouping (method, craft, motion, components, engineering) is documented in the [reference library](docs/reference/library.md) rather than imposed as folders. The component atlas is one file because it is searched with `grep`, one entry at a time.
 - **The instruments** are `scripts/`. Each does one job at one stage and keeps the same command-line contract. `browser.mjs` (Playwright resolution and rendering), `design_facts.mjs` (page measurement, the structural signature and the category's stock pages), `page_probes.mjs` (in-page probes the audit and the interaction check share: content left unrevealed, image presentation, listener and observer counts, waiting until nothing animates) and `history.mjs` (the local history and lessons store the dealer, the direction check, the uniqueness gate and the feedback tool share) are shared modules; `deck.json` is the dealer's data and `routes.json` the reading routes.
 - **The templates** are `assets/`, the specification's name for files an agent fills in.
+- **The kit** is `assets/kit/`: runnable parts (38 GSAP moments and 12 WebGL and canvas surfaces, mounted by `data-ff` attributes through one loader), fifteen layouts, two treatments and three complete experiences. It is code to adapt, not knowledge to read: `catalog.json` describes every entry, `force.mjs` retrieves the few that fit a frame, `kit.mjs` copies parts into a project and plays them, and three gallery pages run every part so a test can drive them. Its photographs are public-domain pictures from NASA and NACA, credited in `assets/kit/photos/credits.json`.
+- **The execution layer** is a few of the instruments that take the method from a description to a build: `start.mjs` (the brief to a plan and seeded sketches), `force.mjs` (retrieval), `assets.mjs` (pictures), `gate.mjs` with `evidence.mjs` (finished when the evidence says so) and `activate.mjs` (loaded before the first file).
 
 ## Dependencies
 
@@ -93,8 +96,15 @@ Every fact that appears in more than one place has one owner, and a check that c
 | The trigger inventory's grammar | `interaction_check.mjs` (`template`, its header) | `references/motion-craft.md` §15, `assets/motion-score.md` | `test_rendered_tools.py` (sound and broken fixtures) |
 | Lesson classes, promotion and budgets | `history.mjs` (`LESSON_LIMITS`), `feedback.mjs` | `references/repository-workflow.md` §10 | `test_feedback.py` |
 | Page structure and stock pages | `design_facts.mjs` (`designSignature`, `TEMPLATES`) | `uniqueness.mjs`, `sketch_board.mjs`, `direction_check.mjs`, `references/jury.md` §5 | `test_design_intelligence.py` (replayed on recorded facts), `test_rendered_tools.py` |
+| The kit's parts, layouts and experiences | `scripts/catalog.json` | `force.mjs`, `kit.mjs`, `start.mjs`, `references/kit.md` §3 and §8 | `force.mjs validate` (sources, mount functions, checked pages, taxonomy, the loader's surface list), `force.mjs check` (each layout renders the opening it declares), `test_force.py` |
+| Retrieval: taxonomy, aliases, constraints, weights, limits | `scripts/force.json` | `force.mjs`, `references/kit.md` §9 | `force.mjs validate`, `force.mjs bench` against `tests/fixtures/force/bench.json`, `test_force.py` |
+| Site-type playbooks | `scripts/sites.json` | `start.mjs`, `force.mjs`, `references/site-types.md` | `force.mjs validate` (every layout and part it names exists), `test_execution_engine.py` |
+| Typefaces and palettes | `scripts/type.json`, `palette.mjs` (`STRATEGIES`) | `start.mjs`, `slop_scan.mjs` (the common faces) | `test_execution_engine.py`; `tooling/check_type.py` (on demand: every face still served) |
+| What counts as design work | `activate.mjs` (`classify`) | The `UserPromptSubmit` hook, `start.mjs`, `force.mjs` (scope) | `test_execution_engine.py` (positive and negative prompts) |
 
 ## How things flow
+
+**Before the first file.** In the plugin, `hooks/hooks.json` runs `activate.mjs` on every prompt; when the prompt is design work it adds one instruction to load the skill, naming the scope, and otherwise prints nothing. `start.mjs` then writes `.ff/plan.json` with the frames, their type, palette, motion tokens, imagery plan and, from F.O.R.C.E., their references and packet, seeds one sketch per frame from its layout in `.ff/sketches/`, and arms the gate. The finish gate runs at every stop (`gate.mjs --hook`) and reads `.ff/evidence.json`, which the rendered tools append to.
 
 **At work, in an agent session.** The agent reads `SKILL.md`, prints the reading route for the job (`route.mjs`), loads the references a stage needs, runs the tools from `${CLAUDE_SKILL_DIR}/scripts/`, and writes its working records to `.ff/` in the user's project: sketches in `.ff/frames/`, the direction (`direction.json`, checked before sketching), the trigger inventory (`interactions.json`, played by `interaction_check.mjs`), the checkpoints between stages and this client's lessons (`feedback.json`, `lessons.json`), the jury's record (`jury.json`, scored by `jury_score.mjs`). Rendered evidence goes to the system's temporary directory. `~/.form-and-force/history.json` keeps dealt hands, committed directions and the structural signature of each built page, keyed by a hash of the project path, with no page content; `~/.form-and-force/lessons.json` keeps general lessons, as candidates until a second project or a person confirms them. Nothing leaves the machine.
 
@@ -126,7 +136,7 @@ Every Markdown file in the repository, by class. A test fails when a file belong
 |---|---|---|
 | `skills/form-and-force/SKILL.md` | Runtime | The agent, always: the operating manual and router |
 | `skills/form-and-force/references/*.md` | Runtime | The agent, at the stage `route.mjs` names, for every job of the scopes `routes.json` lists |
-| `skills/form-and-force/references/creative-coding.md`, `skills/form-and-force/references/component-architecture.md` | Conditional | The agent, only when a need (`--needs`) or the mode adds them |
+| `skills/form-and-force/references/creative-coding.md`, `skills/form-and-force/references/component-architecture.md`, `skills/form-and-force/references/kit.md`, `skills/form-and-force/references/imagery-sourcing.md` | Conditional | The agent, only when a need (`--needs`) or the mode adds them |
 | `skills/form-and-force/assets/*.md` | Workflow | The agent fills them in: the direction brief, the page plan, the jury brief, the report |
 | `skills/form-and-force/assets/motion-score.md`, `skills/form-and-force/assets/component-spec.md` | Conditional | Filled in only for motion sequences and components |
 | `README.md`, `docs/*.md`, `docs/guides/*.md`, `docs/reference/*.md` | User docs | People installing and using the skill; the site renders them |
@@ -154,4 +164,8 @@ Short records of choices that shape the repository, so they are not re-litigated
 - **Bounded distinctiveness.** 0.4 stops rewarding novelty for its own sake. A direction names what visitors expect and keeps what their task needs; each frame says where its device is spent, and the direction check fails a device worn over every section outside the Radical register. There is no novelty percentage: the register decides how much may be spent.
 - **The jury weights what a visitor feels.** The second rubric moves weight from originality (20 to 5) to motion, imagery and components, because originality is how art direction, composition and specificity look when they come from the subject, and those already mark it. A record on the first rubric is refused with a pointer, not silently re-weighted.
 - **Interactions are checked by doing them.** Reading code cannot tell whether a trigger fires after a route change or on the third open. `interaction_check.mjs` plays the inventory in a browser at every width, repeated, interrupted and reduced, and counts what the page attached, so a leak is a number rather than a suspicion.
+- **Activation by a deterministic hook, not by the description alone.** Measured on 0.4.0, a matching description loaded the skill for none of twelve ordinary requests; a classifier that runs before the model starts loaded it for all twelve ([execution study](research/EXECUTION_STUDY.md)). The description stays, for installs without hooks.
+- **Retrieval is lexical and small.** F.O.R.C.E. ranks a hand-curated catalogue with aliases, regular expressions and weighted overlaps, and returns at most three references. Embeddings, a vector store or a service would add dependencies and opacity for a catalogue of under fifty entries that a person curates; the benchmark decides when that stops being enough.
+- **Code to adapt, not descriptions to imagine.** The largest gap measured against Taste was that its first screen arrives composed as code while this skill's sketch was an empty body. Layouts are runnable pages that seed the sketch, and their declared opening is measured, so a layout cannot claim a structure it does not render.
+- **Weights move only by a person.** Feedback records verdicts and `review` proposes changes; a session never rewrites a weight or an entry, and the benchmark is rerun after a person does.
 - **Lessons are earned.** Feedback between stages is capped at five observations; a lesson outlives its project only as a candidate, becomes a principle only when a second project or a person confirms it, expires when unconfirmed, and never leaves the machine. The store has a budget so the skill improves its decisions without growing its instructions.

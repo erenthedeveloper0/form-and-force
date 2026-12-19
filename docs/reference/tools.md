@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships fourteen command-line tools, four shared modules and two data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the five rendered tools, which is resolved at run time and never installed by the tools themselves.
+The skill ships twenty-two command-line tools, four shared modules and six data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -18,11 +18,17 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 
 | Tool | Needs a browser | Stage |
 |---|---|---|
+| [`activate`](#activate) | No | Before the first file (a hook) |
+| [`start`](#start) | No | Size, direct, derive: one command |
 | [`route`](#route) | No | Size |
 | [`inspect_repo`](#inspect_repo) | No | Read |
 | [`slop_scan`](#slop_scan) | No | Read, floor |
 | [`deal`](#deal) | No | Direct |
+| [`palette`](#palette) | No | Direct (start deals one per frame) |
 | [`direction_check`](#direction_check) | No | Direct |
+| [`force`](#force) | Only `check` | Direct, build, after the build |
+| [`kit`](#kit) | Only `check` | Build, floor |
+| [`assets`](#assets) | Optional (page-size images) | Derive, build |
 | [`motion_tokens`](#motion_tokens) | No | Derive |
 | [`sketch_board`](#sketch_board) | Yes | Direct |
 | [`audit_page`](#audit_page) | Yes | Read, floor, jury |
@@ -31,7 +37,126 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 | [`interaction_check`](#interaction_check) | Yes | Floor, jury |
 | [`jury_score`](#jury_score) | No | Jury |
 | [`feedback`](#feedback) | No | After each milestone |
+| [`gate`](#gate) | No (reads the evidence) | Finish (a hook) |
 | [`contact_sheet`](#contact_sheet) | Yes | Jury |
+| [`browser`](#browser) | Finds or installs one | Before any rendered tool |
+
+## activate
+
+Decides whether a prompt is web design work, so the skill is loaded before the first file is written. In 0.4.0 an installed skill whose description matched was loaded for none of twelve ordinary requests ([execution study](../../research/EXECUTION_STUDY.md)); a deterministic check that runs first replaces the hope that a description is noticed.
+
+```bash
+node scripts/activate.mjs "<prompt>" [--json]   # classify one prompt
+node scripts/activate.mjs --hook                # the plugin's UserPromptSubmit hook: reads the hook's JSON on stdin
+```
+
+Kinds: `site` (scope L, or XL for several pages), `redesign` (L), `section` (one part of a page, M), `motion` (animation, scroll, transitions, WebGL, M), `review`, `none`. A brief without a verb ("Landing page for a SaaS product") is a site; motion the brief rules out ("no WebGL", "a motion designer") is not a request for motion; an engineering task, a question, writing a text, or a report that something is broken, slow or down is `none`. In hook mode it adds one short instruction naming the scope when the prompt is design work, prints nothing otherwise, and never blocks a prompt. `FF_ACTIVATE=off` silences it. Exit 0.
+
+## start
+
+One command from a brief to frames concrete enough to build. It works out the site type, register and scope; deals structurally different frames (`deal`); gives each a type pairing with its font links, a palette as contrast-checked tokens (`palette`), motion tokens, an imagery plan with the commands that acquire it, the sections the site type expects, and, from F.O.R.C.E. (`force`), the references that fit the frame: a layout the sketch starts from, the kit parts that carry its narrative, and a short packet.
+
+```bash
+node scripts/start.mjs "<the brief, in the user's words>" [--site <type>] [--register quiet|composed|expressive|radical]
+     [--scope S|M|L|XL] [--has photo,ui,data,object,video|none] [--frames 3] [--seed <text>]
+     [--json] [--force] [--no-gate] [--history <file> | --no-history]
+node scripts/start.mjs choose <A|B|C|n> [--css <path>]   # commit a frame: plan.chosen, a tokens file, the history
+node scripts/start.mjs show [--json]
+node scripts/start.mjs sites                             # the site types and what each expects
+```
+
+It writes `.ff/plan.json`, `.ff/direction.json` (the cards and the site's twin filled in; the subject, position and device are yours), for L and XL one sketch per frame in `.ff/sketches/`, each seeded with its layout and wired to its fonts, tokens and a copy of the kit, and `.ff/gate.json`, which arms the finish gate unless `--no-gate`. Each sketch's declared structure is the layout's measured signature, so `uniqueness` holds the build to it. Nothing in it is a reason to ask the user a question: every default is written in the plan. A second `start` in the same project is refused without `--force` (exit 1). Exit 0, or 2 on bad input.
+
+## palette
+
+A palette as tokens, not adjectives: a strategy (how much of the page is colour and where it sits) and a hue, computed in OKLCH and corrected until every text pair passes WCAG contrast. Hue is drawn away from the two defaults agents reach for (cream with terracotta, near-black with violet) and from recent projects; each frame of a hand gets a different strategy.
+
+```bash
+node scripts/palette.mjs [--strategy <id>] [--hue <deg>] [--seed <text>] [--avoid 30,140] [--json]
+node scripts/palette.mjs strategies
+node scripts/palette.mjs check <ground hex> <ink hex>   # exit 0 at 4.5:1 or more, else 1
+```
+
+## force
+
+F.O.R.C.E. retrieves, for a brief or a dealt frame, at most three references from the catalogue (`catalog.json`: the kit's parts, fifteen layouts, two treatments and three complete experiences) that fit it and complement each other, and prints a packet of what to take from each. How it ranks is in [kit.md §9](../../skills/form-and-force/references/kit.md#9-force-retrieving-references).
+
+```bash
+node scripts/force.mjs fingerprint "<brief>" [--json]
+node scripts/force.mjs query "<brief>" [--site <type>] [--register <r>] [--scope S|M|L|XL]
+     [--frame <A|B|C>] [--structure <id>] [--narrative <id>] [--medium <id>]
+     [--avoid id,id] [--candidates 5] [--select 3] [--json] [--explain] [--no-cache] [--no-history]
+node scripts/force.mjs packet [--frame <A|B|C>] [--json]   # the packet start stored for a frame
+node scripts/force.mjs show <id> [--source] | list [--kind <k>] [--category <c>]
+node scripts/force.mjs validate [--json]
+node scripts/force.mjs check [<id…>] [--kind composition|experience] [--json]
+node scripts/force.mjs bench --file tests/fixtures/force/bench.json [--json]
+node scripts/force.mjs feedback <id…> --verdict used|adapted|unused|redundant|failed|generic [--note "…"] [--with <id>]
+node scripts/force.mjs feedback --gap "<what was missing>"
+node scripts/force.mjs review [--json]
+```
+
+| Step | What happens |
+|---|---|
+| Fingerprint | The brief becomes explicit wants, wants inferred from the site type (sections only, never taste) and unknowns. Negated words ("no WebGL", "without images") become constraints |
+| Filter | Only an explicit constraint removes an entry, and the packet says what was removed and why |
+| Rank | Seven dimensions, each 0 to 1, weighted by a profile (default: purpose 23, composition 18, visual direction 18, motion 18, trigger 8, technique 8, quality 7). An unknown preference is left out, not scored as a mismatch |
+| Shortlist and triangulate | At most five candidates; then one structural anchor, one motion specialist and one visual direction, each chosen against those already chosen (MMR, λ 0.25) and only on evidence: something the brief says, a section it names, or the site type's own playbook |
+| Retry | When nothing fits well enough, one more pass with the inferred wants relaxed, and the packet says so |
+
+`query` caches results in `.ff/force-cache/` inside a build, keyed by the fingerprint and the catalogue's content hash, so a changed catalogue is never served stale. `feedback` records a verdict per reference in `.ff/force.json` (and ids and verdicts, never the brief, beside the history unless `--no-history`); the finish gate asks for one on each reference the chosen frame was handed. `review` reads the recorded verdicts and proposes changes for a person to make; nothing changes a weight or an entry on its own. `validate` fails on a source that does not exist, a value outside the taxonomy, a page listed as running an entry that does not, an unknown pair, an experience that uses an unknown entry, a layout whose declared opening is not one `design_facts` measures, a duplicate id, and site and alias tables that name what is not there. `check` renders every layout and experience at 1440 and 390 and fails one whose measured opening differs from the one it declares, that overflows, or whose text collides. `bench` runs the reviewed retrieval benchmark ([testing](../development/testing.md)). Exit 0; 1 when validate, check or bench found problems or a query found nothing adequate; 2 on bad input.
+
+## kit
+
+The kit's command line: tested motion and surface parts in `assets/kit/`, mounted by data attributes and given their look by the project's own tokens, words and pictures. Every part has been played in a browser at two widths, with reduced motion and after destroy.
+
+```bash
+node scripts/kit.mjs list [--kind moment|surface] [--site <type>] [--register <r>] [--json]
+node scripts/kit.mjs show <id> [--json]       # markup, options, needs, still and narrow behaviour
+node scripts/kit.mjs add <id…> [--to <dir>]   # copy the loader and these parts into the project
+node scripts/kit.mjs check <url|file|dir> [--plan .ff/plan.json] [--widths 1440,390] [--root <dir>] [--json] [--out <dir>]
+```
+
+`add` copies to `public/ff-kit` when `public/` exists, else `ff-kit`, including a bundle that runs from `file://`. `check` plays the page: every part mounts, nothing fails, nothing stays hidden (also under reduced motion), surfaces draw, and destroy leaves no triggers, canvases or listeners behind; with `--plan`, every part the plan committed to is on the page. A page that loads files through `../` is served from as high as its deepest `../` reaches unless `--root` is given. Exit 1 when a part failed, content stayed hidden, a surface drew nothing, a planned part is missing or destroy leaked; 2 when it could not run.
+
+## assets
+
+Real imagery, honestly sourced. A page with no pictures is not a style; it is usually an agent that had none and did not look.
+
+```bash
+node scripts/assets.mjs search "<2-4 words: the subject's material, place or process>" [--count 12]
+     [--source openverse|commons|all] [--orientation landscape|portrait] [--json]
+node scripts/assets.mjs get <id> [<id> …] --to <image folder> [--widths 800,1600]
+node scripts/assets.mjs art [--surface noise-field|contour|dither] [--count 4] [--size 1600x1000]
+     [--tokens .ff/tokens.css | --colours "#hex,#hex,#hex,#hex"] --to <image folder> [--seed n]
+node scripts/assets.mjs credits [--to <image folder>]
+```
+
+`search` asks Openverse and Wikimedia Commons for photographs under licences that allow commercial use and changes (CC0, public domain, CC BY, CC BY-SA) and writes a numbered contact sheet to look at before choosing. `get` downloads the chosen ones at page sizes, never upscaled, and writes `credits.json` with the credit line each must carry. `art` renders generated stills from the kit's surfaces in the page's palette, labelled as generated and sample: honest covers for sample entries, never a stand-in for someone's real work. Only the search words leave the machine, with a generic User-Agent ([imagery sourcing](../../skills/form-and-force/references/imagery-sourcing.md)).
+
+## gate
+
+The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, `slop_scan`), and reads `.ff/evidence.json` for the rendered ones, each of which must have run after the last change to the page's sources: the sketch board, the kit check, the audit and, for L and XL, uniqueness, the interaction check, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each.
+
+```bash
+node scripts/gate.mjs [--json]                       # 0 PASS, 1 not yet, 2 no build started
+node scripts/gate.mjs --done "<what the user said>"  # disarm, with the user's words recorded
+node scripts/gate.mjs arm [--scope M|L|XL] | disarm | status
+node scripts/gate.mjs --hook                         # the plugin's Stop hook
+```
+
+As a Stop hook it keeps the session working until the gate passes, and never traps it: it acts only where `.ff/gate.json` is armed and only in the session that first stopped there; a stop that changes nothing is let through, as is every stop after eight blocks, and the user is told the gate did not pass; a stop that ends on a question to the user is let through; an idle gate disarms itself. `FF_GATE=off` disables it.
+
+## browser
+
+Finds a browser for the rendered tools, in order: the project's Playwright, `FF_PLAYWRIGHT_DIR`, then the skill's own cache (`~/.cache/form-and-force/playwright`, or under `$XDG_CACHE_HOME`). The browser is Playwright's Chromium when downloaded, else the Chrome, Edge, Chromium or Brave already installed, else `FF_CHROMIUM_PATH`.
+
+```bash
+node scripts/browser.mjs doctor   # what is found, and what to run if nothing is
+node scripts/browser.mjs setup    # playwright-core into the cache (never globally, never into the project); Chromium only when no browser exists
+```
+
+`setup` needs npm and the network once and changes nothing else. Exit 0, or 2 on an unknown command.
 
 ## route
 
@@ -346,7 +471,12 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 |---|---|---|
 | `browser.mjs` | The rendered tools, and the brand renderer (`brand/build.mjs`) | Resolves Playwright, launches Chromium, parses viewports, renders boards and sheets |
 | `design_facts.mjs` | `audit_page`, `sketch_board`, `uniqueness`, `direction_check` | Measures the rendered page and phrases what it finds as questions. Calibrated on 19 reference sites and 11 templates ([instrument calibration](../../research/INSTRUMENT_CALIBRATION.md)). Also builds the structural signature, compares two signatures, and holds the category's stock pages; those were calibrated on fixture pages only ([design intelligence](../../research/DESIGN_INTELLIGENCE.md)) |
-| `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
+| `evidence.mjs` | The rendered tools, `kit`, `force check`, `gate` | Records what ran, when, on what and what it found in `.ff/evidence.json`, only inside a build; holds tool names, times, paths and counts, never page text or screenshots |
+| `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback`, `start`, `force` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
 | `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |
 | `routes.json` | `route` | The reading routes: what every job of a scope reads, and what each mode and need adds or skips |
+| `catalog.json` | `force`, `kit`, `start` | Every reference F.O.R.C.E. can hand over: 38 moments, 12 surfaces, 15 layouts, 2 treatments, 3 experiences, each with its job, principle, adaptation, limits, source and the pages that run it |
+| `force.json` | `force` | The retrieval's taxonomy, aliases, constraints, profiles and weights, role rules and limits |
+| `sites.json` | `start`, `force` | Site-type playbooks: how a brief is recognised, the register a casual request means, the expected sections, the layouts and parts it opens with, and its twin |
+| `type.json` | `start` | Typefaces with their sources, licences and pairings; the common defaults are marked so they are dealt only when nothing else fits |

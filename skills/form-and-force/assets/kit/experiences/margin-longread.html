@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve blades of spruce</title>
+<!-- F.O.R.C.E. experience "margin-longread": a long read that moves in three places only. The headline arrives line by line,
+     one sentence is read at the reader's pace, and the diagram draws as it is reached; the pictures from different
+     archives are printed in the page's two colours so they sit as one set. Parts: lines-mask, scrub-type, draw-line,
+     clip-reveal, duotone, grain.
+     Take the sequence and the parts, never the subject, the words, the palette or the type: those belong to this
+     page. The facts are from NASA's own captions, linked in the footer. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Chivo+Mono:ital,wght@0,100..900;1,100..900&amp;display=swap">
+<style data-ff-demo>
+  :root { color-scheme: light; --ff-ground: #e6ebe4; --ff-surface: #cbd5c9; --ff-ink: #15201a; --ff-muted: #4b5a50; --ff-line: #aebbac; --ff-accent: #0b5c48; --ff-accent-text: #0b5c48; --ff-on-accent: #ffffff;
+          --font-display: 'Newsreader', Georgia, serif; --font-text: 'Newsreader', Georgia, serif; --font-mono: 'Chivo Mono', ui-monospace, monospace;
+          --dur-scene: 900ms; --dur-move: 420ms; --dur-quick: 180ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-exit: cubic-bezier(0.4, 0, 1, 1); --ease-move: cubic-bezier(0.65, 0, 0.35, 1); --stagger-step: 70ms; --travel-lg: 40px; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  a { color: inherit; text-underline-offset: 0.25em; text-decoration-color: color-mix(in oklab, currentColor 45%, transparent); transition: text-decoration-color var(--dur-quick) var(--ease-enter); }
+  a:hover, a:focus-visible { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--ff-accent-text); outline-offset: 3px; }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="margin-column"] {
+    --gut: clamp(16px, 2vw, 32px);
+    display: grid; grid-template-columns: [margin-start] 2fr [spine] minmax(0, 5.4fr) [text-end] 2.6fr [end]; column-gap: calc(var(--gut) * 1.75); padding: 0 var(--gut) 14vh;
+    & .mc-mast { grid-column: margin-start / end; display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 12px; border-bottom: 3px double var(--ff-ink); font: 600 15px/1.2 var(--font-text); }
+    & .mc-mast span { font-weight: 400; color: var(--ff-muted); font-variant-numeric: oldstyle-nums; }
+    & h1 { grid-column: margin-start / end; margin: 8vh 0 0; padding-left: calc(20% + var(--gut)); font: 400 clamp(44px, 6.6vw, 118px)/0.96 var(--font-display); letter-spacing: -0.025em; text-indent: calc(-1 * (20% + var(--gut))); text-wrap: balance; }
+    & .mc-meta { grid-column: margin-start / spine; align-self: start; margin: 5.4vh 0 0; font: 400 15px/1.5 var(--font-text); color: var(--ff-muted); }
+    & .mc-meta b { display: block; color: var(--ff-accent-text); font-weight: 600; }
+    & .mc-stand { grid-column: spine / text-end; margin: 5vh 0 4vh; font: italic 400 clamp(22px, 2vw, 32px)/1.3 var(--font-text); max-width: 34ch; text-wrap: pretty; }
+    /* each row is one paragraph and the note that belongs to it, so a note can never drift from its line */
+    & .mc-row { grid-column: spine / end; display: grid; grid-template-columns: subgrid; }
+    & .mc-row > p { grid-column: 1; margin: 0 0 0.9em; max-width: 64ch; font: 400 clamp(18px, 1.35vw, 21px)/1.58 var(--font-text); hyphens: auto; text-wrap: pretty; }
+    & .mc-row:first-of-type > p::first-letter, & .mc-first > p::first-letter { float: left; font-size: 3.9em; line-height: 0.8; margin: 0.07em 0.08em 0 0; color: var(--ff-accent-text); }
+    & .mc-row > aside { grid-column: 2; margin: 0.35em 0 2.4vh; font: 400 15px/1.45 var(--font-text); color: var(--ff-muted); }
+    & .mc-row figure { margin: 0; } & .mc-row .ff-ph { aspect-ratio: 4 / 3; height: auto; }
+    & sup { color: var(--ff-accent-text); font-size: 0.72em; line-height: 0; font-weight: 600; }
+    & .mc-break { grid-column: margin-start / end; margin: 7vh 0 5vh; display: grid; grid-template-columns: subgrid; }
+    & .mc-break .ff-ph { grid-column: 1 / text-end; aspect-ratio: 2 / 1; height: auto; }
+    & .mc-break figcaption { grid-column: text-end / end; align-self: end; margin: 0; }
+    & .ff-ph { display: block; width: 100%; height: 100%; object-fit: cover; background: linear-gradient(to top right, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), linear-gradient(to top left, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), var(--ff-surface); }
+    & figcaption { font: 400 15px/1.4 var(--font-text); color: var(--ff-muted); margin-top: 8px; }
+    @media (max-width: 860px) {
+      grid-template-columns: [margin-start spine] 1fr [text-end end];
+      & h1 { padding-left: 0; text-indent: 0; margin-top: 5vh; font-size: clamp(38px, 10.5vw, 56px); }
+      & .mc-meta { margin-top: 3vh; } & .mc-stand { margin: 3vh 0; }
+      & .mc-row { display: block; } & .mc-row > aside { margin: 0.4em 0 3vh; padding-left: 16px; border-left: 1px solid var(--ff-accent); }
+      & .mc-break { display: block; } & .mc-break .ff-ph { width: calc(100% + 2 * var(--gut)); margin-inline: calc(-1 * var(--gut)); aspect-ratio: 3 / 2; } & .mc-break figcaption { margin-top: 10px; }
+    }
+  }
+</style>
+<style data-ff-sections>
+  .ml-paper { --ff-grain: 0.08; }
+  .ml-duo { grid-column: 1 / text-end; } .ml-duo.ff-duotone, .mc-row .ff-duotone { --ff-duo-dark: var(--ff-ink); --ff-duo-light: color-mix(in oklab, var(--ff-accent) 16%, var(--ff-ground)); }
+  .mc-row .ff-duotone { margin: 0; }
+  .ml-pull { grid-column: margin-start / end; margin: 11vh 0 10vh; padding: 0; } .ml-pull p { margin: 0 0 0 calc(20% + 2vw); max-width: 19ch; font: 400 clamp(34px, 5vw, 88px)/1 var(--font-display); letter-spacing: -0.025em; }
+  .ml-diagram { grid-column: spine / end; margin: 5vh 0 7vh; display: grid; grid-template-columns: subgrid; align-items: end; } .ml-diagram svg { grid-column: 1; width: 100%; height: auto; fill: none; stroke: var(--ff-accent); stroke-width: 1.6; } .ml-diagram svg text { fill: var(--ff-ink); stroke: none; font: 400 17px var(--font-text); }
+  .ml-diagram figcaption { grid-column: 2; margin: 0; }
+  .ml-h { grid-column: spine / text-end; margin: 4vh 0 2.4vh; font: 500 clamp(24px, 2.1vw, 34px)/1.15 var(--font-display); letter-spacing: -0.01em; }
+  .ml-foot { padding: 3vh clamp(16px, 2vw, 32px) 5vh; border-top: 3px double var(--ff-ink); font: 400 15px/1.5 var(--font-text); position: relative; z-index: 2; } .ml-foot p { margin: 0; max-width: 78ch; }
+  @media (max-width: 860px) { .ml-diagram, .ml-pull, .ml-h { grid-column: 1 / -1; } .ml-diagram { display: block; } .ml-diagram figcaption { margin-top: 10px; } .ml-pull p { margin: 0; } }
+</style>
+<link rel="stylesheet" href="../ff-kit.css">
+</head>
+<body>
+<div class="ml-paper ff-grain"><main>
+<div data-ff-composition="margin-column">
+  <header class="mc-mast">Working Parts <span>A sample issue, on machines</span></header>
+  <h1 data-ff="lines-mask" data-ff-opts='{"trigger":"load"}'>The wind came off twelve blades of spruce</h1>
+  <p class="mc-meta"><b>Machines</b>Cleveland, Ohio<br>1943 to 1951<br>Four minutes</p>
+  <p class="mc-stand">To learn how an engine behaves at altitude, a laboratory in Ohio brought the altitude down to the ground. The part that moved the air was made of wood.</p>
+  <div class="mc-row mc-first"><p>In the summer of 1943 a fan lay in pieces on the floor of a hangar at the Aircraft Engine Research Laboratory in Cleveland. It had twelve blades, each carved from spruce, and once it was together it would measure thirty-one feet from tip to tip.<sup>1</sup> The hangar was there for aeroplanes. For a few weeks it was the only room big enough for a propeller that would never leave the ground.</p>
+    <aside aria-label="Note 1"><sup>1</sup> Figures in this piece are from the laboratory’s own photograph captions, kept by NASA and linked below. Sums are ours and are marked.</aside></div>
+  <div class="mc-row"><p>The fan was for the Altitude Wind Tunnel, built in 1942 and 1943, which the same captions call the first tunnel able to run a full-size engine under the conditions it would meet in flight.<sup>2</sup> That meant three things at once. The air had to be cold. It had to be thin. And it had to be moving, at anything up to five hundred miles an hour.</p>
+    <aside aria-label="Note 2"><figure><div class="ff-duotone"><img class="ff-ph" src="../photos/exhaust-cooler.webp" alt="Pipes and a round pressure vessel packed into one engineered mass" width="1600" height="1088" loading="lazy"></div><figcaption><sup>2</sup> Altitude on the ground takes plumbing. This is the exhaust cooler of a later Cleveland laboratory, in September 1952.</figcaption></figure></aside></div>
+  <div class="mc-row"><p>Cold is refrigeration, and thin is pumps. Moving is a fan, and somebody has to make it. An 18,000-horsepower electric motor stood in the corner of another building and drove the blades through a long shaft, at 410 turns a minute, steadily, for as long as the engineers needed the sky to stay where it was.</p></div>
+  <figure class="mc-break" data-ff="clip-reveal" data-ff-opts='{"items":"img","from":"left"}'><div class="ml-duo ff-duotone"><img class="ff-ph" src="../photos/drive-fan.webp" alt="A wooden fan with thin blades laid out like a star on a hangar floor" width="1600" height="1066" loading="lazy"></div><figcaption>The fan being put together in the hangar, 23 July 1943. It would go into the tunnel some weeks later.</figcaption></figure>
+  <h2 class="ml-h">Why wood</h2>
+  <div class="mc-row"><p>Put the numbers together and the tips were travelling at about four hundred and fifty miles an hour, round and round, inside a steel tube.<sup>3</sup> A blade at that speed is being pulled out of its hub with great force, and the lighter it is, the less there is to hold. Spruce had carried aeroplanes for that reason since the beginning: it is stiff for its weight, it can be carved to a curve by a person with a template, and when it is damaged the damage can be seen.</p>
+    <aside aria-label="Note 3"><sup>3</sup> Our sum: a 31-foot circle is 97.4 feet round; at 410 turns a minute that is 666 feet a second, or 454 miles an hour.</aside></div>
+  <blockquote class="ml-pull"><p data-ff="scrub-type">It was a propeller for a machine that was not meant to go anywhere.</p></blockquote>
+  <figure class="ml-diagram" data-ff="draw-line">
+    <svg viewBox="270 0 400 340" role="img" aria-label="Diagram: a twelve-bladed fan thirty-one feet across, with a person six feet tall beside it, to scale"><circle cx="450" cy="168" r="156"/><path d="M447.0 148.0 C439.5 108.0 438.8 50.0 445.1 16.0 L454.2 16.0 C456.3 56.0 454.9 110.0 453.0 148.0 M457.4 149.2 C470.9 110.8 499.3 60.2 521.8 33.9 L529.6 38.5 C511.5 74.2 483.2 120.2 462.6 152.2 M465.8 155.4 C496.7 128.9 546.6 99.3 579.2 87.8 L583.7 95.6 C550.1 117.5 502.7 143.2 468.8 160.6 M470.0 165.0 C510.0 157.5 568.0 156.8 602.0 163.1 L602.0 172.2 C562.0 174.3 508.0 172.9 470.0 171.0 M468.8 175.4 C507.2 188.9 557.8 217.3 584.1 239.8 L579.5 247.6 C543.8 229.5 497.8 201.2 465.8 180.6 M462.6 183.8 C489.1 214.7 518.7 264.6 530.2 297.2 L522.4 301.7 C500.5 268.1 474.8 220.7 457.4 186.8 M453.0 188.0 C460.5 228.0 461.2 286.0 454.9 320.0 L445.8 320.0 C443.7 280.0 445.1 226.0 447.0 188.0 M442.6 186.8 C429.1 225.2 400.7 275.8 378.2 302.1 L370.4 297.5 C388.5 261.8 416.8 215.8 437.4 183.8 M434.2 180.6 C403.3 207.1 353.4 236.7 320.8 248.2 L316.3 240.4 C349.9 218.5 397.3 192.8 431.2 175.4 M430.0 171.0 C390.0 178.5 332.0 179.2 298.0 172.9 L298.0 163.8 C338.0 161.7 392.0 163.1 430.0 165.0 M431.2 160.6 C392.8 147.1 342.2 118.7 315.9 96.2 L320.5 88.4 C356.2 106.5 402.2 134.8 434.2 155.4 M437.4 152.2 C410.9 121.3 381.3 71.4 369.8 38.8 L377.6 34.3 C399.5 67.9 425.2 115.3 442.6 149.2"/><circle cx="450" cy="168" r="20"/><path d="M270 330H670"/><circle cx="636" cy="275" r="5"/><path d="M636 280V306M636 306L629 330M636 306L643 330M625 293L636 286L647 293"/></svg>
+    <figcaption>Twelve blades, thirty-one feet, and a six-foot person at the same scale. The blade outline is ours; the count and the diameter are on record.</figcaption>
+  </figure>
+  <h2 class="ml-h">What wears out</h2>
+  <div class="mc-row"><p>The risk was the thing being tested. An engine that came apart in the tunnel would send its pieces downstream, so a bronze screen was fixed across the turning vanes, ahead of the fan, to catch them.<sup>4</sup> It helped. It was not enough for ever. Blades wore and cracked, and they had to be replaced.</p>
+    <aside aria-label="Note 4"><sup>4</sup> Turning vanes are the rows of curved plates that carry the air round a corner of the tunnel without letting it tumble.</aside></div>
+  <div class="mc-row"><p>In 1951 the tunnel was being refitted for the more powerful turbojets then arriving, and a new set of blades was made ready in the shop. The photograph taken that August shows them side by side along a bench, pale and unmarked, with the light of the windows running down each one.<sup>5</sup> Then each was lowered through a hole in the tunnel and fixed to the shaft, and the weather started again.</p>
+    <aside aria-label="Note 5"><figure><div class="ff-duotone"><img class="ff-ph" src="../photos/fan-blades.webp" alt="A row of carved wooden fan blades laid side by side on a workshop bench" width="1600" height="1137" loading="lazy"></div><figcaption><sup>5</sup> The new set in the shop, 23 August 1951.</figcaption></figure></aside></div>
+</div>
+</main>
+<footer class="ml-foot"><p>Photographs and captions: NASA image library, public domain. <a href="https://images.nasa.gov/details/GRC-1943-C-01849">The fan, 1943</a>. <a href="https://images.nasa.gov/details/GRC-1951-C-28240">The blades, 1951</a>. <a href="https://images.nasa.gov/details/GRC-1952-C-30771">The cooler, 1952</a>. A sample publication, written for this layout.</p></footer></div>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

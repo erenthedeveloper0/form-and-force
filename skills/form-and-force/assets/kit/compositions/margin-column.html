@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: margin-column</title>
+<!-- F.O.R.C.E. composition "margin-column" (structure: spine, document). A reading page hung from one
+     line: the text column starts at the spine, its margin carries the notes, and each note sits beside the paragraph
+     it belongs to. Pairs with lines-mask, draw-line, scrub-type, title-river. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Chivo+Mono:ital,wght@0,100..900;1,100..900&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #e6ebe4; --ff-surface: #cbd5c9; --ff-ink: #15201a; --ff-muted: #4b5a50; --ff-line: #aebbac; --ff-accent: #0b5c48; --ff-accent-text: #0b5c48; --ff-on-accent: #ffffff;
+          --font-display: 'Newsreader', Georgia, serif; --font-text: 'Newsreader', Georgia, serif; --font-mono: 'Chivo Mono', ui-monospace, monospace; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px; font: 400 12px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="margin-column"] {
+    --gut: clamp(16px, 2vw, 32px);
+    display: grid; grid-template-columns: [margin-start] 2fr [spine] minmax(0, 5.4fr) [text-end] 2.6fr [end]; column-gap: calc(var(--gut) * 1.75); padding: 0 var(--gut) 14vh;
+    & .mc-mast { grid-column: margin-start / end; display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 12px; border-bottom: 3px double var(--ff-ink); font: 600 15px/1.2 var(--font-text); }
+    & .mc-mast span { font-weight: 400; color: var(--ff-muted); font-variant-numeric: oldstyle-nums; }
+    & h1 { grid-column: margin-start / end; margin: 8vh 0 0; padding-left: calc(20% + var(--gut)); font: 400 clamp(44px, 6.6vw, 118px)/0.96 var(--font-display); letter-spacing: -0.025em; text-indent: calc(-1 * (20% + var(--gut))); text-wrap: balance; }
+    & .mc-meta { grid-column: margin-start / spine; align-self: start; margin: 5.4vh 0 0; font: 400 15px/1.5 var(--font-text); color: var(--ff-muted); }
+    & .mc-meta b { display: block; color: var(--ff-accent-text); font-weight: 600; }
+    & .mc-stand { grid-column: spine / text-end; margin: 5vh 0 4vh; font: italic 400 clamp(22px, 2vw, 32px)/1.3 var(--font-text); max-width: 34ch; text-wrap: pretty; }
+    /* each row is one paragraph and the note that belongs to it, so a note can never drift from its line */
+    & .mc-row { grid-column: spine / end; display: grid; grid-template-columns: subgrid; }
+    & .mc-row > p { grid-column: 1; margin: 0 0 0.9em; max-width: 64ch; font: 400 clamp(18px, 1.35vw, 21px)/1.58 var(--font-text); hyphens: auto; text-wrap: pretty; }
+    & .mc-row:first-of-type > p::first-letter, & .mc-first > p::first-letter { float: left; font-size: 3.9em; line-height: 0.8; margin: 0.07em 0.08em 0 0; color: var(--ff-accent-text); }
+    & .mc-row > aside { grid-column: 2; margin: 0.35em 0 2.4vh; font: 400 15px/1.45 var(--font-text); color: var(--ff-muted); }
+    & .mc-row figure { margin: 0; } & .mc-row .ff-ph { aspect-ratio: 4 / 3; height: auto; }
+    & sup { color: var(--ff-accent-text); font-size: 0.72em; line-height: 0; font-weight: 600; }
+    & .mc-break { grid-column: margin-start / end; margin: 7vh 0 5vh; display: grid; grid-template-columns: subgrid; }
+    & .mc-break .ff-ph { grid-column: 1 / text-end; aspect-ratio: 2 / 1; height: auto; }
+    & .mc-break figcaption { grid-column: text-end / end; align-self: end; margin: 0; }
+    & .ff-ph { display: block; width: 100%; height: 100%; object-fit: cover; background: linear-gradient(to top right, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), linear-gradient(to top left, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), var(--ff-surface); }
+    & figcaption { font: 400 15px/1.4 var(--font-text); color: var(--ff-muted); margin-top: 8px; }
+    @media (max-width: 860px) {
+      grid-template-columns: [margin-start spine] 1fr [text-end end];
+      & h1 { padding-left: 0; text-indent: 0; margin-top: 5vh; font-size: clamp(38px, 10.5vw, 56px); }
+      & .mc-meta { margin-top: 3vh; } & .mc-stand { margin: 3vh 0; }
+      & .mc-row { display: block; } & .mc-row > aside { margin: 0.4em 0 3vh; padding-left: 16px; border-left: 1px solid var(--ff-accent); }
+      & .mc-break { display: block; } & .mc-break .ff-ph { width: calc(100% + 2 * var(--gut)); margin-inline: calc(-1 * var(--gut)); aspect-ratio: 3 / 2; } & .mc-break figcaption { margin-top: 10px; }
+    }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="margin-column">
+<header class="mc-mast">Name of the publication <span>No. 00, season, sample</span></header>
+  <h1>A headline that hangs from the spine and runs to two lines</h1>
+  <p class="mc-meta"><b>Section</b>By the author<br>Date, sample<br>Eleven minutes</p>
+  <p class="mc-stand">The standfirst: one sentence that tells the reader what they will know at the end, in the publication's voice. Sample.</p>
+  <div class="mc-row mc-first"><p>Sample body text. The first paragraph opens with a drop of the accent, and the column is set to a measure a reader can hold, about sixty-five characters. Notes sit in the margin beside the line they belong to.<sup>1</sup> A paragraph of real length makes the note look placed rather than dropped, so write this one out before judging the layout.</p>
+    <aside aria-label="Note 1"><sup>1</sup> A margin note: a source, a definition or an aside that would interrupt the line.</aside></div>
+  <div class="mc-row"><p>A second paragraph continues the argument. Real text goes here; the composition depends on running prose of six hundred words or more, so a page with three sentences should use another composition.<sup>2</sup></p>
+    <aside aria-label="Note 2"><figure><img class="ff-ph" src="../photos/ice-tongue.webp" data-sample="a small figure the text refers to, 4:3" alt="A glacier spreading into a fan of folded moraine between red slopes" width="800" height="600"><figcaption><sup>2</sup> Sample caption that says what the figure shows.</figcaption></figure></aside></div>
+  <figure class="mc-break"><img class="ff-ph" src="../photos/icefall.webp" data-sample="the story's one wide picture, 2:1" alt="Glacier ice pouring through a valley, seen from orbit in pale blue" width="2000" height="1000"><figcaption>Sample: the one picture that is allowed across the spine, with its caption standing in the margin where the notes were.</figcaption></figure>
+  <div class="mc-row"><p>A third paragraph, after the break. The figure crosses the spine once, and only once, so the break is an event. The text returns to the same line it left, and the reader does not have to look for it.</p></div>
+</main>
+<p class="ff-credit">Photographs: NASA and NACA, public domain. Sample words throughout.</p>
+</body>
+</html>

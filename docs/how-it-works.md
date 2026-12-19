@@ -59,7 +59,10 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
 ## Which tool serves which stage
 
 ```text
-            ┌─────────────────────── the skill: SKILL.md + 20 references + 6 templates ───────────────────────┐
+            ┌──────────── the skill: SKILL.md + 23 references + 6 templates + the kit ───────────────────────┐
+ prompt     activate ────── design work? load the skill first (the plugin's prompt hook)
+ start      start ───────── site type, register, scope; frames with type, palette, motion, imagery
+            force ───────── per frame, the few references that fit; a layout seeds each sketch
  size       route ───────── the references this job reads, by stage; check validates the routes
  read       inspect_repo ── stack, tokens, routes, git state        slop_scan ── the baseline
             audit_page ──── the existing site as "before" evidence
@@ -67,17 +70,28 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
             direction_check ─ the subject model and the frames, before anything is drawn
             sketch_board ── frames side by side, measured                          (needs a browser)
  derive     motion_tokens ─ durations, curves, spring, stagger from one character
- build      component atlas ── jobs, states and tests for one component at a time (searched, not read)
+ build      kit ─────────── add │ show │ check ── tested GSAP and WebGL parts, played at two widths
+            assets ──────── licensed photographs with credits, or generated stills in the palette
+            component atlas ── jobs, states and tests for one component at a time (searched, not read)
  floor      slop_scan --strict ── failures; coverage stated     audit_page ── focus, overflow, LCP, CLS
  jury       audit_page ──── first.jpg, flatplan.jpg, sheet.jpg, design facts      (needs a browser)
             motion_strip ── a moment in slow motion, interrupted and reversed      (needs a browser)
             uniqueness ──── the page's structure against stock pages, the frame, history
             jury_score ──── the jury's record checked and totalled; the verdict computed
             contact_sheet ─ any folder of screenshots as one sheet                 (needs a browser)
+ finish     gate ────────── every check run since the last change, a verdict per reference (the stop hook)
  report     report template ── commands with their actual results
 ```
 
-`design_facts.mjs`, `browser.mjs` and `history.mjs` are modules shared by the tools; `deck.json` and `routes.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
+`design_facts.mjs`, `page_probes.mjs`, `history.mjs` and `evidence.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `deck.json`, `routes.json`, `catalog.json`, `force.json`, `sites.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
+
+## How a build starts and ends
+
+In 0.4.0 the skill was loaded for none of twelve ordinary requests, and when it was loaded the agent ran the dealer and then built the page it would have built anyway ([execution study](../research/EXECUTION_STUDY.md)). Three things now carry the method from the request to the finished page without relying on the agent to remember it:
+
+1. **The prompt hook.** In the plugin, `activate.mjs` reads every prompt before Claude starts. A design request in ordinary words ("Make me a portfolio site.") gets one instruction: load the skill, with the scope. Anything else is left alone.
+2. **One command to start.** `start.mjs` reads the brief and the repository and writes the plan: the site type and its expectations, the register, three frames, and for each a type pairing, a palette, motion tokens, an imagery plan and the references F.O.R.C.E. retrieved for it. Each frame's sketch starts from a layout that fits it, already wired to its fonts, tokens and the kit, so the agent adapts a composition instead of filling an empty page.
+3. **The finish gate.** At every stop, `gate.mjs` reads the evidence the tools recorded and keeps the session working until every check has run after the last change, each reference has a verdict and the jury ships the page. It never traps a session: a stop that changes nothing, a question to the user, and the user's own word end it.
 
 ## How the agent reads the skill
 
@@ -85,7 +99,7 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
 
 ## Without a browser
 
-The method still runs: frames are compared as written descriptions, the floor uses static checks, and the jury works from the code and whatever the user can show it. The report then says which judgements were made without rendered evidence ([direction.md §13](../skills/form-and-force/references/direction.md#13-without-a-browser)).
+`browser.mjs` uses any installed Chrome, Edge, Chromium or Brave, and `browser.mjs setup` installs the driver into the skill's own cache, so this is now rare. Without one, the method still runs: frames are compared as written descriptions, the floor uses static checks, and the jury works from the code and whatever the user can show it. The report then says which judgements were made without rendered evidence ([direction.md §13](../skills/form-and-force/references/direction.md#13-without-a-browser)).
 
 ## Next
 

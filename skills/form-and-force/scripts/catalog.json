@@ -1,0 +1,6052 @@
+{
+ "version": 1,
+ "about": "The F.O.R.C.E. catalogue: every reference the engine can retrieve, one entry each, with the source that implements it. Kinds: composition (a layout as HTML and CSS on the frame's tokens, seeded into the sketch), moment (a GSAP behaviour mounted by data-ff), surface (a WebGL or canvas ground), treatment (a CSS or SVG visual treatment), experience (a complete page combining them). force.mjs ranks it; kit.mjs installs and checks the moments and surfaces; `node force.mjs validate` holds it to its schema, its taxonomy and its files. An entry enters only with a real implementation and a page a rendered test plays (checkedIn).",
+ "registers": [
+  "quiet",
+  "composed",
+  "expressive",
+  "radical"
+ ],
+ "sites": [
+  "portfolio",
+  "studio",
+  "saas",
+  "editorial",
+  "commerce",
+  "brand",
+  "product",
+  "campaign",
+  "experimental",
+  "service",
+  "place",
+  "docs",
+  "dashboard"
+ ],
+ "entries": [
+  {
+   "id": "lines-mask",
+   "name": "Lines from behind a mask",
+   "kind": "moment",
+   "categories": [
+    "typography",
+    "motion"
+   ],
+   "family": "type",
+   "job": "A headline or statement arrives line by line from behind a mask, so the first read has a tempo.",
+   "principle": "The first read gets a tempo: a statement arrives in its own line breaks, so the rhythm of the sentence is the motion.",
+   "adapt": "Use it once on the opening statement and at most once more on a line that turns the argument; time it from --dur-scene so it matches the rest of the page.",
+   "dontCopy": "Do not put it on every heading or on body copy; repeated, it becomes the fade-up it replaces.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "saas",
+    "editorial",
+    "commerce",
+    "brand",
+    "product",
+    "campaign",
+    "experimental",
+    "service",
+    "place"
+   ],
+   "sections": [
+    "opening",
+    "statement"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [],
+   "structures": [
+    "spine",
+    "monolith",
+    "document"
+   ],
+   "direction": [
+    "editorial",
+    "luxurious",
+    "severe",
+    "minimal"
+   ],
+   "media": [
+    "type"
+   ],
+   "motion": [
+    "reveal",
+    "kinetic-type",
+    "choreography"
+   ],
+   "narratives": [
+    "claim-evidence",
+    "objection"
+   ],
+   "triggers": [
+    "load",
+    "enter"
+   ],
+   "tech": [
+    "gsap",
+    "splittext",
+    "scrolltrigger"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "SplitText",
+    "ScrollTrigger"
+   ],
+   "needs": "Real text in one element. On load for the first screen, on enter for one statement further down; never on every heading.",
+   "reduced": "The text is simply there.",
+   "narrow": "Runs; lines re-split on resize.",
+   "markup": "<h1 data-ff=\"lines-mask\" data-ff-opts='{\"trigger\":\"load\"}'>…</h1>",
+   "avoid": [
+    "Every heading on the page",
+    "Body copy longer than three lines"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/lines-mask.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "type-weight",
+   "name": "Variable weight under the pointer",
+   "kind": "moment",
+   "categories": [
+    "typography",
+    "interaction"
+   ],
+   "family": "type",
+   "job": "Interactive typography: the letters of one display line thicken and widen near the pointer (or in a wave as it scrolls).",
+   "principle": "Type behaves like a material: one display line thickens and widens where the visitor is, so the lettering is the interface.",
+   "adapt": "Choose a variable face with wght (and wdth) axes from the frame's pairing; set one short line huge; let the range follow the register (quiet: narrow range).",
+   "dontCopy": "Do not run it on a static font, running text or more than one line on a screen.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental",
+    "brand"
+   ],
+   "sections": [
+    "opening",
+    "statement"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "typographic"
+   ],
+   "structures": [
+    "monolith",
+    "specimen"
+   ],
+   "direction": [
+    "experimental",
+    "playful",
+    "brutal"
+   ],
+   "media": [
+    "type"
+   ],
+   "motion": [
+    "kinetic-type",
+    "feedback"
+   ],
+   "narratives": [
+    "specimen",
+    "scale-shift"
+   ],
+   "triggers": [
+    "pointer",
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "splittext",
+    "scrolltrigger"
+   ],
+   "material": [
+    "variable-font"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "webgl": 0,
+   "gsap": [
+    "SplitText",
+    "ScrollTrigger"
+   ],
+   "needs": "A variable font with a wght axis (wdth too for width); one line of a few words set very large.",
+   "reduced": "Set at its resting weight.",
+   "narrow": "Scroll mode on touch screens.",
+   "markup": "<h2 data-ff=\"type-weight\" data-ff-opts='{\"min\":200,\"max\":900,\"width\":[75,125]}'>Fieldwork</h2>",
+   "avoid": [
+    "A static font",
+    "Running text"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/type-weight.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "pinned-steps",
+   "name": "Pinned steps with a changing stage",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "component"
+   ],
+   "family": "scroll-story",
+   "job": "Scroll storytelling: a section holds while its steps take turns and the stage changes to each step's picture.",
+   "principle": "A section holds still while its steps take turns, so a mechanism is explained in the order it happens and each step has its own picture.",
+   "adapt": "Give each of two to five steps a title, two lines and its own visual made for this subject (an interface state, a drawing, a photograph).",
+   "dontCopy": "Do not pin steps that have no pictures, and never pin two sections back to back.",
+   "fits": [
+    "saas",
+    "studio",
+    "product",
+    "editorial",
+    "portfolio",
+    "commerce",
+    "service"
+   ],
+   "sections": [
+    "process",
+    "product-tour",
+    "case-study",
+    "story"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "sticky",
+    "split-screen"
+   ],
+   "structures": [
+    "strata",
+    "stage"
+   ],
+   "direction": [
+    "technical",
+    "editorial"
+   ],
+   "media": [
+    "interface"
+   ],
+   "motion": [
+    "storytelling",
+    "scrub"
+   ],
+   "narratives": [
+    "procedure"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [],
+   "cost": "mid",
+   "mobile": "adapted",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Two to five steps, each with a title, two lines and its own picture or screen: a process, a mechanism, a case study's stages.",
+   "reduced": "Each step is a row with its visual, in reading order.",
+   "narrow": "Same as reduced under 900px.",
+   "markup": "<section data-ff=\"pinned-steps\"><div data-ff-visuals></div><ol><li data-ff-step><h3>…</h3><p>…</p><figure data-ff-step-visual><img …></figure></li>…</ol></section>",
+   "avoid": [
+    "Steps without pictures",
+    "More than one pinned section in a row"
+   ],
+   "avoidWith": [
+    "zoom-through"
+   ],
+   "source": "assets/kit/moments/pinned-steps.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "horizontal-track",
+   "name": "Horizontal track",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "layout"
+   ],
+   "family": "scroll-story",
+   "job": "A horizontal project gallery that the vertical scroll moves sideways while the section holds; pictures drift inside their frames.",
+   "principle": "Vertical scroll becomes a sideways journey, so a series reads as one continuous strip instead of a grid of equals.",
+   "adapt": "Use it for four to ten picture-led items whose order matters (chronology, a sequence of rooms, a collection); vary item widths by importance.",
+   "dontCopy": "Do not make it the only way to reach the work, and do not fill it with text-only cards.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "commerce",
+    "editorial",
+    "campaign",
+    "product"
+   ],
+   "sections": [
+    "work-index",
+    "gallery",
+    "story"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "horizontal",
+    "image-first"
+   ],
+   "structures": [
+    "oblique",
+    "strip",
+    "off-frame"
+   ],
+   "direction": [
+    "editorial",
+    "cinematic"
+   ],
+   "media": [],
+   "motion": [
+    "storytelling",
+    "spatial",
+    "scrub"
+   ],
+   "narratives": [
+    "chronicle",
+    "atlas"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "adapted",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Four to ten items, each led by a picture, wider together than the screen.",
+   "reduced": "A native row that scrolls and snaps, reachable by keyboard.",
+   "narrow": "Same as reduced under 900px.",
+   "markup": "<section data-ff=\"horizontal-track\" aria-label=\"Selected work\"><div data-ff-track><article><img data-ff-drift …><h3>…</h3></article>…</div></section>",
+   "avoid": [
+    "Text-only cards",
+    "The page's only way to reach the work"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/horizontal-track.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "clip-reveal",
+   "name": "Clip reveal for pictures",
+   "kind": "moment",
+   "categories": [
+    "visual",
+    "motion"
+   ],
+   "family": "image",
+   "job": "Pictures open from an edge as they enter, the image settling from a slight scale; one batch for a whole gallery.",
+   "principle": "A picture opens from the edge the composition implies, so arrival follows the layout's direction instead of a generic rise.",
+   "adapt": "Pick the opening edge from the grid (bottom for a column, the leading side for a row) and batch a whole gallery so it arrives as one gesture.",
+   "dontCopy": "Do not use it on text or on every block; it is for pictures.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "editorial",
+    "commerce",
+    "brand",
+    "product",
+    "campaign",
+    "place",
+    "service"
+   ],
+   "sections": [
+    "gallery",
+    "work-index",
+    "case-study"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first"
+   ],
+   "structures": [
+    "counterweight",
+    "matrix",
+    "strata",
+    "aperture"
+   ],
+   "direction": [
+    "editorial",
+    "luxurious",
+    "minimal",
+    "cinematic"
+   ],
+   "media": [
+    "interface",
+    "photo"
+   ],
+   "motion": [
+    "reveal"
+   ],
+   "narratives": [
+    "claim-evidence",
+    "reveal"
+   ],
+   "triggers": [
+    "enter"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Pictures in frames (figure, a, div). The direction of the opening comes from the composition (bottom for a column, left for a row).",
+   "reduced": "The pictures are there.",
+   "narrow": "Runs.",
+   "markup": "<div data-ff=\"clip-reveal\" data-ff-opts='{\"from\":\"bottom\"}'><figure><img …></figure>…</div>",
+   "avoid": [
+    "Text",
+    "Every block on the page: it is for pictures"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/clip-reveal.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "zoom-through",
+   "name": "Zoom through a window",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "transition"
+   ],
+   "family": "scroll-story",
+   "job": "A small window on a picture or film opens until it is the whole screen while the section holds: a detail becomes the world.",
+   "principle": "A detail becomes the world: a small window on one picture opens to the whole screen while the section holds.",
+   "adapt": "Use one strong picture or film whose centre reads small; put two lines that belong to it beside the window, not on top of it.",
+   "dontCopy": "Do not use it twice on a page or with a picture that only works large.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "product",
+    "campaign",
+    "experimental",
+    "editorial",
+    "brand",
+    "place"
+   ],
+   "sections": [
+    "opening",
+    "story",
+    "case-study"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "immersive"
+   ],
+   "structures": [
+    "monolith",
+    "stage",
+    "aperture"
+   ],
+   "direction": [
+    "cinematic",
+    "luxurious",
+    "experimental"
+   ],
+   "media": [
+    "object",
+    "footage"
+   ],
+   "motion": [
+    "spatial",
+    "scrub",
+    "transition"
+   ],
+   "narratives": [
+    "one-world",
+    "reveal",
+    "examination",
+    "scale-shift"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "still",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "One strong full-bleed picture or film with a centre that reads when small, and two lines that belong to it.",
+   "reduced": "The picture full width with its words under it.",
+   "narrow": "Same as reduced under 700px.",
+   "markup": "<section data-ff=\"zoom-through\"><div data-ff-window><img …></div><div data-ff-after><h2>…</h2></div></section>",
+   "avoid": [
+    "A busy picture",
+    "Twice on one page"
+   ],
+   "avoidWith": [
+    "pinned-steps"
+   ],
+   "source": "assets/kit/moments/zoom-through.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "frame-drift",
+   "name": "Pictures drifting in their frames",
+   "kind": "moment",
+   "categories": [
+    "visual",
+    "motion"
+   ],
+   "family": "image",
+   "job": "Pictures move a little inside fixed frames as the page scrolls: depth while the grid holds still.",
+   "principle": "Depth without spectacle: pictures move slowly inside fixed frames as the page scrolls, so the grid stays still and the images breathe.",
+   "adapt": "Use small travel from --travel-lg on two or three framed pictures of different sizes; the larger the frame, the less it moves.",
+   "dontCopy": "Do not move every image; drift on everything reads as a parallax template.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "editorial",
+    "commerce",
+    "brand",
+    "product",
+    "place",
+    "service",
+    "campaign"
+   ],
+   "sections": [
+    "gallery",
+    "case-study",
+    "opening"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "layered",
+    "image-first"
+   ],
+   "structures": [
+    "counterweight",
+    "oblique",
+    "overlap",
+    "off-frame"
+   ],
+   "direction": [
+    "cinematic",
+    "editorial",
+    "soft"
+   ],
+   "media": [
+    "footage"
+   ],
+   "motion": [
+    "drift"
+   ],
+   "narratives": [],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Pictures in frames that crop (figure with overflow hidden).",
+   "reduced": "Still pictures.",
+   "narrow": "Runs.",
+   "markup": "<div data-ff=\"frame-drift\"><figure><img …></figure>…</div>",
+   "avoid": [
+    "Text",
+    "Logos"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/frame-drift.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "flip-index",
+   "name": "Index that rearranges (Flip)",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "component",
+    "transition"
+   ],
+   "family": "navigation",
+   "job": "A project index that changes layout (list, grid) and filters by discipline, every item travelling to its new place.",
+   "principle": "A collection changes view (list, grid, filtered) and every item travels to its new place, so the visitor keeps track of what moved.",
+   "adapt": "Give the filters the subject's own categories (materials, years, disciplines) and keep the list view the default for long archives.",
+   "dontCopy": "Do not use it for three items or for filters nobody needs.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "commerce",
+    "editorial",
+    "docs"
+   ],
+   "sections": [
+    "work-index",
+    "archive"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "tabular",
+    "dense"
+   ],
+   "structures": [
+    "index",
+    "matrix",
+    "console"
+   ],
+   "direction": [
+    "technical",
+    "editorial",
+    "severe"
+   ],
+   "media": [],
+   "motion": [
+    "transition",
+    "feedback"
+   ],
+   "narratives": [
+    "objection",
+    "catalogue"
+   ],
+   "triggers": [
+    "click"
+   ],
+   "tech": [
+    "gsap",
+    "flip"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "Flip"
+   ],
+   "needs": "Six or more items with tags; the page styles .is-list and .is-grid.",
+   "reduced": "Layout and filter change at once.",
+   "narrow": "Runs.",
+   "markup": "<section data-ff=\"flip-index\"><div data-ff-controls><button data-ff-layout=\"list\">List</button><button data-ff-layout=\"grid\">Grid</button><button data-ff-filter=\"*\">All</button>…</div><ul data-ff-items class=\"is-list\"><li data-ff-item data-tags=\"type\">…</li>…</ul></section>",
+   "avoid": [
+    "Fewer than six items",
+    "Filters nobody needs"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/flip-index.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "hover-preview",
+   "name": "List with a pointer-following preview",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "component"
+   ],
+   "family": "navigation",
+   "job": "A typographic project list where the pointer carries a picture of the project it is over; touch screens get the pictures inline.",
+   "principle": "A typographic index stays calm and dense, and each row shows its picture only when the visitor points at it.",
+   "adapt": "Set the index in the frame's text face with real columns (title, year, discipline); size the preview from the project's image ratio.",
+   "dontCopy": "Do not make hover the only way to see the work: the pictures appear inline on touch screens and on the case pages.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "editorial",
+    "commerce"
+   ],
+   "sections": [
+    "work-index",
+    "archive"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "tabular",
+    "sparse"
+   ],
+   "structures": [
+    "index"
+   ],
+   "direction": [
+    "editorial",
+    "minimal",
+    "luxurious"
+   ],
+   "media": [
+    "photo"
+   ],
+   "motion": [
+    "feedback"
+   ],
+   "narratives": [
+    "catalogue"
+   ],
+   "triggers": [
+    "hover",
+    "keyboard"
+   ],
+   "tech": [
+    "gsap"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "A list of links, each with a real picture (data-ff-src).",
+   "reduced": "Pictures inline under each item.",
+   "narrow": "Pictures inline on touch screens.",
+   "markup": "<ul data-ff=\"hover-preview\"><li><a href=\"…\" data-ff-src=\"img/a.webp\">Project</a></li>…</ul>",
+   "avoid": [
+    "Items without pictures"
+   ],
+   "avoidWith": [
+    "image-trail"
+   ],
+   "source": "assets/kit/moments/hover-preview.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "image-trail",
+   "name": "Image trail",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "visual"
+   ],
+   "family": "pointer",
+   "job": "Moving the pointer across a section lays a trail of pictures from a set: the archive spills out under the hand.",
+   "principle": "The pointer leaves a trail of the work's own pictures, so the first screen shows breadth before any text is read.",
+   "adapt": "Use eight or more varied pictures from the subject; keep the words of the section readable over the trail.",
+   "dontCopy": "Do not combine it with a custom cursor or hover previews, and do not rely on it for content.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental"
+   ],
+   "sections": [
+    "opening",
+    "gallery"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "collage"
+   ],
+   "structures": [],
+   "direction": [
+    "playful",
+    "experimental"
+   ],
+   "media": [],
+   "motion": [
+    "feedback",
+    "physics"
+   ],
+   "narratives": [
+    "catalogue"
+   ],
+   "triggers": [
+    "pointer"
+   ],
+   "tech": [
+    "gsap"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "none",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "Eight or more pictures of one family, in a <template data-ff-images>; a section with room.",
+   "reduced": "Off: the section shows its own content.",
+   "narrow": "Off on touch screens.",
+   "markup": "<section data-ff=\"image-trail\">…<template data-ff-images><img src=\"…\" alt=\"\">…</template></section>",
+   "avoid": [
+    "Mixed pictures that are not one family",
+    "The only place the work is shown"
+   ],
+   "avoidWith": [
+    "hover-preview",
+    "ink-trail"
+   ],
+   "source": "assets/kit/moments/image-trail.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "marquee",
+   "name": "Marquee",
+   "kind": "moment",
+   "categories": [
+    "typography",
+    "motion"
+   ],
+   "family": "type",
+   "job": "A running line (disciplines, clients who agreed, a statement) that speeds up and turns with the scroll; it carries a pause button.",
+   "principle": "A line of type that never stops gives a page a pulse and a perimeter.",
+   "adapt": "Use the subject's own words (place names, materials, a manifesto line) at display size; let scroll velocity nudge it if the register allows.",
+   "dontCopy": "Do not use logo strips or slogans; a marquee of clients is the twin.",
+   "fits": [
+    "studio",
+    "portfolio",
+    "campaign",
+    "brand",
+    "commerce"
+   ],
+   "sections": [
+    "statement",
+    "footer"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "horizontal",
+    "edge"
+   ],
+   "structures": [
+    "strip",
+    "perimeter"
+   ],
+   "direction": [
+    "brutal",
+    "playful",
+    "industrial"
+   ],
+   "media": [],
+   "motion": [
+    "ambient"
+   ],
+   "narratives": [],
+   "triggers": [
+    "time",
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "A short row of real words or marks; never invented client logos.",
+   "reduced": "A still, wrapping row.",
+   "narrow": "Runs.",
+   "markup": "<div data-ff=\"marquee\" aria-label=\"Disciplines\"><div data-ff-row><span>…</span>…</div></div>",
+   "avoid": [
+    "Logos of clients who did not agree",
+    "More than one per page"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/marquee.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "draw-line",
+   "name": "Line drawn by scroll",
+   "kind": "moment",
+   "categories": [
+    "visual",
+    "motion"
+   ],
+   "family": "drawing",
+   "job": "The strokes of a drawing (a plan, a route, a timeline, a mechanism) draw themselves as the section scrolls past.",
+   "principle": "A drawing of the subject (a plan, a route, a diagram) completes as the reader goes, so progress is the picture.",
+   "adapt": "Draw the path for this subject in SVG; tie its length to the section's height so it ends where the argument ends.",
+   "dontCopy": "Do not draw decorative squiggles; the line must depict something.",
+   "fits": [
+    "editorial",
+    "saas",
+    "studio",
+    "portfolio",
+    "product",
+    "service",
+    "place",
+    "docs"
+   ],
+   "sections": [
+    "process",
+    "story",
+    "about"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "columns"
+   ],
+   "structures": [
+    "spine",
+    "document"
+   ],
+   "direction": [
+    "technical",
+    "editorial",
+    "minimal"
+   ],
+   "media": [
+    "drawing",
+    "data"
+   ],
+   "motion": [
+    "storytelling",
+    "scrub"
+   ],
+   "narratives": [
+    "procedure",
+    "chronicle"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "svg",
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "svg-art"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "An SVG drawn for this subject with stroked paths.",
+   "reduced": "The drawing complete.",
+   "narrow": "Runs.",
+   "markup": "<figure data-ff=\"draw-line\"><svg …><path …/></svg></figure>",
+   "avoid": [
+    "Decorative squiggles with no meaning"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/draw-line.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "curtain-loader",
+   "name": "Curtain loader",
+   "kind": "moment",
+   "categories": [
+    "transition",
+    "motion"
+   ],
+   "family": "arrival",
+   "job": "A first-visit opening that waits for what the first screen really needs and lifts; never a made-up percentage; once per visit.",
+   "principle": "The page opens like a stage curtain once it is ready, so the first screen arrives composed instead of assembling in front of the visitor.",
+   "adapt": "Keep it under a second, put the site's name on it or count between two real figures of the subject ([data-ff-count], moved by what has loaded), and lift it on the real ready event.",
+   "dontCopy": "Do not add a fake progress percentage or delay a fast page to show it.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental",
+    "brand"
+   ],
+   "sections": [
+    "loader",
+    "opening"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed"
+   ],
+   "structures": [],
+   "direction": [
+    "cinematic",
+    "luxurious"
+   ],
+   "media": [],
+   "motion": [
+    "transition",
+    "choreography"
+   ],
+   "narratives": [],
+   "triggers": [
+    "load"
+   ],
+   "tech": [
+    "gsap"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "A name or mark to show for under a second; a hero picture to wait for.",
+   "reduced": "Never shown.",
+   "narrow": "Runs.",
+   "markup": "<div data-ff=\"curtain-loader\" data-ff-opts='{\"wait\":\".hero img\"}'><span>Name</span></div>",
+   "avoid": [
+    "Holding longer than the page needs",
+    "A percentage or a count of nothing"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/curtain-loader.js",
+   "checkedIn": [
+    "assets/kit/gallery.html",
+    "assets/kit/gallery-surfaces.html"
+   ]
+  },
+  {
+   "id": "magnetic",
+   "name": "Magnetic targets",
+   "kind": "moment",
+   "categories": [
+    "interaction"
+   ],
+   "family": "pointer",
+   "job": "The one or two controls that matter lean toward the pointer and settle back.",
+   "principle": "A few important targets lean toward the pointer, so the primary action feels alive without moving the layout.",
+   "adapt": "Use it on two or three targets at most (the contact link, the menu toggle); keep the travel small.",
+   "dontCopy": "Do not put it on every link or on targets in running text.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental",
+    "brand"
+   ],
+   "sections": [
+    "navigation",
+    "contact"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [],
+   "structures": [
+    "perimeter"
+   ],
+   "direction": [
+    "playful",
+    "experimental"
+   ],
+   "media": [],
+   "motion": [
+    "feedback",
+    "physics"
+   ],
+   "narratives": [],
+   "triggers": [
+    "pointer"
+   ],
+   "tech": [
+    "gsap"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "none",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "A primary control with a label span.",
+   "reduced": "Still.",
+   "narrow": "Off on touch screens.",
+   "markup": "<a data-ff=\"magnetic\" href=\"…\"><span data-ff-label>Write to me</span></a>",
+   "avoid": [
+    "Every link"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/magnetic.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "noise-field",
+   "name": "Noise field shader",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "visual"
+   ],
+   "family": "ground",
+   "job": "A procedural ground: colour folded on itself (domain-warped noise) in the page's palette, bending from the pointer: smoke, silk, tide, heat.",
+   "principle": "A living ground in the palette's own colours: domain-warped noise that moves slowly and answers the pointer a little.",
+   "adapt": "Map its colours to the frame's tokens and its speed to the motion character; place type on it only where the contrast is measured.",
+   "dontCopy": "Do not use it as filler behind a centred headline; that is the generated look.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "saas",
+    "campaign",
+    "experimental",
+    "brand",
+    "product"
+   ],
+   "sections": [
+    "opening",
+    "background"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "immersive"
+   ],
+   "structures": [
+    "texture"
+   ],
+   "direction": [
+    "experimental",
+    "dark",
+    "organic",
+    "cinematic"
+   ],
+   "media": [
+    "generative"
+   ],
+   "motion": [
+    "ambient"
+   ],
+   "narratives": [
+    "one-world"
+   ],
+   "triggers": [
+    "time",
+    "pointer"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "Four palette colours (--ff-c1..--ff-c4) that belong to the direction; a reason the ground is a material.",
+   "reduced": "One still frame.",
+   "narrow": "Runs at a capped resolution.",
+   "markup": "<section data-ff=\"noise-field\" style=\"--ff-c1:…;--ff-c2:…;--ff-c3:…;--ff-c4:…\">…</section>",
+   "avoid": [
+    "A violet-to-blue default",
+    "Behind long text"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/surfaces/noise-field.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "contour",
+   "name": "Contour lines shader",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "visual"
+   ],
+   "family": "ground",
+   "job": "A drawn terrain: isolines of a slow field with heavier index lines; the pointer raises a hill. Quiet enough to carry type.",
+   "principle": "A field of contour lines, like a survey map, gives a technical or landscape subject a drawn ground.",
+   "adapt": "Use it for subjects with terrain, layers or measurement; set the line count and weight from the type's stroke.",
+   "dontCopy": "Do not use it as generic tech decoration.",
+   "fits": [
+    "editorial",
+    "studio",
+    "portfolio",
+    "place",
+    "saas",
+    "service",
+    "brand"
+   ],
+   "sections": [
+    "opening",
+    "background",
+    "about"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed"
+   ],
+   "structures": [
+    "texture"
+   ],
+   "direction": [
+    "technical",
+    "organic",
+    "minimal"
+   ],
+   "media": [
+    "drawing",
+    "generative",
+    "data"
+   ],
+   "motion": [
+    "ambient"
+   ],
+   "narratives": [
+    "atlas"
+   ],
+   "triggers": [
+    "time",
+    "pointer"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [
+    "svg-art"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "A subject that is land, measurement, survey, flow or structure.",
+   "reduced": "One still frame.",
+   "narrow": "Runs.",
+   "markup": "<section data-ff=\"contour\" style=\"--ff-c1:<ground>;--ff-c2:<line>;--ff-c4:<index>\">…</section>",
+   "avoid": [
+    "Subjects with no relation to maps or measure"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/surfaces/contour.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "dither",
+   "name": "Dither shader",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "visual"
+   ],
+   "family": "image",
+   "job": "A photograph printed as an ordered dither in two inks that develops on scroll; the true photograph under the pointer. Makes stand-in or archive photographs one family.",
+   "principle": "An ordered-dither treatment turns a picture or a field into a printed, technical surface with a deliberate coarseness.",
+   "adapt": "Use one or two colours from the palette; dither the subject's own picture rather than an abstract field when one exists.",
+   "dontCopy": "Do not dither everything or mix it with soft gradients.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "editorial",
+    "campaign",
+    "experimental",
+    "brand",
+    "saas"
+   ],
+   "sections": [
+    "opening",
+    "gallery",
+    "background"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed"
+   ],
+   "structures": [
+    "console",
+    "texture"
+   ],
+   "direction": [
+    "technical",
+    "brutal",
+    "industrial"
+   ],
+   "media": [
+    "generative"
+   ],
+   "motion": [
+    "ambient"
+   ],
+   "narratives": [],
+   "triggers": [
+    "scroll",
+    "pointer"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "Same-origin photographs with clear tonal structure; two inks from the palette.",
+   "reduced": "One still dithered frame.",
+   "narrow": "Runs.",
+   "markup": "<figure data-ff=\"dither\" style=\"--ff-c1:<paper>;--ff-c2:<ink>\"><img src=\"…\" alt=\"…\"></figure>",
+   "avoid": [
+    "Product photographs a buyer must judge",
+    "Portraits of real people without consent"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/surfaces/dither.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "image-displace",
+   "name": "Image displacement under the pointer",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "interaction"
+   ],
+   "family": "image",
+   "job": "A project picture that ripples and splits its colour where the pointer passes, like water or a lens.",
+   "principle": "A photograph bends where the pointer touches it, so looking at the work becomes handling it.",
+   "adapt": "Use it on one or two hero pictures with a texture worth feeling (fabric, water, stone); keep the strength low.",
+   "dontCopy": "Do not apply it to every thumbnail or to text in images.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental",
+    "commerce"
+   ],
+   "sections": [
+    "gallery",
+    "work-index",
+    "opening"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first"
+   ],
+   "structures": [],
+   "direction": [
+    "cinematic",
+    "experimental"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "feedback",
+    "physics"
+   ],
+   "narratives": [
+    "examination"
+   ],
+   "triggers": [
+    "pointer"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "adapted",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "Same-origin pictures; at most four on screen at once (each is a WebGL context).",
+   "reduced": "The plain picture.",
+   "narrow": "The plain picture on touch screens.",
+   "markup": "<a data-ff=\"image-displace\" href=\"…\"><img src=\"…\" alt=\"…\"></a>",
+   "avoid": [
+    "More than four at once",
+    "Pictures a buyer must judge closely"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/surfaces/image-displace.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "image-dissolve",
+   "name": "Image dissolve transition",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "transition"
+   ],
+   "family": "image",
+   "job": "One frame that changes between pictures by dissolving through noise; driven by a project list beside it.",
+   "principle": "Two states of one subject dissolve into each other through noise, for before and after, day and night, sketch and built.",
+   "adapt": "Pair pictures that are truly two states of the same thing, framed identically. Choose the mode by the material: melt for what runs, blades for a board, ripple for water, tone when the shadows should change first.",
+   "dontCopy": "Do not use it as a slideshow for unrelated pictures.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "commerce",
+    "editorial",
+    "product",
+    "campaign"
+   ],
+   "sections": [
+    "gallery",
+    "case-study",
+    "opening"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first",
+    "layered"
+   ],
+   "structures": [
+    "overlap"
+   ],
+   "direction": [
+    "cinematic",
+    "luxurious",
+    "soft"
+   ],
+   "media": [
+    "photo"
+   ],
+   "motion": [
+    "transition"
+   ],
+   "narratives": [
+    "reveal",
+    "before-after"
+   ],
+   "triggers": [
+    "hover",
+    "time",
+    "scroll"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "Two to eight same-origin pictures of one size family, and the list that drives it (data-ff-show).",
+   "reduced": "A cross-fade.",
+   "narrow": "Runs.",
+   "markup": "<figure data-ff=\"image-dissolve\" id=\"frame\"><img …><img …></figure> … <a data-ff-show=\"1\" data-ff-for=\"frame\">…</a>",
+   "avoid": [
+    "An automatic slideshow nobody asked for"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/surfaces/image-dissolve.js",
+   "checkedIn": [
+    "assets/kit/gallery.html",
+    "assets/kit/gallery-surfaces.html"
+   ]
+  },
+  {
+   "id": "point-field",
+   "name": "Word made of points",
+   "kind": "surface",
+   "categories": [
+    "typography",
+    "visual"
+   ],
+   "family": "type",
+   "job": "A word drawn as a field of points that gather into it and scatter from the pointer: a name, a number, a mark as matter.",
+   "principle": "A word is drawn as a field of points that scatter from the pointer and settle back, so the name is a specimen of the subject.",
+   "adapt": "Use one short word that matters (the name, the material); set the point size from the grid's base unit.",
+   "dontCopy": "Do not use it for sentences or as a loading gimmick.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental",
+    "saas"
+   ],
+   "sections": [
+    "opening",
+    "statement"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "typographic"
+   ],
+   "structures": [
+    "specimen"
+   ],
+   "direction": [
+    "technical",
+    "experimental"
+   ],
+   "media": [
+    "type"
+   ],
+   "motion": [
+    "kinetic-type",
+    "physics"
+   ],
+   "narratives": [
+    "specimen"
+   ],
+   "triggers": [
+    "load",
+    "pointer"
+   ],
+   "tech": [
+    "canvas2d"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "One short word or number set very large.",
+   "reduced": "The points at rest, forming the word.",
+   "narrow": "Runs.",
+   "markup": "<h1 data-ff=\"point-field\" data-ff-opts='{\"gap\":5}'>Lumen</h1>",
+   "avoid": [
+    "Sentences",
+    "Small type"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/surfaces/point-field.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "ink-trail",
+   "name": "Ink trail shader",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "interaction"
+   ],
+   "family": "pointer",
+   "job": "The pointer leaves ink that spreads, drifts and fades across the page, as if drawn on wet paper.",
+   "principle": "The pointer leaves ink that spreads and fades, so the first screen is a surface the visitor marks.",
+   "adapt": "Use the palette's accent as the ink and the ground as the paper; let it fade within the motion character's scene duration.",
+   "dontCopy": "Do not combine it with a custom cursor or put body text over it.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental"
+   ],
+   "sections": [
+    "opening",
+    "background"
+   ],
+   "registers": [
+    "radical"
+   ],
+   "composition": [
+    "immersive"
+   ],
+   "structures": [],
+   "direction": [
+    "organic",
+    "playful",
+    "experimental"
+   ],
+   "media": [
+    "generative"
+   ],
+   "motion": [
+    "feedback",
+    "ambient"
+   ],
+   "narratives": [
+    "one-world"
+   ],
+   "triggers": [
+    "pointer"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [],
+   "cost": "mid",
+   "mobile": "none",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "A light ground and an ink colour (--ff-c2) that belong to the direction.",
+   "reduced": "Off: the section without the ink.",
+   "narrow": "Off on touch screens.",
+   "markup": "<body data-ff=\"ink-trail\" style=\"--ff-c2:<ink>\">",
+   "avoid": [
+    "Dark grounds with multiply blending",
+    "Pages where reading is the task"
+   ],
+   "avoidWith": [
+    "image-trail"
+   ],
+   "source": "assets/kit/surfaces/ink-trail.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "menu-overlay",
+   "name": "Full-screen menu overlay",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "component",
+    "transition"
+   ],
+   "family": "navigation",
+   "job": "The navigation opens as a panel over the whole screen, its links arriving in turn, and closes back into its button: a real disclosure with focus kept inside, Escape and an inert page behind.",
+   "principle": "Navigation becomes a composed screen of its own: a clip-path opening, staggered items, focus trapped and returned.",
+   "adapt": "Set the items in the display face at a scale the first screen does not use; add one line of real content (an address, the current project).",
+   "dontCopy": "Do not hide primary navigation on wide screens when there are only three links.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "brand",
+    "campaign",
+    "editorial",
+    "commerce",
+    "product",
+    "experimental",
+    "place",
+    "service"
+   ],
+   "sections": [
+    "navigation"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "oversized-type"
+   ],
+   "structures": [],
+   "direction": [
+    "editorial",
+    "luxurious",
+    "brutal"
+   ],
+   "media": [],
+   "motion": [
+    "transition",
+    "feedback"
+   ],
+   "narratives": [],
+   "triggers": [
+    "click"
+   ],
+   "tech": [
+    "gsap",
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "Four to seven destinations worth a full screen, and something to say in the panel (a contact line, the place, the hours).",
+   "reduced": "Opens and closes at once, with the same focus handling.",
+   "narrow": "The same; it is usually the phone navigation.",
+   "markup": "<nav data-ff=\"menu-overlay\" aria-label=\"Main\"><button type=\"button\" data-ff-menu-toggle>Menu</button><div data-ff-menu-panel><ul><li><a href=\"#work\">Work</a></li>…</ul></div></nav>",
+   "avoid": [
+    "A site with two or three links, which fit in the header as they are",
+    "Hiding the only way to the main action behind the button"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/menu-overlay.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "cursor",
+   "name": "Custom cursor with states",
+   "kind": "moment",
+   "categories": [
+    "interaction"
+   ],
+   "family": "pointer",
+   "job": "A follower that trails the pointer and says what a click will do: it grows over links and shows a word (View, Play, Drag) over what is marked data-cursor.",
+   "principle": "The pointer carries a word of context (View, Drag, Read) over the things it can act on.",
+   "adapt": "Use labels that say what happens; keep the system cursor's precision for text and fields.",
+   "dontCopy": "Do not combine it with magnetic targets or an image trail, and never hide the cursor over forms.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental",
+    "brand"
+   ],
+   "sections": [
+    "work-index"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [],
+   "structures": [],
+   "direction": [
+    "playful",
+    "experimental",
+    "luxurious"
+   ],
+   "media": [],
+   "motion": [
+    "feedback"
+   ],
+   "narratives": [],
+   "triggers": [
+    "pointer"
+   ],
+   "tech": [
+    "gsap"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "none",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "Things worth naming on hover (projects to view, film to play, a strip to drag); the system cursor stays unless the direction hides it.",
+   "reduced": "Absent: the system cursor.",
+   "narrow": "Absent on touch screens.",
+   "markup": "<main data-ff=\"cursor\">… <a href=\"/work/tide\" data-cursor=\"View\">…</a> …</main>",
+   "avoid": [
+    "Text-heavy pages, where it sits on what is being read",
+    "Forms and tools"
+   ],
+   "avoidWith": [
+    "magnetic",
+    "image-trail"
+   ],
+   "source": "assets/kit/moments/cursor.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "page-transition",
+   "name": "Veil page transition",
+   "kind": "moment",
+   "categories": [
+    "transition"
+   ],
+   "family": "arrival",
+   "job": "Leaving the page, a panel in the page's colour wipes over it; the next page opens covered and the panel wipes off. Same-origin links only; never waits more than 1.2 s.",
+   "principle": "Moving between pages is covered by one continuous veil, so a multi-page site feels like one place.",
+   "adapt": "Colour the veil from the ground or accent token; keep it short and never delay a navigation the visitor can't see.",
+   "dontCopy": "Do not add it to a one-page site or with a curtain loader.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "brand",
+    "campaign",
+    "experimental",
+    "editorial",
+    "product"
+   ],
+   "sections": [
+    "transition"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [],
+   "structures": [],
+   "direction": [
+    "cinematic",
+    "editorial",
+    "minimal"
+   ],
+   "media": [],
+   "motion": [
+    "transition"
+   ],
+   "narratives": [],
+   "triggers": [
+    "route",
+    "click"
+   ],
+   "tech": [
+    "gsap"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "A site of more than one page, and the one-line head script on every page that should open covered (kit.mjs show page-transition).",
+   "reduced": "Links navigate at once; no page opens covered.",
+   "narrow": "Runs.",
+   "markup": "<body data-ff=\"page-transition\" data-ff-opts='{\"from\":\"bottom\"}'>…</body>  (and in every <head>: <script>try{sessionStorage.getItem('ff-veil')&&document.documentElement.classList.add('ff-arrive')}catch(e){}</script>)",
+   "avoid": [
+    "A one-page site: there is nothing to transition between",
+    "Apps where people move between views many times a minute"
+   ],
+   "avoidWith": [
+    "curtain-loader"
+   ],
+   "source": "assets/kit/moments/page-transition.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "index-table",
+   "name": "The index as the first screen",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "component"
+   ],
+   "family": "index",
+   "job": "The first screen is the work itself, set as a typographic table (discipline, title at display size, a strip of its picture, year) under one sentence in the owner's words.",
+   "principle": "Breadth before rhetoric: a visitor sees how much and what kind of work exists in one glance, and every row is a way in.",
+   "adapt": "Give the columns the subject's own attributes (materials, clients, sites, years); every row carries a strip of its own picture; add hover-preview or flip-index for larger views.",
+   "dontCopy": "Do not keep the sample columns, or use it for fewer than eight entries; a table of four is a list.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "editorial",
+    "place",
+    "docs"
+   ],
+   "sections": [
+    "opening",
+    "work-index",
+    "archive"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "tabular",
+    "dense",
+    "typographic",
+    "asymmetric"
+   ],
+   "structures": [
+    "index",
+    "matrix"
+   ],
+   "direction": [
+    "editorial",
+    "severe",
+    "minimal",
+    "technical"
+   ],
+   "media": [
+    "type",
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "catalogue"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Eight or more real entries with three or more true attributes each. Pictures are optional: without them the strip column drops and the titles take its width.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "Rows become title over discipline with the picture strip at the right.",
+   "pairs": [
+    "hover-preview",
+    "flip-index",
+    "lines-mask",
+    "scramble-text"
+   ],
+   "signature": {
+    "hero": "index"
+   },
+   "source": "assets/kit/compositions/index-table.html",
+   "checkedIn": [
+    "assets/kit/compositions/index-table.html"
+   ]
+  },
+  {
+   "id": "monolith-open",
+   "name": "One picture, the statement cut into its edge",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "visual"
+   ],
+   "family": "layout",
+   "job": "One picture is the whole first screen; the statement is cut into its lower edge on a block of ground, and the facts hold the four corners.",
+   "principle": "Commit to one image and let the edge do the composing: the type never fights the picture because it sits on the ground, biting into the frame.",
+   "adapt": "Choose the single picture that is the subject and crop it so the lower left is quiet; set the statement in the display face at a size that bites one or two lines into the picture; use the corners for real facts (place, season, address).",
+   "dontCopy": "Do not lay the headline over the middle of the picture with a dark overlay; that is the stock hero this replaces.",
+   "fits": [
+    "brand",
+    "campaign",
+    "place",
+    "studio",
+    "portfolio",
+    "product",
+    "commerce"
+   ],
+   "sections": [
+    "opening",
+    "statement"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "image-first",
+    "oversized-type",
+    "edge"
+   ],
+   "structures": [
+    "monolith",
+    "aperture"
+   ],
+   "direction": [
+    "cinematic",
+    "luxurious",
+    "editorial"
+   ],
+   "media": [
+    "photo",
+    "object",
+    "footage"
+   ],
+   "motion": [],
+   "narratives": [
+    "reveal",
+    "scale-shift"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "One strong picture of the subject itself (not a mood), at least 2000 px wide, quiet where the statement cuts in.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "The picture shortens to 88svh, the statement takes the full width, the bottom-right corner drops.",
+   "pairs": [
+    "zoom-through",
+    "frame-drift",
+    "lines-mask",
+    "aperture-pass"
+   ],
+   "signature": {
+    "hero": "full-bleed-media"
+   },
+   "source": "assets/kit/compositions/monolith-open.html",
+   "checkedIn": [
+    "assets/kit/compositions/monolith-open.html"
+   ]
+  },
+  {
+   "id": "split-case",
+   "name": "A still field against moving evidence",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "component"
+   ],
+   "family": "layout",
+   "job": "A case study as two forces: a narrow sticky field (title, credits as a definition list, the chapters) against a column of pictures at varying widths.",
+   "principle": "Facts stay, evidence moves: the reader always knows what project this is while the pictures change scale (full, two thirds offset, a staggered pair).",
+   "adapt": "Fill the definition list with the real credits (for, role, with, year) and the chapters with the case's real stages; vary the picture widths by importance, not by rhythm alone.",
+   "dontCopy": "Do not turn the media column into a grid of equal thumbnails; the variation in width is the point.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "product",
+    "editorial",
+    "commerce"
+   ],
+   "sections": [
+    "case-study",
+    "work-index"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "split-screen",
+    "sticky",
+    "asymmetric",
+    "image-first"
+   ],
+   "structures": [
+    "counterweight",
+    "strata"
+   ],
+   "direction": [
+    "editorial",
+    "minimal",
+    "cinematic",
+    "dark"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [],
+   "narratives": [
+    "procedure",
+    "chronicle",
+    "examination"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Five or more pictures of one project in at least two ratios, real credits, three or four chapters.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "The field stops being sticky and goes first; the chapters drop; the media keeps two widths and a stagger.",
+   "pairs": [
+    "frame-drift",
+    "clip-reveal",
+    "pinned-steps"
+   ],
+   "signature": {
+    "hero": "artefact"
+   },
+   "source": "assets/kit/compositions/split-case.html",
+   "checkedIn": [
+    "assets/kit/compositions/split-case.html"
+   ]
+  },
+  {
+   "id": "margin-column",
+   "name": "Spine, text column and a working margin",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "typography"
+   ],
+   "family": "layout",
+   "job": "A reading page on a spine: the headline hangs from it into the margin, the text runs at a held measure, and the right margin carries notes, figure numbers and captions beside their lines.",
+   "principle": "Hierarchy by position, not by size alone: meta in the left margin, argument in the column, evidence in the right margin, and one figure allowed across the spine as an event.",
+   "adapt": "Set the measure near 65 characters in the text face; use real notes and real figure references; keep the one breakout figure for the picture that earns it.",
+   "dontCopy": "Do not use it for short pages; three sentences in a magazine grid is costume.",
+   "fits": [
+    "editorial",
+    "docs",
+    "service",
+    "studio",
+    "place"
+   ],
+   "sections": [
+    "article",
+    "story",
+    "about",
+    "opening"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "columns",
+    "asymmetric",
+    "typographic",
+    "dense"
+   ],
+   "structures": [
+    "spine",
+    "document"
+   ],
+   "direction": [
+    "editorial",
+    "severe",
+    "warm",
+    "minimal"
+   ],
+   "media": [
+    "type",
+    "drawing",
+    "data"
+   ],
+   "motion": [],
+   "narratives": [
+    "claim-evidence",
+    "objection",
+    "chronicle"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "600 words or more of real prose, real notes or sources, two or three figures with captions.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "One column; each note follows its own paragraph.",
+   "pairs": [
+    "lines-mask",
+    "draw-line",
+    "frame-drift",
+    "scrub-type"
+   ],
+   "signature": {
+    "hero": "offset"
+   },
+   "source": "assets/kit/compositions/margin-column.html",
+   "checkedIn": [
+    "assets/kit/compositions/margin-column.html"
+   ]
+  },
+  {
+   "id": "perimeter-frame",
+   "name": "Facts on the edges, one thing in the centre",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "typography"
+   ],
+   "family": "layout",
+   "job": "The page's facts live on its edges and stay (name, position in the sequence, place and time, contact) while the centre holds one thing at a time at a reckless scale.",
+   "principle": "A fixed frame licenses an extreme centre: because orientation never moves, the content can be one word at a quarter of the screen width.",
+   "adapt": "Put only real, persistent facts on the edges; choose the one word (the name, a verb, a material) the subject lives by; let each later scene hold one project or claim.",
+   "dontCopy": "Do not fill the edges with social icons or decorative labels; every edge item must be information.",
+   "fits": [
+    "experimental",
+    "campaign",
+    "studio",
+    "portfolio",
+    "brand"
+   ],
+   "sections": [
+    "opening",
+    "navigation",
+    "statement"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "edge",
+    "oversized-type",
+    "sparse",
+    "typographic"
+   ],
+   "structures": [
+    "perimeter",
+    "off-frame",
+    "monolith"
+   ],
+   "direction": [
+    "brutal",
+    "experimental",
+    "playful",
+    "severe"
+   ],
+   "media": [
+    "type"
+   ],
+   "motion": [],
+   "narratives": [
+    "specimen",
+    "catalogue"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Four to six persistent facts, one decisive word, a sequence of scenes (projects, chapters).",
+   "reduced": "Static: nothing moves.",
+   "narrow": "Only the top and bottom-right edges stay; the word still fills the width.",
+   "pairs": [
+    "marquee",
+    "type-weight",
+    "point-field",
+    "magnetic"
+   ],
+   "signature": {
+    "hero": "type-mass"
+   },
+   "source": "assets/kit/compositions/perimeter-frame.html",
+   "checkedIn": [
+    "assets/kit/compositions/perimeter-frame.html"
+   ]
+  },
+  {
+   "id": "contact-sheet",
+   "name": "Pictures at true ratios, keyed to a legend",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "component"
+   ],
+   "family": "layout",
+   "job": "Every frame of a series in the order it was taken, in strips of one height where each frame keeps its own proportion, numbered on the film's edge, with the chosen ones ringed by hand.",
+   "principle": "Breadth and honesty of the frame: no picture is cropped to a common card, so the irregular edges become the texture and the series reads as a body of work.",
+   "adapt": "Set each frame's real ratio in --r, break strips where the session broke, and ring only what was really chosen.",
+   "dontCopy": "Do not crop everything to squares; a uniform grid of cards is the twin.",
+   "fits": [
+    "portfolio",
+    "editorial",
+    "commerce",
+    "place",
+    "studio",
+    "brand"
+   ],
+   "sections": [
+    "gallery",
+    "work-index",
+    "archive",
+    "opening"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "dense",
+    "image-first",
+    "collage",
+    "grid-breaking"
+   ],
+   "structures": [
+    "matrix",
+    "index"
+   ],
+   "direction": [
+    "editorial",
+    "minimal",
+    "industrial",
+    "dark"
+   ],
+   "media": [
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "catalogue",
+    "atlas"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Twelve or more pictures from one series, each with a title; real ratios kept.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "Two columns at the pictures' ratios; the legend drops below the title.",
+   "pairs": [
+    "clip-reveal",
+    "flip-index",
+    "image-trail",
+    "shared-detail"
+   ],
+   "signature": {
+    "hero": "index"
+   },
+   "source": "assets/kit/compositions/contact-sheet.html",
+   "checkedIn": [
+    "assets/kit/compositions/contact-sheet.html"
+   ]
+  },
+  {
+   "id": "strata-bands",
+   "name": "A section cut through the subject",
+   "kind": "composition",
+   "categories": [
+    "layout"
+   ],
+   "family": "layout",
+   "job": "The page is a stack of layers whose thicknesses are real quantities in their real order, with the depth read off the left edge: a thick layer says one thing at length, a thin one holds one line, and one layer is a photograph.",
+   "principle": "Height is data: the reader sees how much of the whole each part takes before reading what it is.",
+   "adapt": "Find the quantity first (minutes in a job, years in a history, millimetres in a wall, shares of a price), give each layer its real number in --q, and put the claim in the thickest.",
+   "dontCopy": "Do not invent the numbers, or give every layer the same height with a new background; that is alternating sections.",
+   "fits": [
+    "saas",
+    "service",
+    "product",
+    "brand",
+    "studio",
+    "docs",
+    "editorial",
+    "place"
+   ],
+   "sections": [
+    "opening",
+    "process",
+    "statement",
+    "product-tour"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "dense",
+    "sparse",
+    "asymmetric",
+    "layered"
+   ],
+   "structures": [
+    "strata"
+   ],
+   "direction": [
+    "technical",
+    "editorial",
+    "organic",
+    "industrial"
+   ],
+   "media": [
+    "type",
+    "photo",
+    "data"
+   ],
+   "motion": [],
+   "narratives": [
+    "procedure",
+    "claim-evidence",
+    "examination"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Four to seven parts of one whole with their true quantities, and a photograph of one of them.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "The same stack at a smaller scale; nothing is reordered.",
+   "pairs": [
+    "pinned-steps",
+    "material-seam",
+    "clip-reveal",
+    "observer-slides"
+   ],
+   "signature": {
+    "hero": "type-mass"
+   },
+   "source": "assets/kit/compositions/strata-bands.html",
+   "checkedIn": [
+    "assets/kit/compositions/strata-bands.html"
+   ]
+  },
+  {
+   "id": "specimen-sheet",
+   "name": "One object, measured on the page",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "visual"
+   ],
+   "family": "layout",
+   "job": "One object at a stated scale, measured on the page: dimension lines and numbered leader notes drawn in SVG over its picture, the specifications set as a definition list.",
+   "principle": "Argue with measurements: the object at commanding scale and the drawn dimensions make the page a specification, which reads as confidence rather than decoration.",
+   "adapt": "Photograph the object square-on on a plain ground; draw the dimension lines from its real size; write the notes as what each marked detail does.",
+   "dontCopy": "Do not invent specifications; every number is real or marked as a sample.",
+   "fits": [
+    "product",
+    "commerce",
+    "brand",
+    "saas"
+   ],
+   "sections": [
+    "opening",
+    "specs",
+    "product-tour"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "asymmetric",
+    "sparse",
+    "image-first"
+   ],
+   "structures": [
+    "specimen",
+    "stage"
+   ],
+   "direction": [
+    "technical",
+    "industrial",
+    "minimal",
+    "severe"
+   ],
+   "media": [
+    "object",
+    "drawing",
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "examination",
+    "specimen"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "One object photographed square-on, its real dimensions and three to five details worth naming.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "Text, the object, the specs and the notes stack in reading order; the drawing keeps its marks.",
+   "pairs": [
+    "draw-line",
+    "image-displace",
+    "zoom-through",
+    "compare"
+   ],
+   "signature": {
+    "hero": "artefact"
+   },
+   "source": "assets/kit/compositions/specimen-sheet.html",
+   "checkedIn": [
+    "assets/kit/compositions/specimen-sheet.html"
+   ]
+  },
+  {
+   "id": "overlap-pair",
+   "name": "The whole and the detail, sharing cells",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "visual"
+   ],
+   "family": "layout",
+   "job": "The whole and a detail of one subject share grid cells: the detail overlaps the large picture's corner and crosses into the words, and the title is set across the seam.",
+   "principle": "Depth from the layout, not from shadows: two pictures of one subject at two distances, overlapping in the grid, give scale and touch at once.",
+   "adapt": "Pair a whole and a close detail of the same thing; let the detail cross the seam between words and picture; keep the caption factual (what, made by whom).",
+   "dontCopy": "Do not stack unrelated pictures; the pair must be one subject at two distances.",
+   "fits": [
+    "editorial",
+    "brand",
+    "commerce",
+    "place",
+    "portfolio",
+    "studio"
+   ],
+   "sections": [
+    "opening",
+    "gallery",
+    "story"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "layered",
+    "asymmetric",
+    "image-first",
+    "grid-breaking"
+   ],
+   "structures": [
+    "overlap",
+    "oblique"
+   ],
+   "direction": [
+    "luxurious",
+    "editorial",
+    "cinematic",
+    "warm"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [],
+   "narratives": [
+    "examination",
+    "before-after"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Two pictures of one subject at two distances, a short factual caption.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "The pair stacks with the detail overlapping the whole's lower edge; the title leads.",
+   "pairs": [
+    "frame-drift",
+    "image-dissolve",
+    "clip-reveal"
+   ],
+   "signature": {
+    "hero": "split"
+   },
+   "source": "assets/kit/compositions/overlap-pair.html",
+   "checkedIn": [
+    "assets/kit/compositions/overlap-pair.html"
+   ]
+  },
+  {
+   "id": "console-stage",
+   "name": "The working interface, staged off the grid",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "component"
+   ],
+   "family": "layout",
+   "job": "The product's interface is the first screen, built in HTML at real size with working controls and staged past the right edge, beside a narrow rail with the claim, three checkable facts and the way to start.",
+   "principle": "Show the tool, not a picture of it: real controls at real size are the most credible artefact a software page has, and bleeding off the edge says there is more.",
+   "adapt": "Build the screen the user actually works in, with real states and sample data labelled as such; write the three facts as checkable statements (where it runs, what it replaces, what it costs).",
+   "dontCopy": "Do not put the interface in a fake browser frame or a tilted mockup, and never show invented metrics.",
+   "fits": [
+    "saas",
+    "product",
+    "dashboard",
+    "docs",
+    "service"
+   ],
+   "sections": [
+    "opening",
+    "product-tour"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "asymmetric",
+    "dense",
+    "edge"
+   ],
+   "structures": [
+    "console",
+    "stage"
+   ],
+   "direction": [
+    "technical",
+    "minimal",
+    "dark",
+    "severe"
+   ],
+   "media": [
+    "interface",
+    "data"
+   ],
+   "motion": [],
+   "narratives": [
+    "examination",
+    "procedure"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "The product's real primary screen, its states, and three facts that can be checked.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "The rail goes first; the interface scrolls sideways inside its own frame; the sidebar drops.",
+   "pairs": [
+    "pinned-steps",
+    "flip-index",
+    "draw-line"
+   ],
+   "signature": {
+    "hero": "tool"
+   },
+   "source": "assets/kit/compositions/console-stage.html",
+   "checkedIn": [
+    "assets/kit/compositions/console-stage.html"
+   ]
+  },
+  {
+   "id": "scrub-type",
+   "name": "Statement that fills in as it is read",
+   "kind": "moment",
+   "categories": [
+    "typography",
+    "motion"
+   ],
+   "family": "type",
+   "job": "One statement's words go from the muted colour to the ink in step with the scroll, so the argument is read at the reader's own pace.",
+   "principle": "The reader's scroll is the tempo: the text is never hidden and never plays at them; it only shows how far they have read.",
+   "adapt": "Use it once, on the paragraph that carries the page's claim, set large (a display size, eight to twenty-five words a line group); keep the muted colour the palette's own --ff-muted so the unread words stay legible.",
+   "dontCopy": "Do not run it on body copy, on several paragraphs in a row, or on text a reader must read before acting (prices, terms, a form).",
+   "fits": [
+    "portfolio",
+    "studio",
+    "saas",
+    "editorial",
+    "brand",
+    "product",
+    "campaign",
+    "service",
+    "place"
+   ],
+   "sections": [
+    "statement",
+    "about",
+    "story"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "typographic",
+    "sparse"
+   ],
+   "structures": [
+    "spine",
+    "monolith",
+    "document"
+   ],
+   "direction": [
+    "editorial",
+    "minimal",
+    "severe",
+    "luxurious"
+   ],
+   "media": [
+    "type"
+   ],
+   "motion": [
+    "scrub",
+    "kinetic-type",
+    "storytelling"
+   ],
+   "narratives": [
+    "claim-evidence",
+    "objection",
+    "reveal"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "splittext",
+    "scrolltrigger"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "SplitText",
+    "ScrollTrigger"
+   ],
+   "needs": "One paragraph of real text, set at display size, with room to scroll past it (it fills between 78% and 42% of the screen).",
+   "reduced": "The paragraph is simply there in the ink colour.",
+   "narrow": "Runs; words re-split on resize.",
+   "markup": "<p data-ff=\"scrub-type\">One paragraph that makes the case…</p>",
+   "avoid": [
+    "Body copy",
+    "More than one paragraph on a page",
+    "Text with links the reader needs before scrolling"
+   ],
+   "avoidWith": [
+    "lines-mask"
+   ],
+   "source": "assets/kit/moments/scrub-type.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "observer-slides",
+   "name": "Chapters that change by intent",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "transition"
+   ],
+   "family": "scroll-story",
+   "job": "Full-screen chapters where one wheel flick, swipe or key is one chapter, each change a whole timed move: the next slides over while the last sinks back.",
+   "principle": "Some stories are a sequence of whole scenes, not a strip: giving each its own screen and an intent-driven change makes the count of chapters legible and the pace deliberate.",
+   "adapt": "Three to six chapters, each one idea with one picture; put the count in [data-ff-slides-count]; the move is spatial (slide over, sink back), so keep the rest of the page's transitions calmer.",
+   "dontCopy": "Do not use it for a long list, for content a reader wants to skim, or twice on a page; a reader who cannot leave a section is the failure, so never take the scrollbar or keys away.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "brand",
+    "product",
+    "campaign",
+    "experimental",
+    "place"
+   ],
+   "sections": [
+    "story",
+    "case-study",
+    "product-tour",
+    "process"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "immersive",
+    "sticky"
+   ],
+   "structures": [
+    "monolith",
+    "stage",
+    "strata"
+   ],
+   "direction": [
+    "cinematic",
+    "experimental",
+    "dark",
+    "luxurious"
+   ],
+   "media": [
+    "photo",
+    "footage",
+    "object"
+   ],
+   "motion": [
+    "storytelling",
+    "transition",
+    "spatial"
+   ],
+   "narratives": [
+    "chronicle",
+    "procedure",
+    "reveal"
+   ],
+   "triggers": [
+    "wheel",
+    "scroll",
+    "keyboard"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger",
+    "observer"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "2 to 6 [data-ff-slide] chapters, each a whole screen with one idea; the section is pinned for one screen of scroll per chapter.",
+   "reduced": "The chapters are ordinary sections in reading order.",
+   "narrow": "Runs; a swipe is one chapter. Set minWidth to keep phones on the stacked sections.",
+   "markup": "<section data-ff=\"observer-slides\" aria-label=\"Chapters\"><article data-ff-slide>…</article> … <p data-ff-slides-count></p></section>",
+   "avoid": [
+    "Long lists or text to skim",
+    "Two on one page",
+    "A page whose only content is the slides"
+   ],
+   "avoidWith": [
+    "pinned-steps",
+    "horizontal-track"
+   ],
+   "source": "assets/kit/moments/observer-slides.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "shared-detail",
+   "name": "Picture that travels into its detail",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "transition",
+    "component"
+   ],
+   "family": "index",
+   "job": "A picture in an index opens into its detail view by travelling there: the same picture grows from its place into a large frame and goes back on close.",
+   "principle": "Continuity of the object: when the thing the reader chose is the thing that moves, the index and the detail read as one place, not two pages.",
+   "adapt": "Use on an index of work or objects where the detail is worth a look but not a page load; keep each item a real link to its own page; give the dialog two to four lines and one link onward.",
+   "dontCopy": "Do not open a detail with nothing more in it than the thumbnail had, and do not use it for navigation between pages.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "commerce",
+    "editorial",
+    "place",
+    "brand"
+   ],
+   "sections": [
+    "work-index",
+    "gallery",
+    "archive"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first",
+    "dense",
+    "columns"
+   ],
+   "structures": [
+    "index",
+    "matrix",
+    "specimen"
+   ],
+   "direction": [
+    "editorial",
+    "minimal",
+    "technical",
+    "light"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "transition",
+    "spatial",
+    "feedback"
+   ],
+   "narratives": [
+    "catalogue",
+    "atlas",
+    "specimen"
+   ],
+   "triggers": [
+    "click",
+    "keyboard"
+   ],
+   "tech": [
+    "gsap",
+    "flip"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "Flip"
+   ],
+   "needs": "An index of [data-ff-detail-item] links, each with an img (data-ff-full for a larger file) and optionally a <template data-ff-detail> with the detail's words.",
+   "reduced": "The dialog opens and closes in place, without the travel.",
+   "narrow": "Runs; the detail stacks the picture over the words.",
+   "markup": "<ul data-ff=\"shared-detail\"><li><a href=\"work/atlas.html\" data-ff-detail-item><img src=\"…\" alt=\"…\"><span>Atlas</span><template data-ff-detail><h2>Atlas</h2><p>…</p></template></a></li></ul>",
+   "avoid": [
+    "Navigation between pages",
+    "Details with nothing beyond the thumbnail"
+   ],
+   "avoidWith": [
+    "hover-preview"
+   ],
+   "source": "assets/kit/moments/shared-detail.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "aperture-pass",
+   "name": "Through a word into the picture",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "typography",
+    "transition"
+   ],
+   "family": "scroll-story",
+   "job": "The picture is seen through the letters of one word; scrolling grows the word around a point inside a letter until the reader has passed through it into the picture.",
+   "principle": "Scale as entry: the name is literally the way in, so the move from title to world is one continuous act instead of a cut.",
+   "adapt": "One short word that is the subject's own name or place (four to eight letters, a heavy face); one picture worth being inside; let the words after it arrive only once the picture is whole.",
+   "dontCopy": "Do not use a generic word (Explore, Discover, Welcome), a thin face whose strokes cannot hold a picture, or more than one per page.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "brand",
+    "campaign",
+    "experimental",
+    "place",
+    "product"
+   ],
+   "sections": [
+    "opening",
+    "statement",
+    "transition"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "full-bleed",
+    "immersive"
+   ],
+   "structures": [
+    "aperture",
+    "monolith"
+   ],
+   "direction": [
+    "cinematic",
+    "experimental",
+    "brutal",
+    "luxurious"
+   ],
+   "media": [
+    "photo",
+    "footage",
+    "type"
+   ],
+   "motion": [
+    "spatial",
+    "scrub",
+    "transition"
+   ],
+   "narratives": [
+    "scale-shift",
+    "reveal",
+    "one-world"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger",
+    "svg"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "A [data-ff-aperture-word] of 1 to 14 characters in a heavy face and a [data-ff-aperture-media] picture; the section is pinned for about 1.8 screens.",
+   "reduced": "The heading and the picture stand as written, the heading above the picture.",
+   "narrow": "Runs; the word is fitted to the screen's width.",
+   "markup": "<section data-ff=\"aperture-pass\"><h2 data-ff-aperture-word>Atlas</h2><figure data-ff-aperture-media><img src=\"…\" alt=\"…\"></figure><div data-ff-after>…</div></section>",
+   "avoid": [
+    "Generic words",
+    "Thin or light faces",
+    "More than one per page"
+   ],
+   "avoidWith": [
+    "zoom-through"
+   ],
+   "source": "assets/kit/moments/aperture-pass.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "compare",
+   "name": "Two states divided by a line",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "component"
+   ],
+   "family": "image",
+   "job": "Two pictures of the same thing (before and after, plan and built) share one frame, divided by a line the reader drags or moves with the keys.",
+   "principle": "Evidence by comparison: putting two states in the same frame makes the change the reader's own discovery rather than the page's claim.",
+   "adapt": "Two pictures shot or drawn from the same position and crop; label both states with their real dates or names; one per argument it settles.",
+   "dontCopy": "Do not compare pictures that do not share a viewpoint, or use it for decoration where nothing changed.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "saas",
+    "product",
+    "service",
+    "place",
+    "editorial"
+   ],
+   "sections": [
+    "case-study",
+    "story",
+    "product-tour",
+    "specs"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "image-first",
+    "full-bleed",
+    "centred"
+   ],
+   "structures": [
+    "specimen",
+    "document",
+    "stage"
+   ],
+   "direction": [
+    "technical",
+    "editorial",
+    "minimal",
+    "industrial"
+   ],
+   "media": [
+    "photo",
+    "drawing",
+    "interface"
+   ],
+   "motion": [
+    "feedback"
+   ],
+   "narratives": [
+    "before-after",
+    "examination",
+    "claim-evidence"
+   ],
+   "triggers": [
+    "drag",
+    "keyboard",
+    "enter"
+   ],
+   "tech": [
+    "css",
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Exactly two pictures of the same size and viewpoint as direct children; labels in opts.before and opts.after.",
+   "reduced": "The slider works; only the first-view nudge is left out.",
+   "narrow": "Runs; a sideways drag moves the line and an upward swipe still scrolls.",
+   "markup": "<figure data-ff=\"compare\" data-ff-opts='{\"before\":\"2019\",\"after\":\"2025\"}'><img src=\"…\" alt=\"…\"><img src=\"…\" alt=\"…\"></figure>",
+   "avoid": [
+    "Pictures from different viewpoints",
+    "Decoration"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/compare.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "scramble-text",
+   "name": "Label that decodes into place",
+   "kind": "moment",
+   "categories": [
+    "typography",
+    "motion"
+   ],
+   "family": "type",
+   "job": "A short label (a number, a name in an index, a status) decodes into place through scrambled characters, as a departures board or a terminal settles.",
+   "principle": "A signal of a system: decoding says the page is an instrument, so it belongs to subjects that are technical, archival or about information.",
+   "adapt": "Labels of one to five words only, in a mono or tabular face; pick the scramble alphabet from the subject (digits for data, slashes for code); once per section at most.",
+   "dontCopy": "Do not scramble sentences, headlines a reader must read at once, or every label; on a warm or quiet subject it reads as a gimmick.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "saas",
+    "experimental",
+    "product",
+    "campaign",
+    "docs"
+   ],
+   "sections": [
+    "navigation",
+    "work-index",
+    "statement",
+    "specs"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "tabular",
+    "dense",
+    "typographic"
+   ],
+   "structures": [
+    "index",
+    "console",
+    "matrix"
+   ],
+   "direction": [
+    "technical",
+    "experimental",
+    "brutal",
+    "dark"
+   ],
+   "media": [
+    "type",
+    "data",
+    "interface"
+   ],
+   "motion": [
+    "kinetic-type",
+    "feedback"
+   ],
+   "narratives": [
+    "catalogue",
+    "atlas"
+   ],
+   "triggers": [
+    "enter",
+    "hover",
+    "load"
+   ],
+   "tech": [
+    "gsap",
+    "scrambletext",
+    "scrolltrigger"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrambleTextPlugin",
+    "ScrollTrigger"
+   ],
+   "needs": "Plain text of 1 to 48 characters with no child elements.",
+   "reduced": "The label is simply there.",
+   "narrow": "Runs; hover labels play once when they enter instead.",
+   "markup": "<span data-ff=\"scramble-text\" data-ff-opts='{\"trigger\":\"enter\"}'>Index of works</span>",
+   "avoid": [
+    "Sentences or body copy",
+    "Warm or quiet subjects",
+    "Every label on a page"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/moments/scramble-text.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "drag-strip",
+   "name": "Row a mouse can throw",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "layout"
+   ],
+   "family": "pointer",
+   "job": "A native, snapping row of work that touch swipes and the keyboard scrolls, which a mouse can also grab and throw, landing on the nearest item.",
+   "principle": "Physical browsing: when a row is meant to be looked through rather than read, letting the hand throw it makes the pace the reader's.",
+   "adapt": "Use for a row of pictures or objects of one kind (five to twenty), each a link; show that it continues by cropping the last item at the edge.",
+   "dontCopy": "Do not put the page's main navigation or the only route to content in it; do not hide the scrollbar on a strip that must be found.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "commerce",
+    "brand",
+    "place",
+    "editorial",
+    "campaign"
+   ],
+   "sections": [
+    "gallery",
+    "work-index",
+    "archive"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "horizontal",
+    "image-first",
+    "edge"
+   ],
+   "structures": [
+    "strip",
+    "index"
+   ],
+   "direction": [
+    "playful",
+    "editorial",
+    "warm",
+    "minimal"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "physics",
+    "feedback"
+   ],
+   "narratives": [
+    "catalogue",
+    "chronicle"
+   ],
+   "triggers": [
+    "drag",
+    "scroll",
+    "keyboard"
+   ],
+   "tech": [
+    "gsap",
+    "inertia",
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "webgl": 0,
+   "gsap": [
+    "InertiaPlugin"
+   ],
+   "needs": "A [data-ff-track] row of links, each with a picture; the row is a real horizontal scroller.",
+   "reduced": "The native row: swipe, keys and scrollbar, snapping to each item.",
+   "narrow": "The native row; touch swipes it.",
+   "markup": "<section data-ff=\"drag-strip\" aria-label=\"Selected work\"><div data-ff-track><a href=\"…\"><img …><span>…</span></a> …</div></section>",
+   "avoid": [
+    "Main navigation",
+    "The only route to content"
+   ],
+   "avoidWith": [
+    "horizontal-track"
+   ],
+   "source": "assets/kit/moments/drag-strip.js",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "duotone",
+   "name": "Duotone from the palette",
+   "kind": "treatment",
+   "categories": [
+    "visual"
+   ],
+   "family": "image",
+   "job": "A photograph's darks take one palette colour and its lights another, so pictures from different sources sit in one printed voice.",
+   "principle": "Unity of material: when photographs come from many hands, mapping them to two of the page's own colours makes them one set without hiding what they show.",
+   "adapt": "Set --ff-duo-dark and --ff-duo-light from the palette (ink and a light tint, or the accent); use on one set of pictures, not on the work itself when its colour is the point.",
+   "dontCopy": "Do not duotone a portfolio's work, product photographs a buyer must judge, or faces where skin tone matters; it is for documentary and archival pictures.",
+   "fits": [
+    "editorial",
+    "brand",
+    "campaign",
+    "studio",
+    "place",
+    "service",
+    "experimental"
+   ],
+   "sections": [
+    "story",
+    "about",
+    "archive",
+    "article",
+    "opening"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first",
+    "full-bleed",
+    "collage"
+   ],
+   "structures": [
+    "document",
+    "strata",
+    "overlap"
+   ],
+   "direction": [
+    "editorial",
+    "brutal",
+    "warm",
+    "experimental"
+   ],
+   "media": [
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "chronicle",
+    "atlas"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "reduced": "Unchanged; it does not move.",
+   "narrow": "Unchanged.",
+   "source": "assets/kit/ff-kit.css",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "grain",
+   "name": "Still print grain",
+   "kind": "treatment",
+   "categories": [
+    "visual"
+   ],
+   "family": "ground",
+   "job": "A still, fine grain over a surface whose subject is paper, film or print, so the ground has the tooth of the material it is about.",
+   "principle": "Material honesty: texture belongs to subjects that have it; a grain says paper or film only where the work is paper or film.",
+   "adapt": "Keep --ff-grain between 0.08 and 0.18; use multiply on light grounds and screen on dark; apply to one surface (the ground or a band), never animate it.",
+   "dontCopy": "Do not add grain to signal luxury or warmth on a digital product, animate it, or lay it over text that must stay crisp at small sizes.",
+   "fits": [
+    "editorial",
+    "brand",
+    "studio",
+    "portfolio",
+    "place",
+    "campaign"
+   ],
+   "sections": [
+    "background",
+    "opening",
+    "article"
+   ],
+   "registers": [
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "sparse",
+    "typographic"
+   ],
+   "structures": [
+    "document",
+    "texture"
+   ],
+   "direction": [
+    "warm",
+    "editorial",
+    "organic"
+   ],
+   "media": [
+    "photo",
+    "drawing",
+    "type"
+   ],
+   "motion": [],
+   "narratives": [],
+   "triggers": [],
+   "tech": [
+    "css",
+    "svg"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "reduced": "Unchanged; it does not move.",
+   "narrow": "Unchanged.",
+   "source": "assets/kit/ff-kit.css",
+   "checkedIn": [
+    "assets/kit/gallery.html"
+   ]
+  },
+  {
+   "id": "studio-index",
+   "name": "Studio index, opened in place",
+   "kind": "experience",
+   "categories": [
+    "experience",
+    "layout"
+   ],
+   "job": "A complete page for a body of work whose way in is its index: the table opens with a picture in every row, four pieces open where they sit, the approach is read at the reader's pace, the whole set is thrown by hand, the address closes.",
+   "principle": "The work is the interface: every move on the page is the visitor choosing or reading work, so nothing animates that the visitor did not ask for except the first statement.",
+   "adapt": "Take the sequence and the parts, not the tokens: the index needs ten or more real projects with real years; the four opened ones need their own pictures and three facts each; the claim must be the owner's.",
+   "dontCopy": "Do not take its subject, its red or its sentences; with three projects use split-case instead.",
+   "fits": [
+    "portfolio",
+    "studio"
+   ],
+   "sections": [
+    "opening",
+    "work-index",
+    "case-study",
+    "statement",
+    "archive",
+    "contact",
+    "footer"
+   ],
+   "registers": [
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "tabular",
+    "typographic",
+    "dense",
+    "asymmetric"
+   ],
+   "structures": [
+    "index",
+    "matrix"
+   ],
+   "direction": [
+    "editorial",
+    "technical",
+    "minimal",
+    "light"
+   ],
+   "media": [
+    "type",
+    "photo"
+   ],
+   "motion": [
+    "reveal",
+    "transition",
+    "scrub",
+    "physics"
+   ],
+   "narratives": [
+    "catalogue",
+    "claim-evidence"
+   ],
+   "triggers": [
+    "load",
+    "click",
+    "scroll",
+    "drag"
+   ],
+   "tech": [
+    "css",
+    "gsap",
+    "splittext",
+    "scrolltrigger",
+    "flip",
+    "inertia"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "reduced": "Every part shows its settled state; the detail dialog opens without travel; the archive is a native row.",
+   "narrow": "The table becomes rows of number, title, discipline and year; the work grid is two columns; the archive swipes.",
+   "signature": {
+    "hero": "index"
+   },
+   "source": "assets/kit/experiences/studio-index.html",
+   "checkedIn": [
+    "assets/kit/experiences/studio-index.html"
+   ],
+   "uses": [
+    "index-table",
+    "drag-strip",
+    "lines-mask",
+    "page-transition",
+    "scrub-type",
+    "shared-detail"
+   ]
+  },
+  {
+   "id": "aperture-chronicle",
+   "name": "Through the name into a place's history",
+   "kind": "experience",
+   "categories": [
+    "experience",
+    "motion"
+   ],
+   "job": "A complete page for a place, building or brand with a history: the picture opens, the reader passes through the name into it, four dates take a screen each, one wall is compared across the restoration, the plan draws itself.",
+   "principle": "Time as rooms: a history told as whole screens a visitor steps through, with one comparison as evidence and one drawing as the map, so the page is a visit rather than a brochure.",
+   "adapt": "Needs one picture worth being inside, four dated facts from the record with their own pictures, and two pictures of one view across a change; the name must be short enough to be a window.",
+   "dontCopy": "Do not use invented dates or a generic word as the window; without a real before and after, drop the comparison rather than faking one.",
+   "fits": [
+    "place",
+    "brand",
+    "studio",
+    "campaign"
+   ],
+   "sections": [
+    "opening",
+    "statement",
+    "story",
+    "case-study",
+    "specs",
+    "footer"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "immersive",
+    "image-first",
+    "oversized-type"
+   ],
+   "structures": [
+    "monolith",
+    "aperture",
+    "stage"
+   ],
+   "direction": [
+    "cinematic",
+    "warm",
+    "editorial",
+    "luxurious"
+   ],
+   "media": [
+    "photo",
+    "drawing"
+   ],
+   "motion": [
+    "spatial",
+    "storytelling",
+    "transition",
+    "scrub"
+   ],
+   "narratives": [
+    "chronicle",
+    "before-after",
+    "scale-shift"
+   ],
+   "triggers": [
+    "scroll",
+    "wheel",
+    "drag",
+    "keyboard"
+   ],
+   "tech": [
+    "css",
+    "svg",
+    "gsap",
+    "scrolltrigger",
+    "observer"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "reduced": "The page reads as sections in order: the picture, the heading over its picture, four dated chapters, the two pictures side by side, the plan.",
+   "narrow": "Every part runs; the chapters change by swipe; the comparison takes sideways drags only.",
+   "signature": {
+    "hero": "full-bleed-media"
+   },
+   "source": "assets/kit/experiences/aperture-chronicle.html",
+   "checkedIn": [
+    "assets/kit/experiences/aperture-chronicle.html"
+   ],
+   "uses": [
+    "monolith-open",
+    "aperture-pass",
+    "compare",
+    "draw-line",
+    "observer-slides",
+    "page-transition",
+    "lines-mask"
+   ]
+  },
+  {
+   "id": "margin-longread",
+   "name": "Long read hung from a spine",
+   "kind": "experience",
+   "categories": [
+    "experience",
+    "typography"
+   ],
+   "job": "A complete long article: the headline hangs from the spine and arrives line by line, notes sit in the margin, one statement is read at the reader's pace, the wide picture prints in two colours, the diagram draws as it is reached.",
+   "principle": "Prose first: motion touches only three moments of a text built to be read, and every picture is printed in the publication's own two colours, so the page reads as an issue, not a feed.",
+   "adapt": "Needs six hundred words or more of real prose, real notes and a real diagram; set the duotone from the palette; leave the grain out unless the publication is about print.",
+   "dontCopy": "Do not use it for a short announcement, invent the diagram's data, or add motion to the body text.",
+   "fits": [
+    "editorial",
+    "brand",
+    "service",
+    "studio"
+   ],
+   "sections": [
+    "opening",
+    "article",
+    "statement",
+    "story",
+    "footer"
+   ],
+   "registers": [
+    "quiet",
+    "composed"
+   ],
+   "composition": [
+    "columns",
+    "asymmetric",
+    "typographic",
+    "edge"
+   ],
+   "structures": [
+    "spine",
+    "document"
+   ],
+   "direction": [
+    "editorial",
+    "warm",
+    "minimal",
+    "light"
+   ],
+   "media": [
+    "type",
+    "photo",
+    "drawing"
+   ],
+   "motion": [
+    "reveal",
+    "scrub",
+    "storytelling"
+   ],
+   "narratives": [
+    "claim-evidence",
+    "examination"
+   ],
+   "triggers": [
+    "load",
+    "enter",
+    "scroll"
+   ],
+   "tech": [
+    "css",
+    "svg",
+    "gsap",
+    "splittext",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "reduced": "The article as printed: no arrivals, the statement and the diagram already whole.",
+   "narrow": "One column; the notes follow the paragraphs with a rule on their left.",
+   "signature": {
+    "hero": "offset"
+   },
+   "source": "assets/kit/experiences/margin-longread.html",
+   "checkedIn": [
+    "assets/kit/experiences/margin-longread.html"
+   ],
+   "uses": [
+    "margin-column",
+    "clip-reveal",
+    "draw-line",
+    "lines-mask",
+    "scrub-type",
+    "duotone",
+    "grain"
+   ]
+  },
+  {
+   "id": "liquid-reveal",
+   "name": "Liquid opening under the hand",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "interaction",
+    "visual"
+   ],
+   "family": "image",
+   "job": "The pointer paints a liquid opening in one picture and a second picture of the same view shows through it, then the opening closes; a button opens the whole picture for everybody else.",
+   "principle": "Two states of one view share a frame, and the visitor uncovers the second with their own hand, at the place they are curious about.",
+   "adapt": "Use two pictures with the same framing that the subject really has: before and after, shell and works, plan and room, day and night. With one picture the surface is its duotone and the hand returns the colour.",
+   "dontCopy": "Do not pair unrelated pictures, or put it over the only picture a buyer needs to see clearly.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "brand",
+    "product",
+    "campaign",
+    "experimental",
+    "place",
+    "editorial",
+    "commerce"
+   ],
+   "sections": [
+    "opening",
+    "case-study",
+    "story",
+    "gallery"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "image-first",
+    "immersive",
+    "layered"
+   ],
+   "structures": [
+    "monolith",
+    "overlap",
+    "aperture"
+   ],
+   "direction": [
+    "cinematic",
+    "experimental",
+    "organic",
+    "luxurious"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "reveal",
+    "feedback",
+    "physics"
+   ],
+   "narratives": [
+    "before-after",
+    "reveal",
+    "examination"
+   ],
+   "triggers": [
+    "pointer",
+    "drag",
+    "click"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "high",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "Two same-origin pictures with one framing, or one picture that reads in duotone.",
+   "reduced": "The two pictures, split down the middle.",
+   "narrow": "A sideways drag paints and an upward one scrolls; the button opens the whole picture.",
+   "markup": "<figure data-ff=\"liquid-reveal\"><img src=\"now.jpg\" alt=\"…\"><img src=\"then.jpg\" alt=\"…\" data-ff-under></figure>",
+   "avoid": [
+    "Two pictures whose framing does not match",
+    "Text in either picture"
+   ],
+   "avoidWith": [
+    "lens",
+    "image-displace"
+   ],
+   "source": "assets/kit/surfaces/liquid-reveal.js",
+   "checkedIn": [
+    "assets/kit/gallery-surfaces.html"
+   ]
+  },
+  {
+   "id": "lens",
+   "name": "Loupe on the picture",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "interaction",
+    "component"
+   ],
+   "family": "image",
+   "job": "A ground-glass disc lies on a large picture and shows it closer, or shows a second picture through the glass: the works under the casing, the survey under the photograph. It can be dragged and moved with the arrow keys.",
+   "principle": "Looking closely is the argument: the visitor inspects the real thing instead of reading that it is well made.",
+   "adapt": "Rest the glass on the detail that proves the claim, and give it a picture with at least twice the pixels it is shown at.",
+   "dontCopy": "Do not put it on a picture with nothing to find, or on more than one picture per page.",
+   "fits": [
+    "commerce",
+    "product",
+    "portfolio",
+    "studio",
+    "editorial",
+    "brand",
+    "place",
+    "experimental"
+   ],
+   "sections": [
+    "specs",
+    "gallery",
+    "case-study",
+    "opening",
+    "product-tour"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first",
+    "full-bleed"
+   ],
+   "structures": [
+    "specimen",
+    "stage"
+   ],
+   "direction": [
+    "technical",
+    "luxurious",
+    "editorial",
+    "minimal"
+   ],
+   "media": [
+    "photo",
+    "object",
+    "drawing"
+   ],
+   "motion": [
+    "feedback",
+    "spatial"
+   ],
+   "narratives": [
+    "examination",
+    "specimen",
+    "before-after"
+   ],
+   "triggers": [
+    "pointer",
+    "drag",
+    "keyboard"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "One sharp picture of 2,000 px or more with detail worth finding; optionally a second in the same framing.",
+   "reduced": "The picture as it is.",
+   "narrow": "A larger glass, moved by a finger on its own handle.",
+   "markup": "<figure data-ff=\"lens\"><img src=\"large.jpg\" alt=\"…\"></figure>",
+   "avoid": [
+    "Soft or small pictures",
+    "Faces of private people"
+   ],
+   "avoidWith": [
+    "liquid-reveal",
+    "image-displace"
+   ],
+   "source": "assets/kit/surfaces/lens.js",
+   "checkedIn": [
+    "assets/kit/gallery-surfaces.html"
+   ]
+  },
+  {
+   "id": "disperse",
+   "name": "A picture comes apart and settles as the next",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "transition",
+    "motion"
+   ],
+   "family": "scroll-story",
+   "job": "A photograph or a word breaks into tens of thousands of its own pieces (dust, shards or blocks), which cross the space and settle as the next picture, tied to the scroll, a button or the moment it is seen.",
+   "principle": "The change is made of the thing itself: what the pieces are says whether it was lost, broken or built.",
+   "adapt": "Choose the piece by the fact: dust for what wore away, shards for what broke, blocks for what was put together. Use it once, at the turn of the story, between two pictures that belong to each other.",
+   "dontCopy": "Do not use it as decoration between unrelated sections, or on every picture.",
+   "fits": [
+    "campaign",
+    "experimental",
+    "studio",
+    "portfolio",
+    "editorial",
+    "brand",
+    "product",
+    "place"
+   ],
+   "sections": [
+    "story",
+    "transition",
+    "opening",
+    "case-study"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "immersive"
+   ],
+   "structures": [
+    "monolith",
+    "stage"
+   ],
+   "direction": [
+    "cinematic",
+    "experimental",
+    "dark",
+    "industrial"
+   ],
+   "media": [
+    "photo",
+    "generative"
+   ],
+   "motion": [
+    "transition",
+    "scrub",
+    "storytelling"
+   ],
+   "narratives": [
+    "before-after",
+    "reveal",
+    "scale-shift",
+    "chronicle"
+   ],
+   "triggers": [
+    "scroll",
+    "click",
+    "time"
+   ],
+   "tech": [
+    "webgl",
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "high",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Two same-origin pictures at one framing, or one short word and a picture; a reason for the change.",
+   "reduced": "Both pictures, one after the other.",
+   "narrow": "Runs with about a third of the pieces.",
+   "markup": "<section data-ff=\"disperse\" data-ff-opts='{\"as\":\"shard\",\"drive\":\"scroll\"}'><img src=\"from.jpg\" alt=\"…\"><img src=\"to.jpg\" alt=\"…\" data-ff-to></section>",
+   "avoid": [
+    "A change with no meaning",
+    "More than one on a page"
+   ],
+   "avoidWith": [
+    "slice-shift",
+    "zoom-through",
+    "aperture-pass"
+   ],
+   "source": "assets/kit/surfaces/disperse.js",
+   "checkedIn": [
+    "assets/kit/gallery-surfaces.html"
+   ]
+  },
+  {
+   "id": "material-seam",
+   "name": "The join made of the subject's material",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "transition",
+    "visual"
+   ],
+   "family": "ground",
+   "job": "The line where a large picture ends and the page begins behaves like what the subject is made of: ink wicks into the page, cloth frays, earth crumbles, paper tears.",
+   "principle": "The least designed place on most pages, the straight edge under the hero, becomes the one place that says what the subject is made of.",
+   "adapt": "Pick the material the subject really works in, leave the height of the reach clear above the first words, and keep the rest of the page plain.",
+   "dontCopy": "Do not pick a material for its looks, or use it on more than one join.",
+   "fits": [
+    "brand",
+    "commerce",
+    "place",
+    "studio",
+    "editorial",
+    "campaign",
+    "portfolio",
+    "experimental"
+   ],
+   "sections": [
+    "opening",
+    "transition",
+    "story"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "image-first",
+    "layered"
+   ],
+   "structures": [
+    "monolith",
+    "strata",
+    "aperture"
+   ],
+   "direction": [
+    "organic",
+    "warm",
+    "industrial",
+    "editorial",
+    "luxurious"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "scrub",
+    "ambient"
+   ],
+   "narratives": [
+    "reveal"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "One full-width picture with tone along its lower edge, and a flat page colour under it.",
+   "reduced": "A straight edge.",
+   "narrow": "Runs, with a shorter reach.",
+   "markup": "<header data-ff=\"material-seam\" data-ff-opts='{\"as\":\"ink\"}'><img src=\"…\" alt=\"…\"></header>",
+   "avoid": [
+    "A picture whose lower edge is empty",
+    "Text within the reach"
+   ],
+   "avoidWith": [],
+   "source": "assets/kit/surfaces/material-seam.js",
+   "checkedIn": [
+    "assets/kit/gallery-surfaces.html"
+   ]
+  },
+  {
+   "id": "set-in-words",
+   "name": "A photograph becomes its own passage",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "typography",
+    "visual"
+   ],
+   "family": "image",
+   "job": "As a photograph passes up the screen it is replaced line by line by the words of a real passage about it, each letter in the tone it covers; the passage stands under it as ordinary text.",
+   "principle": "The evidence and the account are one object: from across the room a picture, up close the document.",
+   "adapt": "Use a real document that belongs to the picture (planning text, a log, a letter, an interview) and a picture with strong light and dark.",
+   "dontCopy": "Do not set sample text or marketing lines into it; a reader will read them.",
+   "fits": [
+    "editorial",
+    "place",
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental",
+    "docs",
+    "brand"
+   ],
+   "sections": [
+    "article",
+    "story",
+    "case-study",
+    "about"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "typographic",
+    "image-first"
+   ],
+   "structures": [
+    "document",
+    "texture",
+    "spine"
+   ],
+   "direction": [
+    "editorial",
+    "experimental",
+    "technical"
+   ],
+   "media": [
+    "photo",
+    "type"
+   ],
+   "motion": [
+    "scrub",
+    "reveal"
+   ],
+   "narratives": [
+    "examination",
+    "reveal",
+    "one-world"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "A same-origin photograph with clear tonal structure and a true passage of forty words or more.",
+   "reduced": "The photograph, with the passage under it.",
+   "narrow": "Runs with smaller letters.",
+   "markup": "<figure data-ff=\"set-in-words\"><img src=\"…\" alt=\"…\"><figcaption data-ff-passage>…</figcaption></figure>",
+   "avoid": [
+    "Portraits without consent",
+    "A passage that is not about the picture"
+   ],
+   "avoidWith": [
+    "dither"
+   ],
+   "source": "assets/kit/surfaces/set-in-words.js",
+   "checkedIn": [
+    "assets/kit/gallery-surfaces.html"
+   ]
+  },
+  {
+   "id": "assemble",
+   "name": "The page is put together in front of you",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "component"
+   ],
+   "family": "arrival",
+   "job": "Two or three small makers cross the first screen at once, mark out the real boxes of the layout and pull each piece into its final place in under three seconds; a key, a click or a scroll finishes it.",
+   "principle": "The opening shows the subject at work on the page itself, so the first impression is making, not waiting.",
+   "adapt": "Give the makers the subject's own tool in [data-ff-maker]: a plumb line, a shuttle, a stylus, a pointer. Four to seven pieces, and the headline among the first.",
+   "dontCopy": "Do not add progress text, percentages or lists of finished tasks: nothing was computed, and saying so is a lie.",
+   "fits": [
+    "studio",
+    "saas",
+    "product",
+    "portfolio",
+    "service",
+    "brand",
+    "campaign",
+    "experimental"
+   ],
+   "sections": [
+    "opening",
+    "loader"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "grid-breaking",
+    "asymmetric"
+   ],
+   "structures": [
+    "stage",
+    "console",
+    "matrix"
+   ],
+   "direction": [
+    "playful",
+    "technical",
+    "industrial",
+    "experimental"
+   ],
+   "media": [
+    "interface",
+    "type"
+   ],
+   "motion": [
+    "choreography",
+    "reveal"
+   ],
+   "narratives": [
+    "procedure"
+   ],
+   "triggers": [
+    "load"
+   ],
+   "tech": [
+    "gsap",
+    "svg"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "A first screen of four to seven real pieces in their final layout; a tool that belongs to the subject.",
+   "reduced": "The finished page.",
+   "narrow": "Runs with fewer makers.",
+   "markup": "<header data-ff=\"assemble\"><h1 data-ff-piece>…</h1><p data-ff-piece>…</p><figure data-ff-piece>…</figure></header>",
+   "avoid": [
+    "Returning visitors: it plays once per visit",
+    "A page whose first screen is one picture"
+   ],
+   "avoidWith": [
+    "curtain-loader",
+    "grid-entrance"
+   ],
+   "source": "assets/kit/moments/assemble.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "grid-entrance",
+   "name": "The grid is ruled, filled and withdrawn",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "typography"
+   ],
+   "family": "arrival",
+   "job": "The lines of the layout's real CSS grid are ruled down the page, every block slides out from behind one of them and stops dead on another, and the lines that hold nothing are withdrawn.",
+   "principle": "Order is shown, not claimed: the visitor sees the rule the page is built on and then never sees it again.",
+   "adapt": "It needs a layout that already stands on its grid: few blocks, flat colour, one hard alignment. Name the side each block comes from so that neighbours differ.",
+   "dontCopy": "Do not soften it with fades or springs, and do not use it on a centred layout.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "editorial",
+    "brand",
+    "place",
+    "campaign",
+    "product",
+    "docs"
+   ],
+   "sections": [
+    "opening",
+    "case-study",
+    "statement"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "asymmetric",
+    "columns",
+    "oversized-type",
+    "sparse",
+    "typographic"
+   ],
+   "structures": [
+    "counterweight",
+    "oblique",
+    "matrix"
+   ],
+   "direction": [
+    "severe",
+    "minimal",
+    "technical",
+    "editorial"
+   ],
+   "media": [
+    "type",
+    "photo"
+   ],
+   "motion": [
+    "choreography",
+    "reveal"
+   ],
+   "narratives": [],
+   "triggers": [
+    "load",
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "A CSS grid of six to twelve columns with three to seven blocks on it.",
+   "reduced": "The finished layout.",
+   "narrow": "Runs on the phone's own columns.",
+   "markup": "<section data-ff=\"grid-entrance\"><h1 data-ff-cell>…</h1><figure data-ff-cell=\"up\">…</figure><p data-ff-cell=\"left\">…</p></section>",
+   "avoid": [
+    "Centred compositions",
+    "More than ten blocks"
+   ],
+   "avoidWith": [
+    "assemble",
+    "lines-mask"
+   ],
+   "source": "assets/kit/moments/grid-entrance.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "staged-subject",
+   "name": "One picture, many seats",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "experience"
+   ],
+   "family": "scroll-story",
+   "job": "One picture frame stays with the reader through two to six scenes: between scenes it travels to another seat on the screen, changes what it shows on the way, and the words change around it.",
+   "principle": "The subject is the actor and the page is the stage: continuity of one object carries a story that would otherwise be a stack of sections.",
+   "adapt": "Lay out each scene with its own grid so the seats differ in size and side; give every scene one thought; keep the scenes to four unless each has a picture that earns it.",
+   "dontCopy": "Do not give every scene the same split layout; the seats are the composition.",
+   "fits": [
+    "product",
+    "studio",
+    "portfolio",
+    "campaign",
+    "brand",
+    "editorial",
+    "place",
+    "experimental",
+    "saas"
+   ],
+   "sections": [
+    "story",
+    "product-tour",
+    "case-study",
+    "process"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "sticky",
+    "immersive",
+    "asymmetric",
+    "image-first"
+   ],
+   "structures": [
+    "stage",
+    "counterweight",
+    "strata"
+   ],
+   "direction": [
+    "cinematic",
+    "editorial",
+    "luxurious",
+    "technical"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "storytelling",
+    "choreography",
+    "scrub",
+    "transition"
+   ],
+   "narratives": [
+    "procedure",
+    "chronicle",
+    "claim-evidence",
+    "scale-shift"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Two to six pictures of one subject and a sentence for each.",
+   "reduced": "The scenes as ordinary sections, each with its own picture.",
+   "narrow": "Runs when every scene fits the screen; otherwise ordinary sections.",
+   "markup": "<section data-ff=\"staged-subject\"><div data-ff-scene><figure data-ff-seat><img …></figure><div data-ff-words>…</div></div> …</section>",
+   "avoid": [
+    "Pictures of different subjects",
+    "Long paragraphs in a scene"
+   ],
+   "avoidWith": [
+    "pinned-steps",
+    "observer-slides"
+   ],
+   "source": "assets/kit/moments/staged-subject.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "depth-type",
+   "name": "Walk through the sentence",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "typography"
+   ],
+   "family": "type",
+   "job": "Three to seven short lines hang in depth like signs along a corridor; scrolling walks between them, the near ones pass to either side, and at the far end stands the picture they were about.",
+   "principle": "The reader arrives at the subject by going through what is said about it, so the picture is the answer and not the wallpaper.",
+   "adapt": "Write lines that make one sentence in order, each under twenty characters, and end on the strongest picture on the page.",
+   "dontCopy": "Do not fill it with slogans or use more than one corridor.",
+   "fits": [
+    "campaign",
+    "experimental",
+    "studio",
+    "brand",
+    "portfolio",
+    "product",
+    "editorial"
+   ],
+   "sections": [
+    "statement",
+    "story",
+    "opening"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "immersive",
+    "oversized-type",
+    "full-bleed",
+    "layered"
+   ],
+   "structures": [
+    "monolith",
+    "aperture",
+    "stage"
+   ],
+   "direction": [
+    "cinematic",
+    "experimental",
+    "severe",
+    "dark"
+   ],
+   "media": [
+    "type",
+    "photo"
+   ],
+   "motion": [
+    "spatial",
+    "kinetic-type",
+    "scrub",
+    "storytelling"
+   ],
+   "narratives": [
+    "one-world",
+    "reveal",
+    "claim-evidence"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger",
+    "css"
+   ],
+   "material": [],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Three to seven short lines that read as one sentence; one full-screen picture.",
+   "reduced": "A column of large type with the picture under it.",
+   "narrow": "Runs, with lines sized to the screen.",
+   "markup": "<section data-ff=\"depth-type\"><p data-ff-deep>…</p> … <figure data-ff-end><img …></figure></section>",
+   "avoid": [
+    "Long lines",
+    "Sentences a reader must be able to look back at"
+   ],
+   "avoidWith": [
+    "aperture-pass",
+    "zoom-through"
+   ],
+   "source": "assets/kit/moments/depth-type.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "path-traveller",
+   "name": "One thing goes the whole way",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "experience"
+   ],
+   "family": "drawing",
+   "job": "A marker moves along a drawn route as the page is scrolled, the route inks in behind it, each place says what happens there, and the view travels close before drawing back to show the whole way.",
+   "principle": "A journey is read in its own order and at its true distances, on the real drawing.",
+   "adapt": "Trace the real route from its map, plan or diagram; place each stop at its true share of the way; write what happens there, not a feature name.",
+   "dontCopy": "Do not draw a decorative squiggle and hang features on it.",
+   "fits": [
+    "place",
+    "service",
+    "brand",
+    "product",
+    "saas",
+    "editorial",
+    "campaign",
+    "studio",
+    "docs"
+   ],
+   "sections": [
+    "process",
+    "story",
+    "product-tour",
+    "about"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "sticky",
+    "immersive",
+    "full-bleed"
+   ],
+   "structures": [
+    "strip",
+    "off-frame",
+    "stage"
+   ],
+   "direction": [
+    "technical",
+    "editorial",
+    "playful",
+    "industrial"
+   ],
+   "media": [
+    "drawing",
+    "data"
+   ],
+   "motion": [
+    "storytelling",
+    "scrub",
+    "choreography"
+   ],
+   "narratives": [
+    "procedure",
+    "chronicle",
+    "atlas"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger",
+    "motionpath",
+    "svg"
+   ],
+   "material": [
+    "svg-art"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger",
+    "MotionPathPlugin"
+   ],
+   "needs": "A route that exists (a river, a delivery, a circuit of air), drawn as one SVG path, with three to seven places on it.",
+   "reduced": "The whole route drawn, every place listed.",
+   "narrow": "Runs with the camera a little closer.",
+   "markup": "<section data-ff=\"path-traveller\" data-ff-opts='{\"camera\":2.4}'><svg viewBox=\"0 0 1200 700\"><path data-ff-route d=\"…\"/><g data-ff-mover>…</g></svg><ol><li data-ff-stop=\"0.12\">…</li> …</ol></section>",
+   "avoid": [
+    "An invented route",
+    "More than eight stops"
+   ],
+   "avoidWith": [
+    "draw-line",
+    "horizontal-track"
+   ],
+   "source": "assets/kit/moments/path-traveller.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "time-rail",
+   "name": "A history to move through by hand",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "component"
+   ],
+   "family": "object",
+   "job": "The years lie along a rail at their true distances; the hand drags along it and the page shows how things stood at that moment, with the year at display size.",
+   "principle": "A quiet decade is a long stretch and a busy year is a cluster, so the shape of the history is felt before it is read.",
+   "adapt": "Use real dates, at least five, with a picture for most; set the year as the largest thing on the screen.",
+   "dontCopy": "Do not space the years evenly, or fill gaps with events that did not matter.",
+   "fits": [
+    "brand",
+    "place",
+    "editorial",
+    "studio",
+    "product",
+    "experimental",
+    "portfolio",
+    "campaign",
+    "docs"
+   ],
+   "sections": [
+    "story",
+    "about",
+    "archive"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "image-first",
+    "sparse"
+   ],
+   "structures": [
+    "strip",
+    "stage",
+    "index"
+   ],
+   "direction": [
+    "editorial",
+    "technical",
+    "severe",
+    "industrial"
+   ],
+   "media": [
+    "photo",
+    "type",
+    "data"
+   ],
+   "motion": [
+    "feedback",
+    "transition"
+   ],
+   "narratives": [
+    "chronicle",
+    "catalogue"
+   ],
+   "triggers": [
+    "drag",
+    "keyboard",
+    "click"
+   ],
+   "tech": [
+    "gsap",
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "Five or more dated facts, most with a picture.",
+   "reduced": "The rail works and entries change without moving.",
+   "narrow": "Runs; picture above words.",
+   "markup": "<section data-ff=\"time-rail\" aria-label=\"1941 to 2011\"><output data-ff-year>1941</output><ol data-ff-entries><li data-ff-at=\"1943\">…</li> …</ol></section>",
+   "avoid": [
+    "Fewer than five dates",
+    "Dates nobody can check"
+   ],
+   "avoidWith": [
+    "observer-slides"
+   ],
+   "source": "assets/kit/moments/time-rail.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "open-plane",
+   "name": "The archive on a table",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "experience"
+   ],
+   "family": "index",
+   "job": "A collection is laid out on a surface bigger than the screen; the visitor pushes it about, a throw carries on and settles, the keyboard goes from piece to piece, and one button turns it into a list.",
+   "principle": "Things lie where they belong to each other, so looking round is the way in and nothing is below a fold.",
+   "adapt": "Place things by a relation the subject has (date against size, place against maker) with --x and --y, and let sizes differ; keep the list as a true second view.",
+   "dontCopy": "Do not use it for a short list, or where a visitor came to find one known thing quickly.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "experimental",
+    "editorial",
+    "brand",
+    "place",
+    "commerce"
+   ],
+   "sections": [
+    "archive",
+    "gallery",
+    "work-index"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "collage",
+    "dense",
+    "image-first",
+    "grid-breaking",
+    "immersive"
+   ],
+   "structures": [
+    "off-frame",
+    "matrix",
+    "index"
+   ],
+   "direction": [
+    "experimental",
+    "playful",
+    "editorial",
+    "dark"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "physics",
+    "spatial",
+    "drift",
+    "feedback"
+   ],
+   "narratives": [
+    "catalogue",
+    "atlas",
+    "one-world"
+   ],
+   "triggers": [
+    "drag",
+    "keyboard",
+    "pointer",
+    "click"
+   ],
+   "tech": [
+    "gsap",
+    "flip"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "Flip"
+   ],
+   "needs": "Twelve to sixty pictures with names, and a relation to place them by.",
+   "reduced": "The plain grid.",
+   "narrow": "A native two-way scroller.",
+   "markup": "<section data-ff=\"open-plane\" aria-label=\"…\"><button data-ff-list>Show as a list</button><ul data-ff-plane><li style=\"--x:4;--y:10;--w:22\"><a href=\"…\"><img …><span>…</span></a></li> …</ul></section>",
+   "avoid": [
+    "Fewer than ten things",
+    "Shops where price and stock decide"
+   ],
+   "avoidWith": [
+    "drag-strip",
+    "horizontal-track",
+    "image-trail"
+   ],
+   "source": "assets/kit/moments/open-plane.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "slice-shift",
+   "name": "Strips that find their register",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "transition"
+   ],
+   "family": "image",
+   "job": "A picture cut into strips slides into agreement, or each strip passes from one picture to the next in its own time, so for a moment the two are read through each other.",
+   "principle": "A thing made of sections, layers or frames arrives the way it was made.",
+   "adapt": "Choose upright or level strips by how the subject is divided (bays, storeys, pages, frames) and match the count to it.",
+   "dontCopy": "Do not use it on faces, or with a strip count that means nothing.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "product",
+    "campaign",
+    "place",
+    "brand",
+    "experimental",
+    "editorial"
+   ],
+   "sections": [
+    "case-study",
+    "transition",
+    "gallery",
+    "opening"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "image-first",
+    "layered"
+   ],
+   "structures": [
+    "strata",
+    "strip",
+    "matrix"
+   ],
+   "direction": [
+    "industrial",
+    "technical",
+    "severe",
+    "experimental"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "reveal",
+    "transition",
+    "scrub"
+   ],
+   "narratives": [
+    "before-after",
+    "reveal"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger",
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "One picture with structure, or two in the same framing.",
+   "reduced": "The picture, or both side by side.",
+   "narrow": "Runs.",
+   "markup": "<figure data-ff=\"slice-shift\" data-ff-opts='{\"slices\":9,\"drive\":\"scroll\"}'><img …><img … data-ff-next></figure>",
+   "avoid": [
+    "Portraits",
+    "Soft pictures without edges"
+   ],
+   "avoidWith": [
+    "disperse",
+    "image-dissolve"
+   ],
+   "source": "assets/kit/moments/slice-shift.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "one-of-many",
+   "name": "The wall, then the one",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "transition"
+   ],
+   "family": "scroll-story",
+   "job": "A wall of pictures fills the screen and scrolling walks straight up to one of them until it is the whole view; run the other way it begins inside one and steps back to show how many there are.",
+   "principle": "Scale is shown by moving: how many there are and why this one matters are the same gesture.",
+   "adapt": "Build the wall from the real collection with its own uneven grid, and give the chosen one a picture that holds at full screen. Follow it with what there is to say about that one.",
+   "dontCopy": "Do not fill the wall with stock or repeats to make it look larger.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "editorial",
+    "brand",
+    "commerce",
+    "place",
+    "campaign",
+    "experimental"
+   ],
+   "sections": [
+    "opening",
+    "gallery",
+    "work-index",
+    "case-study"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "dense",
+    "full-bleed",
+    "immersive",
+    "image-first",
+    "collage"
+   ],
+   "structures": [
+    "matrix",
+    "aperture",
+    "monolith"
+   ],
+   "direction": [
+    "cinematic",
+    "editorial",
+    "dark"
+   ],
+   "media": [
+    "photo"
+   ],
+   "motion": [
+    "spatial",
+    "scrub",
+    "transition"
+   ],
+   "narratives": [
+    "scale-shift",
+    "catalogue",
+    "specimen"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Seven to twenty real pictures, one of them sharp at full screen.",
+   "reduced": "The wall, and the words under it.",
+   "narrow": "Runs on a two-column wall.",
+   "markup": "<section data-ff=\"one-of-many\"><div data-ff-wall><figure><img …></figure> … <figure data-ff-one><img …></figure></div><div data-ff-after>…</div></section>",
+   "avoid": [
+    "Fewer than seven pictures"
+   ],
+   "avoidWith": [
+    "zoom-through",
+    "aperture-pass",
+    "depth-type"
+   ],
+   "source": "assets/kit/moments/one-of-many.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "shape-shift",
+   "name": "One outline becomes the next",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "visual"
+   ],
+   "family": "drawing",
+   "job": "One drawn line changes into the next shape and the next, pinned to the scroll or as buttons: section into section, the first mark into the one in use.",
+   "principle": "What changed and what stayed is seen in one continuous line instead of a row of small pictures.",
+   "adapt": "Draw the stages to one scale in one view box, name each with its real name or date, and keep the line alone on its ground.",
+   "dontCopy": "Do not morph icons into each other, or use it without stages that happened.",
+   "fits": [
+    "product",
+    "brand",
+    "studio",
+    "portfolio",
+    "editorial",
+    "docs",
+    "experimental",
+    "place"
+   ],
+   "sections": [
+    "story",
+    "process",
+    "specs",
+    "about"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "sparse",
+    "sticky"
+   ],
+   "structures": [
+    "stage",
+    "specimen"
+   ],
+   "direction": [
+    "technical",
+    "minimal",
+    "severe",
+    "industrial"
+   ],
+   "media": [
+    "drawing",
+    "data"
+   ],
+   "motion": [
+    "transition",
+    "scrub",
+    "choreography"
+   ],
+   "narratives": [
+    "chronicle",
+    "procedure",
+    "specimen",
+    "before-after"
+   ],
+   "triggers": [
+    "scroll",
+    "click",
+    "time"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger",
+    "morphsvg",
+    "svg"
+   ],
+   "material": [
+    "svg-art"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger",
+    "MorphSVGPlugin"
+   ],
+   "needs": "Two to six outlines of one thing at one scale, as SVG paths.",
+   "reduced": "Every outline laid over the others, with their list.",
+   "narrow": "Runs.",
+   "markup": "<figure data-ff=\"shape-shift\"><svg …><path data-ff-shape d=\"…\"/> …</svg><ol><li data-ff-stage>…</li> …</ol></figure>",
+   "avoid": [
+    "Unrelated shapes"
+   ],
+   "avoidWith": [
+    "draw-line"
+   ],
+   "source": "assets/kit/moments/shape-shift.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "plate-register",
+   "name": "Printed in front of you",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "visual"
+   ],
+   "family": "image",
+   "job": "A photograph's yellow, magenta and cyan plates are laid down one after another, each a little out of place, and pulled into register until the picture is whole.",
+   "principle": "The process of the trade is the entrance: the picture is printed and then stands there, clean.",
+   "adapt": "Use it once, on the colour picture that matters most, for a subject that prints, photographs, dyes or packages.",
+   "dontCopy": "Do not leave the fringes standing: that turns a process into a glitch effect.",
+   "fits": [
+    "studio",
+    "portfolio",
+    "editorial",
+    "brand",
+    "commerce",
+    "campaign",
+    "experimental"
+   ],
+   "sections": [
+    "opening",
+    "gallery",
+    "case-study"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first",
+    "layered"
+   ],
+   "structures": [
+    "overlap",
+    "specimen"
+   ],
+   "direction": [
+    "industrial",
+    "editorial",
+    "playful",
+    "experimental"
+   ],
+   "media": [
+    "photo"
+   ],
+   "motion": [
+    "reveal",
+    "choreography"
+   ],
+   "narratives": [
+    "procedure",
+    "reveal"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger",
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "One colour photograph with strong hues.",
+   "reduced": "The photograph.",
+   "narrow": "Runs with a smaller spread.",
+   "markup": "<figure data-ff=\"plate-register\"><img src=\"…\" alt=\"…\"></figure>",
+   "avoid": [
+    "Black and white pictures",
+    "More than one on a page"
+   ],
+   "avoidWith": [
+    "image-displace",
+    "dither"
+   ],
+   "source": "assets/kit/moments/plate-register.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "telegram-type",
+   "name": "The gist, then the sentence",
+   "kind": "moment",
+   "categories": [
+    "typography",
+    "motion"
+   ],
+   "family": "type",
+   "job": "The three or four words that carry a sentence stand close together like a telegram, then move apart to their places while the rest of the sentence rises into the gaps.",
+   "principle": "The reader has the meaning before the grammar, so a long headline lands at the speed of a short one.",
+   "adapt": "Choose key words that already make sense read alone, and use it on the one sentence the page turns on.",
+   "dontCopy": "Do not pick words only for their look, or use it on every heading.",
+   "fits": [
+    "campaign",
+    "brand",
+    "studio",
+    "product",
+    "editorial",
+    "portfolio",
+    "service",
+    "saas",
+    "experimental"
+   ],
+   "sections": [
+    "statement",
+    "opening",
+    "story"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "typographic",
+    "oversized-type",
+    "sparse"
+   ],
+   "structures": [
+    "monolith",
+    "spine"
+   ],
+   "direction": [
+    "minimal",
+    "editorial",
+    "severe",
+    "warm"
+   ],
+   "media": [
+    "type"
+   ],
+   "motion": [
+    "kinetic-type",
+    "reveal",
+    "choreography"
+   ],
+   "narratives": [
+    "claim-evidence",
+    "reveal"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger",
+    "splittext"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "One sentence of eight to twenty words with three or four that stand alone.",
+   "reduced": "The sentence.",
+   "narrow": "Runs.",
+   "markup": "<h2 data-ff=\"telegram-type\">The <span data-ff-key>tide</span> goes <span data-ff-key>out</span> …</h2>",
+   "avoid": [
+    "Short headings",
+    "Languages where the picked words change form alone"
+   ],
+   "avoidWith": [
+    "lines-mask",
+    "scrub-type"
+   ],
+   "source": "assets/kit/moments/telegram-type.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "to-drawing",
+   "name": "The photograph becomes its drawing",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "visual"
+   ],
+   "family": "drawing",
+   "job": "The outline is traced over the thing itself while its colour drains, a straight edge passes across and takes the photograph with it, and the measured drawing is left.",
+   "principle": "The finished thing and the thinking behind it are the same picture, and they fit.",
+   "adapt": "Trace the SVG over this photograph in its own pixels; three to six real measurements; keep the drawing's ground the colour of the trade.",
+   "dontCopy": "Do not lay a stock blueprint over a picture it does not fit, or invent a measurement.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "product",
+    "place",
+    "editorial",
+    "brand",
+    "docs",
+    "experimental"
+   ],
+   "sections": [
+    "case-study",
+    "specs",
+    "process",
+    "story"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "image-first",
+    "layered"
+   ],
+   "structures": [
+    "specimen",
+    "stage",
+    "aperture"
+   ],
+   "direction": [
+    "technical",
+    "industrial",
+    "editorial",
+    "severe"
+   ],
+   "media": [
+    "drawing",
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "scrub",
+    "transition",
+    "choreography"
+   ],
+   "narratives": [
+    "examination",
+    "specimen",
+    "procedure",
+    "before-after"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger",
+    "svg"
+   ],
+   "material": [
+    "photo",
+    "svg-art"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "One square-on photograph of a building, object or machine, an SVG traced over it, and its real measurements.",
+   "reduced": "The drawing over the photograph, with the measurements listed.",
+   "narrow": "Runs; the drawing keeps its fit.",
+   "markup": "<figure data-ff=\"to-drawing\"><div data-ff-sheet><img …><svg viewBox=\"0 0 1600 1200\" preserveAspectRatio=\"xMidYMid slice\"><g data-ff-outline>…</g><g data-ff-dim>…</g></svg></div></figure>",
+   "avoid": [
+    "Pictures taken at an angle",
+    "Invented dimensions"
+   ],
+   "avoidWith": [
+    "draw-line",
+    "compare"
+   ],
+   "source": "assets/kit/moments/to-drawing.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "title-river",
+   "name": "The title opens and the work comes out",
+   "kind": "moment",
+   "categories": [
+    "motion",
+    "experience"
+   ],
+   "family": "arrival",
+   "job": "The words of the title part, a thin stream of pictures appears in the gap, and as the reader scrolls it widens along a drawn course past the edges of the screen and leaves one picture standing.",
+   "principle": "The name and the body of work are one movement: the collection comes out of the title instead of after it.",
+   "adapt": "Give the stream a course that means something (a river, a coast, a route) and end on the picture that leads into the next section.",
+   "dontCopy": "Do not run it with fewer than eight real pictures or a title longer than four words.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "editorial",
+    "campaign",
+    "brand",
+    "place",
+    "experimental"
+   ],
+   "sections": [
+    "opening",
+    "gallery",
+    "archive"
+   ],
+   "registers": [
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "collage",
+    "immersive",
+    "layered",
+    "image-first"
+   ],
+   "structures": [
+    "off-frame",
+    "strip",
+    "monolith"
+   ],
+   "direction": [
+    "cinematic",
+    "experimental",
+    "editorial",
+    "playful"
+   ],
+   "media": [
+    "photo",
+    "type"
+   ],
+   "motion": [
+    "scrub",
+    "spatial",
+    "kinetic-type",
+    "storytelling"
+   ],
+   "narratives": [
+    "catalogue",
+    "reveal",
+    "one-world"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "gsap",
+    "scrolltrigger"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "needs": "Eight to thirty pictures and a title of two to four words.",
+   "reduced": "The title over an ordinary grid of the pictures.",
+   "narrow": "Runs with larger pictures.",
+   "markup": "<section data-ff=\"title-river\"><h1><span data-ff-bank>Forty</span> <span data-ff-bank>by eighty</span></h1><ul data-ff-stream><li><img …></li> …</ul></section>",
+   "avoid": [
+    "Repeated or stock pictures"
+   ],
+   "avoidWith": [
+    "image-trail",
+    "curtain-loader",
+    "aperture-pass"
+   ],
+   "source": "assets/kit/moments/title-river.js",
+   "checkedIn": [
+    "assets/kit/gallery-scenes.html"
+   ]
+  },
+  {
+   "id": "swiss-axis",
+   "name": "One hard vertical",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "typography"
+   ],
+   "family": "layout",
+   "job": "One vertical line carries every line of type, hung flush left from it at three sizes, while a single picture takes whole modules of the sheet and the rest stays empty flat colour.",
+   "principle": "Tension comes from one alignment held without exception and from how little is on the sheet.",
+   "adapt": "Set the axis where the subject's longest word needs it, choose one flat colour from the subject, and give the picture whole modules only.",
+   "dontCopy": "Do not add a second axis, a rule or a card; and red is this sample's colour, not the style's.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "brand",
+    "campaign",
+    "place",
+    "editorial",
+    "product"
+   ],
+   "sections": [
+    "opening",
+    "statement",
+    "case-study"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "asymmetric",
+    "oversized-type",
+    "sparse",
+    "typographic",
+    "columns"
+   ],
+   "structures": [
+    "counterweight",
+    "oblique"
+   ],
+   "direction": [
+    "severe",
+    "minimal",
+    "technical",
+    "editorial"
+   ],
+   "media": [
+    "type",
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "claim-evidence"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "A title of one to three short words, one picture with a strong mass, and three small facts.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "Four columns; the axis moves to the first quarter and the picture runs off the right edge.",
+   "pairs": [
+    "grid-entrance",
+    "slice-shift",
+    "telegram-type",
+    "lines-mask"
+   ],
+   "signature": {
+    "hero": "type-mass"
+   },
+   "source": "assets/kit/compositions/swiss-axis.html",
+   "checkedIn": [
+    "assets/kit/compositions/swiss-axis.html"
+   ]
+  },
+  {
+   "id": "salon-wall",
+   "name": "Hung at its true size",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "component"
+   ],
+   "family": "index",
+   "job": "The work hangs salon fashion on one wall at its true relative size: real centimetres set every width and every place, labels sit under the pieces, and the wall text takes the space the hang leaves.",
+   "principle": "Size is information: a visitor sees which piece is two metres wide and which fits in a hand.",
+   "adapt": "Enter the real width, height and place of each piece; keep one colour of wall; leave uneven space where a curator would.",
+   "dontCopy": "Do not round the sizes to a module or add frames; with screens or files that have no size, use contact-sheet.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "commerce",
+    "place",
+    "editorial",
+    "brand"
+   ],
+   "sections": [
+    "opening",
+    "gallery",
+    "work-index"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "collage",
+    "image-first",
+    "grid-breaking",
+    "asymmetric"
+   ],
+   "structures": [
+    "matrix",
+    "overlap"
+   ],
+   "direction": [
+    "editorial",
+    "luxurious",
+    "warm",
+    "minimal"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [],
+   "narratives": [
+    "catalogue",
+    "specimen"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Four to nine pieces with real dimensions and a straight photograph of each.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "The wall keeps its one scale and is walked along with a swipe.",
+   "pairs": [
+    "lens",
+    "shared-detail",
+    "one-of-many",
+    "clip-reveal"
+   ],
+   "signature": {
+    "hero": "offset"
+   },
+   "source": "assets/kit/compositions/salon-wall.html",
+   "checkedIn": [
+    "assets/kit/compositions/salon-wall.html"
+   ]
+  },
+  {
+   "id": "broadsheet",
+   "name": "A front page",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "typography"
+   ],
+   "family": "layout",
+   "job": "Many stories at once, ranked by size and not by order of arrival: one lead with the picture, a second that argues with it, and short items, in columns divided by rules in the gutter.",
+   "principle": "Ranking is the design: a reader can say which story matters most before reading any.",
+   "adapt": "Write the opening of the lead story itself, not a summary; vary the items (a date, a letter, a picture) and let the columns end where they end.",
+   "dontCopy": "Do not make every item the same size, or fill it with summaries of things that have no page.",
+   "fits": [
+    "editorial",
+    "studio",
+    "docs",
+    "place",
+    "brand",
+    "portfolio"
+   ],
+   "sections": [
+    "opening",
+    "archive",
+    "article"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "dense",
+    "columns",
+    "typographic",
+    "asymmetric"
+   ],
+   "structures": [
+    "document",
+    "matrix"
+   ],
+   "direction": [
+    "editorial",
+    "severe",
+    "warm",
+    "light"
+   ],
+   "media": [
+    "type",
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "catalogue",
+    "chronicle",
+    "claim-evidence"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Seven or more real items of unequal weight and one strong landscape picture.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "One column: the lead with its picture, then the second story, then the items.",
+   "pairs": [
+    "draw-line",
+    "hover-preview",
+    "set-in-words",
+    "scrub-type"
+   ],
+   "signature": {
+    "hero": "type-mass"
+   },
+   "source": "assets/kit/compositions/broadsheet.html",
+   "checkedIn": [
+    "assets/kit/compositions/broadsheet.html"
+   ]
+  },
+  {
+   "id": "horizon-strip",
+   "name": "One horizon, off both edges",
+   "kind": "composition",
+   "categories": [
+    "layout"
+   ],
+   "family": "layout",
+   "job": "Pictures of different shapes are cut to one height and butted edge to edge along a single horizon that runs off both sides of the screen; every word hangs from the picture it belongs to.",
+   "principle": "The page is a stretch of something longer: what runs off the edge says there is more without saying so.",
+   "adapt": "Order the pictures by the journey they belong to (a route, a day, a production line) and let the notes hang at different depths.",
+   "dontCopy": "Do not add gaps, rounded corners or arrows; the join between two pictures is the point.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "place",
+    "brand",
+    "editorial",
+    "product",
+    "campaign"
+   ],
+   "sections": [
+    "opening",
+    "gallery",
+    "story"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "horizontal",
+    "full-bleed",
+    "image-first"
+   ],
+   "structures": [
+    "strip",
+    "off-frame"
+   ],
+   "direction": [
+    "cinematic",
+    "editorial",
+    "technical",
+    "dark"
+   ],
+   "media": [
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "chronicle",
+    "atlas",
+    "procedure"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Five to nine pictures of one journey, at least one wide and one narrow.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "A native sideways scroller with the notes under their pictures.",
+   "pairs": [
+    "horizontal-track",
+    "drag-strip",
+    "path-traveller",
+    "lines-mask"
+   ],
+   "signature": {
+    "hero": "offset"
+   },
+   "source": "assets/kit/compositions/horizon-strip.html",
+   "checkedIn": [
+    "assets/kit/compositions/horizon-strip.html"
+   ]
+  },
+  {
+   "id": "plan-key",
+   "name": "The plan is the menu",
+   "kind": "composition",
+   "categories": [
+    "layout",
+    "component"
+   ],
+   "family": "index",
+   "job": "The building drawn at one scale runs off the sheet, every room is a link, and the key beside it lists the rooms with their areas and shows the one you are in.",
+   "principle": "The way round the site is the way round the place, so navigation teaches the thing itself.",
+   "adapt": "Trace the real plan; make each room one path that links to its page; give the key the attribute the subject cares about (area, date, use).",
+   "dontCopy": "Do not draw an invented plan, or use it for a subject that has no place, part or layout of its own.",
+   "fits": [
+    "place",
+    "portfolio",
+    "studio",
+    "editorial"
+   ],
+   "sections": [
+    "opening",
+    "navigation",
+    "work-index"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "asymmetric",
+    "edge",
+    "sparse"
+   ],
+   "structures": [
+    "off-frame",
+    "stage",
+    "index"
+   ],
+   "direction": [
+    "technical",
+    "minimal",
+    "industrial",
+    "editorial",
+    "severe"
+   ],
+   "media": [
+    "drawing",
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "atlas",
+    "catalogue",
+    "one-world"
+   ],
+   "triggers": [],
+   "tech": [
+    "css",
+    "svg"
+   ],
+   "material": [
+    "svg-art",
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "A true plan, section or map that can be redrawn as SVG, with three or more parts that have pages.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "The plan stands across the screen and the key under it.",
+   "pairs": [
+    "draw-line",
+    "path-traveller",
+    "shared-detail",
+    "to-drawing"
+   ],
+   "signature": {
+    "hero": "offset"
+   },
+   "source": "assets/kit/compositions/plan-key.html",
+   "checkedIn": [
+    "assets/kit/compositions/plan-key.html"
+   ]
+  }
+ ]
+}

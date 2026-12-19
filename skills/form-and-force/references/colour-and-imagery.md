@@ -118,7 +118,8 @@ This is the usual case, and it is where pages collapse into text in boxes. Work 
 1. **Make the content the image.** The real number at huge scale. The real list as a field. The real interface, working. The real document, set properly.
 2. **Draw it in code.** A plan, a section, a diagram of the mechanism, a pattern from the subject's geometry, a map, a timeline to scale. SVG drawn for this subject is specific in a way stock never is.
 3. **Generate a surface from a rule.** A field, a material, a light, with its parameters taken from facts.
-4. **Design the slot and write the shot.** Where a real photograph is essential, build the frame at its true size and crop, fill it with an honest placeholder (a flat field with a one-line description of the picture that belongs there), and give the user a shot list: subject, distance, angle, light, crop ratio, count.
+4. **Acquire what is honest to show.** Licensed photographs of the subject's material, place or process (never presented as the owner's work), and generated stills in the palette for labelled samples: `assets.mjs search`, `get` and `art`, with credits ([imagery-sourcing.md](imagery-sourcing.md)).
+5. **Design the slot and write the shot.** Where a real photograph is essential, build the frame at its true size and crop, fill it with an honest placeholder (a flat field with a one-line description of the picture that belongs there), and give the user a shot list: subject, distance, angle, light, crop ratio, count.
 
 Never: stock photographs standing in for the client's people, place or product; generated faces; invented screenshots; logos of customers who have not agreed. If image generation is available and the user wants it, generated images may serve as atmosphere or as clearly labelled concept art. They are never presented as the real product, place or people.
 
@@ -217,7 +218,7 @@ Every image on a shipped page has a lawful source, recorded beside it in the pla
 
 - **The client's own or commissioned work** is the first choice, and the only one that can show the real product, people and place.
 - **Licensed stock** only under a licence that covers the use, with the licence kept. Choose pictures that could plausibly be the client's; a stock face presented as a customer or an employee is fake proof.
-- **Public domain and open licences** with their conditions met (attribution where required, no endorsement implied).
+- **Public domain and open licences** with their conditions met (attribution where required, no endorsement implied). `assets.mjs` searches only licences that allow commercial use and changes, and writes the credit for each image ([imagery-sourcing.md](imagery-sourcing.md) §3).
 - **Generated images** only for illustration or texture, never as evidence: never a product screenshot, a customer, a team member, a place the client does not have, or a result the product did not produce.
 - **Never:** watermarked previews, images copied or hot-linked from other sites, screenshots of other companies' products, or another site's distinctive artwork used as a reference image in the build.
 

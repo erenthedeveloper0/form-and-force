@@ -18,6 +18,44 @@
 // Playwright, so each must be self-contained. Imported by audit_page.mjs and
 // sketch_board.mjs.
 
+import fs from 'node:fs';
+import { hexToOklch } from './palette.mjs';
+
+// The faces agents reach for by default, from type.json ("common"): a fact about the
+// display face, never a ban. Read once, lazily; a missing file means no question.
+let COMMON_FACES = null;
+function commonFaces() {
+  if (COMMON_FACES) return COMMON_FACES;
+  try {
+    const t = JSON.parse(fs.readFileSync(new URL('./type.json', import.meta.url), 'utf8'));
+    COMMON_FACES = new Set(Object.entries(t.faces).filter(([, f]) => f.common).map(([name]) => name.toLowerCase()));
+  } catch { COMMON_FACES = new Set(); }
+  return COMMON_FACES;
+}
+const rgbToOklch = (txt) => {
+  const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(String(txt));
+  if (!m || (m[4] !== undefined && Number(m[4]) < 0.5)) return null;
+  return hexToOklch('#' + [m[1], m[2], m[3]].map((v) => Number(v).toString(16).padStart(2, '0')).join(''));
+};
+// The palettes generated pages land on most (the 0.4.0 runs and the anti-slop
+// taxonomy): a warm cream ground with a terracotta accent, near-black with a violet
+// accent, near-black with a lime accent (the "developer" default), and pure white
+// with a saturated blue (a component library's primary). Returns the name of the one
+// the page uses, or null. A question, never a ban: a subject can choose any of them.
+export function defaultPalette(palette, fold) {
+  if (!palette) return null;
+  const all = [...(palette.text || []), ...(palette.backgrounds || [])].map((e) => rgbToOklch(String(e).split(' ×')[0])).filter(Boolean);
+  const grounds = (palette.backgrounds || []).map((e) => rgbToOklch(String(e).split(' ×')[0])).filter(Boolean);
+  const ground = (fold && rgbToOklch(fold.ground)) || grounds[0];
+  if (!ground) return null;
+  const accent = (lo, hi, c = 0.09, most = 1) => all.some((o) => o.C >= c && o.C <= most && o.h >= lo && o.h <= hi);
+  if (ground.L >= 0.9 && ground.C >= 0.006 && ground.C <= 0.045 && ground.h >= 55 && ground.h <= 105 && accent(20, 55, 0.09, 0.2)) return 'cream ground with a terracotta accent';
+  if (ground.L <= 0.25 && accent(265, 320, 0.1)) return 'near-black ground with a violet accent';
+  if (ground.L <= 0.25 && accent(110, 140, 0.15)) return 'near-black ground with a lime accent';
+  if (ground.L >= 0.98 && ground.C <= 0.01 && accent(250, 268, 0.17)) return 'white ground with a saturated blue accent';
+  return null;
+}
+
 /* eslint-disable no-undef */
 export const DOM_FACTS = () => {
   const vw = innerWidth, vh = innerHeight;
@@ -101,7 +139,13 @@ export const DOM_FACTS = () => {
   let host = document.querySelector('main') || document.body;
   const kids = (el) => [...el.children].filter((c) => { if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|LINK)$/.test(c.tagName)) return false; const r = c.getBoundingClientRect(); const cs = getComputedStyle(c); return r.height >= 80 && r.width >= vw * 0.5 && cs.display !== 'none' && cs.position !== 'fixed'; });
   for (let depth = 0; depth < 6; depth++) { const k = kids(host); if (k.length === 1 && k[0].getBoundingClientRect().height > host.getBoundingClientRect().height * 0.85) host = k[0]; else break; }
-  const blockEls = kids(host).slice(0, 40);
+  // Sections that stand beside <main> (or a <main> that only holds the opening) are the page's scenes as much as those in it.
+  let scenesOf = kids(host);
+  if (host !== document.body && host.getBoundingClientRect().height < docH * 0.7) {
+    const open = (el, depth) => kids(el).flatMap((k) => (k.contains(host) && k !== host && depth < 6 ? open(k, depth + 1) : k === host ? kids(host) : [k]));   // main is not a landmark of its own here: its children are the scenes
+    const wide = open(document.body, 0); if (wide.length > scenesOf.length) scenesOf = wide;
+  }
+  const blockEls = scenesOf.slice(0, 40);
   const mediaSel = 'img,picture,video,canvas,svg,iframe';
   const blocks = blockEls.map((b) => {
     const r = b.getBoundingClientRect();
@@ -140,7 +184,7 @@ export const DOM_FACTS = () => {
       const key = `${c.tagName}.${(typeof c.className === 'string' ? c.className : '').trim().split(/\s+/).sort().join('.')}|${Math.round(r.width / 8)}`;
       const media = [...c.querySelectorAll('img,video,canvas,picture,svg')].some((m) => { const q = m.getBoundingClientRect(); return q.width >= 96 && q.height >= 96; });
       const icon = [...c.querySelectorAll('img,svg')].some((m) => { const q = m.getBoundingClientRect(); return q.width >= 14 && q.width < 96 && q.height < 96; });
-      (by[key] = by[key] || []).push({ r, media, icon, chars: c.textContent.replace(/\s+/g, ' ').trim().length });
+      (by[key] = by[key] || []).push({ c, r, media, icon, chars: c.textContent.replace(/\s+/g, ' ').trim().length });
     }
     for (const list of Object.values(by)) {
       if (list.length < 3) continue;
@@ -155,7 +199,8 @@ export const DOM_FACTS = () => {
         card: boxy && perRow >= 3 && !chrome && list.every((x) => x.chars >= 40 && x.chars <= 700), textOnly: list.every((x) => !x.media),
         icons: list.filter((x) => x.icon && !x.media).length >= list.length * 0.6 };
       groups.push(g);
-      groupEls.push({ parent, g });
+      // The mould itself, whatever the class is called: the tags inside the first member, in order.
+      groupEls.push({ parent, g, boxy, mould: [list[0].c.tagName, ...[...list[0].c.querySelectorAll('*')].slice(0, 8).map((e) => e.tagName)].join('>') });
     }
   }
   const textCards = groups.filter((g) => g.card && g.textOnly);
@@ -207,9 +252,56 @@ export const DOM_FACTS = () => {
       listItems: b.querySelectorAll('li').length,
       cards: cardGroups.reduce((a, x) => Math.max(a, x.g.count), 0),
       cardMedia: cardGroups.some((x) => !x.g.textOnly), cardIcons: cardGroups.some((x) => x.g.icons),
+      typeVw: round(Math.max(0, ...words.filter((x) => lettered(x)).map((x) => x.size)) / vw * 100, 1),
       footer: b.tagName === 'FOOTER' || b.getAttribute('role') === 'contentinfo',
     };
   }
+  // ---- habits: what generated pages repeat, measured on the page as drawn ----
+  const scenes = blockEls.map((el, i) => ({ el, b: blocks[i] })).filter((x, i) => i > 0 && !x.b.parts.footer && x.el.tagName !== 'FOOTER');
+  const headed = scenes.filter(({ el }) => {
+    const hd = el.querySelector('h2,h3'); if (!hd) return false;
+    const hb = hd.getBoundingClientRect().bottom;
+    return groupEls.some((x) => !x.g.chrome && x.g.perRow >= 2 && el.contains(x.parent) && !x.parent.contains(hd) && x.parent.getBoundingClientRect().top >= hb - 8);
+  });
+  const moulds = {};
+  for (const x of groupEls) {
+    if (x.g.chrome || !x.boxy || x.g.perRow < 2) continue;
+    const i = blockEls.findIndex((b) => b.contains(x.parent)); if (i >= 0) (moulds[x.mould] = moulds[x.mould] || new Set()).add(i);
+  }
+  const reading = [...document.querySelectorAll('article')].some((a) => (a.textContent || '').length >= 1500 && a.getBoundingClientRect().height >= docH * 0.4);
+  const textHeavy = reading ? [] : scenes.filter(({ b }) => b.chars > 700 && b.parts.mediaShare < 0.05 && !b.parts.tables && b.parts.inputs < 2 && b.parts.faq < 3);
+  const numeral = /^[~<>≈]?\s?[$€£¥]?\d[\d.,\s]*(?:%|\+|x|×|k|m|bn?|ms|s|h|hrs?|\/\s?\d+(?:\.\d+)?)?\+?$/i;
+  const figures = runs.filter((r) => r.size >= bodySize * 1.7 && numeral.test(r.text.trim()) && !/^(?:1[5-9]|20)\d\d$/.test(r.text.trim()) && !r.el.closest('table,nav,time,ol'));
+  const figureRows = {}; for (const r of figures) { const k = `${Math.round(r.topPage / 12)}|${Math.round(r.size)}`; (figureRows[k] = figureRows[k] || []).push(r.text.trim()); }
+  const stats = Object.values(figureRows).filter((l) => l.length >= 3);
+  let glows = 0, boxes = 0; const boxedBlocks = new Set(), empties = [];
+  for (const el of all) {
+    const r = el.getBoundingClientRect(), area = r.width * r.height;
+    if (area < vw * vh * 0.012 || /^(IMG|VIDEO|CANVAS|SVG|PICTURE|IFRAME|HTML|BODY)$/i.test(el.tagName) || el.closest('svg')) continue;
+    const cs = getComputedStyle(el); if (!shown(el, cs, r) || Number(cs.opacity) < 0.05) continue;
+    const blur = /blur\((\d+(?:\.\d+)?)px\)/.exec(cs.filter || '');
+    const words = (el.textContent || '').trim();
+    const radial = /radial-gradient/.test(cs.backgroundImage) && !/url\(/.test(cs.backgroundImage) && !words && !el.querySelector(mediaSel);
+    if ((blur && Number(blur[1]) >= 40) || (radial && area >= vw * vh * 0.06)) { glows++; continue; }
+    const edge = (k) => parseFloat(cs[`border${k}Width`]) >= 1 && cs[`border${k}Style`] !== 'none' && !/rgba\([^)]*,\s*0\)|transparent/.test(cs[`border${k}Color`]);
+    const boxed = edge('Top') && edge('Right') && edge('Bottom') && edge('Left');
+    if (boxed && area <= vw * vh * 0.6 && !el.closest('a,button,input,select,textarea,label,table,form,figure')) { boxes++; const i = blockEls.findIndex((b) => b.contains(el)); if (i >= 0) boxedBlocks.add(i); }
+    // A box somebody drew and nobody filled: painted or bordered, with nothing in it and nothing standing on it.
+    if (area >= vw * vh * 0.04 && area <= vw * vh * 1.5 && !words && !el.querySelector(mediaSel) && !/url\(/.test(cs.backgroundImage) && cs.position !== 'fixed') {
+      const painted = boxed || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && ground(el) !== ground(el.parentElement || document.body)) || /gradient/.test(cs.backgroundImage);
+      const on = (q) => Math.min(q.right, r.right) - Math.max(q.left, r.left) > 4 && Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) > 4;
+      if (painted && !empties.some((e) => e.el.contains(el)) && !runs.some((x) => on(x.el.getBoundingClientRect())) && ![...document.querySelectorAll(mediaSel)].some((m) => on(m.getBoundingClientRect()))) empties.push({ el, size: `${Math.round(r.width)}x${Math.round(r.height)}` });
+    }
+  }
+  const stockAction = /^(?:get started|start (?:now|free|your|a free)|try (?:it )?(?:now|free|for free)|learn more|read more|find out more|discover more|explore(?: more| now)?|book a (?:demo|call)|request a demo|contact us|get in touch|let'?s talk|let'?s work together|view (?:all|more|work|project)|see more|sign up(?: free| now)?)\b/i;
+  const actions = [...document.querySelectorAll('a[href],button')].filter((el) => !chromeOf(el) && buttonish(el)).map((el) => (el.innerText || '').replace(/\s+/g, ' ').trim());
+  const habits = {
+    scenes: scenes.length, headingOverGrid: headed.length, headingOverGridSamples: headed.slice(0, 4).map((x) => tag(x.el)),
+    mouldBlocks: Math.max(0, ...Object.values(moulds).map((m) => m.size)), textHeavy: textHeavy.slice(0, 6).map((x) => `${tag(x.el)} (${x.b.chars} characters)`),
+    statRows: stats.slice(0, 3).map((l) => l.slice(0, 4).join(', ')), glows, boxes, boxedBlocks: boxedBlocks.size,
+    iconRows: groupEls.filter((x) => x.g.card && x.g.icons).slice(0, 4).map((x) => `${x.g.where} ×${x.g.count}`),
+    empty: empties.slice(0, 4).map((e) => `${tag(e.el)} ${e.size}`), actions: actions.length, stockActions: actions.filter((a) => stockAction.test(a)).slice(0, 6),
+  };
   let hero = null;
   if (foldDisplay) {
     const range = document.createRange(); range.selectNodeContents(foldDisplay.el);
@@ -317,7 +409,7 @@ export const DOM_FACTS = () => {
     runningAnimations: anims.filter((a) => a.playState === 'running').length, animationEasings: top(animEases, 4).map(([e, c]) => `${e} ×${c}`),
     layoutPropertiesAnimated: [...layoutProps],
   };
-  return { viewport: `${vw}x${vh}`, type, structure, repetition, surfaces, layering, media, motion, hero };
+  return { viewport: `${vw}x${vh}`, type, structure, repetition, habits, surfaces, layering, media, motion, hero };
 };
 
 // Text set on top of other text, in the current viewport. Returns the distinct
@@ -367,6 +459,63 @@ export const TEXT_COLLISIONS = () => {
     if (!pairs.has(key)) pairs.set(key, key);
   }
   return [...pairs.values()].slice(0, 12);
+};
+
+// Words standing on a picture, in the current viewport: their lines, colour and size. Whether they can be
+// read is a matter of pixels, so audit_page.mjs photographs the screen again with the text switched off
+// (TEXT_OFF) and READ_OVER_PICTURE measures what lies behind each line.
+export const TEXT_OVER_PICTURE = () => {
+  const vw = innerWidth, vh = innerHeight, out = [];
+  const tag = (el) => { let s = el.tagName.toLowerCase(); if (el.id) return s + '#' + el.id; const c = (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).filter(Boolean)[0]; return c ? s + '.' + c : s; };
+  const pics = [...document.querySelectorAll('img,video,canvas,picture'), ...[...document.querySelectorAll('section,div,header,figure,a')].slice(0, 2500).filter((e) => /url\(/.test(getComputedStyle(e).backgroundImage))]
+    .map((e) => e.getBoundingClientRect()).filter((q) => q.width * q.height >= vw * vh * 0.03 && q.bottom > 0 && q.top < vh);
+  if (!pics.length) return out;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let node;
+  while ((node = walker.nextNode()) && out.length < 60) {
+    const text = node.textContent.replace(/\s+/g, ' ').trim(), el = node.parentElement;
+    if (text.length < 2 || !el || el.closest('svg,script,style,noscript,template,select,option,[aria-hidden="true"]')) continue;
+    let ok = true; for (let e = el; e && e.nodeType === 1 && ok; e = e.parentElement) { const c = getComputedStyle(e); if (c.visibility === 'hidden' || c.display === 'none' || Number(c.opacity) < 0.85 || c.mixBlendMode !== 'normal' || /text/.test(c.webkitBackgroundClip || '')) ok = false; }
+    if (!ok) continue;
+    const cs = getComputedStyle(el), m = cs.color.match(/rgba?\(([^)]+)\)/); if (!m) continue;
+    const c = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); if (c.length > 3 && c[3] < 0.6) continue;
+    const size = parseFloat(cs.fontSize), large = size >= 24 || (Number(cs.fontWeight) >= 700 && size >= 18.66);
+    const range = document.createRange(); range.selectNodeContents(node);
+    for (const q of range.getClientRects()) {
+      const l = Math.max(0, q.left), t = Math.max(0, q.top + q.height * 0.15), r = Math.min(vw, q.right), b = Math.min(vh, q.bottom - q.height * 0.15);
+      if (r - l < 12 || b - t < 5) continue;
+      if (!pics.some((p) => (Math.min(p.right, r) - Math.max(p.left, l)) * (Math.min(p.bottom, b) - Math.max(p.top, t)) > (r - l) * (b - t) * 0.25 && p.right > l && p.bottom > t)) continue;
+      out.push({ x: l / vw, y: t / vh, w: (r - l) / vw, h: (b - t) / vh, rgb: c.slice(0, 3), need: large ? 3 : 4.5, say: `${tag(el)} "${text.slice(0, 28)}"` });
+    }
+  }
+  return out;
+};
+export const TEXT_OFF = (off) => {
+  const id = 'ff-text-off'; document.getElementById(id)?.remove();
+  if (off) { const st = document.createElement('style'); st.id = id; st.textContent = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;transition:none!important}'; document.head.append(st); }
+};
+// Each item is one screen: with and without its text. A line fails when the text was really there (the two
+// pictures differ) and a third or more of the pixels behind it are too close to its colour.
+export const READ_OVER_PICTURE = async (screens) => {
+  const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const read = async (uri) => { const img = new Image(); img.src = uri; await img.decode(); const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); return { g, W: c.width, H: c.height }; };
+  const bad = new Map();
+  for (const s of screens) {
+    const on = await read(s.on), off = await read(s.off);
+    for (const l of s.lines) {
+      const x = Math.floor(l.x * off.W), y = Math.floor(l.y * off.H), w = Math.max(1, Math.floor(l.w * off.W)), h = Math.max(1, Math.floor(l.h * off.H));
+      const a = off.g.getImageData(x, y, w, h).data, b = on.g.getImageData(x, y, w, h).data, L = lum(...l.rgb);
+      let low = 0, changed = 0, n = 0; const step = Math.max(1, Math.round(Math.sqrt((w * h) / 2500)));
+      for (let j = 0; j < h; j += step) for (let i = 0; i < w; i += step) {
+        const k = (j * w + i) * 4, P = lum(a[k], a[k + 1], a[k + 2]); n++;
+        if ((Math.max(L, P) + 0.05) / (Math.min(L, P) + 0.05) < l.need) low++;
+        if (Math.abs(a[k] - b[k]) + Math.abs(a[k + 1] - b[k + 1]) + Math.abs(a[k + 2] - b[k + 2]) > 40) changed++;
+      }
+      if (changed / n < 0.03 && low / n < 0.6) continue;                      // covered by something, or not drawn
+      if (low / n >= 0.34) { const was = bad.get(l.say); if (!was || was < low / n) bad.set(l.say, low / n); }
+    }
+  }
+  return [...bad].sort((p, q) => q[1] - p[1]).slice(0, 8).map(([say, share]) => `${say} (${Math.round(share * 100)}% of what is behind it is too close)`);
 };
 
 // Runs in a blank helper page. Each image is drawn small and read back as pixels.
@@ -465,6 +614,8 @@ export function describeDesign(dom, fold, pace) {
   if (fold) L.push(`first screen: ground ${fold.ground} (${Math.round(fold.groundShare * 100)}%) · ink ${Math.round(fold.ink * 100)}% · colour ${Math.round(fold.chroma * 100)}%${fold.hues.length ? ' ' + fold.hues.join('/') : ''} · balance left/right ${fold.halves.left}/${fold.halves.right} · symmetry ${fold.symmetry} · edges touched ${fold.edgesTouched}/4`);
   if (pace) L.push(`pacing: ink per screen ${pace.inkPerScreen.join(' ')} (range ${pace.inkRange}) · ${pace.groundChanges} ground change(s) · ${pace.symmetricScreens}/${pace.screens} symmetric screens · self-similarity ${pace.selfSimilarity} · ${pace.twinScreens} near-identical pair(s)`);
   L.push(`motion declared: ${m.elementsWithTransition} element(s) with transitions · durations ${m.durationsMs.slice(0, 4).join(', ') || 'none'} · easings ${m.easings.slice(0, 3).join(', ') || 'none'} · ${m.runningAnimations} running animation(s)`);
+  const rv = m.reveals;
+  if (rv && rv.candidates) L.push(`reveals: ${rv.revealed} of ${rv.checked} elements checked change as they enter${rv.revealed ? ` · ${Object.entries(rv.kinds).slice(0, 4).map(([k, n]) => `${k} ${n}`).join(' · ')}` : ''}`);
 
   const ask = (id, text) => Q.push({ id, text });
   const typeLed = dom.media.firstScreenShare < 0.2;     // images, canvases and film can carry a first screen; live text is then not the measure
@@ -482,18 +633,42 @@ export function describeDesign(dom, fold, pace) {
   if (fold && fold.symmetry >= 0.8 && fold.offCentre < 0.06 && t.centredShare >= 0.4) ask('symmetric-fold', 'The first screen is close to mirror-symmetric around its centre. Is symmetry the statement?');
   if (fold && fold.ink < 0.06 && typeLed && (t.foldScaleRatio ?? 0) < 5) ask('thin-fold', `Only ${Math.round(fold.ink * 100)}% of the first screen differs from its ground. Is the emptiness composed (one thing, exactly placed) or simply unfilled?`);
   if (wide && pace && pace.screens >= 5 && pace.groundChanges === 0 && pace.inkRange < 0.12) ask('flat-sequence', 'The ground never changes and density barely varies down the page. Does the sequence have any shape?');
+  const hb = dom.habits;
+  if (hb) {
+    if (wide && hb.scenes >= 4 && hb.headingOverGrid / hb.scenes >= 0.6) ask('heading-over-grid', `${hb.headingOverGrid} of the ${hb.scenes} sections after the opening are a heading with a grid under it (${hb.headingOverGridSamples.join(', ')}). Which of them is really a set of equals, and what shape does the content of the others have?`);
+    if (wide && hb.mouldBlocks >= 3) ask('one-mould', `The same card, part for part, is used in ${hb.mouldBlocks} sections. Are those sections the same kind of thing?`);
+    if (hb.iconRows.length) ask('icon-row', `Boxes each led by a small icon: ${hb.iconRows.join(', ')}. A picture of the thing itself usually tells more: what does the icon tell the reader that the words do not?`);
+    if (hb.textHeavy.length >= 2) ask('text-heavy', `${hb.textHeavy.length} sections are long text with nothing to look at: ${hb.textHeavy.slice(0, 3).join(', ')}. Is this a page people come to read? If not, what could be shown instead of said?`);
+    if (hb.statRows.length) ask('stat-row', `Large numbers in a row (${hb.statRows[0]}). Each one is a claim: which fact from the owner is it, and would a reader miss the row if it went?`);
+    if (hb.glows) ask('glow', `${hb.glows} soft glow(s): a heavy blur or a radial gradient with nothing in it. What on this page gives off that light?`);
+    if (wide && hb.boxes >= 8 && hb.scenes >= 3 && hb.boxedBlocks / (hb.scenes + 1) >= 0.5) ask('boxed-in', `${hb.boxes} bordered boxes across ${hb.boxedBlocks} sections. Which of them hold something together, and which only fill in for spacing and alignment?`);
+    if (hb.empty.length) ask('empty-box', `A painted or bordered box with nothing in it: ${hb.empty.join(', ')}. Is it a colour field doing a job, or a picture that never arrived?`);
+    if (hb.stockActions.length >= 3 || (hb.stockActions.length >= 2 && hb.stockActions.length === hb.actions)) ask('stock-actions', `Actions any site could carry: ${[...new Set(hb.stockActions)].join(', ')}. Could each one say what exactly happens when it is pressed?`);
+  }
+  const over = dom.layering.unreadableOverPicture || [];
+  if (over.length) ask('text-over-picture', `Words on a picture that cannot be read at this width: ${over.slice(0, 3).join('; ')}. Can they move off it, or take a ground of their own, instead of the whole picture being darkened to save a line?`);
   if (m.transitionAll >= 3) ask('transition-all', `${m.transitionAll} elements transition every property. Which properties are meant to move?`);
   if (m.controlsOver300ms >= 2) ask('slow-controls', `${m.controlsOver300ms} controls take over 300 ms to respond. How often is each one used?`);
   if (m.elementsWithTransition >= 8 && m.distinctDurations === 1) ask('one-duration', 'Every transition shares one duration. Do a press, a panel and a scene really take the same time?');
   if (m.easings.length && m.easings.every((e) => /^(ease|ease-in-out|linear) ×/.test(e))) ask('default-easing', 'Only browser-default easing curves are in use. What is this project\'s motion character, and which curve expresses it?');
   if (m.layoutPropertiesAnimated.length) ask('layout-animation', `Animations change ${m.layoutPropertiesAnimated.slice(0, 4).join(', ')}. Can transform, opacity or clip-path do the same job?`);
   if (m.controls >= 6 && m.controlsWithTransition === 0 && m.runningAnimations === 0) ask('no-feedback', 'No control declares a transition. Instant state changes are a legitimate decision: are hover, focus, pressed and disabled states all designed?');
+  if (rv && rv.revealed >= 4 && rv.fadeShare >= 0.7) ask('uniform-reveal', `${Math.round(rv.fadeShare * 100)}% of the ${rv.revealed} elements that animate in do the same fade${rv.dominant === 'fade-up' ? ' and rise' : ''} (${rv.samples.slice(0, 2).join('; ')}). Which of them is a designed moment, and what does each section do that the others do not?`);
+  const faceName = (t.foldDisplay || t.display) ? String((t.foldDisplay || t.display).family || '').split(',')[0].replace(/["']/g, '').trim() : '';
+  const face = faceName.toLowerCase();
+  if (face && commonFaces().has(face)) ask('common-type', `The largest type on the first screen is set in ${faceName}, one of the faces generated pages reach for by default. What about this subject chose it?`);
+  const twinPalette = defaultPalette(dom.palette, fold);
+  if (twinPalette) ask('default-palette', `The page is a ${twinPalette}: the palette generated pages land on most. Which fact about the subject chose these colours?`);
   const sig = designSignature(dom, fold);
   L.push(describeSignature(sig));
   const after = sig ? sig.sequence.slice(1).filter((k) => k !== 'footer') : [];
   const stock = after.filter((k) => STOCK_SECTIONS.includes(k));
   if (after.length >= 3 && sig.stockShare >= 0.75) ask('stock-sequence', `${stock.length} of the ${after.length} sections after the opening are stock kinds (${[...new Set(stock)].join(', ')}). Did the content decide this order, or the category?`);
   else if (after.length >= 3 && sig.stockShare >= 0.6 && !['centred-stack', 'split', 'unknown'].includes(sig.hero)) ask('opening-only', `The page opens as ${sig.hero}, and ${stock.length} of the ${after.length} sections after it are stock kinds. Does the idea reach past the first screen?`);
+  const splits = after.filter((k) => k === 'split').length;
+  if (wide && splits >= 3) ask('split-run', `${splits} of the ${after.length} sections after the opening are one picture beside words. After the second, the reader knows the next one. Which of them deserves the whole screen?`);
+  const later = (s.blocks || []).slice(1).filter((b) => b.parts && !b.parts.footer);
+  if (wide && s.pageScreens >= 5 && later.length >= 4 && !later.some((b) => (b.heightVh >= 0.85 && b.parts.mediaShare >= 0.5) || b.parts.typeVw >= 9)) ask('no-second-scene', `After the first screen nothing takes over the screen again in ${s.pageScreens} screens. Which moment of the content earns it?`);
   return { lines: L, questions: Q, signature: sig };
 }
 
@@ -583,8 +758,9 @@ export function designSignature(dom, fold) {
     cardRows: sequence.filter((k) => k === 'card-row').length + (dom.repetition.textCardGroups > sequence.filter((k) => k === 'card-row').length ? 1 : 0),
     surface: dom.surfaces.distinctRadii === 1 && dom.surfaces.shadows >= 6 ? 'one-surface' : dom.surfaces.shadows <= 1 && dom.surfaces.distinctRadii <= 1 ? 'flat' : 'varied',
     ground: !fold ? 'unknown' : fold.luminance < 90 ? 'dark' : fold.chroma >= 0.3 ? 'colour' : 'light',
-    motion: mo.elementsWithTransition === 0 && mo.runningAnimations === 0 ? 'still'
-      : mo.easings.length && mo.easings.every((e) => /^(ease|ease-in-out|linear) ×/.test(e)) ? 'default' : 'designed',
+    motion: mo.reveals && mo.reveals.revealed >= 4 && mo.reveals.fadeShare >= 0.7 ? 'fade-up'
+      : mo.elementsWithTransition === 0 && mo.runningAnimations === 0 && !(mo.reveals && mo.reveals.revealed) ? 'still'
+        : mo.easings.length && mo.easings.every((e) => /^(ease|ease-in-out|linear) ×/.test(e)) ? 'default' : 'designed',
   };
 }
 

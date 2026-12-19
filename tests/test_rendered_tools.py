@@ -66,7 +66,7 @@ class AuditPage(Rendered):
     def setUpClass(cls):
         super().setUpClass()
         cls.reports = {}
-        for name in ("generic", "directed", "collision", *SIGNED):
+        for name in ("generic", "directed", "collision", "habits", *SIGNED):
             out = tool("audit_page.mjs", PAGES / f"{name}.html", "--out", Path(cls.tmp, name), "--wait", "300",
                        "--scroll-shots", "1", "--focus-steps", "5", "--plan-tiles", "8", "--json")
             assert out.returncode == 0, out.stderr[-600:]
@@ -126,6 +126,23 @@ class AuditPage(Rendered):
         self.assertIn("stock-sequence", self.questions("split-saas"), "the twin with a picture in it is seen")
         for name in ("directed", "editorial", "dashboard", "portfolio-type", "product-artefact"):
             self.assertNotIn("stock-sequence", self.questions(name), name)
+
+    def test_habits_of_generated_pages_are_questioned_on_the_drawn_page(self):
+        asked = self.questions("habits")
+        for expected in ("text-over-picture", "stat-row", "glow", "empty-box", "boxed-in", "split-run", "text-heavy", "no-second-scene"):
+            self.assertIn(expected, asked)
+        self.assertLessEqual({"heading-over-grid", "one-mould", "stock-actions"}, self.questions("generic"))
+        self.assertLessEqual({"icon-row", "stock-actions"}, self.questions("split-saas"))
+        habits = {"text-over-picture", "stat-row", "glow", "empty-box", "boxed-in", "split-run", "text-heavy", "no-second-scene",
+                  "heading-over-grid", "one-mould", "icon-row", "stock-actions"}
+        for name in ("directed", "editorial", "dashboard", "portfolio-type", "product-artefact"):
+            self.assertEqual(self.questions(name) & habits, set(), name)
+
+    def test_only_the_words_that_cannot_be_read_are_named(self):
+        over = self.view("habits", "1440x900")["design"]["layering"]["unreadableOverPicture"]
+        self.assertEqual(len(over), 1, over)
+        self.assertIn("Pale words", over[0])
+        self.assertNotIn("over", self.view("habits", "1440x900")["plan"], "the working pictures stay out of the report")
 
     def test_text_collision_is_seen_only_where_it_happens(self):
         self.assertIn("text-collision", self.questions("collision", "390x844"))
@@ -286,6 +303,23 @@ class PagePresentation(Rendered):
 
 
 @needs_browser
+class AuditKeyboard(Rendered):
+    def test_focus_is_read_where_a_smooth_scroll_arrives(self):
+        page = Path(self.tmp, "smooth.html")
+        page.write_text("<!doctype html><html lang=en><title>Smooth</title><style>html{scroll-behavior:smooth}p{height:1000px}"
+                        ".c{position:relative}.c input{position:absolute;opacity:0;width:20px;height:20px}.c b{display:inline-block;width:20px;height:20px;border:2px solid}.c input:focus-visible + b{outline:3px solid red}</style><main><h1>Links far apart</h1>"
+                        "<label class=c><input type=checkbox><b></b> Drawn, with a focus ring</label><label class='c d'><input type=checkbox><i>Drawn, without one</i></label>"
+                        "<a href='#1'>First</a><p>One</p><a href='#2'>Second</a><p>Two</p><a href='#3'>Third</a>"
+                        "<p>Three</p><a href='#4' style='position:absolute;left:-9999px'>Never shown</a></main>", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--viewports", "1440x900", "--out", Path(self.tmp, "smooth"), "--wait", "200", "--scroll-shots", "0", "--focus-steps", "6", "--plan-tiles", "2", "--json")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        focus = json.loads(Path(self.tmp, "smooth", "report.json").read_text(encoding="utf-8"))["focus"]
+        self.assertEqual(focus["stops"], 6)
+        self.assertEqual(focus["focusOnInvisible"], ['input ""', 'a "Never shown"'],
+                         "a control the page scrolls to is visible once it arrives, and a clear input whose drawing shows the focus is not a fault")
+
+
+@needs_browser
 class InteractionCheck(Rendered):
     """The inventory played on a sound page and on one with planted defects."""
 
@@ -360,8 +394,9 @@ class WithoutABrowser(unittest.TestCase):
 
     @unittest.skipUnless(NODE, "node not installed")
     def test_missing_playwright_is_an_instruction_not_a_crash(self):
-        with tempfile.TemporaryDirectory() as empty:
-            env = {k: v for k, v in os.environ.items() if k != "FF_PLAYWRIGHT_DIR"}
+        with tempfile.TemporaryDirectory() as empty, tempfile.TemporaryDirectory() as cache:
+            # A machine that ran `browser.mjs setup` has Playwright in the user cache: point the cache elsewhere.
+            env = {**{k: v for k, v in os.environ.items() if k != "FF_PLAYWRIGHT_DIR"}, "XDG_CACHE_HOME": cache}
             for script, args in (("audit_page.mjs", [PAGES / "directed.html"]), ("sketch_board.mjs", [PAGES / "directed.html"]),
                                  ("motion_strip.mjs", [PAGES / "directed.html", "--trigger", "load"]), ("contact_sheet.mjs", [empty]),
                                  ("interaction_check.mjs", [PAGES / "directed.html"])):

@@ -229,6 +229,19 @@ The last column comes from running the instrument on 19 reference sites and 11 s
 | `no-feedback` | Instant state changes are a legitimate decision. A finding only if hover, focus, pressed or disabled states are missing | The same | Low |
 | `stock-sequence` | A finding unless the content really has that order. Say what decided it | A finding: the page is organised as its category | Not yet calibrated on reference sites (fixture pages only) |
 | `opening-only` | A system finding: the device is a hero treatment | The same, more strongly | Not yet calibrated on reference sites (fixture pages only) |
+| `uniform-reveal` | A finding: one fade (and rise) is doing every section's work. Name the one designed moment | The same, more strongly | Not yet calibrated on reference sites (fixture pages only) |
+| `common-type` | Acceptable when the subject chose it. Say what about the subject did | A finding unless the face is the device | Not yet calibrated on reference sites (it raises on many strong pages too) |
+| `default-palette` | Acceptable when a fact about the subject chose the colours. Say which | A finding: the palette came from the category | Not yet calibrated on reference sites (the four palettes come from the 0.4.0 runs and the anti-slop taxonomy) |
+| `heading-over-grid`, `one-mould` | Right for a true set of equals. Name the set | A finding: one section shape is doing every section's work | Not yet calibrated on reference sites (fixture pages only) |
+| `split-run` | Acceptable twice. By the third, the order is a habit | A finding: give the strongest picture the whole screen | Not yet calibrated on reference sites (fixture pages only) |
+| `no-second-scene` | Acceptable on a page people read or use | A finding: the idea stopped at the first screen | Not yet calibrated on reference sites (fixture pages only) |
+| `text-heavy` | Right for an article or documentation | A finding: something sayable only in words is rare; show the rest | Not yet calibrated on reference sites (fixture pages only) |
+| `icon-row`, `boxed-in` | A finding when the icon or the border carries nothing | The same, more strongly | Not yet calibrated on reference sites (fixture pages only) |
+| `stat-row` | A finding unless each figure is the owner's and sourced | The same | Not yet calibrated on reference sites (fixture pages only) |
+| `stock-actions` | A finding: the label does not say what happens | The same | Not yet calibrated on reference sites (fixture pages only) |
+| `glow` | A finding unless something in the scene gives off light | Judge by eye: light with a source, or atmosphere by default | Not yet calibrated on reference sites (fixture pages only) |
+| `empty-box` | Judge by eye: a colour field with a job, or a picture that never arrived | The same | Not yet calibrated on reference sites (fixture pages only) |
+| `text-over-picture` | An execution finding at the width it names. Reading comes first | The same: the layering may stay, the line must be readable | Engineering, not direction |
 
 What the instrument cannot see matters more than what it can:
 

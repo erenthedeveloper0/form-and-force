@@ -17,7 +17,7 @@ What Form & Force runs on, and exactly what has been verified in each environmen
 | Need | Version | For |
 |---|---|---|
 | Node | 18 or newer | Every tool. CI runs the tests on Node 24, set by `actions/setup-node` |
-| Playwright with Chromium | Any recent version; the browser tests last ran with Playwright 1.66.0 and Chrome Headless Shell 160 (2026-12-13) | The rendered tools: `sketch_board`, `audit_page`, `motion_strip`, `interaction_check`, `contact_sheet` |
+| Playwright with Chromium | Any recent version; the browser tests last ran with Playwright 1.66.0 and Chrome Headless Shell 160 (2026-12-13) | The rendered tools: `sketch_board`, `audit_page`, `motion_strip`, `interaction_check`, `contact_sheet`, `kit check`, `force check`, and page-size images in `assets`. `browser.mjs` uses an installed Chrome, Edge, Chromium or Brave when Playwright's own Chromium is not downloaded; the 0.5 browser tests ran with playwright-core 1.66.1 driving Brave (Chromium 159.0.8154.113) on 2026-12-18 |
 | Python | 3.11 or newer | This repository's checks, packaging and documentation site. Not needed to use the skill |
 | Claude Code | Recent versions | The plugin. `claude plugin install --marketplace` needs 2.1.292 or later |
 

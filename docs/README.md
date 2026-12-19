@@ -32,7 +32,7 @@ The method in the order an agent applies it. Each guide explains a stage for peo
 | Page | What it lists |
 |---|---|
 | [Tools](reference/tools.md) | Every command-line tool: arguments, output, exit codes |
-| [Reference library](reference/library.md) | The skill's 20 references: what each is for and when it is loaded |
+| [Reference library](reference/library.md) | The skill's 23 references: what each is for and when it is loaded |
 | [Component atlas](reference/component-atlas.md) | How the atlas of 180 components is organised and searched, with its index |
 | [The deck](reference/deck.md) | Registers, lenses, structures and lead media |
 | [Templates](reference/templates.md) | The direction brief, motion score, component spec, jury brief and report |

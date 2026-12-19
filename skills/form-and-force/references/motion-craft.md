@@ -67,13 +67,14 @@ Take the first row that does the job.
 | Progress tied to scroll, simple | CSS scroll-driven animation inside `@supports` |
 | Height to and from `auto` | `grid-template-rows: 0fr → 1fr`, or `interpolate-size` as an enhancement |
 | A change of view or layout with continuity | View Transitions API, with a fallback that simply changes |
-| Pinning, scrubbed multi-step timelines, precise sequencing | GSAP with ScrollTrigger |
+| A designed moment the kit has (line reveals, pinned steps, a horizontal track, an index that re-sorts, image wipes) | The kit part, `kit.mjs add <id>` ([kit.md](kit.md) §3) |
+| Pinning, scrubbed multi-step timelines, precise sequencing the kit does not cover | GSAP with ScrollTrigger, built as in [kit.md](kit.md) §5 |
 | Springs, layout animation and exit animation in React; gestures | Motion, if the project already has it |
 | A field, a material, a scene | Canvas or WebGL ([creative-coding.md](creative-coding.md)) |
 
 - **Transitions retarget; keyframes restart.** Anything a person can trigger twice quickly (toggles, hovers, toasts, tabs) uses transitions or springs, so an interruption continues from the current value.
 - **One owner per property per element.** If GSAP animates an element's transform, CSS does not transition it. Write the ownership down.
-- **Do not add a library for a fade.** Inspect what the project already has.
+- **Do not add a library for a fade.** Inspect what the project already has. A choreographed moment is not a fade: the kit is the tested way to do one.
 
 ## 3. Foundations: opt-in motion and the reduced path
 

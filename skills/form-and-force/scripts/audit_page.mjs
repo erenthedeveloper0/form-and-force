@@ -15,7 +15,7 @@
 // Usage:
 //   node audit_page.mjs <url|file> [more urls] [options]
 // Options:
-//   --out <dir>            Output directory (default: <tmp>/ff-audit/<slug>-<time>)
+//   --out <dir>            Output directory (default: .ff/evidence/audit/… in a build, else <tmp>/ff-audit/<slug>-<time>)
 //   --viewports <list>     Comma list WxH (default 390x844,1440x900), or a preset:
 //                          jury = 390x844,768x1024,1024x768,1280x800,1440x900 (the widths
 //                          jury_score.mjs asks of an L or XL review)
@@ -24,21 +24,21 @@
 //   --wait <ms>            Settle time after load (default 2500)
 //   --focus-steps <n>      Tab presses to inspect on the widest viewport (default 30)
 //   --full-page            Also capture a full-page screenshot per viewport
-//   --no-reduced           Skip the prefers-reduced-motion comparison pass
+//   --no-reduced           Skip the prefers-reduced-motion comparison pass (it runs by default;
+//                          --reduced is accepted and changes nothing)
 //   --chromium <path>      Browser executable (or env FF_CHROMIUM_PATH)
 //   --json                 Print the full JSON report to stdout instead of a summary
 //
-// Playwright is resolved from the current project first, then FF_PLAYWRIGHT_DIR.
-// If missing: `npm i -D playwright && npx playwright install chromium`
-// (or install into a scratch directory and point FF_PLAYWRIGHT_DIR at it).
+// Playwright is resolved from the current project, then FF_PLAYWRIGHT_DIR, then
+// the skill's own cache. If none has it: node browser.mjs setup (once).
 
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { SHEET_CSS, dataUri, esc, launch, renderHtml, sleep, slug, stamp, toUrl as resolveUrl } from './browser.mjs';
+import { SHEET_CSS, dataUri, esc, launch, renderHtml, sleep, slug, stamp, openTarget, toUrl as resolveUrl } from './browser.mjs';
 import { makeSheet } from './contact_sheet.mjs';
-import { DOM_FACTS, PIXEL_FACTS, TEXT_COLLISIONS, describeDesign, pacing } from './design_facts.mjs';
-import { IMAGE_FACTS, revealPass } from './page_probes.mjs';
+import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
+import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary } from './page_probes.mjs';
+import { outDir, record } from './evidence.mjs';
 
 const args = process.argv.slice(2);
 const opts = {
@@ -65,6 +65,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--focus-steps') opts.focusSteps = Number(next());
   else if (a === '--full-page') opts.fullPage = true;
   else if (a === '--no-reduced') opts.reduced = false;
+  else if (a === '--reduced') opts.reduced = true;   // the default; accepted so the obvious spelling works
   else if (a === '--chromium') opts.chromium = next();
   else if (a === '--json') opts.json = true;
   else if (a === '-h' || a === '--help') {
@@ -349,12 +350,19 @@ const FOCUS_PROBE = () => {
   const hit = inView ? document.elementFromPoint(Math.min(Math.max(cx, 0), innerWidth - 1), Math.min(Math.max(cy, 0), innerHeight - 1)) : null;
   const obscured = inView && hit && hit !== el && !el.contains(hit) && !hit.contains(el);
   const cs = getComputedStyle(el);
-  const invisible = r.width < 1 || r.height < 1 || Number(cs.opacity) < 0.05 || cs.visibility === 'hidden' || !inView;
+  const clear = Number(cs.opacity) < 0.05;
+  let invisible = r.width < 1 || r.height < 1 || clear || cs.visibility === 'hidden' || !inView;
+  // A native input made transparent under a drawn one (a custom checkbox, a slider's handle) shows its focus on the drawing.
+  const drawn = clear && inView && el.matches('input, select') && el.parentElement ? [el.parentElement, ...el.parentElement.querySelectorAll('*')].filter((x) => x !== el).slice(0, 40) : [];
+  const look = () => drawn.map((x) => ['', '::before', '::after'].map((ps) => pick(getComputedStyle(x, ps || null))).join()).join();
+  const lit = look();
   el.blur();
   const blurred = pick(getComputedStyle(el));
+  const proxy = drawn.length > 0 && lit !== look();
+  if (proxy) invisible = false;
   el.focus();
   const name = (el.getAttribute('aria-label') || el.innerText || el.textContent || el.getAttribute('title') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
-  return { tag: el.tagName.toLowerCase(), name, indicator: focused !== blurred, obscured: !!obscured, invisible };
+  return { tag: el.tagName.toLowerCase(), name, indicator: proxy || focused !== blurred, obscured: !!obscured && !proxy, invisible };
 };
 
 async function wheelScroll(page, vp, isMobile) {
@@ -422,6 +430,8 @@ async function auditViewport(browser, url, vp, dir, label) {
     // Defects a still can hide: content that stays invisible on screen, and pictures shown badly.
     try { result.unrevealed = await revealPass(page, vp.height); } catch (e) { result.unrevealedError = String(e.message || e).split('\n')[0]; }
     try { result.imagePresentation = await page.evaluate(IMAGE_FACTS); } catch { /* reported as not measured */ }
+    try { result.clippedText = await page.evaluate(CLIPPED_TEXT); } catch { /* reported as not measured */ }
+    try { Object.assign(result, await page.evaluate(PICTURES_AND_WEIGHT)); } catch { /* reported as not measured */ }
   }
   result.consoleErrors = log.consoleErrors; result.pageErrors = log.pageErrors;
   await ctx.close();
@@ -434,7 +444,7 @@ async function capturePlan(page, vp, dir, label) {
   const height = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
   const screens = Math.max(1, Math.ceil(height / vp.height));
   const n = Math.min(opts.planTiles, screens);
-  const files = []; const collisions = new Set();
+  const files = []; const collisions = new Set(); const over = [];
   for (let i = 0; i < n; i++) {
     const y = n === 1 ? 0 : Math.round(((height - vp.height) * i) / (n - 1));
     await page.evaluate((to) => window.scrollTo(0, to), y);
@@ -442,9 +452,16 @@ async function capturePlan(page, vp, dir, label) {
     const f = path.join(dir, `${label}-plan-${String(i + 1).padStart(2, '0')}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 60 });
     files.push(f);
+    const lines = await page.evaluate(TEXT_OVER_PICTURE).catch(() => []);
+    if (lines.length && over.length < 8) {
+      await page.evaluate(TEXT_OFF, true);
+      const off = await page.screenshot({ type: 'jpeg', quality: 70 }).catch(() => null);
+      await page.evaluate(TEXT_OFF, false);
+      if (off) over.push({ on: dataUri(f), off: `data:image/jpeg;base64,${off.toString('base64')}`, lines });
+    }
     for (const pair of await page.evaluate(TEXT_COLLISIONS).catch(() => [])) collisions.add(`screen ${i + 1}: ${pair}`);
   }
-  return { files, screens, sampled: n < screens, collisions: [...collisions].slice(0, 20) };
+  return { files, screens, sampled: n < screens, collisions: [...collisions].slice(0, 20), over };
 }
 
 // Pixel facts for every plan tile, read back through a blank helper page.
@@ -454,6 +471,9 @@ async function addPixelFacts(browser, report) {
     for (const v of report.viewports) {
       if (!v.design || !v.plan || v.design.read) continue;
       const tiles = await page.evaluate(PIXEL_FACTS, v.plan.files.map(dataUri));
+      // The pictures of the screens without text are only for this reading; they do not belong in the report.
+      v.design.layering.unreadableOverPicture = v.plan.over && v.plan.over.length ? await page.evaluate(READ_OVER_PICTURE, v.plan.over).catch(() => []) : [];
+      delete v.plan.over;
       const pace = pacing(tiles);
       const fold = { ...tiles[0] }; delete fold.grid;
       v.design.firstScreen = fold;
@@ -497,6 +517,8 @@ async function auditFocus(browser, url, vp) {
     for (let i = 0; i < opts.focusSteps; i++) {
       await page.keyboard.press('Tab');
       await sleep(60);
+      // With scroll-behavior: smooth the page is still travelling to the control: read it where it arrives.
+      for (let was = null, n = 0; n < 20; n++) { const y = await page.evaluate(() => scrollX + scrollY).catch(() => 0); if (y === was) break; was = y; await sleep(60); }
       const p = await page.evaluate(FOCUS_PROBE).catch(() => null);
       if (p) items.push(p);
     }
@@ -539,6 +561,71 @@ async function auditReduced(browser, url, vp, dir) {
   return res;
 }
 
+// How things enter: a fresh page at the widest viewport, scrolled with the wheel from the top, so
+// reveals that fire once have not already fired. Counts fade-ups, clips, scales and the rest.
+async function auditReveals(browser, url, vp) {
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, reducedMotion: 'no-preference' });
+  await ctx.addInitScript(INIT_SCRIPT);
+  const page = await ctx.newPage();
+  let res = null;
+  try {
+    await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+    await sleep(opts.wait);
+    // A page built with the kit says when its parts are mounted; read the entrances after that, not before.
+    await page.waitForFunction(() => !document.documentElement.classList.contains('ff-js') || document.documentElement.classList.contains('ff-ready'), null, { timeout: 8000 }).catch(() => {});
+    await page.mouse.move(vp.width / 2, vp.height / 2).catch(() => {});
+    res = await revealVocabulary(page, vp.height);
+  } catch (e) {
+    res = { error: String(e.message || e).split('\n')[0] };
+  }
+  await ctx.close();
+  return res;
+}
+
+// The budget every register shares (floor.md G10). Only bytes and layout shift block, because they are the
+// same on every machine; frame times under a software-rendered WebGL are not, so they stay findings.
+export const BUDGET = { imageKb: 700, imagesKb: 3500, scriptKb: 900, cls: 0.25 };
+function overBudget(v) {
+  const w = v.weight, b = [];
+  if (w) {
+    if (w.heaviest && w.heaviest.kb > BUDGET.imageKb) b.push(`${w.heaviest.file} weighs ${w.heaviest.kb} KB (limit ${BUDGET.imageKb})`);
+    if (w.kb.image > BUDGET.imagesKb) b.push(`images weigh ${w.kb.image} KB (limit ${BUDGET.imagesKb})`);
+    if (w.kb.script > BUDGET.scriptKb) b.push(`scripts weigh ${w.kb.script} KB compressed (limit ${BUDGET.scriptKb})`);
+  }
+  if (v.perf?.cls > BUDGET.cls) b.push(`layout shift ${v.perf.cls} (limit ${BUDGET.cls})`);
+  return b;
+}
+
+// What fails the floor outright, as recorded for the finish gate. The heuristic
+// contrast count and the lab LCP stay findings for judgement, not blockers.
+function floorBlockers(r) {
+  if (r.unreachable) return ['unreachable'];
+  const b = [];
+  for (const v of r.viewports) {
+    const at = (t) => b.push(`${v.viewport}: ${t}`);
+    if (v.navigationError) { at(`navigation failed (${v.navigationError})`); continue; }
+    if (v.pageErrors?.length) at(`${v.pageErrors.length} uncaught error(s)`);
+    if (v.horizontalOverflowPx > 1) at(`horizontal overflow ${v.horizontalOverflowPx}px`);
+    if (v.h1Count !== 1) at(`h1 count ${v.h1Count}`);
+    if (v.unnamedControls?.length) at(`${v.unnamedControls.length} control(s) without a name`);
+    if (v.images?.missingAlt?.length) at(`${v.images.missingAlt.length} image(s) without alt`);
+    if (v.images?.broken?.length) at(`${v.images.broken.length} broken image(s)`);
+    if (v.unrevealed?.count) at(`${v.unrevealed.count} element(s) never revealed`);
+    if (v.imagePresentation?.distorted?.length) at('distorted images');
+    if (v.fonts?.failed?.length) at(`font faces failed: ${v.fonts.failed.join(', ')}`);
+    if (v.zoomBlocked) at('zoom blocked');
+    if (v.clippedText?.length) at(`text cut off: "${v.clippedText[0].text}" (${v.clippedText[0].cut}px ${v.clippedText[0].way}, by ${v.clippedText[0].by})`);
+    for (const t of overBudget(v)) at(t);
+  }
+  return [...new Set(b)];
+}
+
+// The pictures at the widest width, for the gate's imagery check.
+function pictureFacts(r) {
+  const v = [...r.viewports].reverse().find((x) => x.pictures);
+  return v ? { ...v.pictures, firstScreenShare: v.design?.media?.firstScreenShare ?? null, pageShare: v.design?.media?.areaShare ?? null } : null;
+}
+
 function summarize(r) {
   const L = [];
   const flag = (cond, text) => { if (cond) L.push('  ! ' + text); };
@@ -573,13 +660,18 @@ function summarize(r) {
     flag(v.images?.pending, `images still loading after the settle time: ${v.images.pending}`);
     flag(v.unrevealed?.count, `content never revealed: ${v.unrevealed?.count} element(s) still invisible when scrolled into view and given time to settle: ${(v.unrevealed?.samples || []).slice(0, 3).join('; ')}`);
     flag(v.imagePresentation?.distorted?.length, `images out of proportion (object-fit: fill): ${(v.imagePresentation?.distorted || []).slice(0, 2).join('; ')}`);
+    flag(v.clippedText?.length, `letters cut off: ${(v.clippedText || []).slice(0, 3).map((c) => `"${c.text}" ${c.cut}px ${c.way}, by ${c.by}`).join('; ')}`);
     flag(v.imagePresentation?.soft?.length, `images shown larger than their files: ${(v.imagePresentation?.soft || []).slice(0, 2).join('; ')}`);
     flag(v.fonts?.failed?.length, `font faces that failed to load: ${v.fonts.failed.join(', ')}`);
     flag(v.fonts?.fallback?.length, `showing a fallback face: ${v.fonts.fallback.join('; ')}`);
     flag(v.smallTargets?.count, `targets < 24px (WCAG 2.5.8 candidates): ${v.smallTargets?.count} e.g. ${(v.smallTargets?.samples || []).slice(0, 3).join(', ')}`);
+    flag(v.design?.layering?.unreadableOverPicture?.length, `words on a picture that cannot be read: ${(v.design?.layering?.unreadableOverPicture || []).slice(0, 3).join('; ')}`);
     flag(v.contrast?.belowAA, `text below AA contrast (heuristic): ${v.contrast?.belowAA}/${v.contrast?.checked} e.g. ${(v.contrast?.samples || []).slice(0, 2).join('; ')}`);
     flag(v.zoomBlocked, 'viewport meta blocks zoom');
     flag(v.deadLinks, `dead links (href="#"/javascript:): ${v.deadLinks}`);
+    if (v.pictures) L.push(`   pictures: ${v.pictures.raster} image(s) · ${v.pictures.video} film · ${v.pictures.canvas} canvas | weight: ${v.weight.totalKb} KB (images ${v.weight.kb.image}, scripts ${v.weight.kb.script}, fonts ${v.weight.kb.font})${v.weight.unsized ? `; ${v.weight.unsized} file(s) hid their size` : ''}`);
+    flag(v.weight?.oversizedCount, `images much larger than they are shown: ${v.weight?.oversizedCount} e.g. ${(v.weight?.oversized || []).slice(0, 2).join('; ')}`);
+    flag(v.weight?.kb.image > BUDGET.imagesKb / 2 && v.weight?.kb.image <= BUDGET.imagesKb, `images weigh ${v.weight?.kb.image} KB: past half the budget (${BUDGET.imagesKb} KB)`);
     flag(v.perf?.cls > 0.1, `CLS ${v.perf?.cls} > 0.1`);
     flag(v.perf?.lcp?.t > 2500, `LCP ${v.perf?.lcp?.t}ms > 2500ms (lab, unthrottled)`);
   }
@@ -620,16 +712,23 @@ let browser = await launch('audit_page', opts.chromium);
 const vps = opts.viewports.split(',').map((s) => { const [w, h] = s.toLowerCase().split('x').map(Number); return { width: w, height: h }; }).sort((a, b) => a.width - b.width);
 const reports = [];
 for (const raw of opts.urls) {
-  const url = toUrl(raw);
-  const dir = opts.out ? (opts.urls.length > 1 ? path.join(opts.out, slug(url)) : opts.out) : path.join(os.tmpdir(), 'ff-audit', `${slug(url)}-${stamp()}`);
+  const url = toUrl(raw);                                  // named in the report
+  const page = await openTarget(raw, firstHttp);           // and opened: a local file over loopback http
+  const dir = opts.out ? (opts.urls.length > 1 ? path.join(opts.out, slug(url)) : opts.out) : outDir('audit', `${slug(url)}-${stamp()}`);
   fs.mkdirSync(dir, { recursive: true });
   const report = { url, dir, at: new Date().toISOString(), viewports: [] };
-  for (const vp of vps) report.viewports.push(await auditViewport(browser, url, vp, dir, `${vp.width}`));
+  for (const vp of vps) report.viewports.push(await auditViewport(browser, page.url, vp, dir, `${vp.width}`));
   report.unreachable = report.viewports.every((v) => v.navigationError);
   if (!report.unreachable) {
-    report.focus = await auditFocus(browser, url, vps[vps.length - 1]);
-    if (opts.reduced) report.reduced = await auditReduced(browser, url, vps[vps.length - 1], dir);
+    report.focus = await auditFocus(browser, page.url, vps[vps.length - 1]);
+    if (opts.reduced) report.reduced = await auditReduced(browser, page.url, vps[vps.length - 1], dir);
+    if (opts.planTiles > 0) {
+      report.reveals = await auditReveals(browser, page.url, vps[vps.length - 1]);
+      const wideV = report.viewports[report.viewports.length - 1];
+      if (wideV && wideV.design && wideV.design.motion && report.reveals && !report.reveals.error) wideV.design.motion.reveals = report.reveals;
+    }
   }
+  for (const v of report.viewports) if (v.design && v.palette) v.design.palette = v.palette;   // the computed colours, for the default-palette question
   // Compose the evidence. Each piece is independent: a sheet that cannot be drawn must not cost the design facts.
   const compose = async () => {
     const failed = [];
@@ -652,7 +751,10 @@ for (const raw of opts.urls) {
   if (failed.length) report.evidenceErrors = failed;
   fs.writeFileSync(path.join(dir, 'report.json'), JSON.stringify(report, null, 2));
   reports.push(report);
-  if (!opts.json) console.log(summarize(report));
+  await page.close();
+  const blockers = floorBlockers(report);
+  record('audit page', { target: raw, url, pass: !blockers.length, blockers: blockers.slice(0, 12), widths: report.viewports.map((v) => v.viewport), reduced: !!report.reduced, reducedHidden: report.reduced?.unrevealed?.count || 0, pictures: pictureFacts(report), report: path.join(dir, 'report.json') });
+  if (!opts.json) console.log(summarize(report) + `\n   FLOOR (hard blockers): ${blockers.length ? 'FAIL: ' + blockers.slice(0, 6).join('; ') : 'none found'}`);
 }
 await browser.close();
 if (opts.json) console.log(JSON.stringify(reports, null, 2));

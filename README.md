@@ -91,9 +91,11 @@ them side by side. Then it builds, clears ten hard gates, and judges what it bui
 
 An agent's design work is usually competent and predictable: a centred hero, three cards, a violet
 gradient, a fade-up on every section. Telling it to be original moves it to the most typical
-original thing. The [research](research/CREATIVE_METHOD.md) traces this to three causes, and the
-[0.3 diagnosis](research/DESIGN_INTELLIGENCE.md) adds a fourth. Form & Force answers each with a
-mechanism instead of an instruction:
+original thing. The [research](research/CREATIVE_METHOD.md) traces this to three causes, the
+[0.3 diagnosis](research/DESIGN_INTELLIGENCE.md) adds a fourth, and the
+[0.5 execution study](research/EXECUTION_STUDY.md) measured why a skill with a sound method still
+built the same page as no skill at all. Form & Force answers each with a mechanism instead of an
+instruction:
 
 | Cause | Mechanism |
 | --- | --- |
@@ -101,6 +103,8 @@ mechanism instead of an instruction:
 | Directions described in prose sound different and render the same | A direction is **drawn** before it is chosen: rough frames, rendered side by side, chosen by looking |
 | Whoever wrote the rationale finds the result convincing | The work is **judged cold**, from screenshots, against the page anyone would have made |
 | Different directions converge on the same page, project after project | The built page's **structure is measured** and compared with the stock pages and with recent projects, as a warning the jury must answer |
+| A description is a suggestion: the skill was loaded for none of twelve ordinary requests, and when loaded its deal was run and then ignored | A **hook** loads it before the first file, **one command** turns the brief into a plan, and a **gate** keeps the session open until the evidence says it is finished |
+| A sketch that starts from an empty page is composed as the twin, and the typeface, palette and motion are picked while the CSS is written | **F.O.R.C.E.** retrieves a few references that fit each frame, a **layout** seeds its sketch, and type, palette, motion and pictures are dealt as values, built from a **tested kit** of GSAP and WebGL parts |
 
 The skill has no look of its own. A public-service form, a trading dashboard and an immersive launch
 each get their own answer, and three projects made with it should not resemble one another.
@@ -113,18 +117,20 @@ carrying the force. A form is what a force leaves behind.
 ## How it works
 
 ```text
-read → register → twin → hand → check → sketches on a board → commit
-     → derive the language from the chosen frame → build
-     → floor (hard gates) → uniqueness → jury (scored, cold) → ship | refine | rework | redirect
+start → read → register → twin → hand → check → sketches on a board → commit
+      → derive the language from the chosen frame → imagery → build with the kit
+      → floor (hard gates) → uniqueness → interactions → jury (scored, cold) → gate → report
 ```
 
+0. **Start** with one command: the site type, register and scope from the brief; for each frame a type pairing, a palette as tokens, motion tokens, an imagery plan, and the references F.O.R.C.E. retrieves for it, with a layout that seeds its sketch.
 1. **Read** the repository and the subject: the stack, the real proof, the material in hand, fifteen or more concrete facts, each marked as a fact, an assumption or an unknown.
 2. **Set the register** (Quiet, Composed, Expressive or Radical) and write down **the twin**: the page any competent agent would make.
 3. **Deal a hand**: a lens, a compositional structure, a lead medium and a narrative for each key frame, then **check** the written directions before anything is drawn.
 4. **Sketch** each frame, put them on one board, and **choose by looking**, or reject them all and deal again.
-5. **Derive** composition, type, colour, imagery and motion from the chosen frame, and **build** in the project's stack.
+5. **Derive** composition, type, colour, imagery and motion from the chosen frame, find real or honestly generated pictures, and **build** in the project's stack with the kit's parts.
 6. **Clear the floor**: ten pass-or-fail gates for accessibility, function, responsiveness, performance and honesty, then the **uniqueness gate**, which compares the built page's structure with the stock pages, the committed direction and recent projects.
 7. **Sit the jury** on the rendered page at five widths: a cold read, a test against the twin, nine dimensions marked out of 100 with evidence (motion, art direction and composition weigh most), and a verdict computed from the marks that can send the work back to the idea.
+8. **Pass the gate**: the work is finished when every check has run after the last change and the jury ships it, not when the agent says so.
 
 The loop scales to the job: a one-line fix gets a short pass, a flagship site gets all of it. Every
 step and every word the method uses is explained in [How it works](docs/how-it-works.md).
@@ -137,6 +143,9 @@ step and every word the method uses is explained in [How it works](docs/how-it-w
 | Visual exploration | Key frames sketched as standalone pages and compared wide, narrow and blurred, with a measure of whether they really differ | [Guide](docs/guides/visual-exploration.md) |
 | Design language | Composition, typography, colour, imagery, coded visuals and design-system tokens, derived from the chosen frame | [Guide](docs/guides/design-language.md) |
 | Motion | A gate that can say no, one character that generates every duration and curve, a designed reduced-motion version, and a filmstrip of the result | [Guide](docs/guides/motion.md) |
+| The kit | 38 GSAP moments and 12 WebGL and canvas surfaces mounted by data attributes, fifteen layouts, two treatments and three complete experiences, each played in a browser at two widths, reduced and after clean-up | [kit.md](skills/form-and-force/references/kit.md) |
+| F.O.R.C.E. | Retrieval of at most three references per frame that fit the brief and complement each other: a structure, a motion and a visual direction, in a packet of about 800 tokens | [kit.md §9](skills/form-and-force/references/kit.md#9-force-retrieving-references) |
+| Imagery | Licensed photographs from open collections with their credits, and generated stills in the page's palette, labelled as sample | [Imagery sourcing](skills/form-and-force/references/imagery-sourcing.md) |
 | Component atlas | 180 components with their job, states, behaviour and tests, searched one at a time, never copied | [Reference](docs/reference/component-atlas.md) |
 | The floor | Ten hard gates: WCAG 2.2 AA, no overflow, visible focus, reduced motion, real controls, no fabricated proof, performance budgets | [Guide](docs/guides/quality.md) |
 | The jury | A cold read from the first screen, the twin test, nine dimensions out of 100 with evidence, the interaction check, and four verdicts computed from the marks | [Guide](docs/guides/quality.md#the-jury) |
@@ -149,11 +158,20 @@ report says what ran, what passed and what was not verified.
 
 ## Tools
 
-Twelve command-line tools ship inside the skill. They are free, offline and need nothing beyond Node;
-the four rendered tools also use a local Playwright.
+Twenty-two command-line tools ship inside the skill. They need nothing beyond Node and work offline,
+except `assets` (open image collections) and `browser setup`; the rendered tools also use Playwright,
+which `browser` finds or installs into the skill's own cache.
 
 | Tool | Stage | Browser | What it does |
 | --- | --- | --- | --- |
+| `activate` | Before the first file | No | Decides whether a prompt is design work and loads the skill (the plugin's prompt hook) |
+| `start` | Start | No | Turns the brief into a plan: frames with type, palette, motion, imagery and references, seeded sketches, an armed gate |
+| `force` | Direct, build | Only `check` | F.O.R.C.E.: retrieves the few references that fit a frame; validates, renders and benchmarks the catalogue; records verdicts |
+| `kit` | Build, floor | Only `check` | Lists, shows and copies the kit's parts, and plays a page to prove they mount, run and clean up |
+| `assets` | Derive, build | Optional | Finds licensed photographs with credits, or renders generated stills in the page's palette |
+| `palette` | Direct | No | Deals a palette as contrast-checked OKLCH tokens, away from the defaults |
+| `gate` | Finish | No | The finish gate: what has not run since the last change, in order, with the command for each (the plugin's stop hook) |
+| `browser` | Before rendering | Finds one | Says which browser the rendered tools will use, and installs the driver if there is none |
 | `route` | Size | No | Prints the references and sections a task should read, from the task's mode and scope |
 | `inspect_repo` | Read | No | Inventories the stack, tokens, routes, motion code and uncommitted work, without opening secret files |
 | `slop_scan` | Read, floor | No | Finds failures and default patterns in source and templates, in context, and states what it did not read |
@@ -165,7 +183,9 @@ the four rendered tools also use a local Playwright.
 | `uniqueness` | Floor | No | Compares a page's or a board's structure with the stock pages, the committed direction and recent projects |
 | `motion_strip` | Jury | Yes | A moment in slow motion as a filmstrip, interrupted and reversed, with what really animated |
 | `contact_sheet` | Jury | Yes | Any folder of screenshots as one labelled sheet |
+| `interaction_check` | Floor, jury | Yes | Plays every trigger once, repeated, interrupted, at every width and reduced, and counts what leaks |
 | `jury_score` | Jury | No | Checks the jury's marks against the evidence and computes the verdict from them |
+| `feedback` | After each milestone | No | Short checkpoints between stages, and the lessons that outlast a project |
 
 Every tool prints its usage with `--help`. Arguments, outputs and exit codes are in the
 [tools reference](docs/reference/tools.md).
@@ -201,9 +221,9 @@ removing and Windows commands are in [Installation](docs/installation.md).
 
 ## Quick start
 
-With the plugin installed, describe the work. Claude loads the skill when the request is about
-designing, building, animating or reviewing a web interface, or you can invoke it directly as
-`/form-and-force:form-and-force`.
+With the plugin installed, describe the work in ordinary words ("Make me a portfolio site."). A hook
+recognises design work before Claude starts and loads the skill; outside the plugin, Claude loads it
+from its description, or you can invoke it directly as `/form-and-force:form-and-force`.
 
 ```text
 Design and build the launch site for our ceramics studio. We have photographs
@@ -229,17 +249,21 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.4.0, pre-1.0.** The method, the references and the tools are complete and covered by tests.
-What is missing is evidence that the method improves outcomes.
+**0.4.0, pre-1.0.** The method, the references, the kit and the tools are complete and covered by
+tests. What is missing is evidence that the method improves outcomes: the sessions measured for 0.5
+were run on 0.4.0, to find out why it failed.
 
 ### Working today
 
 - **The full method**, from reading the subject to the jury's verdict, routed by `SKILL.md` so a
   small fix reads little and a full site reads everything it needs.
-- **20 references** covering direction, composition, typography, colour and imagery, creative
-  coding, motion, experience flow, components, accessibility, responsive design, performance and
-  security, and **6 templates** the agent fills in.
-- **Fourteen tools** with one command-line contract, five of them working in a real browser.
+- **23 references** covering direction, composition, typography, colour and imagery, creative
+  coding, motion, the kit, site types, imagery sourcing, experience flow, components, accessibility,
+  responsive design, performance and security, and **6 templates** the agent fills in.
+- **Twenty-two tools** with one command-line contract, seven of them working in a real browser.
+- **The kit**: 50 parts, fifteen layouts, two treatments and three experiences, and **F.O.R.C.E.**, which
+  retrieves the few that fit, benchmarked on 32 reviewed briefs.
+- **Two hooks** in the plugin: activation before the first file, and the finish gate.
 - **A distribution** that installs as a Claude Code plugin from GitHub or a clone, and builds a
   standalone ZIP that is byte-for-byte reproducible.
 
@@ -256,8 +280,13 @@ Details, runtimes and known limits are in [Compatibility](docs/reference/compati
 
 ### Limitations
 
-- **No measured efficacy yet.** The model evaluations have not been run on any release. The case for
-  the method is argued in the [research](research/CREATIVE_METHOD.md), not measured.
+- **No measured efficacy yet.** The model evaluations have not been run on any release. One portfolio
+  page was taken through every 0.5 tool during development, to test the tools; no independent jury
+  has judged it and no comparison was made. The sessions in the
+  [execution study](research/EXECUTION_STUDY.md) measured 0.4.0's failure and the hook's effect on
+  activation; the rest of the case is argued, not measured.
+- **Retrieval is lexical.** F.O.R.C.E. matches words and aliases against a hand-curated catalogue with
+  hand-set weights; a brief in another language falls back to the site type's playbook.
 - **No process produces taste.** The method makes divergence, looking and rejection unavoidable. It
   cannot guarantee a good idea, and it does not promise awards.
 - **Checks are heuristics.** The scan and the audit raise candidates and questions; they do not
@@ -299,6 +328,8 @@ release checklist.
 | `test_library.py` | Every atlas entry has its fields in order, and every reference's contents match its sections |
 | `test_brand.py`, `test_site.py` | Brand provenance and contrast; the Markdown renderer and a full site build |
 | `test_rendered_tools.py` | The audit, the sketch board and the motion strip in a real browser (when Playwright is available) |
+| `test_execution_engine.py` | Activation on positive and negative prompts, `start`, the type and palette libraries, the kit, the evidence log, the gate that never traps a session, and the execution-default detectors |
+| `test_force.py` | F.O.R.C.E.: fingerprint, filtering, ranking, limits, triangulation, caches, packets, validation against invented metadata, feedback that changes nothing, the reviewed benchmark, the copy rules, and the layouts and new parts in a browser |
 
 ## Optional model evaluations
 
