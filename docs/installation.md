@@ -82,19 +82,20 @@ As a personal skill it is invoked as `/form-and-force`.
 | Need | For | Install |
 |---|---|---|
 | Claude Code | the plugin | see the Claude Code documentation |
-| Node 18 or newer | every bundled script (`inspect_repo`, `slop_scan`, `deal`, `motion_tokens`, and the rendered tools) | <https://nodejs.org> |
-| Playwright with Chromium | the rendered tools only: `sketch_board`, `audit_page`, `motion_strip`, `contact_sheet` | below |
+| Node 18 or newer | every bundled script and the plugin's two hooks | <https://nodejs.org> |
+| Playwright and a Chromium-family browser | the rendered tools only: `sketch_board`, `audit_page`, `motion_strip`, `interaction_check`, `contact_sheet`, `kit check`, `force check` | below |
 | Python 3.11 or newer | building the ZIP, the repository checks and the documentation site; not needed to use the skill | <https://www.python.org> |
 
 ## Optional: rendered tools
 
-The sketch board, the page audit, the motion strip and the contact sheet use Playwright. Install it in the project you are working on, or in a scratch directory. Never install it globally. Without it the skill still works: directions are compared from written frames, checks are static, and the report says which judgements had no rendered evidence.
+The rendered tools use Playwright to drive a browser. The simplest way is the skill's own command, which installs `playwright-core` into the skill's cache (`~/.cache/form-and-force/playwright`), never globally and never into your project, and downloads Chromium only when no Chrome, Edge, Chromium or Brave is installed:
 
 ```bash
-npm i -D playwright && npx playwright install chromium
+node skills/form-and-force/scripts/browser.mjs setup    # once; needs npm and the network
+node skills/form-and-force/scripts/browser.mjs doctor   # what the tools will use
 ```
 
-To keep it out of the project:
+The agent runs `setup` itself when a rendered tool finds nothing. Without a browser the skill still works: directions are compared from written frames, checks are static, and the report says which judgements had no rendered evidence. You can also install Playwright in the project (`npm i -D playwright && npx playwright install chromium`), or keep it in a directory of your own:
 
 ```bash
 mkdir -p ~/.cache/ffpw && cd ~/.cache/ffpw && npm i playwright && npx playwright install chromium
@@ -106,7 +107,8 @@ export FF_PLAYWRIGHT_DIR=~/.cache/ffpw
 ## What the skill writes on your machine
 
 - **The dealer's history:** `~/.form-and-force/history.json`. It holds the ids of dealt cards, and for each direction you record, its one-line device, typeface names, palette words and motion character, keyed by a hash of the project path. It is how consecutive projects are kept from resembling each other. Nothing is sent anywhere. Use `--no-history` to turn it off, or `FF_HISTORY` to move it.
-- **Tool output:** the rendered tools write images and JSON under the system's temporary directory unless given `--out`.
-- **Sketches:** key frames go where the agent puts them, by convention `.ff/frames/` in the project. Add `.ff/` to the project's ignore file.
+- **The build's working files:** `.ff/` in the project: the plan, one sketch per frame, the direction, the evidence the tools recorded and the finish gate's state. Add `.ff/` to the project's ignore file.
+- **Tool output:** inside a build the rendered tools write under `.ff/evidence/`; elsewhere under the system's temporary directory, unless given `--out`.
+- **The skill's cache:** `~/.cache/form-and-force/`, for the browser driver after `setup` and F.O.R.C.E.'s catalogue index.
 
 Environment variables and the exact output locations are listed in [configuration](reference/configuration.md). If something does not work, see [troubleshooting](troubleshooting.md).

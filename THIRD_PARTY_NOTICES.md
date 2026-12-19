@@ -20,6 +20,13 @@ Form & Force is released under the [MIT License](LICENSE). This file lists the t
 
 The OFL allows the fonts to be used, embedded in documents such as the documentation site, and rendered into images. The subsets are modified versions and remain under the OFL. Neither font declares a Reserved Font Name, so the subsets keep their original names. They are not sold on their own.
 
+### The kit's photographs
+
+- Files: the 14 pictures in `skills/form-and-force/assets/kit/photos/`, used by the kit's layouts, experiences and galleries.
+- Made by NACA and NASA (Ames, Langley, Glenn and Goddard) and the Expedition 35 crew. Works of the US government, in the public domain in the United States.
+- Each picture's creator, title, date, source page and changes are in [`credits.json`](skills/form-and-force/assets/kit/photos/credits.json). They were cropped, resized and re-encoded.
+- NASA does not endorse this project. The pictures are sample content: a page built with the kit brings its own.
+
 ### The GitHub mark
 
 The site's landing page links to the repository with the GitHub mark in its top bar, as GitHub's logo guidelines allow for linking to GitHub. It is GitHub's trademark and is not covered by this repository's licence.
@@ -33,11 +40,24 @@ The site's landing page links to the repository with the GitHub mark in its top 
 | Software | Licence | How it is used |
 |---|---|---|
 | Node.js | MIT | Runs the skill's tools. Installed by the user |
-| Playwright and Chromium | Apache-2.0 (Playwright); Chromium's own licences | Optional, for the rendered tools and the brand renderer. Installed by the user; never bundled or installed by this repository |
+| Playwright and Chromium | Apache-2.0 (Playwright); Chromium's own licences | Optional, for the rendered tools and the brand renderer. Never bundled. `browser.mjs setup`, when someone runs it, installs `playwright-core` into the skill's own user cache (never globally, never into a project) and downloads Chromium only when no browser is installed; otherwise the tools drive the Chrome, Edge, Chromium or Brave already on the machine |
+| GSAP and its plugins (ScrollTrigger, SplitText, Flip, Observer, Draggable, InertiaPlugin, ScrambleTextPlugin and others) | GSAP's Standard "No Charge" License | The kit's loader (`assets/kit/ff-kit.js`) loads GSAP 3.15.1 from jsDelivr in the visitor's browser, only the plugins a page's parts need. Not bundled. A project can serve its own copy instead (`<meta name="ff-gsap">`) |
+| Lenis | MIT | Loaded from jsDelivr (1.3.31) by the kit's loader only when a page asks for smooth scrolling. Not bundled |
+| Typefaces in `type.json` | SIL Open Font License, Apache-2.0 or the ITF Free Font License, per face | Linked from Google Fonts or Fontshare by the pages `start.mjs` writes; no font file is distributed. `tooling/check_type.py` checks that each is still served |
+| Photographs from Openverse and Wikimedia Commons | Each image's own licence: CC0, public domain, CC BY or CC BY-SA only | Found and downloaded by `assets.mjs` into the user's project, at the user's request, with the credit line each licence requires written to `credits.json`. None of them is in this repository |
 | Python | PSF License | Runs the repository's checks. Installed by the user |
 | fontTools, brotli, uharfbuzz | MIT; MIT; Apache-2.0 | Optional, for `brand/source/type.py` only, in a virtual environment |
 | GitHub Actions (`actions/checkout`, `actions/setup-python`, `actions/upload-artifact`, `actions/upload-pages-artifact`, `actions/deploy-pages`) | MIT | CI and the manual site deployment, pinned to commit SHAs |
 | Claude Code | Anthropic's terms | Hosts the plugin; runs the optional model evaluations |
+
+## Ideas from other projects
+
+No code, data, markup, copy or media from these projects is included. Their mechanisms were studied from their source and reimplemented; they are credited here because the ideas shaped this one.
+
+- **Taste Skill** (github.com/Leonxlnx/taste-skill, MIT, Copyright (c) 2026 Leonxlnx), read at commit `bada7b70`: a first screen that arrives composed as code, narrow retrieval, the deal held as a contract by the gate, and copy lint with budgets. What was taken and what was left is in the [execution study](research/EXECUTION_STUDY.md#3-taste-read-from-its-source). None of its photographs was used.
+- **Codrops** (github.com/codrops, MIT): SeamTransitions, InlineHoverReveals, LookbookHoverEffects and TextCharacterAnimations, whose ideas are behind `material-seam`, `set-in-words`, `plate-register`, the tonal `image-dissolve` and `telegram-type`. The parts were written for the kit: a comparison of the code found no shared passage beyond standard formulas and WebGL calls. Every site and demo studied for the kit is listed in the [execution study](research/EXECUTION_STUDY.md#4-where-the-kits-later-parts-come-from).
+- **Hash without Sine** (Dave Hoskins, MIT): the one-line hash in the kit's shader noise.
+- **OKLab** (Björn Ottosson, 2020): the colour space `palette.mjs` and `design_facts.mjs` compute in, implemented from its published formulas.
 
 ## Cited, not licensed
 

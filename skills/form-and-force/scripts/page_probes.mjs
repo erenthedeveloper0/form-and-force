@@ -6,6 +6,8 @@
 //   UNREVEALED   content still invisible while it is on screen, after the page was
 //                scrolled through: a reveal that never fired, or one reduced motion left hidden
 //   revealPass   drives UNREVEALED from Node: scroll through, then re-check each suspect in view
+//   CLIPPED_TEXT headings whose letters are cut by a box around them
+//   PICTURES_AND_WEIGHT  how many pictures a visitor can see, and what the page weighs
 //   IMAGE_FACTS  images stretched out of their proportions, or shown larger than
 //                their files (soft), with the element and the sizes
 //   LIFECYCLE    installed before page scripts: counts listeners, observers,
@@ -15,6 +17,10 @@
 //   SETTLED      whether anything finite is still animating (CSS, Web Animations, GSAP)
 //   ASSERT       checks such as visible:, hidden:, attr:, focus: against the page now
 //   waitSettled  from Node: wait for SETTLED instead of a fixed time
+//   REVEALS      what an element does as it scrolls into view: fades, rises, opens a clip,
+//                scales, slides or unblurs, measured from its computed style before and after
+//   revealVocabulary  drives REVEALS from Node and counts each kind of entrance: "every
+//                section fades up" becomes a number instead of an impression
 //
 // Facts, not verdicts: an element can be hidden on purpose. The exclusions below
 // leave out what is hidden by design (closed menus, dialogs, tabs, slides, absolutely
@@ -63,6 +69,12 @@ export const UNREVEALED = ({ action = 'scan', id = null, limit = 12 } = {}) => {
   };
   if (action === 'focus') { const el = st.els[id]; if (el) el.scrollIntoView({ block: 'center' }); return !!el; }
   if (action === 'check') { const el = st.els[id]; if (!el || !el.isConnected) return false; const h = hiddenBy(el); return h ? describe(el, h) : false; }
+  // Where in the scroll a pinned scene holds this element: scrolling to the element itself only reaches the scene's start.
+  if (action === 'pins') {
+    const el = st.els[id], T = window.ScrollTrigger;
+    if (!el || !T || !T.getAll) return [];
+    return T.getAll().filter((t) => t.pin && t.pin.contains(el) && t.end > t.start).map((t) => [t.start, t.end]).slice(0, 2);
+  }
   if (action === 'report') {
     const byRoot = new Map();   // one entry per hiding ancestor: twenty words under one hidden block are one defect
     for (const [i, x] of st.hidden) if (!st.visible.has(i) && !byRoot.has(x.root)) byRoot.set(x.root, { id: i, desc: x.desc });
@@ -85,6 +97,11 @@ export const UNREVEALED = ({ action = 'scan', id = null, limit = 12 } = {}) => {
       for (let e = el; e && !placed; e = e === h.by ? null : e.parentElement) placed = /absolute|fixed/.test(getComputedStyle(e).position);
       if (placed) continue;
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      // A picture that another element is showing right now (the travelling copy of a staged scene) is seen.
+      if (isMedia) {
+        const own = /^(IMG|VIDEO)$/.test(el.tagName) ? el : el.querySelector('img, video'), file = own && (own.currentSrc || own.src);
+        if (file && [...document.querySelectorAll('img, video')].some((m) => { if (m === own || (m.currentSrc || m.src) !== file) return false; const b = m.getBoundingClientRect(); return b.width > 40 && b.height > 40 && b.bottom > 0 && b.top < innerHeight && !hiddenBy(m); })) { st.visible.add(idOf(el)); continue; }
+      }
       if ([...document.querySelectorAll('canvas')].some((c) => { const b = c.getBoundingClientRect(); return b.width > 40 && cx >= b.left && cx <= b.right && cy >= b.top && cy <= b.bottom; })) continue;
     }
     const i = idOf(el);
@@ -122,6 +139,101 @@ export const IMAGE_FACTS = () => {
     if (r.width >= 200 && scale * dpr > 1.25) soft.push(`${sel(i)} ${name(i)}: ${i.naturalWidth}px wide file shown ${scale.toFixed(1)}x larger at ${Math.round(r.width)}px (device pixel ratio ${dpr})`);
   }
   return { shown, distorted: distorted.slice(0, 8), soft: soft.slice(0, 8) };
+};
+
+// Display text whose ink is cut by a box around it: a mask left behind after a reveal, a descender under a
+// section's edge, a first letter lost to a hanging indent. The ink is measured from the glyphs (a line box is
+// taller than what it draws), each line against every ancestor that clips it. Text in a moving or scrolling row,
+// and text that leaves the side of the whole screen, is cut on purpose and is left out.
+export const CLIPPED_TEXT = async () => {
+  const frames = (n) => new Promise((r) => { const f = () => (n-- > 0 ? requestAnimationFrame(f) : r()); f(); });
+  const pen = document.createElement('canvas').getContext('2d');
+  const name = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : '');
+  const clipBox = (a) => {
+    const cs = getComputedStyle(a), r = a.getBoundingClientRect();
+    const box = { left: -1e9, right: 1e9, top: -1e9, bottom: 1e9 };
+    const hides = (v) => v === 'hidden' || v === 'clip';
+    if (hides(cs.overflowX) && r.width < innerWidth - 2) { box.left = r.left; box.right = r.right; }
+    if (hides(cs.overflowY)) { box.top = r.top; box.bottom = r.bottom; }
+    const m = /^inset\(([^)]*?)(?:\s+round.*)?\)$/.exec(cs.clipPath);
+    if (m) {
+      const v = m[1].trim().split(/\s+/), q = [v[0], v[1] ?? v[0], v[2] ?? v[0], v[3] ?? v[1] ?? v[0]];
+      const px = (t, side) => (/%$/.test(t) ? (parseFloat(t) / 100) * side : parseFloat(t) || 0);
+      box.top = Math.max(box.top, r.top + px(q[0], r.height)); box.right = Math.min(box.right, r.right - px(q[1], r.width));
+      box.bottom = Math.min(box.bottom, r.bottom - px(q[2], r.height)); box.left = Math.max(box.left, r.left + px(q[3], r.width));
+    }
+    return box;
+  };
+  const out = [], was = scrollY;
+  for (const el of [...document.querySelectorAll('h1, h2, h3, [data-ff="lines-mask"]')].slice(0, 40)) {
+    if (el.closest('[data-ff="marquee"], [data-ff-track], [aria-hidden="true"], [inert], dialog:not([open])')) continue;
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    await frames(8);
+    const cs = getComputedStyle(el), size = parseFloat(cs.fontSize);
+    if (!(size >= 20) || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange(), lines = [];
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!n.data.trim()) continue;
+      let host = n.parentElement, hidden = false;
+      for (let a = host; a; a = a.parentElement) { const c = getComputedStyle(a); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05 || (a.getBoundingClientRect().width <= 2 && a.getBoundingClientRect().height <= 2)) { hidden = true; break; } if (a === el) break; }
+      if (hidden) continue;
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) if (r.width > 2) lines.push({ r, host, text: n.data });
+    }
+    let worst = null;
+    for (const { r, host, text } of lines) {
+      const c = getComputedStyle(host), fs = parseFloat(c.fontSize);
+      pen.font = `${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+      const m = pen.measureText(c.textTransform === 'uppercase' ? text.toUpperCase() : text), k = r.height / ((m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || r.height);
+      const base = r.top + m.fontBoundingBoxAscent * k, ink = { left: r.left, right: r.right, top: base - m.actualBoundingBoxAscent * k, bottom: base + m.actualBoundingBoxDescent * k };
+      for (let a = host; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+        const b = clipBox(a);
+        if (b.right - b.left <= 2 || b.bottom - b.top <= 2) break;   // kept for a screen reader only
+        const side = Math.max(b.left - ink.left, ink.right - b.right), end = Math.max(b.top - ink.top, ink.bottom - b.bottom);
+        if (side > Math.max(3, fs * 0.08) || end > Math.max(2, fs * 0.05)) { const cut = Math.round(Math.max(side, end)); if (!worst || cut > worst.cut) worst = { el: name(el), by: name(a), cut, text: text.trim().slice(0, 40), way: side > end ? 'at the side' : 'above or below' }; }
+      }
+    }
+    if (worst) out.push(worst);
+  }
+  scrollTo({ top: was, behavior: 'instant' });
+  return out;
+};
+
+// What the page shows, and what it costs to show. Pictures are the distinct raster images, films and coded
+// surfaces a visitor can see at a size worth looking at (200 x 140 CSS px), wherever they come from: <img>,
+// <video>, <canvas> or a CSS background. Weight is read after the whole page has been scrolled, so lazy images
+// count; a cross-origin file that hides its size is counted in `unsized`, never guessed.
+export const PICTURES_AND_WEIGHT = () => {
+  const big = (r) => r.width >= 200 && r.height >= 140;
+  const shown = (e) => { const cs = getComputedStyle(e); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
+  const raster = new Set(), oversized = [];
+  const dpr = window.devicePixelRatio || 1;
+  for (const i of document.images) {
+    const r = i.getBoundingClientRect(), src = i.currentSrc || i.src;
+    if (!src || !i.naturalWidth || !big(r) || !shown(i) || /\.svg(\?|$)|^data:image\/svg/i.test(src)) continue;
+    raster.add(src);
+    const need = Math.max(r.width / i.naturalWidth, r.height / i.naturalHeight) * Math.max(dpr, 2);   // a sharp file for a 2x screen
+    if (need < 1 / 2.2) oversized.push(`${src.startsWith('data:') ? '(inline)' : src.split('/').pop().split('?')[0].slice(0, 40)}: ${i.naturalWidth}px wide, shown at ${Math.round(r.width)}px`);
+  }
+  for (const e of document.querySelectorAll('body, body *')) {
+    const cs = getComputedStyle(e);
+    if (!/url\(/.test(cs.backgroundImage) || cs.display === 'none' || !big(e.getBoundingClientRect())) continue;
+    for (const m of cs.backgroundImage.matchAll(/url\(["']?(.*?)["']?\)/g)) if (!/\.svg(\?|$)|^data:image\/svg/i.test(m[1])) raster.add(m[1]);
+  }
+  const boxes = (q) => [...document.querySelectorAll(q)].filter((e) => big(e.getBoundingClientRect()) && shown(e)).length;
+  const kb = { image: 0, script: 0, font: 0, style: 0, media: 0, other: 0 };
+  let unsized = 0, heaviest = null;
+  for (const e of performance.getEntriesByType('resource')) {
+    const size = e.encodedBodySize || e.transferSize || 0;
+    const file = e.name.split(/[?#]/)[0];
+    const kind = /\.(?:jpe?g|png|webp|avif|gif)$/i.test(file) || e.initiatorType === 'img' ? 'image' : /\.(?:woff2?|ttf|otf)$/i.test(file) ? 'font' : /\.(?:mp4|webm|mov|m4v|mp3)$/i.test(file) || /^(?:video|audio)$/.test(e.initiatorType) ? 'media' : /\.m?js$/i.test(file) || e.initiatorType === 'script' ? 'script' : /\.css$/i.test(file) ? 'style' : 'other';
+    if (!size && !file.startsWith('data:') && !file.startsWith('blob:')) unsized++;
+    kb[kind] += size / 1024;
+    if (kind === 'image' && (!heaviest || size / 1024 > heaviest.kb)) heaviest = { file: file.split('/').pop().slice(0, 50), kb: Math.round(size / 1024) };
+  }
+  for (const k in kb) kb[k] = Math.round(kb[k]);
+  return { pictures: { raster: raster.size, video: boxes('video'), canvas: boxes('canvas') },
+    weight: { kb, totalKb: Object.values(kb).reduce((a, b) => a + b, 0), heaviest, oversized: oversized.slice(0, 8), oversizedCount: oversized.length, unsized } };
 };
 
 // Installed before any page script. Counts what initialisation adds and cleanup removes.
@@ -255,7 +367,16 @@ export async function revealPass(page, viewportHeight, { maxSteps = 80, recheck 
     await page.evaluate(UNREVEALED, { action: 'focus', id: s.id });
     await waitSettled(page, 1500);
     await new Promise((r) => setTimeout(r, 250));
-    const h = await page.evaluate(UNREVEALED, { action: 'check', id: s.id });
+    let h = await page.evaluate(UNREVEALED, { action: 'check', id: s.id });
+    // Inside a pinned scene its moment comes further down the same screen: play the scene before calling it hidden.
+    if (h) for (const [from, to] of await page.evaluate(UNREVEALED, { action: 'pins', id: s.id })) {
+      for (let k = 1; h && k <= 8; k++) {
+        await page.evaluate((y) => window.scrollTo(0, y), from + ((to - from) * k) / 8 - 2);
+        await new Promise((r) => setTimeout(r, 450));
+        h = await page.evaluate(UNREVEALED, { action: 'check', id: s.id });
+      }
+      if (!h) break;
+    }
     if (h) still.push(h);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -338,3 +459,96 @@ export const ASSERT = (list) => {
     }
   });
 };
+
+// What each element below the first screen does on its way into view. { action: 'snap' } records
+// every candidate's computed opacity, transform, clip-path and filter while it is still off screen;
+// { action: 'check' } compares the candidates that are now inside the viewport and have had time to
+// settle; { action: 'report' } counts the entrances by kind. Only an element's own style is read, so
+// a child that merely inherits its parent's fade is not counted twice.
+export const REVEALS = ({ action = 'snap' } = {}) => {
+  const W = window;
+  const st = (W.__ffReveals = W.__ffReveals || { items: [], seen: 0 });
+  const vh = innerHeight;
+  const read = (el) => {
+    const cs = getComputedStyle(el);
+    let ty = 0, tx = 0, sc = 1;
+    const m = cs.transform && cs.transform !== 'none' ? new DOMMatrixReadOnly(cs.transform) : null;
+    if (m) { tx = m.m41; ty = m.m42; sc = Math.hypot(m.m11, m.m12); }
+    const blur = /blur\(([\d.]+)px\)/.exec(cs.filter || '');
+    return { o: Number(cs.opacity), tx, ty, sc, clip: cs.clipPath && cs.clipPath !== 'none' ? cs.clipPath : '', blur: blur ? Number(blur[1]) : 0 };
+  };
+  if (action === 'snap') {
+    st.items = [];
+    const all = document.body.querySelectorAll('section, article, header, footer, div, figure, img, picture, video, canvas, h1, h2, h3, h4, p, li, a, blockquote, ul, ol, span');
+    for (const el of all) {
+      if (st.items.length >= 700) break;
+      if (el.closest('svg, [aria-hidden="true"], dialog, [role="dialog"], nav')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 40 || r.height < 14 || r.top + scrollY < vh * 1.05) continue;   // below the first screen only
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.position === 'fixed') continue;
+      st.items.push({ el, pre: read(el), post: null });
+    }
+    return st.items.length;
+  }
+  if (action === 'check') {
+    for (const it of st.items) {
+      if (it.post) continue;
+      const r = it.el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh * 0.85) {
+        if (!it.inView) { it.inView = Date.now(); continue; }    // seen in view: read it on a later step, once it has had time
+        if (Date.now() - it.inView >= 800) it.post = read(it.el);
+      }
+    }
+    return st.items.filter((i) => i.post).length;
+  }
+  // report
+  const kinds = {};
+  let revealed = 0;
+  const samples = [];
+  for (const it of st.items) {
+    if (!it.post) continue;
+    const a = it.pre, b = it.post, k = [];
+    const fade = b.o - a.o > 0.35;
+    const rise = a.ty - b.ty > 8, fall = b.ty - a.ty > 8, slide = Math.abs(a.tx - b.tx) > 8;
+    if (a.clip !== b.clip && (a.clip || b.clip)) k.push('clip');
+    if (Math.abs(a.sc - b.sc) > 0.03) k.push('scale');
+    if (a.blur - b.blur > 1) k.push('unblur');
+    if (slide) k.push('slide');
+    if (fade && rise && !k.length) k.push('fade-up');
+    else { if (fade) k.push('fade'); if (rise) k.push('rise'); if (fall) k.push('drop'); }
+    if (!k.length) continue;
+    revealed++;
+    const kind = k.join('+');
+    kinds[kind] = (kinds[kind] || 0) + 1;
+    if (samples.length < 6) { const el = it.el; samples.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : ''}: ${kind}`); }
+  }
+  const sorted = Object.entries(kinds).sort((x, y) => y[1] - x[1]);
+  const fadeish = Object.entries(kinds).filter(([k]) => /^(fade-up|fade|rise|fade\+rise)$/.test(k)).reduce((a, [, n]) => a + n, 0);
+  return { candidates: st.items.length, checked: st.items.filter((i) => i.post).length, revealed, kinds: Object.fromEntries(sorted),
+    dominant: sorted[0] ? sorted[0][0] : null, dominantShare: revealed ? Number((sorted[0][1] / revealed).toFixed(2)) : 0,
+    fadeShare: revealed ? Number((fadeish / revealed).toFixed(2)) : 0, samples };
+};
+
+// Scroll from the top in steps of about half a screen, reading what entered on the previous step.
+// A step of 0.4 screens inside a band of 0.85 screens means every element is seen on two steps in a row.
+export async function revealVocabulary(page, viewportHeight, { maxSteps = 45, pause = 850 } = {}) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await new Promise((r) => setTimeout(r, 300));
+  const n = await page.evaluate(REVEALS, { action: 'snap' });
+  if (!n) return { candidates: 0, checked: 0, revealed: 0, kinds: {}, dominant: null, dominantShare: 0, fadeShare: 0, samples: [] };
+  const height = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+  const step = Math.max(200, Math.round(viewportHeight * 0.4));
+  let steps = 0, atEnd = 0;
+  await page.evaluate(REVEALS, { action: 'check' });
+  for (; steps < maxSteps; steps++) {
+    await page.mouse.wheel(0, step).catch(() => {});        // a wheel, so smooth-scroll libraries move too
+    await new Promise((r) => setTimeout(r, pause));
+    await page.evaluate(REVEALS, { action: 'check' });
+    const at = await page.evaluate(() => scrollY + innerHeight);
+    if (at >= height - 4 && ++atEnd >= 2) break;            // one more step at the bottom, so the last elements are read too
+  }
+  const out = await page.evaluate(REVEALS, { action: 'report' });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  return { ...out, steps: steps + 1 };
+}

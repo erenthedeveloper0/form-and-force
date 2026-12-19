@@ -91,6 +91,10 @@ These are limits, not bugs, and they are why the cold read and the twin test jud
 
 Hover, drag and consent dialogs are still not exercised on live sites; the probes ask, and the jury looks.
 
+## The questions added in 0.5
+
+`uniform-reveal`, `common-type`, `default-palette`, `heading-over-grid`, `one-mould`, `split-run`, `no-second-scene`, `text-heavy`, `icon-row`, `boxed-in`, `stat-row`, `stock-actions`, `glow` and `empty-box` were tuned on fixture pages and the kit's own pages only. They have not been run on the 19 reference sites and 11 templates, so how well they separate strong work from stock work is unknown, and [jury.md](../skills/form-and-force/references/jury.md) §8 says so beside each. `text-over-picture` estimates contrast from the pixels under the words and is an engineering question.
+
 ## Reproducing it
 
 Run the command above for each URL into its own `--out` directory, then count the question ids in each `report.json` (`viewports[].design.read.questions`). Screenshots of third-party sites are not kept in this repository (see [README.md](README.md#third-party-material)). The fixture pages and their recorded facts are in `tests/fixtures/`, and `tests/test_rendered_tools.py` re-measures them when a browser is available.

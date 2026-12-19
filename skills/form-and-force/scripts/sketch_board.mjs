@@ -11,7 +11,7 @@
 // Usage:
 //   node sketch_board.mjs <a.html> <b.html> [c.html ...] [options]
 // Options:
-//   --out <dir>          Output directory (default: <tmp>/ff-board/<time>)
+//   --out <dir>          Output directory (default: .ff/evidence/board/<time> in a build, else <tmp>/ff-board/<time>)
 //   --viewports <list>   Comma list WxH, widest first is not required (default 1440x900,390x844)
 //   --labels <list>      Comma list of column labels (default A,B,C,D)
 //   --wait <ms>          Settle time after load (default 900)
@@ -22,10 +22,10 @@
 // Playwright is resolved as in audit_page.mjs (project first, then FF_PLAYWRIGHT_DIR).
 
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, stamp, toUrl } from './browser.mjs';
 import { DOM_FACTS, PIXEL_FACTS, TEXT_COLLISIONS, compareSignatures, describeDesign, describeSignature } from './design_facts.mjs';
+import { outDir, record } from './evidence.mjs';
 
 const args = process.argv.slice(2);
 const opts = { targets: [], out: null, viewports: '1440x900,390x844', labels: null, wait: 900, scroll: false, json: false };
@@ -51,7 +51,7 @@ for (const t of opts.targets) if (!/^[a-z]+:\/\//i.test(t) && !fs.existsSync(t))
 let vps;
 try { vps = parseViewports(opts.viewports).sort((a, b) => b.width - a.width); } catch (e) { console.error('sketch_board: ' + e.message); process.exit(2); }
 const labels = (opts.labels ? opts.labels.split(',') : 'ABCDEF'.split('')).map((s) => s.trim());
-const dir = opts.out || path.join(os.tmpdir(), 'ff-board', stamp());
+const dir = opts.out || outDir('board', stamp());
 fs.mkdirSync(dir, { recursive: true });
 
 function cosine(a, b) {
@@ -144,6 +144,7 @@ await browser.close();
 const keep = (d, fold) => ({ viewport: d.viewport, type: d.type, structure: d.structure, hero: d.hero, repetition: d.repetition, surfaces: d.surfaces, layering: d.layering, media: d.media, motion: d.motion, firstScreen: fold });
 const report = { board, dir, frames: frames.map((f) => ({ label: f.label, source: f.source, shots: f.shots, errors: f.errors, collisions: f.collisions, facts: f.dom ? keep(f.dom, f.fold) : null, signature: f.signature || null, questions: f.read ? f.read.questions : [] })), pairs };
 fs.writeFileSync(path.join(dir, 'board.json'), JSON.stringify(report, null, 2));
+record('sketch board', { targets: opts.targets, frames: frames.length, board, file: path.join(dir, 'board.json'), sameStructure: pairs.filter((p) => p.tooClose || p.sameStructure).map((p) => p.pair) });
 
 if (opts.json) console.log(JSON.stringify(report, null, 2));
 else {

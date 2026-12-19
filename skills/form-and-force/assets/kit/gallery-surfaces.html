@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form & Force kit: pictures as material</title>
+<!-- The kit's third test page: the picture surfaces (WebGL and canvas), each mounted once.
+     Neutral styling, one part to a section, the part's id on the section, public-domain NASA and NACA photographs
+     (photos/credits.json). It shows how the parts behave, never how a project should look. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;family=Martian+Mono:wdth,wght@75..112.5,100..800&amp;display=swap">
+<style>
+  :root { --ff-ground: #dfe3e6; --ff-surface: #c6cdd2; --ff-ink: #10151b; --ff-muted: #4c5862; --ff-line: #a9b3ba; --ff-accent: #c8102e; --ff-accent-text: #a50d26; --ff-on-accent: #fff; --ff-c1: #dfe3e6; --ff-c2: #16202b;
+          --font-display: 'Archivo', system-ui, sans-serif; --font-text: 'Archivo', system-ui, sans-serif; --font-mono: 'Martian Mono', ui-monospace, monospace;
+          --dur-scene: 900ms; --dur-move: 420ms; --dur-quick: 200ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-move: cubic-bezier(0.65, 0, 0.35, 1); --stagger-step: 70ms; --travel-lg: 40px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ff-ground); color: var(--ff-ink); font: 400 18px/1.45 var(--font-text); }
+  h1, h2, h3, p, figure { margin: 0; } h1, h2, h3 { font-family: var(--font-display); font-weight: 620; letter-spacing: -0.04em; line-height: 0.95; }
+  img { max-width: 100%; height: auto; } a { color: inherit; } section { position: relative; }
+  .tag { padding: 9vh 3vw 2vh; font: 500 14px/1.3 var(--font-mono); color: var(--ff-muted); }
+  #curtain { background: var(--ff-ink); color: var(--ff-ground); display: grid; place-items: center; font: 700 clamp(90px, 24vw, 420px)/1 var(--font-display); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+  .full { width: 100%; height: 100svh; } .full img { width: 100%; height: 100%; object-fit: cover; } .full h2 { font-size: clamp(60px, 13vw, 230px); padding: 0 3vw; }
+  .hero { height: 88svh; } .hero img { width: 100%; height: 100%; object-fit: cover; display: block; } .after { padding: 22vh 3vw 8vh; font: 620 clamp(30px, 5vw, 90px)/1 var(--font-display); letter-spacing: -0.04em; }
+  #set-in-words { width: min(1100px, 92vw); margin: 4vh auto 14vh; } #set-in-words figcaption { columns: 2; column-gap: 3vw; padding-top: 2vh; }
+  #tone { width: 100%; height: 92svh; } #tone img { width: 100%; height: 100%; object-fit: cover; } .pick { display: flex; flex-wrap: wrap; gap: 4px 3vw; padding: 2vh 3vw 10vh; margin: 0; list-style: none; font: 560 clamp(22px, 2.6vw, 44px)/1.2 var(--font-display); letter-spacing: -0.02em; }
+  .end { padding: 6vh 3vw; font: 500 14px/1.4 var(--font-mono); color: var(--ff-muted); } @media (max-width: 760px) { #set-in-words figcaption { columns: 1; } }
+</style>
+<link rel="stylesheet" href="ff-kit.css">
+</head>
+<body>
+<div id="curtain" data-ff="curtain-loader" data-ff-opts='{"wait":"#liquid-reveal img","once":false,"max":1.6}'><span data-ff-count='{"from":1944,"to":1943}'>1944</span></div>
+<main>
+<h1 class="tag" style="font-size: 14px; letter-spacing: 0">liquid-reveal: the same wall a year earlier, under this one</h1>
+<figure id="liquid-reveal" class="full" data-ff="liquid-reveal" data-ff-opts='{"label":"Show the wall as it was in July 1943"}'><img src="photos/fan-wall.webp" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1600" height="1205"><img src="photos/fan-wall-frame.webp" alt="The same wall of six openings in 1943, when it was only steel frames and daylight" width="1600" height="1205" data-ff-under></figure>
+<p class="tag">lens: closer, then a second picture through the glass</p>
+<figure id="lens" class="full" data-ff="lens"><img src="photos/ice-tongue.webp" alt="A glacier spreading into a fan of folded moraine between red slopes" width="1280" height="983" loading="lazy"></figure>
+<figure id="lens-second" class="full" data-ff="lens" data-ff-opts='{"size":0.6,"rest":[0.5,0.5]}'><img src="photos/fan-wall.webp" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1600" height="1205" loading="lazy"><img src="photos/fan-wall-frame.webp" alt="The same wall of six openings in 1943, when it was only steel frames and daylight" width="1600" height="1205" loading="lazy" data-ff-under></figure>
+<p class="tag">disperse: dust by scroll, shards on a button, blocks on arrival</p>
+<section id="disperse" class="full" data-ff="disperse" data-ff-opts='{"as":"dust","drive":"scroll","from":"right"}' aria-label="A city comes apart into an icefall"><img src="photos/city-lights.webp" alt="A city at night from orbit, its streets drawn in amber light" width="1600" height="1065" loading="lazy"><img src="photos/icefall.webp" alt="Glacier ice pouring through a valley, seen from orbit in pale blue" width="1500" height="1503" loading="lazy" data-ff-to></section>
+<section id="disperse-shard" class="full" data-ff="disperse" data-ff-opts='{"as":"shard","drive":"press","from":"bottom"}' aria-label="An icefall breaks into a glacier"><img src="photos/icefall.webp" alt="Glacier ice pouring through a valley, seen from orbit in pale blue" width="1500" height="1503" loading="lazy"><img src="photos/ice-tongue.webp" alt="A glacier spreading into a fan of folded moraine between red slopes" width="1280" height="983" loading="lazy" data-ff-to><button type="button" data-ff-play>Let it go</button></section>
+<section id="disperse-block" class="full" data-ff="disperse" data-ff-opts='{"as":"block","drive":"enter","from":"centre"}' aria-label="A frame is filled with its fans"><img src="photos/fan-wall-frame.webp" alt="The same wall of six openings in 1943, when it was only steel frames and daylight" width="1600" height="1205" loading="lazy"><img src="photos/fan-wall.webp" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1600" height="1205" loading="lazy" data-ff-to></section>
+<p class="tag">material-seam: the lower edge of a picture is made of something</p>
+<header class="hero" id="material-seam" data-ff="material-seam" data-ff-opts='{"as":"ink"}'><img src="photos/icefall.webp" alt="Glacier ice pouring through a valley, seen from orbit in pale blue" width="1500" height="1503" loading="lazy"></header><p class="after">Ink, wicking into the page</p>
+<header class="hero" data-ff="material-seam" data-ff-opts='{"as":"thread"}'><img src="photos/drive-fan.webp" alt="A wooden fan with thin blades laid out like a star on a hangar floor" width="1600" height="1066" loading="lazy"></header><p class="after">Thread, let go at the hem</p>
+<header class="hero" data-ff="material-seam" data-ff-opts='{"as":"earth"}'><img src="photos/ice-tongue.webp" alt="A glacier spreading into a fan of folded moraine between red slopes" width="1280" height="983" loading="lazy"></header><p class="after">Earth, crumbling</p>
+<header class="hero" data-ff="material-seam" data-ff-opts='{"as":"paper"}'><img src="photos/ducted-model.webp" alt="A yellow aircraft with four ducted fans standing on grey struts in a violet-black hall" width="1600" height="863" loading="lazy"></header><p class="after">Paper, torn by hand</p>
+<p class="tag">set-in-words</p>
+<figure id="set-in-words" data-ff="set-in-words"><img src="photos/fan-wall.webp" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1600" height="1205" loading="lazy"><figcaption data-ff-passage>Motor and propeller blades in the 40 by 80 foot wind tunnel. Six 40-foot-diameter fans, each powered by a 6000-horsepower electric motor, maintained airflow at 230 miles an hour or less. These are still tornado velocities. Construction began in late 1941, the mammoth construction task sorely taxing the resources of the new center.</figcaption></figure>
+<p class="tag">image-dissolve, tone: the shadows change first</p>
+<figure id="tone" data-ff="image-dissolve" data-ff-opts='{"mode":"tone","duration":1.4}'><img src="photos/landing-craft.webp" alt="A landing craft mounted in the open mouth of a wind tunnel" width="1600" height="1238" loading="lazy"><img src="photos/ring-sections.webp" alt="Curved steel ring sections lying on open ground before they are lifted into place" width="1600" height="1048" loading="lazy"><img src="photos/fan-blades.webp" alt="A row of carved wooden fan blades laid side by side on a workshop bench" width="1600" height="1137" loading="lazy"></figure>
+<ul class="pick"><li><a data-ff-show="0" data-ff-for="tone" href="#tone">The trainer</a></li><li><a data-ff-show="1" data-ff-for="tone" href="#tone">The rings</a></li><li><a data-ff-show="2" data-ff-for="tone" href="#tone">The blades</a></li></ul>
+</main>
+<footer class="end">Pictures as material. The other parts are in gallery.html and gallery-scenes.html.</footer>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

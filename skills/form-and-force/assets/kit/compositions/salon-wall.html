@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: salon-wall</title>
+<!-- F.O.R.C.E. composition "salon-wall" (structure: matrix, overlap). The work hung salon fashion on one
+     wall at its true relative size: real centimetres set every width and every position, the label sits on the wall
+     under the piece, and the wall text takes the space the hang leaves. Pairs with lens, shared-detail, set-in-words. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&amp;display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambetta@300,400,500,600,700&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #b8c4b1; --ff-surface: #93a38b; --ff-ink: #141b12; --ff-muted: #37432f; --ff-line: #8b9a83; --ff-accent: #5a1f0e; --ff-accent-text: #5a1f0e; --ff-on-accent: #ffffff;
+          --font-display: 'Gambetta', Georgia, serif; --font-text: 'Hedvig Letters Sans', system-ui, sans-serif; --font-mono: ui-monospace, monospace; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px; font: 400 12px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="salon-wall"] {
+    /* one centimetre of the real wall: pieces are placed and sized by it, so nobody chooses a thumbnail size */
+    --wide: 318; --tall: 190; --gut: clamp(16px, 2vw, 32px); --cm: min(calc((100vw - 2 * var(--gut)) / var(--wide)), calc((100svh - 76px) / var(--tall)));
+    box-sizing: border-box; min-height: 100svh; padding: 18px var(--gut) var(--gut);
+    & .sw-bar { margin: 0 0 18px; display: flex; justify-content: space-between; font: 500 15px/1.2 var(--font-text); } & a { color: inherit; text-underline-offset: 0.25em; }
+    & .sw-wall { position: relative; width: calc(var(--wide) * var(--cm)); height: calc(var(--tall) * var(--cm)); margin: 0 auto; }
+    & .sw-hang { margin: 0; padding: 0; list-style: none; }
+    & .sw-hang li { position: absolute; left: calc(var(--x) * var(--cm)); top: calc(var(--y) * var(--cm)); width: calc(var(--w) * var(--cm)); } & .sw-hang a { display: block; text-decoration: none; }
+    & .sw-hang .ff-ph { aspect-ratio: var(--w) / var(--h); height: auto; box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.5); }
+    & .sw-label { display: block; margin-top: 10px; font: 400 14px/1.35 var(--font-text); } & .sw-label b { font-weight: 600; } & .sw-label span { color: var(--ff-muted); }
+    & .sw-text { position: absolute; left: 0; top: calc(128 * var(--cm)); width: calc(82 * var(--cm)); }
+    & h1 { margin: 0; font: 400 clamp(34px, calc(16 * var(--cm)), 96px)/0.95 var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+    & .sw-text p { margin: 1em 0 0; max-width: 30ch; font: 400 16px/1.45 var(--font-text); }
+    & .ff-ph { display: block; width: 100%; height: 100%; object-fit: cover; background: linear-gradient(to top right, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), linear-gradient(to top left, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), var(--ff-surface); }
+    @media (max-width: 760px) {
+      /* the wall keeps its one scale and becomes a walk: swipe along it */
+      --cm: 0.54vw; & .sw-wall { width: auto; height: auto; display: flex; flex-direction: column; } & .sw-text { position: static; width: auto; order: -1; margin: 5vh 0 7vh; } & h1 { font-size: clamp(38px, 11vw, 56px); }
+      & .sw-hang { display: flex; align-items: center; gap: calc(16 * var(--cm)); overflow-x: auto; scroll-snap-type: x proximity; margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut) 24px; scroll-padding: var(--gut); } & .sw-hang li { position: static; flex: none; scroll-snap-align: start; }
+    }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="salon-wall">
+<p class="sw-bar"><a href="#" style="text-decoration: none">Name (sample)</a><a href="#all">All the work</a></p>
+  <section class="sw-wall" aria-label="The wall">
+    <ul class="sw-hang" tabindex="0" aria-label="Five pieces at their true relative size">
+      <li style="--w: 150; --h: 113; --x: 0; --y: 0"><a href="#w1"><img class="ff-ph" src="../photos/fan-wall.webp" data-sample="piece one, whole, at its own proportion" alt="Six wind-tunnel fans in two rows, each taller than a house, with a worker standing beside the lower middle hub" width="1500" height="1130"><span class="sw-label"><b>Piece one</b> <span>150 × 113 cm, sample</span></span></a></li>
+      <li style="--w: 90; --h: 90; --x: 160; --y: 0"><a href="#w2"><img class="ff-ph" src="../photos/icefall.webp" data-sample="piece two, whole, at its own proportion" alt="Glacier ice pouring through a valley, seen from orbit in pale blue" width="900" height="900"><span class="sw-label"><b>Piece two</b> <span>90 × 90 cm, sample</span></span></a></li>
+      <li style="--w: 58; --h: 63; --x: 260; --y: 0"><a href="#w3"><img class="ff-ph" src="../photos/drive-frame.webp" data-sample="piece three, whole, at its own proportion" alt="Steel bracing rising in front of round concrete openings" width="580" height="630"><span class="sw-label"><b>Piece three</b> <span>58 × 63 cm, sample</span></span></a></li>
+      <li style="--w: 62; --h: 52; --x: 88; --y: 130"><a href="#w4"><img class="ff-ph" src="../photos/paper-glider.webp" data-sample="piece four, whole, at its own proportion" alt="A white dart of a glider hanging in a dark steel hall" width="620" height="520"><span class="sw-label"><b>Piece four</b> <span>62 × 52 cm, sample</span></span></a></li>
+      <li style="--w: 128; --h: 69; --x: 190; --y: 108"><a href="#w5"><img class="ff-ph" src="../photos/ducted-model.webp" data-sample="piece five, whole, at its own proportion" alt="A yellow aircraft with four ducted fans standing on grey struts in a violet-black hall" width="1280" height="690"><span class="sw-label"><b>Piece five</b> <span>128 × 69 cm, sample</span></span></a></li>
+    </ul>
+    <div class="sw-text"><h1>Five pieces, at the size they are</h1><p>One or two sentences on the work, by the person who made it. Sample.</p></div>
+  </section>
+</main>
+<p class="ff-credit">Photographs: NASA and NACA, public domain. Sample words throughout.</p>
+</body>
+</html>

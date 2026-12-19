@@ -28,6 +28,7 @@
 
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { latest, loadEvidence, record } from './evidence.mjs';
 
 // Version 2 of the rubric (references/jury.md §6). Version 1 had eight dimensions led by
 // originality at 20 points; records marked on it are refused with a pointer to this one.
@@ -178,6 +179,23 @@ if (filled(inter.file)) { try { interReport = JSON.parse(fs.readFileSync(inter.f
 const interStatus = interReport ? interReport.status : inter.status || 'NOT RUN';
 if (!['PASS', 'FAIL'].includes(interStatus) && scope !== 'M') warnings.push(`the interaction check did not run (${interStatus}): components and motion are marked without proof that their triggers fire (interaction_check.mjs)`);
 
+// What the tools recorded in this build (.ff/evidence.json) outranks what the jury file says about them:
+// a juror may be stricter than the evidence, never more lenient.
+{
+  const log = loadEvidence();
+  const RANK = { 'NOT RUN': -1, BLOCKED: 0, FAIL: 0, PARTIAL: 1, PASS: 2 };
+  const recorded = {
+    floor: (() => { const r = latest(log, 'audit page'); return r ? { status: r.pass ? 'PASS' : 'FAIL', why: r.pass ? '' : (r.blockers || []).slice(0, 2).join('; ') } : null; })(),
+    uniqueness: (() => { const r = latest(log, 'uniqueness'); return r ? { status: r.status, why: '' } : null; })(),
+    interactions: (() => { const r = latest(log, 'interaction check'); return r ? { status: r.pass ? 'PASS' : 'FAIL', why: '' } : null; })(),
+  };
+  const claimed = { floor: floorStatus, uniqueness: uniqStatus, interactions: interStatus };
+  for (const [k, rec] of Object.entries(recorded)) {
+    if (!rec || !(rec.status in RANK)) continue;
+    if ((RANK[claimed[k]] ?? -1) > RANK[rec.status]) errors.push(`evidence.${k}.status says ${claimed[k]}, but the last ${k === 'floor' ? 'audit_page' : k === 'uniqueness' ? 'uniqueness' : 'interaction_check'} run recorded ${rec.status}${rec.why ? ` (${rec.why})` : ''} in .ff/evidence.json: state what the tools found`);
+  }
+}
+
 // ---- the reads ----
 const cold = j.coldRead || {};
 const coldMissing = ['what', 'attitude', 'remember', 'blur', 'next'].filter((k) => !filled(cold[k]));
@@ -251,6 +269,7 @@ if (uniqReport) {
   if (failed.has('template') && !open.some((o) => o.id === 'generic-template')) errors.push('the uniqueness gate measured the page as a category template; record critical.generic-template, or justify the structure in the direction file and run the gate again');
   if (failed.has('direction') && !open.some((o) => o.id === 'direction-mismatch')) errors.push('the uniqueness gate measured a mismatch between the chosen frame and the build; record critical.direction-mismatch, or record why the change was a decision');
   if (failed.has('template') && strongAt('originality')) errors.push('originality is marked strong or above while the page measures as a category template');
+  if (failed.has('motion') && !findings.some((f) => /motion|reveal|fade|choreograph|moment/i.test(`${f.seen || ''} ${f.where || ''} ${f.change || ''} ${f.why || ''} ${f.category || ''}`))) errors.push('the uniqueness gate measured one fade-up as the page\'s whole entrance vocabulary; record a finding about the motion (which sections get their own moment, and how), or justify it in the direction');
   if (failed.has('reach') && !findings.some((f) => f.level !== 'execution' && f.severity !== 'minor')) errors.push('the uniqueness gate measured the sections after the opening as stock kinds; record a system finding about how far the device reaches, or show in one why the order is the content\'s');
 }
 
@@ -317,4 +336,5 @@ else {
   if (errors.length) console.log(`JURY: INVALID. The record cannot be scored until the ${errors.length} problem(s) above are fixed.`);
   else console.log(`JURY: ${blocked ? `BLOCKED (no rendered evidence). Provisional verdict: ${verdict}` : verdict} · ${total}/100 · ${because}`);
 }
+record('jury score', { file, verdict: errors.length ? null : verdict, computed, total, round, limit, invalid: errors.length, blocked: !!blocked });
 process.exit(errors.length ? 2 : blocked ? 3 : verdict === 'SHIP' ? 0 : 1);

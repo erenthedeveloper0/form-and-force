@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: plan-key</title>
+<!-- F.O.R.C.E. composition "plan-key" (structure: off-frame, stage). The plan of the place is the
+     navigation: the building drawn at one scale and running off the sheet, each room a link, with the key beside it
+     and the room's picture in the key's corner. Pairs with draw-line, path-traveller, shared-detail. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&amp;family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #e9e4f2; --ff-surface: #cfc5e3; --ff-ink: #221538; --ff-muted: #5c4d78; --ff-line: #9a8bb8; --ff-accent: #e0562b; --ff-accent-text: #a5340f; --ff-on-accent: #ffffff;
+          --font-display: 'Libre Caslon Display', Georgia, serif; --font-text: 'Familjen Grotesk', system-ui, sans-serif; --font-mono: ui-monospace, monospace; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px; font: 400 12px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="plan-key"] {
+    --gut: clamp(16px, 2vw, 32px);
+    box-sizing: border-box; min-height: 100svh; display: grid; grid-template-columns: minmax(290px, 27%) 1fr; column-gap: calc(var(--gut) * 2); padding-left: var(--gut); overflow: clip;
+    & a { color: inherit; }
+    & .pk-side { display: grid; grid-template-rows: auto auto 1fr auto; row-gap: 3vh; padding: var(--gut) 0; }
+    & .pk-side > p { margin: 0; font: 500 15px/1.3 var(--font-text); } & .pk-side > p a { text-decoration: none; }
+    & h1 { margin: 2vh 0 0; font: 400 clamp(38px, 4.5vw, 84px)/0.94 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+    & .pk-key { margin: 0; padding: 0; list-style: none; align-self: start; font: 400 clamp(18px, 1.45vw, 23px)/1.2 var(--font-text); }
+    & .pk-key a { display: grid; grid-template-columns: 2.2ch 1fr auto; column-gap: 0.4ch; padding: 0.42em 0; text-decoration: none; border-top: 1px solid var(--ff-line); } & .pk-key a:hover, & .pk-key a:focus-visible { color: var(--ff-accent-text); } & .pk-key span { color: var(--ff-muted); font-variant-numeric: tabular-nums; }
+    & .pk-see { margin: 0; } & .pk-see .ff-ph { aspect-ratio: 3 / 2; height: auto; } & figcaption { font: 400 14px/1.35 var(--font-text); color: var(--ff-muted); margin-top: 8px; }
+    /* the plan is drawn larger than the sheet: what runs off the edge is the rest of the building */
+    & .pk-plan { position: relative; align-self: stretch; } & .pk-plan svg { position: absolute; left: 0; top: 50%; width: 122%; translate: 0 -50%; overflow: visible; }
+    & .pk-plan .wall { fill: none; stroke: var(--ff-ink); stroke-width: 9; stroke-linejoin: miter; } & .pk-plan .thin { fill: none; stroke: var(--ff-ink); stroke-width: 1.5; } & .pk-plan .grid { stroke: var(--ff-line); stroke-width: 1; stroke-dasharray: 2 6; }
+    & .pk-plan .room { fill: transparent; transition: fill var(--dur-quick, 180ms); } & .pk-plan a:hover .room, & .pk-plan a:focus-visible .room, & .pk-plan a[aria-current] .room { fill: var(--ff-accent); } & .pk-plan a[aria-current] text, & .pk-plan a:hover text { fill: var(--ff-on-accent); } & .pk-plan a:focus-visible { outline: none; }
+    & .pk-plan text { font: 400 34px var(--font-display); fill: var(--ff-ink); }
+    & .ff-ph { display: block; width: 100%; height: 100%; object-fit: cover; background: linear-gradient(to top right, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), linear-gradient(to top left, transparent calc(50% - 0.5px), color-mix(in oklab, var(--ff-ink) 18%, transparent) 50%, transparent calc(50% + 0.5px)), var(--ff-surface); }
+    @media (max-width: 860px) {
+      grid-template-columns: 1fr; padding: 0 var(--gut); & .pk-side { display: contents; } & .pk-side > p { padding-top: var(--gut); } & h1 { margin: 5vh 0 4vh; }
+      & .pk-plan { order: 2; margin-right: calc(-1 * var(--gut)); } & .pk-plan svg { position: static; translate: none; width: 128%; display: block; } & .pk-key { order: 3; margin-top: 4vh; } & .pk-see { order: 4; margin: 4vh 0 6vh; }
+    }
+    @media (prefers-reduced-motion: reduce) { & .pk-plan .room { transition: none; } }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="plan-key">
+<div class="pk-side">
+    <p><a href="#">Name of the place (sample)</a></p>
+    <h1>Find your way by the building</h1>
+    <ol class="pk-key" aria-label="Rooms (sample)">
+      <li><a href="#r1"><span>1</span>The large room<span>240 m²</span></a></li><li><a href="#r2"><span>2</span>The yard<span>180 m²</span></a></li><li><a href="#r3"><span>3</span>The workshop<span>96 m²</span></a></li><li><a href="#r4"><span>4</span>The stair<span></span></a></li><li><a href="#r5"><span>5</span>The small room<span>42 m²</span></a></li>
+    </ol>
+    <figure class="pk-see"><img class="ff-ph" src="../photos/tunnel-bay.webp" data-sample="the room under the pointer, landscape" alt="A cathedral of steel trusses around six round openings, the ground still bare earth" width="900" height="600"><figcaption>1. The large room. Sample areas, to be replaced with the survey's.</figcaption></figure>
+  </div>
+  <nav class="pk-plan" aria-label="Plan (sample)"><svg viewBox="0 0 1200 900" role="group" aria-label="Plan of the ground floor">
+    <g class="grid" aria-hidden="true"><path d="M60 0V900M300 0V900M540 0V900M780 0V900M1020 0V900M0 130H1200M0 370H1200M0 610H1200M0 850H1200"/></g>
+    <a href="#r1" aria-label="1, the large room" aria-current="true"><rect class="room" x="300" y="130" width="480" height="480"/><text x="524" y="384">1</text></a>
+    <a href="#r2" aria-label="2, the yard"><path class="room" d="M780 130H1260V850H780V610Z"/><text x="1000" y="470">2</text></a>
+    <a href="#r3" aria-label="3, the workshop"><rect class="room" x="60" y="130" width="240" height="480"/><text x="172" y="384">3</text></a>
+    <a href="#r4" aria-label="4, the stair"><rect class="room" x="540" y="610" width="240" height="240"/><text x="730" y="822">4</text></a>
+    <a href="#r5" aria-label="5, the small room"><rect class="room" x="60" y="610" width="480" height="240"/><text x="290" y="744">5</text></a>
+    <g aria-hidden="true" pointer-events="none">
+      <path class="wall" d="M60 130H420M500 130H780V250M780 330V610H660M580 610H540M540 610H380M300 610H60V130M300 130V250M300 330V610M60 610V850H230M310 850H780V690M540 850V770M540 690V610M780 130H1260M780 850H1260"/>
+      <path class="thin" d="M420 130A80 80 0 0 1 500 210V130M780 250A80 80 0 0 0 700 330H780M300 250A80 80 0 0 1 380 330H300M660 610A80 80 0 0 0 580 530V610M300 610A80 80 0 0 1 380 690V610M230 850A80 80 0 0 0 310 770V850M540 770A80 80 0 0 0 460 690H540"/>
+      <path class="thin" d="M560 640H760M560 662H760M560 684H760M560 706H760M560 728H760M560 750H760M660 780V640M652 652L660 640L668 652"/>
+      <g class="thin"><circle cx="980" cy="300" r="46"/><circle cx="980" cy="300" r="4"/><circle cx="1120" cy="660" r="62"/><circle cx="1120" cy="660" r="4"/><rect x="96" y="180" width="60" height="180"/><rect x="96" y="390" width="60" height="180"/><path d="M380 230H700V510H380Z" stroke-dasharray="10 8"/></g>
+    </g>
+  </svg></nav>
+</main>
+<p class="ff-credit">Photographs: NASA and NACA, public domain. Sample words throughout.</p>
+</body>
+</html>

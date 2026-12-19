@@ -33,6 +33,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { HERO_KINDS, compareSignatures, describeSignature, designSignature, matchTemplates, STOCK_SECTIONS } from './design_facts.mjs';
 import { historyFile, loadHistory, otherSignatures, projectId, saveHistory, today } from './history.mjs';
+import { record } from './evidence.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (name) => { const i = argv.indexOf('--' + name); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : null; };
@@ -93,6 +94,7 @@ function finish(sig, extra = {}) {
     const also = warns.length ? ` (${warns.length} warning${warns.length === 1 ? '' : 's'} for the jury: ${warns.map((c) => c.id).join(', ')})` : '';
     console.log(`\nUNIQUENESS: ${status}${status === 'FAIL' ? `: ${fails.map((c) => c.id).join(', ')}` : ''}${also}`);
   }
+  record('uniqueness', { target: input, status, fails: fails.map((c) => c.id) });
   process.exit(status === 'BLOCKED' ? 3 : status === 'FAIL' ? 1 : 0);
 }
 
@@ -174,6 +176,21 @@ if (after.length >= 3 && sig.stockShare >= 0.6) {
     `${stock.length} of the ${after.length} sections after the opening are stock kinds (${[...new Set(stock)].join(', ')})${distinctive ? `: the page opens as ${sig.hero} and then becomes the category's page, so the device is a hero treatment` : ''}`);
 } else if (after.length >= 3) add('reach', 'PASS', `${after.length} sections after the opening; ${Math.round((sig.stockShare || 0) * 100)}% are stock kinds`);
 else add('reach', 'NOT RUN', 'fewer than three sections after the opening were measured');
+
+// 3b. How things move, and the two execution defaults a casual brief lands on (type and palette).
+{
+  const report = Array.isArray(raw) ? raw[0] : raw;
+  const wide = (report.viewports || []).filter((v) => v.design && v.design.type).sort((a, b) => parseInt(b.viewport, 10) - parseInt(a.viewport, 10))[0];
+  const rv = wide && wide.design.motion ? wide.design.motion.reveals : null;
+  const asked = new Map(((wide && wide.design.read && wide.design.read.questions) || []).map((q) => [q.id, q.text]));
+  const loud = ['expressive', 'radical'].includes(register);
+  if (justified.motion) add('motion', 'JUSTIFIED', `motion measured as ${sig.motion}. Justified in the direction: ${justified.motion}`);
+  else if (sig.motion === 'fade-up') add('motion', loud ? 'FAIL' : 'WARN', `${rv ? `${Math.round(rv.fadeShare * 100)}% of the ${rv.revealed} elements that animate in` : 'the elements that animate in'} share one fade-up. ${loud ? `In the ${register} register that is the twin's motion: give the sections their own moments (kit.mjs list), or justify it in the direction.` : 'Name it in the jury\'s twin test.'}`);
+  else if (sig.motion === 'still' && loud) add('motion', 'WARN', `nothing on the page moves as it is scrolled or entered, in the ${register} register. Is stillness the idea?`);
+  else add('motion', rv ? 'PASS' : 'NOT RUN', rv ? `${rv.revealed} entrances measured: ${Object.entries(rv.kinds || {}).slice(0, 4).map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}` : 'no reveal measurement in the report (audit_page.mjs from 0.5.0 measures it)');
+  if (asked.has('common-type')) add('type', justified.type ? 'JUSTIFIED' : 'WARN', justified.type ? `${asked.get('common-type')} Justified: ${justified.type}` : asked.get('common-type'));
+  if (asked.has('default-palette')) add('palette', justified.palette ? 'JUSTIFIED' : 'WARN', justified.palette ? `${asked.get('default-palette')} Justified: ${justified.palette}` : asked.get('default-palette'));
+}
 
 // 4. History and named pages.
 const hfile = historyFile(argv);

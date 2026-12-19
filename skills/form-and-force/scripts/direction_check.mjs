@@ -24,6 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HERO_KINDS, LEAD_MEDIA, SECTION_KINDS, compareSignatures } from './design_facts.mjs';
 import { historyFile, loadHistory, otherSignatures, projectId } from './history.mjs';
+import { record } from './evidence.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DECK = JSON.parse(fs.readFileSync(path.join(HERE, 'deck.json'), 'utf8'));
@@ -286,4 +287,5 @@ else {
   for (const i of issues) console.log(`  ${i.level === 'fail' ? '!' : '?'} ${i.where}: ${i.text}`);
   console.log(`DIRECTION: ${status}. ${next}`);
 }
+record('direction check', { file, scope, pass: !fails.length, fails: fails.length });
 process.exit(fails.length ? 1 : 0);

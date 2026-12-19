@@ -58,6 +58,17 @@
    ]
   },
   {
+   "stage": "size",
+   "ref": "references/site-types.md",
+   "why": "What visitors of this kind of site expect, what must be true, the twin to beat, and how to handle sample content.",
+   "scopes": [
+    "M",
+    "L",
+    "XL",
+    "review"
+   ]
+  },
+  {
    "stage": "read",
    "ref": "references/repository-workflow.md",
    "why": "What must be preserved, how to work inside the project, and what to report about it.",
@@ -335,6 +346,19 @@
       "XL",
       "review"
      ]
+    },
+    {
+     "stage": "build",
+     "ref": "references/kit.md",
+     "sections": "§1-5",
+     "why": "The kit parts that carry the motion, how to load them, and the GSAP and Lenis architecture behind them.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
     }
    ]
   },
@@ -371,6 +395,19 @@
      "ref": "references/accessibility.md",
      "sections": "§11",
      "why": "Experimental and WebGL experiences need a parallel accessible layer.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "build",
+     "ref": "references/kit.md",
+     "sections": "§3, §4, §7",
+     "why": "The kit's WebGL surfaces: purpose, budget, fallback and clean-up.",
      "scopes": [
       "S",
       "M",
@@ -422,6 +459,19 @@
       "XL",
       "review"
      ]
+    },
+    {
+     "stage": "build",
+     "ref": "references/kit.md",
+     "sections": "§3-6",
+     "why": "Pinned, scrubbed and horizontal parts, refresh order, matchMedia and smooth scrolling.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
     }
    ]
   },
@@ -446,6 +496,19 @@
      "ref": "references/motion-craft.md",
      "sections": "§9, §15–16",
      "why": "View Transitions and FLIP, the set-up and clean-up cycle per route, and proving it with the interaction check.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "build",
+     "ref": "references/kit.md",
+     "sections": "§10",
+     "why": "Mounting and destroying the kit on route changes.",
      "scopes": [
       "S",
       "M",
@@ -581,6 +644,18 @@
      "ref": "references/colour-and-imagery.md",
      "sections": "§5–9, §12–14",
      "why": "Choosing the medium, art-directing photographs, and what to do with none; the media plan, sourcing and rights, and presenting images.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "derive",
+     "ref": "references/imagery-sourcing.md",
+     "why": "Finding licensed photographs, generating sample stills, preparing and crediting them.",
      "scopes": [
       "S",
       "M",

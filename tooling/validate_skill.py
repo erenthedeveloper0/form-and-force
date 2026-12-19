@@ -26,6 +26,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 PORTABLE_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
@@ -85,7 +86,8 @@ def local_links(markdown):
     return [l for l in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", markdown) if not re.match(r"[a-z]+:", l)]
 
 
-def validate_skill(root):
+def validate_skill(root, syntax=True):
+    """Structure and metadata; with syntax, also `node --check` on every script."""
     root = os.path.abspath(root)
     rep = Report()
     skill_md = os.path.join(root, "SKILL.md")
@@ -178,14 +180,19 @@ def validate_skill(root):
 
     scripts = os.path.join(root, "scripts")
     js = sorted(f for f in os.listdir(scripts) if f.endswith((".mjs", ".js"))) if os.path.isdir(scripts) else []
-    node = shutil.which("node")
-    if js and not node:
+    node = shutil.which("node") if syntax else None
+    if js and syntax and not node:
         rep.notes.append(f"node not found: JavaScript syntax of {len(js)} script(s) NOT checked")
-    for f in js if node else []:
-        r = subprocess.run([node, "--check", os.path.join(scripts, f)], capture_output=True, text=True)
-        if r.returncode:
-            detail = r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "unknown error"
-            rep.errors.append(f"scripts/{f}: fails node --check: {detail}")
+
+    def node_check(f):
+        return subprocess.run([node, "--check", os.path.join(scripts, f)], capture_output=True, text=True)
+
+    if js and node:
+        with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
+            for f, r in zip(js, pool.map(node_check, js)):
+                if r.returncode:
+                    detail = r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "unknown error"
+                    rep.errors.append(f"scripts/{f}: fails node --check: {detail}")
 
     rep.info = {
         "name": name,

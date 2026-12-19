@@ -66,9 +66,9 @@ def read(root, rel):
 
 def errors(root, check_name=None):
     """ERROR findings as strings, optionally from one named check."""
-    _, _, results = validate_repository.run_checks(root)
-    return [str(f) for name, findings in results if check_name in (None, name)
-            for f in findings if f.level == "ERROR"]
+    _, _, results = validate_repository.run_checks(root, only=check_name)
+    assert results, f"no check is named {check_name!r}"
+    return [str(f) for _, findings in results for f in findings if f.level == "ERROR"]
 
 
 def run(cmd, **kw):

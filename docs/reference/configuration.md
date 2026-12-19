@@ -8,9 +8,13 @@ Form & Force has no configuration file. Its behaviour is set by the request you 
 
 | Variable | Used by | Effect |
 |---|---|---|
-| `FF_PLAYWRIGHT_DIR` | The rendered tools, the brand renderer, the browser tests | A directory where Playwright is installed. Checked after the current project. Lets you keep Playwright out of the project you are working on |
+| `FF_PLAYWRIGHT_DIR` | The rendered tools, the brand renderer, the browser tests | A directory where Playwright is installed. Checked after the current project and before the skill's own cache (`~/.cache/form-and-force/playwright`, which `browser.mjs setup` fills). Lets you keep Playwright out of the project you are working on |
+| `XDG_CACHE_HOME` | `browser.mjs`, `force.mjs` | Moves the skill's cache (the Playwright driver and F.O.R.C.E.'s catalogue index) from `~/.cache` |
+| `FF_ACTIVATE=off` | `activate.mjs` (the prompt hook) | Silences the hook: prompts are no longer classified and the skill is loaded only from its description or by name |
+| `FF_GATE=off` | `gate.mjs` (the stop hook) | Disables the finish gate in every project. `node gate.mjs --done "<the user's words>"` disarms it in one |
+| `FF_EVIDENCE` | Every tool that records evidence | Writes the evidence log to this file, even outside a build. Without it, evidence is written only where `.ff/` exists |
 | `FF_CHROMIUM_PATH` | The rendered tools | A Chromium or Chrome for Testing executable to use instead of Playwright's own. `audit_page.mjs --chromium` does the same for one run |
-| `FF_HISTORY` | `deal.mjs`, `direction_check.mjs`, `uniqueness.mjs` | Where the dealer's history is kept, instead of `~/.form-and-force/history.json`. `--history <file>` does the same for one run |
+| `FF_HISTORY` | `deal.mjs`, `direction_check.mjs`, `uniqueness.mjs`, `start.mjs`, `force.mjs` | Where the dealer's history is kept, instead of `~/.form-and-force/history.json`. `--history <file>` does the same for one run. F.O.R.C.E.'s log of retrieved ids and verdicts (`force-log.json`) is kept beside it |
 | `FF_LESSONS` | `feedback.mjs` | Where the lessons store is kept, instead of `~/.form-and-force/lessons.json`. `--lessons <file>` does the same for one run |
 
 ### For this repository's checks
@@ -26,13 +30,14 @@ Form & Force has no configuration file. Its behaviour is set by the request you 
 |---|---|---|
 | The dealer's history | `~/.form-and-force/history.json` | See below |
 | The lessons store | `~/.form-and-force/lessons.json` | See below |
-| The project's working files | `.ff/` in your project, by convention: `frames/` for sketches, `direction.json` for the committed direction, `interactions.json` for the trigger inventory, `jury.json` for the jury's marks, `feedback.json` for the checkpoints between stages and `lessons.json` for this client's preferences | Add `.ff/` to your ignore file |
-| Sketch boards | `<tmp>/ff-board/<time>/` unless `--out` | `board.jpg`, `board.json` |
-| Page audits | `<tmp>/ff-audit/<slug>-<time>/` unless `--out` | `first.jpg`, `flatplan.jpg`, `sheet.jpg`, `report.json` |
-| Filmstrips | `<tmp>/ff-motion/<slug>-<time>/` unless `--out` | `strip.jpg`, `motion.json` |
-| Interaction checks | `<tmp>/ff-interactions/<slug>-<time>/` unless `--out` | `interactions.json` |
+| The project's working files | `.ff/` in your project: `plan.json` (the frames `start.mjs` dealt, and the chosen one), `sketches/` (one per frame), `kit/` (the kit the sketches load), `direction.json` for the committed direction, `gate.json` (the finish gate's state), `evidence.json` and `evidence/` (what the rendered tools ran and found), `force.json` (references retrieved and their verdicts) and `force-cache/`, `assets/` (image search candidates and contact sheets), `interactions.json` for the trigger inventory, `jury.json` for the jury's marks, `feedback.json` for the checkpoints between stages and `lessons.json` for this client's preferences | Add `.ff/` to your ignore file |
+| The skill's cache | `~/.cache/form-and-force/` (or under `$XDG_CACHE_HOME`): `playwright/` after `browser.mjs setup`, `force/` for F.O.R.C.E.'s catalogue index, keyed by the catalogue's content hash | Safe to delete |
+| Sketch boards | `.ff/evidence/board/<time>/` inside a build, else `<tmp>/ff-board/<time>/`, unless `--out` | `board.jpg`, `board.json` |
+| Page audits | `.ff/evidence/audit/…` inside a build, else `<tmp>/ff-audit/<slug>-<time>/`, unless `--out` | `first.jpg`, `flatplan.jpg`, `sheet.jpg`, `report.json` |
+| Filmstrips | `.ff/evidence/motion/…` inside a build, else `<tmp>/ff-motion/<slug>-<time>/`, unless `--out` | `strip.jpg`, `motion.json` |
+| Interaction checks | `.ff/evidence/interactions/…` inside a build, else `<tmp>/ff-interactions/<slug>-<time>/`, unless `--out` | `interactions.json` |
 
-`<tmp>` is your system's temporary directory. Nothing is sent anywhere: the tools make no network requests of their own, and the rendered tools load only the pages you name.
+`<tmp>` is your system's temporary directory. Nothing about you or your project is sent anywhere. The only network requests are the ones a tool names: `assets.mjs` sends its search words to Openverse and Wikimedia Commons and downloads the images you choose; `browser.mjs setup` runs npm once; and the pages the kit runs in load GSAP and, when asked, Lenis from jsDelivr in the browser. The rendered tools load only the pages you name.
 
 ### The dealer's history
 

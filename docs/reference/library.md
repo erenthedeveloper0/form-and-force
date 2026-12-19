@@ -1,6 +1,6 @@
 # Reference library
 
-The skill's knowledge lives in twenty references and six templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
+The skill's knowledge lives in twenty-three references and six templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
 
 ## How it is organised
 
@@ -57,6 +57,16 @@ The detail behind the floor's gates.
 | [performance-engineering.md](../../skills/form-and-force/references/performance-engineering.md) | Budgets, LCP, INP, CLS, bundles, fonts and images, rendering cost, WebGL, memory, third parties, measuring |
 | [security-and-integrity.md](../../skills/form-and-force/references/security-and-integrity.md) | Secrets, client-side exposure, untrusted HTML, forms, embeds, redirects, dependencies, content integrity, dark patterns, reporting |
 
+### Execution
+
+What turns a decision into a build: the site's playbook, the kit and its retrieval, and honest pictures. The kit itself is code in [`assets/kit/`](../../skills/form-and-force/assets/kit/), described entry by entry in `scripts/catalog.json`.
+
+| Reference | What it is for | Loaded |
+|---|---|---|
+| [site-types.md](../../skills/form-and-force/references/site-types.md) | How a brief becomes a site type; for portfolios, studios, software products, editorial, commerce, brand and campaign, place and service, and experimental sites: what visitors expect, what must be real, the twin to beat; sample content, honestly | At the start of M, L and XL work and reviews |
+| [kit.md](../../skills/form-and-force/references/kit.md) | Where the kit sits on the ladder of means, installing and loading, the parts by job, choosing parts for a frame, GSAP architecture, Lenis, WebGL surfaces, layouts, treatments and experiences, F.O.R.C.E., frameworks and route changes, writing an entry, checking | When motion, scroll, WebGL or transitions are needed, at the sections those need |
+| [imagery-sourcing.md](../../skills/form-and-force/references/imagery-sourcing.md) | The order of preference, searching, the licences that may be used, choosing by looking, preparing images, generated stills, what never to use, credits | When imagery is needed |
+
 ### Templates
 
 The documents the agent fills in, in [`assets/`](../../skills/form-and-force/assets/). See [templates](templates.md).
@@ -67,8 +77,8 @@ From `SKILL.md`'s routing table:
 
 | Task | Read | Skip |
 |---|---|---|
-| Fix or add one interaction or animation | motion-direction §2, §5, §13 · motion-craft · `motion_strip` and `interaction_check` before and after | Direction, composition, colour |
-| A scroll scene, shader, canvas or 3D piece | motion-direction §7 · creative-coding · performance-engineering | The atlas |
+| Fix or add one interaction or animation | motion-direction §2, §5, §13 · motion-craft · kit §1–5 · `motion_strip` and `interaction_check` before and after | Direction, composition, colour |
+| A scroll scene, shader, canvas or 3D piece | motion-direction §7 · creative-coding · kit §3–7 · performance-engineering | The atlas |
 | A dashboard, application screen or admin tool | project-modes §8–9 · direction §11 · typography §4–6 · composition §8 · experience-flow | creative-coding, arrival and narrative motion |
 | A brand, luxury, studio or campaign page | Every stage: composition, typography, colour-and-imagery, motion-direction | creative-coding unless a coded medium is used |
 | An editorial or long-form piece | typography §6 · composition §5–6 · motion-direction §7 | |
@@ -82,7 +92,7 @@ These rules keep the library usable by an agent. Tests and the validator enforce
 
 - **Linked from `SKILL.md`**, directly. A reference nothing links to is never loaded.
 - **Numbered sections**, so other files can point at them (`jury.md §8`). A test resolves every pointer. A reference over 100 lines opens with a `## Contents` list that matches its sections.
-- **Questions and principles, not answers.** No example palettes, typeface pairings or token values: examples become a house style. Illustrations show the form of an answer and say they are not to be reused.
+- **Questions and principles, not answers.** No example palettes, typeface pairings or token values: examples become a house style. Illustrations show the form of an answer and say they are not to be reused. Concrete values are dealt from data (`type.json`, `palette.mjs`, the kit's layouts), per frame and away from recent projects, never printed in a reference as the answer.
 - **Claims match the research.** Guidance traces to a source in the [research ledger](../../research/RESEARCH_LEDGER.md) or is marked as reasoned.
 - **One place for each idea.** A topic lives in one reference; others point to it.
 - **Tools and documents agree.** Every question a tool can raise is explained in `jury.md` or `motion-craft.md`, and every tool named exists.

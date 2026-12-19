@@ -43,7 +43,7 @@ export async function makeSheet(browser, files, outFile, title = '', rowHeight =
 }
 
 // CLI
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+if (process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })()) {
   const argv = process.argv.slice(2);
   const dir = argv.find((a) => !a.startsWith('--'));
   if (argv.includes('--help') || argv.includes('-h')) {

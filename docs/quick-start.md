@@ -4,7 +4,7 @@ This page assumes Form & Force is [installed](installation.md) as a Claude Code 
 
 ## 1. Describe the work
 
-Open Claude Code in your project and describe what you want, in your own words. Claude loads the skill when the request is about designing, building, animating or reviewing web interfaces. To load it explicitly, start with `/form-and-force:form-and-force` (as a personal skill: `/form-and-force`).
+Open Claude Code in your project and describe what you want, in your own words: "Make me a portfolio site." is enough. In the plugin, a hook recognises design work before Claude starts and has it load the skill; other requests are left alone. To load it explicitly, start with `/form-and-force:form-and-force` (as a personal skill: `/form-and-force`).
 
 Say what matters and what must not change. Examples, from small to large:
 
@@ -32,23 +32,26 @@ The skill scales the method to the job. A fix gets a short pass. A full site get
 
 | Stage | What Claude does | What you might be asked |
 |---|---|---|
+| **Start** | Runs `start.mjs` on your words: the kind of site, the register, the scope, and three frames, each with its typefaces, palette, motion, imagery plan and the references that fit it | Nothing: every default is written in the plan, and your words or the repository override it |
 | **Read** | Inventories the repository (stack, tokens, routes, motion code, uncommitted work), runs a baseline scan, and collects facts about the subject | Only for facts it cannot discover: real proof assets, legal constraints, brand rules |
 | **Direct** | Sets a register and says why, writes down "the twin" (the page any competent agent would make), deals a hand of cards and sketches each frame | For large work: which frame on the sketch board to build. Claude recommends one |
 | **Derive and build** | Extracts composition, type, colour and motion from the chosen frame, then builds in your stack | Nothing, usually |
 | **Floor** | Runs your build, typecheck, lint and tests, the static scan and the rendered audit, and checks the ten gates | Nothing |
 | **Jury** | Judges the rendered page from screenshots and filmstrips: a cold read, a test against the twin, nine dimensions out of 100 with evidence, and a verdict computed from them | Nothing; a "rework" or "redirect" verdict sends it back to work |
+| **Gate** | Keeps working until every check has run since the last change and the jury ships the page. If you are happy with the work as it is, say so: the gate records your words and lets the session end | Nothing |
 | **Report** | Hands over the direction, what changed, every command with its actual result, the jury's marks, open findings and anything unverified | Decisions only you can make |
 
-Sketches go in `.ff/frames/` in your project by convention. Add `.ff/` to your ignore file. Rendered evidence (boards, audits, filmstrips) goes to your system's temporary directory unless you ask for another place.
+The plan, the sketches and the evidence go in `.ff/` in your project. Add `.ff/` to your ignore file.
 
 ## 3. Optional: the rendered tools
 
-The sketch board, page audit and motion strip need Playwright with Chromium. Without them Claude compares written frames and runs static checks, and says so in the report. To enable them without adding anything to your project:
+The sketch board, the page audit, the motion strip, the interaction check and the kit check need Playwright and a browser. They use the Chrome, Edge, Chromium or Brave you have, and one command installs the driver into the skill's own cache, without adding anything to your project:
 
 ```bash
-mkdir -p ~/.cache/ffpw && cd ~/.cache/ffpw && npm i playwright && npx playwright install chromium
-export FF_PLAYWRIGHT_DIR=~/.cache/ffpw
+node skills/form-and-force/scripts/browser.mjs setup
 ```
+
+Without a browser Claude compares written frames and runs static checks, and says so in the report.
 
 Details are in [installation](installation.md#optional-rendered-tools).
 

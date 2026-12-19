@@ -39,11 +39,11 @@
 // browser. Playwright is resolved as in audit_page.mjs. Zero dependencies; Node 18+.
 
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { launch, parseViewports, sleep, slug, stamp, toUrl } from './browser.mjs';
+import { launch, parseViewports, sleep, slug, stamp, openTarget, toUrl } from './browser.mjs';
 import { ASSERT, LIFECYCLE, LIFECYCLE_READ, SETTLED, UNREVEALED, revealPass, waitSettled } from './page_probes.mjs';
+import { outDir, record } from './evidence.mjs';
 
 const argv = process.argv.slice(2);
 const die = (msg) => { console.error('interaction_check: ' + msg); process.exit(2); };
@@ -143,9 +143,18 @@ try { viewports = parseViewports(opt('viewports') || (Array.isArray(plan.viewpor
 viewports.sort((a, b) => b.width - a.width);
 const withReduced = !argv.includes('--no-reduced') && plan.reduced !== false;
 const probes = !argv.includes('--no-probes');
-const url = toUrl(target);
+const opened = await openTarget(target);
+const url = opened.shown;
 const origin = /^https?:/i.test(url) ? new URL(url).origin : null;
-const dir = opt('out') || path.join(os.tmpdir(), 'ff-interactions', `${slug(url)}-${stamp()}`);
+// A step's goto: a path on the site's origin; for a page opened from disk, a file beside it or under the folder it is served from.
+const gotoUrl = (arg) => {
+  if (/^[a-z]+:\/\//i.test(arg)) return arg;
+  if (origin) return new URL(arg, origin).href;
+  const abs = path.resolve(arg);
+  if (opened.root && fs.existsSync(abs) && !path.relative(opened.root, abs).startsWith('..')) return new URL('/' + path.relative(opened.root, abs).split(path.sep).join('/'), opened.url).href;
+  return opened.root ? new URL(arg, opened.url).href : toUrl(arg);
+};
+const dir = opt('out') || outDir('interactions', `${slug(url)}-${stamp()}`);
 fs.mkdirSync(dir, { recursive: true });
 
 // ---- driving the page ------------------------------------------------------
@@ -177,7 +186,7 @@ async function act(page, a, vp) {
       for (let k = 1; k <= 8; k++) await page.mouse.move(x + (Number(dx) * k) / 8, y + (Number(dy) * k) / 8);
       return page.mouse.up();
     }
-    case 'goto': return page.goto(/^[a-z]+:\/\//i.test(a.arg) ? a.arg : origin ? new URL(a.arg, origin).href : toUrl(a.arg), { waitUntil: 'load', timeout: 30000 });
+    case 'goto': return page.goto(gotoUrl(a.arg), { waitUntil: 'load', timeout: 30000 });
     case 'back': return page.goBack({ waitUntil: 'load', timeout: 15000 });
     case 'forward': return page.goForward({ waitUntil: 'load', timeout: 15000 });
     case 'reload': return page.reload({ waitUntil: 'load', timeout: 30000 });
@@ -213,7 +222,7 @@ async function newPage(browser, vp, reduced, errors) {
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(String(e.message || e).split('\n')[0].slice(0, 160)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text().slice(0, 160)}`); });
-    await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+    await page.goto(opened.url, { waitUntil: 'load', timeout: 45000 });
     await settle(page);
     return { ctx, page };
   } catch (e) { await ctx.close().catch(() => {}); throw e; }
@@ -447,7 +456,7 @@ try {
     // Each interaction once more with reduced motion, at the widest width it is meant for.
     for (const it of inventory) { const vp = viewports.find((v) => appliesAt(it, v)); if (vp) report.interactions.push(await runInteraction(browser, it, vp, true)); }
   }
-} finally { await browser.close(); }
+} finally { await browser.close(); await opened.close(); }
 // An interaction planned only for widths that were not checked has not passed: it was not run.
 for (const it of inventory) if (!viewports.some((v) => appliesAt(it, v))) {
   report.interactions.push({ id: it.id, viewport: it.viewports.join(', '), motion: 'full', status: 'NOT RUN', failures: [], notes: [`planned for ${it.viewports.join(', ')}, and none of those widths was checked (${viewports.map(label).join(', ')}). Add one to --viewports`] });
@@ -482,4 +491,5 @@ else {
   console.log(`INTERACTIONS: ${report.status} · ${report.summary.passed} of ${report.summary.interactions} passed${report.summary.notRun ? `, ${report.summary.notRun} not run` : ''} · ${report.summary.probeFailures} probe failure(s)`);
   if (!inventory.length) console.log('No inventory was given: only the generic probes ran. Designed interactions need one (interaction_check.mjs template).');
 }
+record('interaction check', { target, pass: !failed, summary: report.summary });
 process.exit(failed ? 1 : 0);

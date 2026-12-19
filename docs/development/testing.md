@@ -43,6 +43,8 @@ Requirements: Python 3.11 or newer. Node 18 or newer is strongly recommended. No
 | `test_site.py` | The Markdown renderer, and a full site build with its link checks |
 | `test_check_external_links.py` | The external link audit, against a fake network |
 | `test_evals_and_release.py` | That paid evaluations stay opt-in; the eval listing; the release gate's ignore probes |
+| `test_execution_engine.py` | The 0.5 execution layer: activation on positive and negative prompts and in hook mode, `start.mjs` (site type and register from the brief, three concrete frames, sketches that run from disk, choosing a frame, the history), the type and palette libraries, the kit's catalogue and `add`, the evidence log, the finish gate (held, released, capped, disarmed, idle, stale evidence), and the detectors for the execution defaults; its rendered cases need Playwright |
+| `test_force.py` | F.O.R.C.E.: the fingerprint (explicit, inferred, unknown, negated), constraint filtering, deterministic ranking and the specified weights, the limits, triangulation and the evidence a role needs, dealt frames, the empty result and the second pass, the caches and their invalidation, the packet, validation against invented metadata, feedback and review that change nothing, the gate's verdict check, the reviewed benchmark (and that it can fail), the copy rules, scripts run through a symlink; its rendered cases (every layout and experience measured as declared, the new kit parts driven by a hand) need Playwright |
 | `test_rendered_tools.py` | The browser checks (section 2); skipped without Playwright |
 
 ### What the method tests check
@@ -85,9 +87,21 @@ mkdir -p ~/.cache/ffpw && cd ~/.cache/ffpw && npm i playwright && npx playwright
 FF_PLAYWRIGHT_DIR=~/.cache/ffpw python3 -m unittest discover -s tests -v
 ```
 
+`browser.mjs setup` installs the same driver into the skill's own cache (`~/.cache/form-and-force/playwright`), which also works as `FF_PLAYWRIGHT_DIR`, and uses an installed Chrome, Edge, Chromium or Brave when there is one.
+
 Without it these tests are reported as **skipped**. CI does not set it, so CI never runs them; a pull request that changes a rendered tool says whether they were run. After a deliberate change to what `design_facts.mjs` measures, refresh the recorded facts with `FF_UPDATE_FACTS=1` in the same command.
 
 Rebuilding the brand's raster files (`node brand/build.mjs`) also needs a browser; see [brand and site](brand-and-site.md).
+
+### The retrieval benchmark
+
+`tests/fixtures/force/bench.json` holds 32 briefs (a generic portfolio, a creative developer, an agency, SaaS, architecture, editorial, a WebGL hero, a GSAP sequence, typography, navigation, transitions, a gallery, constrained and negated briefs, effects asked for by name, and others), each with the catalogue entries a person judged acceptable for each role and what the brief rules out. The sets are deliberately wider than any single pick, and they were reviewed while reading the ranker's output, so they record judgement, not the ranker's scores. `test_force.py` runs it; to see it:
+
+```bash
+node skills/form-and-force/scripts/force.mjs bench --file tests/fixtures/force/bench.json
+```
+
+It reports, per case, the reference chosen for each role and any problem, and overall the cases as reviewed, precision, diversity, packet size and time. After changing `catalog.json`, `force.json` or `sites.json`, run it and `force.mjs validate`; a change that makes a reviewed case fail is a change to justify or revert, not a reason to edit the case.
 
 ## 3. Model evaluations (paid, opt-in)
 
@@ -158,6 +172,10 @@ Record which label is which in a separate note before showing the board, and rec
 **Brand review.** Changes to the brand are reviewed against the storyboard on the [brand board](../../brand/previews/form-and-force-brand-board.jpg) and the [variations sheet](../../brand/previews/form-and-force-variations.jpg), at full size and at the smallest size each asset is used.
 
 None of these is run in CI, and none of their results is ever reported as a test result.
+
+## Typeface audit (on demand)
+
+`python3 tooling/check_type.py` requests every face in `type.json` from Google Fonts or Fontshare, with the axes `start.mjs` links, and reports any that no longer returns a stylesheet. Like the link audit it needs the network and is not part of CI.
 
 ## External link audit (on demand)
 
