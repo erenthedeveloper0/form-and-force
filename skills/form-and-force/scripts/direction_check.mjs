@@ -8,6 +8,10 @@
 // medium the project does not have, a device worn as a costume over every
 // section, or a structure your recent projects used.
 //
+// A frame that grew from a treatment (it names one in "treatment") holds no dealt
+// cards: the idea, its spread and its execution are checked by concept_check.mjs,
+// and here it is held to the rest: facts, position, structure, spend, restraint.
+//
 // Usage:
 //   node direction_check.mjs [.ff/direction.json] [--scope S|M|L|XL] [--json]
 //                            [--history <file> | --no-history]
@@ -116,7 +120,10 @@ const byId = new Map(facts.map((f) => [f.id, f]));
 if (scope !== 'S') {
   if (byId.size !== facts.length) fail('subject', 'two facts share an id');
   const real = facts.filter((f) => f.status === 'fact');
-  if (real.length < need.facts) fail('subject', `${real.length} facts with status "fact"; ${scope} work needs ${need.facts} or more. Read the subject again (references/direction.md §2): weak frames usually mean thin facts.`);
+  // A one-line brief leaves much to assume. Assumptions count, marked as such, as long as half of what the idea stands on is true.
+  const usable = facts.filter((f) => f.status === 'fact' || f.status === 'assumption'), least = Math.ceil(need.facts / 2);
+  if (usable.length < need.facts) fail('subject', `${usable.length} facts and assumptions; ${scope} work needs ${need.facts} or more. Read the subject again (references/direction.md §2): weak frames usually mean thin facts.`);
+  else if (real.length < least) fail('subject', `only ${real.length} of ${usable.length} have status "fact"; at least ${least} must be true and checkable. The trade itself has facts (how the work is done, its units, its rules) even when the brief gives none.`);
   const kinds = new Set(real.map((f) => f.kind).filter((k) => FACT_KINDS.includes(k)));
   if (kinds.size < need.kinds) fail('subject', `facts come from ${kinds.size} kind(s) of source (${[...kinds].join(', ') || 'none'}); ${scope} work needs ${need.kinds}. Untouched: ${FACT_KINDS.filter((k) => !kinds.has(k)).join(', ')}.`);
   for (const f of facts) {
@@ -172,11 +179,13 @@ for (const f of frames) {
   const where = `frame ${f.label || '?'}`;
   const before = issues.filter((i) => i.level === 'fail').length;
   const lens = lensOf(f.lens), st = structOf(f.structure || f.archetype), med = mediumOf(f.medium), nar = narrOf(f.narrative);
-  if (!lens) fail(where, `lens "${f.lens}" is not in the deck`);
-  if (!st) fail(where, `structure "${f.structure || f.archetype}" is not in the deck`);
-  if (!med) fail(where, `medium "${f.medium}" is not in the deck`);
+  const idea = filled(f.treatment);
+  if (idea && !filled(f.move)) fail(where, 'no "move": which question did this idea answer (concepts.json, the seed\'s "from")?');
+  if (!idea && !lens) fail(where, `lens "${f.lens}" is not in the deck`);
+  if (!idea && !st) fail(where, `structure "${f.structure || f.archetype}" is not in the deck`);
+  if (!idea && !med) fail(where, `medium "${f.medium}" is not in the deck`);
   if (f.narrative && !nar) fail(where, `narrative "${f.narrative}" is not in the deck`);
-  if (!f.narrative && (scope === 'L' || scope === 'XL')) fail(where, 'no narrative: how does the page unfold after the first screen? Deal one (deal.mjs hand) or swap it with a reason');
+  if (!idea && !f.narrative && (scope === 'L' || scope === 'XL')) fail(where, 'no narrative: how does the page unfold after the first screen? Deal one (deal.mjs hand) or swap it with a reason');
   if (med) {
     const missing = med.needs.filter((x) => !material.includes(x));
     if (missing.length) fail(where, `the medium "${med.id}" needs ${missing.join(', ')}, which the project does not have (subject.material). A direction that depends on assets nobody has is not a direction.`);
@@ -191,13 +200,16 @@ for (const f of frames) {
   const cited = (Array.isArray(f.facts) ? f.facts : []).map((id) => byId.get(id));
   if (!cited.length) fail(where, 'the device cites no fact. No fact, no answer.');
   else if (cited.some((c) => !c)) fail(where, `cites a fact id that does not exist (${f.facts.filter((id) => !byId.has(id)).join(', ')})`);
-  else if (!cited.some((c) => c.status === 'fact')) fail(where, 'every fact it cites is an assumption or unknown: the device rests on a guess');
+  else if (!cited.some((c) => c.status === 'fact')) {
+    if (idea && cited.some((c) => c.status === 'assumption')) warn(where, 'the idea rests on an assumption: say so to the user, in one line, with what would change if it is wrong');
+    else fail(where, 'every fact it cites is an assumption or unknown: the device rests on a guess');
+  }
   if (!filled(f.firstOrder)) fail(where, 'no first-order answer recorded: write the obvious skin you rejected, then show the frame climbed past it');
   // The four tests of direction.md §7, as far as a plan can show them.
   if (!filled(f.thumbnail)) fail(where, 'thumbnail test: what would make this frame recognisable at 200 px among ten competitors?');
   else if (STYLE_ONLY.test(f.thumbnail)) fail(where, `thumbnail test: "${f.thumbnail}" is a colour or a typeface. That is not a structure.`);
   const ext = Object.entries(f.extends || {}).filter(([k, v]) => ASPECTS.includes(k) && filled(v)).map(([k]) => k);
-  if (ext.length < 4) fail(where, `extension test: the device shapes ${ext.length} of grid, type, colour, image, motion, interaction, navigation and copy (${ext.join(', ') || 'none'}); it needs four, or it is a hero treatment`);
+  if (!idea && ext.length < 4) fail(where, `extension test: the device shapes ${ext.length} of grid, type, colour, image, motion, interaction, navigation and copy (${ext.join(', ') || 'none'}); it needs four, or it is a hero treatment`);
   const forbids = (Array.isArray(f.forbids) ? f.forbids : []).filter(filled);
   if (!forbids.length) fail(where, 'exclusion test: the device forbids nothing');
   if (!filled(f.focal)) fail(where, 'no focal point: what does the eye land on first?');
@@ -228,7 +240,7 @@ for (const f of frames) {
     const c = compareSignatures(f.signature, twin.signature);
     if (c && c.similarity >= 0.7) fail(where, `this frame is the twin with a new skin (similarity ${c.similarity}): it shares ${c.shared.join('; ')}. Change what the page is organised as, not how it is finished.`);
   }
-  report.push({ label: f.label, ok: issues.filter((i) => i.level === 'fail').length === before, lens: f.lens, structure: f.structure || f.archetype, narrative: f.narrative || null, spent });
+  report.push({ label: f.label, ok: issues.filter((i) => i.level === 'fail').length === before, ...(idea ? { treatment: f.treatment, move: f.move } : {}), lens: f.lens, structure: f.structure || f.archetype, narrative: f.narrative || null, spent });
 }
 
 // Frames in one hand must differ: by family (as dealt) and as declared structures.
@@ -239,6 +251,8 @@ const famDup = (get, what) => {
 famDup((f) => lensOf(f.lens)?.family, 'lens');
 famDup((f) => structOf(f.structure || f.archetype)?.family, 'structure');
 famDup((f) => narrOf(f.narrative)?.family, 'narrative');
+const asked = new Map();
+for (const f of frames) if (filled(f.treatment) && filled(f.move)) { if (asked.has(f.move)) fail(`frames ${asked.get(f.move)} and ${f.label}`, `answer the same question (${f.move}): three treatments are three different thoughts`); else asked.set(f.move, f.label); }
 const pairs = [];
 for (let i = 0; i < frames.length; i++) for (let j = i + 1; j < frames.length; j++) {
   const a = frames[i], b = frames[j];
@@ -282,7 +296,7 @@ const out = { status, file, scope, frames: report, pairs, history: { file: hfile
 if (argv.includes('--json')) console.log(JSON.stringify(out, null, 2));
 else {
   console.log(`direction_check: ${file} · scope ${scope} · ${facts.filter((f) => f.status === 'fact').length} facts · ${frames.length} frame(s)`);
-  for (const r of report) console.log(`  ${r.ok ? 'ok  ' : 'FAIL'} frame ${r.label}  ${[r.lens, r.structure, r.narrative].filter(Boolean).join(' · ')}${r.spent ? `  · device spent in ${r.spent} sections` : ''}`);
+  for (const r of report) console.log(`  ${r.ok ? 'ok  ' : 'FAIL'} frame ${r.label}  ${[r.treatment, r.move, r.lens, r.structure, r.narrative].filter(Boolean).join(' · ')}${r.spent ? `  · device spent in ${r.spent} sections` : ''}`);
   for (const p of pairs) console.log(`  ${p.pair}: structural similarity ${p.similarity}`);
   for (const i of issues) console.log(`  ${i.level === 'fail' ? '!' : '?'} ${i.where}: ${i.text}`);
   console.log(`DIRECTION: ${status}. ${next}`);

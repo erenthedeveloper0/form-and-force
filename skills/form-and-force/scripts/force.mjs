@@ -125,15 +125,19 @@ export function similarity(a, b) {
 // ---- 1. the fingerprint ---------------------------------------------------------
 const SITE_ORDER = ['docs', 'dashboard', 'commerce', 'saas', 'editorial', 'studio', 'portfolio', 'place', 'service', 'product', 'campaign', 'brand', 'experimental'];
 const WEBGL_WORDS = /\b(?:webgl|three\.?js|shaders?|glsl|generative|creative\s+(?:coding|developer|technologist)|3d|particles?)\b/i;
-export function siteFor(brief) {
+// What a brief rules out names nothing it wants: "no WebGL" is not an experimental site.
+const ruledIn = (brief) => CONFIG.constraints.filter((c) => c.forbid).reduce((t, c) => t.replace(new RegExp(c.rx, 'gi'), ' '), String(brief || ''));
+export function siteFor(text) {
+  const brief = ruledIn(text);
   const hits = SITE_ORDER.filter((id) => new RegExp(SITES[id].words, 'i').test(brief));
   const primary = hits.find((id) => id !== 'experimental') || hits[0] || null;
-  const negWebgl = CONFIG.constraints.find((c) => c.id === 'no-webgl');
-  const webgl = WEBGL_WORDS.test(brief) && !new RegExp(negWebgl.rx, 'i').test(brief);
+  const webgl = WEBGL_WORDS.test(brief);
   return { site: primary || 'brand', matched: hits, webgl, guessed: !primary };
 }
-export function registerFor(site, brief, webgl) {
+const MODEST = /\b(?:nothing\s+(?:too\s+|very\s+)?(?:fancy|flashy|crazy|loud|showy|wild)|no[-\s]frills|no[-\s]nonsense|not\s+(?:too\s+|very\s+|so\s+)?(?:bold|loud|wild|flashy|fancy|showy)|keep\s+it\s+(?:simple|plain|calm|quiet|basic))\b/gi;
+export function registerFor(site, text, webgl) {
   let i = REGISTERS.indexOf(SITES[site].register);
+  const brief = String(text || '').replace(MODEST, ' plain ');   // "nothing fancy" asks for less, and "not too bold" does not ask for bold
   if (/\b(?:minimal(?:ist)?|calm|quiet|understated|simple|restrained|clean|sober|plain)\b/i.test(brief)) i -= 1;
   if (/\b(?:bold|loud|wild|experimental|immersive|awwwards|award[-\s]?(?:level|winning)|striking|unforgettable|daring|cinematic|maximal|exceptional|stunning|distinctive|standout|memorable|ambitious|agency[-\s]grade)\b/i.test(brief)) i += 1;
   if (webgl) i = Math.max(i, 2);

@@ -1,0 +1,267 @@
+{
+ "version": 1,
+ "fingerprint": {
+  "site": "studio",
+  "register": "expressive",
+  "scope": "L",
+  "audience": "people who buy a few good cups a year, and small restaurants",
+  "language": "en",
+  "constraints": [],
+  "why": {
+   "site": "a studio that makes and sells its own work",
+   "register": "\"Awwwards-grade\" asks for ambition, and \"a small ceramics studio\" asks for a page its makers would recognise: bold once, plain after"
+  }
+ },
+ "frames": [
+  {
+   "treatment": "T1",
+   "type": {
+    "options": [
+     {
+      "display": "Gambetta",
+      "text": "Golos Text",
+      "mono": "Spline Sans Mono",
+      "why": "a low-contrast serif that stays legible when ink and glow are close, beside a plain text face",
+      "use": "display at 400, up to 6rem, tight; text 1.0625rem/1.55; the temperature in mono with tabular figures"
+     },
+     {
+      "display": "Petrona",
+      "text": "Golos Text",
+      "mono": "Spline Sans Mono",
+      "why": "warmer and more hand-cut, close to the stamp on a foot",
+      "use": "display at 500, 5rem; text 1.0625rem/1.55; figures in mono"
+     }
+    ],
+    "pick": 0
+   },
+   "palette": {
+    "from": "subject",
+    "strategy": "colour-field",
+    "hue": 58,
+    "materials": [
+     "the colour of a kiln at 1,222 °C seen through the spyhole",
+     "the iron-dark brick when it is cold"
+    ],
+    "ground": null,
+    "accent": null,
+    "why": "the ground is the heat itself, so colour is the temperature and nothing else",
+    "whyDefault": "the subject is literally this colour: it is what a kiln looks like at that heat"
+   },
+   "motion": {
+    "character": "press-bound",
+    "why": "heat leaves a kiln slowly and evenly, under load, and never bounces",
+    "scores": [
+     {
+      "beats": [
+       "O1",
+       "O2",
+       "O3",
+       "O4"
+      ],
+      "cues": [
+       {
+        "mover": "the hole in the door",
+        "at": 0.5,
+        "for": 1.6,
+        "does": "widens until it is the window"
+       },
+       {
+        "mover": "the line",
+        "at": 2.1,
+        "for": 0.7,
+        "does": "darkens into the glow, whole, not letter by letter"
+       },
+       {
+        "mover": "the figure",
+        "at": 2.7,
+        "for": 1.2,
+        "does": "drops from 1,222 to 1,190"
+       }
+      ]
+     },
+     {
+      "beats": [
+       "SIG"
+      ],
+      "cues": [
+       {
+        "mover": "the glow",
+        "at": 0,
+        "for": 1,
+        "does": "falls through the kiln's colours to black"
+       },
+       {
+        "mover": "the edges of the pots",
+        "at": 0.08,
+        "for": 0.4,
+        "does": "separate from the wall, the jar first"
+       },
+       {
+        "mover": "daylight from the left",
+        "at": 0.72,
+        "for": 0.28,
+        "does": "comes in as the door is opened"
+       }
+      ]
+     }
+    ]
+   },
+   "imagery": [
+    {
+     "what": "a shelf of eleven thrown stoneware forms in a kiln",
+     "source": "scene",
+     "where": "drawn by the page's own shader from eleven profiles",
+     "why": "the same pots must be seen at every temperature, which no photograph can give, and no real pots were supplied",
+     "licence": null,
+     "label": "Sample forms, replace with the studio's own",
+     "sizes": null
+    }
+   ]
+  },
+  {
+   "treatment": "T2",
+   "type": {
+    "options": [
+     {
+      "display": "Archivo",
+      "text": "Hedvig Letters Sans",
+      "mono": "Chivo Mono",
+      "why": "a wide industrial face that can be cut by the window and still be read, like a marking on a crate",
+      "use": "display at width 112, weight 800, shrinking to 100; text at a steady 1.0625rem"
+     },
+     {
+      "display": "Big Shoulders Display",
+      "text": "Public Sans",
+      "mono": "Red Hat Mono",
+      "why": "tall and narrow, so cropping hurts it less",
+      "use": "display 12rem, weight 700; text 1.0625rem/1.5"
+     }
+    ],
+    "pick": 0
+   },
+   "palette": {
+    "from": "subject",
+    "strategy": "ink-on-stone",
+    "hue": 205,
+    "materials": [
+     "wet grey stoneware clay before the fire"
+    ],
+    "ground": null,
+    "accent": null,
+    "why": "nothing has been fired yet, so the page is the grey of the raw clay"
+   },
+   "motion": {
+    "character": "wring-bound",
+    "why": "clay draws in on itself slowly, under its own tension",
+    "scores": [
+     {
+      "beats": [
+       "O1",
+       "O2",
+       "O3"
+      ],
+      "cues": [
+       {
+        "mover": "the outline",
+        "at": 0,
+        "for": 0.6,
+        "does": "stands, too large"
+       },
+       {
+        "mover": "the headline",
+        "at": 0.4,
+        "for": 0.8,
+        "does": "arrives cut by the edge"
+       },
+       {
+        "mover": "the ruler",
+        "at": 1.2,
+        "for": 0.9,
+        "does": "runs down and stops at 112"
+       }
+      ]
+     }
+    ]
+   },
+   "imagery": [
+    {
+     "what": "the profile of one cup with its measures",
+     "source": "drawn",
+     "where": "SVG, from the cup's own dimensions",
+     "why": "size is the argument, and a drawing can be exact about it",
+     "licence": null,
+     "label": null,
+     "sizes": null
+    }
+   ]
+  },
+  {
+   "treatment": "T3",
+   "type": {
+    "options": [
+     {
+      "display": "Literata",
+      "text": "Literata",
+      "mono": null,
+      "why": "a text face made for long reading, which has to stay readable in a narrow neck and a wide belly",
+      "use": "one size for all pots, 1rem, justified by the line, hyphenated by hand"
+     },
+     {
+      "display": "Recursive",
+      "text": "Recursive",
+      "mono": "Martian Mono",
+      "why": "a fixed pitch makes one letter one unit of volume, honestly",
+      "use": "mono axis at 1, 0.9rem, line height 1.1"
+     }
+    ],
+    "pick": 1
+   },
+   "palette": {
+    "from": "subject",
+    "strategy": "deep-ground",
+    "hue": 265,
+    "materials": [
+     "a cobalt glaze where it pools in the bottom of a bowl"
+    ],
+    "ground": null,
+    "accent": null,
+    "why": "the words are poured into the pots like glaze, so they sit light on the deep blue of it",
+    "whyDefault": "cobalt is the oldest glaze colour there is, and this blue is where it pools"
+   },
+   "motion": {
+    "character": "float-bound",
+    "why": "walls rise slowly and evenly between two hands",
+    "scores": [
+     {
+      "beats": [
+       "O1",
+       "O2",
+       "O3"
+      ],
+      "cues": [
+       {
+        "mover": "the foot line",
+        "at": 0,
+        "for": 0.5,
+        "does": "appears"
+       },
+       {
+        "mover": "the wall, line by line",
+        "at": 0.4,
+        "for": 1.8,
+        "does": "rises and widens"
+       },
+       {
+        "mover": "the number",
+        "at": 2.2,
+        "for": 0.5,
+        "does": "is set under it"
+       }
+      ]
+     }
+    ]
+   },
+   "imagery": []
+  }
+ ]
+}

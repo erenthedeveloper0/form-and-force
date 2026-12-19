@@ -15,7 +15,8 @@
 //
 // Usage:
 //   node deal.mjs hand --register quiet|composed|expressive|radical
-//                      [--frames 3] [--has photo,ui,data,object,video] [--seed <text>] [--json]
+//                      [--frames 3] [--has photo,ui,data,object,video] [--without generative] [--seed <text>]
+//                      [--no-record] [--json]
 //   node deal.mjs swap --frame <n> --part lens|structure|medium|narrative --reason "<why it cannot apply>"
 //   node deal.mjs record --device "<the formal idea in one line>" [--frame <n>] [--direction .ff/direction.json]
 //                      [--type "Family A, Family B"] [--palette "<words or hex>"] [--motion "<character>"]
@@ -33,7 +34,10 @@
 // History: ~/.form-and-force/history.json (override with --history <file> or
 // FF_HISTORY; disable with --no-history). It stores ids, typeface names, the
 // one-line device you record and the declared structure, keyed by a hash of the
-// project path (history.mjs). Nothing is sent anywhere. Zero dependencies; Node 18+.
+// project path (history.mjs). Nothing is sent anywhere. A dealt hand is a draft: it
+// is kept so it can be swapped and recorded, and later draws stay away only from
+// hands that were chosen (record, or start.mjs choose). --no-record keeps nothing.
+// Zero dependencies; Node 18+.
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -105,8 +109,8 @@ function parseHas() {
 
 // Lead media for n frames: material the project really has alternates with media
 // made in code, so a hand explores both and never leans on assets that don't exist.
-function dealMedia(reg, has, n, rand) {
-  const usable = DECK.media.filter((m) => m.minRegister <= reg.level && m.needs.every((x) => has.includes(x)));
+function dealMedia(reg, has, n, rand, without = []) {
+  const usable = DECK.media.filter((m) => m.minRegister <= reg.level && m.needs.every((x) => has.includes(x)) && !without.includes(m.id));
   const owned = shuffle(usable.filter((m) => m.needs.length), rand);
   const made = shuffle(usable.filter((m) => !m.needs.length), rand);
   const out = [];
@@ -118,13 +122,13 @@ function dealMedia(reg, has, n, rand) {
 }
 
 function stale(history) {
-  const recent = history.hands.slice(-AVOID_HANDS);
-  const frames = recent.flatMap((h) => h.frames);
+  const kept = history.hands.filter((h) => !h.draft);   // a hand nobody chose steers nothing
+  const frames = kept.slice(-AVOID_HANDS).flatMap((h) => h.frames);
   return {
     lenses: new Set(frames.map((f) => f.lens)),
     archetypes: new Set(frames.map((f) => f.archetype)),
     narratives: new Set(frames.map((f) => f.narrative).filter(Boolean)),
-    variants: new Set(history.hands.slice(-8).flatMap((h) => h.frames.map((f) => f.variant)).filter(Boolean)),
+    variants: new Set(kept.slice(-8).flatMap((h) => h.frames.map((f) => f.variant)).filter(Boolean)),
   };
 }
 
@@ -136,6 +140,9 @@ function dealHand() {
   const n = Number(opt('frames', 3));
   if (!Number.isInteger(n) || n < 1 || n > 4) die('--frames takes 1 to 4');
   const has = parseHas();
+  const without = (opt('without') || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const unknown = without.filter((x) => !DECK.media.some((m) => m.id === x));
+  if (unknown.length) die(`--without takes lead media (${DECK.media.map((m) => m.id).join(', ')}), not ${unknown.join(', ')}`);
   const seed = opt('seed') || crypto.randomBytes(8).toString('hex');
   const rand = rng(seed);
   const history = loadHistory();
@@ -144,7 +151,7 @@ function dealHand() {
   const lenses = drawDistinct(DECK.lenses, n, old.lenses, rand);
   const allowed = DECK.archetypes.filter((a) => a.registers.includes(reg.level));
   const archetypes = drawDistinct(allowed, n, old.archetypes, rand);
-  const media = dealMedia(reg, has, n, rand);
+  const media = dealMedia(reg, has, n, rand, without);
   const frames = lenses.map((lens, i) => ({
     lens: lens.id,
     variant: pickVariant(lens, old.variants, rand),
@@ -154,9 +161,13 @@ function dealHand() {
   // Drawn last, from the same stream, so the cards above are what they were for a seed dealt before narratives existed.
   const narratives = drawDistinct((DECK.narratives || []).filter((x) => x.registers.includes(reg.level)), n, old.narratives, rand);
   frames.forEach((f, i) => { if (narratives.length) f.narrative = narratives[i % narratives.length].id; });
-  const hand = { at: today(), project, register: reg.id, has, seed, frames };
-  history.hands.push(hand);
-  const note = saveHistory(history);
+  const hand = { at: today(), project, register: reg.id, has, ...(without.length ? { without } : {}), seed, frames, draft: true };
+  let note = null;
+  if (!flag('no-record')) {
+    // One draft per project: dealing again replaces the hand that was not chosen.
+    history.hands = [...history.hands.filter((h) => !(h.draft && h.project === project)), hand];
+    note = saveHistory(history);
+  }
   return { hand, note, taken: takenList(history) };
 }
 
@@ -206,7 +217,7 @@ function swap() {
     const pool = allowed.filter((x) => !taken.has(x.family));
     frame.narrative = shuffle(pool.length ? pool : allowed.filter((x) => x.id !== was), rand)[0].id;
   } else {
-    const pool = DECK.media.filter((m) => m.minRegister <= reg.level && m.needs.every((x) => (hand.has || []).includes(x)) && m.id !== was);
+    const pool = DECK.media.filter((m) => m.minRegister <= reg.level && m.needs.every((x) => (hand.has || []).includes(x)) && !(hand.without || []).includes(m.id) && m.id !== was);
     if (!pool.length) die('no other medium is available for this register and --has list');
     const unused = pool.filter((m) => !others.some((f) => f.medium === m.id));
     frame.medium = shuffle(unused.length ? unused : pool, rand)[0].id;
@@ -246,6 +257,7 @@ function record() {
     for (const k of Object.keys(declared)) if (declared[k]) entry[k] = declared[k];
     if (differs.length) directionNote = `frame ${chosen.label} of the direction file differs from dealt frame ${n} in ${differs.map((k) => (k === 'archetype' ? 'structure' : k)).join(', ')}; the direction file's cards were recorded`;
   }
+  if (hand) delete hand.draft;   // recorded: this hand was used, so the next ones stay away from it
   history.committed.push(entry);
   const note = [directionNote, saveHistory(history)].filter(Boolean).join('; ') || null;
   return { entry, note };
@@ -334,7 +346,7 @@ if (cmd === 'hand' || cmd === 'swap') {
   if (asJson) {
     const reg = registerOf(result.hand.register);
     console.log(JSON.stringify({
-      register: reg, seed: result.hand.seed, historyFile, note: result.note, taken: result.taken, swaps: result.hand.swaps || [],
+      register: reg, seed: result.hand.seed, raw: result.hand, historyFile, note: result.note, taken: result.taken, swaps: result.hand.swaps || [],
       frames: result.hand.frames.map((f) => ({ lens: { ...lensOf(f.lens), ask: ask(lensOf(f.lens), f.variant), variant: f.variant, variants: undefined }, archetype: archetypeOf(f.archetype), medium: mediumOf(f.medium), narrative: f.narrative ? narrativeOf(f.narrative) : null })),
     }, null, 2));
   } else printHand(result);

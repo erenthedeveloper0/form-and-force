@@ -52,6 +52,16 @@ export function saveHistory(file, h) {
   } catch (e) { return `history not saved (${e.code || e.message})`; }
 }
 
+// A choice is what is remembered: the frame a project committed to, and the hand it was chosen from if one was
+// dealt. Starting a job, or dealing again, leaves no trace. Returns null, or why it was not saved.
+export function commitChoice(file, entry, hand = null) {
+  if (!file) return null;
+  const h = loadHistory(file);
+  if (hand) h.hands.push(hand);
+  h.committed = [...h.committed.filter((c) => !(c.project === entry.project && !c.rendered)), entry];   // choosing again replaces the first choice, unless that one was built
+  return saveHistory(file, h);
+}
+
 // Structural signatures recorded for other projects: what to compare a new direction or build against.
 export function otherSignatures(history, project) {
   const out = [];

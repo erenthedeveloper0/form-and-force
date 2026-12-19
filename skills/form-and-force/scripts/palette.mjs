@@ -102,6 +102,8 @@ export const DEFAULT_BANDS = [
 // A pale ground with visible colour in it at these hues is cream, the ground those portfolios stand on.
 export const CREAM = { from: 55, to: 105 };
 const inDefault = (h, C = 0.1) => DEFAULT_BANDS.find((b) => h >= b.from && h <= b.to && C >= b.minC && C <= b.maxC);
+export const defaultBand = (h, C) => inDefault(h, C) || null;
+export const isCream = ({ L, C, h }) => L >= 0.88 && C >= 0.015 && h >= CREAM.from && h <= CREAM.to;
 // Turn a colour out of a default band, keeping its lightness and chroma.
 const clear = (c) => { const b = inDefault(Math.round(c.h), c.C); return b ? fit(c.L, c.C, (b.to + 14) % 360) : c; };
 
@@ -162,18 +164,26 @@ export function drawHue(rand, avoid = [], spread = 40, pale = false) {
   return Math.floor(rand() * 360);
 }
 
-export function makePalette({ strategy = 'paper-and-signal', hue, seed = 'palette', avoid = [] } = {}) {
+// ground, accent and ink given as hex are kept as they are: they are the subject's or the brand's. Everything
+// around them is derived, and what has to be read on them is moved until it can be. `keep` leaves a hue that
+// was chosen on purpose inside a default band.
+export function makePalette({ strategy = 'paper-and-signal', hue, seed = 'palette', avoid = [], ground: givenGround = null, accent: givenAccent = null, ink: givenInk = null, keep = false } = {}) {
   const st = STRATEGIES[strategy];
   if (!st) throw new Error(`unknown strategy ${strategy}`);
   const rand = rng(`${seed}:${strategy}`);
-  const h = Number.isFinite(hue) ? hue : drawHue(rand, avoid, 40, st.ground.L[0] >= 0.9 && st.ground.C[1] >= 0.02);
-  const shift = (part) => (part.shift ? within(part.shift, rand) : 0);
+  const own = (hx, what) => { if (!hx) return null; const c = hexToOklch(hx); if (!c) throw new Error(`${what} "${hx}" is not a hex colour`); return c; };
+  const myGround = own(givenGround, 'ground'), myAccent = own(givenAccent, 'accent'), myInk = own(givenInk, 'ink');
+  const turn = keep ? (c) => c : clear;
+  const led = [myGround, myAccent].filter((c) => c && c.C > 0.03).map((c) => Math.round(c.h))[0];
+  const h = Number.isFinite(hue) ? hue : led !== undefined ? led : drawHue(rand, avoid, 40, st.ground.L[0] >= 0.9 && st.ground.C[1] >= 0.02);
+  const shift = (part) => (part.shift && !Number.isFinite(hue) ? within(part.shift, rand) : part.shift && Math.min(...part.shift) >= 90 ? within(part.shift, rand) : 0);
   const at = (part, dh = 0) => fit(within(part.L, rand), within(part.C, rand), (h + dh + 360) % 360);
-  const ground = clear(at(st.ground));
-  const g = hex(ground);
+  const ground = myGround || turn(at(st.ground));
+  const g = myGround ? givenGround.toLowerCase() : hex(ground);
   // Any role with colour in it (a duotone ink, the accent) is turned out of a default band.
-  const ink = ensure(clear(at(st.ink, shift(st.ink))), g, 7);
-  let accent = clear(at(st.accent, shift(st.accent)));
+  const drawn = at(st.ink, shift(st.ink));
+  const ink = myInk && contrast(givenInk, g) >= 4.5 ? myInk : ensure(myInk || turn(drawn), g, 7);
+  let accent = myAccent || turn(at(st.accent, shift(st.accent)));
   const inkHex = hex(ink);
   // Text on the accent (a button's label) is text: 4.5:1. Whichever of ink and ground reads
   // better on it; failing that, a tint or shade of the accent's own hue; failing that (a
@@ -187,12 +197,12 @@ export function makePalette({ strategy = 'paper-and-signal', hue, seed = 'palett
     return contrast(dark, ah) >= contrast(light, ah) ? dark : light;
   };
   let onAccent = label(accent);
-  for (let i = 0; i < 30 && contrast(onAccent, hex(accent)) < 4.5; i++) {
+  for (let i = 0; !myAccent && i < 30 && contrast(onAccent, hex(accent)) < 4.5; i++) {
     const L = accent.L + (hexToOklch(onAccent).L > accent.L ? -0.01 : 0.01);
     accent = fit(L, accent.C, accent.h);
     onAccent = label(accent);
   }
-  const accentHex = hex(accent);
+  const accentHex = myAccent ? givenAccent.toLowerCase() : hex(accent);
   // The accent as text on the ground (links, numbers): the same hue moved until it passes.
   const accentText = hex(ensure(accent, g, 4.5));
   const muted = hex(ensure(fit(ground.L + (ink.L - ground.L) * 0.62, (ground.C + ink.C) / 2, ink.h), g, 4.5));

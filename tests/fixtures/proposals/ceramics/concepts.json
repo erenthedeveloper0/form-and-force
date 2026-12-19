@@ -1,0 +1,797 @@
+{
+ "version": 1,
+ "round": 1,
+ "seeds": [
+  {
+   "id": "S1",
+   "from": "the-way-in",
+   "hero": "world",
+   "entrance": true,
+   "uses3d": true,
+   "idea": "You arrive at the spyhole of a kiln at full heat and can see nothing, because everything in it glows alike; as it cools, the pots appear.",
+   "tests": {
+    "swap": {
+     "rival": "a shop that resells tableware",
+     "survives": true,
+     "why": "a shop has no kiln to wait for, so the opening would be a lie"
+    },
+    "twin": {
+     "survives": true,
+     "why": "the twin shows the pot first; here the pot is what you wait for"
+    },
+    "agents": {
+     "survives": true,
+     "why": "agents reach for a wheel or a glaze; the invisible pot is a fact only the fire gives"
+    }
+   },
+   "cliche": null,
+   "verdict": "keep",
+   "pushed": null
+  },
+  {
+   "id": "S2",
+   "from": "raw-to-finished",
+   "hero": "product",
+   "entrance": false,
+   "uses3d": false,
+   "idea": "The whole page is thrown twelve per cent too large for the window and shrinks to its true size as it is read, the way every pot does.",
+   "tests": {
+    "swap": {
+     "rival": "a furniture workshop",
+     "survives": true,
+     "why": "wood does not shrink by a known amount in the making, clay does"
+    },
+    "twin": {
+     "survives": true,
+     "why": "the twin scrolls; this one changes size under the reader"
+    },
+    "agents": {
+     "survives": true,
+     "why": "shrinkage is known by every potter and by almost no one else"
+    }
+   },
+   "cliche": null,
+   "verdict": "keep",
+   "pushed": null
+  },
+  {
+   "id": "S3",
+   "from": "done-to-this-page",
+   "hero": "type",
+   "entrance": false,
+   "uses3d": false,
+   "idea": "The glaze is poured over the page and everything below the line it reaches changes colour and gloss, text included.",
+   "tests": {
+    "swap": {
+     "rival": "a paint company",
+     "survives": false,
+     "why": "a paint company could pour the same colour over the same page"
+    },
+    "twin": {
+     "survives": true,
+     "why": "it is a colour transition on a normal page"
+    },
+    "agents": {
+     "survives": false,
+     "why": "pouring is the first thing anyone thinks of for glaze"
+    }
+   },
+   "cliche": null,
+   "verdict": "kill",
+   "pushed": null
+  },
+  {
+   "id": "S4",
+   "from": "the-mark-works",
+   "hero": "brand",
+   "entrance": false,
+   "uses3d": false,
+   "idea": "The studio's mark, a plain disc, is a hole: it lies over every part of the page that is not finished yet and shows it glowing inside.",
+   "tests": {
+    "swap": {
+     "rival": "a ceramics studio with a leaf for a logo",
+     "survives": true,
+     "why": "the mark is the hole in the kiln door, and a leaf cannot be looked through"
+    },
+    "twin": {
+     "survives": true,
+     "why": "the twin puts a logo in the corner; this one is the instrument you look with"
+    },
+    "agents": {
+     "survives": true,
+     "why": "it depends on the name and on what the hole is for"
+    }
+   },
+   "cliche": null,
+   "verdict": "push",
+   "pushed": "The disc is the only opening on the first screen and grows into the whole page when the kiln is opened; it joins S1."
+  },
+  {
+   "id": "S5",
+   "from": "name-at-its-word",
+   "hero": "brand",
+   "entrance": true,
+   "uses3d": false,
+   "idea": "The first screen is a closed brick door in the dark with one lit hole the width of an eye, and you have to come close to look.",
+   "tests": {
+    "swap": {
+     "rival": "any studio called something else",
+     "survives": true,
+     "why": "the door means nothing without the name"
+    },
+    "twin": {
+     "survives": true,
+     "why": "there is no headline over a picture: the picture is closed"
+    },
+    "agents": {
+     "survives": true,
+     "why": "agents would show an open kiln; a shut one is the true state"
+    }
+   },
+   "cliche": null,
+   "verdict": "keep",
+   "pushed": null
+  },
+  {
+   "id": "S6",
+   "from": "borrowed-method",
+   "hero": "product",
+   "entrance": false,
+   "uses3d": false,
+   "idea": "Each pot is catalogued like a find in a museum store: one number, one measured drawing, one sentence about the hand that used it.",
+   "tests": {
+    "swap": {
+     "rival": "an antiques dealer",
+     "survives": false,
+     "why": "a dealer catalogues the same way, and better"
+    },
+    "twin": {
+     "survives": false,
+     "why": "it is a product grid with longer captions"
+    },
+    "agents": {
+     "survives": true,
+     "why": "museum labels are a habit of generated design pages"
+    }
+   },
+   "cliche": null,
+   "verdict": "kill",
+   "pushed": null
+  },
+  {
+   "id": "S7",
+   "from": "ten-times-closer",
+   "hero": "image",
+   "entrance": false,
+   "uses3d": false,
+   "idea": "The page never leaves the foot of one pot: the bare ring where the glaze stops, seen so close that it becomes a coastline.",
+   "tests": {
+    "swap": {
+     "rival": "a tableware brand",
+     "survives": true,
+     "why": "factory ware has no bare ring with a thumb mark in it"
+    },
+    "twin": {
+     "survives": true,
+     "why": "the twin shows the whole pot from the front"
+    },
+    "agents": {
+     "survives": true,
+     "why": "the foot is where a potter looks first and a buyer never does"
+    }
+   },
+   "cliche": null,
+   "verdict": "keep",
+   "pushed": null
+  },
+  {
+   "id": "S8",
+   "from": "content-only",
+   "hero": "type",
+   "entrance": false,
+   "uses3d": false,
+   "idea": "Every pot on the page is made of its own description: the lines are set to the pot's profile, and it holds one letter for each millilitre.",
+   "tests": {
+    "swap": {
+     "rival": "a glass maker",
+     "survives": true,
+     "why": "the profile and the volume are measured from this studio's own pots"
+    },
+    "twin": {
+     "survives": true,
+     "why": "no photograph, no grid: the words are the pots"
+    },
+    "agents": {
+     "survives": true,
+     "why": "it needs two facts at once, the profile and the volume, to occur to anyone"
+    }
+   },
+   "cliche": null,
+   "verdict": "keep",
+   "pushed": null
+  },
+  {
+   "id": "S9",
+   "from": "one-changed-law",
+   "hero": "world",
+   "entrance": false,
+   "uses3d": false,
+   "idea": "A room where heat is the only light: things are bright when they are hot and vanish when they are cold, the visitor's hand included.",
+   "tests": {
+    "swap": {
+     "rival": "a glassblower",
+     "survives": false,
+     "why": "a glassblower could use it word for word"
+    },
+    "twin": {
+     "survives": true,
+     "why": "it is far from the twin, but it is a mood"
+    },
+    "agents": {
+     "survives": true,
+     "why": "thermal vision is a known effect"
+    }
+   },
+   "cliche": null,
+   "verdict": "kill",
+   "pushed": null
+  },
+  {
+   "id": "S10",
+   "from": "the-many",
+   "hero": "product",
+   "entrance": false,
+   "uses3d": false,
+   "idea": "All forty pieces of one firing stand on the shelf at true relative size, and the ones that cracked are still there, marked.",
+   "tests": {
+    "swap": {
+     "rival": "a shop that sells only perfect pieces",
+     "survives": true,
+     "why": "no shop would show its losses"
+    },
+    "twin": {
+     "survives": true,
+     "why": "the twin shows three chosen pieces"
+    },
+    "agents": {
+     "survives": true,
+     "why": "admitting the losses is the part nobody offers"
+    }
+   },
+   "cliche": null,
+   "verdict": "keep",
+   "pushed": null
+  },
+  {
+   "id": "S11",
+   "from": "what-it-leaves",
+   "hero": "image",
+   "entrance": false,
+   "uses3d": false,
+   "idea": "The ring a wet pot leaves on the wheel becomes the ring a cup leaves on a kitchen table, ten years later.",
+   "tests": {
+    "swap": {
+     "rival": "a coffee company",
+     "survives": true,
+     "why": "the first ring exists only where pots are thrown"
+    },
+    "twin": {
+     "survives": true,
+     "why": "the twin has no time in it"
+    },
+    "agents": {
+     "survives": true,
+     "why": "a ring is a common cut, though not between these two"
+    }
+   },
+   "cliche": null,
+   "verdict": "keep",
+   "pushed": null
+  },
+  {
+   "id": "S12",
+   "from": "the-visitors-hand",
+   "hero": "product",
+   "entrance": false,
+   "uses3d": true,
+   "idea": "The visitor presses a thumb into a turning lump of clay and throws the first pot of the day.",
+   "tests": {
+    "swap": {
+     "rival": "a pottery class",
+     "survives": false,
+     "why": "every class and clay app has this toy"
+    },
+    "twin": {
+     "survives": false,
+     "why": "it is a game placed above the twin"
+    },
+    "agents": {
+     "survives": false,
+     "why": "it is the first interactive idea for clay anyone has"
+    }
+   },
+   "cliche": null,
+   "verdict": "kill",
+   "pushed": null
+  }
+ ],
+ "treatments": [
+  {
+   "id": "T1",
+   "seed": "S1",
+   "title": "Nothing to see yet",
+   "fact": "F2",
+   "idea": "The site opens inside a kiln at full heat, where the pots are invisible because everything glows the same colour, and scrolling cools it until they can be seen.",
+   "rule": "the page has the colour a kiln has at the temperature printed on it, and the hotter it is, the less of the pots you can see",
+   "position": "The best moment of our work is one where there is nothing to look at.",
+   "hero": {
+    "kind": "world",
+    "why": "the inside of the kiln is the one place only this studio can show, and the pots arrive from it"
+   },
+   "opening": [
+    {
+     "at": "0.0-0.8 s",
+     "beat": "A dark door. One hole in it, the size of an eye, burning orange."
+    },
+    {
+     "at": "0.8-2.4 s",
+     "beat": "The eye moves to the hole: the glow widens until it is the whole window. There are no shapes in it."
+    },
+    {
+     "at": "2.4-3.4 s",
+     "beat": "The line \"There are eleven pots in front of you.\" is set in the glow, with 1,222 °C under it."
+    },
+    {
+     "at": "3.4 s",
+     "beat": "The first faint edge of a jar shows as the figure drops to 1,190: the page has begun to cool."
+    }
+   ],
+   "signature": {
+    "moment": "As the visitor scrolls, the temperature falls from 1,222 to 20 and the same empty glow turns out to be a shelf of eleven pots, edge by edge, then colour, then glaze.",
+    "trigger": "scroll",
+    "mobile": "The shelf is cropped to four pots, one above the other, and the thumb cools them; the figure stays at the top edge.",
+    "reduced": "Four stills stand one under another, at 1,222, 900, 600 and 20 degrees, each with its line.",
+    "keyboard": "Arrow and page keys scroll as ever, and a \"Cool it\" button steps to the four temperatures."
+   },
+   "journey": [
+    {
+     "section": "quote",
+     "carries": "At 600 degrees the page is dark red and says what waiting is for: a day and a half with the door shut.",
+     "strength": "trace"
+    },
+    {
+     "section": "index",
+     "carries": "Cold daylight. The same eleven pots stand in the same places and can now be read: name, height, what each holds.",
+     "strength": "full"
+    },
+    {
+     "section": "media",
+     "carries": "The whole firing as one curve of temperature against hours, with the eleven pots' places marked on it.",
+     "strength": "trace"
+    },
+    {
+     "section": "form",
+     "carries": "Plain page, plain form: ask for a piece from the next firing. Nothing glows.",
+     "strength": "quiet"
+    }
+   ],
+   "copy": [
+    {
+     "line": "There are eleven pots in front of you.",
+     "sample": false
+    },
+    {
+     "line": "Come back when it is cold.",
+     "sample": false
+    },
+    {
+     "line": "Next firing: date to be set by the studio",
+     "sample": true
+    }
+   ],
+   "opens": {
+    "hero": "full-bleed-media",
+    "lead": "canvas",
+    "alignment": "single-axis"
+   },
+   "reads": [
+    "There are eleven pots in front of you.",
+    "1,222 °C",
+    "The first edge of the jar"
+   ],
+   "thumbnail": "a window filled edge to edge with one even glow, a short line of text and a temperature, and nothing else",
+   "firstOrder": "a warm photograph of a bowl on linen with the studio name over it",
+   "forbids": [
+    "a photograph of a finished pot above the fold",
+    "orange used as decoration once the kiln is cold"
+   ],
+   "keeps": [
+    "the list of pots with sizes",
+    "the order form",
+    "the navigation in its usual place once the page is cold"
+   ],
+   "execution": [
+    {
+     "beats": [
+      "O1",
+      "O2"
+     ],
+     "with": "bespoke",
+     "parts": [],
+     "job": "the dark door whose hole widens into the glow, the same disc from first paint to full window",
+     "tech": [
+      "css",
+      "js"
+     ],
+     "moves": true,
+     "contract": {
+      "reduced": "the page opens already inside the glow",
+      "tiers": "one clip-path, the same on every tier",
+      "pause": "runs once, then removes itself",
+      "cleanup": "the door is taken out of the document",
+      "keyboard": "any key finishes it"
+     }
+    },
+    {
+     "beats": [
+      "O3",
+      "O4",
+      "SIG",
+      "J2"
+     ],
+     "with": "bespoke",
+     "parts": [],
+     "job": "the shelf of eleven turned forms in one shader, lit by its own heat and then by daylight, driven by temperature",
+     "tech": [
+      "webgl",
+      "js"
+     ],
+     "moves": true,
+     "contract": {
+      "reduced": "four stills at fixed temperatures",
+      "tiers": "pixel ratio and step count fall with the tier; tier 0 gets the stills",
+      "pause": "draws only when the temperature changes and the shelf is on screen",
+      "cleanup": "loses its context, buffers and listeners on destroy",
+      "keyboard": "the \"Cool it\" button and the arrow keys"
+     }
+    },
+    {
+     "beats": [
+      "J1"
+     ],
+     "with": "kit",
+     "parts": [
+      "scrub-type"
+     ],
+     "job": "the sentence about waiting is read at the pace the kiln cools"
+    },
+    {
+     "beats": [
+      "J3"
+     ],
+     "with": "kit",
+     "parts": [
+      "draw-line"
+     ],
+     "job": "the cooling curve draws itself as far as the visitor has read"
+    },
+    {
+     "beats": [
+      "J4"
+     ],
+     "with": "bespoke",
+     "parts": [],
+     "job": "a plain form, because the visitor is here to ask for something",
+     "tech": [
+      "css"
+     ],
+     "moves": false
+    }
+   ],
+   "cost": {
+    "kb": 24,
+    "tier": 1,
+    "fallback": "four stills of the shelf, drawn by the same shader and saved as pictures"
+   }
+  },
+  {
+   "id": "T2",
+   "seed": "S2",
+   "title": "Twelve per cent",
+   "fact": "F4",
+   "idea": "The page is made twelve per cent too large, as every pot is, and shrinks to its true size while it is read.",
+   "rule": "everything is cut off by the window at the top of the page and fits it exactly at the end, with the present size printed as a percentage",
+   "position": "We make everything too big, on purpose, and know by how much.",
+   "hero": {
+    "kind": "product",
+    "why": "the cup is shown at the size it was thrown, which nobody outside a pottery has seen"
+   },
+   "opening": [
+    {
+     "at": "0.0-0.6 s",
+     "beat": "A cup in outline, too large: rim and foot are both outside the window."
+    },
+    {
+     "at": "0.6-1.6 s",
+     "beat": "The headline \"Too big.\" arrives, cut by the right edge."
+    },
+    {
+     "at": "1.6-2.4 s",
+     "beat": "A rule with centimetres runs down the side and stops at 112 %."
+    }
+   ],
+   "signature": {
+    "moment": "The whole layout, text included, draws in by twelve per cent as the clay dries and is fired, until the cup on the screen is the size of the cup in the hand.",
+    "trigger": "scroll",
+    "mobile": "The cup alone shrinks, with the text at a steady size, and ends at true size beside a drawn thumb.",
+    "reduced": "Two outlines of the cup lie one inside the other, 112 and 100, with the difference hatched.",
+    "keyboard": "The scroll keys drive it, and each of the six states is a link in a list."
+   },
+   "journey": [
+    {
+     "section": "media",
+     "carries": "Six states of clay, each set at the size the page has at that state.",
+     "strength": "full"
+    },
+    {
+     "section": "index",
+     "carries": "The pots at true size, beside a ruler that can be checked with a real one.",
+     "strength": "full"
+    },
+    {
+     "section": "text",
+     "carries": "A plain paragraph about use, at reading size.",
+     "strength": "quiet"
+    },
+    {
+     "section": "form",
+     "carries": "The form, at one hundred per cent.",
+     "strength": "quiet"
+    }
+   ],
+   "copy": [
+    {
+     "line": "Too big.",
+     "sample": false
+    },
+    {
+     "line": "Now it fits.",
+     "sample": false
+    }
+   ],
+   "opens": {
+    "hero": "artefact",
+    "lead": "drawing",
+    "alignment": "multi-axis"
+   },
+   "reads": [
+    "Too big.",
+    "The cut-off cup",
+    "112 %"
+   ],
+   "thumbnail": "a cup whose rim and foot are both outside the frame, with a ruler down the side",
+   "firstOrder": "a process section with six numbered steps",
+   "forbids": [
+    "any image shown without its size"
+   ],
+   "keeps": [
+    "the reading text at a steady size",
+    "the form"
+   ],
+   "execution": [
+    {
+     "beats": [
+      "O1",
+      "O3",
+      "SIG"
+     ],
+     "with": "bespoke",
+     "parts": [],
+     "job": "one scale applied to the layout from the scroll, with the ruler and the percentage reading it",
+     "tech": [
+      "css",
+      "svg",
+      "js"
+     ],
+     "moves": true,
+     "contract": {
+      "reduced": "both sizes drawn at once",
+      "tiers": "transforms only, all tiers",
+      "pause": "reads the scroll only while its section is on screen",
+      "cleanup": "one observer, removed on destroy",
+      "keyboard": "six links to the six states"
+     }
+    },
+    {
+     "beats": [
+      "O2"
+     ],
+     "with": "kit",
+     "parts": [
+      "lines-mask"
+     ],
+     "job": "the headline arrives as one cut line so its cropping is seen"
+    },
+    {
+     "beats": [
+      "J1",
+      "J2"
+     ],
+     "with": "kit",
+     "parts": [
+      "shape-shift"
+     ],
+     "job": "the one profile changes from lump to cup through the six states"
+    },
+    {
+     "beats": [
+      "J3",
+      "J4"
+     ],
+     "with": "bespoke",
+     "parts": [],
+     "job": "plain text and a plain form at their true size",
+     "tech": [
+      "css"
+     ],
+     "moves": false
+    }
+   ],
+   "cost": {
+    "kb": 9,
+    "tier": 0,
+    "fallback": "the two outlines, one inside the other"
+   }
+  },
+  {
+   "id": "T3",
+   "seed": "S8",
+   "title": "Holds 280",
+   "fact": "F10",
+   "idea": "There are no pictures of pots: each pot is its own description, set line by line to the pot's profile, with one letter for every millilitre it holds.",
+   "rule": "every pot on the page is a block of text with a thrown profile, and the number under it is both its volume and its length",
+   "position": "We would rather you read a cup than look at a picture of one.",
+   "hero": {
+    "kind": "type",
+    "why": "the words are the pots, so the type has to carry the form alone"
+   },
+   "opening": [
+    {
+     "at": "0.0-0.5 s",
+     "beat": "One line of text at the bottom of the screen: the foot of the jar."
+    },
+    {
+     "at": "0.5-2.2 s",
+     "beat": "Line by line the text rises and widens, as walls do under a hand, until a jar stands there, 1,400 letters tall."
+    },
+    {
+     "at": "2.2-2.8 s",
+     "beat": "Under it: \"Holds 1,400.\" The jar can be read."
+    }
+   ],
+   "signature": {
+    "moment": "The visitor pulls the rim of a pot up or out, and the text flows into the new profile while the millilitres are counted again.",
+    "trigger": "gesture",
+    "mobile": "A thumb on the rim pulls it; the pot is as wide as the phone.",
+    "reduced": "Three profiles of the same text stand side by side, low, middle and tall.",
+    "keyboard": "The arrow keys change height and width by one line at a time."
+   },
+   "journey": [
+    {
+     "section": "index",
+     "carries": "Cups, bowls and the jug, each made of its own words, at true relative size.",
+     "strength": "full"
+    },
+    {
+     "section": "quote",
+     "carries": "One sentence set as the crack in a bowl that failed.",
+     "strength": "trace"
+    },
+    {
+     "section": "text",
+     "carries": "An ordinary column about the workshop. Text goes back to being text.",
+     "strength": "quiet"
+    },
+    {
+     "section": "form",
+     "carries": "An ordinary form, with labels above its fields.",
+     "strength": "quiet"
+    }
+   ],
+   "copy": [
+    {
+     "line": "Holds 1,400.",
+     "sample": true
+    },
+    {
+     "line": "Fill it.",
+     "sample": false
+    }
+   ],
+   "opens": {
+    "hero": "type-mass",
+    "lead": "type",
+    "alignment": "centred"
+   },
+   "reads": [
+    "The jar, as a shape",
+    "Holds 1,400.",
+    "The first lines of its text"
+   ],
+   "thumbnail": "a jar that turns out to be a paragraph",
+   "firstOrder": "a product grid with short captions",
+   "forbids": [
+    "photographs of pots",
+    "type used as texture that cannot be read"
+   ],
+   "keeps": [
+    "a plain list with sizes for anyone in a hurry",
+    "the form"
+   ],
+   "execution": [
+    {
+     "beats": [
+      "O1",
+      "O2",
+      "O3",
+      "J1"
+     ],
+     "with": "bespoke",
+     "parts": [],
+     "job": "sets a paragraph to a profile line by line, as real text",
+     "tech": [
+      "css",
+      "js"
+     ],
+     "moves": true,
+     "contract": {
+      "reduced": "the pots stand finished",
+      "tiers": "text only, all tiers",
+      "pause": "works once per pot, when it is seen",
+      "cleanup": "the original paragraph is put back",
+      "keyboard": "the text is ordinary text and can be selected"
+     }
+    },
+    {
+     "beats": [
+      "SIG"
+     ],
+     "with": "bespoke",
+     "parts": [],
+     "job": "the rim as a handle that changes the profile and counts again",
+     "tech": [
+      "css",
+      "js"
+     ],
+     "moves": true,
+     "contract": {
+      "reduced": "three fixed profiles",
+      "tiers": "all tiers",
+      "pause": "idle until it is touched",
+      "cleanup": "listeners are removed",
+      "keyboard": "arrow keys, one line at a time"
+     }
+    },
+    {
+     "beats": [
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "with": "bespoke",
+     "parts": [],
+     "job": "an ordinary column and form, so the reader can rest",
+     "tech": [
+      "css"
+     ],
+     "moves": false
+    }
+   ],
+   "cost": {
+    "kb": 7,
+    "tier": 0,
+    "fallback": "the same text in ordinary paragraphs"
+   }
+  }
+ ]
+}

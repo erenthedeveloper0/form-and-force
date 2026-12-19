@@ -1,0 +1,91 @@
+{
+ "judge": {
+  "who": "self-cold",
+  "saw": [
+   "brief",
+   "subject",
+   "treatments"
+  ]
+ },
+ "scores": {
+  "T1": {
+   "specificity": {
+    "mark": 4,
+    "why": "only someone who fires a kiln knows the pots vanish; another potter could still use it"
+   },
+   "surprise": {
+    "mark": 5,
+    "why": "a pottery site that opens by showing you nothing, and says so, is told to a friend in one sentence"
+   },
+   "coherence": {
+    "mark": 5,
+    "why": "temperature decides the colour, the visibility, the pace and the words"
+   },
+   "feasibility": {
+    "mark": 4,
+    "why": "one shader of turned forms and one scroll value, with stills from the same shader"
+   },
+   "restraint": {
+    "mark": 4,
+    "why": "it ends in plain daylight with a plain form; the curve is the one extra"
+   },
+   "access": {
+    "mark": 4,
+    "why": "the four stills keep the argument and the button gives the keyboard the same steps"
+   }
+  },
+  "T2": {
+   "specificity": {
+    "mark": 4,
+    "why": "the twelve per cent is the trade's own number"
+   },
+   "surprise": {
+    "mark": 3,
+    "why": "the cropped start may read as an ordinary oversized hero until it moves"
+   },
+   "coherence": {
+    "mark": 4,
+    "why": "size is the one idea, though six states of clay bring a process section back"
+   },
+   "feasibility": {
+    "mark": 4,
+    "why": "transforms and one outline; scaling a whole layout needs care with text"
+   },
+   "restraint": {
+    "mark": 4,
+    "why": "half the page is at rest"
+   },
+   "access": {
+    "mark": 3,
+    "why": "text that changes size while it is read is tiring, and the phone version drops it"
+   }
+  },
+  "T3": {
+   "specificity": {
+    "mark": 4,
+    "why": "profile and volume are measured from the studio's own pots"
+   },
+   "surprise": {
+    "mark": 4,
+    "why": "a jar that can be read is new here, shaped text in itself is not"
+   },
+   "coherence": {
+    "mark": 4,
+    "why": "the words are the pots everywhere, and the handle fits the trade"
+   },
+   "feasibility": {
+    "mark": 3,
+    "why": "justified lines in narrow necks will be ugly without much work"
+   },
+   "restraint": {
+    "mark": 5,
+    "why": "nothing on the page but words"
+   },
+   "access": {
+    "mark": 3,
+    "why": "a screen reader gets good text, but a shaped paragraph is harder to read"
+   }
+  }
+ },
+ "note": "T1: do not let the glow become decoration. If the first second has a single visible pot in it, the idea is gone."
+}

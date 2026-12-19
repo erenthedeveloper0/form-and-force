@@ -10,9 +10,15 @@
 // against the urge to start; this is a deterministic check that runs first.
 //
 // As a Claude Code UserPromptSubmit hook (hooks/hooks.json at the plugin root),
-// it reads the hook's JSON on stdin and, when the prompt is design work, adds a
-// short instruction to the context naming the scope. Otherwise it prints nothing
-// and the request goes on untouched. It never blocks a prompt.
+// it reads the hook's JSON on stdin and, when the prompt may be design work, adds
+// a short note to the context: what it looks like, and to load the skill if that
+// is so. The words below are a first filter, not the decision. The model reads the
+// request, in whatever language, and decides. Otherwise the hook prints nothing. It
+// never blocks a prompt.
+//
+// A long prompt (a pasted brief, a specification) mentions everything, so it gets
+// the question without a verdict. A message that is not the user's (a background
+// task's notice, another agent's report) gets nothing.
 //
 // Usage:
 //   node activate.mjs --hook                 hook mode: stdin is the hook JSON
@@ -38,6 +44,19 @@ if (argv.includes('--help') || argv.includes('-h')) {
 }
 
 // ---- vocabulary --------------------------------------------------------
+// The word for a website in the languages the verbs below do not cover. Enough to ask the question, not to answer it.
+const ABROAD = new RegExp([
+  String.raw`\b(?:web\s?sites[iı]|web\s?sayfas[ıi]|internet\s+sites[iı]|a[çc][ıi]l[ıi][şs]\s+sayfas[ıi]|ana\s?sayfa|portfolyo|portföy)\p{L}*`,           // Turkish
+  String.raw`\b(?:sitios?\s+web|p[áa]ginas?\s+(?:web|de\s+(?:inicio|aterrizaje|destino))|tienda\s+(?:online|en\s+l[íi]nea)|portafolio)\b`,               // Spanish
+  String.raw`\b(?:sites?\s+(?:web|internet|vitrine)|pages?\s+(?:web|d['’]accueil|d['’]atterrissage)|boutique\s+en\s+ligne)\b`,                           // French
+  String.raw`\b(?:webseiten?|webauftritt|internetseiten?|internetauftritt|startseite|landingpages?|onlineshops?)\b`,                                    // German
+  String.raw`\b(?:sit[oi]\s+(?:web|internet)|sito|pagin[ae]\s+web|negozio\s+online|portfolio\s+online)\b`,                                            // Italian
+  String.raw`\b(?:p[áa]ginas?\s+(?:web|inicial|de\s+(?:destino|entrada))|loja\s+(?:online|virtual)|s[íi]tio\s+web|webwinkel|websites?je)\b`,            // Portuguese, Dutch
+  String.raw`\b(?:webbplats|webbsida|hemsida|hjemmesider?|nettsider?|nettsted|verkkosivu\p{L}*|kotisivu\p{L}*)`,                                         // Nordic
+  String.raw`\b(?:stron[ayęe]\s+(?:internetow\p{L}*|www)|webov\p{L}+\s+str[áa]nk\p{L}*|weboldal\p{L}*|honlap\p{L}*|site[- ]ul|situs\s+web|laman\s+web|trang\s+web)`,
+  String.raw`(?:веб-?)?сайт\p{L}*|лендинг\p{L}*|ιστοσελίδ\p{L}*|ιστότοπ\p{L}*|אתר|דף\s+נחיתה|موقع|صفحة\s+(?:هبوط|ويب)|وب\s?سایت`,
+  String.raw`वेबसाइट|เว็บไซต์|ウェブサイト|ホームページ|ランディングページ|(?:の|、|を)?サイト(?:を|の|が)|网站|網站|网页|網頁|落地页|主页|웹\s?사이트|홈페이지|랜딩\s?페이지`,
+].join('|'), 'iu');
 // "An editorial experience", "an immersive experience": a page, when the word before it says so. "The developer experience" is not one.
 const EXPERIENCE = String.raw`(?:editorial|digital|web|online|interactive|immersive|cinematic|storytelling|visual|brand|portfolio)\s+experiences?`;
 const SURFACE = String.raw`(?:${EXPERIENCE}|web\s?sites?|sites?|landing\s?pages?|home\s?pages?|web\s?pages?|pages?|portfolios?|one[- ]pagers?|micro\s?sites?|store\s?fronts?|online\s?shops?|web\s?shops?|e-?commerce|front\s?ends?|frontends?|web\s?apps?|ui|ux|interfaces?|marketing\s+site|product\s+page|case\s+stud(?:y|ies)|lookbook|blog|magazine)`;
@@ -62,6 +81,8 @@ const RX = {
   visualPart: /\b(?:hero(?:\s+section)?|header|nav(?:igation|bar)?|menu|footer|gallery|first\s+screen|above\s+the\s+fold|project\s+(?:grid|list|index)|landing\s+section|splash(?:\s+screen)?|intro\s+(?:section|sequence))\b/i,
   // Clearly not design work, even when a surface word appears ("fix the type error on the pricing page").
   engineering: /\b(?:type\s?error|typescript\s+error|ts\d{4}|stack\s?trace|exception|segfault|unit\s+tests?|failing\s+tests?|lint(?:er|ing)?\s+(?:error|warning)|compile(?:r)?\s+error|build\s+(?:error|fails?|failing)|null\s+pointer|undefined\s+is\s+not|cannot\s+read\s+propert|migration|schema|endpoint|api\s+route|database|sql|query|webhook|auth(?:entication)?\s+(?:bug|flow)|cors|deploy(?:ment)?\s+(?:error|fails?)|docker|kubernetes|ci\s+pipeline|regex|benchmark|memory\s+leak)\b/i,
+  // How fast it loads is engineering, unless something is also to look better.
+  speed: /\bload(?:s|ing)?\s+(?:much\s+|a\s+lot\s+)?(?:faster|quicker|slower|quickly)\b|\bspeed\s+up\b|\b(?:improve|fix|optimi[sz]e|increase|reduce)\s+(?:\w+\s+){0,4}?(?:performance|load\s?times?|lighthouse|core\s+web\s+vitals|lcp|cls|inp|ttfb|bundle(?:\s+size)?)\b/i,
   question: /^\s*(?:what|why|how|when|where|which|who|is|are|does|do|can|could|should|explain|tell\s+me|describe|compare|difference)\b/i,
   doc: /\b(?:readme|docs?|documentation|changelog|commit\s+message|pull\s+request|pr\s+description|email|essay|blog\s+post\s+about|tweet)\b/i,
   // Writing a text, even about design ("Write a blog post about motion design").
@@ -81,9 +102,24 @@ function motionText(p) {
     .replace(/\bmotion\s+(?:designers?|artists?|directors?|graphics?\s+(?:designers?|artists?))\b/gi, 'designer');
 }
 
-// Classify one prompt. Returns { kind, scope, why }.
+// Not the user's words: what the harness or another agent puts in the prompt's place.
+const NOT_THE_USER = /^\s*(?:<(?:task-notification|agent-message|system-reminder|teammate-message|local-command|command-name|bash-)|\[SYSTEM NOTIFICATION|(?:Another|Other) Claude session sent|This session is being continued)/i;
+const LONG = 1200;   // characters; past this a prompt is a document, and documents mention everything
+
+// Classify one prompt. Returns { kind, scope, why, sure }: sure is false when the words only raise the question.
 export function classify(prompt) {
-  const p = String(prompt || '').replace(/\s+/g, ' ').trim();
+  const raw = String(prompt || '');
+  if (NOT_THE_USER.test(raw)) return { kind: 'none', scope: null, why: 'not written by the user', sure: true };
+  const c = classifyWords(raw);
+  if (c.kind === 'none') {
+    const p = raw.replace(/\s+/g, ' ').trim();
+    if (!p.startsWith('/') && ABROAD.test(p) && !RX.engineering.test(p) && !RX.speed.test(p)) return { kind: 'site', scope: 'L', why: 'names a website in another language', sure: false };
+    return { ...c, sure: true };
+  }
+  return { ...c, sure: raw.length <= LONG };
+}
+function classifyWords(prompt) {
+  const p = prompt.replace(/\s+/g, ' ').trim();
   if (!p || p.startsWith('/')) return { kind: 'none', scope: null, why: 'empty or a slash command' };
   const pm = motionText(p);
   const has = (k) => RX[k].test(k === 'motion' ? pm : p);
@@ -91,6 +127,7 @@ export function classify(prompt) {
   const better0 = /\blook(?:s)?\s+(?:better|nicer|good|great|more\s+\w+)\b/i.test(p);
   if (has('engineering') && !has('quality') && !has('motion')) return { kind: 'none', scope: null, why: 'engineering task' };
   if (has('malfunction') && !has('quality') && !has('improve') && !better0) return { kind: 'none', scope: null, why: 'something is broken or slow: engineering, not design' };
+  if (has('speed') && !has('quality') && !better0 && !/\b(?:redesign|restyle|from\s+scratch)\b/i.test(p) && !(has('make') && /\b(?:me|us)\s+an?\b/i.test(p))) return { kind: 'none', scope: null, why: 'how fast a page loads: engineering, not design' };
   if (asks && !has('quality')) return { kind: 'none', scope: null, why: 'a question, not a request to build' };
   if (has('writing')) return { kind: 'none', scope: null, why: 'writing a text, not a page' };
   if (has('doc') && !has('surface') && !has('part')) return { kind: 'none', scope: null, why: 'writing, not a page' };
@@ -106,7 +143,9 @@ export function classify(prompt) {
     const site = has('surface') && wholeObject && !/^\s*(?:please\s+)?add\b/i.test(p);
     return site ? { kind: has('improve') ? 'redesign' : 'site', scope: 'L', why: 'a site with motion' } : { kind: 'motion', scope: 'M', why: 'motion, scroll or WebGL work' };
   }
-  const existing = /\b(?:this|these|my\s+(?:current|existing|old)|our\s+(?:current|existing|old)|the\s+(?:current|existing|old)|existing|current)\b/i.test(p) || /\b(?:(?:make|fix|improve|redesign|restyle|polish|rework|update|change|tweak|refresh|revamp|redo)\s+it|it\s+(?:looks?|feels?)|my\s+(?:site|website|homepage|landing\s?page|page|portfolio))\b/i.test(p);
+  // "this page" points at a page; "in this folder" does not.
+  const pointed = new RegExp(String.raw`\b(?:this|these)\s+(?:[\w-]+\s+){0,2}?(?:${SURFACE}|${PART}|design|layout|one)\b`, 'i').test(p) || /\b(?:make|fix|improve|redesign|restyle|polish|rework|update|refresh|revamp|redo)\s+this\b(?!\s+(?:folder|directory|repo(?:sitory)?|project|file|branch))/i.test(p);
+  const existing = pointed || /\b(?:my\s+(?:current|existing|old)|our\s+(?:current|existing|old)|the\s+(?:current|existing|old)|existing|current)\b/i.test(p) || /\b(?:(?:make|fix|improve|redesign|restyle|polish|rework|update|change|tweak|refresh|revamp|redo)\s+it|it\s+(?:looks?|feels?)|my\s+(?:site|website|homepage|landing\s?page|page|portfolio))\b/i.test(p);
   const whole = /\b(?:site|website|landing|portfolio|home\s?page|shop|store)\b/i.test(p) || RX.experience.test(p);
   const scopeFor = () => (/\b(?:full|entire|whole|complete|multi-?page|several\s+pages|all\s+(?:the\s+)?pages|pages\s+for)\b/i.test(p) ? 'XL' : 'L');
   const better = better0;
@@ -142,12 +181,14 @@ export function contextFor(c) {
     motion: 'motion, scroll or WebGL work',
     review: 'a design review',
   }[c.kind];
+  // Unsure (a long document, another language): the question alone. The model has read the request; these words have not.
+  if (c.sure === false) return `Form & Force: if this request asks for a website or a page to be made, redesigned, restyled, animated or reviewed for how it looks, load the ${SKILL} skill with the Skill tool before writing or editing any file, and follow its path (a new site starts with its scripts/start.mjs). If it is engineering, data or writing that only mentions a page, ignore this note.`;
   return [
-    `Form & Force: this request is ${lead} (scope ${c.scope}). Before writing or editing any file, load the ${SKILL} skill with the Skill tool and follow its path for this scope:`,
+    `Form & Force: this request looks like ${lead} (scope ${c.scope}). If so, before writing or editing any file, load the ${SKILL} skill with the Skill tool and follow its path for this scope:`,
     c.kind === 'review'
       ? 'inspect, gather rendered evidence, judge it, report; redesign nothing uninvited.'
       : 'start with its scripts/start.mjs, build with its kit and its assets, and finish only when its gate passes.',
-    'Do not ask the user for information the skill tells you to assume. If the user named another design skill or said not to use this one, do what they said.',
+    'If it is engineering that only mentions a page, ignore this note. Do not ask the user for information the skill tells you to assume. If the user named another design skill or said not to use this one, do what they said.',
   ].join(' ');
 }
 
@@ -163,11 +204,19 @@ async function readStdin(ms = 2000) {
   });
 }
 
+// Where a build is open, mark when this turn began, so the finish gate (gate.mjs) can tell a turn that changed
+// the site from one that did something else.
+function stampTurn(cwd) {
+  const file = path.join(cwd || process.cwd(), '.ff', 'gate.json');
+  try { const g = JSON.parse(fs.readFileSync(file, 'utf8')); fs.writeFileSync(file, JSON.stringify({ ...g, turn: new Date().toISOString(), blocks: 0 }, null, 2) + '\n'); } catch { /* no build is open here */ }
+}
+
 async function main() {
   if (argv.includes('--hook')) {
     if (process.env.FF_ACTIVATE === 'off') return;
     let input = {};
     try { input = JSON.parse(await readStdin()); } catch { return; }
+    stampTurn(input.cwd);
     const c = classify(input.prompt);
     if (c.kind === 'none') return;
     process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: contextFor(c) } }));
@@ -177,7 +226,7 @@ async function main() {
   if (!prompt) { console.error('activate: give a prompt, or --hook. See --help.'); process.exit(2); }
   const c = classify(prompt);
   if (argv.includes('--json')) console.log(JSON.stringify(c));
-  else console.log(`${c.kind}${c.scope ? ` (${c.scope})` : ''}: ${c.why}`);
+  else console.log(`${c.kind}${c.scope ? ` (${c.scope})` : ''}${c.sure ? '' : ' [a question for the model]'}: ${c.why}`);
 }
 
 if (isMain) main();

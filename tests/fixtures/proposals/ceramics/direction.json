@@ -1,0 +1,193 @@
+{
+ "version": 1,
+ "project": "ceramics",
+ "scope": "L",
+ "mode": "studio",
+ "register": "expressive",
+ "subject": {
+  "audience": "people who buy two or three good cups a year, and a few restaurants; they know the word \"handmade\" means little now",
+  "primaryAction": "Ask for a piece from the next firing",
+  "differentiator": "F2",
+  "brand": {
+   "name": {
+    "text": "Spyhole",
+    "literal": "the small hole in a kiln door that the potter looks through to read the fire",
+    "figurative": "a private look at something that cannot be opened yet"
+   },
+   "mark": "unknown: no logo was supplied; the sample mark is a plain disc, the hole itself",
+   "product": "stoneware for the table: cups, bowls, a jug, one large jar, in two glazes",
+   "people": "one or two makers (assumed); buyers who cook, and small restaurants",
+   "place": "a workshop with one kiln; the town is unknown",
+   "process": "weigh, wedge, throw, dry, trim, first firing, glaze, second firing, cool for a day and a half, open",
+   "promise": "pots made to be used every day",
+   "audienceWorld": "a shelf at home with one cup that is always reached for first"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "kind": "measures",
+    "text": "Stoneware is fired to about 1,222 °C, the point where cone 6 bends",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F2",
+    "kind": "mechanism",
+    "text": "At full heat the pots in a kiln are almost invisible: pot, shelf and wall glow the same colour, so there are no edges to see",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F3",
+    "kind": "ritual",
+    "text": "A kiln is left shut while it cools, often for a day and a half, because cold air cracks the pots",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F4",
+    "kind": "mechanism",
+    "text": "A pot is thrown about twelve per cent larger than it will be: clay shrinks as it dries and again in the fire",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F5",
+    "kind": "artefacts",
+    "text": "The spyhole is the only view into a firing: a hole about as wide as an eye",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F6",
+    "kind": "vernacular",
+    "text": "Potters name the states of clay: slip, plastic, leather-hard, bone dry, biscuit, glazed",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F7",
+    "kind": "material",
+    "text": "Below about 500 °C the glow is gone and the kiln is dark, though it would still burn a hand",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F8",
+    "kind": "measures",
+    "text": "A cup is thrown from about 350 g of clay and holds about 280 ml",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F9",
+    "kind": "ritual",
+    "text": "Makers mark the foot of a pot, where the glaze stops and the bare clay shows",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F10",
+    "kind": "shape",
+    "text": "A thrown pot is one curve turned round an axis: its whole form is its profile",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F11",
+    "kind": "tension",
+    "text": "Some pots in every firing crack, warp or stick to the shelf, and nobody says how many",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F12",
+    "kind": "material",
+    "text": "Pots can tick for hours after they leave the kiln, as the glaze shrinks over the clay",
+    "source": "general knowledge of the trade",
+    "status": "fact"
+   },
+   {
+    "id": "F13",
+    "kind": "shape",
+    "text": "The studio is small: one kiln, so work leaves in batches, a firing at a time",
+    "source": "the brief says small; one kiln is assumed",
+    "status": "assumption"
+   },
+   {
+    "id": "F14",
+    "kind": "equity",
+    "text": "The studio is called Spyhole here only as a sample name",
+    "source": "no name in the brief",
+    "status": "assumption"
+   },
+   {
+    "id": "F15",
+    "kind": "measures",
+    "text": "One firing holds about forty pieces",
+    "source": "assumed from a kiln of ordinary studio size",
+    "status": "assumption"
+   },
+   {
+    "id": "F16",
+    "kind": "unsaid",
+    "text": "Prices, the town, the makers and the opening hours",
+    "source": "not in the brief",
+    "status": "unknown"
+   }
+  ],
+  "truth": [
+   {
+    "proof": "photographs of the studio's own pots",
+    "exists": false,
+    "slot": "forms drawn by the page itself, labelled \"Sample forms, replace with your own\""
+   },
+   {
+    "proof": "prices and stock",
+    "exists": false,
+    "slot": "a labelled sample list"
+   }
+  ],
+  "material": [
+   "photo"
+  ],
+  "expectations": [
+   {
+    "what": "see the pots clearly, with size and use",
+    "keep": true,
+    "why": "it is what a buyer came for, and the cooled half of the page gives it plainly"
+   },
+   {
+    "what": "know how to buy or order",
+    "keep": true,
+    "why": "one action, the same words everywhere"
+   },
+   {
+    "what": "a hero photograph of a finished pot",
+    "keep": false,
+    "why": "at the moment this page opens there is nothing to see yet, and that is true"
+   }
+  ]
+ },
+ "twin": {
+  "lines": [
+   "Structure: a huge statement headline, a showreel or image grid, a services list in three columns, a logo wall, a contact block.",
+   "Type: a wide grotesk (Clash Display, Syne) in caps.",
+   "Palette: black and white with one neon accent.",
+   "Imagery: stock team photos.",
+   "Motion: marquee of services, magnetic buttons, a custom cursor."
+  ],
+  "signature": {
+   "hero": "type-mass",
+   "lead": "type",
+   "alignment": "single-axis",
+   "sequence": [
+    "hero",
+    "card-row",
+    "logos",
+    "cta"
+   ]
+  }
+ },
+ "frames": []
+}
