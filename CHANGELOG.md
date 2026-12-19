@@ -2,12 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.5.1] - 2026-12-19
+## [0.5.1] - Unreleased
+
+On the branch `release/0.5.1`. What is left before the release is in [the hand-over page](docs/development/progress.md#next-steps).
 
 The concept engine. 0.5.0 made choices concrete by dealing them from fixed tables, and its sites were polished and alike: one brief over 40 seeds gave 4 type pairs, 3 palettes and the same signature part in 120 of 120 frames, on layouts pasted from the kit. Now the model invents an idea from the brand's own facts, scripts refuse the ones that would fit anybody, and the kit carries out the one that is chosen.
 
 ### Added
-- **The concept stage** ([concept.md](skills/form-and-force/references/concept.md), `concept.mjs`, `concept.json`, `concept_check.mjs`). For a page or a site, `start.mjs` no longer deals three frames: it asks for at least a dozen ideas, each grown from a named fact of the subject by one of the recorded moves, keeps the ones that survive, and pushes three into full treatments with an opening, a signature moment and the places where the idea works again. A script refuses an idea that stands on no fact, three treatments that are one idea, a medium or an effect presented as an idea, and whatever the brief ruled out.
+- **The concept stage** ([concept.md](skills/form-and-force/references/concept.md), `concept.mjs`, `concept.json`, `concept_check.mjs`). For a page or a site, `start.mjs` no longer deals three frames: it asks for at least a dozen ideas, each grown from a named fact of the subject by one of the recorded moves, keeps the ones that survive, and pushes three into full treatments with an opening, a signature moment and the places where the idea works again. A script refuses an idea that stands on no fact or still works with a rival's name on it, a worn-out move without a reason, two treatments that are one idea, and whatever the brief ruled out.
 - **First answers are spent.** The first answers to eight fixed questions are written down before any idea is kept, and a script refuses them, and the facts they stand on, under any other wording it recognises. Ten recorded runs of one brief filled 25 of 30 treatments with three ideas; this is the answer to that, and it is not yet measured on a model.
 - **A critic with a fresh eye.** It writes the six ideas it expects before it reads the treatments, then marks each one out of 100. Under 70, or expected, a treatment does not go on.
 - **The propose stage** (`propose.mjs`). Type, palette, motion and kit parts are proposed for each treatment with a reason, checked against the same libraries that used to be dealt, and dealt only where three tries fail, which the plan then says. `request.json` carries a schema for every answer.
@@ -22,6 +24,7 @@ The concept engine. 0.5.0 made choices concrete by dealing them from fixed table
 - **The history keeps the idea of each project**, and a later project cannot repeat it. Only a choice is remembered, not a proposal.
 - **Every register has three or more colour strategies.** The quiet register had two, so three different treatments could never pass.
 - **The uniqueness check** accepts a build that left its frame on purpose when the frame records what changed and why; the interaction check accepts a stated exception for reduced motion, and looks twice before it calls an opening a loop that never stops.
+- **The rendered clone check** gives little weight to a picture that fills both screens, which had made a sketch drawn from nothing look like a copy.
 
 ### Removed
 - **The kit's 14 photographs.** They were public-domain pictures of space, deserts and ice, and they turned up on sites they had nothing to do with. Drawn placeholders say what belongs in each place, and a photograph or a film in the kit is now a validation error.
@@ -29,8 +32,8 @@ The concept engine. 0.5.0 made choices concrete by dealing them from fixed table
 ### Fixed
 - **Activation**: a question or an engineering task with a design word in it ("Make the pricing page load faster") no longer starts the creative workflow, and the stop hook no longer blocks a plain answer.
 - **What the brief rules out** now holds through type, motion and parts: 0.5.0 gave GSAP and WebGL parts to briefs that had refused them, and the gate then asked for them.
-- **The kit's loader** is safe to import on a server, to mount twice, to pause and to unmount; springs, leave durations and stagger decay reach GSAP; the stream, trail and travelling-picture parts clean up after themselves; library files carry integrity hashes.
-- **Tools**: `browser.mjs setup` says it is done only when a browser has started, installs the exact driver version the tools are tested with, and finds a browser on `PATH`; `palette.mjs` and `sketch_board.mjs` refuse options they do not know, `start.mjs choose --css` takes a folder, and a yellow or pale colour field passes when it should.
+- **The kit's loader** is safe to import on a server, to pause and to unmount, and plays entrances after a change of route; springs, leave durations and stagger decay reach GSAP; the stream, trail and travelling-picture parts clean up after themselves; library files carry integrity hashes.
+- **Tools**: `browser.mjs setup` says it is done only when a browser has started, installs the exact driver version the tools are tested with, and finds a browser on `PATH`; `palette.mjs` and `sketch_board.mjs` refuse options they do not know, `start.mjs choose --css` takes a folder, and a yellow colour field stays yellow.
 - **Evals**: graders failed pages that handle reduced motion and clean-up through the kit's own parts, and looked for steps that no longer exist.
 
 ## [0.5.0] - 2026-12-18

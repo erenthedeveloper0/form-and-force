@@ -20,7 +20,7 @@ The method is argued, not measured. Closing that gap comes before adding to it.
 
 ## Next releases: engines for the ideas
 
-The concept stage asks for ideas the kit has no part for. 0.5.1 deferred these on purpose: its own builds did not need them, and each needs the full part contract (a designed still, real text in the page, tiers, a pause off screen, a lost context survived, a clean unmount, a keyboard path, an entry in the catalogue).
+The concept stage asks for ideas the kit has no part for. 0.5.1 deferred these on purpose: its one build so far, which is not finished, did not need them, and each needs the full part contract (a designed still, real text in the page, tiers, a pause off screen, a lost context survived, a clean unmount, a keyboard path, an entry in the catalogue).
 
 - **0.6, the native platform:** view transitions and scroll-driven animation where the browser has them, with the kit's GSAP parts as the fallback. With it, the moments that join one thing to the next: a loader that becomes the first screen, one stage shared by several sections, and choreography for a wordmark and for a thing assembled from its pieces.
 - **0.7, one family of surfaces:** the WebGL surfaces rewritten in TSL, so one source serves WebGPU and WebGL, with an atmosphere and a camera path that follows the scroll.

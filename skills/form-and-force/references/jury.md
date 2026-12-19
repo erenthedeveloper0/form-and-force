@@ -254,6 +254,7 @@ What the instrument cannot see matters more than what it can:
 
 - **It was blind to the twin when the twin had a picture in it.** A stock template with a photograph in its hero raised no question at all. The signature and `stock-sequence` now see the structure (a split hero over logos, cards, a quote, pricing and questions measures as the split-hero landing page), but a stock photograph still measures as an image: whether a picture belongs to this subject is the cold read's to say.
 - Type set in images, canvases or SVG is invisible to the type facts. Block detection can miss unusual page structures. Pixel facts and collisions see only the screens that were sampled.
+- **Words over an inline SVG drawing are not measured.** `text-over-picture` looks behind text only for `img`, `picture`, `video`, `canvas` and CSS background images, so a drawn line can cover a word without a question being raised. Look for it by eye at every width. Including inline SVG is planned, not implemented.
 - Two numbers are reported and no longer asked about, because they flagged strong work and missed weak work: the count of type sizes, and the similarity between screens.
 - When a fact contradicts what the image plainly shows, trust the image and say so.
 
