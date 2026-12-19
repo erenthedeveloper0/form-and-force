@@ -545,15 +545,17 @@ r.scrambleText = await page.evaluate(() => document.querySelector('[data-ff="scr
 y = await top('[data-ff="observer-slides"]');
 await page.evaluate((y) => scrollTo(0, y + 5), y); await sleep(700);
 const cur = () => page.evaluate(() => [...document.querySelectorAll('[data-ff="observer-slides"] [data-ff-slide]')].findIndex((s) => s.getAttribute('aria-current') === 'true'));
+// Wait for that much played animation, not for the clock: without a GPU the first paint of a new drawing can hold the frames for over a second, and GSAP counts such a gap as one frame.
+const played = (ms) => page.evaluate((ms) => new Promise((done) => { let left = ms, last = 0; const step = (t) => { if (last) left -= Math.min(t - last, 34); last = t; left > 0 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); }), ms);
 r.slides = [await cur()];
 await page.mouse.move(700, 450);
-await page.mouse.wheel(0, 120); await sleep(1600); r.slides.push(await cur());
-await page.keyboard.press('ArrowDown'); await sleep(1600); r.slides.push(await cur());
+await page.mouse.wheel(0, 120); await played(1600); r.slides.push(await cur());
+await page.keyboard.press('ArrowDown'); await played(1600); r.slides.push(await cur());
 y = await top('[data-ff="shared-detail"]');
 await page.evaluate((y) => scrollTo(0, y - 100), y); await sleep(600);
-await page.click('[data-ff="shared-detail"] [data-ff-detail-item]'); await sleep(1200);
+await page.click('[data-ff="shared-detail"] [data-ff-detail-item]'); await played(1200);
 r.detailOpen = await page.evaluate(() => ({ open: document.querySelector('.ff-detail').open, focus: document.activeElement.className }));
-await page.keyboard.press('Escape'); await sleep(1200);
+await page.keyboard.press('Escape'); await played(1200);
 r.detailClosed = await page.evaluate(() => ({ open: document.querySelector('.ff-detail').open, focus: document.activeElement.tagName + ' ' + (document.activeElement.getAttribute('href') || '') }));
 y = await top('[data-ff="compare"]');
 await page.evaluate((y) => scrollTo(0, y - 150), y); await sleep(2200);

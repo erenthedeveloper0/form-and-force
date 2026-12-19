@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BUDGET, CONCEPT, MOVES, filled } from './concept.mjs';
+import { BUDGET, CONCEPT, HEROES, JUDGES, MOVES, filled } from './concept.mjs';
 import { CONFIG, SITES, validateAgainst } from './force.mjs';
 import { ACTIONS } from './motion_tokens.mjs';
 import { STRATEGIES, defaultBand, hexToOklch, isCream, makePalette } from './palette.mjs';
@@ -80,6 +80,24 @@ export function dealFaces(seed, recent) {
   return { serif: group('serif'), sans: group('sans'), display: group('display'), mono: group('mono'), resting: rest, common: Object.keys(TYPE.faces).filter((n) => TYPE.faces[n].common) };
 }
 
+// The shape of each answer, for the model to fill in and for anything that reads the files. What an answer must
+// *mean* (spread, constraints, clichés, budgets) is checked by the functions below and in concept.mjs, which give a reason.
+const str = (minLength = 1) => ({ type: 'string', minLength }), list = (items, minItems = 1) => ({ type: 'array', minItems, items }), any = { type: 'object' };
+const shape = (properties, optional = []) => ({ type: 'object', required: Object.keys(properties).filter((k) => !optional.includes(k)), properties });
+const MARK = shape({ mark: { type: 'number' }, why: str() });
+export const ANSWERS = {
+  seed: shape({ id: str(), from: str(), hero: { enum: HEROES }, idea: str(12), tests: shape({ swap: any, twin: any, agents: any }), verdict: { enum: ['keep', 'kill', 'push'] } }),
+  treatment: shape({ id: str(), seed: str(), title: str(), idea: str(12), fact: str(), rule: str(12), position: str(), hero: shape({ kind: { enum: HEROES }, why: str() }), opening: list(shape({ at: str(), beat: str() })),
+    signature: shape({ moment: str(), trigger: str(), mobile: str(), reduced: str(), keyboard: str() }), journey: list(shape({ section: str(), carries: str(), strength: str() })), copy: list(shape({ line: str() })),
+    opens: shape({ hero: str(), lead: str(), alignment: str() }), execution: list(shape({ beats: list(str()), with: { enum: ['kit', 'composed', 'bespoke'] }, job: str() })), cost: any }),
+  critic: shape({ judge: shape({ who: { enum: JUDGES }, saw: list(str()) }), scores: any }),
+  mark: MARK,
+  type: shape({ options: list(shape({ display: str(), text: str(), why: str() }), 2), pick: { type: 'number' } }),
+  palette: shape({ from: { enum: ['subject', 'brand'] }, strategy: { enum: Object.keys(STRATEGIES) }, hue: { type: 'number' }, materials: list(str()), why: str() }),
+  motion: shape({ character: { enum: CHARACTERS }, why: str(), scores: list(shape({ beats: list(str()), cues: list(shape({ mover: str(), at: { type: 'number' }, for: { type: 'number' }, does: str() })) })) }),
+  imagery: list(shape({ what: str(), source: { enum: SOURCES }, where: str(), why: str() }), 0),
+};
+
 export function buildRequest({ brief, seed, reading, site, webgl, has, own, sample, recent, brand, given }) {
   const [moments, surfaces] = BUDGET[reading.register];
   return {
@@ -95,7 +113,7 @@ export function buildRequest({ brief, seed, reading, site, webgl, has, own, samp
     strategies: Object.fromEntries(Object.entries(STRATEGIES).map(([id, s]) => [id, { registers: s.registers, say: s.say }])),
     characters: Object.fromEntries(Object.entries(ACTIONS).map(([id, a]) => [id, `${a.feel}; -bound is contained and never overshoots, -free settles with follow-through`])),
     answers: { '.ff/direction.json': 'subject', '.ff/concepts.json': 'seeds, treatments', '.ff/critic.json': 'the critic\'s marks', '.ff/proposal.json': 'fingerprint, then type, palette, motion and imagery for each treatment' },
-    schemas: CONFIG.schemas.propose,
+    schemas: { ...CONFIG.schemas.propose, ...ANSWERS },
     tries: {},
   };
 }

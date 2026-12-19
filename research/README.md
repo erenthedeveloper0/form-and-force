@@ -14,6 +14,7 @@ The evidence behind the Form & Force skill. Nothing in this folder ships in the 
 | [SITE_STUDY.md](SITE_STUDY.md) | Twelve award-recognised sites studied whole, section by section: where each spends its idea, what it keeps conventional, and where the audit could not see (0.4). |
 | [COMPONENT_RESEARCH.md](COMPONENT_RESEARCH.md) | How a premium component resource structures interactive components, from its public pages only, within its licence: families, behaviours, gaps, and what the skill took (0.4). |
 | [EXECUTION_STUDY.md](EXECUTION_STUDY.md) | Why 0.4.0 built the same page as no skill at all: real sessions measured (activation 0 of 12, then 12 of 12 with a hook; one brief across four setups), eight root causes, Taste read from its source at a pinned commit, what 0.5 does about each cause, the retrieval benchmark, and what is not proven (0.5). |
+| [CONCEPT_RESEARCH.md](CONCEPT_RESEARCH.md) | How strong sites turn one brand fact into one idea: examples sorted by what their hero is, the fifteen moves that produce such ideas, the moves that are used up, how openings and journeys carry an idea, and the engines that came up most (0.5.1). |
 | [RESEARCH_GAPS.md](RESEARCH_GAPS.md) | What the research could not establish. |
 | [SOURCE_STATUS.md](SOURCE_STATUS.md) | Verification status of inaccessible or partly accessible sources, with dates and what was inspected. |
 | `captures/<site>/report.json` | Measured output of `skills/form-and-force/scripts/audit_page.mjs` for each corpus site. |

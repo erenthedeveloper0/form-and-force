@@ -249,6 +249,25 @@ class Propose(Job):
         self.assertIn("not ready to check", again.stderr)
         self.assertEqual(load(self.ff / "request.json")["tries"], {}, "an untouched template is not a try")
 
+    def test_every_answer_has_a_schema_that_its_template_and_a_real_answer_fit(self):
+        script = """
+const [scripts, dir] = process.argv.slice(1), load = (f) => JSON.parse(require('fs').readFileSync(dir + '/' + f + '.json', 'utf8'));
+(async () => {
+  const { ANSWERS: A, PROPOSAL_TEMPLATE: P } = await import(scripts + '/propose.mjs'), { TEMPLATE: T } = await import(scripts + '/concept.mjs'), { validateAgainst: v } = await import(scripts + '/force.mjs');
+  const c = load('concepts'), p = load('proposal'), k = load('critic'), parts = ['type', 'palette', 'motion', 'imagery'];
+  const errors = [...c.seeds.flatMap((s) => v(s, A.seed, s.id)), ...c.treatments.flatMap((t) => v(t, A.treatment, t.id)), ...v(k, A.critic, 'critic'), ...Object.values(k.scores).flatMap((m) => Object.values(m).flatMap((x) => v(x, A.mark, 'mark'))), ...p.frames.flatMap((f) => parts.flatMap((x) => v(f[x], A[x], x)))];
+  // Every field a schema asks for is in the blank file the model fills in.
+  const gaps = (s, o, at) => s.type === 'array' ? (s.items && o[0] ? gaps(s.items, o[0], at + '[]') : []) : s.properties ? [...s.required.filter((r) => !(r in o)).map((r) => at + '.' + r), ...Object.keys(s.properties).filter((q) => q in o).flatMap((q) => gaps(s.properties[q], o[q], at + '.' + q))] : [];
+  const missing = [...gaps(A.seed, T.seeds[0], 'seed'), ...gaps(A.treatment, T.treatments[0], 'treatment'), ...parts.flatMap((x) => gaps(A[x], P.frames[0][x], x))];
+  console.log(JSON.stringify({ errors, missing, named: Object.keys(A), wrong: v({ ...c.seeds[0], hero: 'vibes' }, A.seed, 'S1').length }));
+})();"""
+        out = run([NODE, "-e", script, str(SCRIPTS), str(FIXTURE)])
+        self.assertEqual(out.returncode, 0, out.stderr)
+        r = json.loads(out.stdout)
+        self.assertEqual((r["errors"], r["missing"], r["wrong"]), ([], [], 1))
+        self.start(self.BRIEF, "--seed", "a")
+        self.assertEqual(set(load(self.ff / "request.json")["schemas"]), {"fingerprint", *r["named"]})
+
     def test_seeds_reproduce_a_run_and_differ_between_runs(self):
         asks, faces = {}, {}
         for seed in ("a", "a", "b", "c", "d"):

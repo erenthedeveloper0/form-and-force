@@ -220,10 +220,10 @@ class Rendered(unittest.TestCase):
     def setUpClass(cls):
         cls.dir = tempfile.mkdtemp(prefix="ff-runtime-")
         cls.site = Path(cls.dir, "site")
-        (cls.site / "photos").mkdir(parents=True)
+        (cls.site / "placeholders").mkdir(parents=True)
         (cls.site / "index.html").write_text("<!doctype html><title>t</title>")
-        for name in ("icefall", "fan-blades", "tunnel-bay", "ring-sections", "paper-glider", "drive-fan"):
-            shutil.copy2(KIT / "photos" / f"{name}.webp", cls.site / "photos")
+        for name in ("object", "detail", "process", "material", "wide", "portrait"):
+            shutil.copy2(KIT / "placeholders" / f"{name}.svg", cls.site / "placeholders")
         ids = ["lines-mask", "grid-entrance", "marquee", "image-dissolve", "noise-field", "ink-trail", "staged-subject", "title-river"]
         out = kit_mjs("add", ",".join(ids), "--to", cls.site / "ff-kit")
         assert out.returncode == 0, out.stderr

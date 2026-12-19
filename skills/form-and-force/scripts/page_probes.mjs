@@ -67,8 +67,16 @@ export const UNREVEALED = ({ action = 'scan', id = null, limit = 12 } = {}) => {
     const text = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
     return `${sel(el)}${text ? ` "${text.slice(0, 32)}"` : ''}: ${h.how}${h.by !== el ? ` (on ${sel(h.by)})` : ''}`;
   };
+  const shownElsewhere = (el) => {
+    const own = /^(IMG|VIDEO)$/.test(el.tagName) ? el : el.querySelector('img, video'), file = own && (own.currentSrc || own.src);
+    return !!file && [...document.querySelectorAll('img, video')].some((m) => {
+      if (m === own || (m.currentSrc || m.src) !== file) return false;
+      const b = m.getBoundingClientRect();
+      return b.width > 40 && b.height > 40 && b.bottom > 0 && b.top < innerHeight && !hiddenBy(m);
+    });
+  };
   if (action === 'focus') { const el = st.els[id]; if (el) el.scrollIntoView({ block: 'center' }); return !!el; }
-  if (action === 'check') { const el = st.els[id]; if (!el || !el.isConnected) return false; const h = hiddenBy(el); return h ? describe(el, h) : false; }
+  if (action === 'check') { const el = st.els[id]; if (!el || !el.isConnected) return false; const h = hiddenBy(el); return h && !(/^(IMG|PICTURE|VIDEO|FIGURE)$/.test(el.tagName) && shownElsewhere(el)) ? describe(el, h) : false; }
   // Where in the scroll a pinned scene holds this element: scrolling to the element itself only reaches the scene's start.
   if (action === 'pins') {
     const el = st.els[id], T = window.ScrollTrigger;
@@ -98,10 +106,7 @@ export const UNREVEALED = ({ action = 'scan', id = null, limit = 12 } = {}) => {
       if (placed) continue;
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       // A picture that another element is showing right now (the travelling copy of a staged scene) is seen.
-      if (isMedia) {
-        const own = /^(IMG|VIDEO)$/.test(el.tagName) ? el : el.querySelector('img, video'), file = own && (own.currentSrc || own.src);
-        if (file && [...document.querySelectorAll('img, video')].some((m) => { if (m === own || (m.currentSrc || m.src) !== file) return false; const b = m.getBoundingClientRect(); return b.width > 40 && b.height > 40 && b.bottom > 0 && b.top < innerHeight && !hiddenBy(m); })) { st.visible.add(idOf(el)); continue; }
-      }
+      if (isMedia && shownElsewhere(el)) { st.visible.add(idOf(el)); continue; }
       if ([...document.querySelectorAll('canvas')].some((c) => { const b = c.getBoundingClientRect(); return b.width > 40 && cx >= b.left && cx <= b.right && cy >= b.top && cy <= b.bottom; })) continue;
     }
     const i = idOf(el);

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Plays one kit scenario in a browser and prints what happened as JSON:
-//   node pages.mjs <scenario> <browser.mjs> <site folder with ff-kit/ and photos/>
+//   node pages.mjs <scenario> <browser.mjs> <site folder with ff-kit/ and placeholders/>
 // The kit is the site's own copy (kit.mjs add); GSAP and Lenis come from jsDelivr, as on a page that names no other place.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,7 +25,9 @@ const open = async (name, { init = null, ready = true, ...ctx } = {}) => {
 };
 const classes = (page) => page.evaluate(() => [...document.documentElement.classList].sort());
 const until = (page, fn, arg = null, timeout = 8000) => page.waitForFunction(fn, arg, { timeout, polling: 30 }).then(() => true, () => false);
-const PHOTOS = ['icefall', 'fan-blades', 'tunnel-bay', 'ring-sections', 'paper-glider', 'drive-fan'].map((n) => `photos/${n}.webp`);
+const PICTURES = ['object', 'detail', 'process', 'material', 'wide', 'portrait'].map((n) => `placeholders/${n}.svg`);
+// Wait for that much played animation, not for the clock: without a GPU the first paint of a new drawing can hold the frames for over a second, and GSAP counts such a gap as one frame.
+const played = (page, ms) => page.evaluate((ms) => new Promise((done) => { let left = ms, last = 0; const step = (t) => { if (last) left -= Math.min(t - last, 34); last = t; left > 0 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); }), ms);
 const H1 = '<h1 data-ff="lines-mask" data-ff-opts=\'{"trigger":"load"}\'>A heading that takes two lines at this very large size, and more</h1>';
 
 const SCENARIOS = {
@@ -63,7 +65,7 @@ const SCENARIOS = {
   // What runs by itself stops off screen, and while the page is paused; the reader's own button still wins.
   async idle() {
     html('idle.html', `<div class="gap"></div><div data-ff="marquee"><div data-ff-row><span>One&nbsp;</span><span>Two&nbsp;</span><span>Three&nbsp;</span></div></div>
-<figure id="set" data-ff="image-dissolve" data-ff-opts='{"interval":0.25,"duration":0.1}' style="width:400px;height:260px;margin:0">${PHOTOS.slice(0, 3).map((p) => `<img src="${p}" alt="">`).join('')}</figure>
+<figure id="set" data-ff="image-dissolve" data-ff-opts='{"interval":0.25,"duration":0.1}' style="width:400px;height:260px;margin:0">${PICTURES.slice(0, 3).map((p) => `<img src="${p}" alt="">`).join('')}</figure>
 <div id="field" data-ff="noise-field" style="height:200px;--ff-c1:#fff;--ff-c2:#000"></div><div class="gap"></div>`);
     const page = await open('idle.html');
     await until(page, () => ['marquee', 'image-dissolve', 'noise-field'].every((id) => document.querySelector(`[data-ff="${id}"]`).dataset.ffMounted === '1'));
@@ -108,8 +110,8 @@ const SCENARIOS = {
   // The travelling picture and the stream: no width or height is written while the reader scrolls, and nothing is stretched.
   async travel() {
     const seats = ['left:5%;top:10%;width:38%;height:70%', 'left:52%;top:30%;width:42%;height:34%', 'left:0;top:0;width:100%;height:100%'];
-    html('travel.html', `<div style="height:50vh"></div><section id="stage" data-ff="staged-subject">${seats.map((s, i) => `<div data-ff-scene><figure data-ff-seat style="position:absolute;${s}"><img src="${PHOTOS[i]}" alt="" style="object-position:${i === 1 ? '20% 80%' : '50% 50%'}"></figure><div data-ff-words><h3>Scene ${i}</h3></div></div>`).join('')}</section>
-<section id="river" data-ff="title-river"><h1><span data-ff-bank>Forty</span> <span data-ff-bank>by eighty</span></h1><ul data-ff-stream>${PHOTOS.map((p) => `<li><img src="${p}" alt=""></li>`).join('')}</ul></section><div class="gap"></div>`);
+    html('travel.html', `<div style="height:50vh"></div><section id="stage" data-ff="staged-subject">${seats.map((s, i) => `<div data-ff-scene><figure data-ff-seat style="position:absolute;${s}"><img src="${PICTURES[i]}" alt="" style="object-position:${i === 1 ? '20% 80%' : '50% 50%'}"></figure><div data-ff-words><h3>Scene ${i}</h3></div></div>`).join('')}</section>
+<section id="river" data-ff="title-river"><h1><span data-ff-bank>Forty</span> <span data-ff-bank>by eighty</span></h1><ul data-ff-stream>${PICTURES.map((p) => `<li><img src="${p}" alt=""></li>`).join('')}</ul></section><div class="gap"></div>`);
     const page = await open('travel.html');
     await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => 0))));
     await sleep(1400);
@@ -122,7 +124,7 @@ const SCENARIOS = {
     const [a, b] = await page.evaluate(() => { const t = ScrollTrigger.getAll().find((x) => x.pin && x.pin.id === 'stage'); return [t.start, t.end]; });
     const total = 3 * 0.7 + 2 * 0.8;       // three scenes held, two changes, in the part's own units
     const look = async (at) => {
-      await page.evaluate((y) => scrollTo(0, y), a + ((b - a) * at) / total); await sleep(1100);
+      await page.evaluate((y) => scrollTo(0, y), a + ((b - a) * at) / total); await played(page, 1100);
       return page.evaluate(() => {
         const h = document.querySelector('#stage').getBoundingClientRect();
         const shown = [...document.querySelectorAll('.ff-subject > div')].filter((s) => getComputedStyle(s).visibility !== 'hidden'), top = shown[shown.length - 1];
