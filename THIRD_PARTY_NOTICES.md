@@ -20,13 +20,6 @@ Form & Force is released under the [MIT License](LICENSE). This file lists the t
 
 The OFL allows the fonts to be used, embedded in documents such as the documentation site, and rendered into images. The subsets are modified versions and remain under the OFL. Neither font declares a Reserved Font Name, so the subsets keep their original names. They are not sold on their own.
 
-### The kit's photographs
-
-- Files: the 14 pictures in `skills/form-and-force/assets/kit/photos/`, used by the kit's layouts, experiences and galleries.
-- Made by NACA and NASA (Ames, Langley, Glenn and Goddard) and the Expedition 35 crew. Works of the US government, in the public domain in the United States.
-- Each picture's creator, title, date, source page and changes are in [`credits.json`](skills/form-and-force/assets/kit/photos/credits.json). They were cropped, resized and re-encoded.
-- NASA does not endorse this project. The pictures are sample content: a page built with the kit brings its own.
-
 ### The GitHub mark
 
 The site's landing page links to the repository with the GitHub mark in its top bar, as GitHub's logo guidelines allow for linking to GitHub. It is GitHub's trademark and is not covered by this repository's licence.

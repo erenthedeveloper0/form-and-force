@@ -305,10 +305,12 @@ const mismatchOnly = openAt('system') && open.some((o) => o.id === 'direction-mi
 const belowText = (id) => `${id.replace('-', ' ')} ${mark(id)}/${weightOf(id)} below ${minOf(id)}`;
 // Under its minimum, each of these sends the work back to the system it was derived from.
 const SYSTEM_MINS = ['art-direction', 'composition', 'motion'];
-if ((serious('concept') || openAt('concept') || ['finish', 'worse'].includes(twin.outcome) || unoriginal || below.includes('specificity')) && !mismatchOnly) {
+// Under its minimum, each of these sends it back to the idea.
+const IDEA_MINS = ['concept', 'specificity'];
+if ((serious('concept') || openAt('concept') || ['finish', 'worse'].includes(twin.outcome) || unoriginal || IDEA_MINS.some((id) => below.includes(id))) && !mismatchOnly) {
   computed = 'REDIRECT';
-  because = [serious('concept') && 'a concept-level finding', openAt('concept') && 'generic template output', ['finish', 'worse'].includes(twin.outcome) && `the twin test found ${twin.outcome === 'worse' ? 'the twin would serve better' : 'differences of finish only'}`,
-    unoriginal && `originality ${mark('originality')}/${weightOf('originality')} is weak`, below.includes('specificity') && belowText('specificity')].filter(Boolean).join('; ');
+  because = [serious('concept') && 'a concept-level finding', ...open.filter((o) => o.level === 'concept').map((o) => o.name.toLowerCase()), ['finish', 'worse'].includes(twin.outcome) && `the twin test found ${twin.outcome === 'worse' ? 'the twin would serve better' : 'differences of finish only'}`,
+    unoriginal && `originality ${mark('originality')}/${weightOf('originality')} is weak`, ...IDEA_MINS.filter((id) => below.includes(id)).map(belowText)].filter(Boolean).join('; ');
 } else if (serious('system') || openAt('system') || twin.outcome === 'first-screen' || SYSTEM_MINS.some((id) => below.includes(id)) || mismatchOnly) {
   computed = 'REWORK';
   because = [serious('system') && 'a system-level finding', ...open.filter((o) => o.level === 'system').map((o) => o.name.toLowerCase()), twin.outcome === 'first-screen' && 'the device shapes the first screen only',

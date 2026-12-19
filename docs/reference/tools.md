@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships <span data-count="tools">22</span> command-line tools, <span data-count="shared-modules">4</span> shared modules and <span data-count="data-tables">6</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">24</span> command-line tools, <span data-count="shared-modules">6</span> shared modules and <span data-count="data-tables">8</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -410,7 +410,7 @@ node scripts/jury_score.mjs template [--scope M|L|XL|review]   # a blank record
 node scripts/jury_score.mjs rubric [--json]                    # the rubric, thresholds, bands and disqualifiers
 ```
 
-The record holds who judged, what evidence they saw, the cold read (including what the visitor was trying to do), the twin test, the jury's answers to the uniqueness questions, a band, points and evidence for each of nine dimensions, the fourteen disqualifiers and the findings ([jury.md §6](../../skills/form-and-force/references/jury.md#6-nine-dimensions-out-of-100)).
+The record holds who judged, what evidence they saw, the cold read (including what the visitor was trying to do), the twin test, the jury's answers to the uniqueness questions, a band, points and evidence for each of ten dimensions, the sixteen disqualifiers and the findings ([jury.md §6](../../skills/form-and-force/references/jury.md#6-ten-dimensions-out-of-100)).
 
 | Dimension | Weight | Minimum to ship |
 |---|---|---|

@@ -19,6 +19,7 @@ secrets.yaml
 
 # Personal Claude Code settings
 .claude/settings.local.json
+.claude/worktrees/
 CLAUDE.local.md
 
 # Python

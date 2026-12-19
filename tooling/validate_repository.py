@@ -113,11 +113,9 @@ ALLOWED_MEDIA = {
 # Rendered brand files are original artwork. A rendered file is accepted when
 # this manifest, written by brand/build.mjs, records its exact SHA-256.
 BRAND_MANIFEST = "brand/manifest.json"
-# The kit's sample photographs. Each is accepted when this file names its creator,
-# its source and a licence that allows redistribution.
-PHOTO_CREDITS = f"{SKILL}/assets/kit/photos/credits.json"
-PHOTO_FIELDS = ("creator", "title", "license", "source", "alt")
-PHOTO_LICENSES = re.compile(r"^(Public domain\b|CC0\b)")
+# The kit ships no picture of anything. Its pages show drawn placeholders that say what belongs there, so a
+# photograph can never travel from the kit into somebody's site.
+KIT_ASSETS = f"{SKILL}/assets/kit/"
 # Files allowed past MAX_FILE_BYTES, with the reason.
 LARGE_FILES = {"brand/source/storyboard.png": "the maintainer's original storyboard, kept byte for byte"}
 MAX_FILE_BYTES = 1024 * 1024
@@ -705,36 +703,8 @@ def brand_manifest(root, files):
         return {}, [err(BRAND_MANIFEST, f"cannot read the brand manifest: {type(e).__name__}: {e}")]
 
 
-def photo_credits(root, files):
-    """The kit photographs cleared for redistribution, and what is wrong with the rest of the list."""
-    if PHOTO_CREDITS not in files:
-        return set(), []
-    try:
-        entries = [(e["file"], e) for e in json.loads(read_text(root, PHOTO_CREDITS))]
-    except (json.JSONDecodeError, KeyError, TypeError) as e:
-        return set(), [err(PHOTO_CREDITS, f"cannot read the photo credits: {type(e).__name__}: {e}")]
-    folder, published = PHOTO_CREDITS.rsplit("/", 1)[0], set(files)
-    cleared, out = set(), []
-    for name, entry in entries:
-        rel = f"{folder}/{name}"
-        missing = [f for f in PHOTO_FIELDS if not str(entry.get(f) or "").strip()]
-        if rel not in published:
-            out.append(err(PHOTO_CREDITS, f"credits {name}, which is not published"))
-        elif missing:
-            out.append(err(PHOTO_CREDITS, f"{name} has no {', '.join(missing)}"))
-        elif not PHOTO_LICENSES.match(entry["license"]):
-            out.append(err(PHOTO_CREDITS, f"{name}: \"{entry['license']}\" is not public domain or CC0"))
-        elif not entry["source"].startswith("https://"):
-            out.append(err(PHOTO_CREDITS, f"{name}: the source is not an https link"))
-        else:
-            cleared.add(rel)
-    return cleared, out
-
-
 def check_publication(root, files):
     rendered, out = brand_manifest(root, files)
-    photos, problems = photo_credits(root, files)
-    out += problems
     published = set(files)
     for rel, digest in sorted(rendered.items()):
         if rel not in published:
@@ -748,7 +718,10 @@ def check_publication(root, files):
                 out.append(err(rel, f"{why} must not be published; add it to .gitignore"))
                 break
         ext = os.path.splitext(rel)[1].lower()
-        if ext in MEDIA_EXTENSIONS and rel not in ALLOWED_MEDIA and rel not in rendered and rel not in photos:
+        if ext in MEDIA_EXTENSIONS and rel not in ALLOWED_MEDIA and rel not in rendered:
+            if rel.startswith(KIT_ASSETS):
+                out.append(err(rel, "the kit ships no photographs or films; draw a labelled placeholder (assets/kit/placeholders/)"))
+                continue
             reason = "third-party website screenshot" if rel.startswith("research/captures/") else "media file"
             out.append(err(rel, f"{reason} without recorded license provenance (see CONTRIBUTING.md)"))
         size = os.path.getsize(os.path.join(root, rel))

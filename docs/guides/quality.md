@@ -81,7 +81,7 @@ The jury judges the rendered work, never its memory of the code.
 2. **Evidence:** the audit at every width the scope needs, the whole page, the states (navigation open on a phone, the focus walk, hover, an error), the uniqueness report, the reduced-motion version, a filmstrip for each designed interaction, and the interaction check's report.
 3. **Cold read:** from `first.jpg` alone, before reopening the brief: what this is, its attitude, the one thing you will remember, and what shape survives the blur; then, from the flatplan, what a visitor came to do and whether the page lets them.
 4. **Twin test:** what the page does that the twin does not. Differences of finish only mean the direction failed.
-5. **Nine dimensions, out of 100**, each marked first with a band in words (weak, competent, strong, distinguished, exceptional), then with points inside the band, then with evidence that points at an image or a measure:
+5. **Ten dimensions, out of 100**, each marked first with a band in words (weak, competent, strong, distinguished, exceptional), then with points inside the band, then with evidence that points at an image or a measure:
 
 | Dimension | Points | Ship needs |
 |---|---|---|

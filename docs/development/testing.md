@@ -57,7 +57,7 @@ Requirements: Python 3.11 or newer. Node 18 or newer is strongly recommended. No
 - **The motion tokens** stay inside the bands printed in the skill for all sixteen characters and at the extremes; bound characters never overshoot; no two characters are identical; every token a recipe uses is one the generator emits.
 - **The design-facts thresholds**, replayed on facts recorded from the fixture pages: the default page is questioned, the directed page is not, and every question reads as a question.
 - **The documents:** every `file §N` pointer resolves, every script named exists and is routed from `SKILL.md`, every question a tool can raise is explained in a reference, the retired method's files and terms do not return, and the jury stays separate from the floor.
-- **The rubric** is one table: the weights and ship minimums in `jury_score.mjs` match the table in `jury.md` §6, the jury brief and the report template, and the fourteen disqualifiers are each named in the table's rules.
+- **The rubric** is one table: the weights and ship minimums in `jury_score.mjs` match the table in `jury.md` §6, the jury brief and the report template, and the sixteen disqualifiers are each named in the table's rules.
 
 `test_design_intelligence.py` checks the mechanisms added in 0.3 and 0.4, each with a passing and a failing case:
 

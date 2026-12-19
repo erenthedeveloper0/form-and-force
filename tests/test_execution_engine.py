@@ -298,7 +298,8 @@ class Start(Temp):
     ]
 
     def start(self, brief, *extra, cwd=None):
-        return node("start.mjs", brief, "--seed", "test-seed", "--history", self.history, *extra, cwd=cwd or self.dir, env=self.env)
+        """A dealt job: the path of a section, and the fallback of a site whose ideas did not hold (test_concept.py has the other)."""
+        return node("start.mjs", brief, "--deal", "--seed", "test-seed", "--history", self.history, *extra, cwd=cwd or self.dir, env=self.env)
 
     def test_the_brief_sets_site_type_and_register(self):
         for brief, site, register in self.PROMPTS:
@@ -369,8 +370,9 @@ class Start(Temp):
         out = node("start.mjs", "choose", "B", "--css", "css/ff-tokens.css", "--history", self.history, cwd=self.dir, env=self.env)
         self.assertEqual(out.returncode, 0, out.stderr)
         css = Path(self.dir, "css", "ff-tokens.css").read_text(encoding="utf-8")
-        for token in ("@import url(", "--ff-ground:", "--ff-accent:", "--font-display:", "--dur-move:", "prefers-reduced-motion"):
+        for token in ('<link rel="stylesheet" href="https://', "--ff-ground:", "--ff-accent:", "--font-display:", "--dur-move:", "prefers-reduced-motion"):
             self.assertIn(token, css)
+        self.assertNotIn("@import", css, "an imported font is found late and delays the first text")
         plan = load(Path(self.dir, ".ff", "plan.json"))
         self.assertEqual(plan["chosen"]["label"], "B")
         self.assertTrue(plan["chosen"]["kit"])
@@ -398,7 +400,7 @@ class Gate(Temp):
         return json.loads(out.stdout) if out.stdout.strip() else None
 
     def started(self):
-        out = node("start.mjs", "Make me a portfolio website.", "--seed", "g", "--history", self.history, cwd=self.dir, env=self.env)
+        out = node("start.mjs", "Make me a portfolio website.", "--deal", "--seed", "g", "--history", self.history, cwd=self.dir, env=self.env)
         self.assertEqual(out.returncode, 0, out.stderr)
 
     def test_no_build_no_gate(self):
@@ -469,7 +471,7 @@ class Gate(Temp):
         r = json.loads(node("gate.mjs", "--json", cwd=self.dir).stdout)
         audit = next(c for c in r["checks"] if c["id"] == "audit")
         self.assertFalse(audit["ok"])
-        self.assertIn("before the last change", audit["text"])
+        self.assertIn("earlier version", audit["text"])
 
     def test_evidence_is_written_only_inside_a_build(self):
         out = node("slop_scan.mjs", ".", cwd=self.dir)

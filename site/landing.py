@@ -255,7 +255,7 @@ class Landing:
         gates = [(plain(r[0]), self.inline(r[1].replace("§3", "[§3](floor.md#3-failures-fix-without-exception)"), FLOOR))
                  for r in table_rows(self.read(FLOOR), "2. Hard gates")]
         jury = self.read(JURY)
-        dims = [f"{plain(r[0])} · {plain(r[1])}" for r in table_rows(jury, "6. Nine dimensions, out of 100")]
+        dims = [f"{plain(r[0])} · {plain(r[1])}" for r in table_rows(jury, "6. Ten dimensions, out of 100")]
         verdicts = [(plain(r[0]), plain(r[1])) for r in table_rows(jury, "10. Verdicts and the loop")]
         gate_items = "".join(f'<li><span class="k">{esc(g)}</span><span class="v">{text}</span></li>' for g, text in gates)
         dim_items = "".join(f'<li><span class="k">{i + 1:02d}</span><span class="v">{esc(d)}</span></li>' for i, d in enumerate(dims))
@@ -271,7 +271,7 @@ class Landing:
     </div>
     <div class="ledger">
       <div><h3 class="label">The floor: ten hard gates, never traded</h3><ol class="pairs gates">{gate_items}</ol></div>
-      <div><h3 class="label">The jury: nine dimensions, out of 100, marked from rendered evidence</h3><ol class="pairs dims">{dim_items}</ol></div>
+      <div><h3 class="label">The jury: ten dimensions, out of 100, marked from rendered evidence</h3><ol class="pairs dims">{dim_items}</ol></div>
     </div>
   </div>
 </section>'''

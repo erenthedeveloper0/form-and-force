@@ -94,13 +94,30 @@
   },
   {
    "stage": "direct",
+   "ref": "references/concept.md",
+   "why": "How a page or site gets its one idea: the brand material, twelve seeds, what kills the obvious, three treatments, the cold critic, the execution map and the proposal. The core of the method.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "direct",
+   "ref": "references/direction.md",
+   "sections": "§3–4, §8–9",
+   "why": "The register, the twin, choosing from the board by looking, and the commitment.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "direct",
    "ref": "references/direction.md",
    "sections": "§3–9",
    "why": "The register, the twin, the hand, devices, the tests before sketching, the board and the commitment. The core of the method.",
    "scopes": [
-    "M",
-    "L",
-    "XL"
+    "M"
    ]
   },
   {

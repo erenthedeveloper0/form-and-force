@@ -29,7 +29,7 @@ Six documents the agent fills in, in [`skills/form-and-force/assets/`](../../ski
 
 ## Jury brief
 
-[`jury-brief.md`](../../skills/form-and-force/assets/jury-brief.md). What a juror in a fresh context receives with the evidence, and nothing else until the cold read is written: the cold read from the images only (and the visitor's task, from the flatplan), the facts, filmstrips and interaction report, then the direction brief and the uniqueness report, the nine dimensions out of 100, findings in five parts, and the verdict computed by `jury_score.mjs`. It keeps the person who wrote the rationale out of the judgement.
+[`jury-brief.md`](../../skills/form-and-force/assets/jury-brief.md). What a juror in a fresh context receives with the evidence, and nothing else until the cold read is written: the cold read from the images only (and the visitor's task, from the flatplan), the facts, filmstrips and interaction report, then the direction brief and the uniqueness report, the ten dimensions out of 100, findings in five parts, and the verdict computed by `jury_score.mjs`. It keeps the person who wrote the rationale out of the judgement.
 
 ## Handoff report
 

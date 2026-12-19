@@ -372,7 +372,7 @@ class Feedback(Temp):
 
     def test_the_gate_asks_for_a_verdict_on_each_reference_it_handed_over(self):
         env = {**os.environ, **self.env}
-        out = run([NODE, str(SCRIPTS / "start.mjs"), "Make me a portfolio website.", "--seed", "refs", "--history", self.history], cwd=self.dir, env=env)
+        out = run([NODE, str(SCRIPTS / "start.mjs"), "Make me a portfolio website.", "--deal", "--seed", "refs", "--history", self.history], cwd=self.dir, env=env)
         self.assertEqual(out.returncode, 0, out.stderr)
         run([NODE, str(SCRIPTS / "start.mjs"), "choose", "A", "--history", self.history], cwd=self.dir, env=env)
         refs = load(Path(self.dir, ".ff", "plan.json"))["chosen"]["refs"]

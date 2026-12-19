@@ -194,29 +194,9 @@ class Mutations(unittest.TestCase):
         write(self.root, "docs/screenshot.png", "fake image")
         self.assertError("publication safety", "docs/screenshot.png", "provenance")
 
-    def test_kit_photographs_need_a_full_credit_and_a_free_licence(self):
-        credits = vr.PHOTO_CREDITS
-        folder = credits.rsplit("/", 1)[0]
-        good = json.loads(read(self.root, credits))
-        first = good[0]["file"]
-
-        def change(**fields):
-            write(self.root, credits, json.dumps([{**good[0], **fields}, *good[1:]]))
-
-        self.assertEqual(errors(self.root, "publication safety"), [], "every photograph in the kit is credited")
-        write(self.root, f"{folder}/uncredited.webp", "fake image")
-        self.assertError("publication safety", "uncredited.webp", "provenance")
-        os.remove(os.path.join(self.root, folder, "uncredited.webp"))
-        change(creator=" ")
-        self.assertError("publication safety", "credits.json", first, "creator")
-        change(license="CC BY-NC 4.0")
-        self.assertError("publication safety", "credits.json", "CC BY-NC 4.0", "public domain")
-        change(source="images.nasa.gov")
-        self.assertError("publication safety", "credits.json", "https")
-        change(file="gone.webp")
-        self.assertError("publication safety", "credits.json", "gone.webp", "not published")
-        write(self.root, credits, "{")
-        self.assertError("publication safety", "credits.json", "cannot read")
+    def test_the_kit_ships_no_photograph(self):
+        write(self.root, f"{vr.KIT_ASSETS}photos/harbour.webp", "fake image")
+        self.assertError("publication safety", "photos/harbour.webp", "the kit ships no photographs")
 
     def test_machine_specific_path(self):
         write(self.root, "docs/notes.md", "Saved to /" + "Users/someone/Desktop/out.txt\n")

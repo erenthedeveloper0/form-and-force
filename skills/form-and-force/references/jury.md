@@ -286,7 +286,7 @@ Rank findings by level first (concept, then system, then execution), and inside 
 | **Ship** | 86 or more, every minimum met, nothing weak, no disqualifier open, the floor passes | Report |
 | **Refine** | Direction and system hold; the total is under 86, or components are under their minimum, or a dimension without a minimum is weak, or execution findings or disqualifiers remain (a failed interaction check among them), or the floor has not passed | Fix them, regather the affected evidence, judge those dimensions again |
 | **Rework** | The device is right, and the system built from it does not carry it: first-screen only, art direction, composition or motion under its minimum, a system disqualifier, or a build that does not match the chosen frame | Return to the chosen frame and re-derive composition, type or motion ([direction.md](direction.md) §10) |
-| **Redirect** | No idea of its own: a twin test of finish only or worse, weak originality, specificity under its minimum, generic template output, or a concept finding | Return to the hand: the runner-up frame, or a new deal |
+| **Redirect** | No idea of its own: a twin test of finish only or worse, weak originality, the concept or specificity under its minimum, generic template output, a swappable concept, or a concept finding | Return to the ideas: the runner-up treatment, or new seeds ([concept.md](concept.md)) |
 
 `jury_score.mjs` applies this table in order from the bottom up, so the most serious condition wins, and exits 0 only on ship. It refuses a record whose stated verdict is more lenient than the one computed; a stricter verdict needs one sentence of reason. Without rendered evidence the verdict is provisional and the visual jury is BLOCKED (exit 3), never a pass. With `--previous`, it names the findings that survived a round of changes and the marks that fell.
 
@@ -295,7 +295,7 @@ floor  →  evidence pack  →  cold read  →  twin test  →  marks  →  find
    ↑                                                                                  │
    └──────────── refine: fix, regather ───────────────────────────────────────────────┤
                  rework: back to the frame ───────────────────────────────────────────┤
-                 redirect: back to the hand ──────────────────────────────────────────┘
+                 redirect: back to the ideas ─────────────────────────────────────────┘
 ```
 
 Limits:

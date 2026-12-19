@@ -129,7 +129,7 @@ start → read → register → twin → hand → check → sketches on a board 
 4. **Sketch** each frame, put them on one board, and **choose by looking**, or reject them all and deal again.
 5. **Derive** composition, type, colour, imagery and motion from the chosen frame, find real or honestly generated pictures, and **build** in the project's stack with the kit's parts.
 6. **Clear the floor**: ten pass-or-fail gates for accessibility, function, responsiveness, performance and honesty, then the **uniqueness gate**, which compares the built page's structure with the stock pages, the committed direction and recent projects.
-7. **Sit the jury** on the rendered page at five widths: a cold read, a test against the twin, nine dimensions marked out of 100 with evidence (motion, art direction and composition weigh most), and a verdict computed from the marks that can send the work back to the idea.
+7. **Sit the jury** on the rendered page at five widths: a cold read, a test against the twin, ten dimensions marked out of 100 with evidence (motion, art direction and composition weigh most), and a verdict computed from the marks that can send the work back to the idea.
 8. **Pass the gate**: the work is finished when every check has run after the last change and the jury ships it, not when the agent says so.
 
 The loop scales to the job: a one-line fix gets a short pass, a flagship site gets all of it. Every
@@ -148,7 +148,7 @@ step and every word the method uses is explained in [How it works](docs/how-it-w
 | Imagery | Licensed photographs from open collections with their credits, and generated stills in the page's palette, labelled as sample | [Imagery sourcing](skills/form-and-force/references/imagery-sourcing.md) |
 | Component atlas | 180 components with their job, states, behaviour and tests, searched one at a time, never copied | [Reference](docs/reference/component-atlas.md) |
 | The floor | Ten hard gates: WCAG 2.2 AA, no overflow, visible focus, reduced motion, real controls, no fabricated proof, performance budgets | [Guide](docs/guides/quality.md) |
-| The jury | A cold read from the first screen, the twin test, nine dimensions out of 100 with evidence, the interaction check, and four verdicts computed from the marks | [Guide](docs/guides/quality.md#the-jury) |
+| The jury | A cold read from the first screen, the twin test, ten dimensions out of 100 with evidence, the interaction check, and four verdicts computed from the marks | [Guide](docs/guides/quality.md#the-jury) |
 
 Every decision cites a fact about the subject. Nothing is invented: missing testimonials, logos and
 numbers become labelled slots. The agent works in your stack and keeps your uncommitted work, and its
@@ -158,7 +158,7 @@ report says what ran, what passed and what was not verified.
 
 ## Tools
 
-The skill ships with <span data-count="tools">22</span> command-line tools. They need nothing beyond Node and work offline,
+The skill ships with <span data-count="tools">24</span> command-line tools. They need nothing beyond Node and work offline,
 except `assets` (open image collections) and `browser setup`; the rendered tools also use Playwright,
 which `browser` finds or installs into the skill's own cache.
 
@@ -257,10 +257,10 @@ were run on 0.4.0, to find out why it failed.
 
 - **The full method**, from reading the subject to the jury's verdict, routed by `SKILL.md` so a
   small fix reads little and a full site reads everything it needs.
-- **<span data-count="references">23</span> references** covering direction, composition, typography, colour and imagery, creative
+- **<span data-count="references">24</span> references** covering direction, composition, typography, colour and imagery, creative
   coding, motion, the kit, site types, imagery sourcing, experience flow, components, accessibility,
   responsive design, performance and security, and **<span data-count="templates">6</span> templates** the agent fills in.
-- **<span data-count="tools">22</span> tools** with one command-line contract; the rendered ones work in a real browser.
+- **<span data-count="tools">24</span> tools** with one command-line contract; the rendered ones work in a real browser.
 - **The kit**: <span data-count="parts">50</span> parts, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> experiences, and **F.O.R.C.E.**, which
   retrieves the few that fit, benchmarked on 32 reviewed briefs.
 - **Two hooks** in the plugin: activation before the first file, and the finish gate.

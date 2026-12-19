@@ -37,7 +37,7 @@ The skill scales the method to the job. A fix gets a short pass. A full site get
 | **Direct** | Sets a register and says why, writes down "the twin" (the page any competent agent would make), deals a hand of cards and sketches each frame | For large work: which frame on the sketch board to build. Claude recommends one |
 | **Derive and build** | Extracts composition, type, colour and motion from the chosen frame, then builds in your stack | Nothing, usually |
 | **Floor** | Runs your build, typecheck, lint and tests, the static scan and the rendered audit, and checks the ten gates | Nothing |
-| **Jury** | Judges the rendered page from screenshots and filmstrips: a cold read, a test against the twin, nine dimensions out of 100 with evidence, and a verdict computed from them | Nothing; a "rework" or "redirect" verdict sends it back to work |
+| **Jury** | Judges the rendered page from screenshots and filmstrips: a cold read, a test against the twin, ten dimensions out of 100 with evidence, and a verdict computed from them | Nothing; a "rework" or "redirect" verdict sends it back to work |
 | **Gate** | Keeps working until every check has run since the last change and the jury ships the page. If you are happy with the work as it is, say so: the gate records your words and lets the session end | Nothing |
 | **Report** | Hands over the direction, what changed, every command with its actual result, the jury's marks, open findings and anything unverified | Decisions only you can make |
 
