@@ -62,6 +62,11 @@ export function commitChoice(file, entry, hand = null) {
   return saveHistory(file, h);
 }
 
+// Where things stood on the pages of other projects (uniqueness.mjs --remember): layouts a new page may not wear.
+export function otherLayouts(history, project) {
+  return history.committed.filter((c) => c.project !== project && c.layout && c.layout.d).slice(-12).map((c) => ({ id: `project ${c.at}`, kind: 'project', at: c.at, raster: c.layout }));
+}
+
 // Structural signatures recorded for other projects: what to compare a new direction or build against.
 export function otherSignatures(history, project) {
   const out = [];

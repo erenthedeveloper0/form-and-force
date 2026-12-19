@@ -145,7 +145,7 @@ Follow [references/jury.md](references/jury.md); judge the rendered work, never 
 
 1. **Who judges:** never the builder defending its rationale. A fresh context or the user gets the evidence and [assets/jury-brief.md](assets/jury-brief.md) and nothing else until its cold read is written (XL, and L with a new direction).
 2. **Cold read** from `first.jpg` alone, then the flatplan; then the **twin test**: what the page does that the twin does not. Differences of finish only mean the direction failed.
-3. **Mark nine dimensions out of 100**, the whole site: a band in words, points inside it, evidence. Answer the disqualifiers. Findings name where, what is seen, why it weakens the work, the change and its level.
+3. **Mark ten dimensions out of 100**, the whole site: a band in words, points inside it, evidence. Answer the disqualifiers. Findings name where, what is seen, why it weakens the work, the change and its level.
 4. **The verdict is computed:** ship needs 86 and the dimension minimums. A juror may be stricter than the script, never more lenient. Rounds are limited.
    ```bash
    node "${CLAUDE_SKILL_DIR}/scripts/jury_score.mjs" .ff/jury.json [--previous .ff/jury-1.json]

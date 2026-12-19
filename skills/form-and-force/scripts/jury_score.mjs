@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 // Score a jury and decide the verdict from it. Reads the jury's record
 // (.ff/jury.json: who judged, what evidence they saw, the cold read, the twin
-// test, a band and points for each of nine dimensions with evidence, the
+// test, a band and points for each of ten dimensions with evidence, the
 // disqualifiers and the findings) and checks it before it adds anything up:
 //   - the judge is not the builder defending its own rationale;
 //   - the evidence covers the page: the required widths, the whole page, its
@@ -30,18 +30,20 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { latest, loadEvidence, record } from './evidence.mjs';
 
-// Version 2 of the rubric (references/jury.md §6). Version 1 had eight dimensions led by
-// originality at 20 points; records marked on it are refused with a pointer to this one.
-const RUBRIC_VERSION = 2;
+// Version 3 of the rubric (references/jury.md §6). Version 1 had eight dimensions led by originality at 20
+// points. Version 2 had nine and no mark for the idea, so a well-made page without one could ship. Records
+// marked on either are refused with a pointer to this one.
+const RUBRIC_VERSION = 3;
 const RUBRIC = [
-  { id: 'art-direction', name: 'Art direction and visual impact', weight: 16, min: 12, asks: 'One concept held across image, type, colour, space and story, with the force to be remembered: a first screen and a peak that land' },
-  { id: 'composition', name: 'Composition and layout quality', weight: 14, min: 10, asks: 'Hierarchy, balance, rhythm, grid and space; sections composed for their content and varied within one system; the whole page as considered as its first screen' },
-  { id: 'motion', name: 'Motion and transitions', weight: 16, min: 12, asks: 'A motion system with a character: entrances, scroll, feedback and transitions choreographed by role, every trigger firing, interruptible, reduced motion designed, smooth' },
-  { id: 'imagery', name: 'Imagery and media direction', weight: 12, min: null, asks: 'Media chosen and directed for this subject: what each image says, its crop and focal point, its relation to the type, its sequence; real, lawful, sharp and in proportion' },
-  { id: 'components', name: 'Component and interaction craftsmanship', weight: 12, min: 9, asks: 'Components that work completely (every state, keyboard, touch, focus, interruption, clean-up) and are built visually for this project, not pasted from a library' },
-  { id: 'specificity', name: 'Subject specificity and site coherence', weight: 10, min: 8, asks: 'The subject communicated with real content and accurate claims; decisions connect to its facts; the conventions the visitor needs are kept; it could not be another company\'s site' },
-  { id: 'typography', name: 'Typography and hierarchy', weight: 7, min: null, asks: 'Suitable faces, clear roles, display and text contrast, proportion, readability, precise setting' },
-  { id: 'originality', name: 'Originality and distinctiveness', weight: 5, min: null, asks: 'A composition of its own, structurally different from the category template and from earlier work, distinctive where the subject earns it' },
+  { id: 'concept', name: 'Concept', weight: 14, min: 10, asks: 'One big idea that comes from this brand and could not run for a competitor; seen on the first screen, paid off in a signature moment, carried through the page, and quiet where it should be' },
+  { id: 'art-direction', name: 'Art direction and visual impact', weight: 12, min: 9, asks: 'One concept held across image, type, colour, space and story, with the force to be remembered: a first screen and a peak that land' },
+  { id: 'composition', name: 'Composition and layout quality', weight: 12, min: 9, asks: 'Hierarchy, balance, rhythm, grid and space; sections composed for their content and varied within one system; the whole page as considered as its first screen' },
+  { id: 'motion', name: 'Motion and transitions', weight: 14, min: 10, asks: 'A motion system with a character: entrances, scroll, feedback and transitions choreographed by role, every trigger firing, interruptible, reduced motion designed, smooth' },
+  { id: 'imagery', name: 'Imagery and media direction', weight: 11, min: null, asks: 'Media chosen and directed for this subject: what each image says, its crop and focal point, its relation to the type, its sequence; real, lawful, sharp and in proportion' },
+  { id: 'components', name: 'Component and interaction craftsmanship', weight: 11, min: 8, asks: 'Components that work completely (every state, keyboard, touch, focus, interruption, clean-up) and are built visually for this project, not pasted from a library' },
+  { id: 'specificity', name: 'Subject specificity and site coherence', weight: 8, min: 6, asks: 'The subject communicated with real content and accurate claims; decisions connect to its facts; the conventions the visitor needs are kept; it could not be another company\'s site' },
+  { id: 'typography', name: 'Typography and hierarchy', weight: 6, min: null, asks: 'Suitable faces, clear roles, display and text contrast, proportion, readability, precise setting' },
+  { id: 'originality', name: 'Originality and distinctiveness', weight: 4, min: null, asks: 'A composition of its own, structurally different from the category template and from earlier work, distinctive where the subject earns it' },
   { id: 'finish', name: 'Responsive, accessible and technical finish', weight: 8, min: null, asks: 'Precision at every width and state, accessible beyond the floor, fast, no rendered defects, nothing unfinished' },
 ];
 const PASS_TOTAL = 86;
@@ -68,7 +70,9 @@ const DISQUALIFIERS = [
   ['unfinished-sections', 'system', 'Unfinished or empty sections'],
   ['missing-content', 'system', 'Essential product content missing'],
   ['direction-mismatch', 'system', 'A major mismatch between the chosen direction and the build'],
+  ['unrelated-imagery', 'system', 'Imagery that does not belong to this brand'],
   ['generic-template', 'concept', 'Generic template output with no project-specific reason'],
+  ['swappable-concept', 'concept', 'A swappable concept: it would work as well with a competitor\'s name on it'],
 ];
 const VERDICTS = ['SHIP', 'REFINE', 'REWORK', 'REDIRECT'];
 const ROUNDS = { M: 1, L: 2, XL: 3, REVIEW: 1 };
@@ -109,7 +113,9 @@ if (argv[0] === 'template') {
       reducedMotion: true, floor: { status: 'PASS | FAIL | NOT RUN' }, uniqueness: { status: 'PASS | PARTIAL | FAIL | NOT RUN', file: '<uniqueness.mjs --json output saved to a file>' },
       interactions: { status: 'PASS | FAIL | NOT RUN', file: '<interactions.json written by interaction_check.mjs>' } },
     coldRead: { what: '', attitude: '', remember: '', blur: '', next: '', peak: '', swappable: '', phone: '', task: '' },
-    twinTest: { outcome: 'structural | first-screen | finish | worse', differences: [''], competitorSwap: '' },
+    conceptRead: { idea: '<the idea in one sentence, as you saw it, before reading the brief>', signature: '<the moment you would describe to a friend, and where it is>', carried: ['<where else on the page the idea is at work>'], quiet: '<where it steps back>' },
+    twinTest: { outcome: 'structural | first-screen | finish | worse', differences: [''], competitorSwap: '<what breaks when a competitor\'s name is put on it>', fitsCompetitor: 'true | false' },
+    images: [{ where: '<the image, and the screen it is on>', shows: '<what is in it>', belongs: 'true | false: does it have a reason to be on this brand\'s site' }],
     uniqueness: { identity: '', memorable: '', interaction: '', mistakenFor: '' },
     scores: Object.fromEntries(RUBRIC.map((d) => [d.id, { band: BANDS.map((b) => b.id).join(' | '), points: 0, evidence: ['<what is seen, and where: first.jpg at 1440, screen 4 of the flatplan, the strip, a measured fact>'] }])),
     critical: Object.fromEntries(DISQUALIFIERS.map(([id]) => [id, false])),
@@ -140,8 +146,10 @@ const scope = String(j.scope || '').toUpperCase();
 if (!ROUNDS[scope]) errors.push('scope must be M, L, XL or review (S work has no jury: the floor and a look are enough)');
 // A record on the first rubric cannot be read against this one: say so alone, rather than under a dozen errors
 // that only follow from it.
-if (j.scores && (j.scores.craft || j.scores.authenticity) && !j.scores.imagery) {
-  const why = `this record was marked on the eight-dimension rubric (version 1). Mark it again on the current one (version ${RUBRIC_VERSION}: jury_score.mjs rubric, or a blank record from jury_score.mjs template), from the same evidence`;
+const older = j.scores && (j.scores.craft || j.scores.authenticity) && !j.scores.imagery ? 'the eight-dimension rubric (version 1)'
+  : j.scores && !j.scores.concept && (Number(j.version) || 2) < RUBRIC_VERSION ? 'the nine-dimension rubric (version 2)' : null;
+if (older) {
+  const why = `this record was marked on ${older}. Mark it again on the current one (version ${RUBRIC_VERSION}: jury_score.mjs rubric, or a blank record from jury_score.mjs template), from the same evidence`;
   if (argv.includes('--json')) console.log(JSON.stringify({ status: 'INVALID', rubric: RUBRIC_VERSION, verdict: null, errors: [why], warnings: [], notes: [] }, null, 2));
   else console.log(`jury_score: ${file}\n  x ${why}\nJURY: INVALID. The record cannot be scored on this rubric.`);
   process.exit(2);
@@ -204,6 +212,9 @@ if (scope !== 'M' && ['peak', 'swappable', 'phone', 'task'].some((k) => !filled(
 const twin = j.twinTest || {};
 if (!['structural', 'first-screen', 'finish', 'worse'].includes(twin.outcome)) errors.push('twinTest.outcome must be structural, first-screen, finish or worse');
 if (twin.outcome === 'structural' && !(twin.differences || []).some(filled)) errors.push('a structural twin test lists the differences it saw');
+if (typeof twin.fitsCompetitor !== 'boolean') errors.push('twinTest.fitsCompetitor must be true or false: put a competitor\'s name and logo on the page. Does it still work?');
+const read1 = j.conceptRead || {};
+if (scope !== 'M' && ['idea', 'signature', 'quiet'].some((k) => !filled(read1[k]))) errors.push('the concept read is incomplete (conceptRead: idea, signature, quiet): say the idea as you saw it, before you read what it was meant to be');
 const u = j.uniqueness || {};
 for (const k of ['identity', 'memorable', 'interaction', 'mistakenFor']) if (!filled(u[k])) errors.push(`uniqueness.${k} is not answered (the jury's half of the ten questions: references/jury.md §5)`);
 
@@ -259,6 +270,13 @@ const weightOf = (id) => RUBRIC.find((d) => d.id === id).weight;
 // Originality has no minimum of its own (it is 5 points): strong or above is what the evidence can contradict.
 const strongAt = (id) => mark(id) >= weightOf(id) * 0.7;
 if (['finish', 'worse'].includes(twin.outcome) && strongAt('originality')) errors.push(`the twin test found differences of ${twin.outcome === 'worse' ? 'no benefit' : 'finish only'}, and originality is marked strong or above. Both cannot be true`);
+// The idea: what the swap, the twin and the reads say has to agree with its mark.
+if (twin.fitsCompetitor === true && !open.some((o) => o.id === 'swappable-concept')) errors.push('the page still works with a competitor\'s name on it (twinTest.fitsCompetitor): record critical.swappable-concept, with what could be anybody\'s');
+if ((twin.fitsCompetitor === true || ['finish', 'worse'].includes(twin.outcome)) && strongAt('concept')) errors.push('concept is marked strong or above while the page would fit a competitor, or differs from the twin in finish only. Both cannot be true');
+if (scope !== 'M' && strongAt('concept') && !(Array.isArray(read1.carried) ? read1.carried : []).some(filled)) errors.push('concept is marked strong or above and conceptRead.carried names no place past the first screen: an idea that stops there is an opening');
+const strangers = (Array.isArray(j.images) ? j.images : []).filter((x) => x && x.belongs === false);
+if (strangers.length && !open.some((o) => o.id === 'unrelated-imagery')) errors.push(`${strangers.length} image(s) do not belong to this brand (${strangers.map((x) => x.where || x.shows).slice(0, 2).join('; ')}): record critical.unrelated-imagery, with where they are`);
+if (strangers.length && strongAt('imagery')) errors.push('imagery is marked strong or above while an image does not belong. Both cannot be true');
 if (interStatus === 'FAIL' && !open.some((o) => INTERACTION_DQ.includes(o.id))) {
   const failedRuns = interReport ? [...(interReport.interactions || []), ...(interReport.probes || [])].filter((r) => r.status === 'FAIL').map((r) => r.id) : [];
   errors.push(`the interaction check failed${failedRuns.length ? ` (${[...new Set(failedRuns)].slice(0, 4).join(', ')})` : ''}: record critical.dead-interactions or critical.broken-animation-states with where it is, or, if the check's plan was wrong, fix the plan and run it again`);
@@ -267,6 +285,7 @@ if (interStatus === 'FAIL' && strongAt('components')) errors.push('components is
 if (uniqReport) {
   const failed = new Set((uniqReport.checks || []).filter((c) => c.status === 'FAIL').map((c) => c.id));
   if (failed.has('template') && !open.some((o) => o.id === 'generic-template')) errors.push('the uniqueness gate measured the page as a category template; record critical.generic-template, or justify the structure in the direction file and run the gate again');
+  if (failed.has('clone') && !open.some((o) => o.id === 'generic-template')) errors.push('the uniqueness gate measured the page as one of the kit\'s own layouts or an earlier project; record critical.generic-template with its name, or draw the page\'s own structure and run the gate again');
   if (failed.has('direction') && !open.some((o) => o.id === 'direction-mismatch')) errors.push('the uniqueness gate measured a mismatch between the chosen frame and the build; record critical.direction-mismatch, or record why the change was a decision');
   if (failed.has('template') && strongAt('originality')) errors.push('originality is marked strong or above while the page measures as a category template');
   if (failed.has('motion') && !findings.some((f) => /motion|reveal|fade|choreograph|moment/i.test(`${f.seen || ''} ${f.where || ''} ${f.change || ''} ${f.why || ''} ${f.category || ''}`))) errors.push('the uniqueness gate measured one fade-up as the page\'s whole entrance vocabulary; record a finding about the motion (which sections get their own moment, and how), or justify it in the direction');

@@ -50,7 +50,7 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
 | **Board** | The frames rendered side by side, wide and narrow, with blurred thumbnails and a measure of whether they really differ |
 | **Floor** | Ten pass-or-fail gates (accessibility, function, overflow, focus, reduced motion, real controls, honesty, performance), plus failures fixed without exception |
 | **Registry of defaults** | Patterns that are common because they are easy (first-order, the tasteful overcorrection, award-site imitation, and the skill's own habits). Checked on finished work, never used as a source of ideas |
-| **Jury** | A judgement of the rendered page from evidence, kept separate from the floor: nine dimensions out of 100, each a band in words with points and evidence, and fourteen disqualifiers. The builder cannot sit it, and the verdict is computed |
+| **Jury** | A judgement of the rendered page from evidence, kept separate from the floor: ten dimensions out of 100, each a band in words with points and evidence, and fourteen disqualifiers. The builder cannot sit it, and the verdict is computed |
 | **Design facts** | Measurements of the rendered page (scale contrast, alignment, pacing, repetition, colour commitment) phrased as questions. Never verdicts |
 | **Signature** | The page's structure as measured: the kind of opening, where the picture sits, the alignment, the lead medium, the order of section kinds. Compared with the category's stock pages and with earlier projects by the uniqueness gate |
 | **Motion character** | One decision, in four effort factors (weight, time, space, flow), from which every duration, curve and stagger is generated |

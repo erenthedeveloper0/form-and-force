@@ -28,7 +28,7 @@ The best-known award publishes four criteria for its site of the day, scored by 
 
 Two things follow. Usability is almost a third of the score, so a site that impresses and cannot be used does not win. And design, the largest share, is judged on the whole site, page after page, not on a hero.
 
-This skill's jury ([jury.md](jury.md) §6) is not that jury and does not use its weights. It marks nine dimensions with motion, art direction and composition carrying most of the weight, keeps usability and engineering as gates that are never traded, and can send work back to its idea. The disciplines below are what both kinds of jury reward.
+This skill's jury ([jury.md](jury.md) §6) is not that jury and does not use its weights. It marks ten dimensions with motion, art direction and composition carrying most of the weight, keeps usability and engineering as gates that are never traded, and can send work back to its idea. The disciplines below are what both kinds of jury reward.
 
 ## 2. Creative direction
 - **Principle:** one idea from the subject, carried through every scene, bounded by what the visitor needs.

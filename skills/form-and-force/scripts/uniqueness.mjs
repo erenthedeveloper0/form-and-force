@@ -10,14 +10,17 @@
 //      declared opening, sections and lead medium);
 //   3. the structures your recent projects were planned and built with (history);
 //   4. other pages you name (--against), such as the site before a redesign;
-//   5. on a board, the other frames.
+//   5. the kit's own layouts and your earlier projects' (layout_signature.mjs):
+//      a page that wears one of them fails, and the layout is named;
+//   6. the sketch that was chosen (--sketch board.json): the build keeps it;
+//   7. on a board, the other frames.
 // Then it prints the ten uniqueness questions, answered where a measure can
 // answer them, and left to the jury where only looking can.
 //
 // Usage:
 //   node uniqueness.mjs <report.json | board.json> [--direction .ff/direction.json]
 //        [--mode <mode>] [--register quiet|composed|expressive|radical]
-//        [--against <report.json> ...] [--history <file> | --no-history] [--remember] [--json]
+//        [--against <report.json> ...] [--sketch <board.json>] [--history <file> | --no-history] [--remember] [--json]
 //   --remember  store this build's signature with the project's latest commitment,
 //               so later projects are compared with what was actually built
 //
@@ -32,7 +35,8 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { HERO_KINDS, compareSignatures, describeSignature, designSignature, matchTemplates, STOCK_SECTIONS } from './design_facts.mjs';
-import { historyFile, loadHistory, otherSignatures, projectId, saveHistory, today } from './history.mjs';
+import { historyFile, loadHistory, otherLayouts, otherSignatures, projectId, saveHistory, today } from './history.mjs';
+import { rasterSimilarity, renderedClone } from './layout_signature.mjs';
 import { record } from './evidence.mjs';
 
 const argv = process.argv.slice(2);
@@ -44,7 +48,7 @@ if (argv.includes('--help') || argv.includes('-h') || !argv.length) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(argv.length ? 0 : 2);
 }
-const VALUED = ['--direction', '--mode', '--register', '--against', '--history'];
+const VALUED = ['--direction', '--mode', '--register', '--against', '--sketch', '--history'];
 for (const a of argv) if (a.startsWith('--') && !VALUED.includes(a) && !['--json', '--remember', '--no-history'].includes(a)) die(`unknown option ${a}. See --help.`);
 const input = argv.find((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1]));
 if (!input) die('pass the report.json from audit_page.mjs or the board.json from sketch_board.mjs');
@@ -65,6 +69,8 @@ function signatureOfReport(r) {
   // Recomputed from the facts, never read from a stored field: a report edited by hand cannot carry a kinder signature.
   return designSignature(v.design, v.design.firstScreen);
 }
+
+const layoutOf = (r) => { const v = ((Array.isArray(r) ? r[0] : r).viewports || []).filter((x) => x.layout && x.layout.d).sort((a, b) => parseInt(b.viewport, 10) - parseInt(a.viewport, 10))[0]; return v ? v.layout : null; };
 
 const raw = readJson(input, true);
 const isBoard = raw && Array.isArray(raw.frames) && !raw.viewports && raw.board;
@@ -94,7 +100,7 @@ function finish(sig, extra = {}) {
     const also = warns.length ? ` (${warns.length} warning${warns.length === 1 ? '' : 's'} for the jury: ${warns.map((c) => c.id).join(', ')})` : '';
     console.log(`\nUNIQUENESS: ${status}${status === 'FAIL' ? `: ${fails.map((c) => c.id).join(', ')}` : ''}${also}`);
   }
-  record('uniqueness', { target: input, status, fails: fails.map((c) => c.id) });
+  record('uniqueness', { target: input, status, fails: fails.map((c) => c.id), clone: (checks.find((c) => c.id === 'clone' && c.status === 'FAIL') || {}).text || null });
   process.exit(status === 'BLOCKED' ? 3 : status === 'FAIL' ? 1 : 0);
 }
 
@@ -127,6 +133,10 @@ if (isBoard) {
   for (const f of frames) {
     const t = matchTemplates(f.signature, mode)[0];
     if (t && t.score >= 0.75) add(`frame ${f.label}`, 'WARN', `measures as ${t.name} (${t.matched.join('; ')}). A sketch is rough; is this the frame's structure or a placeholder for it?`);
+  }
+  for (const f of raw.frames) if (f.layout) {
+    const c = renderedClone(f.layout, otherLayouts(loadHistory(historyFile(argv)), projectId()));
+    if (c.status !== 'CLEAR') add(f.clone && f.clone.status === 'CLONE' ? `clone ${f.label}` : `layout ${f.label}`, c.status === 'CLONE' ? 'FAIL' : 'WARN', c.text);
   }
   finish(frames[0].signature, { frames: frames.map((f) => ({ label: f.label, signature: f.signature })) });
 }
@@ -211,9 +221,27 @@ for (const other of many('against')) {
   else add(`against ${other}`, c.similarity >= 0.85 ? 'WARN' : 'PASS', `similarity ${c.similarity}${c.shared.length ? `: ${c.shared.slice(0, 4).join('; ')}` : ''}`);
 }
 
+// 5. The kit's layouts, worn. 6. The sketch that was chosen, kept.
+const layout = layoutOf(raw);
+{
+  const c = renderedClone(layout, otherLayouts(history, project));
+  if (!layout) add('clone', 'NOT RUN', 'the report has no layout facts (audit_page.mjs from 0.5.1 measures them)');
+  else if (justified.clone) add('clone', 'JUSTIFIED', `${c.text} Justified in the direction: ${justified.clone}`);
+  else add('clone', c.status === 'CLONE' ? 'FAIL' : c.status === 'CLOSE' ? 'WARN' : 'PASS', c.text);
+  const boardFile = opt('sketch'), board = boardFile ? readJson(boardFile) : null;
+  const sketch = board && (board.frames || []).find((f) => f.label === (direction && direction.chosen));
+  if (board && !(sketch && sketch.layout)) add('sketch', 'NOT RUN', 'the board holds no layout for the chosen frame');
+  else if (sketch) {
+    const s = rasterSimilarity(layout, sketch.layout), kept = s ? Math.max(s.fold, s.order || 0) : 0;
+    // A sketch is rough, so the bar is low: below it the page opens with something else than what was chosen.
+    add('sketch', kept < 0.25 ? 'FAIL' : kept < 0.4 ? 'WARN' : 'PASS', kept < 0.4 ? `the page does not open like the sketch that was chosen (${sketch.label}; ${Math.round(kept * 100)}% in the same places). The sketch was the decision: build it, or change the sketch and say why.` : `the page keeps its sketch (${sketch.label}; ${Math.round(kept * 100)}% in the same places)`);
+  }
+}
+
 if (argv.includes('--remember')) {
-  const mine = [...history.committed].reverse().find((c) => c.project === project);
-  if (mine) mine.rendered = sig; else history.committed.push({ at: today(), project, device: null, rendered: sig });
+  let mine = [...history.committed].reverse().find((c) => c.project === project);
+  if (mine) mine.rendered = sig; else history.committed.push(mine = { at: today(), project, device: null, rendered: sig });
+  if (layout) mine.layout = layout;
   const note = saveHistory(hfile, history);
   add('remember', note ? 'WARN' : 'PASS', note || `signature stored in ${hfile}`);
 }

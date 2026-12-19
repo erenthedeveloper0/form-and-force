@@ -32,6 +32,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findBuild } from './evidence.mjs';
 
 // start.mjs imports classify(): the command line below runs only when this file is the one run.
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
@@ -207,7 +208,9 @@ async function readStdin(ms = 2000) {
 // Where a build is open, mark when this turn began, so the finish gate (gate.mjs) can tell a turn that changed
 // the site from one that did something else.
 function stampTurn(cwd) {
-  const file = path.join(cwd || process.cwd(), '.ff', 'gate.json');
+  const dir = findBuild(cwd || process.cwd(), { armed: true });
+  if (!dir) return;
+  const file = path.join(dir, '.ff', 'gate.json');
   try { const g = JSON.parse(fs.readFileSync(file, 'utf8')); fs.writeFileSync(file, JSON.stringify({ ...g, turn: new Date().toISOString(), blocks: 0 }, null, 2) + '\n'); } catch { /* no build is open here */ }
 }
 

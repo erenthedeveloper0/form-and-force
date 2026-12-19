@@ -82,8 +82,8 @@ Both are defects: text a tool left in the page (an assistant's aside, a brackete
 **A direction that passed in 0.3.0 fails `direction_check`.**
 0.4.0 bounds how far a direction is pushed. Add to the direction file the conventions a visitor relies on, each kept or bent with a reason (`subject.expectations`: two at M, three at L and XL), and to each frame the sections where its device is spent (`spend`) and what it leaves plain (`restraint`). The mode's "Keep convention" line in `project-modes.md` is the place to start, and `direction_check.mjs template` shows the shape ([direction.md §3](../skills/form-and-force/references/direction.md#conventions-to-keep-and-where-the-device-is-spent)).
 
-**`jury_score` refuses a record "marked on the eight-dimension rubric".**
-The jury now marks nine dimensions with different weights, and a 0.3.0 record cannot be converted honestly. Mark it again from the same evidence, starting from `jury_score.mjs template`. Run `interaction_check.mjs` first: the new record asks for its result.
+**`jury_score` refuses a record "marked on the eight-dimension rubric" or "the nine-dimension rubric".**
+The jury marks ten dimensions since 0.5.1, with one for the concept, and an older record cannot be converted honestly. Mark it again from the same evidence, starting from `jury_score.mjs template`. Run `interaction_check.mjs` first: the new record asks for its result.
 
 **`feedback` refuses a checkpoint.**
 A checkpoint names its stage and the evidence it came from (`--source`), holds at most five observations in about 600 characters, and names what is seen rather than a feeling ("make it pop" is refused). A general lesson that holds a URL, an email address or a file path is refused too: write the principle, and keep the case in the project with `--class project`.

@@ -36,6 +36,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, renderHtml, sleep, slug, stamp, openTarget, toUrl as resolveUrl } from './browser.mjs';
 import { makeSheet } from './contact_sheet.mjs';
+import { LAYOUT_FACTS, rasterOf } from './layout_signature.mjs';
 import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
 import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
@@ -423,6 +424,7 @@ async function auditViewport(browser, url, vp, dir, label) {
       await page.evaluate(() => window.scrollTo(0, 0));
       await sleep(250);
       result.design = await page.evaluate(DOM_FACTS);
+      result.layout = rasterOf(await page.evaluate(LAYOUT_FACTS).catch(() => null));   // where things stand, for the anti-clone check (uniqueness.mjs)
       const distinct = new Set(result.plan.collisions.map((c) => c.replace(/^screen \d+: /, '')));   // the same pair can show on two overlapping samples
       result.design.layering.textCollisions = distinct.size;
       result.design.layering.collisionSamples = result.plan.collisions.slice(0, 4);

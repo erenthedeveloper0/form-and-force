@@ -7,7 +7,13 @@
 // It writes only where a build was started (.ff/ exists in the current folder)
 // or where FF_EVIDENCE names a file; anywhere else a tool runs as it always did.
 // It holds tool names, times, paths and counts: never page text or screenshots.
+//
+// Each run is kept with a digest of the front-end source it looked at, and with
+// the digest of the report it wrote. Evidence is current when the source is the
+// same, whatever the clock or a checkout did to the files' dates, and it is worth
+// something only while its report exists unchanged.
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -24,12 +30,56 @@ export function record(tool, facts = {}, dir = process.cwd()) {
   if (!process.env.FF_EVIDENCE && !fs.existsSync(path.dirname(file))) return false;
   try {
     const d = loadEvidence(dir);
-    d.runs.push({ tool, at: new Date().toISOString(), ...facts });
+    const report = facts.report || facts.file;
+    const sha = report ? fileDigest(path.resolve(dir, report)) : null;
+    d.runs.push({ tool, at: new Date().toISOString(), source: sourceState(process.env.FF_EVIDENCE ? path.dirname(path.dirname(file)) : dir).digest, ...facts, ...(sha ? { sha } : {}) });
     d.runs = d.runs.slice(-KEEP);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, JSON.stringify(d, null, 1));
     return true;
   } catch { return false; }
+}
+
+// ---- the page's own source ----------------------------------------------------------
+// What the page is made of: markup, styles and front-end code. Tests, servers, configuration and type
+// declarations can change without the page changing, so they neither age the evidence nor wake the gate.
+const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', 'ff-kit', 'vendor', 'test', 'tests', '__tests__', 'spec', 'e2e', 'cypress', 'playwright', 'playwright-report', 'test-results', 'stories',
+  'server', 'api', 'functions', 'migrations', 'prisma', 'supabase', 'db', 'database', 'backend', 'docs']);
+const SOURCE = /\.(?:html?|css|scss|sass|less|js|mjs|jsx|ts|tsx|vue|svelte|astro|njk|liquid|hbs|ejs|twig|php|erb|md|mdx)$/i;
+const NOT_SOURCE = /(?:\.min\.js|\.d\.ts|\.(?:test|spec|stories|cy)\.[a-z]+|(?:^|[./-])config\.[cm]?[jt]s|^(?:server|middleware)\.[cm]?[jt]s|^(?:readme|changelog|license|contributing|claude|agents)(?:\.[a-z]+)?)$/i;
+export function sourceFiles(dir, depth = 0, out = []) {
+  let list = [];
+  try { list = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
+  for (const e of list.sort((a, b) => (a.name < b.name ? -1 : 1))) {
+    if (e.name.startsWith('.') || out.length >= 5000) continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name) && depth < 7) sourceFiles(p, depth + 1, out); }
+    else if (SOURCE.test(e.name) && !NOT_SOURCE.test(e.name)) out.push(p);
+  }
+  return out;
+}
+export function sourceState(dir = process.cwd()) {
+  const h = crypto.createHash('sha256');
+  let t = 0, file = null, files = 0;
+  for (const p of sourceFiles(dir)) {
+    try { const m = fs.statSync(p).mtimeMs; h.update(path.relative(dir, p) + '\0').update(fs.readFileSync(p)).update('\0'); files++; if (m > t) { t = m; file = path.relative(dir, p); } } catch { /* gone */ }
+  }
+  return { digest: files ? h.digest('hex').slice(0, 16) : null, t, file, files };
+}
+export function fileDigest(f) { try { return crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 16); } catch { return null; } }
+
+// The folder of the build this one belongs to: here, above (a session opened in src/), or a level or two below (a
+// site inside a larger project). `armed` looks only for a build that is still open.
+export function findBuild(cwd = process.cwd(), { armed = false } = {}) {
+  const here = path.resolve(cwd), home = path.resolve(os.homedir());
+  const gate = (d) => { try { const g = JSON.parse(fs.readFileSync(path.join(d, '.ff', 'gate.json'), 'utf8')); return !armed || g.armed ? g : null; } catch { return null; } };
+  const open = (d) => (armed ? !!gate(d) : fs.existsSync(path.join(d, '.ff')));
+  for (let d = here, i = 0; i < 6; i++) { if (d !== home && open(d)) return d; const up = path.dirname(d); if (up === d || d === home || fs.existsSync(path.join(d, '.git'))) break; d = up; }
+  const below = [];
+  const look = (d, depth) => { let l = []; try { l = fs.readdirSync(d, { withFileTypes: true }); } catch { return; } for (const e of l) if (e.isDirectory() && !e.name.startsWith('.') && !SKIP_DIRS.has(e.name)) { const p = path.join(d, e.name); if (open(p)) below.push(p); else if (depth < 2) look(p, depth + 1); } };
+  look(here, 1);
+  const when = (d) => { const g = gate(d) || {}; return Date.parse(g.lastBlock || g.since || 0) || 0; };
+  return below.sort((a, b) => when(b) - when(a))[0] || null;
 }
 
 export const latest = (d, tool, pred = () => true) => [...d.runs].reverse().find((r) => r.tool === tool && pred(r)) || null;
