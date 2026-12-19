@@ -37,7 +37,7 @@ export default function mount(el, o, { gsap, tokens }) {
     const shut = o.lift === 'down' ? 'inset(100% 0% 0% 0%)' : o.lift === 'iris' ? 'circle(0% at 50% 50%)' : 'inset(0% 0% 100% 0%)';
     const open = o.lift === 'iris' ? 'circle(150% at 50% 50%)' : 'inset(0% 0% 0% 0%)';
     tl = gsap.timeline({ delay: wait, onComplete: () => { seen.set(); done(); } });
-    tl.to(el.children, { yPercent: -40, autoAlpha: 0, duration: tokens.move, ease: tokens.exit })
+    tl.to(el.children, { yPercent: -40, autoAlpha: 0, duration: tokens.moveOut, ease: tokens.leave })
       .fromTo(el, { clipPath: open }, { clipPath: shut, duration: tokens.scene, ease: tokens.travel }, '-=0.1');
   });
   return { destroy() { count && count.kill(); tl && tl.kill(); done(); } };

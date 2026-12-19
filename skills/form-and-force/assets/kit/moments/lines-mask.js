@@ -56,7 +56,7 @@ export default async function mount(el, o, { gsap, SplitText, tokens, late }) {
         yPercent: 145 * dir,   // past the mask's own room above and below
         duration: tokens.scene,
         ease: tokens.enter,
-        stagger: o.stagger ?? (unit === 'chars' ? tokens.stagger / 3 : tokens.stagger),
+        stagger: o.stagger ?? (unit === 'chars' ? tokens.stagger / 3 : tokens.delays),   // letters keep one beat: with shrinking gaps the end of a long line would arrive as one block
         delay: o.delay || 0,
         scrollTrigger: trigger || undefined,
         onComplete: () => finish(self),

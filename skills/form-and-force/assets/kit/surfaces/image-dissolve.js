@@ -71,10 +71,10 @@ void main(){
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-export default async function mount(el, o, { still }) {
+export default async function mount(el, o, { still, whileSeen }) {
   const imgs = [...el.querySelectorAll(':scope > img')];
   if (imgs.length < 2) throw new Error('needs two or more <img> children');
-  let cur = 0, run = null, timer = 0, paused = false;
+  let cur = 0, run = null, timer = 0, paused = false, seen = false, unwatch = null;
   const cssShow = (i) => imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
   cssShow(0);
   let s = null;
@@ -117,18 +117,19 @@ export default async function mount(el, o, { still }) {
   links.forEach((a) => { a.addEventListener('pointerenter', onShow); a.addEventListener('focus', onShow); });
   let btn = null;
   if (o.interval && !still && !o.scroll) {
-    const tick = () => { if (!paused && !document.hidden) show(cur + 1); timer = setTimeout(tick, o.interval * 1000); };
-    timer = setTimeout(tick, o.interval * 1000);
+    // Counts only while the frame is on screen, the reader has not pressed Pause and the page's motion is not paused.
+    const plan = () => { clearTimeout(timer); timer = seen && !paused ? setTimeout(() => { if (!document.hidden) show(cur + 1); plan(); }, o.interval * 1000) : 0; };
+    unwatch = whileSeen(el, (v) => { seen = v; plan(); });
     btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'ff-marquee-pause'; btn.textContent = 'Pause';
-    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; });
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; plan(); });
     el.append(btn);
   }
   return {
     show,
     get surface() { return s; },
     destroy() {
-      clearTimeout(timer); run && run.cancel(); s && s.destroy(); btn && btn.remove();
+      unwatch && unwatch(); clearTimeout(timer); run && run.cancel(); s && s.destroy(); btn && btn.remove();
       if (onScroll) removeEventListener('scroll', onScroll);
       links.forEach((a) => { a.removeEventListener('pointerenter', onShow); a.removeEventListener('focus', onShow); });
       imgs.forEach((im) => im.classList.remove('is-on'));

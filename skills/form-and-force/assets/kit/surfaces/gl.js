@@ -2,19 +2,22 @@
 // gl.js: what every coded surface shares, so none of them leaks, blocks the
 // main thread off screen, ignores reduced motion or leaves an empty box.
 //
-// createSurface(host, { frag, uniforms, textures, animate, dpr, still, setup, onFrame })
+// createSurface(host, { frag, uniforms, textures, animate, dpr, still, pointer, setup, onFrame })
 // draws one fragment shader over a triangle that covers the host and returns
-// { gl, canvas, set, texture, render, invalidate, wake, state, destroy }.
+// { gl, canvas, set, texture, size, render, invalidate, wake, state, destroy }.
 // - The canvas sits behind the host's content and is aria-hidden; the host's
 //   own CSS background (or <img>) is the fallback and stays the design when
 //   WebGL is missing, is lost, the shader fails, or a picture may not be read.
 //   Pictures are uploaded before the first frame: nothing is hidden for a
 //   canvas that turns out to be empty.
 // - It draws only while the host is on screen and the tab is visible, at most
-//   at dpr (1.5) device pixels per CSS pixel, and lowers its own resolution in
-//   two steps when frames run long. still: true draws one frame.
+//   at dpr (DPR, below) device pixels per CSS pixel, and lowers its own
+//   resolution in two steps when frames run long. still: true draws one frame.
 // - animate: false draws on demand: invalidate() for one frame, wake(s) to keep
-//   drawing for that long. A surface that waits for a hand costs nothing idle.
+//   drawing for that long. A surface that waits for a hand costs nothing idle,
+//   and one that draws by itself stands still while ffKit.pause() holds the page.
+// - pointer: false when the part follows the hand itself: no listener here, and
+//   a move over the host draws nothing until the part asks for it.
 // - Uniforms it keeps up to date: uTime (s), uDt, uRes (px), uPointer (0..1, y
 //   up, eased), uPointerVel (per second), uPointerOn (0..1, eased), uScroll (0
 //   as the host enters, 1 as it leaves), uC1..uC4 (the palette: --ff-c1..--ff-c4
@@ -22,9 +25,16 @@
 // - setup(ctx) builds what a part needs beyond that (buffers, programs, geometry)
 //   and may return { step, draw, resize, dispose }. It runs again if the browser
 //   gives a lost context back, so it must not assume it runs once.
-// Also here: COVER (object-fit: cover in GLSL), pingPong (a buffer that reads
-// its own last frame), imageReady, textLines, rgb, palette, tween.
+// Also here: pixelRatio (the cap, for a part with a canvas of its own), COVER
+// (object-fit: cover in GLSL), pingPong (a buffer that reads its own last frame),
+// imageReady, textLines, rgb, palette, tween.
 // GLSL ES 1.00, so the same shader runs in WebGL 2 and WebGL 1.
+
+// The one rule for resolution: 1.5 device pixels per CSS pixel, where a photograph or a field looks the same as at 2
+// or 3 for half the work or less. FINE is for a surface that sets small type: at 1.5 its letters blur.
+export const DPR = 1.5;
+export const FINE = 2;       // set-in-words, and nothing else
+export const pixelRatio = (cap = DPR) => Math.min(devicePixelRatio || 1, cap);
 
 export const NOISE = `
 float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -190,11 +200,11 @@ function fitTexture(source) {
   return { source: c, w, h };
 }
 
-export function createSurface(host, { frag = null, uniforms = {}, textures: first = {}, dpr = 1.5, still = false, animate = true, setup = null, onFrame = null, attrs = {} } = {}) {
+export function createSurface(host, { frag = null, uniforms = {}, textures: first = {}, dpr = DPR, still = false, animate = true, pointer = true, setup = null, onFrame = null, attrs = {} } = {}) {
   const canvas = document.createElement('canvas');
   canvas.className = 'ff-canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  const state = { w: 0, h: 0, px: 0.5, py: 0.5, sx: 0.5, sy: 0.5, vx: 0, vy: 0, on: 0, onTarget: 0, visible: true, raf: 0, t0: performance.now(), last: 0, lost: false, drawn: false, until: 0, quality: 1, slow: 0, dead: false };
+  const state = { w: 0, h: 0, px: 0.5, py: 0.5, sx: 0.5, sy: 0.5, vx: 0, vy: 0, on: 0, onTarget: 0, visible: true, raf: 0, t0: performance.now(), rest: 0, last: 0, lost: false, drawn: false, until: 0, quality: 1, slow: 0, dead: false };
   const values = { uSeed: uniforms.uSeed ?? Math.random() * 100, ...uniforms };
   const sources = {};          // name -> { source, w, h }: kept, so a lost context can be rebuilt
   let gl, prog, buf, loc, cache, units, unit, own = null;
@@ -241,7 +251,7 @@ export function createSurface(host, { frag = null, uniforms = {}, textures: firs
 
   const size = () => {
     const r = host.getBoundingClientRect();
-    const k = Math.min(devicePixelRatio || 1, dpr) * state.quality;
+    const k = pixelRatio(dpr) * state.quality;
     const w = Math.max(1, Math.round(r.width * k)), h = Math.max(1, Math.round(r.height * k));
     if (w === state.w && h === state.h) return false;
     state.w = canvas.width = w; state.h = canvas.height = h; state.k = k;
@@ -251,7 +261,7 @@ export function createSurface(host, { frag = null, uniforms = {}, textures: firs
   };
   const render = (now = performance.now()) => {
     if (state.lost || state.dead) return;
-    const t = still ? 7.0 : (now - state.t0) / 1000;
+    const t = still ? 7.0 : ((state.rest || now) - state.t0) / 1000;
     const dt = Math.min(0.05, Math.max(0.001, state.last ? (now - state.last) / 1000 : 0.016));
     state.last = now;
     const ease = 1 - Math.exp(-dt * 14);
@@ -282,7 +292,8 @@ export function createSurface(host, { frag = null, uniforms = {}, textures: firs
     state.slow = ms > 30 ? state.slow + ms : Math.max(0, state.slow - ms);
     if (state.slow > 500) { state.slow = 0; state.quality = state.quality > 0.75 ? 0.75 : 0.5; size(); }
   };
-  const busy = () => animate || performance.now() < state.until;
+  const held = () => document.documentElement.classList.contains('ff-paused');
+  const busy = () => (animate && !held()) || performance.now() < state.until;
   const loop = (now) => {
     state.raf = 0;
     if (!state.visible || document.hidden || state.lost || state.dead) { state.last = 0; return; }
@@ -306,6 +317,12 @@ export function createSurface(host, { frag = null, uniforms = {}, textures: firs
   };
   const onUp = (e) => { if (e.pointerType !== 'mouse') { state.onTarget = 0; if (!animate) wake(1.2); } };   // a finger that has left is not hovering
   const onVis = () => { if (!document.hidden) start(); };
+  // While the page is paused a living surface's time stands too, so it goes on from the frame it stopped at.
+  const onMotion = () => {
+    if (held()) { state.rest ||= performance.now(); return; }
+    if (state.rest) { state.t0 += performance.now() - state.rest; state.rest = 0; }
+    start();
+  };
   const onLost = (e) => { e.preventDefault(); state.lost = true; host.classList.remove('is-live'); host.dataset.ffGl = 'lost'; canvas.style.display = 'none'; };
   const onBack = () => { try { state.lost = false; state.drawn = false; build(); delete host.dataset.ffGl; canvas.style.display = ''; state.w = 0; size(); render(); start(); } catch { state.lost = true; } };
 
@@ -318,20 +335,21 @@ export function createSurface(host, { frag = null, uniforms = {}, textures: firs
     if (gl.isContextLost()) throw new Error('the context was lost');
   } catch (e) { canvas.remove(); host.classList.remove('is-live'); state.dead = true; const l = gl && gl.getExtension('WEBGL_lose_context'); l && l.loseContext(); throw e; }
   ro.observe(host); io.observe(host);
-  if (!still) { addEventListener('pointermove', onMove, { passive: true }); addEventListener('pointerup', onUp, { passive: true }); addEventListener('pointercancel', onUp, { passive: true }); }
+  if (!still && pointer) { addEventListener('pointermove', onMove, { passive: true }); addEventListener('pointerup', onUp, { passive: true }); addEventListener('pointercancel', onUp, { passive: true }); }
   document.addEventListener('visibilitychange', onVis);
+  if (animate && !still) { document.addEventListener('ff:motion', onMotion); if (held()) state.rest = performance.now(); }
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onBack);
   if (animate) start();
   return {
-    gl, canvas, set, texture, render, invalidate, wake, state,
+    gl, canvas, set, texture, size, render, invalidate, wake, state,
     get program() { return prog; },
     destroy() {
       state.dead = true;
       cancelAnimationFrame(state.raf); state.raf = 0;
       ro.disconnect(); io.disconnect();
       removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
-      document.removeEventListener('visibilitychange', onVis);
+      document.removeEventListener('visibilitychange', onVis); document.removeEventListener('ff:motion', onMotion);
       canvas.removeEventListener('webglcontextlost', onLost); canvas.removeEventListener('webglcontextrestored', onBack);
       own && own.dispose && own.dispose();
       for (const t of cache.values()) gl.deleteTexture(t.tex);

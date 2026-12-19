@@ -1,0 +1,175 @@
+// SPDX-License-Identifier: MIT
+// Plays one kit scenario in a browser and prints what happened as JSON:
+//   node pages.mjs <scenario> <browser.mjs> <site folder with ff-kit/ and photos/>
+// The kit is the site's own copy (kit.mjs add); GSAP and Lenis come from jsDelivr, as on a page that names no other place.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [scenario, browserMjs, site] = process.argv.slice(2);
+const { launch, serve, sleep } = await import(browserMjs);
+const CSS = `*{box-sizing:border-box}body{margin:0;font:20px/1.4 system-ui}img{display:block;max-width:100%}.gap{height:180vh}
+:root{--dur-scene:900ms;--dur-move:400ms;--ease-enter:cubic-bezier(0.16,1,0.3,1);--stagger-step:80ms;--stagger-decay:0.8}`;
+const html = (name, body, { script = '<script type="module" src="ff-kit/ff-kit.js"></script>', attrs = '', css = '' } = {}) =>
+  fs.writeFileSync(path.join(site, name), `<!doctype html><html lang="en"${attrs}><head><meta charset="utf-8"><title>t</title><link rel="stylesheet" href="ff-kit/ff-kit.css"><style>${CSS}${css}</style>${script}</head><body>${body}</body></html>`);
+
+const srv = await serve(path.join(site, 'index.html'));
+const browser = await launch('test');
+const errors = [];
+const open = async (name, { init = null, ready = true, ...ctx } = {}) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...ctx }), page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(e.message));
+  if (init) await page.addInitScript(init);
+  await page.goto(`${srv.origin}/${name}`, { waitUntil: 'load' });
+  if (ready) await page.waitForFunction(() => document.documentElement.classList.contains('ff-ready'), null, { timeout: 20000 });
+  return page;
+};
+const classes = (page) => page.evaluate(() => [...document.documentElement.classList].sort());
+const until = (page, fn, arg = null, timeout = 8000) => page.waitForFunction(fn, arg, { timeout, polling: 30 }).then(() => true, () => false);
+const PHOTOS = ['icefall', 'fan-blades', 'tunnel-bay', 'ring-sections', 'paper-glider', 'drive-fan'].map((n) => `photos/${n}.webp`);
+const H1 = '<h1 data-ff="lines-mask" data-ff-opts=\'{"trigger":"load"}\'>A heading that takes two lines at this very large size, and more</h1>';
+
+const SCENARIOS = {
+  // The script tag starts the kit; the same file imported by the page's own module does nothing until it is called.
+  async start() {
+    html('tag.html', H1);
+    html('app.html', `<main>${H1}</main>`, { script: '<script type="module">import * as k from "./ff-kit/ff-kit.js"; window.k = k;</script>' });
+    html('manual.html', `<main>${H1}</main>`, { script: '<script>window.ffKitManual = true</script><script src="ff-kit/ff-kit.bundle.js"></script>' });
+    const out = {};
+    let page = await open('tag.html'); out.tag = { classes: await classes(page), mounted: await page.$eval('h1', (h) => h.dataset.ffMounted), global: await page.evaluate(() => typeof window.ffKit) };
+    page = await open('app.html', { ready: false }); await sleep(700);
+    out.app = { classes: await classes(page), global: await page.evaluate(() => typeof window.ffKit), mounted: await page.$eval('h1', (h) => h.dataset.ffMounted || '') };
+    await page.evaluate(() => { window.stop = window.k.scope(document.querySelector('main')); });
+    out.called = { mounted: await until(page, () => document.querySelector('h1').dataset.ffMounted === '1' && document.documentElement.classList.contains('ff-ready')), global: await page.evaluate(() => typeof window.ffKit) };
+    await page.evaluate(() => window.stop()); out.stopped = await page.evaluate(() => ({ attrs: document.querySelector('h1').getAttributeNames(), triggers: window.ScrollTrigger.getAll().length }));
+    page = await open('manual.html', { ready: false }); await sleep(300);
+    out.manual = { classes: await classes(page), global: await page.evaluate(() => typeof window.ffKit.mountAll) };
+    return out;
+  },
+  // Client-side navigation: the next view's heading is held, then makes its entrance; a part that never comes shows its content.
+  async route() {
+    html('route.html', `<main>${H1}</main>`);
+    const page = await open('route.html');
+    await page.route('**/moments/grid-entrance.js', () => {});       // asked for, and never answered
+    await sleep(1500);
+    const go = (view) => page.evaluate((v) => { const m = document.querySelector('main'); window.ffKit.destroyAll(); m.innerHTML = v; window.ffKit.mountAll(m); const n = m.querySelector('[data-ff-cell]') || m.firstElementChild; return getComputedStyle(n).visibility; }, view);
+    const out = { heldAtOnce: await go(H1.replace('A heading', 'The second view')) };
+    out.entered = await until(page, () => { const l = document.querySelector('h1 .ff-line'); return !!l && new DOMMatrix(getComputedStyle(l).transform).m42 > 20; }, null, 4000);
+    out.settled = await until(page, () => !document.querySelector('h1 .ff-line') && getComputedStyle(document.querySelector('h1')).visibility === 'visible');
+    out.heldWaiting = await go('<section data-ff="grid-entrance"><p data-ff-cell>Words that must be read</p></section>');
+    await sleep(2800);
+    out.shownAnyway = await page.$eval('[data-ff-cell]', (n) => getComputedStyle(n).visibility);
+    return out;
+  },
+  // What runs by itself stops off screen, and while the page is paused; the reader's own button still wins.
+  async idle() {
+    html('idle.html', `<div class="gap"></div><div data-ff="marquee"><div data-ff-row><span>One&nbsp;</span><span>Two&nbsp;</span><span>Three&nbsp;</span></div></div>
+<figure id="set" data-ff="image-dissolve" data-ff-opts='{"interval":0.25,"duration":0.1}' style="width:400px;height:260px;margin:0">${PHOTOS.slice(0, 3).map((p) => `<img src="${p}" alt="">`).join('')}</figure>
+<div id="field" data-ff="noise-field" style="height:200px;--ff-c1:#fff;--ff-c2:#000"></div><div class="gap"></div>`);
+    const page = await open('idle.html');
+    await until(page, () => ['marquee', 'image-dissolve', 'noise-field'].every((id) => document.querySelector(`[data-ff="${id}"]`).dataset.ffMounted === '1'));
+    const row = () => page.$eval('[data-ff-row]', (r) => new DOMMatrix(getComputedStyle(r).transform).m41);
+    const moves = async () => { const a = await row(); await sleep(350); return Math.abs((await row()) - a) > 0.5; };
+    const turns = () => page.evaluate(() => new Promise((res) => { let n = 0; const ob = new MutationObserver(() => { n++; }); ob.observe(document.querySelector('#set'), { subtree: true, attributes: true, attributeFilter: ['class'] }); setTimeout(() => { ob.disconnect(); res(n > 0); }, 900); }));
+    const draws = () => page.evaluate(async () => { const s = document.querySelector('#field').ffPart.surface.state, a = s.t; await new Promise((r) => setTimeout(r, 300)); return s.t - a > 0.05; });
+    const look = async () => ({ marquee: await moves(), dissolve: await turns(), field: await draws() });
+    const to = async (y) => { await page.evaluate((v) => scrollTo(0, v), y); await sleep(250); };
+    const place = await page.$eval('[data-ff="marquee"]', (m) => m.getBoundingClientRect().top + scrollY - 200);
+    const out = { away: await look() };
+    await to(place); out.here = await look();
+    const starts = await page.evaluate(() => ScrollTrigger.getAll().map((t) => [t.start, t.end]));
+    await page.evaluate(() => window.ffKit.pause()); await sleep(100); out.paused = await look();
+    const t = await page.evaluate(() => document.querySelector('#field').ffPart.surface.state.t);
+    await page.evaluate(() => window.ffKit.resume());
+    out.goesOn = await page.evaluate(async (was) => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const now = document.querySelector('#field').ffPart.surface.state.t; return now >= was && now - was < 0.4; }, t);
+    out.resumed = await look();
+    out.samePlaces = JSON.stringify(starts) === JSON.stringify(await page.evaluate(() => ScrollTrigger.getAll().map((x) => [x.start, x.end])));
+    await page.evaluate(() => document.querySelector('[data-ff="marquee"] .ff-marquee-pause').click());
+    await to(0); await to(place); out.ownButton = await moves();
+    return out;
+  },
+  // ink-trail: transparent until the hand moves, rebuilt after a lost context, gone with its section, and no canvas without WebGL.
+  async ink() {
+    html('ink.html', '<section data-ff="ink-trail" style="height:90vh;--ff-c2:#d2471f"><h1>Ink</h1></section><div class="gap"></div>');
+    const page = await open('ink.html');
+    const alpha = () => page.evaluate(() => { const s = document.querySelector('[data-ff="ink-trail"]').ffPart.surface; s.render(); const c = document.createElement('canvas'); c.width = 64; c.height = 40; const x = c.getContext('2d'); x.drawImage(s.canvas, 0, 0, 64, 40); return x.getImageData(0, 0, 64, 40).data.reduce((m, v, i) => (i % 4 === 3 ? Math.max(m, v) : m), 0); });
+    const stroke = async () => { await page.mouse.move(300, 300); await page.mouse.move(700, 360, { steps: 8 }); };
+    const out = { layer: await page.evaluate(() => { const l = document.querySelector('.ff-ink-layer'); return { inBody: l.parentElement === document.body, hidden: l.getAttribute('aria-hidden'), clicks: getComputedStyle(l).pointerEvents }; }) };
+    out.before = await alpha(); await stroke(); out.drawn = await alpha();
+    out.lost = await page.evaluate(async () => { const s = document.querySelector('[data-ff="ink-trail"]').ffPart.surface; window.ext = s.gl.getExtension('WEBGL_lose_context'); window.ext.loseContext(); await new Promise((r) => setTimeout(r, 200)); return { lost: s.state.lost, shown: getComputedStyle(s.canvas).display }; });
+    await page.evaluate(async () => { window.ext.restoreContext(); await new Promise((r) => setTimeout(r, 300)); });
+    await stroke(); out.back = await alpha();
+    out.sleeps = await until(page, () => document.querySelector('[data-ff="ink-trail"]').ffPart.surface.state.raf === 0, null, 6000);
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); out.gone = await until(page, () => document.querySelector('.ff-ink-layer').hidden);
+    await page.evaluate(() => window.ffKit.destroyAll()); out.left = await page.$$eval('.ff-ink-layer, .ff-canvas', (l) => l.length);
+    const bare = await open('ink.html', { init: () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : get.call(this, k, ...a); }; } });
+    out.noWebgl = await bare.evaluate(() => ({ failed: document.querySelector('[data-ff="ink-trail"]').dataset.ffFailed, left: document.querySelectorAll('.ff-ink-layer, canvas').length }));
+    return out;
+  },
+  // The travelling picture and the stream: no width or height is written while the reader scrolls, and nothing is stretched.
+  async travel() {
+    const seats = ['left:5%;top:10%;width:38%;height:70%', 'left:52%;top:30%;width:42%;height:34%', 'left:0;top:0;width:100%;height:100%'];
+    html('travel.html', `<div style="height:50vh"></div><section id="stage" data-ff="staged-subject">${seats.map((s, i) => `<div data-ff-scene><figure data-ff-seat style="position:absolute;${s}"><img src="${PHOTOS[i]}" alt="" style="object-position:${i === 1 ? '20% 80%' : '50% 50%'}"></figure><div data-ff-words><h3>Scene ${i}</h3></div></div>`).join('')}</section>
+<section id="river" data-ff="title-river"><h1><span data-ff-bank>Forty</span> <span data-ff-bank>by eighty</span></h1><ul data-ff-stream>${PHOTOS.map((p) => `<li><img src="${p}" alt=""></li>`).join('')}</ul></section><div class="gap"></div>`);
+    const page = await open('travel.html');
+    await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => 0))));
+    await sleep(1400);
+    await page.evaluate(() => {
+      window.sizes = 0; window.frames = 0;
+      const was = new WeakMap(), size = (n) => `${n.style.width}|${n.style.height}`;
+      const all = [...document.querySelectorAll('.ff-subject, .ff-subject *, [data-ff-stream] > *')]; all.forEach((n) => was.set(n, size(n)));
+      new MutationObserver((ms) => { for (const m of ms) { if (!was.has(m.target)) continue; window.frames++; if (size(m.target) !== was.get(m.target)) { window.sizes++; was.set(m.target, size(m.target)); } } }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['style'] });
+    });
+    const [a, b] = await page.evaluate(() => { const t = ScrollTrigger.getAll().find((x) => x.pin && x.pin.id === 'stage'); return [t.start, t.end]; });
+    const total = 3 * 0.7 + 2 * 0.8;       // three scenes held, two changes, in the part's own units
+    const look = async (at) => {
+      await page.evaluate((y) => scrollTo(0, y), a + ((b - a) * at) / total); await sleep(1100);
+      return page.evaluate(() => {
+        const h = document.querySelector('#stage').getBoundingClientRect();
+        const shown = [...document.querySelectorAll('.ff-subject > div')].filter((s) => getComputedStyle(s).visibility !== 'hidden'), top = shown[shown.length - 1];
+        const i = [...top.parentElement.children].indexOf(top), img = top.querySelector('img'), r = img.getBoundingClientRect(), [t, rt = t, bt = t, l = rt] = /inset\(([^)]*)\)/.exec(top.style.clipPath)[1].split(' ').map(parseFloat);
+        const seat = document.querySelectorAll('#stage [data-ff-seat]')[i].getBoundingClientRect(), win = { x: l, y: t, w: h.width - l - rt, h: h.height - t - bt };
+        // Where object-fit: cover would put the seat's own picture.
+        const k = Math.max(seat.width / img.naturalWidth, seat.height / img.naturalHeight), [px, py] = getComputedStyle(document.querySelectorAll('#stage [data-ff-seat] img')[i]).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+        const want = { x: seat.left + (seat.width - img.naturalWidth * k) * px, y: seat.top + (seat.height - img.naturalHeight * k) * py, w: img.naturalWidth * k };
+        return { i, offSeat: Math.max(Math.abs(win.x - (seat.left - h.left)), Math.abs(win.y - (seat.top - h.top)), Math.abs(win.w - seat.width), Math.abs(win.h - seat.height)),
+          stretched: Math.abs(r.width / r.height / (img.naturalWidth / img.naturalHeight) - 1), offCover: Math.max(Math.abs(r.left - want.x), Math.abs(r.top - want.y), Math.abs(r.width - want.w)), covers: r.left <= h.left + win.x + 1 && r.right >= h.left + win.x + win.w - 1 && r.top <= h.top + win.y + 1 && r.bottom >= h.top + win.y + win.h - 1 };
+      });
+    };
+    const out = { rest: [await look(0.35), await look(1.85), await look(3.35)], between: await look(1.12) };
+    const [c, d] = await page.evaluate(() => { const t = ScrollTrigger.getAll().find((x) => x.pin && x.pin.id === 'river'); return [t.start, t.end]; });
+    const river = () => page.evaluate(() => [...document.querySelectorAll('[data-ff-stream] > *')].map((n) => { const r = n.getBoundingClientRect(), i = n.querySelector('img'); return { w: r.width, stretched: Math.abs(r.width / r.height / (i.naturalWidth / i.naturalHeight) - 1) }; }));
+    await page.evaluate((y) => scrollTo(0, y), c + 5); await sleep(900); const small = await river();
+    for (let k = 1; k <= 6; k++) { await page.evaluate((y) => scrollTo(0, y), c + ((d - c) * k) / 6 - 5); await sleep(150); }
+    await sleep(900); const wide = await river();
+    out.river = { small: Math.max(...small.map((r) => r.w)), wide: Math.max(...wide.map((r) => r.w)), stretched: Math.max(...small.concat(wide).map((r) => r.stretched)) };
+    Object.assign(out, await page.evaluate(() => ({ frames: window.frames, sizes: window.sizes })));
+    await page.evaluate(() => window.ffKit.destroyAll()); out.left = await page.$$eval('.ff-subject, .pin-spacer', (l) => l.length);
+    out.widths = await page.$$eval('[data-ff-stream] > *', (l) => l.filter((n) => n.style.width).length);
+    return out;
+  },
+  // Every pinned file is the one its hash names: the browser runs all of them, Lenis with its CSS included.
+  async libraries() {
+    html('libraries.html', '<main data-ff="all" style="height:300vh"></main>', { attrs: ' data-ff-smooth', script: `<script type="module">import { configure, mountAll, destroyAll } from "./ff-kit/ff-kit.js";
+configure({ parts: { all: { meta: { gsap: ['ScrollTrigger', 'SplitText', 'Flip', 'Observer', 'ScrambleTextPlugin', 'DrawSVGPlugin', 'MotionPathPlugin', 'MorphSVGPlugin', 'Draggable', 'InertiaPlugin', 'CustomEase'] }, default: (el, o, lib) => { window.got = Object.keys(lib); return {}; } } } });
+window.destroyAll = destroyAll; mountAll();</script>` });
+    const page = await open('libraries.html');
+    const out = { failed: await page.$eval('main', (m) => m.dataset.ffFailed || ''), got: await page.evaluate(() => window.got), lenis: await until(page, () => !!window.ffLenis && document.documentElement.classList.contains('lenis')) };
+    out.bare = await page.evaluate(() => [...document.scripts].filter((s) => s.src.includes('jsdelivr') && !(s.integrity.startsWith('sha384-') && s.crossOrigin === 'anonymous')).length);
+    out.css = await page.evaluate(() => { const l = document.createElement('div'); l.setAttribute('data-lenis-prevent', ''); document.body.append(l); document.documentElement.classList.add('lenis-stopped'); return [getComputedStyle(document.documentElement).overflowY, getComputedStyle(l).overscrollBehaviorY]; });
+    out.after = await page.evaluate(() => { window.destroyAll(); return { lenis: !!window.ffLenis, cls: document.documentElement.classList.contains('lenis') }; });
+    return out;
+  },
+  // A change of page is a cut under reduced motion, by the system's setting or the page's own.
+  async transitions() {
+    html('plain.html', '<main><h1 style="view-transition-name:title">One</h1></main>', { script: '' });
+    const moving = (page) => page.evaluate(async () => { const t = document.startViewTransition(() => { document.querySelector('h1').textContent += '.'; }); await t.ready; const n = document.getAnimations().filter((a) => a.effect && a.effect.pseudoElement).length; t.skipTransition(); await t.finished.catch(() => 0); return n; });
+    const page = await open('plain.html', { ready: false }), out = { moves: await moving(page) };
+    await page.evaluate(() => { document.documentElement.dataset.motion = 'reduce'; }); out.own = await moving(page);
+    out.system = await moving(await open('plain.html', { ready: false, reducedMotion: 'reduce' }));
+    return out;
+  },
+};
+
+const out = await SCENARIOS[scenario]();
+await browser.close(); await srv.close();
+console.log(JSON.stringify({ ...out, errors }));

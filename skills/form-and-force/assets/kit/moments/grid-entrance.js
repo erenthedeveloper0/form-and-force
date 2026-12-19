@@ -10,7 +10,7 @@
 //   </section>
 // data-ff-cell: the side the block comes from: "left" (default), "right", "up" (from below), "down".
 // Without motion the layout stands complete.
-// opts: beat (s between blocks, 0.09), keep (lines left standing at the end: "used" | "all" | "none", "none"),
+// opts: beat (s between blocks, from the tokens), keep (lines left standing at the end: "used" | "all" | "none", "none"),
 //       cols (draw this many equal columns when the host is not a CSS grid, 12), line (CSS colour, currentColor),
 //       wait (an event on document to start after, for instance "ff:loaded").
 export const meta = { gsap: ['ScrollTrigger'] };
@@ -57,7 +57,7 @@ export default function mount(el, o, { gsap, ScrollTrigger, tokens, late }) {
           clipPath: from === 'left' ? `inset(-15% 0px -15% ${k}px)` : from === 'right' ? `inset(-15% ${k}px -15% 0px)` : from === 'up' ? `inset(0px 0px ${k}px 0px)` : `inset(${k}px 0px 0px 0px)` });
       };
       put();
-      tl.to(m, { v: 0, duration: tokens.scene * (0.75 + Math.min(0.5, (r.width * r.height) / 900000)), ease: tokens.enter, onUpdate: put, onComplete: () => gsap.set(c, { clearProps: 'transform,clipPath' }) }, i * (o.beat ?? 0.09));
+      tl.to(m, { v: 0, duration: tokens.scene * (0.75 + Math.min(0.5, (r.width * r.height) / 900000)), ease: tokens.enter, onUpdate: put, onComplete: () => gsap.set(c, { clearProps: 'transform,clipPath' }) }, o.beat != null ? i * o.beat : tokens.delays(i) * 1.5);
     });
     return tl;
   };

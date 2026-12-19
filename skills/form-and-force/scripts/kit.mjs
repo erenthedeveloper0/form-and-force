@@ -68,10 +68,12 @@ function show() {
   console.log(`Narrow:   ${p.narrow}`);
   console.log(`Fits:     ${p.fits.join(', ')}; registers ${p.registers.join(', ')}`);
   if (p.avoid?.length) console.log(`Not for:  ${p.avoid.join('; ')}`);
+  if (p.dpr) console.log(`Pixels:   ${p.dpr}`);
   if (p.avoidWith?.length) console.log(`Not with: ${p.avoidWith.join(', ')}`);
   console.log(`GSAP:     ${p.gsap.length ? p.gsap.join(', ') : p.kind === 'surface' ? 'none (WebGL or canvas)' : 'core only'}`);
   console.log(`\nPlain HTML: <link rel="stylesheet" href="ff-kit/ff-kit.css"> and <script src="ff-kit/ff-kit.bundle.js" defer></script> (works opened from disk;\n  kit.mjs add writes it), or <script type="module" src="ff-kit/ff-kit.js"></script> when served. Then\n  ${p.markup}`);
-  console.log(`React/Next: render the markup, then in a client component\n  useEffect(() => { let off; import('/ff-kit/ff-kit.js').then((k) => k.mountAll(ref.current).then((f) => (off = f))); return () => off && off(); }, []);\n  (set window.ffKitManual = true before the module loads; or configure({ gsap, ScrollTrigger, … }) from your own gsap import)`);
+  const name = p.id.replace(/-(\w)/g, (_, c) => c.toUpperCase()), libs = ['gsap', ...p.gsap];
+  console.log(`React/Next: render the markup inside an element with a ref, then in a client component (kit.md §10)\n  import { configure, scope } from './ff-kit/ff-kit.js';\n  import * as ${name} from './ff-kit/${p.kind === 'surface' ? 'surfaces' : 'moments'}/${p.id}.js';\n  configure({ ${p.kind === 'surface' && !p.gsap.length ? '' : `${libs.join(', ')}, `}parts: { '${p.id}': ${name} } });${p.kind === 'surface' && !p.gsap.length ? '' : '   // gsap from your own npm import'}\n  useLayoutEffect(() => scope(ref.current), []);          // scope() returns the clean-up: leaving early leaves nothing behind`);
 }
 
 // One classic script with the loader and the named parts inline, for pages
@@ -83,7 +85,7 @@ export function bundle(ids) {
   const ps = ids.map((id) => part(id) || die(`no part "${id}"`));
   const strip = (src) => src.replace(/^export default (async )?function mount/m, '$1function mount').replace(/^export (async function|function|const|let) /gm, '$1 ');
   const src = (rel) => fs.readFileSync(path.join(KIT, rel), 'utf8');
-  const out = ['/* Form & Force kit, bundled by kit.mjs for: ' + ids.join(', ') + '. SPDX-License-Identifier: MIT */', '(function () {', "'use strict';", 'const __ffSrc = document.currentScript ? document.currentScript.src : location.href;', 'const __ffParts = (globalThis.__ffParts = globalThis.__ffParts || {});'];
+  const out = ['/* Form & Force kit, bundled by kit.mjs for: ' + ids.join(', ') + '. SPDX-License-Identifier: MIT */', '(function () {', "'use strict';", 'const __ffSrc = (document.currentScript && document.currentScript.src) || location.href;', 'const __ffParts = (globalThis.__ffParts = globalThis.__ffParts || {});'];
   if (ps.some((p) => /from '\.\/gl\.js'/.test(src(path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`))))) {
     const gl = strip(src('surfaces/gl.js'));
     const names = [...src('surfaces/gl.js').matchAll(/^export (?:async function|function|const|let) ([A-Za-z_$][\w$]*)/gm)].map((m) => m[1]);
@@ -95,9 +97,10 @@ export function bundle(ids) {
     if (/^import /m.test(code)) die(`${p.id}: an import kit.mjs cannot bundle`);
     out.push(`__ffParts[${JSON.stringify(p.id)}] = (function () {\n${strip(code)}\nreturn { meta, default: mount };\n})();`);
   }
-  const loader = strip(src('ff-kit.js')).replace("new URL('./', import.meta.url)", 'new URL(\'./\', __ffSrc)');
-  if (/import\.meta|^import /m.test(loader.replace(/import\(new URL/g, ''))) die('ff-kit.js: a module-only line kit.mjs cannot bundle');
-  out.push(loader, '})();', '');
+  const loader = strip(src('ff-kit.js')).replace('const HERE = import.meta.url;', 'const HERE = __ffSrc;');
+  if (/import\.meta|^import /m.test(loader)) die('ff-kit.js: a module-only line kit.mjs cannot bundle');
+  // A module waits to be called; this script is the page's own, so it starts by itself.
+  out.push(loader, 'window.ffKit = kit;', 'if (!window.ffKitManual) autoStart();', '})();', '');
   return out.join('\n');
 }
 
@@ -123,7 +126,7 @@ function add() {
   console.log(`copied ${[...new Set(copied)].length} files to ${rel}/ (the project now owns them; edit freely). Bundle: ${present.join(', ')}`);
   const web = rel.startsWith('public') ? '/' + rel.replace(/^public\/?/, '').split(path.sep).join('/') : rel.split(path.sep).join('/');
   console.log(`\nStatic HTML (also works opened from disk), in the head:\n  <link rel="stylesheet" href="${web}/ff-kit.css">\n  <script src="${web}/ff-kit.bundle.js" defer></script>`);
-  console.log(`With a bundler or ES modules: <script type="module" src="${web}/ff-kit.js"></script>, or import { mountAll } from '.../ff-kit.js'.`);
+  console.log(`As ES modules: <script type="module" src="${web}/ff-kit.js"></script>. In an app: import { configure, scope } from '.../ff-kit.js' (node kit.mjs show <id> prints the component).`);
   console.log(`\nGSAP loads from jsDelivr (gsap@3.15.1) unless the page has it. To serve it yourself: npm i gsap, copy node_modules/gsap/dist into the site,\nand add <meta name="ff-gsap" content="/vendor/gsap/">; or in a bundled app import gsap and call configure({ gsap, ScrollTrigger, SplitText, Flip }).`);
   for (const p of ps) console.log(`\n${p.id}: ${p.markup}`);
 }
@@ -138,8 +141,8 @@ const CANVAS_DRAWN = () => {
   const out = [];
   const probe = document.createElement('canvas'); probe.width = 24; probe.height = 24;
   const ctx = probe.getContext('2d', { willReadFrequently: true });
-  for (const c of document.querySelectorAll('canvas.ff-canvas')) {   // ink-trail is transparent until the pointer moves, by design
-    const host = c.parentElement && c.parentElement.closest('[data-ff]');
+  for (const c of document.querySelectorAll('canvas.ff-canvas')) {
+    const host = c.closest('.ff-ink-layer') ? document.querySelector('[data-ff="ink-trail"]') : c.parentElement && c.parentElement.closest('[data-ff]');   // the ink lies over the page, not in its host
     let back = null;   // a surface that is transparent at rest shows its working state for the reading (probe), then goes back
     try { const p = host && host.ffPart; back = p && p.probe ? p.probe() : null; p && p.surface && p.surface.render(); } catch { /* reported below as blank */ }
     ctx.clearRect(0, 0, 24, 24);
@@ -147,7 +150,7 @@ const CANVAS_DRAWN = () => {
     const d = ctx.getImageData(0, 0, 24, 24).data;
     let min = 765, max = 0, alpha = 0;
     for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; min = Math.min(min, v); max = Math.max(max, v); alpha = Math.max(alpha, d[i + 3]); }
-    out.push({ part: host?.dataset.ff || (c.classList.contains('ff-ink-layer') ? 'ink-trail' : '?'), drawn: alpha > 0 && (max - min > 6 || max > 0), range: max - min, alpha });
+    out.push({ part: host?.dataset.ff || '?', drawn: alpha > 0 && (max - min > 6 || max > 0), range: max - min, alpha });
   }
   return out;
 };
@@ -192,7 +195,7 @@ async function check() {
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)); });
     const label = `${r.w}${r.reduced ? ' reduced' : ''}`;
     try { await page.goto(url, { waitUntil: 'load', timeout: 45000 }); } catch (e) { fail(`${label}: page did not load: ${e.message.split('\n')[0]}`); await ctx.close(); continue; }
-    await page.waitForFunction(() => document.documentElement.classList.contains('ff-ready') || document.documentElement.classList.contains('ff-safe'), null, { timeout: 15000 }).catch(() => null);
+    await page.waitForFunction(() => document.documentElement.classList.contains('ff-ready'), null, { timeout: 15000 }).catch(() => null);
     await sleep(600);
     const ready = await page.evaluate(() => document.documentElement.classList.contains('ff-ready'));
     const hidden = await revealPass(page, mobile ? 844 : 900);

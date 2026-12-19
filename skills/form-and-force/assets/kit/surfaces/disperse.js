@@ -18,7 +18,7 @@
 //       "right", "top", "bottom", "centre"), spread (how far pieces travel, share of the height, 0.34),
 //       cell (px, by kind), seconds (for enter and press, 2.6), length (screens of scroll, 1.4),
 //       gather (true with no second picture: the pieces arrive instead of leaving).
-import { NOISE, createSurface, drawText, imageReady, makeTexture, program, rgb, tween } from './gl.js';
+import { DPR, NOISE, createSurface, drawText, imageReady, makeTexture, program, rgb, tween } from './gl.js';
 export const meta = { gsap: ['ScrollTrigger'] };
 
 const VERT = `
@@ -84,6 +84,8 @@ export default function mount(el, o, { gsap, tokens, narrow, near }) {
   const word = el.querySelector('[data-ff-word]');
   const from = word || [...el.querySelectorAll('img')].find((i) => i !== to);
   if (!from) throw new Error('needs an <img> or a [data-ff-word]');
+  const button = o.drive === 'press' ? el.querySelector('[data-ff-play]') : null;
+  if (o.drive === 'press' && !button) throw new Error('drive "press" needs a [data-ff-play] button');
   const kind = KIND[o.as] ?? 0, dir = SIDE[o.from] || SIDE.left;
   const drive = o.drive || 'enter';
   const cell = Math.max(2, (o.cell ?? [3.2, 15, 18][kind]) * (narrow() ? 0.8 : 1));
@@ -100,7 +102,7 @@ export default function mount(el, o, { gsap, tokens, narrow, near }) {
     await Promise.all([word ? null : imageReady(from), to && imageReady(to)]);
     if (gone) return;
     surface = createSurface(el, {
-    still: false, animate: false, dpr: narrow() ? 1.25 : 1.5,
+    still: false, animate: false, dpr: narrow() ? 1.25 : DPR,
     setup({ gl, state: s, textureOf }) {
       const prog = program(gl, FRAG, VERT), at = {};
       const u = (n) => (at[n] ??= gl.getUniformLocation(prog, n));
@@ -164,12 +166,10 @@ export default function mount(el, o, { gsap, tokens, narrow, near }) {
     const seconds = o.seconds ?? Math.max(1.8, tokens.scene * 2.6);
     const play = (end) => { run && run.cancel(); surface && surface.wake(seconds + 0.1); run = tween(p, end, seconds * Math.max(0.35, Math.abs(end - p)), show, (t) => t); return run; };
     if (drive === 'press') {
-      const b = el.querySelector('[data-ff-play]');
-      if (!b) throw new Error('drive "press" needs a [data-ff-play] button');
       let there = start === 1;
-      const press = () => { there = !there; b.setAttribute('aria-pressed', String(there !== (start === 1))); play(there ? 1 : 0); };
-      b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', press);
-      off = () => { b.removeEventListener('click', press); b.removeAttribute('aria-pressed'); };
+      const press = () => { there = !there; button.setAttribute('aria-pressed', String(there !== (start === 1))); play(there ? 1 : 0); };
+      button.setAttribute('aria-pressed', 'false'); button.addEventListener('click', press);
+      off = () => { button.removeEventListener('click', press); button.removeAttribute('aria-pressed'); };
     } else {
       const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(() => gone || play(start ? 0 : 1), o.hold ?? 500); } }, { threshold: 0.5 });
       ready.then(() => gone || io.observe(el));

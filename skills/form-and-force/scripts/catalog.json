@@ -4272,6 +4272,7 @@
    "cost": "mid",
    "mobile": "full",
    "webgl": 1,
+   "dpr": "2 device pixels per CSS pixel, not 1.5: its letters are 8 to 10 px type",
    "gsap": [],
    "needs": "A same-origin photograph with clear tonal structure and a true passage of forty words or more.",
    "reduced": "The photograph, with the passage under it.",

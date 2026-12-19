@@ -78,7 +78,7 @@ export default function mount(el, o, { gsap, tokens, late }) {
   makers.forEach((w, i) => {
     w.tl.to(w.m, hr ? { x: hr.left - host.left + hr.width / 2, y: hr.top - host.top + hr.height / 2, scale: 0.2, duration: 0.4, ease: 'power2.in' } : { y: `-=${18 + 8 * i}`, duration: 0.25, ease: 'power1.in' }, w.free + 0.02)
       .to(w.m, { autoAlpha: 0, duration: 0.16 }, '>-0.12');
-    master.add(w.tl, i * 0.14);
+    master.add(w.tl, tokens.delays(i) * 2.4);
   });
   let over = false;
   const end = () => {

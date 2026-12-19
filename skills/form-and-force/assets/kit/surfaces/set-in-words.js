@@ -11,9 +11,11 @@
 //   </figure>
 // The passage stands on the page as ordinary text as well: that is the version
 // to read, search and translate. Without motion or WebGL, the photograph and its passage.
+// It draws at 2 device pixels per CSS pixel, where the other surfaces stop at 1.5:
+// its letters are 8 to 10 px, and at 1.5 they cannot be read.
 // opts: size (px of a letter, 10; 8 on phones: the passage below is the one to read), drive ("scroll" | "enter"), paper (CSS colour behind the
 //       letters; the page's), weight ([light, bold], [400, 800]).
-import { COVER, HEAD, NOISE, createSurface, imageReady, makeTexture, rgb, tween } from './gl.js';
+import { COVER, FINE, HEAD, NOISE, createSurface, imageReady, makeTexture, rgb, tween } from './gl.js';
 export const meta = { near: true };
 
 const FRAG = HEAD + NOISE + COVER + `
@@ -80,7 +82,7 @@ export default async function mount(el, o, { narrow, tokens }) {
   };
   try {
     surface = createSurface(stage, {
-      frag: FRAG, animate: false, dpr: 2, textures: { uTop: img },
+      frag: FRAG, animate: false, dpr: FINE, textures: { uTop: img },
       uniforms: { uPaper: ground, uOpen: 0, uDark: dark ? 1 : 0, uSheet: [SX, SY] },
       setup({ gl, values, state }) {
         let atlas = null, text = null, at = 0;

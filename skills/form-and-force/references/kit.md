@@ -84,11 +84,12 @@ The loader marks `<html class="ff-js">` at once, `ff-ready` when every part is m
 
 For hand-written moments, and for reading the parts:
 
-- **Timelines own sequences.** One timeline per moment, positions by label (`'step2'`, `'<0.1'`), durations and eases from the tokens. Never chain `delay`s across tweens.
+- **Timelines own sequences.** One timeline per moment, positions by label (`'step2'`, `'<0.1'`), durations and eases from the tokens: `enter` to arrive, `moveOut` with `exit` to fade in place or `leave` to go for good, `spring` with `springDur` for what a hand let go of, `stagger: tokens.delays` for a set whose gaps shrink (`--stagger-decay`). Never chain `delay`s across tweens.
 - **ScrollTrigger:** `start`/`end` in words the layout guarantees (`'top top'`, `end: () => '+=' + innerHeight * 1.6` with `invalidateOnRefresh`); `scrub: 0.6` for a weighted follow, `true` for exact; `pin: true` on a full-height wrapper, never on an element with transforms of its own; snap rarely: a snap that fires when the scroll stops pulls a slow reader back to the step they were leaving (measured in the kit's own gallery), so steps switch on progress and `snap` is opt-in, with a `delay`; `containerAnimation` for triggers inside a horizontal track; `ScrollTrigger.batch` for many similar items.
 - **Order and refresh.** ScrollTriggers measure the page when they are made, so pinned triggers are made top to bottom (the loader mounts in document order) and refreshed once fonts and images have loaded (`ScrollTrigger.refresh()`; the loader does it).
 - **Responsive and reduced motion in one place:** `gsap.matchMedia()` with conditions (`(min-width: 900px) and (prefers-reduced-motion: no-preference)`); everything made inside is reverted when the condition stops matching. The reduced path is the settled base CSS, not a second animation.
 - **Clean-up:** `gsap.context()` (or `@gsap/react`'s `useGSAP`) scopes selectors and reverts everything at unmount; `mm.revert()` for matchMedia; no `ScrollTrigger`, pin-spacer, listener or `repeat: -1` tween survives a route change.
+- **Pausing and switching off:** `pause()` and `resume()` (also `ffKit.pause()`) are for a pause button: they hold what moves by itself (endless tweens, intervals, living surfaces), let an entrance under way finish and leave every ScrollTrigger where it is. `<html data-motion="reduce">`, the page's own motion switch, is reduced motion to every part, and they follow it when it changes. A part that runs by itself asks the loader when it may, `whileSeen(el, (on) => …)`: on screen, and not paused.
 - **Text:** `SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => gsap.from(self.lines, …) })` re-splits after fonts load and on resize, and returns the animation so it is replaced, not doubled. The default `aria: 'auto'` keeps the text readable to screen readers.
 - **Layout moves:** `Flip.getState()` before the DOM change, `Flip.from(state, { absolute: true, nested: true })` after; filters and sorts move instead of jumping.
 - **Pointer-following:** `gsap.quickTo(el, 'x', { duration, ease })` once, called on every move; never a new tween per event.
@@ -99,13 +100,13 @@ For hand-written moments, and for reading the parts:
 
 ## 6. Smooth scrolling with Lenis
 
-Smooth scrolling is opt-in (`<html data-ff-smooth>`) and never under reduced motion. The loader then runs Lenis 1.3.31 on GSAP's ticker (`autoRaf: false`, `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.lagSmoothing(0)`). Use it where the page is a choreographed sequence and the pins and scrubs need an even input; leave it off for long reading, forms, apps, documentation and anything with nested scrollers (mark those `data-lenis-prevent`). Anchors still work (`anchors: true`); test keyboard scrolling (Space, Page Down, Home) after turning it on.
+Smooth scrolling is opt-in (`<html data-ff-smooth>`, or `smooth()` from an app) and never under reduced motion: it ends when that is asked for and comes back when it is not; `destroyAll()` and `smooth(false)` end it. The loader runs Lenis 1.3.31 on GSAP's ticker (`autoRaf: false`, `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.lagSmoothing(0)`) and `ff-kit.css` carries its CSS. It comes from `configure({ Lenis })`, `window.Lenis`, `<meta name="ff-lenis" content="/vendor/lenis/">`, else jsDelivr, which is asked for this file and GSAP's by their `integrity` hashes. Use it where the page is a choreographed sequence and the pins and scrubs need an even input; leave it off for long reading, forms, apps, documentation and anything with nested scrollers (mark those `data-lenis-prevent`). Anchors still work (`anchors: true`); test keyboard scrolling (Space, Page Down, Home) after turning it on.
 
 ## 7. WebGL surfaces: purpose, budget, fallback
 
 Every surface answers three questions before it ships: what it means here (§4), what it costs, and what replaces it.
 
-- **Budget:** device pixel ratio capped at 1.5; rendering stops when the surface is off screen or the tab is hidden; at most two surfaces in view at once and four on a page; the first frame drawn within a second on a mid-range laptop.
+- **Budget:** device pixel ratio capped at 1.5 (`DPR` in `gl.js`), except `set-in-words`, whose 8 to 10 px letters need 2; rendering stops when the surface is off screen, the tab is hidden or the page's motion is paused; at most two surfaces in view at once and four on a page; the first frame drawn within a second on a mid-range laptop.
 - **Fallback:** before the first frame, without WebGL, on context loss and under reduced motion, the host shows a CSS gradient in the same palette (`--ff-c1…c4`) or one still frame, so nothing is blank. The real text stays in the page; a surface behind text keeps the text's contrast.
 - **Clean-up:** each surface's `destroy()` stops its loop, removes its observers and listeners and calls `WEBGL_lose_context`.
 - **Still images** of a surface for sample covers or posters come from `assets.mjs art`, in the page's palette.
@@ -151,13 +152,23 @@ Quality is computed, never typed in: tier 2 when the entry runs on a page a rend
 
 ## 10. Frameworks and route changes
 
-Mount after the markup exists, destroy before it goes:
+Server rendering is safe because importing the loader or a part touches nothing: the page is first read and marked when something is mounted, so a server sends the settled page. Hand in the libraries and the parts, mount what the component renders, and let the function `scope()` returns be the clean-up:
 
 ```jsx
-useEffect(() => { let off; import('../ff-kit/ff-kit.js').then((k) => k.mountAll(ref.current).then((d) => (off = d))); return () => off && off(); }, []);
+'use client';
+import { gsap } from 'gsap';                 // and ScrollTrigger, SplitText from their own files
+import { configure, scope } from '../ff-kit/ff-kit.js';
+import * as linesMask from '../ff-kit/moments/lines-mask.js';
+configure({ gsap, ScrollTrigger, SplitText, parts: { 'lines-mask': linesMask } });
+
+export function Kit({ children }) {          // children that do not re-render: the parts change their markup
+  const root = useRef(null);
+  useLayoutEffect(() => scope(root.current), []);
+  return <div ref={root}>{children}</div>;
+}
 ```
 
-Set `window.ffKitManual = true` before the loader in apps that mount per route. With client-side routing, call `destroyAll()` on leave and `mountAll(root)` on enter (motion-craft.md §16). Server rendering is safe: the loader touches nothing until it runs in the browser, and the base CSS is the settled page.
+Left before its parts have loaded, a scope mounts nothing; left and entered again (Strict Mode), it mounts each part once. Without components, call `destroyAll()` on leave and `mountAll(root)` on enter (motion-craft.md §16). The new view's parts are held from that call until they mount, 2.5 s at most. The page's own `<script type="module" src="…/ff-kit.js">` and the bundle mount by themselves unless `window.ffKitManual` is set; a bundler that folds the loader into its own script leaves that to `autoStart()`.
 
 ## 11. Writing a new entry
 

@@ -7,7 +7,7 @@
 // opts: cell (px per dot, 2), contrast (1.25), develop (0.6: how much the scroll changes exposure),
 //       reveal (px radius under the pointer, 140; 0 turns it off).
 // The image must be same-origin or served with CORS.
-import { createSurface, COVER, HEAD, imageReady } from './gl.js';
+import { createSurface, COVER, HEAD, imageReady, pixelRatio } from './gl.js';
 export const meta = { runsStill: true, near: true };
 
 const FRAG = HEAD + COVER + `
@@ -34,7 +34,7 @@ void main(){
 
 export default async function mount(el, o, { still }) {
   const img = await imageReady(el.querySelector('img'));
-  const s = createSurface(el, { frag: FRAG, still: !!still, animate: false, textures: { uImg: img }, uniforms: { uCell: o.cell ?? 2, uContrast: o.contrast ?? 1.25, uDevelop: still ? 0 : (o.develop ?? 0.6), uReveal: still ? 0 : (o.reveal ?? 140), uDpr: Math.min(devicePixelRatio || 1, 1.5) } });
+  const s = createSurface(el, { frag: FRAG, still: !!still, animate: false, textures: { uImg: img }, uniforms: { uCell: o.cell ?? 2, uContrast: o.contrast ?? 1.25, uDevelop: still ? 0 : (o.develop ?? 0.6), uReveal: still ? 0 : (o.reveal ?? 140), uDpr: pixelRatio() } });
   const onScroll = () => s.invalidate();
   if (!still) addEventListener('scroll', onScroll, { passive: true });
   return { destroy() { removeEventListener('scroll', onScroll); s.destroy(); }, surface: s };
