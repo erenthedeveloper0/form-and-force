@@ -22,6 +22,20 @@ Then open `http://localhost:8123/`. It needs no build step and loads nothing fro
 | `.ff/proposal.json`, `.ff/plan.json` | Type, palette, motion and imagery for each treatment, and the plan made from them |
 | `.ff/sketches/` | The three sketches. A was built |
 | `.ff/interactions.json` | What the interaction check operates |
+| `.ff/jury.json` | The jury's record: the marks, what each one points at, and thirteen findings |
+
+## The jury
+
+78.5 of 100 in the first of two rounds, where 86 ships. The verdict is REWORK. The juror had a fresh context and had never seen the concepts or the critic's marks.
+
+| | |
+|---|---|
+| Strongest | The idea (12 of 14) and the movement (12 of 14): the V that becomes a road when the view drops into the seat |
+| Weakest | Typography (4 of 6), and three parts at the lowest mark that can ship: composition, components, specificity |
+| What sets the verdict | No screen before the form says who VisionPilot is for or which vehicles it steers. Four of ten screens go to one movement. The largest figures are about something the page says is not the product |
+| Also serious | The camera claim on the first screen has no sample note. The lettering inside the V is soft. The comma after "SEAT" touches the line below |
+
+The page is left as it was judged, so the record describes what is here. The finish gate passes everything except the jury. The evidence pictures the record names are not in the repository; the tools make them again.
 
 ## Restored
 

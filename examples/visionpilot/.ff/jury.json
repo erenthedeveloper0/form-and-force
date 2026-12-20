@@ -1,0 +1,373 @@
+{
+  "version": 3,
+  "scope": "L",
+  "register": "expressive",
+  "mode": "saas-marketing",
+  "round": 1,
+  "redirects": 0,
+  "newDirection": true,
+  "juror": {
+    "context": "fresh",
+    "sawRationaleBeforeColdRead": false
+  },
+  "evidence": {
+    "browser": true,
+    "viewports": [
+      "1440x900",
+      "1280x800",
+      "1024x768",
+      "768x1024",
+      "390x844"
+    ],
+    "fullPage": true,
+    "files": [
+      "first.jpg",
+      "walk.jpg",
+      "flatplan.jpg",
+      "sheet.jpg",
+      "states.jpg",
+      "motion-load.jpg",
+      "motion-take-the-seat.jpg",
+      "reduced-motion-00-top.jpg",
+      "audit-report.json",
+      "interactions.json",
+      "uniqueness.json"
+    ],
+    "states": [
+      "keyboard focus on Take the seat at 1440 and 390 (states/1440-1, states/390-1)",
+      "the steering point focused and moved at 1440 and 390 (states/1440-2, states/390-2)",
+      "form errors at 1440 and 390 (states/1440-3, states/390-3)",
+      "form sent at 1440 and 390 (states/1440-4, states/390-4)"
+    ],
+    "motion": [
+      "motion-load.jpg",
+      "motion-take-the-seat.jpg"
+    ],
+    "reducedMotion": true,
+    "floor": {
+      "status": "PASS"
+    },
+    "uniqueness": {
+      "status": "PASS",
+      "file": ".ff/evidence/uniqueness.json"
+    },
+    "interactions": {
+      "status": "PASS",
+      "file": ".ff/evidence/interactions/localhost-8123-2026-12-20T05-36-59/interactions.json"
+    }
+  },
+  "coldRead": {
+    "what": "A product called VisionPilot that steers a vehicle by what one camera sees, offered through a test drive. The sentence beside the button told me this. The picture alone says road sign or road safety.",
+    "attitude": "Blunt, confident, dry.",
+    "remember": "The stretched, unreadable road lettering that turns into a readable road when the view drops into the driver's seat. After that, the white disc that wipes the yellow away.",
+    "blur": "One dark wedge filled with mid grey, hanging from the top edge with a dark bar down its middle. The name is a block at bottom right and the headline a smaller block at bottom left.",
+    "next": "The road inside the V opened out, seen from inside the vehicle. That is what comes.",
+    "peak": "Screens 3 and 4 of the 1440 row in the flatplan: the seat view, with NOW YOU CAN READ THE ROAD lying on the lane.",
+    "swappable": "None of screens 1 to 8. The form on screens 9 and 10 could be any company's outlined form, apart from its route questions.",
+    "phone": "Composed for screens 1 to 4, 7 and 8, where the V and the road are redrawn for the narrow frame. Stacked on screens 5, 9 and 10.",
+    "task": "Partly. Booking a test drive is on the first screen at every width. Who the product is for, which vehicles it fits and what is installed cannot be found, except by opening the menu in the form."
+  },
+  "conceptRead": {
+    "idea": "The V of the name, the camera's field of sight and the lane seen from the driver's seat are one shape, and yellow is whatever the camera can see.",
+    "signature": "Pressing Take the seat, or scrolling, tips the view from above the V down into the driver's seat, and the stretched lettering on the lane becomes readable (motion-take-the-seat.jpg, walk/w-1440-01 to 03).",
+    "carried": [
+      "The two lane edges meet in a point the visitor can push aside, and a wheel and a figure in degrees answer (walk/w-1440-04, states/1440-2)",
+      "The four distances stand on a yellow lane that widens towards the viewer (walk/w-1440-05)",
+      "A white disc grows from the meeting point and removes the yellow when the camera cannot see (walk/w-1440-06 to 08)",
+      "The V with its yellow wedge returns in the closing wordmark (walk/w-1440-10)"
+    ],
+    "quiet": "The paragraph on what it cannot see and the booking form, both plain black on off-white."
+  },
+  "twinTest": {
+    "outcome": "structural",
+    "differences": [
+      "The opening is the initial letter drawn at the height of the screen and used as a view, not a headline over a vehicle photograph",
+      "The first four screens are one change of viewpoint, not a row of features",
+      "The explanation of steering is a control the visitor moves, with a readout in degrees",
+      "One whole scene is given to the conditions in which the product cannot work",
+      "There are no cards, logos, quotes or customer figures"
+    ],
+    "competitorSwap": "With a name that does not start with V, the opening, the line FROM ABOVE, SIGHT IS A V, the closing wordmark and the link between letter, sight and lane all fail. The distances scene would survive unchanged.",
+    "fitsCompetitor": false
+  },
+  "images": [
+    {
+      "where": "The giant V with the stretched lettering, first screen at every width",
+      "shows": "The initial of the name drawn as a field of sight, with a lane and painted words inside it",
+      "belongs": true
+    },
+    {
+      "where": "The seat view, walk/w-1440-02 and 03",
+      "shows": "A lane in perspective with NOW YOU CAN READ THE ROAD painted on it",
+      "belongs": true
+    },
+    {
+      "where": "The steering scene, walk/w-1440-04",
+      "shows": "Two lane edges meeting in a ring, a dotted centre line and a small steering wheel",
+      "belongs": true
+    },
+    {
+      "where": "The distances, walk/w-1440-05",
+      "shows": "Four figures standing on a widening yellow lane",
+      "belongs": true
+    },
+    {
+      "where": "The white disc, walk/w-1440-06 and 07",
+      "shows": "Low sun covering the point where the lane edges meet",
+      "belongs": true
+    }
+  ],
+  "uniqueness": {
+    "identity": "Yes for steering by sight. No for whom it serves: the page never says it in its own words.",
+    "memorable": "Yes. The V that becomes a road is remembered after one look.",
+    "interaction": "Taking the seat and pushing the steering point aside both act out what the product does. Neither is a borrowed effect.",
+    "mistakenFor": "At first glance a road safety campaign or a driving school. Not another driver assistance company."
+  },
+  "scores": {
+    "concept": {
+      "band": "distinguished",
+      "points": 12,
+      "evidence": [
+        "first.jpg at 1440: the initial of the name is the camera's field of sight, and the rest of the name hangs from its arm",
+        "walk/w-1440-06 to 08: the yellow, stated on the first screen to be what the camera sees, is wiped out when it cannot see, so the idea also carries the limits of the product",
+        "Held back by walk/w-1440-03, where the line says the road is a V too above a lane that is an upside-down V, and by walk/w-1440-05, a full scene that says it is not about VisionPilot"
+      ]
+    },
+    "art-direction": {
+      "band": "strong",
+      "points": 10,
+      "evidence": [
+        "flatplan.jpg, 1440 row: one yellow, one black, one off-white and one condensed face hold from the V to the closing wordmark",
+        "walk/w-1440-03: the seat view is a clear peak that fills the frame",
+        "walk/w-1440-08 and 09: after the disc the force drops to black text and outlined boxes on off-white, and only the closing wordmark brings it back"
+      ]
+    },
+    "composition": {
+      "band": "strong",
+      "points": 9,
+      "evidence": [
+        "walk/w-1440-00: headline low left, V through the centre, name and action low right, a stable arrangement on several axes",
+        "walk/w-1440-03 to 07: full frame, split, widening lane and disc are four different arrangements made from one shape",
+        "walk/w-1440-01: a resting place with no headline, name or action, only cut lettering, and flatplan.jpg shows four of ten screens spent on the one move",
+        "walk/w-1440-10: the closing wordmark starts 11 px inside the left margin and ends about 69 px short of the right one"
+      ]
+    },
+    "motion": {
+      "band": "distinguished",
+      "points": 12,
+      "evidence": [
+        "motion-take-the-seat.jpg: one continuous move from above into the seat, with the words cleared first and a long settle after 1334 ms",
+        "states.jpg, frames open-04 to open-11 at 1440: the V grows out of the wordmark, fills with yellow, then the lane lettering arrives, so the opening explains the idea",
+        "interactions.json: all 11 interactions that apply pass at 1440 and 390, most of them over two cycles",
+        "reduced-motion-00-top.jpg: both viewpoints stand side by side as a designed still version",
+        "Held back by walk/t-1024-02, where the reading text rests half faded"
+      ]
+    },
+    "imagery": {
+      "band": "strong",
+      "points": 8,
+      "evidence": [
+        "walk/w-1440-02 and 04: the drawing is made for this subject and explains it without a stock vehicle or road",
+        "walk/w-1440-00 and p-390-00: the lettering at the centre of the first drawing is soft, and the long edges are stepped",
+        "The whole walk at 1440: no vehicle, camera or camera picture is ever shown, so the product itself stays abstract"
+      ]
+    },
+    "components": {
+      "band": "strong",
+      "points": 8,
+      "evidence": [
+        "states/1440-2: the point moved by keyboard, with a clear ring, 7 degrees, a turned wheel and a sentence that agree with each other",
+        "interactions.json: pushing and dragging the point and the form's error messages pass at 1440, at 390 and under reduced motion",
+        "states/1440-3: the first field with an error has its label hidden under the header, and the focus ring runs into the error text",
+        "walk/w-1440-09: the form has route questions of its own but is drawn as plain outlined boxes"
+      ]
+    },
+    "specificity": {
+      "band": "strong",
+      "points": 6,
+      "evidence": [
+        "walk/w-1440-08 and 09: low sun, snow over the lines, a dirty windscreen, and a reply naming the parts of the route it would rather not drive yet are particular to this subject",
+        "walk/w-1440-00 to 08: no line says who buys it or which vehicles it steers. The first hint is the preset A shuttle or a bus in the form",
+        "walk/w-1440-00: steering by one camera is stated with no sample note, while the later sections carry one"
+      ]
+    },
+    "typography": {
+      "band": "competent",
+      "points": 4,
+      "evidence": [
+        "walk/w-1440-05: the condensed display face and the plain text face have clear roles and strong contrast, and the figures grow with the distance",
+        "walk/w-1440-03, t-1024-01 and p-390-01: the comma after SEAT runs into the letter below it at each width",
+        "walk/p-390-04: the section title and the list under it are nearly the same size, 54 and 47 px in the audit, and three conditions break into five lines"
+      ]
+    },
+    "originality": {
+      "band": "distinguished",
+      "points": 3.5,
+      "evidence": [
+        "uniqueness.json: the closest stock page shares 0% of its features, and 25% of the sections after the opening are stock kinds",
+        "walk/w-1440-00 to 03: an initial letter that turns into a road lettered to be read from the seat is a composition of its own"
+      ]
+    },
+    "finish": {
+      "band": "strong",
+      "points": 6,
+      "evidence": [
+        "audit-report.json: no sideways overflow at five widths, no text under the contrast limit, 28 focus stops all with a visible mark, 72 KB in total",
+        "walk/w-1440-00 and p-390-00: soft lettering at rest in the middle of the first screen",
+        "walk/w-1440-04, 08, 09 and 10: three notes reading Sample wording and a footer note that the address goes here are left in the layout"
+      ]
+    }
+  },
+  "critical": {
+    "broken-functionality": false,
+    "responsive-failure": false,
+    "unusable-navigation": false,
+    "accessibility-defect": false,
+    "fabricated-claims": false,
+    "fake-proof": false,
+    "dead-interactions": false,
+    "broken-animation-states": false,
+    "layout-defects": false,
+    "visual-inconsistency": false,
+    "unfinished-sections": false,
+    "missing-content": false,
+    "direction-mismatch": false,
+    "unrelated-imagery": false,
+    "generic-template": false,
+    "swappable-concept": false
+  },
+  "findings": [
+    {
+      "category": "specificity",
+      "severity": "major",
+      "level": "system",
+      "viewport": "1440x900",
+      "where": "walk/w-1440-00 to w-1440-09, the whole page before the form",
+      "seen": "No sentence says who VisionPilot is for or which vehicles it steers. The only sign is the preset A shuttle or a bus in the form's menu.",
+      "why": "An operator of shuttles, vans or yard vehicles has to reach the form to learn that the page is addressed to them, so the strongest screens sell an idea to nobody in particular.",
+      "change": "Name the vehicles in the first paragraph, using the same kinds the form already offers, and repeat them where the booking section begins."
+    },
+    {
+      "category": "specificity",
+      "severity": "major",
+      "level": "execution",
+      "viewport": "1440x900",
+      "where": "walk/w-1440-00, the paragraph beside Take the seat",
+      "seen": "VisionPilot steers a vehicle by what one camera sees is stated as fact. The brief gave no product facts, and the Sample wording note first appears in the steering section.",
+      "why": "The whole idea rests on this claim and it is the one a visitor meets first, yet it is the one the owner is not asked to confirm.",
+      "change": "Put the same note on the first screen, or set one sample notice at the top of the page that covers every section, and list the one-camera claim for the owner to confirm."
+    },
+    {
+      "category": "finish",
+      "severity": "major",
+      "level": "execution",
+      "viewport": "390x844",
+      "where": "walk/p-390-00, t-1024-00 and w-1440-00, the lettering inside the V",
+      "seen": "CAN READ THE ROAD has soft, smeared edges at rest, worst at 390. The same lettering is sharp one scroll later in w-1440-01. The long edges of the V are visibly stepped.",
+      "why": "It stands in the middle of the first screen beside hard-edged black type, so it looks like a low-resolution picture instead of paint on a road.",
+      "change": "Draw the lettering as outlines, or draw it at its largest size and scale down, so it is sharp in the resting position. Smooth the edges of the V the same way."
+    },
+    {
+      "category": "typography",
+      "severity": "major",
+      "level": "execution",
+      "viewport": "1440x900",
+      "where": "walk/w-1440-03, t-1024-01, p-390-01 and reduced-motion-00-top.jpg, the seat headline",
+      "seen": "The comma after SEAT drops into the second line and joins the O of TOO. At 390 it joins the V, which then looks accented.",
+      "why": "This is the headline of the peak, it happens at each width seen, and on the phone it damages the very letter the page is about.",
+      "change": "Break the line after the comma so nothing stands under it, or open the line spacing of this headline until the comma clears the capitals below."
+    },
+    {
+      "category": "concept",
+      "severity": "minor",
+      "level": "execution",
+      "viewport": "1440x900",
+      "where": "walk/w-1440-03, the seat headline above the lane",
+      "seen": "The line says the road is a V too. The lane below it closes at the top, which is an upside-down V.",
+      "why": "The words and the picture disagree at the moment the idea is meant to click, and a careful reader notices.",
+      "change": "Let the line say what the picture does, for example that from the seat the V turns over."
+    },
+    {
+      "category": "composition",
+      "severity": "minor",
+      "level": "system",
+      "viewport": "1440x900",
+      "where": "flatplan.jpg, 1440 row, screens 1 to 4, and walk/w-1440-01",
+      "seen": "Four of ten screens belong to the one move. At w-1440-01 the headline, the name and the action have all gone, and only cut lettering is left.",
+      "why": "A visitor who stops there has nothing to read and no sign of what comes next. The long move also leaves little room for the product.",
+      "change": "Shorten the scroll distance of the move by about a screen, and keep one line of text in view until the seat headline arrives."
+    },
+    {
+      "category": "motion",
+      "severity": "minor",
+      "level": "execution",
+      "viewport": "1024x768",
+      "where": "walk/t-1024-02, the list LOW SUN and its paragraph",
+      "seen": "With the motion settled, the list, the paragraph and the note stand in pale grey because their fade is tied to the scroll position.",
+      "why": "This is the most important safety text on the page, and at an ordinary stopping place it is hard to read.",
+      "change": "Start the text at full strength once the disc has passed behind it, as a short timed change, not a fade that follows the scroll."
+    },
+    {
+      "category": "components",
+      "severity": "minor",
+      "level": "execution",
+      "viewport": "1440x900",
+      "where": "states/1440-3 and states/390-3, the form with errors",
+      "seen": "At 1440 the page moves to the first field but leaves its label under the header. At both widths the focus ring touches the error text, and an error differs from a normal field only by a thicker black border.",
+      "why": "The visitor is sent to a field whose name cannot be seen, and the faulty fields do not stand out from the sound one.",
+      "change": "Scroll to the label and not to the field, add space between the field and its message, and give the error a mark of its own such as a yellow block or a sign before the text."
+    },
+    {
+      "category": "specificity",
+      "severity": "minor",
+      "level": "system",
+      "viewport": "1440x900",
+      "where": "walk/w-1440-05, the distances scene",
+      "seen": "The largest figures on the page are the metres covered in a tenth of a second, with a note that they are not a claim about VisionPilot.",
+      "why": "The arithmetic is right and honest, but a full scene at this scale raises the question of how fast the product reacts and then declines to answer it.",
+      "change": "Connect it to the product in one sentence, such as what the visitor will see at these speeds on the test drive, and leave a marked place for the owner's own measured time."
+    },
+    {
+      "category": "typography",
+      "severity": "minor",
+      "level": "execution",
+      "viewport": "390x844",
+      "where": "walk/p-390-04, SOME DAYS IT CANNOT SEE and the list below it",
+      "seen": "Title and list are almost the same size in the same capitals. The three conditions break into five lines, leaving LINES and WINDSCREEN alone.",
+      "why": "On the phone the title and the list read as one block, and three conditions are hard to count.",
+      "change": "Set the list clearly smaller at this width, so each condition stays on one line."
+    },
+    {
+      "category": "typography",
+      "severity": "minor",
+      "level": "execution",
+      "viewport": "390x844",
+      "where": "walk/p-390-00, the name on the first screen",
+      "seen": "The V is about 530 px tall and the other letters about 35 px. Its tip falls below their baseline and a gap separates them, so the name reads ISIONPILOT.",
+      "why": "An unknown name is misspelt at first sight, and the full wordmark does not appear until the header arrives several screens later.",
+      "change": "Show the small full wordmark in the top left corner at this width, or bring the letters up to the arm of the V at a larger size."
+    },
+    {
+      "category": "finish",
+      "severity": "minor",
+      "level": "execution",
+      "viewport": "1440x900",
+      "where": "walk/w-1440-04, 08, 09 and 10",
+      "seen": "Sample wording, for VisionPilot to confirm is set three times in the reading column, and the footer says the address and the first operator go here.",
+      "why": "The notes are honest, but repeated inside the layout they make finished scenes look like a draft.",
+      "change": "Gather them into one notice in a fixed place, and give the owner the list of lines to confirm outside the page."
+    },
+    {
+      "category": "composition",
+      "severity": "minor",
+      "level": "execution",
+      "viewport": "1440x900",
+      "where": "walk/w-1440-10, the closing wordmark",
+      "seen": "The wordmark starts at about 69 px and ends at about 1313 px. The text margins are at 58 and 1382 px.",
+      "why": "At this size a near miss on the left and a large one on the right look like an error, on the last thing the visitor sees.",
+      "change": "Scale the wordmark so the V starts on the left margin and the T ends on the right one."
+    }
+  ],
+  "verdict": "REWORK",
+  "reason": "The idea belongs to the name and is carried through the page, and the move into the seat is worth remembering. What the scenes are built to say still leaves out who the product is for, spends four of ten screens on one move and gives its largest figures to something it says is not about the product. An unconfirmed claim on the first screen and visible setting and rendering faults at the two strongest moments add to that."
+}
