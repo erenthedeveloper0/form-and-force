@@ -73,7 +73,7 @@
     },
     "studio": {
       "name": "Studio or agency",
-      "words": "\\b(?:studio|agency|collective|practice|multidisciplinary|design\\s+firm|creative\\s+firm|consultancy\\s+for\\s+design)\\b",
+      "words": "\\b(?:studio|agency|collective|multidisciplinary|design\\s+firm|creative\\s+firm|consultancy\\s+for\\s+design)\\b",
       "register": "expressive",
       "media": [
         "photo",
@@ -582,7 +582,7 @@
     },
     "service": {
       "name": "Service business",
-      "words": "\\b(?:consultancy|law\\s+firm|clinic|dentist|accountant|agency\\s+for\\s+\\w+|plumber|architect(?:s|ure)?\\s+(?:firm|practice|office)|coaching|therapist|service\\s+business|builders?|building\\s+contractor|contractors?|renovations?\\s+(?:company|firm|business)|joiner|carpenter|electrician|roofer|landscap(?:er|ing)\\s+(?:company|business)|cleaning\\s+(?:company|service))\\b",
+      "words": "\\b(?:consultancy|law\\s+firm|counsell(?:ors?|ing)|solicitors?|notary|barbers?|hairdressers?|tutors?|accountant|agency\\s+for\\s+\\w+|plumber|architect(?:s|ure)?\\s+(?:firm|practice|office)|coaching|service\\s+business|(?<!\\b(?:website|site|page|form|app|game|brand|ai)\\s)builders?|building\\s+contractor|contractors?|renovations?\\s+(?:company|firm|business)|joiner|carpenter|electrician|roofer|landscap(?:er|ing)\\s+(?:company|business)|cleaning\\s+(?:company|service))\\b",
       "register": "composed",
       "media": [
         "photo",

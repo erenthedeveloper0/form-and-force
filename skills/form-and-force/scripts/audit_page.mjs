@@ -711,6 +711,8 @@ function summarize(r) {
 }
 
 let browser = await launch('audit_page', opts.chromium);
+// The first page a browser draws also pays for starting its compositor, a second or more. Draw one first, so the first width is not charged for it.
+await (async () => { const p = await browser.newPage({ viewport: { width: 800, height: 600 } }); await p.setContent('<body style="perspective:600px;background:linear-gradient(#fff,#999)"><h1 style="font-size:200px;transform:rotateX(40deg);will-change:transform">Warm</h1><svg width="400" height="200"><circle cx="90" cy="90" r="80"/></svg>'); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.screenshot(); await p.close(); })().catch(() => {});
 const vps = opts.viewports.split(',').map((s) => { const [w, h] = s.toLowerCase().split('x').map(Number); return { width: w, height: h }; }).sort((a, b) => a.width - b.width);
 const reports = [];
 for (const raw of opts.urls) {

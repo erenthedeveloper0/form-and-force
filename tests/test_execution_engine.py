@@ -309,6 +309,49 @@ class Start(Temp):
             plan = json.loads(out.stdout)
             self.assertEqual((plan["site"], plan["register"]), (site, register), brief)
 
+    def test_a_place_that_treats_people_is_a_service_and_a_design_practice_is_a_studio(self):
+        """"Practice", "surgery" and "studio" each name two trades. One process reads them all."""
+        want = {
+            "service": ["A website for our dental practice", "Design a website for our dental practice with a calm, modern design",
+                        "Orthodontist in Leeds needs a new site", "A site for an orthodontic practice", "Elm Road Surgery, a GP surgery",
+                        "Landing page for a veterinary surgery in Leith", "Website for a skin clinic", "We run two clinics for children",
+                        "Smile Dental Studio needs a website", "Design a site for our practice", "Our practice has four doctors",
+                        "A physiotherapist's website", "A website for our local vet", "An architect designed our dental practice"],
+            "studio": ["Build a website for my architecture practice", "Website for a multidisciplinary design practice",
+                       "Our practice makes furniture and interiors", "A design studio for dental brands", "An agency for private clinics",
+                       "A two-person practice for graphic design", "A yoga studio"],
+            "portfolio": ["Portfolio for a medical illustrator", "Make me a portfolio website"],
+            "saas": ["A booking platform for dental clinics", "Software for orthodontists"],
+            "commerce": ["An online store for dental supplies"],
+            "editorial": ["A blog about heart surgery", "A magazine about good practice in teaching"],
+        }
+        not_service = ["A page about best practices for passwords", "An AI website builder", "A practice app for pianists",
+                       "A watch brand whose clients book an appointment"]
+        code = """
+import { siteFor } from %s;
+let s = ''; for await (const c of process.stdin) s += c;
+console.log(JSON.stringify(JSON.parse(s).map((b) => siteFor(b).site)));""" % json.dumps((SCRIPTS / "force.mjs").as_uri())
+        flat = [(b, site) for site, briefs in want.items() for b in briefs] + [(b, None) for b in not_service]
+        out = run([NODE, "--input-type=module", "-e", code], input=json.dumps([b for b, _ in flat]))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        for (brief, site), got in zip(flat, json.loads(out.stdout), strict=True):
+            with self.subTest(brief=brief):
+                self.assertEqual(got, site) if site else self.assertNotEqual(got, "service")
+
+    def test_a_small_service_that_asks_for_nothing_fancy_is_quiet(self):
+        briefs = {
+            "Harbour Road Physiotherapy is two treatment rooms above the chemist. People come to our site to book an appointment, check what it costs, and find us. Please keep it simple and clear, nothing fancy.": ("service", "quiet"),
+            "A website for our dental practice": ("service", "composed"),
+            "Landing page for a veterinary surgery in Leith": ("service", "composed"),
+            "A site for a brand of hand cream": ("brand", "expressive"),
+        }
+        for brief, want in briefs.items():
+            with self.subTest(brief=brief):
+                out = self.start(brief, "--json", cwd=tempfile.mkdtemp(dir=self.dir))
+                self.assertEqual(out.returncode, 0, out.stderr)
+                plan = json.loads(out.stdout)
+                self.assertEqual((plan["site"], plan["register"]), want)
+
     def test_a_casual_brief_gets_three_different_concrete_frames(self):
         out = self.start("Make me a portfolio website.")
         self.assertEqual(out.returncode, 0, out.stderr)

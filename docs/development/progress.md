@@ -12,7 +12,7 @@ Checked against the code on 2026-12-19.
 | Milestone | 2 to 6 and 8 done; 7 and 9 partly done |
 | Pull request | None. `gh` is not installed on the maintainer's machine; the maintainer allowed opening one unmerged pull request through the GitHub API with Git's saved login |
 | Version | 0.5.1 in `plugin.json`, `SKILL.md` and `pyproject.toml`; the changelog entry is marked Unreleased |
-| Working tree | Five code and test files are changed and not committed, on purpose: one has a failing test and none has been verified ([step 2](#next-steps)) |
+| Working tree | Clean after every step |
 
 ## What 0.5.1 is
 
@@ -39,7 +39,7 @@ The maintainer's plan for finishing, in order. One commit or more for each, and 
 | | Step | Status |
 |---|---|---|
 | 1 | Save the VisionPilot build and push the branch | DONE: [`examples/visionpilot/`](../../examples/visionpilot/README.md) |
-| 2 | Settle the five uncommitted files; the full suite in one state of the code | TO DO |
+| 2 | Settle the five uncommitted files; the full suite in one state of the code | DONE. A clinic, surgery, dental or other practice reads as a service site; a design practice is still a studio. The wide sheet wraps. The audit's first width reads 1.0 s where it read 4.7 s |
 | 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | TO DO |
 | 4 | Find and fix bugs, about ten; the rest in `known-issues.md`. Known at the start: words hidden under a drawn SVG line are not measured (`TEXT_OVER_PICTURE` in `design_facts.mjs`), and no reference warns that the critic cannot be the juror | TO DO |
 | 5 | List the hard limits and decide on each, in `limits.md` | TO DO |
@@ -137,7 +137,7 @@ Found by the one real build, and fixed in `a7c11a3`: a picture that fills the sc
 | `test_rendered_tools.InteractionCheck`, in a browser | 6 passed at `a7c11a3` |
 | `test_kit_runtime.Rendered`, `test_tools_and_docs`, in a browser | Passed at `1feda74` |
 | `test_force.Rendered`, in a browser | Its two failing tests pass after the fixes; the whole class has not been run again |
-| `test_execution_engine`, `test_force`, with the uncommitted files | 80 run, 8 skipped, **1 failed**: the dental practice of step 2 |
-| Retrieval benchmark, with the uncommitted files | 32 of 32; precision 0.90, diversity 0.91 |
+| **The full suite, in one state of the code**, with a browser | 454 run, none skipped, 3 failed on 2026-12-19: two counts that the new example and the thirteenth eval case had outgrown, both fixed and passing; and `test_the_surfaces_play_and_clean_up`, which saw one surface blank with four browsers running and passes alone, twice |
+| Retrieval benchmark | 32 of 32; precision 0.90, diversity 0.91 |
 | `validate_repository`, `validate_skill` | Passed with this page |
-| **Still to run, in one state of the code** (step 2) | `python3 -m unittest discover -s tests -v`, with `export FF_PLAYWRIGHT_DIR="$HOME/.cache/form-and-force/playwright"` in the same shell; without it the browser tests are skipped and say nothing. Then `sync_docs.py --check`, `site/build.py --check`, `package_skill.py`, `route.mjs check`, `force.mjs validate`, `release_check.py`, `claude plugin validate --strict .` |
+| **To run again before the pull request** | `python3 -m unittest discover -s tests -v`, with `export FF_PLAYWRIGHT_DIR="$HOME/.cache/form-and-force/playwright"` in the same shell; without it the browser tests are skipped and say nothing. Then `sync_docs.py --check`, `site/build.py --check`, `package_skill.py`, `route.mjs check`, `force.mjs validate`, `release_check.py`, `claude plugin validate --strict .` |

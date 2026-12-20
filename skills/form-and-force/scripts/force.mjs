@@ -127,9 +127,23 @@ const SITE_ORDER = ['docs', 'dashboard', 'commerce', 'saas', 'editorial', 'studi
 const WEBGL_WORDS = /\b(?:webgl|three\.?js|shaders?|glsl|generative|creative\s+(?:coding|developer|technologist)|3d|particles?)\b/i;
 // What a brief rules out names nothing it wants: "no WebGL" is not an experimental site.
 const ruledIn = (brief) => CONFIG.constraints.filter((c) => c.forbid).reduce((t, c) => t.replace(new RegExp(c.rx, 'gi'), ' '), String(brief || ''));
+// Places where people are treated are a service, whatever they call the room: a surgery, a practice, a dental studio.
+const CARE = '(?:dent(?:al|ists?|istry)|orthodont(?:ic|ics|ists?)|periodont\\w*|endodont\\w*|physio(?:therap(?:y|ists?))?|osteopath(?:s|y|ic)?|chiropract(?:ors?|ic)|optician\\w*|optometr\\w*|podiatr\\w*|midwi(?:fe|ves|fery)|therapists?|psychotherap\\w*|psycholog(?:ist|ists|y)|dermatolog\\w*|p(?:a)?ediatric(?:s|ian|ians)?|veterinary|veterinarians?|medical|doctors?|gp|nhs|health(?:care)?)';
+const care = new RegExp([`\\b(?:${CARE})\\s+(?:practice|surgery|studio|clinic|cent(?:re|er)|rooms?|office)\\b`, '\\bclinics?\\b', '(?<!\\b(?:about|heart|brain|robotic)\\s)\\bsurger(?:y|ies)\\b', '\\b(?:dent(?:al|ists?)|orthodontists?|physio(?:therap(?:y|ists?))?|osteopaths?|chiropractors?|opticians?|podiatrists?|midwi(?:fe|ves)|therapists?|veterinary|veterinarians?)\\b', '\\b(?:our|my|the|a|local|village)\\s+vets?\\b', '\\btreatment\\s+rooms?\\b'].join('|'), 'i');
+const careStudio = new RegExp(`\\b${CARE}\\s+studio\\b`, 'i');
+// "Practice" names two trades. A design practice makes things; any other practice sees people. The words around it say which, and "design a site for our practice" says nothing.
+const PRACTICE = /\b(?<!\b(?:best|good|common|to|you|we|i|and|daily)\s)practice\b(?!\s+(?:app|tests?|exams?|questions?|platform|your|the|makes\s+perfect|mode))/i;
+const MAKERS = /\b(?:architect\w*|interiors?|furniture|landscape|exhibitions?|typograph\w*|curatorial|sculpt\w*|artists?|art|creative|spatial|(?:inter|multi)disciplinary|designers?|(?:graphic|product|industrial|fashion|lighting|garden|urban|sound|service|type|textile)\s+design|design\s+(?:practice|and|research))\b/i;
 export function siteFor(text) {
   const brief = ruledIn(text);
-  const hits = SITE_ORDER.filter((id) => new RegExp(SITES[id].words, 'i').test(brief));
+  const named = SITE_ORDER.filter((id) => new RegExp(SITES[id].words, 'i').test(brief));
+  const cares = care.test(brief), makes = MAKERS.test(brief);
+  if (cares || (PRACTICE.test(brief) && !makes)) named.push('service');
+  else if (PRACTICE.test(brief)) named.push('studio');
+  // Booking an appointment says "service" only when nothing else in the brief says what the site is.
+  if (!named.length && /\b(?:book|make)\s+an\s+appointment\b/i.test(brief)) named.push('service');
+  const treats = careStudio.test(brief) && !/\bagency\b/i.test(brief) && !makes;
+  const hits = SITE_ORDER.filter((id) => named.includes(id) && !(id === 'studio' && treats));
   const primary = hits.find((id) => id !== 'experimental') || hits[0] || null;
   const webgl = WEBGL_WORDS.test(brief);
   return { site: primary || 'brand', matched: hits, webgl, guessed: !primary };

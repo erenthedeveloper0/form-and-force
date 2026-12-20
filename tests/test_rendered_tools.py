@@ -13,6 +13,7 @@ the browser-free threshold tests in test_creative_method.py.
 import json
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -320,6 +321,23 @@ class AuditKeyboard(Rendered):
 
 
 @needs_browser
+class WideSheet(Rendered):
+    def test_a_row_wider_than_the_window_wraps_instead_of_repeating(self):
+        folder = Path(self.tmp, "wide")
+        folder.mkdir(exist_ok=True)
+        page = Path(self.tmp, "white.html")
+        page.write_text("<!doctype html><title>w</title><body style='margin:0;background:#fff'>")
+        code = f"""
+import {{ launch }} from '{(Path(ROOT) / "skills/form-and-force/scripts/browser.mjs").as_uri()}';
+const b = await launch('t'), p = await b.newPage({{ viewport: {{ width: 1440, height: 900 }} }});
+await p.goto('{page.as_uri()}'); for (let i = 0; i < 14; i++) await p.screenshot({{ path: '{folder}/w-' + String(i).padStart(2, '0') + '.png' }}); await b.close();"""
+        made = subprocess.run([NODE, "--input-type=module", "-e", code], capture_output=True, text=True)
+        self.assertEqual(made.returncode, 0, made.stderr)
+        sheet = Path(self.tmp, "wide.jpg")
+        self.assertEqual(tool("contact_sheet.mjs", folder, "--out", sheet).returncode, 0)
+        self.assertLessEqual(jpeg_size(sheet)[0], 4000)
+
+
 class InteractionCheck(Rendered):
     """The inventory played on a sound page and on one with planted defects."""
 

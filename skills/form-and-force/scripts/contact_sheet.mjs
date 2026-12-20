@@ -29,7 +29,7 @@ export async function makeSheet(browser, files, outFile, title = '', rowHeight =
   const html = `<!doctype html><meta charset="utf-8"><style>
     body{margin:0;background:#1b1b1b;color:#ddd;font:12px/1.3 ui-monospace,Menlo,monospace;padding:10px;display:inline-block}
     h1{font-size:13px;margin:0 0 8px;font-weight:600}
-    .row{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
+    .row{display:flex;flex-wrap:wrap;max-width:3960px;gap:8px;align-items:flex-start;margin-bottom:10px} /* wider than the 4000 px window, the picture would repeat itself */
     .lab{writing-mode:vertical-rl;transform:rotate(180deg);color:#999;padding:4px}
     figure{margin:0} img{height:${rowHeight}px;display:block;outline:1px solid #333}
     figcaption{color:#888;margin-top:3px}</style><h1>${esc(title)}</h1>${cells}`;

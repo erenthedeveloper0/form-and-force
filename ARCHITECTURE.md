@@ -147,6 +147,7 @@ Every Markdown file in the repository, by class. A test fails when a file belong
 | `docs/development/*.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `CONTRIBUTORS.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, `THIRD_PARTY_NOTICES.md`, `ROADMAP.md`, `.github/*.md`, `.github/ISSUE_TEMPLATE/*.md`, `brand/*.md`, `brand/guidelines/*.md` | Maintainer | Contributors and maintainers |
 | `research/*.md` | Research | Maintainers checking why a rule says what it says; never loaded by the agent |
 | `evals/*/*.md`, `evals/*/graders/*.md` | Evaluation | `claude plugin eval`, when a person pays for a run; never in CI |
+| `examples/*/README.md`, `examples/*/.ff/*.md` | User docs | People who want to see a whole job: the site, and the records behind it |
 | `CHANGELOG.md` | Archival | Anyone tracing what changed and when |
 
 ## Decisions
