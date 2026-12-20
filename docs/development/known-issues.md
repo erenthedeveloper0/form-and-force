@@ -1,6 +1,6 @@
 # Known issues
 
-What the bug pass for 0.5.1 found and left alone, with the place in the code. Line numbers are those of the commit that last changed this page. What it fixed is in the [changelog](../../CHANGELOG.md).
+What the bug pass for 0.5.1 found and left alone, with the place in the code. Line numbers are those of the commit that last changed this page. What it fixed is in the [changelog](../../CHANGELOG.md), and the limits that are there on purpose are in [limits](limits.md).
 
 ## Things a check cannot see
 
@@ -8,15 +8,15 @@ What the bug pass for 0.5.1 found and left alone, with the place in the code. Li
 |---|---|---|
 | [`design_facts.mjs:476`](../../skills/form-and-force/scripts/design_facts.mjs#L476) | Words covered by another painted block, such as a coloured panel without a picture, are not found by `text-over-picture`. It looks at images, film, canvas and drawings. The clinic example had this at 768 px, and only the pictures showed it | A painted block behind words is normal and one in front of them is a defect. Telling them apart needs the stacking order, not only the colours. Look at every width |
 | [`design_facts.mjs:508`](../../skills/form-and-force/scripts/design_facts.mjs#L508) | A thin line drawn through a word is not found. A line of text fails when a third of what lies behind it is too close to its colour, and a thin stroke covers less | A lower share would report photographs that people read without trouble |
-| [`jury_score.mjs:161`](../../skills/form-and-force/scripts/jury_score.mjs#L161) | The score accepts `fresh` from anyone. It cannot tell that the juror was also the critic of the ideas, which makes a jury invalid | The record holds only what its author writes. [jury.md](../../skills/form-and-force/references/jury.md) and [concept.md](../../skills/form-and-force/references/concept.md) state the rule |
-| [`start.mjs:375`](../../skills/form-and-force/scripts/start.mjs#L375) | Lists and objects of the wrong shape are named. A value of the wrong kind inside them (a number where a sentence belongs) is left to the rule that reads it, so its message can be about the rule and not the type | The eight answer files have schemas in `request.json` for the author. Checking every value twice would repeat them |
+| [`jury_score.mjs:162`](../../skills/form-and-force/scripts/jury_score.mjs#L162) | The score accepts `fresh` from anyone. It cannot tell that the juror was also the critic of the ideas, which makes a jury invalid | The record holds only what its author writes. [jury.md](../../skills/form-and-force/references/jury.md) and [concept.md](../../skills/form-and-force/references/concept.md) state the rule |
+| [`start.mjs:379`](../../skills/form-and-force/scripts/start.mjs#L379) | Lists and objects of the wrong shape are named. A value of the wrong kind inside them (a number where a sentence belongs) is left to the rule that reads it, so its message can be about the rule and not the type | The eight answer files have schemas in `request.json` for the author. Checking every value twice would repeat them |
 
 ## Things that can give a wrong answer
 
 | Where | What happens | What to do |
 |---|---|---|
 | [`kit.mjs:141`](../../skills/form-and-force/scripts/kit.mjs#L141) | `kit.mjs check` can call a WebGL surface blank when the computer is very busy. Seen in two full test runs with eight browsers open, and never when the same test ran alone. A motion strip can miss a stagger for the same reason | Run the check again by itself before changing the part |
-| [`audit_page.mjs:471`](../../skills/form-and-force/scripts/audit_page.mjs#L471), [`audit_page.mjs:478`](../../skills/form-and-force/scripts/audit_page.mjs#L478), [`audit_page.mjs:491`](../../skills/form-and-force/scripts/audit_page.mjs#L491) | If one of these three readings breaks on a page, it counts as "nothing found". The readings beside them now say "not measured on this page" | They run once for every screen, so the message has to be gathered per width first |
+| [`audit_page.mjs:472`](../../skills/form-and-force/scripts/audit_page.mjs#L472), [`audit_page.mjs:479`](../../skills/form-and-force/scripts/audit_page.mjs#L479), [`audit_page.mjs:492`](../../skills/form-and-force/scripts/audit_page.mjs#L492) | If one of these three readings breaks on a page, it counts as "nothing found". The readings beside them now say "not measured on this page" | They run once for every screen, so the message has to be gathered per width first |
 | [`force.mjs:138`](../../skills/form-and-force/scripts/force.mjs#L138) | The site type is read from English keywords. A brief in another language, or a word with two meanings that no rule covers yet, gets the wrong playbook | The plan calls it a second opinion, and `proposal.json` can overrule it with a reason |
 
 ## Things that cost time or tidiness

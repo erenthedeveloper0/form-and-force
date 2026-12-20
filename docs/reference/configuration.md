@@ -1,6 +1,6 @@
 # Configuration
 
-Form & Force has no configuration file. Its behaviour is set by the request you make, by command-line options, and by a few environment variables.
+Form & Force has no configuration file. Its behaviour is set by the request you make, by command-line options, and by a few environment variables. Six budgets can be changed for one project, with `start.mjs --limits` or in `.ff/request.json` ([limits](../development/limits.md#adjustable-for-one-job)).
 
 ## Environment variables
 

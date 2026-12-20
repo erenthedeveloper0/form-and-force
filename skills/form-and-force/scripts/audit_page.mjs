@@ -44,6 +44,7 @@ import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, T
 import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
+import { NORMAL, limitsFor } from './limits.mjs';
 
 const args = process.argv.slice(2);
 const opts = {
@@ -600,13 +601,16 @@ async function auditReveals(browser, url, vp) {
 
 // The budget every register shares (floor.md G10). Only bytes and layout shift block, because they are the
 // same on every machine; frame times under a software-rendered WebGL are not, so they stay findings.
-export const BUDGET = { imageKb: 700, imagesKb: 3500, scriptKb: 900, cls: 0.25 };
+// A job may carry more weight when its user asked for it (start.mjs --limits); the summary then says so.
+const SET = limitsFor(), LIMIT = { ...NORMAL, ...SET };
+export const BUDGET = { imageKb: LIMIT['image-kb'], imagesKb: LIMIT['images-kb'], scriptKb: LIMIT['script-kb'], cls: 0.25 };
+const own = (k) => (SET[k] === undefined ? '' : ', set for this job');
 function overBudget(v) {
   const w = v.weight, b = [];
   if (w) {
-    if (w.heaviest && w.heaviest.kb > BUDGET.imageKb) b.push(`${w.heaviest.file} weighs ${w.heaviest.kb} KB (limit ${BUDGET.imageKb})`);
-    if (w.kb.image > BUDGET.imagesKb) b.push(`images weigh ${w.kb.image} KB (limit ${BUDGET.imagesKb})`);
-    if (w.kb.script > BUDGET.scriptKb) b.push(`scripts weigh ${w.kb.script} KB compressed (limit ${BUDGET.scriptKb})`);
+    if (w.heaviest && w.heaviest.kb > BUDGET.imageKb) b.push(`${w.heaviest.file} weighs ${w.heaviest.kb} KB (limit ${BUDGET.imageKb}${own('image-kb')})`);
+    if (w.kb.image > BUDGET.imagesKb) b.push(`images weigh ${w.kb.image} KB (limit ${BUDGET.imagesKb}${own('images-kb')})`);
+    if (w.kb.script > BUDGET.scriptKb) b.push(`scripts weigh ${w.kb.script} KB compressed (limit ${BUDGET.scriptKb}${own('script-kb')})`);
   }
   if (v.perf?.cls > BUDGET.cls) b.push(`layout shift ${v.perf.cls} (limit ${BUDGET.cls})`);
   return b;

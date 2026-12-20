@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { CONCEPT, MOVES, TEMPLATE, checkCritic, checkSeeds, checkSubject, checkTreatments, criticBrief, keepFirst } from './concept.mjs';
 import { record } from './evidence.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
+import { limitsFor } from './limits.mjs';
 
 const argv = process.argv.slice(2);
 const flag = (n) => argv.includes('--' + n);
@@ -68,7 +69,7 @@ const given = proposal.fingerprint || {}, reading = request.reading || {};
 const pick = (k) => (given[k] && !/^</.test(String(given[k])) ? given[k] : null) || reading[k];
 const register = String(pick('register') || direction.register || 'expressive').toLowerCase();
 const scope = opt('scope') || pick('scope') || direction.scope || 'L';
-const ctx = { subject: direction.subject || {}, register, scope, prompts: request.prompts || [], look: request.look || [], recentMoves: (request.recent && request.recent.moves) || [], recentIdeas: (request.recent && request.recent.ideas) || [], spent: request.spent || [],
+const ctx = { subject: direction.subject || {}, register, scope, limits: limitsFor(path.dirname(path.resolve(dir))), prompts: request.prompts || [], look: request.look || [], recentMoves: (request.recent && request.recent.moves) || [], recentIdeas: (request.recent && request.recent.ideas) || [], spent: request.spent || [],
   constraints: [...new Set([...(reading.constraints || []), ...(given.constraints || [])])], brandName: direction.subject && direction.subject.brand && direction.subject.brand.name && direction.subject.brand.name.text };
 const treatments = Array.isArray(doc.treatments) ? doc.treatments : [];
 if (!cmd && keepFirst(doc, ctx, request)) { ctx.spent = request.spent; fs.writeFileSync(path.join(dir, 'request.json'), JSON.stringify(request, null, 2) + '\n'); }

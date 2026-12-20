@@ -28,6 +28,8 @@ export const promptOf = (id) => MOVES.find((m) => m.id === id) || DECK.lenses.fi
 
 // Moments, surfaces and engines a frame may mount at each register; the shared stage carries others and is not counted.
 export const BUDGET = { quiet: [1, 0], composed: [2, 1], expressive: [3, 1], radical: [4, 2] };
+// What this job carries: its register's budget, or what start.mjs --limits set for it.
+export const budgetOf = (register, limits) => { const [m, s] = BUDGET[register] || BUDGET.expressive, l = limits || {}; return [l.moments ?? m, l.surfaces ?? s]; };
 export const POINTER_FOLLOWERS = new Set(['cursor', 'image-trail', 'ink-trail', 'hover-preview']);
 export const PINNED = new Set(['pinned-steps', 'horizontal-track', 'zoom-through', 'observer-slides', 'aperture-pass', 'camera-path']);
 export const UNCOUNTED = new Set(['shared-stage']);
@@ -270,7 +272,7 @@ export function usesGpu(t, index = loadIndex()) {
 }
 
 // Every beat is built by something, and nothing is there without a beat.
-function checkExecution(t, { index, rules, at, register, constraints, look }) {
+function checkExecution(t, { index, rules, at, register, constraints, look, limits }) {
   const out = [];
   const fail = (text) => out.push({ where: at, level: 'fail', text }), warn = (text) => out.push({ where: at, level: 'warn', text });
   const map = Array.isArray(t.execution) ? t.execution : [];
@@ -323,10 +325,10 @@ function checkExecution(t, { index, rules, at, register, constraints, look }) {
   if (open.length) fail(`no execution for ${open.join(', ')}: every beat is assigned to a kit part, a composed engine or bespoke code`);
   // The register's budget, pairs that fight, and one thing following the pointer.
   const ids = partsOf(t), entries = ids.map((id) => partOf(index, id)).filter((e) => e && ['moment', 'surface'].includes(e.kind) && !UNCOUNTED.has(e.id));
-  const [nM, nS] = BUDGET[register] || BUDGET.expressive;
+  const [nM, nS] = budgetOf(register, limits), whose = (k) => (limits && limits[k] !== undefined ? 'this job' : `${register} work`);
   const m = entries.filter((e) => e.kind === 'moment'), s = entries.filter((e) => e.kind === 'surface');
-  if (m.length > nM) fail(`mounts ${m.length} moments (${m.map((e) => e.id).join(', ')}); ${register} work carries ${nM}. Keep the ones the idea cannot lose.`);
-  if (s.length > nS) fail(`mounts ${s.length} surface(s) (${s.map((e) => e.id).join(', ')}); ${register} work carries ${nS}`);
+  if (m.length > nM) fail(`mounts ${m.length} moments (${m.map((e) => e.id).join(', ')}); ${whose('moments')} carries ${nM}. Keep the ones the idea cannot lose.`);
+  if (s.length > nS) fail(`mounts ${s.length} surface(s) (${s.map((e) => e.id).join(', ')}); ${whose('surfaces')} carries ${nS}`);
   for (const a of entries) for (const b of entries) if (a.id < b.id && ((a.avoidWith || []).includes(b.id) || (b.avoidWith || []).includes(a.id))) fail(`${a.id} and ${b.id} do not work on one page`);
   const follow = entries.filter((e) => POINTER_FOLLOWERS.has(e.id));
   if (follow.length > 1) fail(`${follow.map((e) => e.id).join(' and ')} both follow the pointer; one thing does, at most`);

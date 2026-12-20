@@ -301,7 +301,7 @@ floor  →  evidence pack  →  cold read  →  twin test  →  marks  →  find
 ```
 
 Limits:
-- **Rounds:** three for XL, two for L, one for M. A round is a verdict followed by changes.
+- **Rounds:** three for XL, two for L, one for M, unless the user asked for more (`start.mjs --limits rounds=3`). A round is a verdict followed by changes.
 - **One redirect** per engagement. A second means the facts or the register are wrong: stop and tell the user.
 - **No improvement on the same finding after two attempts:** change the approach, or report it open. Do not try a third time with more effort.
 - **When rounds run out,** stop. Report the verdict as it stands, the open findings, and what would be needed to close them.

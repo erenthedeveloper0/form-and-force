@@ -1,0 +1,92 @@
+# Limits
+
+Every hard limit in the skill and its tools, with a decision on each from the 0.5.1 review: **kept** with the reason, **raised**, or **adjustable** for one job. A limit that is not a fixed number but a check with a blind spot is in [known issues](known-issues.md).
+
+## Adjustable for one job
+
+`start.mjs "<brief>" --limits "surfaces=1,images-kb=6000"` changes these for the whole job. They are written to `limits` in `.ff/request.json` (in `plan.json` where frames are dealt at once) and can be edited there. Every check reads them from that file. The plan, the audit and the gate name each changed limit, so the report has to name it too. They are for what the user asks for; an agent that meets a limit keeps to it.
+
+| Name | Normal value | Range | What it changes |
+|---|---|---|---|
+| `moments` | Quiet 1, composed 2, expressive 3, radical 4 | 0 to 8 | Kit moments a frame may mount |
+| `surfaces` | Quiet 0, composed 1, expressive 1, radical 2 | 0 to 4 | Canvas and WebGL surfaces a frame may mount. A brief that rules WebGL out still wins |
+| `image-kb` | 700 | 100 to 4000 | The heaviest single picture. `assets.mjs` writes files that fit under it |
+| `images-kb` | 3500 | 500 to 20000 | All pictures of a page |
+| `script-kb` | 900 | 100 to 4000 | All scripts of a page, compressed |
+| `rounds` | M 1, L 2, XL 3, review 1 | 1 to 6 | Rounds the jury may sit |
+
+## Raised in 0.5.1
+
+| Limit | Was | Is | Why |
+|---|---|---|---|
+| Idle hours before the finish gate disarms itself (`gate.mjs`) | 36 | 96 | A build started on Friday was let go on Monday without a word. A turn that does not touch the site is let through anyway, so a longer hold costs nothing |
+| `wait:` in an interaction inventory (`interaction_check.mjs`) | 3000 ms | 10000 ms | Openings are now written for the page, and the check cannot see a movement that the page drives with its own frame loop. A check that waits for the state is still better |
+| Colour strategies a register can choose from (`palette.mjs`) | 2 in quiet | 6 or more in each | Three different treatments could never pass in quiet work |
+
+## Ideas and frames: kept
+
+| Limit | Value | Where | Why it stays |
+|---|---|---|---|
+| Seeds in a first round | 12, with a spread over moves and kinds | `concept.json` | The first ideas are the ones everybody has. Fewer seeds gave three ideas in 25 of 30 treatments |
+| First answers | 8 questions, at least 5 different facts | `concept.json` | Same reason. They are what makes the obvious answer unusable |
+| Treatments | 3, from 3 different moves, 2 kinds of hero, 1 without WebGL | `concept.json`, `concept.mjs` | Enough to compare on one board. The one without WebGL makes sure that the effect is not the idea |
+| The critic's bar | 70 of 100, with a minimum for each question | `concept.json` | It decides which ideas are drawn, and a lower bar would only move the failure to the jury |
+| Tries before an answer is dealt | 3 | `propose.mjs` | It ends a loop, and the plan says that it happened |
+| Colour strategies open in a run | 4, one of them dealt | `propose.mjs` | It is what makes runs differ ([measured](../../research/CONCEPT_RESEARCH.md#colour-measured-again)) |
+| Distance from recent projects | 6 projects for faces, 4 for hues, 3 for motion, 12 for ideas | `propose.mjs` | `--no-history` turns it off |
+| Dealt frames | 1 to 4 | `start.mjs --frames` | The deck has four contrasts to give |
+| Frames on a board | 6 | `sketch_board.mjs` | More are too small to judge. Make a second board |
+| References for a frame | 3, from 5 candidates | `force.json` | More references average each other out |
+
+## Typefaces: kept
+
+| Limit | Value | Where | Why it stays |
+|---|---|---|---|
+| Where a face comes from | The library of 86 faces, or the brand | `type.json`, `propose.mjs` | Each has a checked licence, source and role. A face that the user names goes in through `--brand`, which is binding and skips every rule below |
+| Common faces | 24 are refused without a reason | `type.json` | It is not a ban: `whyCommon` in the proposal opens them |
+| Resting faces | Some rest in each run | `propose.mjs` | Not a ban either: `whyResting` opens them |
+
+## Canvas, WebGL and pictures: kept
+
+| Limit | Value | Where | Why it stays |
+|---|---|---|---|
+| One thing follows the pointer | 1 | `concept.mjs` | Two fight for the same signal |
+| Pinned parts | 1 in composed work, 2 above it, when frames are dealt | `start.mjs` | Each one takes the scroll away from the visitor |
+| Pixel ratio of kit surfaces | 1.5 (2 for `set-in-words`) | `surfaces/gl.js` | Twice the pixels cost up to four times the work, and a moving surface does not show it |
+| Layout shift | 0.25 | `audit_page.mjs` | The same on every machine. Google calls more than 0.25 poor, and the audit already notes anything over 0.1 |
+| Width of a picture that is searched for | 1200 px or more | `assets.mjs` | Smaller files go soft on a wide screen |
+| Pictures in the kit | None | `validate_repository.py` | They turned up on sites they had nothing to do with |
+
+## Judgement: kept
+
+| Limit | Value | Where | Why it stays |
+|---|---|---|---|
+| To ship | 86 of 100, with a minimum for six dimensions | `jury_score.mjs` | The number is the meaning of the verdict. Both examples are under it, and that is not a reason to move it |
+| Similarity to a kit layout, a stock page or an earlier project | Calibrated thresholds | `layout_signature.mjs`, `design_facts.mjs` | Measured on real pages ([calibration](../../research/INSTRUMENT_CALIBRATION.md)). Change them with a new measurement only |
+| Contrast, keyboard use, target size | WCAG 2.2 AA | `audit_page.mjs`, [floor.md](../../skills/form-and-force/references/floor.md) | Not a matter of taste |
+
+## Hooks: kept
+
+| Limit | Value | Where | Why it stays |
+|---|---|---|---|
+| A long prompt | 1200 characters | `activate.mjs` | Nothing is refused past it. The hook then asks "is this a request for a page?" where it would otherwise say so, because long texts mention everything |
+| Blocks by the finish gate | 8 | `gate.mjs` | It holds a build open and must never trap a session |
+
+## Stores and files: kept
+
+| Limit | Value | Where | Why it stays |
+|---|---|---|---|
+| Projects remembered | 40 | `history.mjs` | More than three times the longest distance above |
+| Lessons | 40 principles, 60 candidates, 20 retired | `history.mjs` | A list that is read before each job has to be short |
+| A feedback checkpoint | 5 items of 160 characters | `feedback.mjs` | It is a hand-over, not a log |
+| Runs in the evidence log | 300 | `evidence.mjs` | The newest are the ones that count |
+| A source file that is scanned | 800 KB | `slop_scan.mjs` | Larger files are built output. The scan names what it did not read |
+| Measuring ranges | 2 to 40 film frames, 1 to 10 repeats, settle 100 to 15000 ms | `motion_strip.mjs`, `interaction_check.mjs` | Past them a run takes minutes and shows no more |
+
+## This repository: kept
+
+| Limit | Value | Where | Why it stays |
+|---|---|---|---|
+| `SKILL.md` | Under 500 lines and 4500 tokens, counted as characters divided by four | `validate_skill.py`, `test_creative_method.py` | It is loaded whole for every design request. The references hold the detail |
+| Name, description, compatibility | 64, 1024 and 500 characters | `validate_skill.py` | The Agent Skills format sets them |
+| A committed file | 1 MiB | `validate_repository.py` | Everybody who installs the plugin downloads it. One exception is listed by name |

@@ -37,6 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { esc, renderHtml, tryLaunch } from './browser.mjs';
 import { record } from './evidence.mjs';
 import { optionError } from './input.mjs';
+import { NORMAL, limitsFor } from './limits.mjs';
 import { bundle } from './kit.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -49,7 +50,7 @@ const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 &
 const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json'].includes(all[i - 1])));
 const die = (m, code = 2) => { console.error('assets: ' + m); process.exit(code); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const MAX_IMAGE_KB = 690;   // audit_page.mjs BUDGET.imageKb is 700: what this tool writes must pass what that one checks
+const MAX_IMAGE_KB = { ...NORMAL, ...limitsFor() }['image-kb'] - 10;   // the audit's limit, less a little: what this tool writes must pass there
 
 async function get(url, { json = true, tries = 3 } = {}) {
   let last;

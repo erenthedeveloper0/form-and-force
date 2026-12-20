@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships <span data-count="tools">24</span> command-line tools, <span data-count="shared-modules">7</span> shared modules and <span data-count="data-tables">8</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">24</span> command-line tools, <span data-count="shared-modules">8</span> shared modules and <span data-count="data-tables">8</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -60,6 +60,7 @@ One command from a brief to frames concrete enough to build. It works out the si
 ```bash
 node scripts/start.mjs "<the brief, in the user's words>" [--site <type>] [--register quiet|composed|expressive|radical]
      [--scope S|M|L|XL] [--has photo,ui,data,object,video|none] [--frames 3] [--seed <text>]
+     [--limits "surfaces=1,images-kb=6000"]
      [--json] [--force] [--no-gate] [--history <file> | --no-history]
 node scripts/start.mjs choose <A|B|C|n> [--css <path>]   # commit a frame: plan.chosen, a tokens file, the history
 node scripts/start.mjs show [--json]
@@ -397,7 +398,7 @@ node scripts/interaction_check.mjs template      # a blank inventory, with every
 | Reveal | Content never becomes visible on screen |
 | Disclosures | The page's own disclosure buttons, tabs and dialog triggers do not open, or do not close again, slowly or quickly |
 
-Actions: `click:<sel>` (a tap at a touch width), `hover:<sel>`, `unhover`, `focus:<sel>`, `blur`, `key:<Key>`, `type:<sel>=<text>`, `scroll:<px|sel|bottom>`, `drag:<sel>:<dx>,<dy>`, `goto:<path|url>`, `back`, `forward`, `reload`, `resize:<WxH>`, and `wait:<ms>` as a last resort (at most 3000). Checks: `visible:`, `hidden:`, `attr:<sel>[name=value]` (or `[name]`, `[!name]`), `focus:`, `focus-in:`, `text:<sel>~=<words>`, `count:<sel>=<n>`, `url~=<part>`, `in-view:`, `revealed` and `settled`.
+Actions: `click:<sel>` (a tap at a touch width), `hover:<sel>`, `unhover`, `focus:<sel>`, `blur`, `key:<Key>`, `type:<sel>=<text>`, `scroll:<px|sel|bottom>`, `drag:<sel>:<dx>,<dy>`, `goto:<path|url>`, `back`, `forward`, `reload`, `resize:<WxH>`, and `wait:<ms>` as a last resort (at most 10000). Checks: `visible:`, `hidden:`, `attr:<sel>[name=value]` (or `[name]`, `[!name]`), `focus:`, `focus-in:`, `text:<sel>~=<words>`, `count:<sel>=<n>`, `url~=<part>`, `in-view:`, `revealed` and `settled`.
 
 After each action it waits until nothing finite is animating (CSS, Web Animations, GSAP), up to `--settle`, instead of sleeping a fixed time. Motion driven by a hand-written `requestAnimationFrame` loop is invisible to that wait: give those steps a `wait:`. The inventory's grammar is in [motion-craft.md §15](../../skills/form-and-force/references/motion-craft.md#15-proving-that-every-trigger-fires). Without `--plan`, the inventory in `.ff/interactions.json` is played when there is one. An interaction with a `viewports` list is run only at those widths; one whose widths were all left out of the run is reported NOT RUN, never passed. A hover at a touch width without a `touch` path is NOT RUN too, with a note. Writes `interactions.json` (its path is what the jury record cites). Exit 0 every check passed, 1 an interaction or a probe failed, 2 a usage error, an unreadable inventory or a missing browser.
 
@@ -474,6 +475,7 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `design_facts.mjs` | `audit_page`, `sketch_board`, `uniqueness`, `direction_check` | Measures the rendered page and phrases what it finds as questions. Calibrated on 19 reference sites and 11 templates ([instrument calibration](../../research/INSTRUMENT_CALIBRATION.md)). Also builds the structural signature, compares two signatures, and holds the category's stock pages; those were calibrated on fixture pages only ([design intelligence](../../research/DESIGN_INTELLIGENCE.md)) |
 | `evidence.mjs` | The rendered tools, `kit`, `force check`, `gate` | Records what ran, when, on what and what it found in `.ff/evidence.json`, only inside a build; holds tool names, times, paths and counts, never page text or screenshots |
 | `input.mjs` | Every tool with options; `start`, `concept_check`, `direction_check`, `gate` and `force` for their files | Refuses an unknown option, an option without its value, and an answer file of the wrong shape, in one sentence that names the place |
+| `limits.mjs` | `start`, `concept_check`, `audit_page`, `assets`, `jury_score`, `gate` | The six budgets one job can change, and what this job changed ([limits](../development/limits.md#adjustable-for-one-job)) |
 | `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback`, `start`, `force` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
 | `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |

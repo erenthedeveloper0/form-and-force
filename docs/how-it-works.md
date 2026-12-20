@@ -91,7 +91,7 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
  report     report template ── commands with their actual results
 ```
 
-`concept.mjs`, `propose.mjs`, `design_facts.mjs`, `page_probes.mjs`, `history.mjs`, `evidence.mjs` and `input.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `concept.json`, `layouts.json`, `deck.json`, `routes.json`, `catalog.json`, `force.json`, `sites.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
+`concept.mjs`, `propose.mjs`, `design_facts.mjs`, `page_probes.mjs`, `history.mjs`, `evidence.mjs`, `input.mjs` and `limits.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `concept.json`, `layouts.json`, `deck.json`, `routes.json`, `catalog.json`, `force.json`, `sites.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
 
 ## How a build starts and ends
 

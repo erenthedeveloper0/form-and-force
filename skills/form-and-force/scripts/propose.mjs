@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BUDGET, CONCEPT, FACT_KINDS, HEROES, JUDGES, MOVES, filled } from './concept.mjs';
+import { budgetOf, CONCEPT, FACT_KINDS, HEROES, JUDGES, MOVES, filled } from './concept.mjs';
 import { CONFIG, SITES, validateAgainst } from './force.mjs';
 import { ACTIONS } from './motion_tokens.mjs';
 import { STRATEGIES, defaultBand, hexToOklch, isCream, makePalette } from './palette.mjs';
@@ -121,15 +121,16 @@ export function checkDealtStrategy(frames, ctx) {
   return [{ step: 'palette', where: 'the three treatments', level: 'fail', text: `none of them spends its colour as ${want}, the strategy dealt to this run: ${STRATEGIES[want].say} Give it to the idea it suits best, or say in that palette's whyNotDealt why none of these ideas can` }];
 }
 
-export function buildRequest({ brief, seed, reading, site, webgl, has, own, sample, recent, brand, given }) {
-  const [moments, surfaces] = BUDGET[reading.register];
+export function buildRequest({ brief, seed, reading, site, webgl, has, own, sample, recent, brand, given, limits = {} }) {
+  const [moments, surfaces] = budgetOf(reading.register, limits);
   return {
     version: 1, created: new Date().toISOString(), brief, seed, given, brand: brand || null,
     reading: { ...reading, webgl, note: 'What keywords say about the brief, in English only. A second opinion: read the brief yourself and answer in proposal.json.' },
     twin: { lines: SITES[site].twin.lines, signature: SITES[site].twin.signature },
     playbook: { expect: SITES[site].expect, proof: SITES[site].proof, sections: SITES[site].sections },
     material: { has, own, sample },
-    budget: { moments, surfaces, by: Object.fromEntries(REGISTERS.map((r) => [r, { moments: BUDGET[r][0], surfaces: BUDGET[r][1] }])) },
+    limits,
+    budget: { moments, surfaces, by: Object.fromEntries(REGISTERS.map((r) => { const [m, s] = budgetOf(r, limits); return [r, { moments: m, surfaces: s }]; })) },
     prompts: dealPrompts(seed, recent),
     look: shuffle(Object.keys(FACT_KINDS), rng(`${seed}:facts`)).slice(0, CONCEPT.spread.lookAt),
     recent,

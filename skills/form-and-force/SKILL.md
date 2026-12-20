@@ -57,7 +57,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/browser.mjs" doctor      # once per machine; r
 node "${CLAUDE_SKILL_DIR}/scripts/start.mjs" "<the brief, in the user's words>"
 ```
 
-For L and XL it prints the twin (the page any agent would make) and the questions your ideas must answer, and writes `.ff/request.json` and the files you fill in (§3). For M it deals the frames at once. Both arm the gate. Override with `--site`, `--register`, `--scope`, `--has`; `--brand <tokens.json>` binds the owner's name, logo, colours and typefaces. `${CLAUDE_SKILL_DIR}` is this skill's directory.
+For L and XL it prints the twin (the page any agent would make) and the questions your ideas must answer, and writes `.ff/request.json` and the files you fill in (§3). For M it deals the frames at once. Both arm the gate. Override with `--site`, `--register`, `--scope`, `--has`; `--brand <tokens.json>` binds the owner's name, logo, colours and typefaces. `--limits "surfaces=1"` changes a budget, only when the user asks for it. `${CLAUDE_SKILL_DIR}` is this skill's directory.
 
 Ask the user only for facts that block the work and cannot be discovered: real proof, legal constraints, brand rules. Everything the plan assumes is stated in it; continue on it and list the assumptions in the report. The project's mode is a section of [references/project-modes.md](references/project-modes.md); the reading route for the job is in the plan (`reading`), or from `route.mjs --scope … --mode …`. After each milestone, record what the evidence showed with `feedback.mjs add` ([references/repository-workflow.md](references/repository-workflow.md) §10).
 

@@ -21,7 +21,7 @@
 // Usage:
 //   node start.mjs "<the brief, in the user's words>" [--site <type>] [--register quiet|composed|expressive|radical]
 //        [--scope S|M|L|XL] [--has photo,ui,data,object,video|none] [--brand <tokens.json>] [--seed <text>]
-//        [--deal] [--frames 1-4] [--json] [--force] [--no-gate] [--history <file> | --no-history]
+//        [--deal] [--frames 1-4] [--limits <name=n,…>] [--json] [--force] [--no-gate] [--history <file> | --no-history]
 //   node start.mjs check-proposal [--json]           check the answers; write the plan and the sketch shells
 //   node start.mjs choose <A|B|C|n> [--css <path>] [--fonts <folder>]   commit a frame: plan.chosen, a tokens file,
 //        history; --fonts downloads the typefaces into the project instead of linking them from a font service
@@ -30,6 +30,9 @@
 //
 // --brand: { "name", "logo", "colors": { "ground", "ink", "accent" }, "type": { "display": { "family",
 // "files": [{ "src", "weight", "style" }] }, "text": …, "mono": … } }. What the brand owns is binding.
+//
+// --limits: what the user asked to have changed for this job: moments, surfaces, image-kb, images-kb, script-kb, rounds.
+// "surfaces=1,images-kb=6000". Every check reads them from .ff/request.json or plan.json (limits.mjs).
 //
 // Nothing here is a reason to ask the user a question: every default is
 // stated in the plan so it can be reported as an assumption. Zero dependencies; Node 18+.
@@ -41,10 +44,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify } from './activate.mjs';
 import { HERO_KINDS, SECTION_KINDS } from './design_facts.mjs';
-import { BUDGET, FACT_KINDS, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, keepFirst, partsOf, promptOf } from './concept.mjs';
+import { FACT_KINDS, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, budgetOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, keepFirst, partsOf, promptOf } from './concept.mjs';
 import { filterPool, fingerprint, loadIndex, query, recordRetrieval, registerFor, rememberChoice, scoreEntry, siteFor, withFrame } from './force.mjs';
 import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, today } from './history.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
+import { limitsError, parseLimits, sayLimits } from './limits.mjs';
 import { ACTIONS, derive, toCss } from './motion_tokens.mjs';
 import { css as paletteCss, hexToOklch, makePalette, STRATEGIES } from './palette.mjs';
 import { PROPOSAL_TEMPLATE, REGISTERS, STEPS, TRIES, TYPE, buildRequest, checkFingerprint, checkImagery, checkMotion, checkDealtStrategy, checkPalette, checkType, readBrand, recentChoices, rng } from './propose.mjs';
@@ -196,7 +200,7 @@ function dealKit(frame, ctx, ffp, picked, used) {
     if (p.kind === 'surface' && used.surfaces.has(p.id)) s -= 25;           // each frame its own surface where the register allows one
     return { p, s };
   }).sort((a, b) => b.s - a.s || a.p.id.localeCompare(b.p.id));
-  const [nMoments, nSurfaces] = BUDGET[ctx.register];
+  const [nMoments, nSurfaces] = budgetOf(ctx.register, ctx.limits);
   const moments = [], surfaces = [];
   let pinned = 0;
   for (const { p } of ranked) {
@@ -401,12 +405,14 @@ function startJob() {
   if (!['S', 'M', 'L', 'XL'].includes(scope)) die('--scope takes S, M, L or XL');
   const frames = opt('frames');
   if (frames !== null && !(Number.isInteger(Number(frames)) && Number(frames) >= 1 && Number(frames) <= 4)) die(`--frames takes 1 to 4 (got "${frames}")`);
+  const set = opt('limits') === null ? { limits: {} } : parseLimits(opt('limits'));
+  if (set.error) die(set.error);
   let brand = null;
   if (opt('brand')) { try { brand = readBrand(opt('brand')); } catch (e) { die(e.message); } }
   const h = hasFor(site, brief, opt('has'));
   const history = flag('no-history') ? {} : loadHistory(resolveHistory(argv));
   const job = { brief, site, guessed: s.guessed && !opt('site'), register, scope, kind: c.kind, webgl: s.webgl, has: h.has, hasWhy: h.why, own: h.own, sample: !h.own.length,
-    seed: opt('seed') || crypto.randomBytes(6).toString('hex'), brand, history, recent: recentChoices(history, projectId()), frames: frames === null ? null : Number(frames) };
+    seed: opt('seed') || crypto.randomBytes(6).toString('hex'), brand, limits: set.limits, history, recent: recentChoices(history, projectId()), frames: frames === null ? null : Number(frames) };
   if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'proposal.json', 'sketches']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
   return (scope === 'L' || scope === 'XL') && !flag('deal') ? request(job) : deal(job);
 }
@@ -415,7 +421,7 @@ function startJob() {
 function request(job) {
   const fp = fingerprint(job.brief, { site: job.site, register: job.register, scope: job.scope, has: job.has });
   const given = Object.fromEntries(['site', 'register', 'scope'].filter((k) => opt(k)).map((k) => [k, opt(k)]));
-  const req = buildRequest({ brief: job.brief, seed: job.seed, given, site: job.site, webgl: job.webgl, has: job.has, own: job.own, sample: job.sample, recent: job.recent, brand: job.brand,
+  const req = buildRequest({ brief: job.brief, seed: job.seed, given, site: job.site, webgl: job.webgl, has: job.has, own: job.own, sample: job.sample, recent: job.recent, brand: job.brand, limits: job.limits,
     reading: { site: job.site, siteGuessed: job.guessed, register: job.register, scope: job.scope, kind: job.kind, constraints: fp.constraints, hasWhy: job.hasWhy } });
   writeJson(REQUEST, req);
   const dirFile = path.join(FF, 'direction.json');
@@ -430,6 +436,7 @@ function printRequest(req) {
   L.push(`FORM & FORCE · ${req.brief.length > 120 ? req.brief.slice(0, 117) + '…' : req.brief}`);
   L.push(`Keywords read: ${SITES[r.site].name}${r.siteGuessed ? ' (a guess)' : ''} · ${r.register} · ${r.scope}${r.constraints.length ? ` · ruled out: ${r.constraints.join(', ')}` : ''}. A second opinion, in English only: you decide, in proposal.json.`);
   L.push(`Material: ${req.material.has.join(', ') || 'none'} (${r.hasWhy})${req.material.sample ? ' · nothing real supplied: sample content, labelled' : ''}`);
+  if (sayLimits(req.limits)) L.push(`Limits set for this job: ${sayLimits(req.limits)}`);
   if (req.brand) L.push(`Brand, binding: ${[req.brand.name, Object.entries(req.brand.colors).map(([k, v]) => `${k} ${v}`).join(', '), Object.entries(req.brand.type).map(([k, v]) => `${k} ${v.family}`).join(', '), req.brand.logo].filter(Boolean).join(' · ')}`);
   L.push(`\nThe twin to beat (what any agent makes for this):\n  ${req.twin.lines.join('\n  ')}`);
   L.push('\nQuestions this run has to answer, one seed each (dealt; the rest of the twelve are yours):');
@@ -452,7 +459,8 @@ function printRequest(req) {
 // ---- checking the answers -------------------------------------------------------------
 function checkProposal() {
   if (!fs.existsSync(REQUEST)) die('no request here: run node start.mjs "<brief>" first', 1);
-  const req = readJson(REQUEST);
+  const req = readJson(REQUEST), badLimit = limitsError(req.limits || {});
+  if (badLimit) die(`${rel(REQUEST)}: ${badLimit}`);
   const old = readJson(PLAN, false);
   if (old && old.chosen && !flag('force')) die(`frame ${old.chosen.label} is already chosen from this proposal; --force checks it again and drops the choice`, 1);
   const direction = readJson(path.join(FF, 'direction.json'));
@@ -469,7 +477,7 @@ function checkProposal() {
   const fp = first.value || {}, r = req.reading;
   const reg = REGISTERS.includes(fp.register) ? fp.register : r.register, site = SITES[fp.site] ? fp.site : r.site, scope = ['L', 'XL'].includes(fp.scope) ? fp.scope : r.scope;
   const constraints = [...new Set([...(fp.constraints || []), ...(first.issues.some((i) => i.level === 'fail') ? r.constraints : [])])];
-  const ctx = { site, register: reg, scope, subject, constraints, has: req.material.has, own: req.material.own, sample: req.material.sample, webgl: r.webgl && !constraints.includes('no-webgl'), brand: req.brand,
+  const ctx = { site, register: reg, scope, subject, constraints, limits: req.limits || {}, has: req.material.has, own: req.material.own, sample: req.material.sample, webgl: r.webgl && !constraints.includes('no-webgl'), brand: req.brand,
     recent: req.recent, faces: req.faces, prompts: req.prompts, look: req.look || [], resting: req.resting || {}, spent: req.spent || [], recentMoves: req.recent.moves, recentIdeas: req.recent.ideas || [], brandName: subject.brand && subject.brand.name && subject.brand.name.text };
   if (keepFirst(concepts, ctx, req)) ctx.spent = req.spent;   // written with the tries, below
   const cctx = { ...ctx };
@@ -540,7 +548,7 @@ function checkProposal() {
   }
   values.fingerprint = gone.has('fingerprint') ? { site: r.site, register: r.register, scope: r.scope, constraints: r.constraints, notes: [] } : fp;
   const job = { brief: req.brief, site: values.fingerprint.site, guessed: false, register: values.fingerprint.register, scope: values.fingerprint.scope, kind: r.kind, webgl: ctx.webgl, has: ctx.has, hasWhy: r.hasWhy, own: ctx.own, sample: ctx.sample,
-    seed: req.seed, brand: req.brand, history: flag('no-history') ? {} : loadHistory(resolveHistory(argv)), recent: req.recent, constraints: values.fingerprint.constraints, notes: values.fingerprint.notes, audience: fp.audience || null, language: fp.language || 'en', fallbacks, subject };
+    seed: req.seed, brand: req.brand, limits: req.limits || {}, history: flag('no-history') ? {} : loadHistory(resolveHistory(argv)), recent: req.recent, constraints: values.fingerprint.constraints, notes: values.fingerprint.notes, audience: fp.audience || null, language: fp.language || 'en', fallbacks, subject };
   if (gone.has('concept')) return deal(job);   // the ideas themselves did not hold: three dealt frames, as in 0.5.0
 
   const rand = rng(`${req.seed}:fallback`), used = { faces: new Set(), strategies: new Set(), hues: [] };
@@ -611,7 +619,7 @@ function writePlan(job, frames, { hand = null, ranking = null, round = null, bel
   const plan = {
     version: 2, created: new Date().toISOString(), brief: job.brief, source: hand ? 'dealt' : 'proposed', site, siteName: SITES[site].name, siteGuessed: !!job.guessed, register: job.register, scope, mode: MODE[site],
     kind: job.kind, webgl: job.webgl, has: job.has, hasWhy: job.hasWhy, ownImages: job.own, sample: job.sample, seed: job.seed, ...(hand ? { dealt: { seed: hand.seed, hand: hand.raw || null } } : {}),
-    audience: job.audience || null, language: job.language || 'en', brand: job.brand || null, notes: job.notes || [], fallbacks, constraints: fp.constraints, excluded,
+    audience: job.audience || null, language: job.language || 'en', brand: job.brand || null, notes: job.notes || [], fallbacks, constraints: fp.constraints, limits: job.limits || {}, excluded,
     playbook: { expect: SITES[site].expect, proof: SITES[site].proof, imagery: SITES[site].imagery, sections: SITES[site].sections, twin: SITES[site].twin.lines },
     fingerprint: fp, ...(ranking ? { ranking, round, belowBar } : {}), frames, chosen: null, reading,
   };
@@ -651,6 +659,7 @@ function writePlan(job, frames, { hand = null, ranking = null, round = null, bel
 function printPlan(plan, sketches = []) {
   const L = [];
   L.push(`FORM & FORCE · ${plan.siteName}${plan.siteGuessed ? ' (guessed: say --site to change it)' : ''} · register ${plan.register} · scope ${plan.scope}${plan.constraints && plan.constraints.length ? ` · ruled out: ${plan.constraints.join(', ')}` : ''}`);
+  if (sayLimits(plan.limits)) L.push(`Limits set for this job: ${sayLimits(plan.limits)}`);
   L.push(`Material: ${plan.has.join(', ') || 'none'} (${plan.hasWhy})${plan.sample ? ' · nothing real supplied: sample content, labelled' : ''}`);
   for (const n of plan.notes || []) L.push(`Decided: ${n}`);
   for (const f of plan.fallbacks || []) L.push(`FELL BACK: ${f.step} was dealt from the tables after ${f.tries} tries (${f.why[0]}). Say so in the report.`);
@@ -787,7 +796,7 @@ function sites() {
 }
 
 function main() {
-  const cmd = argv[0], wrong = optionError(argv, { values: ['brand', 'css', 'fonts', 'frames', 'has', 'history', 'register', 'scope', 'seed', 'site'], flags: ['deal', 'force', 'json', 'no-gate', 'no-history'] });
+  const cmd = argv[0], wrong = optionError(argv, { values: ['brand', 'css', 'fonts', 'frames', 'has', 'history', 'limits', 'register', 'scope', 'seed', 'site'], flags: ['deal', 'force', 'json', 'no-gate', 'no-history'] });
   if (wrong) die(wrong);
   if (!cmd || ['-h', '--help', 'help'].includes(cmd)) {
     const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);

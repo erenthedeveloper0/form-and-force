@@ -28,7 +28,7 @@
 //
 // Actions: click:<sel> (a tap at a touch width) · hover:<sel> · unhover · focus:<sel> · blur ·
 //   key:<Key> · type:<sel>=<text> · scroll:<px|sel|bottom> · drag:<sel>:<dx>,<dy> · goto:<path|url> ·
-//   back · forward · reload · resize:<WxH> · wait:<ms> (a last resort, at most 3000)
+//   back · forward · reload · resize:<WxH> · wait:<ms> (a last resort, at most 10000)
 // Checks: visible:<sel> · hidden:<sel> · attr:<sel>[name=value] (or [name], [!name]) · focus:<sel> ·
 //   focus-in:<sel> · text:<sel>~=<words> · count:<sel>=<n> · url~=<part> · in-view:<sel> ·
 //   revealed (nothing on screen left invisible) · settled (nothing finite still animating)
@@ -100,7 +100,7 @@ function parseAction(text, where) {
   if (a.kind === 'type' && !a.arg.includes('=')) die(`${where}: type takes <selector>=<text>`);
   if (a.kind === 'drag' && !/^(.+):(-?\d+),(-?\d+)$/.test(a.arg)) die(`${where}: drag takes <selector>:<dx>,<dy>`);
   if (a.kind === 'resize') { try { parseViewports(a.arg); } catch (e) { die(`${where}: ${e.message}`); } }
-  if (a.kind === 'wait' && !(Number(a.arg) >= 0 && Number(a.arg) <= 3000)) die(`${where}: wait takes 0 to 3000 ms; prefer a check that waits for the state`);
+  if (a.kind === 'wait' && !(Number(a.arg) >= 0 && Number(a.arg) <= 10000)) die(`${where}: wait takes 0 to 10000 ms; prefer a check that waits for the state`);
   return a;
 }
 function parseCheck(text, where) {

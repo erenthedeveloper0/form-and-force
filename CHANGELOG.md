@@ -17,6 +17,7 @@ The concept engine. 0.5.0 made choices concrete by dealing them from fixed table
 - **The idea in the jury** (`jury_score.mjs`, rubric version 3): a tenth mark for the concept, with a minimum of its own, and a cold read that has to name the idea from the page alone. Pictures with no reason to be on this brand's site disqualify it.
 - **`tooling/variety.mjs`** and the [variety eval](evals/variety-across-runs/prompt.md): how many different ideas, typefaces, palettes and movements the same brief gets across runs, counted by what the ideas say.
 - **Research:** [concept research](research/CONCEPT_RESEARCH.md), on how a brand fact becomes an idea, and what ten runs had in common.
+- **Limits a job can change.** `start.mjs --limits "surfaces=1,images-kb=6000"` sets the budget of kit parts, surfaces, picture and script weight, and jury rounds for one project. Every check reads them, and the plan, the audit and the gate name them. [Every hard limit](docs/development/limits.md) is listed with the reason it is there.
 - **Two worked examples**, each a whole site with its facts, seeds, treatments, critic's marks, sketches and jury: [`examples/visionpilot`](examples/visionpilot/README.md), from one sentence, and [`examples/harbour-road`](examples/harbour-road/README.md), a quiet site for a small practice. Neither passed its first jury round, and their pages say why.
 
 ### Changed
@@ -25,6 +26,7 @@ The concept engine. 0.5.0 made choices concrete by dealing them from fixed table
 - **The history keeps the idea of each project**, and a later project cannot repeat it. Only a choice is remembered, not a proposal.
 - **Every register has six or more colour strategies, and every run is dealt one.** The quiet register had two, so three different treatments could never pass; now there are eight in all, with a painted room and ink alone as new ones. Ten recorded runs spent colour three ways. With one strategy dealt to each run, the same ten sets of ideas spent it seven ways ([measured](research/CONCEPT_RESEARCH.md#colour-measured-again)).
 - **The uniqueness check** accepts a build that left its frame on purpose when the frame records what changed and why; the interaction check accepts a stated exception for reduced motion, and looks twice before it calls an opening a loop that never stops.
+- **The finish gate holds an idle build for 96 hours**, up from 36, so that one left over a weekend is not let go. An interaction inventory can wait up to 10 seconds for a movement the page drives itself.
 - **The rendered clone check** gives little weight to a picture that fills both screens, which had made a sketch drawn from nothing look like a copy.
 
 ### Removed

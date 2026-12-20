@@ -268,9 +268,11 @@ class Kit(Temp):
 @require(NODE, "node")
 class Assets(unittest.TestCase):
     def test_what_assets_writes_passes_what_the_audit_checks(self):
-        writes = int(re.search(r"MAX_IMAGE_KB = (\d+)", (SCRIPTS / "assets.mjs").read_text(encoding="utf-8")).group(1))
-        allows = int(re.search(r"BUDGET = \{ imageKb: (\d+)", (SCRIPTS / "audit_page.mjs").read_text(encoding="utf-8")).group(1))
-        self.assertLess(writes, allows)
+        # Both read the one limit in limits.mjs, so a job that changes it changes it for the two of them.
+        writes, allows = ((SCRIPTS / f).read_text(encoding="utf-8") for f in ("assets.mjs", "audit_page.mjs"))
+        self.assertRegex(writes, r"MAX_IMAGE_KB = \{ \.\.\.NORMAL, \.\.\.limitsFor\(\) \}\['image-kb'\] - \d+;")
+        self.assertIn("imageKb: LIMIT['image-kb']", allows)
+        self.assertIn("LIMIT = { ...NORMAL, ...SET }", allows)
 
     def test_a_source_that_refuses_is_not_blamed_on_the_words(self):
         with tempfile.TemporaryDirectory() as d:

@@ -47,6 +47,7 @@ The method in the order an agent applies it. Each guide explains a stage for peo
 | [Contributing](../CONTRIBUTING.md) | Setting up, the checks, pull requests |
 | [Architecture](../ARCHITECTURE.md) | How the repository is organised and why |
 | [Known issues](development/known-issues.md) | What the checks cannot see, and what is left to fix, with file and line |
+| [Limits](development/limits.md) | Every hard limit, why it is there, and the ones a job can change |
 | [Testing and evaluation](development/testing.md) | The four ways the project is checked, from free tests to human judgement |
 | [Extending](development/extending.md) | Adding references, atlas entries, deck cards, tools and eval cases |
 | [Brand and site](development/brand-and-site.md) | Rebuilding the brand assets and this documentation site |

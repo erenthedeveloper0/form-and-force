@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { latest, loadEvidence, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
+import { limitsFor } from './limits.mjs';
 
 // Version 3 of the rubric (references/jury.md §6). Version 1 had eight dimensions led by originality at 20
 // points. Version 2 had nine and no mark for the idea, so a well-made page without one could ship. Records
@@ -329,7 +330,7 @@ else if (stated !== computed && !filled(j.reason)) errors.push(`the stated verdi
 const verdict = VERDICTS.includes(stated) && VERDICTS.indexOf(stated) >= VERDICTS.indexOf(computed) ? stated : computed;
 
 // ---- rounds ----
-const round = Number(j.round) || 1, limit = ROUNDS[scope] || 1;
+const round = Number(j.round) || 1, limit = limitsFor().rounds ?? (ROUNDS[scope] || 1);
 const notes = [];
 if (round > limit) errors.push(`round ${round} is past the limit of ${limit} for ${scope} work: stop, and report the verdict and what is open`);
 else if (round === limit && verdict !== 'SHIP') notes.push(`this was the last round (${round} of ${limit}): stop and report what is open, with what closing it would take`);

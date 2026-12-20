@@ -42,14 +42,14 @@ The maintainer's plan for finishing, in order. One commit or more for each, and 
 | 2 | Settle the five uncommitted files; the full suite in one state of the code | DONE. A clinic, surgery, dental or other practice reads as a service site; a design practice is still a studio. The wide sheet wraps. The audit's first width reads 1.0 s where it read 4.7 s |
 | 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | DONE. Two valid juries by a fresh juror: [VisionPilot](../../examples/visionpilot/README.md#the-jury) 78.5 and [the clinic](../../examples/harbour-road/README.md#the-jury) 77, both REWORK. Palettes: 7 strategies where there were 3 ([how](../../research/CONCEPT_RESEARCH.md#colour-measured-again)). Anti-repeat rules: run on two similar briefs; they caught the repeats, one got round them, and that hole is closed ([what happened](../../research/CONCEPT_RESEARCH.md#two-similar-briefs-one-after-the-other)). |
 | 4 | Find and fix bugs, about ten; the rest in `known-issues.md` | DONE. Twelve fixed, each with a test: see "Fixed" in the [changelog](../../CHANGELOG.md), from the page audit's exit codes on. What is left is in [known issues](known-issues.md). `jury.md` and `concept.md` now say that the critic is never the juror |
-| 5 | List the hard limits and decide on each, in `limits.md` | TO DO |
+| 5 | List the hard limits and decide on each, in `limits.md` | DONE: [limits](limits.md). Six are adjustable for one job with `start.mjs --limits`, two were raised, the rest are kept with a reason. Tests in `test_limits.py` |
 | 6 | Changelog, `SKILL.md`, push, one unmerged pull request | TO DO |
 
 The folder that held the VisionPilot build was cleared by a restart on 2026-12-19, before it was committed. It was rebuilt by replaying the commands recorded in that session's transcript: every scripted edit applied, the critic's scores came out the same, and the interaction check passes 11 of 12 with one not applicable, as before. The run's random seed and the rendered evidence are lost; the evidence is made again in step 3.
 
 ## Validation so far
 
-Full suite on the step 4 code, 2026-12-19, with a browser: 472 run, 3 failed. One was a defect of step 3 (an index whose list is larger than its headline was read as a centred stack) and is fixed. Two passed alone: with eight browsers open, a surface was drawn too late and an entrance was missed.
+Full suite on the step 5 code, 2026-12-19, with a browser: 481 run, 2 failed, both fixed and passing since (`SKILL.md` was 6 tokens over its limit, and a test read a number that had moved). An earlier run with one more browser open also lost a drawn surface and an entrance to the load; both pass alone.
 
 ### Variety, one brief, ten runs
 

@@ -42,10 +42,11 @@ import { findPlaywright, systemBrowsers } from './browser.mjs';
 import { fileDigest, findBuild, loadEvidence, record, sourceFiles, sourceState } from './evidence.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
 import { staticClone } from './layout_signature.mjs';
+import { limitsFor, sayLimits } from './limits.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MAX_BLOCKS = 8;
-const STALE_HOURS = 36;
+const STALE_HOURS = 96;   // a build left over a long weekend is still held; a turn that does not touch the site is let through anyway
 const argv = process.argv.slice(2);
 const flag = (n) => argv.includes('--' + n);
 const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
@@ -211,7 +212,7 @@ export function evaluate(cwd = process.cwd()) {
     rendered('jury', shipped || spent, j ? (shipped ? `jury: SHIP (${j.total}/100)` : spent ? `jury: REFINE at the last round (${j.round}/${j.limit}); report what is still open` : `jury: ${j.verdict || 'invalid record'}${j.total != null ? ` (${j.total}/100)` : ''}, round ${j.round}/${j.limit}${age(j)}`) : 'no jury on the build', 'a separate juror fills .ff/jury.json from the rendered evidence (references/jury.md), then node jury_score.mjs .ff/jury.json');
   }
   const failing = checks.filter((c) => !c.ok), notRun = checks.filter((c) => c.notRun).map((c) => c.id);
-  return { status: failing.length ? 'OPEN' : 'PASS', scope, seen: !notRun.length, checks, failing: failing.map((c) => c.id), notRun, newest: src.file, source: src.digest };
+  return { status: failing.length ? 'OPEN' : 'PASS', scope, limits: limitsFor(cwd), seen: !notRun.length, checks, failing: failing.map((c) => c.id), notRun, newest: src.file, source: src.digest };
 }
 
 // The widths an audit must have covered: at L and XL the five the jury reads (audit_page.mjs --viewports jury),
@@ -235,6 +236,7 @@ function writeJson(f, d) { fs.mkdirSync(path.dirname(f), { recursive: true }); f
 function report(r) {
   const L = [`GATE: ${r.status === 'PASS' ? (r.notRun.length ? 'PASS WITHOUT A BROWSER: nobody has seen this page, and the report has to say so' : 'PASS') : `not yet (${r.failing.length} open)`} · scope ${r.scope}`];
   for (const c of r.checks) L.push(`  ${c.notRun ? 'none' : c.ok ? 'ok  ' : 'OPEN'} ${c.id.padEnd(12)} ${c.text}${!c.ok && c.fix ? `\n       → ${c.fix}` : ''}`);
+  if (sayLimits(r.limits)) L.push(`  Limits set for this job, so name them in the report: ${sayLimits(r.limits)}`);
   return L.join('\n');
 }
 
