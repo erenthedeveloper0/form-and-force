@@ -373,6 +373,7 @@ await p.goto('{page.as_uri()}'); for (let i = 0; i < 14; i++) await p.screenshot
         self.assertLessEqual(jpeg_size(sheet)[0], 4000)
 
 
+@needs_browser
 class InteractionCheck(Rendered):
     """The inventory played on a sound page and on one with planted defects."""
 

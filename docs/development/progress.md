@@ -156,7 +156,7 @@ On the code of the pull request, 2026-12-19.
 | `claude plugin validate --strict .`, and an install from this clone in a clean configuration | Passed with Claude Code 2.1.325 |
 | `release_check.py --online` | One FAIL, which only `main` can clear: CI runs on pushes to `main`, and this is a branch. Not run: the install commands against the current Claude Code documentation, private vulnerability reporting, the paid model evaluations |
 
-To run the suite again: `python3 -m unittest discover -s tests -v`, with `export FF_PLAYWRIGHT_DIR="$HOME/.cache/form-and-force/playwright"` in the same shell. Without it the browser tests are skipped. With many browsers open at once, a filmstrip can miss an entrance ([known issues](known-issues.md)); run that test alone before you change anything.
+To run the suite again: `python3 -m unittest discover -s tests -v`, with `export FF_PLAYWRIGHT_DIR="$HOME/.cache/form-and-force/playwright"` in the same shell. Without it the browser tests are skipped, unless the skill's cache holds a browser driver. CI has none: to see what it sees, point `HOME` and `XDG_CACHE_HOME` at an empty folder. The first CI run of the pull request failed on five tests that had lost their "needs a browser" marker, which a machine with a browser does not show. With many browsers open at once, a filmstrip can miss an entrance ([known issues](known-issues.md)); run that test alone before you change anything.
 
 ## After the merge
 
