@@ -1,0 +1,256 @@
+{
+ "version": 1,
+ "about": "The palette step of the proposal stage, asked of a model once for each of the ten recorded runs in ceramics-0.5.1.json: their own three ideas, a new seed, the strategies dealt and resting as start.mjs deals them, and the real check, up to three tries. Nothing was rendered.",
+ "brief": "Make me an Awwwards-grade one-page website for a small ceramics studio",
+ "register": "radical",
+ "model": "claude-sonnet-5-5",
+ "at": "2026-12-19",
+ "costUsd": 0.46,
+ "runs": [
+  {
+   "seed": "palette-1",
+   "dealt": "paper-and-signal",
+   "resting": [
+    "painted-room",
+    "duotone",
+    "ink-alone",
+    "deep-ground"
+   ],
+   "accepted": true,
+   "tries": 2,
+   "refused": [
+    "treatment T2: the accent (#1f3fd1) is violet and indigo, the generated-tech default. If the subject really is this colour, say so in whyDefault."
+   ],
+   "strategies": [
+    "ink-on-stone",
+    "paper-and-signal",
+    "colour-field"
+   ],
+   "hues": [
+    95,
+    160,
+    30
+   ]
+  },
+  {
+   "seed": "palette-2",
+   "dealt": "ink-alone",
+   "resting": [
+    "ink-on-stone",
+    "painted-room",
+    "paper-and-signal",
+    "colour-field"
+   ],
+   "accepted": true,
+   "tries": 1,
+   "refused": [],
+   "strategies": [
+    "deep-ground",
+    "tinted-paper",
+    "ink-alone"
+   ],
+   "hues": [
+    225,
+    160,
+    40
+   ]
+  },
+  {
+   "seed": "palette-3",
+   "dealt": "colour-field",
+   "resting": [
+    "duotone",
+    "painted-room",
+    "deep-ground",
+    "ink-on-stone"
+   ],
+   "accepted": true,
+   "tries": 2,
+   "refused": [
+    "treatment T1: the accent (#1b3fbf) is violet and indigo, the generated-tech default. If the subject really is this colour, say so in whyDefault."
+   ],
+   "strategies": [
+    "paper-and-signal",
+    "tinted-paper",
+    "colour-field"
+   ],
+   "hues": [
+    205,
+    140,
+    8
+   ]
+  },
+  {
+   "seed": "palette-4",
+   "dealt": "colour-field",
+   "resting": [
+    "ink-on-stone",
+    "painted-room",
+    "duotone",
+    "deep-ground"
+   ],
+   "accepted": true,
+   "tries": 2,
+   "refused": [
+    "treatment T3: the ground (#1e3fc4) is violet and indigo, the generated-tech default. If the subject really is this colour, say so in whyDefault."
+   ],
+   "strategies": [
+    "deep-ground",
+    "ink-on-stone",
+    "colour-field"
+   ],
+   "hues": [
+    18,
+    95,
+    178
+   ]
+  },
+  {
+   "seed": "palette-5",
+   "dealt": "tinted-paper",
+   "resting": [
+    "colour-field",
+    "ink-alone",
+    "paper-and-signal",
+    "ink-on-stone"
+   ],
+   "accepted": true,
+   "tries": 2,
+   "refused": [
+    "treatment T2: colour-field rests in this run. Spend colour another way, or say in whyResting why this idea cannot",
+    "treatment T3: ink-on-stone rests in this run. Spend colour another way, or say in whyResting why this idea cannot"
+   ],
+   "strategies": [
+    "tinted-paper",
+    "deep-ground",
+    "duotone"
+   ],
+   "hues": [
+    155,
+    10,
+    25
+   ]
+  },
+  {
+   "seed": "palette-6",
+   "dealt": "colour-field",
+   "resting": [
+    "tinted-paper",
+    "painted-room",
+    "deep-ground",
+    "duotone"
+   ],
+   "accepted": true,
+   "tries": 2,
+   "refused": [
+    "treatment T1: the ground (#1d3fcf) is violet and indigo, the generated-tech default. If the subject really is this colour, say so in whyDefault.",
+    "treatment T2: tinted-paper rests in this run. Spend colour another way, or say in whyResting why this idea cannot",
+    "treatment T3: deep-ground rests in this run. Spend colour another way, or say in whyResting why this idea cannot"
+   ],
+   "strategies": [
+    "colour-field",
+    "ink-on-stone",
+    "paper-and-signal"
+   ],
+   "hues": [
+    165,
+    95,
+    8
+   ]
+  },
+  {
+   "seed": "palette-7",
+   "dealt": "tinted-paper",
+   "resting": [
+    "paper-and-signal",
+    "duotone",
+    "ink-on-stone",
+    "ink-alone"
+   ],
+   "accepted": true,
+   "tries": 1,
+   "refused": [],
+   "strategies": [
+    "tinted-paper",
+    "duotone",
+    "ink-alone"
+   ],
+   "hues": [
+    150,
+    12,
+    250
+   ]
+  },
+  {
+   "seed": "palette-8",
+   "dealt": "colour-field",
+   "resting": [
+    "ink-alone",
+    "tinted-paper",
+    "deep-ground",
+    "ink-on-stone"
+   ],
+   "accepted": true,
+   "tries": 1,
+   "refused": [],
+   "strategies": [
+    "ink-on-stone",
+    "colour-field",
+    "deep-ground"
+   ],
+   "hues": [
+    100,
+    8,
+    160
+   ]
+  },
+  {
+   "seed": "palette-9",
+   "dealt": "paper-and-signal",
+   "resting": [
+    "duotone",
+    "painted-room",
+    "deep-ground",
+    "colour-field"
+   ],
+   "accepted": true,
+   "tries": 1,
+   "refused": [],
+   "strategies": [
+    "ink-on-stone",
+    "paper-and-signal",
+    "tinted-paper"
+   ],
+   "hues": [
+    90,
+    6,
+    150
+   ]
+  },
+  {
+   "seed": "palette-10",
+   "dealt": "paper-and-signal",
+   "resting": [
+    "ink-on-stone",
+    "duotone",
+    "colour-field",
+    "painted-room"
+   ],
+   "accepted": true,
+   "tries": 2,
+   "refused": [
+    "treatment T1: the accent (#1f4fd8) is violet and indigo, the generated-tech default. If the subject really is this colour, say so in whyDefault."
+   ],
+   "strategies": [
+    "paper-and-signal",
+    "tinted-paper",
+    "deep-ground"
+   ],
+   "hues": [
+    2,
+    140,
+    45
+   ]
+  }
+ ]
+}

@@ -101,10 +101,24 @@ export const ANSWERS = {
 };
 
 // A run's own limits on the two choices that have few answers. Left open, ten runs of one brief all took the same three
-// strategies and the same heavy movement; so two actions rest in each run, and two strategies where four or more remain.
-export function dealResting(seed) {
-  const order = shuffle(Object.keys(STRATEGIES), rng(`${seed}:strategies`));
-  return { strategies: Object.fromEntries(REGISTERS.map((r) => { const fit = order.filter((id) => STRATEGIES[id].registers.includes(r)); return [r, fit.slice(0, Math.max(0, fit.length - 4))]; })), actions: shuffle(Object.keys(ACTIONS), rng(`${seed}:actions`)).slice(0, 2) };
+// strategies and the same heavy movement; so two actions rest in each run, and all but four strategies. Resting alone
+// still lets a favourite back in whenever it is awake, so one of the four is dealt: one treatment spends its colour that way.
+// What the last projects used rests first, or the dealt one could be the one that is refused.
+export const OPEN_STRATEGIES = 4;
+export function dealResting(seed, recent = {}) {
+  const order = shuffle(Object.keys(STRATEGIES), rng(`${seed}:strategies`)), used = new Set(recent.strategies || []);
+  const turn = [...order.filter((id) => used.has(id)), ...order.filter((id) => !used.has(id))], resting = {}, dealt = {};
+  for (const r of REGISTERS) {
+    const fit = turn.filter((id) => STRATEGIES[id].registers.includes(r)), n = Math.max(0, fit.length - OPEN_STRATEGIES);
+    resting[r] = fit.slice(0, n); dealt[r] = fit[n];
+  }
+  return { strategies: resting, dealt, actions: shuffle(Object.keys(ACTIONS), rng(`${seed}:actions`)).slice(0, 2) };
+}
+// One of the treatments takes the dealt strategy, or one of them says why no idea here can. An owner's colours are not dealt around.
+export function checkDealtStrategy(frames, ctx) {
+  const want = ((ctx.resting || {}).dealt || {})[ctx.register], pals = (frames || []).map((f) => (f && f.palette) || {});
+  if (!want || Object.keys((ctx.brand && ctx.brand.colors) || {}).length || pals.some((p) => p.strategy === want || p.from === 'brand' || said(p.whyNotDealt, 8))) return [];
+  return [{ step: 'palette', where: 'the three treatments', level: 'fail', text: `none of them spends its colour as ${want}, the strategy dealt to this run: ${STRATEGIES[want].say} Give it to the idea it suits best, or say in that palette's whyNotDealt why none of these ideas can` }];
 }
 
 export function buildRequest({ brief, seed, reading, site, webgl, has, own, sample, recent, brand, given }) {
@@ -121,7 +135,7 @@ export function buildRequest({ brief, seed, reading, site, webgl, has, own, samp
     recent,
     faces: dealFaces(seed, recent),
     strategies: Object.fromEntries(Object.entries(STRATEGIES).map(([id, s]) => [id, { registers: s.registers, say: s.say }])),
-    resting: dealResting(seed),
+    resting: dealResting(seed, recent),
     characters: Object.fromEntries(Object.entries(ACTIONS).map(([id, a]) => [id, `${a.feel}; -bound is contained and never overshoots, -free settles with follow-through`])),
     answers: { '.ff/direction.json': 'subject', '.ff/concepts.json': 'first, seeds, treatments', '.ff/critic.json': 'the critic\'s marks', '.ff/proposal.json': 'fingerprint, then type, palette, motion and imagery for each treatment' },
     schemas: { ...CONFIG.schemas.propose, ...ANSWERS },
@@ -227,7 +241,7 @@ export function checkPalette(pal, ctx) {
   const signal = value.oklch.accent.C > 0.05 ? value.oklch.accent.h : value.hue;
   if (!fromBrand && ctx.recent.hues.some((h) => hueGap(h, signal) < 25)) fail(`hue ${Math.round(signal)} is within 25° of one of your last ${WINDOW.hues} projects (${ctx.recent.hues.join(', ')})`);
   if (!fromBrand && ctx.recent.strategies.includes(p.strategy)) fail(`${p.strategy} is how your last project spent its colour`);
-  if (!fromBrand && ((ctx.resting || {}).strategies || {})[ctx.register]?.includes(p.strategy) && !said(p.whyResting, 6)) fail(`${p.strategy} rests in this run. Spend colour another way, or say in whyResting why this idea cannot`);
+  if (!fromBrand && ((ctx.resting || {}).strategies || {})[ctx.register]?.includes(p.strategy) && !said(p.whyResting, 6)) fail(`${p.strategy} is set aside in this run (resting), so it is not open to you. Spend colour another way, or say in whyResting why this idea cannot`);
   if (ctx.taken.strategies.includes(p.strategy)) fail(`${p.strategy} already belongs to another treatment: colour is spent three different ways`);
   ctx.taken.strategies.push(p.strategy);
   if (value.fails.length) fail(`contrast fails for ${value.fails.join(', ')} and could not be corrected with these colours`);
@@ -242,7 +256,7 @@ export function checkMotion(mo, ctx) {
   if (ctx.register === 'quiet' && flow === 'free') fail('quiet work does not overshoot: choose a -bound character');
   if (!said(m.why, 6)) fail('say why the idea moves like this');
   if (ctx.recent.characters.includes(m.character)) fail(`${m.character} moved one of your last ${WINDOW.characters} projects`);
-  if (((ctx.resting || {}).actions || []).includes(action) && !said(m.whyResting, 6)) fail(`${action} rests in this run. Move the idea another way, or say in whyResting why it cannot`);
+  if (((ctx.resting || {}).actions || []).includes(action) && !said(m.whyResting, 6)) fail(`${action} is set aside in this run (resting), so it is not open to you. Move the idea another way, or say in whyResting why it cannot`);
   if (ctx.taken.characters.includes(m.character)) fail(`${m.character} already moves another treatment`);
   ctx.taken.characters.push(m.character);
   const beats = ctx.beats.map((b) => b.id);

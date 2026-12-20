@@ -123,7 +123,17 @@ export const STRATEGIES = {
   'deep-ground': {
     say: 'A dark ground with a hue in it (not neutral grey, not black), light ink and one bright accent.',
     ground: { L: [0.15, 0.21], C: [0.02, 0.045] }, ink: { L: [0.92, 0.96], C: [0.008, 0.02] }, accent: { L: [0.8, 0.88], C: [0.1, 0.17], shift: [-50, 50] },
-    registers: ['composed', 'expressive', 'radical'],
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
+  },
+  'painted-room': {
+    say: 'A dark ground that is plainly a colour, like a painted wall (bottle green, oxblood, ultramarine): never near black. Pale ink of the same hue, and an accent that is a lighter relative of the wall.',
+    ground: { L: [0.31, 0.39], C: [0.07, 0.11] }, ink: { L: [0.94, 0.97], C: [0.01, 0.025] }, accent: { L: [0.8, 0.87], C: [0.08, 0.13], shift: [-35, 35] },
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
+  },
+  'ink-alone': {
+    say: 'No accent at all: a clean ground and one ink. Every colour on the page belongs to the pictures or the material shown; links and states are said by rule, weight and reversal.',
+    ground: { L: [0.955, 0.985], C: [0.002, 0.007] }, ink: { L: [0.13, 0.19], C: [0.004, 0.014] }, accent: { L: [0.24, 0.32], C: [0.004, 0.014] },
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
   },
   'colour-field': {
     say: 'Whole screens of one saturated colour, with ink at the end of the scale that reads on it. Colour is the composition.',

@@ -40,7 +40,7 @@ The maintainer's plan for finishing, in order. One commit or more for each, and 
 |---|---|---|
 | 1 | Save the VisionPilot build and push the branch | DONE: [`examples/visionpilot/`](../../examples/visionpilot/README.md) |
 | 2 | Settle the five uncommitted files; the full suite in one state of the code | DONE. A clinic, surgery, dental or other practice reads as a service site; a design practice is still a studio. The wide sheet wraps. The audit's first width reads 1.0 s where it read 4.7 s |
-| 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | TO DO |
+| 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | IN PROGRESS. Palettes: done, 7 strategies where there were 3 ([how](../../research/CONCEPT_RESEARCH.md#colour-measured-again)) |
 | 4 | Find and fix bugs, about ten; the rest in `known-issues.md`. Known at the start: words hidden under a drawn SVG line are not measured (`TEXT_OVER_PICTURE` in `design_facts.mjs`), and no reference warns that the critic cannot be the juror | TO DO |
 | 5 | List the hard limits and decide on each, in `limits.md` | TO DO |
 | 6 | Changelog, `SKILL.md`, push, one unmerged pull request | TO DO |
@@ -58,7 +58,7 @@ Ten headless sessions (Claude Sonnet 5.5) took the ceramics brief to an accepted
 | Type pairs | 4 | 27 | Yes |
 | Motion characters | 6 | 10 | Yes |
 | First screens | 10 | 18 | Yes |
-| Palette strategies | 3 | 3 | **No** |
+| Palette strategies | 3 | 3; asked again after the fix, 7 | Yes, at the palette step |
 | Commonest kit part | `to-drawing`, 30 of 30 | None used | Yes |
 | Ideas, by what they say | None to count | 8; three ideas fill 25 of 30 | |
 

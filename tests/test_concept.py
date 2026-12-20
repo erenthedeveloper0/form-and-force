@@ -340,11 +340,42 @@ class Propose(Job):
         script = "Promise.all([import(process.argv[1] + '/propose.mjs'), import(process.argv[1] + '/palette.mjs')]).then(([p, c]) => console.log(JSON.stringify({ fits: Object.fromEntries(p.REGISTERS.map((r) => [r, Object.values(c.STRATEGIES).filter((s) => s.registers.includes(r)).length])), runs: [...'abcdefghijkl'].map((s) => p.dealResting(s)) })))"
         r = json.loads(run([NODE, "-e", script, str(SCRIPTS)]).stdout)
         for register, n in r["fits"].items():
-            self.assertGreaterEqual(n, 3, f"{register}: three treatments spend colour three ways")
+            self.assertGreaterEqual(n, 6, f"{register}: ten runs cannot spend colour five ways from fewer")
             for x in r["runs"]:
-                self.assertGreaterEqual(n - len(x["strategies"][register]), 3, register)
+                self.assertEqual(n - len(x["strategies"][register]), 4, register)
+                self.assertNotIn(x["dealt"][register], x["strategies"][register])
         self.assertGreaterEqual(len({tuple(sorted(x["strategies"]["radical"])) for x in r["runs"]}), 5)
         self.assertGreaterEqual(len({tuple(sorted(x["actions"])) for x in r["runs"]}), 6)
+
+    def test_ten_runs_spend_colour_five_ways_even_with_a_stubborn_model(self):
+        """The model here always wants the same three strategies, and takes the dealt one only because it must. Forty times ten runs, in every register."""
+        script = """import(process.argv[1] + '/propose.mjs').then((p) => import(process.argv[1] + '/palette.mjs').then(({ STRATEGIES }) => {
+          const ids = Object.keys(STRATEGIES), out = {};
+          for (const r of p.REGISTERS) { const fit = ids.filter((id) => STRATEGIES[id].registers.includes(r)), counts = [];
+            for (let set = 0; set < 40; set++) { const seen = new Set(), wants = [...fit.slice(set % fit.length), ...fit.slice(0, set % fit.length)];
+              for (let run = 0; run < 10; run++) { const d = p.dealResting(`s${set}-${run}`), open = wants.filter((id) => !d.strategies[r].includes(id)); [d.dealt[r], ...open.filter((id) => id !== d.dealt[r]).slice(0, 2)].forEach((id) => seen.add(id)); }
+              counts.push(seen.size); }
+            out[r] = Math.min(...counts); }
+          console.log(JSON.stringify(out)); }))"""
+        out = run([NODE, "-e", script, str(SCRIPTS)])
+        self.assertEqual(out.returncode, 0, out.stderr)
+        for register, fewest in json.loads(out.stdout).items():
+            self.assertGreaterEqual(fewest, 5, register)
+
+    def test_the_strategy_dealt_to_a_run_is_used_or_answered(self):
+        script = """import(process.argv[1] + '/propose.mjs').then((p) => { const resting = { dealt: { radical: 'duotone' } }, ctx = { register: 'radical', resting }, f = (...s) => s.map((strategy) => ({ palette: { from: 'subject', strategy } }));
+          const n = (frames, c = ctx) => p.checkDealtStrategy(frames, c).length, why = f('tinted-paper'); why[0].palette.whyNotDealt = 'every idea here stands on the one colour of raw clay';
+          const used = p.dealResting('x', { strategies: ['ink-alone'] });
+          console.log(JSON.stringify([n(f('tinted-paper', 'ink-alone', 'duotone')), n(f('tinted-paper', 'ink-alone')), n(why), n(f('tinted-paper'), { ...ctx, brand: { colors: { ground: '#ffffff' } } }), n(f('tinted-paper'), { register: 'radical' }), p.REGISTERS.every((r) => used.strategies[r].includes('ink-alone'))])); })"""
+        out = run([NODE, "-e", script, str(SCRIPTS)])
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(json.loads(out.stdout), [0, 1, 0, 0, 0, True])
+
+    def test_every_strategy_reads_at_any_hue(self):
+        script = """import(process.argv[1] + '/palette.mjs').then((m) => { const bad = []; for (const strategy of Object.keys(m.STRATEGIES)) for (let hue = 0; hue < 360; hue += 5) { const p = m.makePalette({ strategy, hue, seed: 's' + hue, keep: true }); if (p.fails.length || m.contrast(p.tokens.ink, p.tokens.ground) < 7) bad.push([strategy, hue, p.fails]); } console.log(JSON.stringify(bad)); })"""
+        out = run([NODE, "-e", script, str(SCRIPTS)])
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(json.loads(out.stdout), [])
 
     def test_a_field_of_yellow_is_yellow_and_not_mud(self):
         script = "import(process.argv[1] + '/palette.mjs').then((m) => console.log(JSON.stringify([86, 92, 112, 30, 250].map((hue) => { const p = m.makePalette({ strategy: 'colour-field', hue, seed: 's' }), c = m.hexToOklch(p.tokens.ground); return [c.L, c.C, m.contrast(p.tokens.ink, p.tokens.ground)]; }))))"

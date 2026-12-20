@@ -44,6 +44,16 @@ class Variety(unittest.TestCase):
         self.assertEqual((now["ideas"]["distinct"], now["ideas"]["repeated"], now["ideas"]["widest"]["runs"]), (8, 25, 9))
         self.assertEqual((now["palette"]["distinct"], now["commonestPart"]["frames"]), (3, 0))
 
+    def test_ten_runs_spend_colour_at_least_five_ways(self):
+        """The same ten runs' ideas, given their colour again after a strategy is dealt to every run. They spent it three ways before."""
+        r = json.loads((RUNS / "ceramics-palettes.json").read_text())
+        self.assertEqual([x["accepted"] for x in r["runs"]], [True] * 10)
+        self.assertEqual(count("ceramics-0.5.1.json")["palette"]["distinct"], 3)
+        self.assertGreaterEqual(len({s for x in r["runs"] for s in x["strategies"]}), 5)
+        for x in r["runs"]:
+            self.assertIn(x["dealt"], x["strategies"])
+            self.assertEqual(len(set(x["strategies"])), 3)
+
     def test_the_three_treatments_of_a_run_are_three_ideas(self):
         for i, r in enumerate(json.loads((RUNS / "ceramics-0.5.1.json").read_text())["runs"]):
             with self.subTest(run=i + 1):

@@ -23,7 +23,7 @@ The concept engine. 0.5.0 made choices concrete by dealing them from fixed table
 - **The finish gate goes by content, not by the clock**: evidence counts while the source it looked at has the same digest. It lets through a turn that changed nothing of the site, and checks that the idea's moments are on the page.
 - **Kit layouts and experiences are references to study.** Nothing copies them into a project any more.
 - **The history keeps the idea of each project**, and a later project cannot repeat it. Only a choice is remembered, not a proposal.
-- **Every register has three or more colour strategies.** The quiet register had two, so three different treatments could never pass.
+- **Every register has six or more colour strategies, and every run is dealt one.** The quiet register had two, so three different treatments could never pass; now there are eight in all, with a painted room and ink alone as new ones. Ten recorded runs spent colour three ways. With one strategy dealt to each run, the same ten sets of ideas spent it seven ways ([measured](research/CONCEPT_RESEARCH.md#colour-measured-again)).
 - **The uniqueness check** accepts a build that left its frame on purpose when the frame records what changed and why; the interaction check accepts a stated exception for reduced motion, and looks twice before it calls an opening a loop that never stops.
 - **The rendered clone check** gives little weight to a picture that fills both screens, which had made a sketch drawn from nothing look like a copy.
 

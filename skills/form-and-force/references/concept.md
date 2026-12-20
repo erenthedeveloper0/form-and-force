@@ -138,8 +138,8 @@ In `.ff/proposal.json`, first `fingerprint`: the site type, register, scope, aud
 
 Then one entry per treatment:
 
-- **`type`**: two or three pairings from the whole library, each tied to the idea, and a `pick`. A common face needs `whyCommon`, a face resting in this run `whyResting`, and the faces of recent projects are refused. Two movements and, in the louder registers, two colour strategies rest as well (`resting` in `request.json`).
-- **`palette`**: a strategy, a hue or exact `ground` and `accent`, and `materials`: the real thing the colour comes from. The script builds the tokens and corrects contrast. A default colour needs `whyDefault`. With `from: "brand"`, the owner's colours are binding.
+- **`type`**: two or three pairings from the whole library, each tied to the idea, and a `pick`. A common face needs `whyCommon`, a face resting in this run `whyResting`, and the faces of recent projects are refused. Two movements and all but four colour strategies are set aside as well (`resting` in `request.json`): resting means not for this run.
+- **`palette`**: a strategy, a hue or exact `ground` and `accent`, and `materials`: the real thing the colour comes from. One treatment takes the strategy dealt to the run (`resting.dealt`), or a palette says in `whyNotDealt` why no idea here can. The script builds the tokens and corrects contrast. A default colour needs `whyDefault`. With `from: "brand"`, the owner's colours are binding.
 - **`motion`**: one of sixteen characters and a score for each sequence of two or more movers: who leads, who answers, when ([motion-direction.md](motion-direction.md)). Its curves reach GSAP and CSS from one set of tokens.
 - **`imagery`**: every picture with its source, where it comes from, its licence or label, its sizes, and `why` this image for this brand. An empty list is valid when the idea needs none. The kit's placeholders never enter a site.
 

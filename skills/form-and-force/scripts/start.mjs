@@ -46,7 +46,7 @@ import { filterPool, fingerprint, loadIndex, query, recordRetrieval, registerFor
 import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, today } from './history.mjs';
 import { ACTIONS, derive, toCss } from './motion_tokens.mjs';
 import { css as paletteCss, hexToOklch, makePalette, STRATEGIES } from './palette.mjs';
-import { PROPOSAL_TEMPLATE, REGISTERS, STEPS, TRIES, TYPE, buildRequest, checkFingerprint, checkImagery, checkMotion, checkPalette, checkType, readBrand, recentChoices, rng } from './propose.mjs';
+import { PROPOSAL_TEMPLATE, REGISTERS, STEPS, TRIES, TYPE, buildRequest, checkFingerprint, checkImagery, checkMotion, checkDealtStrategy, checkPalette, checkType, readBrand, recentChoices, rng } from './propose.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => JSON.parse(fs.readFileSync(path.join(HERE, f), 'utf8'));
@@ -431,7 +431,8 @@ function printRequest(req) {
   L.push('\nQuestions this run has to answer, one seed each (dealt; the rest of the twelve are yours):');
   for (const p of req.prompts.filter((x) => x.must)) L.push(`  ${p.id.padEnd(20)} ${p.ask}`);
   L.push(`\nFacts this run looks at first (two of the three treatments stand on one of these kinds):\n  ${req.look.map((k) => `${k}: ${FACT_KINDS[k]}`).join('\n  ')}`);
-  L.push(`\nResting in this run: the movement of ${req.resting.actions.join(' and ')}${(req.resting.strategies[r.register] || []).length ? `; colour spent as ${req.resting.strategies[r.register].join(' or ')}` : ''}; and the faces listed in request.json.`);
+  L.push(`\nSet aside in this run, so leave them alone (they rest, so that runs differ): the movement of ${req.resting.actions.join(' and ')}${(req.resting.strategies[r.register] || []).length ? `; colour spent as ${req.resting.strategies[r.register].join(' or ')}` : ''}; and the faces listed in request.json.`);
+  if (req.resting.dealt) L.push(`Dealt colour: one of the three treatments spends its colour as ${req.resting.dealt[r.register]}. ${req.strategies[req.resting.dealt[r.register]].say}`);
   if (req.recent.faces.length || req.recent.moves.length) L.push(`\nTaken by your recent projects: ${[req.recent.moves.length ? `ideas ${req.recent.moves.join(', ')}` : '', req.recent.faces.length ? `faces ${req.recent.faces.join(', ')}` : '', req.recent.hues.length ? `hues ${req.recent.hues.join(', ')}` : '', req.recent.characters.length ? `motion ${req.recent.characters.join(', ')}` : ''].filter(Boolean).join(' · ')}`);
   L.push('\nNext (references/concept.md):');
   L.push('  1. .ff/direction.json  read the subject: fifteen facts, and the brand material');
@@ -485,6 +486,7 @@ function checkProposal() {
     picked[t.id] = { type: checkType(p.type, c), palette: checkPalette(p.palette, c), motion: checkMotion(p.motion, c), imagery: checkImagery(p.imagery, c) };
     for (const step of ['type', 'palette', 'motion', 'imagery']) results[step].push(...picked[t.id][step].issues);
   }
+  results.palette.push(...checkDealtStrategy((proposal.frames || []).filter((f) => treatments.some((t) => t.id === f.treatment)), ctx));
 
   // The treatments as a direction file, held to the direction check (distinct structures, devices that are rules, nothing that is the twin).
   const order = treatments.map((t, i) => ({ t, label: LABELS[i] }));

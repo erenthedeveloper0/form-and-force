@@ -300,3 +300,23 @@ What was changed because of this, and is **not yet measured on a model**:
 6. The chosen idea is kept in the local history, and a later project cannot repeat it.
 
 The comparison in 1, 2 and 6 is lexical: three telling words in common and a quarter of the shorter sentence, leaving out the subject's own vocabulary. On the recorded treatments it joins about half of the pairs that are the same idea and none of the pairs that are not. It will miss an idea that is reworded completely.
+
+### Colour, measured again
+
+Why the ten runs spent colour three ways, found on 2026-12-19:
+
+1. The radical register allowed three strategies, and three treatments need three. `13e7c41` opened it to all six, after the runs.
+2. The quiet register allowed three and the composed one four, so ten runs there could never reach five.
+3. Letting strategies rest does not move a model off its favourites: they come back in every run where they are awake.
+
+Now there are eight strategies, and every register takes at least six. All but four rest in each run, what the last project used rests first, and one of the four is **dealt**: one treatment spends its colour that way, or a palette says why none of the ideas can. With a simulated model that always wants the same three, forty sets of ten runs give five or more in every register (`test_concept.py`).
+
+The palette step was then put to Claude Sonnet 5.5 ten times, with the three ideas of each recorded run, a new seed, and the real check. No page was rendered and no other step was run again; it cost $0.46 (`tests/fixtures/variety/ceramics-palettes.json`).
+
+| | Recorded runs | Palette step, asked again |
+|---|---|---|
+| Distinct strategies in 30 treatments | 3 | 7 |
+| Runs that used the dealt strategy | no such rule | 10 of 10 |
+| Accepted | 10 of 10 | 10 of 10, six of them at the second try |
+
+One of the eight, the painted room, was never chosen. Six of the 30 palettes used a strategy that was set aside, each with a reason, and the reasons show why: the model read "resting" as "kept for this run". Without those six there are still seven distinct. The words now say that a resting strategy is not open; that wording has not been run on a model.
