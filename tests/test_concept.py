@@ -150,6 +150,21 @@ class Concepts(Job):
         self.assertRegex(self.today(first={"the-way-in": (idea, "F1")}), r"treatment T1: is your first answer to the-way-in in other words")
         self.assertRegex(self.today(look=("vernacular", "unsaid", "equity", "ritual")), r"0 of the three stand on a fact of the kinds this run looks at")
 
+    def test_rewriting_a_first_answer_does_not_free_the_idea(self):
+        """Seen in a run: refused for its own first answer, the model changed the answer and kept the favourite."""
+        idea = load(FIXTURE / "concepts.json")["treatments"][0]["idea"]
+        refused = r"treatment T1: is your first answer to the-way-in in other words"
+        self.assertRegex(self.today(first={"the-way-in": (idea, "F1")}), refused)
+        self.assertEqual(len(load(self.ff / "request.json")["spent"]), 8)
+        doc = load(self.ff / "concepts.json")
+        for o in doc["first"]:
+            if o["from"] == "the-way-in":
+                o.update(idea=self.FIRST["the-way-in"][0], fact="F3")
+        (self.ff / "concepts.json").write_text(json.dumps(doc), encoding="utf-8")
+        got = self.concept()["issues"]
+        self.assertRegex(" | ".join(f"{i['where']}: {i['text']}" for i in got if i["level"] == "fail"), refused)
+        self.assertTrue([i for i in got if i["level"] == "warn" and "the-way-in was changed after it was checked" in i["text"]], got)
+
     def test_an_idea_is_not_sold_twice(self):
         idea = load(FIXTURE / "concepts.json")["treatments"][2]["idea"]
         self.assertRegex(self.today(ideas=[idea]), r"treatment T3: is the idea of one of your recent projects")

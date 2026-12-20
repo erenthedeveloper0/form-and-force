@@ -320,3 +320,16 @@ The palette step was then put to Claude Sonnet 5.5 ten times, with the three ide
 | Accepted | 10 of 10 | 10 of 10, six of them at the second try |
 
 One of the eight, the painted room, was never chosen. Six of the 30 palettes used a strategy that was set aside, each with a reason, and the reasons show why: the model read "resting" as "kept for this run". Without those six there are still seven distinct. The words now say that a resting strategy is not open; that wording has not been run on a model.
+
+### Two similar briefs, one after the other
+
+Run once on 2026-12-19 with Claude Sonnet 5.5, to the accepted proposal, nothing rendered (`tests/fixtures/variety/similar-briefs.json`; $1.54 for both). Run A was "a small ceramics studio". Its best idea was chosen, which puts it in the history. Run B was "a small pottery workshop" with that history.
+
+| What B repeated | Caught | What happened then |
+|---|---|---|
+| The chosen idea of A, a pot's profile pulled up by hand | It never came back: B spent its own version of it as a first answer | Gone |
+| A's colour (`tinted-paper`) and movement (`press-bound`) | Yes, refused as the last project's | Other ones chosen |
+| "Twelve Percent", in A's proposal but not chosen | Yes, twice, as B's own first answer in other words | **It got through.** The model rewrote the first answer and kept the idea |
+| The kiln opened with its losses, in A's proposal but not chosen | No. The history keeps what was chosen, not what was proposed | It is B's best treatment |
+
+The third row was a hole in the rule and is closed: the first answers are kept in `request.json` when they first pass, and editing the file afterwards frees nothing. B's accepted proposal, checked again with its first answers as first written, is refused. The fourth row is by design: an idea nobody chose was never given to a client.

@@ -24,7 +24,7 @@ The model invents the idea; the kit and the scripts check and execute it. 0.5.0 
 |---|---|---|---|
 | 1 | Recover the state, go-ahead, checkpoint | DONE | `f7cc003`; the table below |
 | 2 | Bugs that break a brief or a session (items 1 to 5) | DONE | `4a627d7`, `a9cb76e`, `9522fd1`; tests in `test_concept.py` (`RuledOut`, `GateTurns`, `PlainRequests`) and `test_kit_runtime.py` |
-| 3 | Concept engine and the propose stage | DONE | `4a627d7`, `8deee45`, `4357cd9`, `13e7c41`; `concept.mjs`, `concept_check.mjs`, `propose.mjs`, `references/concept.md`. The rules added in `13e7c41` (first answers spent, the critic's expected ideas, dealt fact kinds, resting choices) have tests, and have never been run by a model |
+| 3 | Concept engine and the propose stage | DONE | `4a627d7`, `8deee45`, `4357cd9`, `13e7c41`; `concept.mjs`, `concept_check.mjs`, `propose.mjs`, `references/concept.md`. The rules added in `13e7c41` (first answers spent, the critic's expected ideas, dealt fact kinds, resting choices) have tests, and two runs by a model |
 | 4 | Authored sketches and the anti-clone check | DONE | `a9cb76e`, `a7c11a3`; `layout_signature.mjs` and 18 stored layouts, read by the board, the uniqueness check and the gate |
 | 5 | Brand-true imagery, jury version 3 | DONE | `a5d677e`, `8deee45`; no photograph in the kit, 14 placeholders, the concept mark, `swappable-concept` and `unrelated-imagery` |
 | 6 | Remaining bugs (items 6 to 21) | DONE | `112bc74`, `9522fd1`, `1feda74`, `a7c11a3`; the table of defects below |
@@ -40,7 +40,7 @@ The maintainer's plan for finishing, in order. One commit or more for each, and 
 |---|---|---|
 | 1 | Save the VisionPilot build and push the branch | DONE: [`examples/visionpilot/`](../../examples/visionpilot/README.md) |
 | 2 | Settle the five uncommitted files; the full suite in one state of the code | DONE. A clinic, surgery, dental or other practice reads as a service site; a design practice is still a studio. The wide sheet wraps. The audit's first width reads 1.0 s where it read 4.7 s |
-| 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | IN PROGRESS. Palettes: done, 7 strategies where there were 3 ([how](../../research/CONCEPT_RESEARCH.md#colour-measured-again)) |
+| 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | IN PROGRESS. Palettes: done, 7 strategies where there were 3 ([how](../../research/CONCEPT_RESEARCH.md#colour-measured-again)). Anti-repeat rules: run on two similar briefs; they caught the repeats, one got round them, and that hole is closed ([what happened](../../research/CONCEPT_RESEARCH.md#two-similar-briefs-one-after-the-other)). Left: the two juries |
 | 4 | Find and fix bugs, about ten; the rest in `known-issues.md`. Known at the start: words hidden under a drawn SVG line are not measured (`TEXT_OVER_PICTURE` in `design_facts.mjs`), and no reference warns that the critic cannot be the juror | TO DO |
 | 5 | List the hard limits and decide on each, in `limits.md` | TO DO |
 | 6 | Changelog, `SKILL.md`, push, one unmerged pull request | TO DO |

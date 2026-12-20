@@ -41,7 +41,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify } from './activate.mjs';
 import { HERO_KINDS, SECTION_KINDS } from './design_facts.mjs';
-import { BUDGET, FACT_KINDS, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, partsOf, promptOf } from './concept.mjs';
+import { BUDGET, FACT_KINDS, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, keepFirst, partsOf, promptOf } from './concept.mjs';
 import { filterPool, fingerprint, loadIndex, query, recordRetrieval, registerFor, rememberChoice, scoreEntry, siteFor, withFrame } from './force.mjs';
 import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, today } from './history.mjs';
 import { ACTIONS, derive, toCss } from './motion_tokens.mjs';
@@ -466,7 +466,8 @@ function checkProposal() {
   const reg = REGISTERS.includes(fp.register) ? fp.register : r.register, site = SITES[fp.site] ? fp.site : r.site, scope = ['L', 'XL'].includes(fp.scope) ? fp.scope : r.scope;
   const constraints = [...new Set([...(fp.constraints || []), ...(first.issues.some((i) => i.level === 'fail') ? r.constraints : [])])];
   const ctx = { site, register: reg, scope, subject, constraints, has: req.material.has, own: req.material.own, sample: req.material.sample, webgl: r.webgl && !constraints.includes('no-webgl'), brand: req.brand,
-    recent: req.recent, faces: req.faces, prompts: req.prompts, look: req.look || [], resting: req.resting || {}, recentMoves: req.recent.moves, recentIdeas: req.recent.ideas || [], brandName: subject.brand && subject.brand.name && subject.brand.name.text };
+    recent: req.recent, faces: req.faces, prompts: req.prompts, look: req.look || [], resting: req.resting || {}, spent: req.spent || [], recentMoves: req.recent.moves, recentIdeas: req.recent.ideas || [], brandName: subject.brand && subject.brand.name && subject.brand.name.text };
+  if (keepFirst(concepts, ctx, req)) ctx.spent = req.spent;   // written with the tries, below
   const cctx = { ...ctx };
   const treatments = Array.isArray(concepts.treatments) ? concepts.treatments : [];
   const cr = checkCritic(critic, treatments, { scope, register: reg, look: req.look || [], facts: subject.facts });

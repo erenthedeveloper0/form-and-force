@@ -88,6 +88,19 @@ export function sameIdea(a, b, own = new Set()) {
 }
 const FURNITURE = /\b(?:hero|full-bleed) (?:image|photo\w*|video|film)|\b(?:palette|serif|sans|masonry|grid of|parallax|newsletter|call to action|testimonials?|feature cards?|(?:photo|product) grid)\b/i;
 export const firstAnswers = (doc) => (Array.isArray(doc && doc.first) ? doc.first : []).filter((o) => o && filled(o.idea));
+// First answers are spent from the moment they first pass: they are kept in the request, and changing the file afterwards adds
+// to them. Told that its favourite was its own first answer, a model rewrote the answer and kept the favourite.
+export function keepFirst(doc, ctx, request) {
+  if (!request || (request.spent || []).length || !(ctx.look || []).length || checkFirst(doc, ctx).length) return false;
+  const text = new Map(((ctx.subject && ctx.subject.facts) || []).map((f) => [f.id, f.text]));
+  request.spent = firstAnswers(doc).map((o) => ({ from: o.from, idea: o.idea, fact: o.fact, factText: text.get(o.fact) || null }));
+  return true;
+}
+// Every answer that is spent: the ones that were kept, and whatever the file says now.
+const spentIdeas = (doc, ctx) => {
+  const kept = ctx.spent || [], now = firstAnswers(doc).filter((o) => !kept.some((k) => k.from === o.from && k.idea === o.idea));
+  return [...kept, ...now];
+};
 export function checkFirst(doc, ctx) {
   const out = [], fail = (text) => out.push({ where: 'first', level: 'fail', text });
   if (!(ctx.look || []).length) return out;
@@ -104,7 +117,9 @@ export function checkSeeds(doc, ctx) {
   const fail = (where, text) => out.push({ where, level: 'fail', text });
   const warn = (where, text) => out.push({ where, level: 'warn', text });
   out.push(...checkFirst(doc, ctx));
-  const own = vocabulary(ctx.subject && ctx.subject.facts), first = (ctx.look || []).length ? firstAnswers(doc) : [];
+  const own = vocabulary(ctx.subject && ctx.subject.facts), first = (ctx.look || []).length ? spentIdeas(doc, ctx) : [];
+  const changed = (ctx.spent || []).filter((k) => !firstAnswers(doc).some((o) => o.from === k.from && o.idea === k.idea)).map((k) => k.from);
+  if (changed.length) warn('first', `the first answer to ${changed.join(', ')} was changed after it was checked. The one written first is still spent`);
   const seeds = Array.isArray(doc && doc.seeds) ? doc.seeds : [];
   const R = CONCEPT.spread;
   if (seeds.length < R.seeds) fail('seeds', `${seeds.length} seed(s); write ${R.seeds} or more, one line each, before liking any of them`);
@@ -167,7 +182,7 @@ export function checkTreatments(doc, ctx) {
   const facts = new Map(((ctx.subject && ctx.subject.facts) || []).map((f) => [f.id, f]));
   const index = loadIndex();
   const rules = rulesFor(ctx.constraints);
-  const own = vocabulary(ctx.subject && ctx.subject.facts), first = (ctx.look || []).length ? firstAnswers(doc) : [];
+  const own = vocabulary(ctx.subject && ctx.subject.facts), first = (ctx.look || []).length ? spentIdeas(doc, ctx) : [];
   if (list.length !== CONCEPT.treatments) add('treatments', 'fail', `${list.length} treatment(s); escalate exactly ${CONCEPT.treatments}, the strongest survivors`);
   const ids = new Set(), moves = new Map();
   for (const t of list) {
@@ -190,7 +205,7 @@ export function checkTreatments(doc, ctx) {
       if (fact.status === 'unknown') fail(`rests on ${t.fact}, which is marked unknown`);
       if (!meets(`${t.idea} ${t.rule} ${t.title}`, `${fact.text} ${ctx.brandName || ''}`)) fail(`is not visibly built on its fact: nothing in the idea or the rule mentions "${String(fact.text).slice(0, 80)}". Either cite the fact it really came from, or the idea is loose enough for any brand.`);
     }
-    const text = `${t.title}. ${t.idea}`, same = first.find((o) => sameIdea(text, o.idea, own)), onFact = first.find((o) => o.fact && o.fact === t.fact), made = (ctx.recentIdeas || []).find((x) => sameIdea(text, x, own));
+    const text = `${t.title}. ${t.idea}`, same = first.find((o) => sameIdea(text, o.idea, own)), onFact = first.find((o) => (o.factText ? fact && o.factText === fact.text : o.fact && o.fact === t.fact)), made = (ctx.recentIdeas || []).find((x) => sameIdea(text, x, own));
     if (same) fail(`is your first answer to ${same.from} in other words ("${String(same.idea).slice(0, 80)}"). It is spent: escalate another survivor`);
     else if (onFact) fail(`stands on ${t.fact}, the fact behind your first answer to ${onFact.from} ("${String(onFact.idea).slice(0, 80)}"). That fact is spent: build on one nobody reaches for first, and write more facts if you have none`);
     if (made) fail(`is the idea of one of your recent projects ("${String(made).slice(0, 80)}"): a second client does not get the first one's idea`);

@@ -45,7 +45,7 @@ Write `unknown: <what you would ask>` where the project does not say. Never fill
 
 ## 3. Twelve seeds
 
-**First, spend your first answers.** In `first`, answer eight fixed questions (the blank file lists them) with the first idea that comes to mind, one sentence each, with the fact it stands on. Write what you would be glad to build, not a bad page. Asked the same brief, one model has the same favourites every time: in ten recorded runs, thirty treatments were three ideas. No kept seed and no treatment may be one of these answers in other words, and no treatment may stand on their facts; a script compares them.
+**First, spend your first answers.** In `first`, answer eight fixed questions (the blank file lists them) with the first idea that comes to mind, one sentence each, with the fact it stands on. The first set that passes is kept: rewriting it later does not free an idea. Write what you would be glad to build, not a bad page. Asked the same brief, one model has the same favourites every time: in ten recorded runs, thirty treatments were three ideas. No kept seed and no treatment may be one of these answers in other words, and no treatment may stand on their facts; a script compares them.
 
 `start.mjs` also names four kinds of fact this run looks at (`look` in `request.json`); two of the three treatments stand on a fact of one of those kinds. If the subject has none, the reading was too thin: go back to §2.
 
