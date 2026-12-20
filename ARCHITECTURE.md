@@ -32,6 +32,7 @@ Form & Force is a skill: a folder an agent loads, holding an operating manual, a
 | **Delivery** | `.claude-plugin/`, `hooks/` | The plugin manifest, the one-plugin marketplace, the listing icon, and the two hooks: activation before the first file, the finish gate at every stop | Yes: in the plugin (the ZIP has no hooks: a personal skill or an upload is loaded by its description) |
 | **Evidence** | `research/` | Sources, measurements and reasoning behind every rule; what could not be established | No |
 | **Verification** | `tests/`, `evals/` | Free deterministic and browser tests; paid, opt-in model evaluations with their fixtures | No |
+| **Examples** | `examples/` | Complete sites made with the skill, with the records behind them | No |
 | **Documentation** | `docs/`, root `*.md` | Guides, references, development and project documents, readable on GitHub | No |
 | **Site** | `site/` | Builds the documentation website from the Markdown | No (published to GitHub Pages on every push to `main`) |
 | **Identity** | `brand/` | The brand system: sources, guidelines, generated assets | No (used by the README, site and plugin listing) |

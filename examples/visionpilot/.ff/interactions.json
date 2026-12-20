@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "viewports": [
+  "1440x900",
+  "390x844"
+ ],
+ "reduced": true,
+ "interactions": [
+  {
+   "id": "take-the-seat",
+   "why": "the signature moment has a button, not only the scroll",
+   "kind": "click",
+   "do": [
+    "click:#take",
+    "wait:2600"
+   ],
+   "expect": [
+    "attr:#take[tabindex=-1]",
+    "attr:#leave[tabindex=0]"
+   ],
+   "undo": [
+    "click:#leave",
+    "wait:2600"
+   ],
+   "expectUndone": [
+    "attr:#take[tabindex=0]",
+    "attr:#leave[tabindex=-1]"
+   ],
+   "repeat": 2,
+   "interrupt": false,
+   "reduced": "Both places to stand are shown as two still pictures, so there is no button to go from one to the other."
+  },
+  {
+   "id": "push-the-point",
+   "why": "the point can be pushed from the keyboard, and it is steered back",
+   "kind": "key",
+   "do": [
+    "scroll:#look",
+    "focus:#point",
+    "key:Home"
+   ],
+   "expect": [
+    "attr:#point[aria-valuenow=-14]",
+    "text:#state~=14\u00b0"
+   ],
+   "undo": [
+    "wait:3000",
+    "wait:1500"
+   ],
+   "expectUndone": [
+    "attr:#point[aria-valuetext=straight ahead]"
+   ],
+   "repeat": 2,
+   "interrupt": false
+  },
+  {
+   "id": "drag-the-point",
+   "why": "the same by hand",
+   "kind": "drag",
+   "do": [
+    "scroll:#look",
+    "drag:#point:60,0"
+   ],
+   "expect": [
+    "text:#state~=steers"
+   ],
+   "undo": [
+    "wait:3000"
+   ],
+   "expectUndone": [
+    "attr:#point[aria-valuetext=straight ahead]"
+   ],
+   "repeat": 2,
+   "interrupt": false
+  },
+  {
+   "id": "form-says-what-is-missing",
+   "why": "errors in words, at the field, and focus on the first",
+   "kind": "click",
+   "do": [
+    "click:#form button"
+   ],
+   "expect": [
+    "attr:#f-from[aria-invalid=true]",
+    "focus:#f-from",
+    "text:#e-from~=route starts"
+   ],
+   "undo": [
+    "type:#f-from=The station"
+   ],
+   "expectUndone": [
+    "attr:#f-from[!aria-invalid]"
+   ],
+   "repeat": 1,
+   "interrupt": false
+  }
+ ]
+}

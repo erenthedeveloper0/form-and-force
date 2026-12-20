@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "fingerprint": {
+    "site": "saas",
+    "register": "expressive",
+    "scope": "L",
+    "audience": "people who build or run vehicles and must decide whether a camera can be trusted to steer one",
+    "language": "en",
+    "constraints": [],
+    "why": {
+      "site": "VisionPilot reads as the name of a technical product, not of a shop or a person; what it does is a working assumption",
+      "register": "a bare name and an open brief: there is room for one strong idea, and the audience still has to trust it"
+    }
+  },
+  "frames": [
+    {
+      "treatment": "T1",
+      "type": {
+        "options": [
+          {
+            "display": "Anton",
+            "text": "Public Sans",
+            "mono": null,
+            "why": "Anton is as tall and narrow as lettering painted on a road, so it can be stretched for the view from above and come right again from the seat; Public Sans is as plain as a sign",
+            "use": "display in capitals from 4.5rem to the height of the screen, line height 0.92; text 1.125rem/1.55, weight 420"
+          },
+          {
+            "display": "Archivo",
+            "text": "Public Sans",
+            "mono": null,
+            "why": "its narrowest width at heavy weight is close to road lettering and has straight, sharp strokes for the V",
+            "use": "width 62, weight 800; text 1.125rem/1.55"
+          }
+        ],
+        "pick": 0
+      },
+      "palette": {
+        "from": "subject",
+        "strategy": "colour-field",
+        "hue": 92,
+        "materials": [
+          "yellow road-marking paint",
+          "fresh asphalt"
+        ],
+        "ground": null,
+        "accent": null,
+        "why": "yellow is what the camera can see, the colour a road uses when you must not miss it; the blank ground is what nobody has looked at yet, and the black is the asphalt's"
+      },
+      "motion": {
+        "character": "press-bound",
+        "why": "a view that comes down from a height is heavy: it moves slowly, under its own weight, and stops where it should",
+        "scores": [
+          {
+            "beats": [
+              "O1",
+              "O2",
+              "O3"
+            ],
+            "cues": [
+              {
+                "mover": "the V",
+                "at": 0.5,
+                "for": 1.2,
+                "does": "its strokes grow to the top corners from the fixed point"
+              },
+              {
+                "mover": "the rest of the name",
+                "at": 0.6,
+                "for": 0.8,
+                "does": "gives way to the side the V needs"
+              },
+              {
+                "mover": "the lane seen from above",
+                "at": 1.5,
+                "for": 0.7,
+                "does": "is drawn between the strokes"
+              },
+              {
+                "mover": "the line of text",
+                "at": 1.9,
+                "for": 0.6,
+                "does": "arrives last, under the point"
+              }
+            ]
+          },
+          {
+            "beats": [
+              "SIG"
+            ],
+            "cues": [
+              {
+                "mover": "the camera",
+                "at": 0,
+                "for": 1,
+                "does": "comes down from above to the seat"
+              },
+              {
+                "mover": "the strokes of the V",
+                "at": 0,
+                "for": 1,
+                "does": "swing open to the sides of the screen"
+              },
+              {
+                "mover": "the words on the road",
+                "at": 0.35,
+                "for": 0.65,
+                "does": "fall into proportion"
+              },
+              {
+                "mover": "the second line of text",
+                "at": 0.8,
+                "for": 0.2,
+                "does": "takes the place of the first"
+              }
+            ]
+          }
+        ]
+      },
+      "imagery": [
+        {
+          "what": "the lane from above and from the seat",
+          "source": "drawn",
+          "where": "HTML, CSS and SVG in the page",
+          "why": "the drawing is the argument: one road seen two ways, and exact about the geometry",
+          "licence": null,
+          "label": null,
+          "sizes": null
+        }
+      ]
+    },
+    {
+      "treatment": "T2",
+      "type": {
+        "options": [
+          {
+            "display": "Epilogue",
+            "text": "Epilogue",
+            "mono": null,
+            "why": "one family from thin to black, so that size and weight can both grow with the distance from the point",
+            "use": "weight 300 near the point to 800 at the edge; text 1.0625rem/1.6"
+          },
+          {
+            "display": "Red Hat Display",
+            "text": "Red Hat Text",
+            "mono": null,
+            "why": "round and open, so it stays readable when it is set at an angle",
+            "use": "weight 500 to 900; text 1.0625rem/1.6"
+          }
+        ],
+        "pick": 0
+      },
+      "palette": {
+        "from": "subject",
+        "strategy": "ink-on-stone",
+        "hue": 230,
+        "materials": [
+          "dry asphalt at noon",
+          "an orange road cone"
+        ],
+        "ground": null,
+        "accent": null,
+        "why": "the road's own grey, so that the one orange point is the only colour"
+      },
+      "motion": {
+        "character": "glide-free",
+        "why": "the lines have the steady speed of a road going by",
+        "scores": [
+          {
+            "beats": [
+              "O1",
+              "O2",
+              "O3"
+            ],
+            "cues": [
+              {
+                "mover": "the point",
+                "at": 0,
+                "for": 0.4,
+                "does": "appears and never moves"
+              },
+              {
+                "mover": "the far lines",
+                "at": 0.6,
+                "for": 1.2,
+                "does": "leave the point along their rays"
+              },
+              {
+                "mover": "the sentence",
+                "at": 1.2,
+                "for": 1.4,
+                "does": "reaches reading size and slows"
+              }
+            ]
+          },
+          {
+            "beats": [
+              "SIG"
+            ],
+            "cues": [
+              {
+                "mover": "the point",
+                "at": 0,
+                "for": 0.1,
+                "does": "follows the hand"
+              },
+              {
+                "mover": "the nearest rays",
+                "at": 0,
+                "for": 0.5,
+                "does": "swing first"
+              },
+              {
+                "mover": "the outer lines",
+                "at": 0.08,
+                "for": 0.9,
+                "does": "follow, and settle last"
+              }
+            ]
+          }
+        ]
+      },
+      "imagery": [
+        {
+          "what": "the layers of a street in J2",
+          "source": "drawn",
+          "where": "SVG in the page",
+          "why": "it shows why near things stream fast and far ones hardly move",
+          "licence": null,
+          "label": null,
+          "sizes": null
+        }
+      ]
+    },
+    {
+      "treatment": "T3",
+      "type": {
+        "options": [
+          {
+            "display": "Literata",
+            "text": "Literata",
+            "mono": null,
+            "why": "a calm book face: the words have all the time in the world while the picture has none",
+            "use": "display 4rem to 7rem, weight 400, optical size large; text 1.1875rem/1.6"
+          },
+          {
+            "display": "Newsreader",
+            "text": "Newsreader",
+            "mono": null,
+            "why": "a reading face with a fine large size, quieter than any motion in the picture",
+            "use": "display weight 300; text 1.1875rem/1.6"
+          }
+        ],
+        "pick": 0
+      },
+      "palette": {
+        "from": "subject",
+        "strategy": "tinted-paper",
+        "hue": 205,
+        "materials": [
+          "a wet street under a white winter sky"
+        ],
+        "ground": null,
+        "accent": null,
+        "why": "flat light with no shadows, so nothing in the street says what will happen next"
+      },
+      "motion": {
+        "character": "float-bound",
+        "why": "everything hangs in the air and moves by centimetres",
+        "scores": [
+          {
+            "beats": [
+              "O1",
+              "O2",
+              "O3"
+            ],
+            "cues": [
+              {
+                "mover": "the street",
+                "at": 0,
+                "for": 0.6,
+                "does": "runs at its true speed"
+              },
+              {
+                "mover": "everything in it",
+                "at": 0.6,
+                "for": 0.1,
+                "does": "stops"
+              },
+              {
+                "mover": "the time",
+                "at": 1.4,
+                "for": 0.3,
+                "does": "appears at 0.000"
+              },
+              {
+                "mover": "the line",
+                "at": 1.5,
+                "for": 0.7,
+                "does": "arrives under the ball"
+              }
+            ]
+          },
+          {
+            "beats": [
+              "SIG"
+            ],
+            "cues": [
+              {
+                "mover": "the ball",
+                "at": 0,
+                "for": 1,
+                "does": "falls five centimetres"
+              },
+              {
+                "mover": "the drops round the wheel",
+                "at": 0,
+                "for": 1,
+                "does": "open by a hand's width"
+              },
+              {
+                "mover": "the steering wheel",
+                "at": 0.66,
+                "for": 0.34,
+                "does": "turns"
+              }
+            ]
+          }
+        ]
+      },
+      "imagery": [
+        {
+          "what": "the street in flat planes",
+          "source": "drawn",
+          "where": "SVG in the page, positions worked out from the time",
+          "why": "every object has to be somewhere exact at every thousandth, which no photograph can do",
+          "licence": null,
+          "label": null,
+          "sizes": null
+        }
+      ]
+    }
+  ]
+}

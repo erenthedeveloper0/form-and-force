@@ -20,6 +20,13 @@ Form & Force is released under the [MIT License](LICENSE). This file lists the t
 
 The OFL allows the fonts to be used, embedded in documents such as the documentation site, and rendered into images. The subsets are modified versions and remain under the OFL. Neither font declares a Reserved Font Name, so the subsets keep their original names. They are not sold on their own.
 
+### Anton and Public Sans
+
+- Files: `examples/visionpilot/site/fonts/*.woff2`, unchanged as Google Fonts serves them. Used only by the [VisionPilot example](examples/visionpilot/README.md); the skill package does not contain them.
+- Anton: copyright 2020 The Anton Project Authors (<https://github.com/googlefonts/AntonFont>). Full text: [`Anton-OFL.txt`](examples/visionpilot/site/fonts/Anton-OFL.txt).
+- Public Sans: copyright 2015 The Public Sans Project Authors (<https://github.com/uswds/public-sans>). Full text: [`PublicSans-OFL.txt`](examples/visionpilot/site/fonts/PublicSans-OFL.txt).
+- Licence: SIL Open Font License 1.1.
+
 ### The GitHub mark
 
 The site's landing page links to the repository with the GitHub mark in its top bar, as GitHub's logo guidelines allow for linking to GitHub. It is GitHub's trademark and is not covered by this repository's licence.
@@ -36,7 +43,7 @@ The site's landing page links to the repository with the GitHub mark in its top 
 | Playwright and Chromium | Apache-2.0 (Playwright); Chromium's own licences | Optional, for the rendered tools and the brand renderer. Never bundled. `browser.mjs setup`, when someone runs it, installs `playwright-core` into the skill's own user cache (never globally, never into a project) and downloads Chromium only when no browser is installed; otherwise the tools drive the Chrome, Edge, Chromium or Brave already on the machine |
 | GSAP and its plugins (ScrollTrigger, SplitText, Flip, Observer, Draggable, InertiaPlugin, ScrambleTextPlugin and others) | GSAP's Standard "No Charge" License | The kit's loader (`assets/kit/ff-kit.js`) loads GSAP 3.15.1 from jsDelivr in the visitor's browser, only the plugins a page's parts need. Not bundled. A project can serve its own copy instead (`<meta name="ff-gsap">`) |
 | Lenis | MIT | Loaded from jsDelivr (1.3.31) by the kit's loader only when a page asks for smooth scrolling. Not bundled |
-| Typefaces in `type.json` | SIL Open Font License, Apache-2.0 or the ITF Free Font License, per face | Linked from Google Fonts or Fontshare by the pages `start.mjs` writes; no font file is distributed. `tooling/check_type.py` checks that each is still served |
+| Typefaces in `type.json` | SIL Open Font License, Apache-2.0 or the ITF Free Font License, per face | Linked from Google Fonts or Fontshare by the pages `start.mjs` writes; the skill distributes no font file. `tooling/check_type.py` checks that each is still served |
 | Photographs from Openverse and Wikimedia Commons | Each image's own licence: CC0, public domain, CC BY or CC BY-SA only | Found and downloaded by `assets.mjs` into the user's project, at the user's request, with the credit line each licence requires written to `credits.json`. None of them is in this repository |
 | Python | PSF License | Runs the repository's checks. Installed by the user |
 | fontTools, brotli, uharfbuzz | MIT; MIT; Apache-2.0 | Optional, for `brand/source/type.py` only, in a virtual environment |

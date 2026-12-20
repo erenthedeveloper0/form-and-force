@@ -109,6 +109,12 @@ ALLOWED_MEDIA = {
     "brand/source/storyboard.png": "the Form & Force branding storyboard, supplied by the maintainer as the source of the brand",
     "brand/fonts/PlusJakartaSans.woff2": "Plus Jakarta Sans, SIL OFL 1.1 (brand/fonts/PlusJakartaSans-OFL.txt), subset by brand/source/type.py",
     "brand/fonts/JetBrainsMono.woff2": "JetBrains Mono, SIL OFL 1.1 (brand/fonts/JetBrainsMono-OFL.txt), subset by brand/source/type.py",
+    "examples/visionpilot/site/fonts/anton-400-normal-latin.woff2": "Anton, SIL OFL 1.1 (examples/visionpilot/site/fonts/Anton-OFL.txt), as served by Google Fonts",
+    "examples/visionpilot/site/fonts/anton-400-normal-latin-ext.woff2": "Anton, SIL OFL 1.1 (examples/visionpilot/site/fonts/Anton-OFL.txt), as served by Google Fonts",
+    "examples/visionpilot/site/fonts/public-sans-100-900-normal-latin.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
+    "examples/visionpilot/site/fonts/public-sans-100-900-normal-latin-ext.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
+    "examples/visionpilot/site/fonts/public-sans-100-900-italic-latin.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
+    "examples/visionpilot/site/fonts/public-sans-100-900-italic-latin-ext.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
 }
 # Rendered brand files are original artwork. A rendered file is accepted when
 # this manifest, written by brand/build.mjs, records its exact SHA-256.
