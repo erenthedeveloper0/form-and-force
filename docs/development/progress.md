@@ -10,7 +10,7 @@ Checked against the code on 2026-12-19.
 |---|---|
 | Branch | `release/0.5.1`, from `main` at `31359f0` (0.5.0, pull request 13 merged), pushed after every step |
 | Milestone | All nine closed. 7 is closed without a pass from the jury and without the ceramics site: see below |
-| Pull request | Open from `release/0.5.1` to `main`, not merged: that is the maintainer's step |
+| Pull request | [14](https://github.com/erenthedeveloper0/form-and-force/pull/14), from `release/0.5.1` to `main`. Not merged: that is the maintainer's step |
 | Version | 0.5.1 in `plugin.json`, `SKILL.md` and `pyproject.toml`; the changelog entry is dated 2026-12-19. Change the date if the merge is on another day |
 | Working tree | Clean after every step |
 
