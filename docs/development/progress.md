@@ -28,7 +28,7 @@ The model invents the idea; the kit and the scripts check and execute it. 0.5.0 
 | 4 | Authored sketches and the anti-clone check | DONE | `a9cb76e`, `a7c11a3`; `layout_signature.mjs` and 18 stored layouts, read by the board, the uniqueness check and the gate |
 | 5 | Brand-true imagery, jury version 3 | DONE | `a5d677e`, `8deee45`; no photograph in the kit, 14 placeholders, the concept mark, `swappable-concept` and `unrelated-imagery` |
 | 6 | Remaining bugs (items 6 to 21) | DONE | `112bc74`, `9522fd1`, `1feda74`, `a7c11a3`; the table of defects below |
-| 7 | Validation | PARTLY DONE | Variety: ten runs recorded, one baseline number not beaten. VisionPilot: built and judged, 78.5 of 100, REWORK. Clinic: built and judged, 77 of 100, REWORK. Ceramics: not started. Full test suite: not run in one state. Details below |
+| 7 | Validation | PARTLY DONE | Variety: ten runs recorded, one baseline number not beaten. VisionPilot: built and judged, 78.5 of 100, REWORK. Clinic: built and judged, 77 of 100, REWORK. Ceramics: not started. Details below |
 | 8 | Engines, only as needed | DONE, as a deferral | Nothing was built for the kit. VisionPilot's camera move is the page's own code. The engines are listed for 0.6 to 0.8 in `ROADMAP.md` |
 | 9 | Delivery | PARTLY DONE | Version, changelog and roadmap are in `6c710ce`. Missing: `README.md` status and limitations, the release checks, the release date, the pull request |
 
@@ -41,13 +41,15 @@ The maintainer's plan for finishing, in order. One commit or more for each, and 
 | 1 | Save the VisionPilot build and push the branch | DONE: [`examples/visionpilot/`](../../examples/visionpilot/README.md) |
 | 2 | Settle the five uncommitted files; the full suite in one state of the code | DONE. A clinic, surgery, dental or other practice reads as a service site; a design practice is still a studio. The wide sheet wraps. The audit's first width reads 1.0 s where it read 4.7 s |
 | 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | DONE. Two valid juries by a fresh juror: [VisionPilot](../../examples/visionpilot/README.md#the-jury) 78.5 and [the clinic](../../examples/harbour-road/README.md#the-jury) 77, both REWORK. Palettes: 7 strategies where there were 3 ([how](../../research/CONCEPT_RESEARCH.md#colour-measured-again)). Anti-repeat rules: run on two similar briefs; they caught the repeats, one got round them, and that hole is closed ([what happened](../../research/CONCEPT_RESEARCH.md#two-similar-briefs-one-after-the-other)). |
-| 4 | Find and fix bugs, about ten; the rest in `known-issues.md`. Known at the start: words hidden under a drawn SVG line are not measured (`TEXT_OVER_PICTURE` in `design_facts.mjs`), and no reference warns that the critic cannot be the juror | TO DO |
+| 4 | Find and fix bugs, about ten; the rest in `known-issues.md` | DONE. Twelve fixed, each with a test: see "Fixed" in the [changelog](../../CHANGELOG.md), from the page audit's exit codes on. What is left is in [known issues](known-issues.md). `jury.md` and `concept.md` now say that the critic is never the juror |
 | 5 | List the hard limits and decide on each, in `limits.md` | TO DO |
 | 6 | Changelog, `SKILL.md`, push, one unmerged pull request | TO DO |
 
 The folder that held the VisionPilot build was cleared by a restart on 2026-12-19, before it was committed. It was rebuilt by replaying the commands recorded in that session's transcript: every scripted edit applied, the critic's scores came out the same, and the interaction check passes 11 of 12 with one not applicable, as before. The run's random seed and the rendered evidence are lost; the evidence is made again in step 3.
 
 ## Validation so far
+
+Full suite on the step 4 code, 2026-12-19, with a browser: 472 run, 3 failed. One was a defect of step 3 (an index whose list is larger than its headline was read as a centred stack) and is fixed. Two passed alone: with eight browsers open, a surface was drawn too late and an entrance was missed.
 
 ### Variety, one brief, ten runs
 

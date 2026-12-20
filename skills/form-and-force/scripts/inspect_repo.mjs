@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { optionError } from './input.mjs';
 
 const argv = process.argv.slice(2);
 if (argv.includes('--help') || argv.includes('-h')) {
@@ -17,6 +18,8 @@ if (argv.includes('--help') || argv.includes('-h')) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(0);
 }
+const wrong = optionError(argv, { values: [], flags: ['json'] });
+if (wrong) { console.error('inspect_repo: ' + wrong); process.exit(2); }
 const root = path.resolve(argv.find((a) => !a.startsWith('--')) || '.');
 if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
   console.error(`inspect_repo: ${root} is not a directory. See --help.`);

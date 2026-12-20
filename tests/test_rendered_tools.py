@@ -10,11 +10,13 @@ run; otherwise every test here is reported as skipped, never as passed.
 FF_UPDATE_FACTS=1 also rewrites tests/fixtures/facts/*.json from this run, for
 the browser-free threshold tests in test_creative_method.py.
 """
+import http.server
 import json
 import os
 import shutil
 import subprocess
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -136,6 +138,24 @@ class AuditPage(Rendered):
         hero = json.loads(out.stdout)[0]["viewports"][0]["design"]["hero"]
         self.assertEqual(hero["headingPx"], 90, "the largest text is still a fact about scale")
         self.assertGreater(hero["headingWidthShare"], 0.8, "the place is the headline's")
+
+    def test_words_under_a_drawing_are_read_and_a_form_is_not_a_row_of_empty_boxes(self):
+        out = tool("audit_page.mjs", PAGES / "drawn-over.html", "--out", Path(self.tmp, "drawn-over"), "--wait", "200",
+                   "--viewports", "1440x900", "--scroll-shots", "1", "--focus-steps", "1", "--json")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        design = json.loads(out.stdout)[0]["viewports"][0]["design"]
+        over = design["layering"]["unreadableOverPicture"]
+        self.assertEqual(len(over), 1, over)
+        self.assertIn("These words stand under", over[0])
+        self.assertNotIn("empty-box", json.dumps(design), "a field is empty because it waits for an answer")
+
+    def test_a_check_that_breaks_on_a_page_is_named_and_not_counted_as_clean(self):
+        page = Path(self.tmp, "no-canvas.html")
+        page.write_text("<!doctype html><html lang=en><title>No canvas</title><h1>Words</h1><script>HTMLCanvasElement.prototype.getContext = () => null</script>", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "no-canvas"), "--wait", "100", "--viewports", "1440x900",
+                   "--scroll-shots", "1", "--focus-steps", "1", "--no-reduced")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        self.assertIn("not measured on this page, so check by hand: letters cut off", out.stdout)
 
     def test_habits_of_generated_pages_are_questioned_on_the_drawn_page(self):
         asked = self.questions("habits")
@@ -431,6 +451,29 @@ class InteractionCheck(Rendered):
         self.assertEqual(tool("interaction_check.mjs", PAGES / "interactions-sound.html", "--bogus").returncode, 2)
         template = json.loads(tool("interaction_check.mjs", "template").stdout)
         self.assertTrue(template["interactions"])
+
+
+@needs_browser
+class PagesThatAreNotThere(Rendered):
+    """The browser draws an error page for a missing one. That picture is evidence of nothing."""
+
+    def test_an_error_page_is_neither_audited_nor_filmed(self):
+        class Nothing(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_error(404)
+
+            def log_message(self, *a):
+                pass
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Nothing) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            url = f"http://127.0.0.1:{server.server_address[1]}/gone"
+            audit = tool("audit_page.mjs", url, "--viewports", "1440x900", "--wait", "100", "--no-reduced", "--out", Path(self.tmp, "gone"))
+            film = tool("motion_strip.mjs", url, "--trigger", "load", "--wait", "100", "--out", Path(self.tmp, "film"))
+            server.shutdown()
+        self.assertEqual(audit.returncode, 1, audit.stdout[-400:] + audit.stderr[-400:])
+        self.assertNotEqual(film.returncode, 0, film.stdout[-400:])
+        self.assertIn("answered 404", film.stdout + film.stderr)
+        self.assertNotIn("    at ", film.stderr)
 
 
 class WithoutABrowser(unittest.TestCase):

@@ -29,6 +29,7 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { latest, loadEvidence, record } from './evidence.mjs';
+import { optionError } from './input.mjs';
 
 // Version 3 of the rubric (references/jury.md §6). Version 1 had eight dimensions led by originality at 20
 // points. Version 2 had nine and no mark for the idea, so a well-made page without one could ship. Records
@@ -92,6 +93,7 @@ const opt = (name) => { const i = argv.indexOf('--' + name); return i >= 0 && ar
 const die = (msg) => { console.error('jury_score: ' + msg); process.exit(2); };
 const bandOf = (share) => BANDS.find((b) => share < b.below).id;
 
+{ const wrong = optionError(argv, argv[0] === 'template' ? { values: ['scope'], flags: [] } : { values: ['previous'], flags: ['json'] }); if (wrong) die(wrong); }
 if (argv[0] === 'rubric') {
   if (argv.includes('--json')) console.log(JSON.stringify({ version: RUBRIC_VERSION, rubric: RUBRIC, passTotal: PASS_TOTAL, bands: BANDS, disqualifiers: DISQUALIFIERS.map(([id, level, name]) => ({ id, level, name })) }, null, 2));
   else {
@@ -129,7 +131,6 @@ if (argv.includes('--help') || argv.includes('-h')) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(0);
 }
-for (const a of argv) if (a.startsWith('--') && !['--previous', '--json'].includes(a)) die(`unknown option ${a}. See --help.`);
 const file = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--previous') || '.ff/jury.json';
 const read = (f) => {
   let doc;

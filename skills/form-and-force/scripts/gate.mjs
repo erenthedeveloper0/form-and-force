@@ -40,6 +40,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findPlaywright, systemBrowsers } from './browser.mjs';
 import { fileDigest, findBuild, loadEvidence, record, sourceFiles, sourceState } from './evidence.mjs';
+import { SHAPES, optionError, shapeError } from './input.mjs';
 import { staticClone } from './layout_signature.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -221,7 +222,14 @@ export function missingWidths(widths, big) {
   return (big ? JURY_WIDTHS : [390, 1440]).filter((w) => !have.some((h) => Math.abs(h - w) <= w * 0.08));
 }
 
-function readJson(f) { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } }
+// What the gate reads was written by other tools and by people. A file it cannot read counts as not there: the check that
+// needed it stays open and says what makes it, and a hook never ends in a stack trace.
+function readJson(f) {
+  try {
+    const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+    return d && typeof d === 'object' && !Array.isArray(d) && !shapeError(d, SHAPES[path.basename(f, '.json')] || []) ? d : null;
+  } catch { return null; }
+}
 function writeJson(f, d) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(d, null, 2) + '\n'); }
 
 function report(r) {
@@ -298,6 +306,8 @@ async function hook() {
 
 async function main() {
   if (flag('hook')) return hook();
+  const wrong = optionError(argv, { values: ['done', 'scope'], flags: ['json'] });
+  if (wrong) { console.error('gate: ' + wrong); return 2; }
   const home = findBuild(process.cwd()) || process.cwd();
   const gFile = path.join(home, '.ff', 'gate.json');
   const done = opt('done');

@@ -36,6 +36,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, renderHtml, tryLaunch } from './browser.mjs';
 import { record } from './evidence.mjs';
+import { optionError } from './input.mjs';
 import { bundle } from './kit.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -285,14 +286,15 @@ function credits() {
 }
 
 async function main() {
-  const cmd = argv[0];
+  const cmd = argv[0], wrong = optionError(argv, { values: ['count', 'source', 'orientation', 'to', 'widths', 'surface', 'size', 'tokens', 'colours', 'seed'], flags: ['json'] });
+  if (wrong) { console.error('assets: ' + wrong); return 2; }
   if (cmd === 'search') return search();
   if (cmd === 'get') return fetchChosen();
   if (cmd === 'art') return art();
   if (cmd === 'credits') return credits();
   const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
-  return cmd ? 0 : 2;
+  return ['help', '--help', '-h'].includes(cmd) ? 0 : 2;
 }
 
 if (process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })()) process.exit(await main());

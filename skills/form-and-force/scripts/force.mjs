@@ -47,6 +47,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify } from './activate.mjs';
 import { historyFile, loadHistory, projectId, saveHistory } from './history.mjs';
+import { SHAPES, shapeError } from './input.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.join(HERE, '..');
@@ -832,8 +833,11 @@ function main() {
     return r.selected.length ? 0 : 1;
   }
   if (cmd === 'packet') {
-    const plan = readJson(path.join(process.cwd(), '.ff', 'plan.json'), null);
-    if (!plan) die('no .ff/plan.json here', 1);
+    const planFile = path.join(process.cwd(), '.ff', 'plan.json');
+    if (!fs.existsSync(planFile)) die('no .ff/plan.json here', 1);
+    const plan = readJson(planFile, null);
+    const bent = !plan || typeof plan !== 'object' || !Array.isArray(plan.frames) ? 'it holds no plan' : shapeError(plan, SHAPES.plan);
+    if (bent) die(`cannot read .ff/plan.json (${bent}): node start.mjs check-proposal writes it again`);
     const label = (opt('frame') || plan.chosen?.label || '').toUpperCase();
     const f = plan.frames.find((x) => x.label === label);
     if (!f) die(label ? `no frame ${label}` : 'no frame chosen yet: name one with --frame', 1);

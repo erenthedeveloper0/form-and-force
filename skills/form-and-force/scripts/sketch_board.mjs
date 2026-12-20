@@ -33,6 +33,7 @@ import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, stamp, toUrl } from './browser.mjs';
 import { DOM_FACTS, PIXEL_FACTS, TEXT_COLLISIONS, compareSignatures, describeDesign, describeSignature } from './design_facts.mjs';
 import { outDir, record } from './evidence.mjs';
+import { optionError } from './input.mjs';
 import { historyFile, loadHistory, otherLayouts, projectId } from './history.mjs';
 import { LAYOUT_FACTS, rasterOf, renderedClone, staticClone } from './layout_signature.mjs';
 
@@ -54,6 +55,11 @@ for (let i = 0; i < args.length; i++) {
     process.exit(0);
   } else if (a.startsWith('--')) { console.error(`sketch_board: unknown option ${a}. See --help.`); process.exit(2); }
   else opts.targets.push(a);
+}
+{
+  const wrong = optionError(args, { values: ['out', 'viewports', 'labels', 'wait', 'history'], flags: ['scroll', 'json', 'no-history'] });
+  if (wrong) { console.error('sketch_board: ' + wrong); process.exit(2); }
+  if (!(opts.wait >= 0)) { console.error('sketch_board: --wait takes a time in ms'); process.exit(2); }
 }
 if (!opts.targets.length) { console.error('sketch_board: pass one or more HTML files or URLs. See --help.'); process.exit(2); }
 if (opts.targets.length > 6) { console.error('sketch_board: at most 6 frames on one board.'); process.exit(2); }

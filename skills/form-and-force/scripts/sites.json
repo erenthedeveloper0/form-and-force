@@ -641,7 +641,7 @@
     },
     "place": {
       "name": "Place (restaurant, hotel, venue, museum)",
-      "words": "\\b(?:restaurant|cafe|café|bar|bakery|hotel|inn|venue|museum|gallery\\s+space|winery|spa|shop\\s+front|neighbourhood|city\\s+guide)\\b",
+      "words": "\\b(?:restaurant|cafe|café|(?<!\\b(?:progress|search|navigation|nav|side|tab|tool|menu|status|task|scroll|title|top|bottom|app|action|address|command|filter|sticky|announcement|loading|stacked|grouped)[\\s-])bar(?![\\s-]+(?:chart|graph|code)s?\\b)|bakery|hotel|inn|venue|museum|gallery\\s+space|winery|spa|shop\\s+front|neighbourhood|city\\s+guide)\\b",
       "register": "composed",
       "media": [
         "photo",

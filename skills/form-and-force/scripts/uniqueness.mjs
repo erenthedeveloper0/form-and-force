@@ -38,6 +38,7 @@ import { HERO_KINDS, compareSignatures, describeSignature, designSignature, matc
 import { historyFile, loadHistory, otherLayouts, otherSignatures, projectId, saveHistory, today } from './history.mjs';
 import { rasterSimilarity, renderedClone } from './layout_signature.mjs';
 import { record } from './evidence.mjs';
+import { optionError } from './input.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (name) => { const i = argv.indexOf('--' + name); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : null; };
@@ -49,7 +50,7 @@ if (argv.includes('--help') || argv.includes('-h') || !argv.length) {
   process.exit(argv.length ? 0 : 2);
 }
 const VALUED = ['--direction', '--mode', '--register', '--against', '--sketch', '--history'];
-for (const a of argv) if (a.startsWith('--') && !VALUED.includes(a) && !['--json', '--remember', '--no-history'].includes(a)) die(`unknown option ${a}. See --help.`);
+{ const wrong = optionError(argv, { values: VALUED.map((v) => v.slice(2)), flags: ['json', 'remember', 'no-history'] }); if (wrong) die(wrong); }
 const input = argv.find((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1]));
 if (!input) die('pass the report.json from audit_page.mjs or the board.json from sketch_board.mjs');
 // A report from audit_page.mjs is an object (or, from an older audit, an array of them); a direction file is an object.
@@ -174,7 +175,7 @@ else {
       if (order && order.similarity !== null && order.similarity < 0.5) gaps.push(`the section order drifted (planned ${d.sequence.join(' › ')}, built ${sig.sequence.join(' › ')})`);
     }
     LAST.directionGap = gaps;
-    if (!gaps.length) add('direction', 'PASS', `the build keeps the chosen frame's structure (${chosen.label}: ${d.hero}${order && order.similarity !== null ? `, section order similarity ${order.similarity}` : ''})${built ? `, as changed by decision: ${built.why.trim()}` : ''}`);
+    if (!gaps.length) add('direction', 'PASS', `the build keeps the chosen frame's structure (${chosen.label}: ${d.hero}${order && order.similarity !== null ? `, section order similarity ${order.similarity}` : ''})${built ? ', as changed by decision: the reason is in the direction file, where a juror does not read it' : ''}`);
     else add('direction', d.hero && d.hero !== sig.hero ? 'FAIL' : 'WARN', `${gaps.join('; ')}. The jury reads this as a mismatch between direction and implementation unless the change was a decision, recorded on the chosen frame in the direction file: "built": { "hero": "…", "why": "<what changed and what it serves>" }.`);
   }
 }

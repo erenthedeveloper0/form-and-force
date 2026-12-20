@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch } from './browser.mjs';
+import { optionError } from './input.mjs';
 
 export async function makeSheet(browser, files, outFile, title = '', rowHeight = 300) {
   const rows = new Map();
@@ -45,18 +46,21 @@ export async function makeSheet(browser, files, outFile, title = '', rowHeight =
 // CLI
 if (process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })()) {
   const argv = process.argv.slice(2);
-  const dir = argv.find((a) => !a.startsWith('--'));
+  const dir = argv.find((a, i) => !a.startsWith('--') && !['--out', '--height'].includes(argv[i - 1]));
   if (argv.includes('--help') || argv.includes('-h')) {
     console.log('Usage: node contact_sheet.mjs <dir-with-jpg-or-png> [--out sheet.jpg] [--height 300]\n'
       + 'Lays every screenshot in <dir> out as one labelled sheet, one row per leading viewport label\n'
       + '(e.g. "390-01-scroll.jpg" goes in row "390"). Needs Playwright, as audit_page.mjs does.');
     process.exit(0);
   }
+  const wrong = optionError(argv, { values: ['out', 'height'], flags: [] });
+  if (wrong) { console.error('contact_sheet: ' + wrong); process.exit(2); }
   if (!dir) { console.error('usage: contact_sheet.mjs <dir> [--out file] [--height px]'); process.exit(2); }
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) { console.error(`contact_sheet: ${dir} is not a directory. See --help.`); process.exit(2); }
   const oi = argv.indexOf('--out'); const hi = argv.indexOf('--height');
   const out = oi >= 0 ? argv[oi + 1] : path.join(dir, 'sheet.jpg');
   const h = hi >= 0 ? Number(argv[hi + 1]) : 300;
+  if (!(h >= 40 && h <= 2000)) { console.error(`contact_sheet: --height takes pixels from 40 to 2000, not "${argv[hi + 1]}"`); process.exit(2); }
   const browser = await launch('contact_sheet');
   const files = fs.readdirSync(dir).map((f) => path.join(dir, f));
   console.log(await makeSheet(browser, files, out, path.basename(path.resolve(dir)), h));

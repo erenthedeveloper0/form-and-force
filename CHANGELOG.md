@@ -37,7 +37,15 @@ The concept engine. 0.5.0 made choices concrete by dealing them from fixed table
 - **The kit's loader** is safe to import on a server, to pause and to unmount, and plays entrances after a change of route; springs, leave durations and stagger decay reach GSAP; the stream, trail and travelling-picture parts clean up after themselves; library files carry integrity hashes.
 - **Tools**: `browser.mjs setup` says it is done only when a browser has started, installs the exact driver version the tools are tested with, and finds a browser on `PATH`; `palette.mjs` and `sketch_board.mjs` refuse options they do not know, `start.mjs choose --css` takes a folder, and a yellow colour field stays yellow.
 - **The page audit** draws one page before it starts timing. The first width used to be charged for the browser's own start: one page's largest paint read 4.7 s at 390 px and reads 1.0 s.
-- **The page audit** reads where the opening's words stand from the page's headline. It used the largest text on the screen, so a price in a corner could turn a page into a "centred stack".
+- **The page audit** reads where the opening's words stand from the page's headline. It used the largest text on the screen, so a price in a corner could turn a page into a "centred stack". A list that is set larger than its headline still counts as the opening.
+- **The page audit** exits 1 for a page that cannot be opened and 2 for a file that does not exist. It used to measure the browser's own error page and exit 0. The motion strip refuses an error page too.
+- **The page audit** says which of its checks broke on a page. A broken check used to look the same as a clean one.
+- **Words under a drawing**: `text-over-picture` reads inline SVG drawings, behind the words or over them. A form field is no longer reported as an empty box.
+- **Bad input** ends in one sentence. Every tool refuses an option it does not know and an option without its value, and an answer file of the wrong shape is named where it is wrong. Several used to end in a stack trace or carry on as if the option had been obeyed. A brief without a word in it is refused.
+- **The interaction check** plays `.ff/interactions.json` when there is one. Without `--plan` it used to pass with 0 of 0.
+- **Two runs in the same second** no longer write into one evidence folder.
+- **The uniqueness report** leaves out the builder's reason for a change of direction, because the juror reads that report.
+- **A search bar or a bar chart** no longer makes a brief a restaurant site.
 - **Contact sheets** wrap a row that is wider than the picture can be, which used to repeat itself.
 - **Evals**: graders failed pages that handle reduced motion and clean-up through the kit's own parts, and looked for steps that no longer exist.
 

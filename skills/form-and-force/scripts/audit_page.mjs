@@ -29,6 +29,9 @@
 //   --chromium <path>      Browser executable (or env FF_CHROMIUM_PATH)
 //   --json                 Print the full JSON report to stdout instead of a summary
 //
+// Exit: 0 the pages were opened and measured (read what was found: the exit code does not judge it) ·
+// 1 a page could not be opened · 2 usage, or a file that is not there
+//
 // Playwright is resolved from the current project, then FF_PLAYWRIGHT_DIR, then
 // the skill's own cache. If none has it: node browser.mjs setup (once).
 
@@ -40,6 +43,7 @@ import { LAYOUT_FACTS, rasterOf } from './layout_signature.mjs';
 import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
 import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
+import { optionError } from './input.mjs';
 
 const args = process.argv.slice(2);
 const opts = {
@@ -78,6 +82,11 @@ for (let i = 0; i < args.length; i++) {
     process.exit(2);
   } else opts.urls.push(a);
 }
+{
+  const wrong = optionError(args, { values: ['out', 'viewports', 'scroll-shots', 'plan-tiles', 'wait', 'focus-steps', 'chromium'], flags: ['full-page', 'no-reduced', 'reduced', 'json'] });
+  if (wrong) { console.error('audit_page: ' + wrong); process.exit(2); }
+  for (const [k, v] of Object.entries({ '--scroll-shots': opts.scrollShots, '--plan-tiles': opts.planTiles, '--wait': opts.wait, '--focus-steps': opts.focusSteps })) if (!(v >= 0)) { console.error(`audit_page: ${k} takes a number`); process.exit(2); }
+}
 if (!opts.urls.length) {
   console.error('audit_page: pass at least one URL or HTML file path. See --help.');
   process.exit(2);
@@ -94,6 +103,8 @@ if (!/^\d+x\d+(,\d+x\d+)*$/i.test(opts.viewports)) {
 
 const firstHttp = opts.urls.find((u) => /^https?:\/\//i.test(u));
 const toUrl = (u) => resolveUrl(u, firstHttp);
+// A file that is not there is refused at once. It used to be "audited": the browser's own error page, and an exit code of 0.
+for (const u of opts.urls) if (!/^[a-z]+:\/\//i.test(u) && !(firstHttp && u.startsWith('/')) && !fs.existsSync(u)) { console.error(`audit_page: no such file: ${u}`); process.exit(2); }
 
 // Instrumentation injected before any page script runs.
 const INIT_SCRIPT = () => {
@@ -430,10 +441,13 @@ async function auditViewport(browser, url, vp, dir, label) {
       result.design.layering.collisionSamples = result.plan.collisions.slice(0, 4);
     } catch (e) { result.designError = String(e.message || e).split('\n')[0]; }
     // Defects a still can hide: content that stays invisible on screen, and pictures shown badly.
-    try { result.unrevealed = await revealPass(page, vp.height); } catch (e) { result.unrevealedError = String(e.message || e).split('\n')[0]; }
-    try { result.imagePresentation = await page.evaluate(IMAGE_FACTS); } catch { /* reported as not measured */ }
-    try { result.clippedText = await page.evaluate(CLIPPED_TEXT); } catch { /* reported as not measured */ }
-    try { Object.assign(result, await page.evaluate(PICTURES_AND_WEIGHT)); } catch { /* reported as not measured */ }
+    // A check that breaks on this page has found nothing out, which is not the same as finding nothing: it is named in the summary.
+    const missed = (what, e) => (result.notMeasured ||= []).push(`${what} (${String(e.message || e).split('\n')[0].slice(0, 90)})`);
+    if (result.designError) missed('design facts', result.designError);
+    try { result.unrevealed = await revealPass(page, vp.height); } catch (e) { result.unrevealedError = String(e.message || e).split('\n')[0]; missed('content never revealed', e); }
+    try { result.imagePresentation = await page.evaluate(IMAGE_FACTS); } catch (e) { missed('how the images are shown', e); }
+    try { result.clippedText = await page.evaluate(CLIPPED_TEXT); } catch (e) { missed('letters cut off', e); }
+    try { Object.assign(result, await page.evaluate(PICTURES_AND_WEIGHT)); } catch (e) { missed('pictures and weight', e); }
   }
   result.consoleErrors = log.consoleErrors; result.pageErrors = log.pageErrors;
   await ctx.close();
@@ -654,6 +668,7 @@ function summarize(r) {
     flag(v.httpErrors?.length, `HTTP errors: ${v.httpErrors.slice(0, 3).join(' | ')}`);
     flag(v.horizontalOverflowPx > 1, `horizontal overflow ${v.horizontalOverflowPx}px${v.layoutViewportWidth > parseInt(v.viewport) ? ' (mobile browser zoomed out to ' + v.layoutViewportWidth + 'px)' : ''}: ${(v.overflowOffenders || []).slice(0, 3).join('; ')}`);
     flag(v.nestedScroller, `the document does not scroll: ${v.nestedScroller?.el} scrolls ${v.nestedScroller?.scrollHeight}px inside it, so the flatplan, scroll shots and reveal check saw one screen. Judge the rest by hand, and say so`);
+    flag(v.notMeasured?.length, `not measured on this page, so check by hand: ${(v.notMeasured || []).join('; ')}`);
     flag(v.h1Count !== 1, `h1 count = ${v.h1Count}`);
     flag(v.unnamedControls?.length, `controls without accessible name: ${v.unnamedControls.slice(0, 5).join(', ')}`);
     flag(v.images?.missingAlt?.length, `images missing alt: ${v.images.missingAlt.length}`);
@@ -762,3 +777,4 @@ for (const raw of opts.urls) {
 }
 await browser.close();
 if (opts.json) console.log(JSON.stringify(reports, null, 2));
+if (reports.some((r) => r.unreachable)) process.exitCode = 1;   // nothing was seen of that page, so nothing about it has passed

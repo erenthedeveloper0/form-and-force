@@ -44,6 +44,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { historyFile as resolveHistory, loadHistory as readHistory, projectId, saveHistory as writeHistory, today } from './history.mjs';
+import { optionError } from './input.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DECK = JSON.parse(fs.readFileSync(path.join(HERE, 'deck.json'), 'utf8'));
@@ -341,6 +342,7 @@ function printDeck(section) {
 }
 
 const asJson = flag('json');
+{ const wrong = optionError(argv, { values: ['register', 'frames', 'has', 'without', 'seed', 'frame', 'part', 'reason', 'device', 'direction', 'type', 'palette', 'motion', 'archetype', 'lens', 'narrative', 'history'], flags: ['no-record', 'no-history', 'json'] }); if (wrong) die(wrong); }
 if (cmd === 'hand' || cmd === 'swap') {
   const result = cmd === 'hand' ? dealHand() : swap();
   if (asJson) {

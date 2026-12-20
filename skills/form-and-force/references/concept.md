@@ -104,7 +104,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/concept_check.mjs" critic-brief
 
 It writes `.ff/critic-brief.md`, which is all one fresh context reads: the brief, the subject and the treatments. Never the seeds, the kills or which one you like. Before it reads the treatments it writes down the six ideas it would pitch itself (`expected`); one that it expected cannot score above 2 for surprise. The critic marks each from 1 to 5 on specificity, surprise, coherence, feasibility, restraint and access, with a reason for every mark, into `.ff/critic.json`. The script weighs the marks to 100, ranks, and holds each to a bar of 70 and its minimums.
 
-`judge.who` is `fresh-context`, `user`, or `self-cold` when nothing else is possible: then the ranking is weak evidence, the report says so, and the board decides. XL work does not accept `self-cold`.
+`judge.who` is `fresh-context`, `user`, or `self-cold` when nothing else is possible: then the ranking is weak evidence, the report says so, and the board decides. XL work does not accept `self-cold`. Whoever was the critic cannot be the juror of the built page ([jury.md](jury.md) §3): it has read the idea. With one fresh context to spend at scope L, keep it for the jury.
 
 If none passes, write new seeds once (`"round": 2`) and escalate three new treatments. If the second round does not pass either, go on with the best and say so in the report.
 

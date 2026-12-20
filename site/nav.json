@@ -78,6 +78,7 @@
         { "source": "CONTRIBUTING.md", "url": "docs/development/contributing.html", "title": "Contributing" },
         { "source": "ARCHITECTURE.md", "url": "docs/development/architecture.html", "title": "Architecture" },
         { "source": "docs/development/progress.md", "url": "docs/development/progress.html" },
+        { "source": "docs/development/known-issues.md", "url": "docs/development/known-issues.html" },
         { "source": "docs/development/testing.md", "url": "docs/development/testing.html" },
         { "source": "docs/development/extending.md", "url": "docs/development/extending.html" },
         { "source": "docs/development/brand-and-site.md", "url": "docs/development/brand-and-site.html" },

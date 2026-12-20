@@ -44,6 +44,7 @@ import { HERO_KINDS, SECTION_KINDS } from './design_facts.mjs';
 import { BUDGET, FACT_KINDS, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, keepFirst, partsOf, promptOf } from './concept.mjs';
 import { filterPool, fingerprint, loadIndex, query, recordRetrieval, registerFor, rememberChoice, scoreEntry, siteFor, withFrame } from './force.mjs';
 import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, today } from './history.mjs';
+import { SHAPES, optionError, shapeError } from './input.mjs';
 import { ACTIONS, derive, toCss } from './motion_tokens.mjs';
 import { css as paletteCss, hexToOklch, makePalette, STRATEGIES } from './palette.mjs';
 import { PROPOSAL_TEMPLATE, REGISTERS, STEPS, TRIES, TYPE, buildRequest, checkFingerprint, checkImagery, checkMotion, checkDealtStrategy, checkPalette, checkType, readBrand, recentChoices, rng } from './propose.mjs';
@@ -349,7 +350,7 @@ body { margin: 0; }
 <body>
 <!--
   Sketch ${f.label} · ${site} · ${register}
-${ideaLines(f).map((l) => `  ${comment(l)}`).join('\n')}
+${ideaLines(f).map((l) => `  ${comment(l)}`.trimEnd()).join('\n')}
 
   Write this page from nothing: three key frames, each a full screen, at real size, with the brand's words.
     <section data-keyframe="opening">    the last frame of the opening sequence
@@ -371,6 +372,8 @@ const readJson = (f, must = true) => {
   let d;
   try { d = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { if (!must && e.code === 'ENOENT') return null; die(`cannot read ${rel(f)} (${e.code || e.message})`); }
   if (!d || typeof d !== 'object' || Array.isArray(d)) die(`${rel(f)} is not a JSON object`);
+  const bent = shapeError(d, SHAPES[path.basename(f, '.json')] || []);
+  if (bent) die(`${rel(f)}: ${bent}`);
   return d;
 };
 // Any build started here is held by the gate, whatever the keywords made of the brief: starting it was the decision.
@@ -382,6 +385,7 @@ function arm(scope, kind) {
 function startJob() {
   const brief = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--') && !SWITCHES.includes(argv[i - 1]))).join(' ').trim();
   if (!brief) die('give the brief in quotes: node start.mjs "Make me a portfolio website."');
+  if (!/\p{L}{2}/u.test(brief)) die(`there are no words in the brief ("${brief.slice(0, 40)}"): say what to make, and for whom`);
   if ((fs.existsSync(PLAN) || fs.existsSync(REQUEST)) && !flag('force')) {
     const old = readJson(fs.existsSync(PLAN) ? PLAN : REQUEST);
     die(old.frames ? `a plan already exists (${rel(PLAN)}, ${old.site}, ${old.frames.length} frames${old.chosen ? `, frame ${old.chosen.label} chosen` : ''}). Use \`node start.mjs show\`, or --force to start again.`
@@ -783,7 +787,8 @@ function sites() {
 }
 
 function main() {
-  const cmd = argv[0];
+  const cmd = argv[0], wrong = optionError(argv, { values: ['brand', 'css', 'fonts', 'frames', 'has', 'history', 'register', 'scope', 'seed', 'site'], flags: ['deal', 'force', 'json', 'no-gate', 'no-history'] });
+  if (wrong) die(wrong);
   if (!cmd || ['-h', '--help', 'help'].includes(cmd)) {
     const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);
     console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));

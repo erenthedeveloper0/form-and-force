@@ -332,6 +332,8 @@ class Signature(Temp):
                 direction = self.dump("direction.json", {"chosen": "A", "frames": [{**frame, **({"built": built} if built else {})}]})
                 _, result = self.gate(report_from("directed"), "--direction", direction, "--mode", "saas-marketing", "--register", "expressive")
                 self.assertEqual(self.status(result, "direction"), status)
+                if status == "PASS":   # a juror reads this report, and the builder's reason would argue for the page
+                    self.assertNotIn("the name itself", json.dumps(result))
 
     def test_the_twin_with_a_picture_is_no_longer_invisible(self):
         _, result = self.gate(report_from("split-saas"), "--mode", "saas-marketing", "--register", "composed")

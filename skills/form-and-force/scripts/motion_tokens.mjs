@@ -150,6 +150,8 @@ export function toCss(t, label, prefix = '') {
 }
 
 function main() {
+  const wrong = optionError(argv, { values: ['action', 'flow', 'weight', 'time', 'space', 'prefix'], flags: ['json'] });
+  if (wrong) { console.error('motion_tokens: ' + wrong); return 2; }
   if (argv[0] === 'list') {
     for (const [name, a] of Object.entries(ACTIONS)) console.log(`${name.padEnd(6)} ${a.weight < 0.5 ? 'light ' : 'strong'} · ${a.time < 0.5 ? 'sudden   ' : 'sustained'} · ${a.space < 0.5 ? 'direct  ' : 'indirect'}  ${a.feel}`);
     console.log('\nAdd --flow bound (contained, exact, no overshoot) or --flow free (released, with follow-through).');
@@ -194,4 +196,5 @@ function main() {
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
+import { optionError } from './input.mjs';
 if (process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })()) process.exit(main());

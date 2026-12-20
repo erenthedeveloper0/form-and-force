@@ -46,6 +46,7 @@ import { fileURLToPath } from 'node:url';
 import { launch, parseViewports, sleep, slug, stamp, openTarget, toUrl } from './browser.mjs';
 import { ASSERT, LIFECYCLE, LIFECYCLE_READ, SETTLED, UNREVEALED, revealPass, waitSettled } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
+import { optionError } from './input.mjs';
 
 const argv = process.argv.slice(2);
 const die = (msg) => { console.error('interaction_check: ' + msg); process.exit(2); };
@@ -84,7 +85,7 @@ if (argv.includes('--help') || argv.includes('-h') || !argv.length) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(argv.length ? 0 : 2);
 }
-for (const a of argv) if (a.startsWith('--') && !VALUED.includes(a) && !['--no-reduced', '--no-probes', '--json'].includes(a)) die(`unknown option ${a}. See --help.`);
+{ const wrong = optionError(argv, { values: VALUED.map((v) => v.slice(2)), flags: ['no-reduced', 'no-probes', 'json'] }); if (wrong) die(wrong); }
 const target = argv.find((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1]));
 if (!target) die('pass a URL or an HTML file. See --help.');
 if (!/^[a-z]+:\/\//i.test(target) && !fs.existsSync(target)) die(`no such file: ${target}`);
@@ -115,7 +116,7 @@ function parseCheck(text, where) {
   return null;
 }
 let plan = { interactions: [] };
-const planFile = opt('plan');
+const planFile = opt('plan') || (fs.existsSync('.ff/interactions.json') ? '.ff/interactions.json' : null);   // a build's own inventory is played by default: without it, only the probes run
 if (planFile) {
   try { plan = JSON.parse(fs.readFileSync(planFile, 'utf8')); } catch (e) { die(`cannot read ${planFile} (${e.code || e.message}). Start from: interaction_check.mjs template > ${planFile}`); }
   if (!plan || typeof plan !== 'object' || Array.isArray(plan) || !Array.isArray(plan.interactions)) die(`${planFile} is not an inventory: it needs an "interactions" list. Start from: interaction_check.mjs template`);

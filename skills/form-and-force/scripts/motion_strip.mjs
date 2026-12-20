@@ -45,6 +45,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, slug, stamp, openTarget } from './browser.mjs';
 import { outDir } from './evidence.mjs';
+import { optionError } from './input.mjs';
 
 const args = process.argv.slice(2);
 const opts = { target: null, trigger: null, before: null, span: null, frames: 10, rate: 0.1, interrupt: null, exit: null, clip: null, viewport: '1440x900', reduced: false, wait: 1200, out: null, json: false };
@@ -72,6 +73,7 @@ for (let i = 0; i < args.length; i++) {
   else opts.target = a;
 }
 const fail = (m) => { console.error('motion_strip: ' + m); process.exit(2); };
+{ const wrong = optionError(args, { values: ['trigger', 'before', 'span', 'frames', 'rate', 'interrupt', 'exit', 'clip', 'viewport', 'wait', 'out'], flags: ['reduced', 'json'] }); if (wrong) fail(wrong); }
 if (!opts.target) fail('pass a URL or an HTML file. See --help.');
 if (!/^[a-z]+:\/\//i.test(opts.target) && !fs.existsSync(opts.target)) fail(`no such file: ${opts.target}`);
 const parseTrigger = (text) => {
@@ -216,8 +218,10 @@ async function capture(browser, reduced) {
     }
   };
 
+  // A missing page has a picture too, and nothing in it moves.
+  const visit = async (p, how) => { const r = await p.goto(opened.url, how); if (r && r.status() >= 400) throw new Error(`${url} answered ${r.status()}: there is no page there to film`); };
   if (trigger.kind === 'scroll') {
-    await page.goto(opened.url, { waitUntil: 'load', timeout: 45000 });
+    await visit(page, { waitUntil: 'load', timeout: 45000 });
     await sleep(opts.wait);
     const m = /^(\d+)-(\d+)$/.exec(trigger.arg);
     const from = Number(m[1]), to = Number(m[2]);
@@ -234,14 +238,14 @@ async function capture(browser, reduced) {
     let clip = null, t0;
     if (trigger.kind === 'load') {
       await cdp.send('Animation.setPlaybackRate', { playbackRate: opts.rate }).catch(() => {});
-      await page.goto(opened.url, { waitUntil: 'commit', timeout: 45000 });
+      await visit(page, { waitUntil: 'commit', timeout: 45000 });
       if (opts.clip && opts.clip !== 'viewport') {                  // framed where the element first appears
         await page.waitForSelector(opts.clip, { state: 'attached', timeout: 8000 }).catch(() => {});
         clip = await clipFor(page);
       }
       t0 = Date.now();
     } else {
-      await page.goto(opened.url, { waitUntil: 'load', timeout: 45000 });
+      await visit(page, { waitUntil: 'load', timeout: 45000 });
       await sleep(opts.wait);
       if (before) { await act(page, before); await sleep(700); }
       clip = await clipFor(page);

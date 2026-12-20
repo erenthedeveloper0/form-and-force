@@ -27,6 +27,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { outDir, record } from './evidence.mjs';
+import { optionError } from './input.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const KIT = path.join(HERE, '..', 'assets', 'kit');
@@ -255,6 +256,8 @@ async function check() {
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
 const isMain = !!process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 if (isMain) {
+  const wrong = optionError(argv, { values: ['kind', 'site', 'register', 'to', 'plan', 'widths', 'out', 'root'], flags: ['json', 'no-plan'] });
+  if (wrong) die(wrong);
   if (cmd === 'list') list();
   else if (cmd === 'show') show();
   else if (cmd === 'add') add();

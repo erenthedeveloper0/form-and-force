@@ -338,6 +338,20 @@ console.log(JSON.stringify(JSON.parse(s).map((b) => siteFor(b).site)));""" % jso
             with self.subTest(brief=brief):
                 self.assertEqual(got, site) if site else self.assertNotEqual(got, "service")
 
+    def test_a_bar_on_a_screen_is_not_a_bar_with_stools(self):
+        briefs = {"A site for a cocktail bar": True, "Website for our wine bar and kitchen": True, "The Salt Bar, Leith": True, "A bar in Porto": True,
+                  "A search bar component": False, "A progress bar for our checkout": False, "An app page with a bar chart": False,
+                  "A sticky navigation bar for a developer tool": False, "A page that explains bar-code scanning": False}
+        code = """
+import { siteFor } from %s;
+let s = ''; for await (const c of process.stdin) s += c;
+console.log(JSON.stringify(JSON.parse(s).map((b) => siteFor(b).site)));""" % json.dumps((SCRIPTS / "force.mjs").as_uri())
+        out = run([NODE, "--input-type=module", "-e", code], input=json.dumps(list(briefs)))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        for (brief, place), got in zip(briefs.items(), json.loads(out.stdout), strict=True):
+            with self.subTest(brief=brief):
+                self.assertEqual(got == "place", place, got)
+
     def test_a_small_service_that_asks_for_nothing_fancy_is_quiet(self):
         briefs = {
             "Harbour Road Physiotherapy is two treatment rooms above the chemist. People come to our site to book an appointment, check what it costs, and find us. Please keep it simple and clear, nothing fancy.": ("service", "quiet"),

@@ -88,6 +88,11 @@ export const latest = (d, tool, pred = () => true) => [...d.runs].reverse().find
 // when one was started here, so the juror and the gate find them with the project;
 // otherwise the system's temporary folder, as before.
 export function outDir(kind, name, dir = process.cwd()) {
-  const ff = path.join(dir, '.ff');
-  return fs.existsSync(ff) ? path.join(ff, 'evidence', kind, name) : path.join(os.tmpdir(), `ff-${kind}`, name);
+  const ff = path.join(dir, '.ff'), base = fs.existsSync(ff) ? path.join(ff, 'evidence', kind, name) : path.join(os.tmpdir(), `ff-${kind}`, name);
+  fs.mkdirSync(path.dirname(base), { recursive: true });
+  // Made here, and only once: names go by the second, and two runs started together used to write over each other.
+  for (let n = 1; ; n++) {
+    const folder = n === 1 ? base : `${base}-${n}`;
+    try { fs.mkdirSync(folder); return folder; } catch (e) { if (e.code !== 'EEXIST') throw e; }
+  }
 }

@@ -70,7 +70,7 @@ For an existing site, the same pack captured before the work is the baseline.
 
 The agent that built the page will find it convincing. Reduce that as far as the environment allows, and record in `juror.context` which of these it was.
 
-- **`fresh`: a fresh context** (a subagent, a second session). Give it only the evidence pack and the jury brief ([assets/jury-brief.md](../assets/jury-brief.md)). Do not give it the rationale until its cold read is written. Required for XL work, and for L work when the direction is new.
+- **`fresh`: a fresh context** (a subagent, a second session). Give it only the evidence pack and the jury brief ([assets/jury-brief.md](../assets/jury-brief.md)). Do not give it the rationale until its cold read is written. Required for XL work, and for L work when the direction is new. **Never the critic of the concepts** ([concept.md](concept.md) §6): it has read the idea, so it cannot read the page cold. With one subagent to spend, keep it for the jury and mark the concepts `self-cold`.
 - **`user`: the user** is the best juror. Show `first.jpg` and `flatplan.jpg`, ask what they see first, and write their answers into the record.
 - **`cold-self`: a cold review by the builder**, when neither is available. It is a procedure, not a promise:
   1. Close the brief, the direction file and the code. Open only the evidence pack.
@@ -254,7 +254,8 @@ What the instrument cannot see matters more than what it can:
 
 - **It was blind to the twin when the twin had a picture in it.** A stock template with a photograph in its hero raised no question at all. The signature and `stock-sequence` now see the structure (a split hero over logos, cards, a quote, pricing and questions measures as the split-hero landing page), but a stock photograph still measures as an image: whether a picture belongs to this subject is the cold read's to say.
 - Type set in images, canvases or SVG is invisible to the type facts. Block detection can miss unusual page structures. Pixel facts and collisions see only the screens that were sampled.
-- **Words over an inline SVG drawing are not measured.** `text-over-picture` looks behind text only for `img`, `picture`, `video`, `canvas` and CSS background images, so a drawn line can cover a word without a question being raised. Look for it by eye at every width. Including inline SVG is planned, not implemented.
+- **A thin line through a word is not caught.** `text-over-picture` measures words that stand on or under a picture, an inline SVG drawing included, and asks about a line of text when a third or more of what lies behind it is too close to its colour. A stroke thinner than that can cross a word without a question. Look for it by eye at every width.
+- **Words covered by another block are not caught.** A painted box that overlaps the end of a phone number hides it, and no measurement says so. Look at the tablet widths in particular.
 - Two numbers are reported and no longer asked about, because they flagged strong work and missed weak work: the count of type sizes, and the similarity between screens.
 - When a fact contradicts what the image plainly shows, trust the image and say so.
 

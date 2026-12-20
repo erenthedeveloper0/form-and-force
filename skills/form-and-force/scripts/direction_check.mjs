@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { HERO_KINDS, LEAD_MEDIA, SECTION_KINDS, compareSignatures } from './design_facts.mjs';
 import { historyFile, loadHistory, otherSignatures, projectId } from './history.mjs';
 import { record } from './evidence.mjs';
+import { SHAPES, optionError, shapeError } from './input.mjs';
 import { FACT_KINDS as KINDS } from './concept.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -97,13 +98,13 @@ if (argv.includes('--help') || argv.includes('-h')) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(0);
 }
-const known = new Set(['--json', '--scope', '--history', '--no-history']);
-for (const a of argv) if (a.startsWith('--') && !known.has(a)) die(`unknown option ${a}. See --help.`);
+{ const wrong = optionError(argv, { values: ['scope', 'history'], flags: ['json', 'no-history'] }); if (wrong) die(wrong); }
 const file = argv.find((a, i) => !a.startsWith('--') && !['--scope', '--history'].includes(argv[i - 1])) || '.ff/direction.json';
 let doc;
 try { doc = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { die(`cannot read ${file} (${e.code || e.message}). Start from: direction_check.mjs template > ${file}`); }
 if (!doc || typeof doc !== 'object' || Array.isArray(doc)) die(`${file} is not a direction file (a JSON object). Start from: direction_check.mjs template > ${file}`);
 
+{ const bent = shapeError(doc, SHAPES.direction); if (bent) die(`${file}: ${bent}`); }
 const scope = (opt('scope') || doc.scope || 'L').toUpperCase();
 if (!SCOPES[scope]) die('--scope takes S, M, L or XL');
 const need = SCOPES[scope];

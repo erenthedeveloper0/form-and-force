@@ -448,6 +448,7 @@ const [scripts, dir] = process.argv.slice(1), load = (f) => JSON.parse(require('
             marks |= set(re.findall(r'data-ff-composition="([\w-]+)"', p.read_text(encoding="utf-8")))
         for f in plan["frames"]:
             html = (self.ff / "sketches" / f"frame-{f['label']}.html").read_text(encoding="utf-8")
+            self.assertNotRegex(html, r"(?m)[ \t]+$", "a sketch is committed with the project, so it starts without trailing spaces")
             body = re.sub(r"<!--[\s\S]*?-->|<script\b[\s\S]*?</script>", "", html.split("<body>", 1)[1]).replace("</body>", "").replace("</html>", "").strip()
             self.assertEqual(body, "", "a sketch shell holds no markup: the page is written from nothing")
             self.assertNotIn("data-ff-layout", html)

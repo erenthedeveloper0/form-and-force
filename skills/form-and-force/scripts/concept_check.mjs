@@ -25,6 +25,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONCEPT, MOVES, TEMPLATE, checkCritic, checkSeeds, checkSubject, checkTreatments, criticBrief, keepFirst } from './concept.mjs';
 import { record } from './evidence.mjs';
+import { SHAPES, optionError, shapeError } from './input.mjs';
 
 const argv = process.argv.slice(2);
 const flag = (n) => argv.includes('--' + n);
@@ -34,6 +35,8 @@ const readJson = (f, must = true) => {
   let d;
   try { d = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { if (!must && e.code === 'ENOENT') return null; die(`cannot read ${f} (${e.code || e.message})`); }
   if (!d || typeof d !== 'object' || Array.isArray(d)) die(`${f} is not a JSON object`);
+  const bent = shapeError(d, SHAPES[path.basename(f, '.json')] || []);
+  if (bent) die(`${f}: ${bent}`);
   return d;
 };
 
@@ -42,7 +45,7 @@ if (flag('help') || argv.includes('-h')) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(0);
 }
-for (const a of argv) if (a.startsWith('--') && !['--stage', '--scope', '--json'].includes(a)) die(`unknown option ${a}. See --help.`);
+{ const wrong = optionError(argv, { values: ['stage', 'scope'], flags: ['json'] }); if (wrong) die(wrong); }
 const cmd = ['moves', 'template', 'critic-brief'].includes(argv[0]) ? argv[0] : null;
 
 if (cmd === 'template') { console.log(JSON.stringify(TEMPLATE, null, 2)); process.exit(0); }
