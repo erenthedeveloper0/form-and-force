@@ -509,6 +509,19 @@ class Rendered(Temp):
     def test_the_scenes_play_and_clean_up(self):
         self.play("gallery-scenes.html")
 
+    def test_a_seam_that_is_closed_is_not_a_surface_that_failed(self):
+        """A seam opens as its picture leaves the screen. On a page that does not scroll it stays closed, and draws nothing.
+        Longer pages failed now and then for the same reason, when the check happened to find a seam closed."""
+        kit = SKILL / "assets" / "kit"
+        page = Path(self.dir, "seam.html")
+        shutil.copytree(kit, Path(self.dir, "kit"))
+        page.write_text(f'''<!doctype html><html lang="en"><head><title>x</title><link rel="stylesheet" href="kit/ff-kit.css"><script type="module" src="kit/ff-kit.js"></script>
+<style>body{{margin:0}}main{{height:100vh;overflow:clip}}header{{height:100vh}}img{{width:100%;height:100%;object-fit:cover;display:block}}</style></head>
+<body><main><h1 style="position:absolute">Words</h1><header data-ff="material-seam" data-ff-opts=\'{{"as":"thread"}}\'><img src="kit/placeholders/material.svg" alt="A placeholder" width="1400" height="1050"></header></main></body></html>''', encoding="utf-8")
+        out = run([NODE, str(SCRIPTS / "kit.mjs"), "check", str(page), "--no-plan", "--widths", "1440"], cwd=self.dir, env=self.env_pw())
+        self.assertIn("material-seam yes", out.stdout, out.stdout[-600:] + out.stderr[-600:])
+        self.assertEqual(out.returncode, 0, out.stdout[-600:])
+
     def test_the_surfaces_play_and_clean_up(self):
         self.play("gallery-surfaces.html")
 

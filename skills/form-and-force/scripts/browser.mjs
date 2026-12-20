@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { optionError } from './input.mjs';
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -265,7 +266,8 @@ async function setup() {
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
 const isMain = !!process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 if (isMain) {
-  const cmd = process.argv[2];
+  const cmd = process.argv[2], wrong = optionError(process.argv.slice(2));
+  if (wrong) { console.error('browser: ' + wrong); process.exit(2); }
   if (cmd === 'setup') await setup();
   else if (cmd === 'doctor') await doctor();
   else {

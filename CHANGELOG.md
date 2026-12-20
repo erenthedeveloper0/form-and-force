@@ -2,9 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.5.1] - Unreleased
-
-On the branch `release/0.5.1`. What is left before the release is in [the hand-over page](docs/development/progress.md#next-steps).
+## [0.5.1] - 2026-12-19
 
 The concept engine. 0.5.0 made choices concrete by dealing them from fixed tables, and its sites were polished and alike: one brief over 40 seeds gave 4 type pairs, 3 palettes and the same signature part in 120 of 120 frames, on layouts pasted from the kit. Now the model invents an idea from the brand's own facts, scripts refuse the ones that would fit anybody, and the kit carries out the one that is chosen.
 
@@ -45,6 +43,9 @@ The concept engine. 0.5.0 made choices concrete by dealing them from fixed table
 - **Words under a drawing**: `text-over-picture` reads inline SVG drawings, behind the words or over them. A form field is no longer reported as an empty box.
 - **Bad input** ends in one sentence. Every tool refuses an option it does not know and an option without its value, and an answer file of the wrong shape is named where it is wrong. Several used to end in a stack trace or carry on as if the option had been obeyed. A brief without a word in it is refused.
 - **The interaction check** plays `.ff/interactions.json` when there is one. Without `--plan` it used to pass with 0 of 0.
+- **A job opened with 0.5.0** can still choose its frame; [upgrading](docs/troubleshooting.md#upgrading-from-050) says what else changes.
+- **The kit check** looks at a `material-seam` while it is open. A closed seam draws nothing, so the check failed a page now and then although the part was fine.
+- **The motion strip** lists every animation that starts, also one that begins and ends between two pictures. Those used to be missing from the list.
 - **Two runs in the same second** no longer write into one evidence folder.
 - **The uniqueness report** leaves out the builder's reason for a change of direction, because the juror reads that report.
 - **A search bar or a bar chart** no longer makes a brief a restaurant site.

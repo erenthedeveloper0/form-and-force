@@ -238,9 +238,9 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.5.0, pre-1.0.** The method, the references, the kit and the tools are complete and covered by
-tests. What is missing is evidence that the method improves outcomes: the sessions measured for 0.5
-were run on 0.4.0, to find out why it failed.
+**0.5.1, pre-1.0.** The method, the references, the kit and the tools are complete and covered by
+tests. What is missing is evidence that the method improves outcomes. Two sites built with this
+version were judged by an independent juror, and neither passed its first round.
 
 ### Working today
 
@@ -261,7 +261,7 @@ were run on 0.4.0, to find out why it failed.
 | Surface | Status |
 | --- | --- |
 | Claude Code plugin, from GitHub | Install verified with Claude Code 2.1.322 at 0.2.1 (2026-11-12) |
-| Claude Code plugin, from a local clone | `claude plugin validate --strict .` passes, and install verified at 0.5.0 with Claude Code 2.1.325 (2026-12-18) |
+| Claude Code plugin, from a local clone | `claude plugin validate --strict .` passes, and install verified at 0.5.1 with Claude Code 2.1.325 (2026-12-19) |
 | Personal or project skill | Structure validated |
 | claude.ai upload or Skills API | The ZIP builds, verifies and reproduces; upload not tested |
 
@@ -269,9 +269,11 @@ Details, runtimes and known limits are in [Compatibility](docs/reference/compati
 
 ### Limitations
 
-- **No measured efficacy yet.** The model evaluations have not been run on any release. One portfolio
-  page was taken through every 0.5 tool during development, to test the tools; no independent jury
-  has judged it and no comparison was made. The sessions in the
+- **No measured efficacy yet.** The model evaluations have not been run on any release. Two sites
+  made with 0.5.1 went through every stage and a juror who had not seen them before:
+  [VisionPilot](examples/visionpilot/README.md#the-jury) got 78.5 of 100 and
+  [a clinic](examples/harbour-road/README.md#the-jury) 77, where 86 ships. They are published as
+  they were judged, with every finding. No comparison with other methods was made. The sessions in the
   [execution study](research/EXECUTION_STUDY.md) measured 0.4.0's failure and the hook's effect on
   activation; the rest of the case is argued, not measured.
 - **Retrieval is lexical.** F.O.R.C.E. matches words and aliases against a hand-curated catalogue with
@@ -282,6 +284,9 @@ Details, runtimes and known limits are in [Compatibility](docs/reference/compati
   certify accessibility or field performance ([instrument calibration](research/INSTRUMENT_CALIBRATION.md)).
 - **The rendered tools need a browser.** Heavy WebGL can stall headless, and a filmstrip cannot show
   how motion feels at speed or under a thumb.
+- **What the checks cannot see** is listed with file and line in the
+  [known issues](docs/development/known-issues.md), and every [hard limit](docs/development/limits.md)
+  with its reason. Six of them can be changed for one job.
 - **A local history.** The skill keeps card ids, typeface names and the idea of each project in one line in
   `~/.form-and-force/history.json`, keyed by a hash of the path. Nothing is sent anywhere;
   `--no-history` turns it off.
@@ -319,6 +324,7 @@ release checklist.
 | `test_rendered_tools.py` | The audit, the sketch board and the motion strip in a real browser (when Playwright is available) |
 | `test_concept.py`, `test_variety.py` | The concept stage against a recorded proposal, the clone check on every kit layout, and ten recorded runs of one brief compared with 0.5.0 |
 | `test_kit_runtime.py` | The kit's loader, clean-up, pause and libraries, without and with a browser |
+| `test_inputs.py`, `test_limits.py` | Bad input is refused in one sentence by every tool; the budgets one job can change reach every check |
 | `test_execution_engine.py` | Activation on positive and negative prompts, `start`, the type and palette libraries, the kit, the evidence log, the gate that never traps a session, and the execution-default detectors |
 | `test_force.py` | F.O.R.C.E.: fingerprint, filtering, ranking, limits, triangulation, caches, packets, validation against invented metadata, feedback that changes nothing, the reviewed benchmark, the copy rules, and the layouts and new parts in a browser |
 

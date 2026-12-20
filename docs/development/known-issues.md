@@ -15,7 +15,7 @@ What the bug pass for 0.5.1 found and left alone, with the place in the code. Li
 
 | Where | What happens | What to do |
 |---|---|---|
-| [`kit.mjs:141`](../../skills/form-and-force/scripts/kit.mjs#L141) | `kit.mjs check` can call a WebGL surface blank when the computer is very busy. Seen in two full test runs with eight browsers open, and never when the same test ran alone. A motion strip can miss a stagger for the same reason | Run the check again by itself before changing the part |
+| [`motion_strip.mjs`](../../skills/form-and-force/scripts/motion_strip.mjs) | A strip of a page load starts when the server answers, not when the page is first drawn. With eight strips filmed at once, one in eight missed an entrance, most likely because the page was drawn after the strip had ended | Film one moment at a time, or give it a longer `--span` |
 | [`audit_page.mjs:472`](../../skills/form-and-force/scripts/audit_page.mjs#L472), [`audit_page.mjs:479`](../../skills/form-and-force/scripts/audit_page.mjs#L479), [`audit_page.mjs:492`](../../skills/form-and-force/scripts/audit_page.mjs#L492) | If one of these three readings breaks on a page, it counts as "nothing found". The readings beside them now say "not measured on this page" | They run once for every screen, so the message has to be gathered per width first |
 | [`force.mjs:138`](../../skills/form-and-force/scripts/force.mjs#L138) | The site type is read from English keywords. A brief in another language, or a word with two meanings that no rule covers yet, gets the wrong playbook | The plan calls it a second opinion, and `proposal.json` can overrule it with a reason |
 

@@ -274,6 +274,12 @@ class MotionStrip(Rendered):
         self.assertEqual(crafted[1]["animations"], [], "nothing travels under reduced motion")
         self.assertNotIn("reduced-still-moves", self.ids(crafted[1]))
 
+    def test_a_movement_between_two_pictures_is_still_listed(self):
+        page = Path(self.tmp, "brief.html")
+        page.write_text('<!doctype html><html lang="en"><title>x</title><style>@keyframes hop{from{transform:translateY(40px)}}h1{animation:hop 80ms 600ms ease-out}</style><h1>Words</h1>', encoding="utf-8")
+        out = tool("motion_strip.mjs", page, "--trigger", "load", "--frames", "2", "--span", "2000", "--rate", "0.5", "--out", Path(self.tmp, "brief"), "--json")
+        self.assertEqual([a["name"] for a in self.json(out)["runs"][0]["animations"]], ["hop"])
+
     def test_engineered_interaction_raises_nothing_and_exits_faster(self):
         run_report = self.strip("motion-crafted.html", "--trigger", "click:#open", "--exit", "key:Escape", "--span", "400")["runs"][0]
         self.assertFalse(self.ids(run_report) & self.FAULTS, self.ids(run_report))

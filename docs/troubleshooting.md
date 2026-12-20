@@ -63,6 +63,20 @@ That is the history at work: the dealer steers away from the last two hands and 
 **A swap is refused.**
 A swap needs a reason of at least twelve characters that says why the card cannot apply to this project, and each frame may be swapped once.
 
+## Upgrading from 0.5.0
+
+**`start.mjs` asks questions where it used to print three frames.**
+For a page or a site the idea now comes first: the request lists the questions, and `.ff/` holds the files to answer them in ([concept.md](../skills/form-and-force/references/concept.md)). `start.mjs "<brief>" --deal` still deals frames at once, and a section or a component always gets them that way.
+
+**A job that 0.5.0 opened is stopped by the `clone` check.**
+Its frame can still be chosen. Its sketches began as a copy of a kit layout, though, and a page that stands like one is refused since 0.5.1. Draw the opening from the idea, or start again with `--force`.
+
+**`jury_score` refuses the record of a finished round.**
+The concept has a mark of its own now. Mark the page again from the same evidence, starting from `jury_score.mjs template`.
+
+**A script of yours fails on a tool it used to run.**
+An option the tool does not know is an error (exit 2) instead of being ignored, and `audit_page.mjs` exits 1 when a page cannot be opened.
+
 ## Upgrading from 0.4.0
 
 **The session keeps going after Claude says it is done.**

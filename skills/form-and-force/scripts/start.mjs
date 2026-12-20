@@ -729,6 +729,7 @@ async function choose() {
   const key = String(argv[1] || '').toUpperCase();
   const f = plan.frames.find((x) => x.label === key) || plan.frames[Number(key) - 1];
   if (!f) die(`no frame "${argv[1]}": choose one of ${plan.frames.map((x) => x.label).join(', ')}`);
+  f.type.files ||= []; f.motion.character ||= f.motion.action;   // a plan written by 0.5.0 has neither
   const t = f.treatment || null, signatureParts = t ? [...new Set(t.execution.filter((x) => [].concat(x.beats).includes('SIG')).flatMap((x) => x.parts || []))] : kitIds(f).slice(0, 1);
   plan.chosen = { label: f.label, at: new Date().toISOString(), ...(t ? { treatment: t.id, idea: t.idea } : {}), moments: f.kit.moments.map((k) => k.id), surfaces: f.kit.surfaces.map((k) => k.id), kit: kitIds(f), type: f.type, palette: f.palette.tokens, motion: f.motion.action, character: f.motion.character,
     pictures: f.imagery.owed || null, refs: f.refs ? f.refs.selected.map((x) => x.id) : [] };

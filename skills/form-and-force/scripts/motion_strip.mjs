@@ -129,7 +129,7 @@ const CLOCK = (initialRate) => {
   window.__ffShift = (reset) => { if (po) take(po.takeRecords()); const out = { count: shift.n, score: Number(shift.v.toFixed(4)) }; if (reset) { shift.n = 0; shift.v = 0; } return out; };
 };
 
-const INVENTORY = () => {
+const INVENTORY = (only) => {
   const describe = (el) => {
     let s = el.tagName.toLowerCase();
     if (el.id) s += '#' + el.id;
@@ -138,7 +138,7 @@ const INVENTORY = () => {
     return text ? `${s} "${text}"` : s;
   };
   const skip = new Set(['offset', 'easing', 'composite', 'computedOffset']);
-  return (document.getAnimations ? document.getAnimations() : []).map((a) => {
+  return (Array.isArray(only) ? only : document.getAnimations ? document.getAnimations() : []).map((a) => {
     const e = a.effect;
     if (!e || !e.target || !e.target.getBoundingClientRect) return null;
     const t = e.getTiming();
@@ -159,6 +159,12 @@ const INVENTORY = () => {
     };
   }).filter(Boolean);
 };
+// What moved between two pictures: every animation is described once, in the frame it starts in. Asking only when a picture
+// is taken misses a movement that is shorter than the gap, and on a slow computer the gap is long.
+const COLLECT = `(() => { const describe = ${INVENTORY}, known = new WeakSet(); window.__ffMoved = [];
+  const look = () => { try { const fresh = document.getAnimations().filter((a) => typeof a.startTime === 'number' && !known.has(a)); for (const a of fresh) known.add(a); if (fresh.length && window.__ffMoved.length < 2000) window.__ffMoved.push(...describe(fresh)); } catch { /* the pictures still ask */ } requestAnimationFrame(look); };
+  requestAnimationFrame(look); })()`;
+const MOVED = () => (window.__ffMoved || []).splice(0);
 /* eslint-enable no-undef */
 
 const EASE_NAMES = { 'cubic-bezier(0.25, 0.1, 0.25, 1)': 'ease', 'cubic-bezier(0.42, 0, 1, 1)': 'ease-in', 'cubic-bezier(0, 0, 0.58, 1)': 'ease-out', 'cubic-bezier(0.42, 0, 0.58, 1)': 'ease-in-out' };
@@ -191,6 +197,7 @@ async function capture(browser, reduced) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: narrow, hasTouch: narrow, reducedMotion: reduced ? 'reduce' : 'no-preference' });
   const slowFromStart = trigger.kind === 'load';
   await ctx.addInitScript(CLOCK, slowFromStart ? opts.rate : 1);
+  await ctx.addInitScript({ content: COLLECT });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e.message || e).slice(0, 160)));
@@ -209,7 +216,7 @@ async function capture(browser, reduced) {
       catch (e) { if (attempt >= 5) throw e; await sleep(90); }
     }
     frames.push({ file, label });
-    for (const a of await page.evaluate(INVENTORY).catch(() => [])) {
+    for (const a of [...await page.evaluate(MOVED).catch(() => []), ...await page.evaluate(INVENTORY).catch(() => [])]) {
       const key = [a.target, a.kind, a.name, a.props.join(','), a.duration, a.delay].join('|');
       const instance = key + '|' + a.start;
       if (phase === 'out' && instances.has(instance)) continue;      // still held from the way in (a finished animation with fill)

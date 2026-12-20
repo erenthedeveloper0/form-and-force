@@ -37,14 +37,15 @@ class BadInput(unittest.TestCase):
     def test_an_unknown_option_is_refused_and_named(self):
         for script, args in (("start.mjs", ["a site for a bakery"]), ("deal.mjs", ["recent"]), ("kit.mjs", ["list"]), ("assets.mjs", ["credits"]),
                              ("motion_tokens.mjs", ["--action", "dab"]), ("slop_scan.mjs", ["."]), ("inspect_repo.mjs", ["."]), ("contact_sheet.mjs", ["."]),
-                             ("gate.mjs", []), ("jury_score.mjs", ["rubric"]), ("uniqueness.mjs", ["x.json"]), ("audit_page.mjs", ["x.html"])):
+                             ("gate.mjs", []), ("jury_score.mjs", ["rubric"]), ("uniqueness.mjs", ["x.json"]), ("audit_page.mjs", ["x.html"]), ("force.mjs", ["query", "a bakery"]), ("feedback.mjs", ["next"]), ("browser.mjs", ["doctor"]), ("activate.mjs", ["a site"]),
+                             ("concept_check.mjs", []), ("direction_check.mjs", []), ("route.mjs", ["--scope", "L"]), ("palette.mjs", []), ("sketch_board.mjs", ["x.html"]), ("motion_strip.mjs", ["x.html"]), ("interaction_check.mjs", ["x.html"])):
             with self.subTest(script):
                 self.refused("unknown option --bogus", script, *args, "--bogus")
         self.assertFalse((self.dir / ".ff").exists(), "nothing was started on the way")
 
     def test_an_option_without_its_value_is_refused(self):
         for script, *args in (("start.mjs", "a site for a bakery", "--scope"), ("start.mjs", "a site for a bakery", "--seed", "--json"), ("motion_tokens.mjs", "--action"),
-                              ("uniqueness.mjs", "--direction"), ("direction_check.mjs", "--scope"), ("audit_page.mjs", "x.html", "--out"), ("sketch_board.mjs", "x.html", "--wait")):
+                              ("uniqueness.mjs", "--direction"), ("direction_check.mjs", "--scope"), ("audit_page.mjs", "x.html", "--out"), ("force.mjs", "query", "a bakery", "--site"), ("feedback.mjs", "lessons", "--stage"), ("sketch_board.mjs", "x.html", "--wait")):
             with self.subTest(args):
                 self.refused("needs a value", script, *args)
 
@@ -87,6 +88,19 @@ class BadInput(unittest.TestCase):
             with self.subTest(says=says, script=script):
                 edit(**{name: change})
                 self.refused(says, script, *args)
+
+    def test_a_job_opened_with_0_5_0_can_still_choose_its_frame(self):
+        self.assertEqual(node("start.mjs", "A website for a pottery studio", "--deal", "--seed", "x", cwd=self.dir).returncode, 0)
+        plan = self.dir / ".ff" / "plan.json"
+        doc = json.loads(plan.read_text(encoding="utf-8"))
+        doc.pop("limits")
+        for f in doc["frames"]:
+            f["type"].pop("files"), f["type"].pop("why", None), f["motion"].pop("character")
+        plan.write_text(json.dumps(doc), encoding="utf-8")
+        out = node("start.mjs", "choose", "A", "--css", "site", cwd=self.dir)
+        self.assertEqual(out.returncode, 0, out.stderr[-400:])
+        self.assertNotIn("undefined", out.stdout)
+        self.assertIn("--ff-ground", (self.dir / "site" / "ff-tokens.css").read_text(encoding="utf-8"))
 
     def test_the_gate_stays_open_on_files_it_cannot_read(self):
         (self.dir / ".ff").mkdir()

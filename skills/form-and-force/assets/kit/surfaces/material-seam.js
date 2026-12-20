@@ -81,17 +81,20 @@ export default async function mount(el, o) {
   if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
   el.append(strip);
   const open = () => { const y = el.getBoundingClientRect().bottom / innerHeight; const t = Math.min(1, Math.max(0, (0.98 - y) / 0.5)); return t * t * (3 - 2 * t); };
-  let now = -1;
+  let now = -1, held = null;   // held: the opening the kit's check asks to see, whatever the scroll says
+  const aim = () => held ?? open();
   let surface;
   try {
     surface = createSurface(strip, {
       frag: FRAG, animate: false, textures: { uTop: img },
       uniforms: { uGround: ground, uKind: KIND[o.as] ?? 0, uOpen: 0, uSeed: o.seed ?? 7 },
-      onFrame({ set, state }) { set('uHero', [el.clientWidth, el.clientHeight]); set('uEdge', reach * state.k); set('uK', state.k); now += (open() - now) * 0.2; if (Math.abs(open() - now) < 0.002) now = open(); set('uOpen', now); },
+      onFrame({ set, state }) { set('uHero', [el.clientWidth, el.clientHeight]); set('uEdge', reach * state.k); set('uK', state.k); now += (aim() - now) * 0.2; if (Math.abs(aim() - now) < 0.002) now = aim(); set('uOpen', now); },
     });
   } catch (e) { strip.remove(); throw e; }
   now = open(); surface.render();
   const onScroll = () => { const r = el.getBoundingClientRect(); if (r.bottom > -reach && r.bottom < innerHeight * 1.2) surface.wake(0.7); };   // settles, then costs nothing
   addEventListener('scroll', onScroll, { passive: true });
-  return { surface, destroy() { removeEventListener('scroll', onScroll); surface.destroy(); strip.remove(); } };
+  // Closed, the seam draws nothing at all: the check looks at it open.
+  const probe = () => { const keep = now; held = now = 1; return () => { held = null; now = keep; surface.render(); }; };
+  return { surface, probe, destroy() { removeEventListener('scroll', onScroll); surface.destroy(); strip.remove(); } };
 }

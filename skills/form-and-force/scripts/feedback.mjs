@@ -46,6 +46,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { optionError } from './input.mjs';
 import { LESSON_LIMITS, lessonsFile, loadLessons, projectId, saveLessons, today } from './history.mjs';
 
 const STAGES = ['direction', 'hero', 'section', 'component', 'motion', 'responsive', 'final'];
@@ -73,7 +74,7 @@ if (!cmd || argv.includes('--help') || argv.includes('-h')) {
   process.exit(cmd ? 0 : 2);
 }
 const VALUED = new Set(['--stage', '--source', '--keep', '--fix', '--suggest', '--learn', '--next', '--from', '--mode', '--tags', '--limit', '--class', '--evidence', '--replaces', '--reason', '--dir', '--lessons']);
-for (const a of argv) if (a.startsWith('--') && !VALUED.has(a) && !['--json', '--confirmed', '--candidates', '--all', '--no-history'].includes(a)) die(`unknown option ${a}. See --help.`);
+{ const wrong = optionError(argv, { values: [...VALUED].map((v) => v.slice(2)), flags: ['json', 'confirmed', 'candidates', 'all', 'no-history'] }); if (wrong) die(wrong); }
 const positional = argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !VALUED.has(argv.slice(1)[i - 1]));
 
 const dir = path.resolve(opt('dir') || process.cwd());

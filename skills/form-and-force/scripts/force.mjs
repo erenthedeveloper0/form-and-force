@@ -47,7 +47,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify } from './activate.mjs';
 import { historyFile, loadHistory, projectId, saveHistory } from './history.mjs';
-import { SHAPES, shapeError } from './input.mjs';
+import { SHAPES, optionError, shapeError } from './input.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.join(HERE, '..');
@@ -796,6 +796,8 @@ function main() {
     console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     return cmd ? 0 : 2;
   }
+  const wrong = optionError(argv, { values: ['site', 'register', 'scope', 'frame', 'structure', 'narrative', 'medium', 'avoid', 'candidates', 'select', 'kind', 'category', 'file', 'verdict', 'note', 'with', 'gap', 'history'], flags: ['json', 'explain', 'source', 'no-cache', 'no-history'] });
+  if (wrong) die(wrong);
   if (cmd === 'fingerprint') {
     const brief = positional().join(' ');
     if (!brief) die('give the brief in quotes');

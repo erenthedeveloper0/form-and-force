@@ -9,9 +9,9 @@ Checked against the code on 2026-12-19.
 | | |
 |---|---|
 | Branch | `release/0.5.1`, from `main` at `31359f0` (0.5.0, pull request 13 merged), pushed after every step |
-| Milestone | 2 to 6 and 8 done; 7 and 9 partly done |
-| Pull request | None. `gh` is not installed on the maintainer's machine; the maintainer allowed opening one unmerged pull request through the GitHub API with Git's saved login |
-| Version | 0.5.1 in `plugin.json`, `SKILL.md` and `pyproject.toml`; the changelog entry is marked Unreleased |
+| Milestone | All nine closed. 7 is closed without a pass from the jury and without the ceramics site: see below |
+| Pull request | Open from `release/0.5.1` to `main`, not merged: that is the maintainer's step |
+| Version | 0.5.1 in `plugin.json`, `SKILL.md` and `pyproject.toml`; the changelog entry is dated 2026-12-19. Change the date if the merge is on another day |
 | Working tree | Clean after every step |
 
 ## What 0.5.1 is
@@ -28,9 +28,9 @@ The model invents the idea; the kit and the scripts check and execute it. 0.5.0 
 | 4 | Authored sketches and the anti-clone check | DONE | `a9cb76e`, `a7c11a3`; `layout_signature.mjs` and 18 stored layouts, read by the board, the uniqueness check and the gate |
 | 5 | Brand-true imagery, jury version 3 | DONE | `a5d677e`, `8deee45`; no photograph in the kit, 14 placeholders, the concept mark, `swappable-concept` and `unrelated-imagery` |
 | 6 | Remaining bugs (items 6 to 21) | DONE | `112bc74`, `9522fd1`, `1feda74`, `a7c11a3`; the table of defects below |
-| 7 | Validation | PARTLY DONE | Variety: ten runs recorded, one baseline number not beaten. VisionPilot: built and judged, 78.5 of 100, REWORK. Clinic: built and judged, 77 of 100, REWORK. Ceramics: not started. Details below |
+| 7 | Validation | DONE; neither site passed its jury | Variety: ten runs recorded; colour was spent three ways and is now spent seven ways at the palette step. VisionPilot: built and judged, 78.5 of 100, REWORK. Clinic: built and judged, 77 of 100, REWORK. Ceramics: not built. Details below |
 | 8 | Engines, only as needed | DONE, as a deferral | Nothing was built for the kit. VisionPilot's camera move is the page's own code. The engines are listed for 0.6 to 0.8 in `ROADMAP.md` |
-| 9 | Delivery | PARTLY DONE | Version, changelog and roadmap are in `6c710ce`. Missing: `README.md` status and limitations, the release checks, the release date, the pull request |
+| 9 | Delivery | DONE | Version, changelog, README, compatibility and upgrade notes; the release checks; the pull request |
 
 ## Next steps
 
@@ -43,13 +43,13 @@ The maintainer's plan for finishing, in order. One commit or more for each, and 
 | 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | DONE. Two valid juries by a fresh juror: [VisionPilot](../../examples/visionpilot/README.md#the-jury) 78.5 and [the clinic](../../examples/harbour-road/README.md#the-jury) 77, both REWORK. Palettes: 7 strategies where there were 3 ([how](../../research/CONCEPT_RESEARCH.md#colour-measured-again)). Anti-repeat rules: run on two similar briefs; they caught the repeats, one got round them, and that hole is closed ([what happened](../../research/CONCEPT_RESEARCH.md#two-similar-briefs-one-after-the-other)). |
 | 4 | Find and fix bugs, about ten; the rest in `known-issues.md` | DONE. Twelve fixed, each with a test: see "Fixed" in the [changelog](../../CHANGELOG.md), from the page audit's exit codes on. What is left is in [known issues](known-issues.md). `jury.md` and `concept.md` now say that the critic is never the juror |
 | 5 | List the hard limits and decide on each, in `limits.md` | DONE: [limits](limits.md). Six are adjustable for one job with `start.mjs --limits`, two were raised, the rest are kept with a reason. Tests in `test_limits.py` |
-| 6 | Changelog, `SKILL.md`, push, one unmerged pull request | TO DO |
+| 6 | Changelog, `SKILL.md`, push, one unmerged pull request | DONE. The changelog was checked against the code line by line; that found four tools which ignored unknown options, and a job opened with 0.5.0 that could not choose its frame. Both are fixed |
 
 The folder that held the VisionPilot build was cleared by a restart on 2026-12-19, before it was committed. It was rebuilt by replaying the commands recorded in that session's transcript: every scripted edit applied, the critic's scores came out the same, and the interaction check passes 11 of 12 with one not applicable, as before. The run's random seed and the rendered evidence are lost; the evidence is made again in step 3.
 
 ## Validation so far
 
-Full suite on the step 5 code, 2026-12-19, with a browser: 481 run, 2 failed, both fixed and passing since (`SKILL.md` was 6 tokens over its limit, and a test read a number that had moved). An earlier run with one more browser open also lost a drawn surface and an entrance to the load; both pass alone.
+The full suite passes on the final code, with a browser: see [tests](#tests).
 
 ### Variety, one brief, ten runs
 
@@ -143,15 +143,23 @@ Found by the one real build, and fixed in `a7c11a3`: a picture that fills the sc
 | Retrieval benchmark | 32 of 32; precision 0.90, diversity 0.91 |
 | Ceramics brief, 40 seeds | 4 of 28 type pairs, 3 of 6 strategies, 6 of 16 characters, `to-drawing` in 120 of 120 frames |
 
-## Tests so far
+## Tests
+
+On the code of the pull request, 2026-12-19.
 
 | Check | Result |
 |---|---|
-| `test_concept` | 57 run, 2 skipped without a browser, none failed, at `a7c11a3`; its two rendered clone tests passed in a browser |
-| `test_rendered_tools.InteractionCheck`, in a browser | 6 passed at `a7c11a3` |
-| `test_kit_runtime.Rendered`, `test_tools_and_docs`, in a browser | Passed at `1feda74` |
-| `test_force.Rendered`, in a browser | Its two failing tests pass after the fixes; the whole class has not been run again |
-| **The full suite, in one state of the code**, with a browser | 454 run, none skipped, 3 failed on 2026-12-19: two counts that the new example and the thirteenth eval case had outgrown, both fixed and passing; and `test_the_surfaces_play_and_clean_up`, which saw one surface blank with four browsers running and passes alone, twice |
+| The full suite, with a browser | 484 run, none skipped, none failed. Runs before it found five real faults, all fixed: an index read as a centred stack, two leftovers of this release, a closed seam taken for a blank surface, and movements a filmstrip did not list |
 | Retrieval benchmark | 32 of 32; precision 0.90, diversity 0.91 |
-| `validate_repository`, `validate_skill` | Passed with this page |
-| **To run again before the pull request** | `python3 -m unittest discover -s tests -v`, with `export FF_PLAYWRIGHT_DIR="$HOME/.cache/form-and-force/playwright"` in the same shell; without it the browser tests are skipped and say nothing. Then `sync_docs.py --check`, `site/build.py --check`, `package_skill.py`, `route.mjs check`, `force.mjs validate`, `release_check.py`, `claude plugin validate --strict .` |
+| `validate_repository`, `validate_skill`, `sync_docs --check`, `site/build.py --check`, `route.mjs check`, `force.mjs validate` | Passed |
+| `package_skill.py` | Builds, verifies and reproduces byte for byte |
+| `claude plugin validate --strict .`, and an install from this clone in a clean configuration | Passed with Claude Code 2.1.325 |
+| `release_check.py --online` | One FAIL, which only `main` can clear: CI runs on pushes to `main`, and this is a branch. Not run: the install commands against the current Claude Code documentation, private vulnerability reporting, the paid model evaluations |
+
+To run the suite again: `python3 -m unittest discover -s tests -v`, with `export FF_PLAYWRIGHT_DIR="$HOME/.cache/form-and-force/playwright"` in the same shell. Without it the browser tests are skipped. With many browsers open at once, a filmstrip can miss an entrance ([known issues](known-issues.md)); run that test alone before you change anything.
+
+## After the merge
+
+1. Tag the merge commit and make the GitHub release with the ZIP ([releasing](releasing.md#releasing-a-new-version)).
+2. A second round for one of the two examples. VisionPilot needs the least: its first screens have to say who it is for and which vehicles it steers.
+3. The ten runs of the ceramics brief again, now that first answers are spent. It is the first item of the [roadmap](../../ROADMAP.md).

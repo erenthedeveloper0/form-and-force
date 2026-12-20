@@ -33,6 +33,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findBuild } from './evidence.mjs';
+import { optionError } from './input.mjs';
 
 // start.mjs imports classify(): the command line below runs only when this file is the one run.
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
@@ -225,6 +226,8 @@ async function main() {
     process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: contextFor(c) } }));
     return;
   }
+  const wrong = optionError(argv, { flags: ['json'] });
+  if (wrong) { console.error('activate: ' + wrong); process.exit(2); }
   const prompt = argv.filter((a) => !a.startsWith('--')).join(' ');
   if (!prompt) { console.error('activate: give a prompt, or --hook. See --help.'); process.exit(2); }
   const c = classify(prompt);
