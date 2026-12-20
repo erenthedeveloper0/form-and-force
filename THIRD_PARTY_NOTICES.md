@@ -27,6 +27,13 @@ The OFL allows the fonts to be used, embedded in documents such as the documenta
 - Public Sans: copyright 2015 The Public Sans Project Authors (<https://github.com/uswds/public-sans>). Full text: [`PublicSans-OFL.txt`](examples/visionpilot/site/fonts/PublicSans-OFL.txt).
 - Licence: SIL Open Font License 1.1.
 
+### Castoro and Atkinson Hyperlegible Next
+
+- Files: `examples/harbour-road/site/fonts/*.woff2`, unchanged as Google Fonts serves them. Used only by the [Harbour Road example](examples/harbour-road/README.md); the skill package does not contain them.
+- Castoro: copyright 2020 The Castoro Project Authors (<https://github.com/TiroTypeworks/Castoro>). Full text: [`Castoro-OFL.txt`](examples/harbour-road/site/fonts/Castoro-OFL.txt).
+- Atkinson Hyperlegible Next: copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (<https://github.com/googlefonts/atkinson-hyperlegible-next>). Full text: [`AtkinsonHyperlegibleNext-OFL.txt`](examples/harbour-road/site/fonts/AtkinsonHyperlegibleNext-OFL.txt).
+- Licence: SIL Open Font License 1.1.
+
 ### The GitHub mark
 
 The site's landing page links to the repository with the GitHub mark in its top bar, as GitHub's logo guidelines allow for linking to GitHub. It is GitHub's trademark and is not covered by this repository's licence.

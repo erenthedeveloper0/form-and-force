@@ -115,6 +115,14 @@ ALLOWED_MEDIA = {
     "examples/visionpilot/site/fonts/public-sans-100-900-normal-latin-ext.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
     "examples/visionpilot/site/fonts/public-sans-100-900-italic-latin.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
     "examples/visionpilot/site/fonts/public-sans-100-900-italic-latin-ext.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
+    "examples/harbour-road/site/fonts/atkinson-hyperlegible-next-200-800-italic-latin-ext.woff2": "Atkinson Hyperlegible Next, SIL OFL 1.1 (examples/harbour-road/site/fonts/AtkinsonHyperlegibleNext-OFL.txt), as served by Google Fonts",
+    "examples/harbour-road/site/fonts/atkinson-hyperlegible-next-200-800-italic-latin.woff2": "Atkinson Hyperlegible Next, SIL OFL 1.1 (examples/harbour-road/site/fonts/AtkinsonHyperlegibleNext-OFL.txt), as served by Google Fonts",
+    "examples/harbour-road/site/fonts/atkinson-hyperlegible-next-200-800-normal-latin-ext.woff2": "Atkinson Hyperlegible Next, SIL OFL 1.1 (examples/harbour-road/site/fonts/AtkinsonHyperlegibleNext-OFL.txt), as served by Google Fonts",
+    "examples/harbour-road/site/fonts/atkinson-hyperlegible-next-200-800-normal-latin.woff2": "Atkinson Hyperlegible Next, SIL OFL 1.1 (examples/harbour-road/site/fonts/AtkinsonHyperlegibleNext-OFL.txt), as served by Google Fonts",
+    "examples/harbour-road/site/fonts/castoro-400-italic-latin-ext.woff2": "Castoro, SIL OFL 1.1 (examples/harbour-road/site/fonts/Castoro-OFL.txt), as served by Google Fonts",
+    "examples/harbour-road/site/fonts/castoro-400-italic-latin.woff2": "Castoro, SIL OFL 1.1 (examples/harbour-road/site/fonts/Castoro-OFL.txt), as served by Google Fonts",
+    "examples/harbour-road/site/fonts/castoro-400-normal-latin-ext.woff2": "Castoro, SIL OFL 1.1 (examples/harbour-road/site/fonts/Castoro-OFL.txt), as served by Google Fonts",
+    "examples/harbour-road/site/fonts/castoro-400-normal-latin.woff2": "Castoro, SIL OFL 1.1 (examples/harbour-road/site/fonts/Castoro-OFL.txt), as served by Google Fonts",
 }
 # Rendered brand files are original artwork. A rendered file is accepted when
 # this manifest, written by brand/build.mjs, records its exact SHA-256.

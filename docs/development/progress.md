@@ -28,7 +28,7 @@ The model invents the idea; the kit and the scripts check and execute it. 0.5.0 
 | 4 | Authored sketches and the anti-clone check | DONE | `a9cb76e`, `a7c11a3`; `layout_signature.mjs` and 18 stored layouts, read by the board, the uniqueness check and the gate |
 | 5 | Brand-true imagery, jury version 3 | DONE | `a5d677e`, `8deee45`; no photograph in the kit, 14 placeholders, the concept mark, `swappable-concept` and `unrelated-imagery` |
 | 6 | Remaining bugs (items 6 to 21) | DONE | `112bc74`, `9522fd1`, `1feda74`, `a7c11a3`; the table of defects below |
-| 7 | Validation | PARTLY DONE | Variety: ten runs recorded, one baseline number not beaten. VisionPilot: built and judged, 78.5 of 100, REWORK. Clinic: only started. Ceramics: not started. Full test suite: not run in one state. Details below |
+| 7 | Validation | PARTLY DONE | Variety: ten runs recorded, one baseline number not beaten. VisionPilot: built and judged, 78.5 of 100, REWORK. Clinic: built and judged, 77 of 100, REWORK. Ceramics: not started. Full test suite: not run in one state. Details below |
 | 8 | Engines, only as needed | DONE, as a deferral | Nothing was built for the kit. VisionPilot's camera move is the page's own code. The engines are listed for 0.6 to 0.8 in `ROADMAP.md` |
 | 9 | Delivery | PARTLY DONE | Version, changelog and roadmap are in `6c710ce`. Missing: `README.md` status and limitations, the release checks, the release date, the pull request |
 
@@ -40,7 +40,7 @@ The maintainer's plan for finishing, in order. One commit or more for each, and 
 |---|---|---|
 | 1 | Save the VisionPilot build and push the branch | DONE: [`examples/visionpilot/`](../../examples/visionpilot/README.md) |
 | 2 | Settle the five uncommitted files; the full suite in one state of the code | DONE. A clinic, surgery, dental or other practice reads as a service site; a design practice is still a studio. The wide sheet wraps. The audit's first width reads 1.0 s where it read 4.7 s |
-| 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | IN PROGRESS. Palettes: done, 7 strategies where there were 3 ([how](../../research/CONCEPT_RESEARCH.md#colour-measured-again)). Anti-repeat rules: run on two similar briefs; they caught the repeats, one got round them, and that hole is closed ([what happened](../../research/CONCEPT_RESEARCH.md#two-similar-briefs-one-after-the-other)). VisionPilot's jury: done, 78.5, REWORK. Left: the clinic |
+| 3 | Milestone 7: a valid jury for VisionPilot, the clinic, five palette strategies in ten runs, the anti-repeat rules run by the model | DONE. Two valid juries by a fresh juror: [VisionPilot](../../examples/visionpilot/README.md#the-jury) 78.5 and [the clinic](../../examples/harbour-road/README.md#the-jury) 77, both REWORK. Palettes: 7 strategies where there were 3 ([how](../../research/CONCEPT_RESEARCH.md#colour-measured-again)). Anti-repeat rules: run on two similar briefs; they caught the repeats, one got round them, and that hole is closed ([what happened](../../research/CONCEPT_RESEARCH.md#two-similar-briefs-one-after-the-other)). |
 | 4 | Find and fix bugs, about ten; the rest in `known-issues.md`. Known at the start: words hidden under a drawn SVG line are not measured (`TEXT_OVER_PICTURE` in `design_facts.mjs`), and no reference warns that the critic cannot be the juror | TO DO |
 | 5 | List the hard limits and decide on each, in `limits.md` | TO DO |
 | 6 | Changelog, `SKILL.md`, push, one unmerged pull request | TO DO |
@@ -75,6 +75,18 @@ From the brief "Make me a website for VisionPilot." Nothing about it is in the s
 | Jury, round 1 of 2 | 78.5 of 100, REWORK (86 ships), no disqualifier, 13 findings. Judged by a fresh juror that was never the critic, on the final source; `jury_score.mjs` accepts the record. It replaces an earlier round that was not valid, because the critic had judged it |
 | What sets the verdict | Nothing before the form says who it is for or which vehicles it steers. Two smaller findings at the same level: four of ten screens on one movement, and figures that are not about the product |
 | Gate | Everything passes except the jury. The page has not been changed since: [the record and the findings](../../examples/visionpilot/README.md#the-jury) |
+
+### The clinic
+
+From the brief in `evals/clinic-site-quiet-not-bland/prompt.md`. Register quiet, scope L.
+
+| | |
+|---|---|
+| Concept | Passed at the first check: 13 seeds (3 kept, 2 pushed, 8 killed), critic 84, 69 and 68 of 100. The author marked its own treatments (`self-cold`), because the one subagent was kept as juror |
+| Built | "Two windows, lit". Paper and one signal colour, Castoro and Atkinson Hyperlegible Next, no kit part |
+| On the final source | Audit: no hard blocker at five widths. Interactions: 12 of 12. Uniqueness: PASS |
+| Jury, round 1 of 2 | 77 of 100, REWORK, no disqualifier, 12 findings |
+| Found on the way | The audit took the largest text on a screen for its headline, so a price in a window made the page a "centred stack". Fixed, with a test |
 
 ### The one subagent
 

@@ -304,7 +304,9 @@ export const DOM_FACTS = () => {
   };
   let hero = null;
   if (foldDisplay) {
-    const range = document.createRange(); range.selectNodeContents(foldDisplay.el);
+    // Where the words stand is read from the page's headline. The largest text can be a price or a figure in a corner of it.
+    const headline = foldRuns.filter((x) => lettered(x) && x.el.closest('h1') && x.size >= foldDisplay.size * 0.6).sort((a, b) => b.size - a.size)[0] || foldDisplay;
+    const range = document.createRange(); range.selectNodeContents(headline.el);
     const tb = range.getBoundingClientRect();
     const foldBox = { left: 0, right: vw, top: -sy, bottom: vh - sy };
     const fm = mediaBoxes(document.body).filter((m) => !chromeOf(m.e) && getComputedStyle(m.e).position !== 'fixed')
@@ -324,7 +326,7 @@ export const DOM_FACTS = () => {
     }
     const inFoldBody = (sel) => [...document.querySelectorAll(sel)].filter((el) => { const q = el.getBoundingClientRect(); return q.width > 0 && q.top + sy < vh && q.bottom + sy > 0 && !chromeOf(el); }).length;
     hero = {
-      headingPx: round(foldDisplay.size, 1), headingVw: round((foldDisplay.size / vw) * 100, 1), headingAlign: foldDisplay.align,
+      headingPx: round(foldDisplay.size, 1), headingVw: round((foldDisplay.size / vw) * 100, 1), headingAlign: headline.align,
       headingWidthShare: round(tb.width / vw), centreOffset: round(((tb.left + tb.right) / 2 - vw / 2) / vw),
       ctas: ctas.length, ctaPair: pair,
       mediaShare: lead ? round(Math.min(1, lead.seen / (vw * vh))) : 0, mediaKind: lead ? lead.kind : null, mediaRelation: relation,

@@ -17,7 +17,7 @@ The concept engine. 0.5.0 made choices concrete by dealing them from fixed table
 - **The idea in the jury** (`jury_score.mjs`, rubric version 3): a tenth mark for the concept, with a minimum of its own, and a cold read that has to name the idea from the page alone. Pictures with no reason to be on this brand's site disqualify it.
 - **`tooling/variety.mjs`** and the [variety eval](evals/variety-across-runs/prompt.md): how many different ideas, typefaces, palettes and movements the same brief gets across runs, counted by what the ideas say.
 - **Research:** [concept research](research/CONCEPT_RESEARCH.md), on how a brand fact becomes an idea, and what ten runs had in common.
-- **A worked example:** [`examples/visionpilot`](examples/visionpilot/README.md), a whole site from one sentence, with its facts, seeds, treatments, critic's marks and sketches.
+- **Two worked examples**, each a whole site with its facts, seeds, treatments, critic's marks, sketches and jury: [`examples/visionpilot`](examples/visionpilot/README.md), from one sentence, and [`examples/harbour-road`](examples/harbour-road/README.md), a quiet site for a small practice. Neither passed its first jury round, and their pages say why.
 
 ### Changed
 - **The finish gate goes by content, not by the clock**: evidence counts while the source it looked at has the same digest. It lets through a turn that changed nothing of the site, and checks that the idea's moments are on the page.
@@ -37,6 +37,7 @@ The concept engine. 0.5.0 made choices concrete by dealing them from fixed table
 - **The kit's loader** is safe to import on a server, to pause and to unmount, and plays entrances after a change of route; springs, leave durations and stagger decay reach GSAP; the stream, trail and travelling-picture parts clean up after themselves; library files carry integrity hashes.
 - **Tools**: `browser.mjs setup` says it is done only when a browser has started, installs the exact driver version the tools are tested with, and finds a browser on `PATH`; `palette.mjs` and `sketch_board.mjs` refuse options they do not know, `start.mjs choose --css` takes a folder, and a yellow colour field stays yellow.
 - **The page audit** draws one page before it starts timing. The first width used to be charged for the browser's own start: one page's largest paint read 4.7 s at 390 px and reads 1.0 s.
+- **The page audit** reads where the opening's words stand from the page's headline. It used the largest text on the screen, so a price in a corner could turn a page into a "centred stack".
 - **Contact sheets** wrap a row that is wider than the picture can be, which used to repeat itself.
 - **Evals**: graders failed pages that handle reduced motion and clean-up through the kit's own parts, and looked for steps that no longer exist.
 

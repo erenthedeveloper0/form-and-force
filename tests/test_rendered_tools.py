@@ -128,6 +128,15 @@ class AuditPage(Rendered):
         for name in ("directed", "editorial", "dashboard", "portfolio-type", "product-artefact"):
             self.assertNotIn("stock-sequence", self.questions(name), name)
 
+    def test_a_figure_larger_than_the_headline_does_not_stand_in_for_it(self):
+        # A £62 in the middle of the screen was read as the headline, and the page as a centred stack.
+        out = tool("audit_page.mjs", PAGES / "price-first.html", "--out", Path(self.tmp, "price-first"), "--wait", "200",
+                   "--viewports", "1440x900", "--scroll-shots", "1", "--focus-steps", "1", "--json")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        hero = json.loads(out.stdout)[0]["viewports"][0]["design"]["hero"]
+        self.assertEqual(hero["headingPx"], 90, "the largest text is still a fact about scale")
+        self.assertGreater(hero["headingWidthShare"], 0.8, "the place is the headline's")
+
     def test_habits_of_generated_pages_are_questioned_on_the_drawn_page(self):
         asked = self.questions("habits")
         for expected in ("text-over-picture", "stat-row", "glow", "empty-box", "boxed-in", "split-run", "text-heavy", "no-second-scene"):

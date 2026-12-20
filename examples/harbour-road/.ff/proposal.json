@@ -1,0 +1,286 @@
+{
+ "version": 1,
+ "fingerprint": {
+  "site": "service",
+  "register": "quiet",
+  "scope": "L",
+  "audience": "people with a joint or back that hurts, mostly over fifty, many on a phone",
+  "language": "en",
+  "constraints": [],
+  "why": {
+   "site": "a physiotherapy practice with appointments, prices and an address",
+   "register": "\"simple and clear, nothing fancy\", and some read in pain"
+  }
+ },
+ "frames": [
+  {
+   "treatment": "T1",
+   "type": {
+    "options": [
+     {
+      "display": "Castoro",
+      "text": "Atkinson Hyperlegible Next",
+      "mono": null,
+      "why": "Castoro is cut like the lettering on a brass plate by a side door; Atkinson Hyperlegible was drawn for people who read with difficulty, which many of these readers do",
+      "use": "display 400 from 2.5rem to 5.5rem, line height 1.02; text 1.25rem/1.5 and never under 1.125rem"
+     },
+     {
+      "display": "Zilla Slab",
+      "text": "Atkinson Hyperlegible Next",
+      "mono": null,
+      "why": "a slab with the weight of shop lettering, plain enough to stand on a wall",
+      "use": "display 500 from 2.25rem to 5rem; text 1.25rem/1.5"
+     }
+    ],
+    "pick": 0
+   },
+   "palette": {
+    "from": "subject",
+    "strategy": "paper-and-signal",
+    "hue": 62,
+    "materials": [
+     "a lamp behind a window",
+     "pale painted render"
+    ],
+    "ground": null,
+    "accent": null,
+    "why": "The wall and the ink are almost without colour, so that the one colour on the page is the light, and the light has one job: open, or chosen."
+   },
+   "motion": {
+    "character": "float-bound",
+    "why": "a lamp in a room across the road comes up softly and stops; nothing on this front travels",
+    "scores": [
+     {
+      "beats": [
+       "O1",
+       "O2"
+      ],
+      "cues": [
+       {
+        "mover": "the left window",
+        "at": 0.3,
+        "for": 0.7,
+        "does": "comes up from dark to lit"
+       },
+       {
+        "mover": "the right window",
+        "at": 0.75,
+        "for": 0.8,
+        "does": "follows, as somebody reaches the second room"
+       }
+      ]
+     },
+     {
+      "beats": [
+       "SIG"
+      ],
+      "cues": [
+       {
+        "mover": "the window",
+        "at": 0,
+        "for": 0.7,
+        "does": "comes up, or goes dark"
+       },
+       {
+        "mover": "the sentence under the name",
+        "at": 0,
+        "for": 0.1,
+        "does": "says the same thing at once"
+       }
+      ]
+     }
+    ]
+   },
+   "imagery": [
+    {
+     "what": "the front of 14 Harbour Road: two windows, the shop, the side door",
+     "source": "drawn",
+     "where": "HTML, CSS and SVG in the page",
+     "why": "the drawing is the argument: it says where, what and whether they are in. It is a diagram of the brief, not a likeness of the real building",
+     "licence": null,
+     "label": null,
+     "sizes": null
+    }
+   ]
+  },
+  {
+   "treatment": "T2",
+   "type": {
+    "options": [
+     {
+      "display": "Commissioner",
+      "text": "Commissioner",
+      "mono": null,
+      "why": "one calm family that can be written along an edge at a small size and still be read",
+      "use": "display 300 from 2.5rem to 4.5rem; text 1.1875rem/1.55"
+     },
+     {
+      "display": "Hedvig Letters Sans",
+      "text": "Commissioner",
+      "mono": null,
+      "why": "a little uneven, like a note on paper",
+      "use": "display 400 from 2.5rem; text 1.1875rem/1.55"
+     }
+    ],
+    "pick": 0
+   },
+   "palette": {
+    "from": "subject",
+    "strategy": "ink-on-stone",
+    "hue": 215,
+    "materials": [
+     "white couch paper",
+     "a grey vinyl couch"
+    ],
+    "ground": null,
+    "accent": null,
+    "why": "the grey of the couch, so that the paper is the only white thing on the screen"
+   },
+   "motion": {
+    "character": "flick-bound",
+    "why": "paper is pulled with one short movement and stops at the tear",
+    "scores": [
+     {
+      "beats": [
+       "O1",
+       "O2"
+      ],
+      "cues": [
+       {
+        "mover": "the strip",
+        "at": 0.4,
+        "for": 0.7,
+        "does": "comes down by one length"
+       },
+       {
+        "mover": "the torn edge",
+        "at": 1.1,
+        "for": 0.3,
+        "does": "settles"
+       }
+      ]
+     },
+     {
+      "beats": [
+       "SIG"
+      ],
+      "cues": [
+       {
+        "mover": "the strip",
+        "at": 0,
+        "for": 0.5,
+        "does": "follows the pull and stops at the tear"
+       },
+       {
+        "mover": "the minutes",
+        "at": 0.35,
+        "for": 0.4,
+        "does": "appear along the edge"
+       }
+      ]
+     }
+    ]
+   },
+   "imagery": [
+    {
+     "what": "the strip of paper and its torn edges",
+     "source": "drawn",
+     "where": "CSS and SVG in the page",
+     "why": "the paper is the thing being measured",
+     "licence": null,
+     "label": null,
+     "sizes": null
+    }
+   ]
+  },
+  {
+   "treatment": "T3",
+   "type": {
+    "options": [
+     {
+      "display": "Epilogue",
+      "text": "Epilogue",
+      "mono": null,
+      "why": "wide, plain figures that hold when a phone number is as large as the screen",
+      "use": "display 600, sized to the width of the line; text 1.25rem/1.5"
+     },
+     {
+      "display": "Onest",
+      "text": "Onest",
+      "mono": null,
+      "why": "open figures that are hard to mistake for each other",
+      "use": "display 600; text 1.25rem/1.5"
+     }
+    ],
+    "pick": 0
+   },
+   "palette": {
+    "from": "subject",
+    "strategy": "ink-alone",
+    "hue": 250,
+    "materials": [
+     "black print on a plain card"
+    ],
+    "ground": null,
+    "accent": null,
+    "why": "three lines of type need no colour; a pressed line is turned over, dark for light"
+   },
+   "motion": {
+    "character": "punch-bound",
+    "why": "an answer comes at once or not at all",
+    "scores": [
+     {
+      "beats": [
+       "O1",
+       "O2"
+      ],
+      "cues": [
+       {
+        "mover": "the three lines",
+        "at": 0,
+        "for": 0.1,
+        "does": "are there"
+       },
+       {
+        "mover": "the first line",
+        "at": 0.2,
+        "for": 0.4,
+        "does": "thickens"
+       }
+      ]
+     },
+     {
+      "beats": [
+       "SIG"
+      ],
+      "cues": [
+       {
+        "mover": "the pressed line",
+        "at": 0,
+        "for": 0.35,
+        "does": "takes the screen"
+       },
+       {
+        "mover": "the other two",
+        "at": 0.05,
+        "for": 0.3,
+        "does": "shrink to a strip"
+       }
+      ]
+     }
+    ]
+   },
+   "imagery": [
+    {
+     "what": "none but the type itself",
+     "source": "drawn",
+     "where": "the page",
+     "why": "there is nothing to show that would be quicker than the number",
+     "licence": null,
+     "label": null,
+     "sizes": null
+    }
+   ]
+  }
+ ]
+}
