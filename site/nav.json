@@ -78,6 +78,7 @@
         { "source": "CONTRIBUTING.md", "url": "docs/development/contributing.html", "title": "Contributing" },
         { "source": "ARCHITECTURE.md", "url": "docs/development/architecture.html", "title": "Architecture" },
         { "source": "docs/development/progress.md", "url": "docs/development/progress.html" },
+        { "source": "docs/development/taste-and-flow-plan.md", "url": "docs/development/taste-and-flow-plan.html" },
         { "source": "docs/development/known-issues.md", "url": "docs/development/known-issues.html" },
         { "source": "docs/development/limits.md", "url": "docs/development/limits.html" },
         { "source": "docs/development/testing.md", "url": "docs/development/testing.html" },
@@ -109,6 +110,8 @@
         { "source": "research/ANTI_SLOP_TAXONOMY.md", "url": "docs/research/anti-slop-taxonomy.html", "title": "Anti-slop taxonomy" },
         { "source": "research/TECHNICAL_FOUNDATIONS.md", "url": "docs/research/technical-foundations.html", "title": "Technical foundations" },
         { "source": "research/REFERENCE_CORPUS.md", "url": "docs/research/reference-corpus.html", "title": "Reference corpus" },
+        { "source": "research/TASTE_RESEARCH.md", "url": "docs/research/taste.html", "title": "Taste" },
+        { "source": "research/FLOW_RESEARCH.md", "url": "docs/research/flow.html", "title": "Flow" },
         { "source": "research/RESEARCH_LEDGER.md", "url": "docs/research/ledger.html", "title": "Research ledger" },
         { "source": "research/RESEARCH_GAPS.md", "url": "docs/research/gaps.html", "title": "Research gaps" },
         { "source": "research/SOURCE_STATUS.md", "url": "docs/research/source-status.html", "title": "Source status" }
