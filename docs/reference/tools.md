@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships <span data-count="tools">26</span> command-line tools, <span data-count="shared-modules">10</span> shared modules and <span data-count="data-tables">10</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">26</span> command-line tools, <span data-count="shared-modules">11</span> shared modules and <span data-count="data-tables">10</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -12,7 +12,7 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 | **Help** | Every tool prints its usage with `--help` or `-h` and exits 0, without opening a browser or writing anything |
 | **Options** | An option a tool does not know, or one without its value, is refused by name (exit 2). It is never ignored |
 | **Exit codes** | 0 success; 1 a failure the tool exists to report (a C finding under `--strict`, a trigger that could not be reached, a direction or a page that fails its check, an interaction that did not fire, a verdict other than ship, a feedback checkpoint refused); 2 a usage error, a missing input, a missing browser, incomplete coverage under `--strict`, or an invalid jury record; 3 blocked (`uniqueness` and `jury_score`, when there is no rendered evidence to judge) |
-| **Network** | None of their own. The rendered tools load only the URLs and files you pass |
+| **Network** | None of their own, except `assets`, which names the libraries it asks, and `browser setup`. The rendered tools load only the URLs and files you pass |
 | **Secrets** | No tool opens `.env` or credential files. `inspect_repo` lists that they exist; `slop_scan` reports a secret by file and line, never its value |
 | **Output** | Text for people by default; `--json` for machines where noted. Rendered output goes to the system's temporary directory unless `--out` is given |
 | **Playwright** | Resolved from the current project first, then from `FF_PLAYWRIGHT_DIR`. `FF_CHROMIUM_PATH` can point at an existing browser. See [configuration](configuration.md) |
@@ -134,9 +134,14 @@ node scripts/assets.mjs get <id> [<id> …] --to <image folder> [--widths 800,16
 node scripts/assets.mjs art [--surface noise-field|contour|dither] [--count 4] [--size 1600x1000]
      [--tokens .ff/tokens.css | --colours "#hex,#hex,#hex,#hex"] --to <image folder> [--seed n]
 node scripts/assets.mjs credits [--to <image folder>]
+node scripts/assets.mjs material search "<what it is made of>" [--kind surface|light|model] [--count 8]
+     [--source polyhaven|ambientcg|all] [--json]
+node scripts/assets.mjs material get <id> [<id> …] --to <folder> [--size 1k|2k]
 ```
 
 `search` asks Openverse and Wikimedia Commons for photographs under licences that allow commercial use and changes (CC0, public domain, CC BY, CC BY-SA) and writes a numbered contact sheet to look at before choosing. `get` downloads the chosen ones at page sizes, never upscaled, and writes `credits.json` with the credit line each must carry. `art` renders generated stills from the kit's surfaces in the page's palette, labelled as generated and sample: honest covers for sample entries, never a stand-in for someone's real work. Only the search words leave the machine, with a generic User-Agent ([imagery sourcing](../../skills/form-and-force/references/imagery-sourcing.md)).
+
+`material` finds what a surface has to be made of when it is looked at closely: scanned surfaces, measured light and models from Poly Haven and ambientCG, all CC0. `get` accepts files only from those libraries' own hosts, checks each against the sum or the size the library publishes, writes nothing when one of a set fails, and keeps the origin in `credits.json`. Loose maps are made light enough for the audit's picture limit when a browser is there.
 
 ## gate
 
@@ -527,6 +532,7 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `limits.mjs` | `start`, `concept_check`, `audit_page`, `assets`, `jury_score`, `gate` | The six budgets one job can change, and what this job changed ([limits](../development/limits.md#adjustable-for-one-job)) |
 | `taste_facts.mjs` | `audit_page`, `taste` | The probe that measures taste inside the page, and the reading of its facts against `measures.json` |
 | `jurors.mjs` | `review` | The three lenses and what each marks, the pairs that check a juror's eye, the seals, and the rule that decides a round |
+| `materials.mjs` | `assets` | Finds surfaces, light and models in two CC0 libraries, checks what arrives, and unpacks it |
 | `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback`, `start`, `force` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
 | `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |

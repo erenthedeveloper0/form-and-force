@@ -195,7 +195,7 @@ Run them; you need not read them. Each explains itself with `--help`.
 | `scripts/motion_tokens.mjs --action …` | Durations, curves and stagger from a motion character |
 | `scripts/kit.mjs list\|show\|add\|check` | The kit: catalogue, markup, install, rendered check |
 | `scripts/force.mjs query\|packet\|show\|feedback` | F.O.R.C.E.: references to study ([references/kit.md](references/kit.md) §9) |
-| `scripts/assets.mjs search\|get\|art` | Licensed photographs with credits, generated stills |
+| `scripts/assets.mjs search\|get\|material\|art` | Licensed photographs, CC0 surfaces, light and models, generated stills |
 | `scripts/browser.mjs doctor\|setup` | Finds or installs Playwright and a browser |
 | `scripts/audit_page.mjs <url…>` | Rendered audit: pictures, design and taste facts, keyboard, overflow, speed |
 | `scripts/uniqueness.mjs <report.json>` | The page against stock pages, the kit, its frame, earlier projects |

@@ -37,7 +37,7 @@ Form & Force has no configuration file. Its behaviour is set by the request you 
 | Filmstrips | `.ff/evidence/motion/…` inside a build, else `<tmp>/ff-motion/<slug>-<time>/`, unless `--out` | `strip.jpg`, `motion.json` |
 | Interaction checks | `.ff/evidence/interactions/…` inside a build, else `<tmp>/ff-interactions/<slug>-<time>/`, unless `--out` | `interactions.json` |
 
-`<tmp>` is your system's temporary directory. Nothing about you or your project is sent anywhere. The only network requests are the ones a tool names: `assets.mjs` sends its search words to Openverse and Wikimedia Commons and downloads the images you choose; `browser.mjs setup` runs npm once; and the pages the kit runs in load GSAP and, when asked, Lenis from jsDelivr in the browser. The rendered tools load only the pages you name.
+`<tmp>` is your system's temporary directory. Nothing about you or your project is sent anywhere. The only network requests are the ones a tool names: `assets.mjs` sends its search words to Openverse and Wikimedia Commons, or for a material to Poly Haven and ambientCG, and downloads what you choose; `browser.mjs setup` runs npm once; and the pages the kit runs in load GSAP and, when asked, Lenis from jsDelivr in the browser. The rendered tools load only the pages you name.
 
 ### The dealer's history
 

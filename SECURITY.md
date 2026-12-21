@@ -13,7 +13,7 @@ Please include:
 
 ## What is in scope
 
-- The bundled scripts in `skills/form-and-force/scripts/`. They run on users' machines against their projects. The design rules: no network calls beyond the URL you pass to `audit_page.mjs`, never read secret files, and never print a matched secret's value.
+- The bundled scripts in `skills/form-and-force/scripts/`. They run on users' machines against their projects. The design rules: no network calls beyond the pages you pass to a rendered tool, the four public libraries that `assets.mjs` searches when it is asked to, and `browser.mjs setup`; never read secret files, and never print a matched secret's value.
 - The repository tooling in `tooling/`, the documentation site builder in `site/`, the brand renderer in `brand/`, and the GitHub Actions workflows. The only workflow with write permissions is the Pages deployment. It runs on a push to `main` or by hand, never for a pull request, and deploys only from `main`; the validator keeps it that way.
 - Skill instructions that could lead Claude into unsafe actions, such as installing packages globally, exposing secrets or fabricating claims.
 
