@@ -141,6 +141,16 @@
    ]
   },
   {
+   "stage": "direct",
+   "ref": "references/flow.md",
+   "sections": "§1–6",
+   "why": "After a frame is chosen: three scores from three arcs and one cold choice, the signature chosen by eye and proven alone, and the storyboard. No section is built before these hold.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
    "stage": "derive",
    "ref": "references/taste.md",
    "sections": "§3–13",
@@ -232,6 +242,25 @@
    "why": "The interaction foundation under a visual layer made for this project; the questions before building; the finish checklist.",
    "scopes": [
     "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "build",
+   "ref": "references/flow.md",
+   "sections": "§7–10",
+   "why": "What each builder is handed, how the acts are joined, and the one hand that finishes: every seam and every length looked at, one finish, one motion, one type, and something taken out.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "build",
+   "ref": "assets/builder-rules.md",
+   "why": "Files, tests at every width, reduced motion and limits for whoever builds an act.",
+   "scopes": [
     "L",
     "XL"
    ]

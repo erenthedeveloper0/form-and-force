@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships <span data-count="tools">26</span> command-line tools, <span data-count="shared-modules">11</span> shared modules and <span data-count="data-tables">10</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">28</span> command-line tools, <span data-count="shared-modules">12</span> shared modules and <span data-count="data-tables">12</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -37,6 +37,8 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 | [`uniqueness`](#uniqueness) | No (reads the audit's or the board's output) | Floor, jury |
 | [`motion_strip`](#motion_strip) | Yes | Jury |
 | [`interaction_check`](#interaction_check) | Yes | Floor, jury |
+| [`flow`](#flow) | Only `spike-brief` | After a frame is chosen, before any section |
+| [`storyboard`](#storyboard) | Yes | The same, before the builders start |
 | [`review`](#review) | Yes | Jury, in rounds; any blind choice |
 | [`jury_score`](#jury_score) | No | Jury |
 | [`feedback`](#feedback) | No | After each milestone |
@@ -141,7 +143,7 @@ node scripts/assets.mjs material get <id> [<id> …] --to <folder> [--size 1k|2k
 
 `search` asks Openverse and Wikimedia Commons for photographs under licences that allow commercial use and changes (CC0, public domain, CC BY, CC BY-SA) and writes a numbered contact sheet to look at before choosing. `get` downloads the chosen ones at page sizes, never upscaled, and writes `credits.json` with the credit line each must carry. `art` renders generated stills from the kit's surfaces in the page's palette, labelled as generated and sample: honest covers for sample entries, never a stand-in for someone's real work. Only the search words leave the machine, with a generic User-Agent ([imagery sourcing](../../skills/form-and-force/references/imagery-sourcing.md)).
 
-`material` finds what a surface has to be made of when it is looked at closely: scanned surfaces, measured light and models from Poly Haven and ambientCG, all CC0. `get` accepts files only from those libraries' own hosts, checks each against the sum or the size the library publishes, writes nothing when one of a set fails, and keeps the origin in `credits.json`. Loose maps are made light enough for the audit's picture limit when a browser is there.
+`material` finds what a surface has to be made of when it is looked at closely ([flow.md](../../skills/form-and-force/references/flow.md) §5): scanned surfaces, measured light and models from Poly Haven and ambientCG, all CC0. `get` accepts files only from those libraries' own hosts, checks each against the sum or the size the library publishes, writes nothing when one of a set fails, and keeps the origin in `credits.json`. Loose maps are made light enough for the audit's picture limit when a browser is there.
 
 ## gate
 
@@ -434,6 +436,46 @@ Actions: `click:<sel>` (a tap at a touch width), `hover:<sel>`, `unhover`, `focu
 
 After each action it waits until nothing finite is animating (CSS, Web Animations, GSAP), up to `--settle`, instead of sleeping a fixed time. Motion driven by a hand-written `requestAnimationFrame` loop is invisible to that wait: give those steps a `wait:`. The inventory's grammar is in [motion-craft.md §15](../../skills/form-and-force/references/motion-craft.md#15-proving-that-every-trigger-fires). Without `--plan`, the inventory in `.ff/interactions.json` is played when there is one. An interaction with a `viewports` list is run only at those widths; one whose widths were all left out of the run is reported NOT RUN, never passed. A hover at a touch width without a `touch` path is NOT RUN too, with a note. Writes `interactions.json` (its path is what the jury record cites). Exit 0 every check passed, 1 an interaction or a probe failed, 2 a usage error, an unreadable inventory or a missing browser.
 
+## flow
+
+The page composed as one piece before any of it is built ([flow.md](../../skills/form-and-force/references/flow.md)). It starts from the chosen frame and the taste brief, and the brief sets what it may spend.
+
+```bash
+node scripts/flow.mjs init                      # three empty scores, each with a shape dealt away from recent runs
+node scripts/flow.mjs check [file] [--json]     # hold the scores, or the chosen one, to the rules
+node scripts/flow.mjs score-brief | choose      # three scores without names for one fresh critic; its choice
+node scripts/flow.mjs signature [--take]        # a page for each rough film; the winner of the blind pick
+node scripts/flow.mjs spike-brief | spike       # the signature alone, on film, for one fresh juror; its marks
+node scripts/flow.mjs spike --accept|--more "<the user's words>"
+node scripts/flow.mjs handoff                   # a folder for each builder, and the lead's order of work
+node scripts/flow.mjs arcs [--deal] | vocab [--verb reveal]
+```
+
+| It refuses | Why |
+|---|---|
+| A shape in name only: a countdown that rises, a peak in the wrong place, a refrain heard once | Sections that could change places have no shape |
+| A technique without its fact, or a reason that shares nothing with that fact | It would be decoration |
+| An act longer than its role allows, or more than three screens in which the scroll is held, without a reason | One act of the first scored build ran 6.8 screens with empty stretches |
+| A page of fades, the same hand-off twice in a row, a seam that nothing crosses | The seams are where several hands show |
+| A signature that does not come back changed, a thread that ends as it began | The end answers the beginning |
+| A loud act that does not say what it is made of, where that comes from and under which licence | Material stayed at 2 of 5 through four rounds of that build |
+| Acts louder or quieter than the taste brief says | Taste decides what flow may spend |
+| Three scores with the same shape, verb or fact | They would be one idea three times |
+| A spike without a film of the page as it is now, a new round without a change, a third round on material marked low twice from the same source | A still shows no weight, another juror is not an improvement, and another shader did not help |
+
+Exit 0 when it holds, 1 when it does not yet, 2 when there is nothing to read.
+
+## storyboard
+
+One rough frame for each act and each seam of the score, laid in a row at 1440 and at 390 before any builder starts ([flow.md](../../skills/form-and-force/references/flow.md) §6).
+
+```bash
+node scripts/storyboard.mjs init | render [--json] | brief | check [--json]
+node scripts/storyboard.mjs check --accept|--more "<the user's words>"
+```
+
+`render` names frames in which nothing is drawn, frames that cannot be told apart from the one before or from the act before, and frames wider than their screen. `brief` packs the two boards for one fresh juror, and `check` counts the marks: 18 of 25, with nothing marked 1.
+
 ## review
 
 Taste judged in rounds that can only go up ([taste.md](../../skills/form-and-force/references/taste.md) §14). The builder never marks its own page.
@@ -531,12 +573,15 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `input.mjs` | Every tool with options; `start`, `concept_check`, `direction_check`, `gate` and `force` for their files | Refuses an unknown option, an option without its value, and an answer file of the wrong shape, in one sentence that names the place |
 | `limits.mjs` | `start`, `concept_check`, `audit_page`, `assets`, `jury_score`, `gate` | The six budgets one job can change, and what this job changed ([limits](../development/limits.md#adjustable-for-one-job)) |
 | `taste_facts.mjs` | `audit_page`, `taste` | The probe that measures taste inside the page, and the reading of its facts against `measures.json` |
-| `jurors.mjs` | `review` | The three lenses and what each marks, the pairs that check a juror's eye, the seals, and the rule that decides a round |
+| `jurors.mjs` | `review`, `flow`, `storyboard` | The three lenses and what each marks, the pairs that check a juror's eye, the seals, the pack one juror gets, and the rules that decide a round and open the next |
+| `score.mjs` | `flow`, `storyboard`, `assemble`, `seams`, `gate` | The rules of a score, the twelve shapes as checks, the drawing of a page as bars, and the contract read from the code of `ff-stage.js` |
 | `materials.mjs` | `assets` | Finds surfaces, light and models in two CC0 libraries, checks what arrives, and unpacks it |
 | `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback`, `start`, `force` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
 | `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |
 | `moves.json` | `taste` | <span data-count="moves">24</span> studied relationships in words, each with the kind of fact that can earn it and what it costs |
+| `arcs.json` | `flow` | Twelve shapes a page can take, in five families, each with the rule that a score is checked against, what it needs and how it goes wrong |
+| `techniques.json` | `flow` | Nine verbs, 37 techniques by verb with what earns each, 20 hand-offs by what crosses, the budgets of each register and the longest an act may run |
 | `measures.json` | `taste`, `audit_page` | What is measured of taste, the values, what each rests on, its usual fault and the repair |
 | `routes.json` | `route` | The reading routes: what every job of a scope reads, and what each mode and need adds or skips |
 | `catalog.json` | `force`, `kit`, `start` | Every reference F.O.R.C.E. can hand over: <span data-count="moments">38</span> moments, <span data-count="surfaces">12</span> surfaces, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments, <span data-count="experiences">3</span> experiences, each with its job, principle, adaptation, limits, source and the pages that run it |

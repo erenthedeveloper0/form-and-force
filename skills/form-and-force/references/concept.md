@@ -79,7 +79,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/concept_check.mjs" --stage seeds
 
 ## 5. Three treatments
 
-Escalate the three strongest survivors. They come from three different moves, have at least two kinds of hero between them, and at least one stands without WebGL and is as strong as the others. Each one says:
+Escalate the three strongest survivors. They come from three different moves, have at least two kinds of hero between them, and at least one stands without WebGL and is as strong as the others. That tests the idea. It is no preference for flat pages: the one that wins may still get a surface when the verb of its flow earns it ([flow.md](flow.md) §3). Each one says:
 
 - **`idea`**, **`fact`**, **`rule`**: the idea in a sentence, the id of the fact it comes from, and what anyone would see in any screenshot because of it. `position` is what a rival would not say.
 - **`hero`**: brand, product, image, type or world, and why that and not the usual one.

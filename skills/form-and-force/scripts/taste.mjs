@@ -76,7 +76,7 @@ export function decisionsOf({ taste, frame, flow }) {
     face: f.type && f.type.display, letters: f.type && f.type.stacks ? (LETTERS[(/(Georgia|ui-monospace|system-ui)/.exec(f.type.stacks.display) || [])[1]] || null) : null,
     ground: tk.ground ? ground(tk.ground) : null, hue: hueName(accent && accent.C > 0.05 ? accent.h : f.palette && f.palette.hue), colour: f.palette && f.palette.strategy, motion: f.motion && f.motion.character,
     material: taste && taste.decisions && taste.decisions.material && taste.decisions.material.kind, pacing: rows.length ? rows.map((r) => String(r.loud || '?')[0]).join('') : null,
-    moves: list(taste && taste.borrows).map((b) => b.move).sort().join('+') || null, arc: flow && flow.arc, verb: flow && flow.signature && flow.signature.verb, technique: flow && flow.signature && flow.signature.technique,
+    moves: list(taste && taste.borrows).map((b) => b.move).sort().join('+') || null, arc: flow && flow.arc && flow.arc.id, verb: flow && flow.verb && flow.verb.id, technique: flow && flow.signature && flow.signature.technique,
   };
   return Object.fromEntries(Object.entries(all).filter(([, v]) => v !== null && v !== undefined && v !== ''));
 }
@@ -226,7 +226,9 @@ export function skeleton(treatment, old = null) {
 }
 // The triggers of the last audit that nobody has answered, one entry for each measure with the widths it was seen at.
 export function openTriggers(report, b) {
-  const rows = list(b.taste && b.taste.ledger), ledger = new Map(rows.filter((r) => Number.isInteger(r.words)).map((r) => [r.id, r.words])), ctx = contextOf(b), seen = new Map();
+  // On a scored page an act stands for a row of the ledger, or for a part of one; a part has its own words or the row's.
+  const rows = list(b.taste && b.taste.ledger), planned = new Map(rows.filter((r) => Number.isInteger(r.words)).map((r) => [r.id, r.words]));
+  const ledger = new Map([...planned, ...list(b.flow && b.flow.acts).filter((x) => x && (Number.isInteger(x.words) || planned.has(x.row))).map((x) => [x.id, Number.isInteger(x.words) ? x.words : planned.get(x.row)])]), ctx = contextOf(b), seen = new Map();
   for (const v of list(report && report.viewports)) {
     const width = parseInt(v.taste ? v.taste.viewport : v.viewport, 10);
     for (const m of readMeasures(v.taste, v.design, { narrow: width < 700, ledger, strategy: ctx.frame && ctx.frame.palette && ctx.frame.palette.strategy, register: ctx.register })) { const e = seen.get(m.id) || { ...m, widths: [] }; if (!e.widths.includes(width)) e.widths.push(width); seen.set(m.id, e); }

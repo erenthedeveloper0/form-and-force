@@ -166,3 +166,49 @@ Then **the biggest thing wrong**: one, the largest, not the easiest. Where, what
 ${sheet}
 `;
 }
+
+// ---- one thing reviewed by one fresh juror: the signature alone, the storyboard ---------------------------------
+// The state of its rounds, in rounds.json: { rounds, more, accepted, open }.
+export const roundsIn = (file) => { try { return { rounds: [], more: 0, accepted: null, ...JSON.parse(fs.readFileSync(file, 'utf8')) }; } catch { return { rounds: [], more: 0, accepted: null }; } };
+export const outOfRounds = (st) => st.rounds.length >= ROUNDS + st.more && !(st.rounds[st.rounds.length - 1] || {}).pass;
+// A round follows a change, and a review that was answered is counted: nobody asks again until somebody likes it.
+export function reopen(st, dir, now) {
+  const last = st.rounds[st.rounds.length - 1];
+  if (last && !last.pass && last.page === now) return `nothing has changed since round ${last.n}. A new round follows a change, not another juror`;
+  if (st.open) { let d = null; try { d = JSON.parse(fs.readFileSync(path.join(dir, `review-${st.open.n}`, 'answers.json'), 'utf8')); } catch { /* never answered */ } if (d && Object.values(d.marks || {}).some((m) => m && Number(m.mark) >= 1)) return `round ${st.open.n} has been answered and not counted yet`; }
+  return null;
+}
+const word = (s, n) => typeof s === 'string' && !/^<.*>$/.test(s.trim()) && s.trim().split(/\s+/).filter(Boolean).length >= n;
+// A folder with the pictures, six pairs to check the eye, a brief and an empty answer. Returns the sealed answers of the pairs.
+export async function packReview(browser, to, { lens, title, about, pictures, things, read }) {
+  const deal = dealPairs(lens, crypto.randomBytes(8).toString('hex'));
+  fs.rmSync(to, { recursive: true, force: true }); fs.mkdirSync(to, { recursive: true });
+  await drawPairs(browser, deal.pairs, to);
+  for (const p of pictures) fs.copyFileSync(p.file, path.join(to, p.as));
+  fs.writeFileSync(path.join(to, 'brief.md'), `# ${title}
+
+You did not make this, and you are not told whose it is. Open only the pictures in this folder, and write only \`answers.json\`.
+
+1. \`pairs-1.jpg\`, \`pairs-2.jpg\`: six pairs, each one subject twice, with a fault and with its repair. One of the six shows no difference: answer "same". Which side would you sign, X or Y, and what did you see?
+2. ${pictures.map((p) => `\`${p.as}\`${p.says ? ` (${p.says})` : ''}`).join(', ')}: ${about}
+3. In "read": ${read}
+4. Mark each from 1 (absent) to 5 (as good as the best you have seen). Beside each, say which frame it rests on and what is there. "Feels premium" is not something seen, and is refused.
+${Object.entries(things).map(([k, v]) => `   - **${k}** ${v}`).join('\n')}
+5. In "first", the one thing you would change first, and in which frame.
+`);
+  fs.writeFileSync(path.join(to, 'answers.json'), JSON.stringify({ juror: { who: WHO.join(' | '), built: false }, pairs: Array.from({ length: OF }, (_, i) => ({ n: i + 1, pick: 'X | Y | same', why: '' })), read: '', marks: Object.fromEntries(Object.keys(things).map((k) => [k, { mark: 0, seen: '<which frame, and what is there>' }])), first: '' }, null, 2) + '\n');
+  return deal.sealed;
+}
+// PASS, FAIL, EYE (the juror's eye was not in, so nothing counts) or INVALID (something is not answered).
+export function countReview(d, things, sealed = null) {
+  const errors = [], marks = {}, j = (d && d.juror) || {};
+  if (!WHO.includes(j.who) || j.built !== false) errors.push(`juror: who is one of ${WHO.join(', ')}, and built is false`);
+  if (!word(d && d.read, 5)) errors.push('read: a sentence');
+  if (!word(d && d.first, 4)) errors.push('first: the one thing to change');
+  for (const k of Object.keys(things)) { const m = ((d && d.marks) || {})[k] || {}; if (!Number.isInteger(m.mark) || m.mark < 1 || m.mark > 5) errors.push(`marks.${k}: a whole number from 1 to 5`); else { marks[k] = m.mark; if (!word(m.seen, 5) || VAGUE.test(m.seen)) errors.push(`marks.${k}: which frame, and what is there`); } }
+  if (errors.length) return { status: 'INVALID', errors };
+  const eye = sealed ? calibration(d.pairs, sealed) : { eye: true };
+  if (!eye.eye) return { status: 'EYE', errors: [`the juror saw ${eye.right} of ${eye.of} pairs, so the marks are set aside: open it again for a new juror`] };
+  const sum = Object.values(marks).reduce((a, x) => a + x, 0), ones = Object.keys(marks).filter((k) => marks[k] === 1);
+  return { status: sum >= PASS && !ones.length ? 'PASS' : 'FAIL', total: sum, marks, ones, errors };
+}

@@ -125,6 +125,8 @@ Strategies and proportions: [colour-and-imagery.md](colour-and-imagery.md).
 
 **Usual fault:** eight sections of the same height, each with an eyebrow, a heading, a paragraph and a row. **Instead:** join two, cut one, and give the room to the section the page is remembered for.
 
+How the acts are ordered, and how one hands over to the next: [flow.md](flow.md).
+
 
 ## 7. Motion
 

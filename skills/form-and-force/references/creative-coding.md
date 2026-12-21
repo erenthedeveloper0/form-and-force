@@ -31,7 +31,7 @@ A coded visual belongs when it does one of these jobs better than any still imag
 | **Is driven by something real** | Data, time, place or the content itself sets its parameters |
 | **Is the world** | In the Radical register, the scene is the site |
 
-It does not belong when the honest reason is "to look advanced". Test it: replace the canvas with a well-chosen still frame of itself. If nothing of meaning is lost, ship the still. WebGL is a medium. It is not a measure of creativity, and a page with none can outrank a page full of it.
+It does not belong when the honest reason is "to look advanced". Test it: replace the canvas with a well-chosen still frame of itself. If nothing is lost that the visitor would feel, ship the still. How a surface answers the hand (its weight, its give, the second state under it) is part of the meaning, and [flow.md](flow.md) §4 has it judged from film. WebGL is a medium. It is not a measure of creativity, and a page with none can outrank a page full of it.
 
 Register sets the default expectation, not a limit: Quiet almost never needs it; Composed may use one purposeful piece; Expressive and Radical may be built on it. In every register it needs a job from the table.
 

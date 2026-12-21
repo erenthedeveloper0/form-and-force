@@ -94,7 +94,7 @@ Studios that make their own material: basement.studio paints with acrylics, Lusi
 
 ## Where the arcs come from
 
-`arcs.json` holds twelve shapes. Each says where its loudest act stands, or what has to repeat, shrink or alternate, so that a score can be checked against the shape it claims.
+`skills/form-and-force/scripts/arcs.json` holds twelve shapes. Each says where its loudest act stands, or what has to repeat, shrink or alternate, so that a score can be checked against the shape it claims.
 
 | Arc | From |
 |---|---|
@@ -113,7 +113,7 @@ Studios that make their own material: basement.studio paints with acrylics, Lusi
 
 ## Where the hand-offs come from
 
-`techniques.json` holds 20 ways from one act to the next, grouped by what crosses.
+`skills/form-and-force/scripts/techniques.json` holds 20 ways from one act to the next, grouped by what crosses.
 
 | Group | Ways | From |
 |---|---|---|

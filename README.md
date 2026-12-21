@@ -145,7 +145,7 @@ report says what ran, what passed and what was not verified.
 
 ## Tools
 
-The skill ships with <span data-count="tools">26</span> command-line tools. They need nothing beyond Node and work offline,
+The skill ships with <span data-count="tools">28</span> command-line tools. They need nothing beyond Node and work offline,
 except `assets` (open image collections) and `browser setup`; the rendered tools also use Playwright,
 which `browser` finds or installs into the skill's own cache.
 
@@ -246,10 +246,10 @@ version were judged by an independent juror, and neither passed its first round.
 
 - **The full method**, from reading the subject to the jury's verdict, routed by `SKILL.md` so a
   small fix reads little and a full site reads everything it needs.
-- **<span data-count="references">25</span> references** covering direction, composition, typography, colour and imagery, creative
+- **<span data-count="references">26</span> references** covering direction, composition, typography, colour and imagery, creative
   coding, motion, the kit, site types, imagery sourcing, experience flow, components, accessibility,
-  responsive design, performance and security, and **<span data-count="templates">6</span> templates** the agent fills in.
-- **<span data-count="tools">26</span> tools** with one command-line contract; the rendered ones work in a real browser.
+  responsive design, performance and security, and **<span data-count="templates">7</span> templates** the agent fills in.
+- **<span data-count="tools">28</span> tools** with one command-line contract; the rendered ones work in a real browser.
 - **The kit**: <span data-count="parts">50</span> parts, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> experiences, and **F.O.R.C.E.**, which
   retrieves the few that fit, benchmarked on 32 reviewed briefs.
 - **Two hooks** in the plugin: activation before the first file, and the finish gate.
