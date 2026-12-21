@@ -94,6 +94,16 @@
   },
   {
    "stage": "direct",
+   "ref": "references/taste.md",
+   "sections": "§1–2, §15",
+   "why": "The taste brief, written before the first sketch: the one idea, always and never, the spending, the second cliché, the voice and the ledger. A sketch is not handed out before it holds.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "direct",
    "ref": "references/concept.md",
    "why": "How a page or site gets its one idea: the brand material, twelve seeds, what kills the obvious, three treatments, the cold critic, the execution map and the proposal. The core of the method.",
    "scopes": [
@@ -124,6 +134,17 @@
    "stage": "direct",
    "ref": "assets/direction-brief.md",
    "why": "The one-screen brief written at commitment, read by the jury last.",
+   "scopes": [
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "derive",
+   "ref": "references/taste.md",
+   "sections": "§3–13",
+   "why": "What good means for type, colour, composition, pacing, motion, material, imagery, words, detail and fluency, each with tests, its usual fault and what to do instead.",
    "scopes": [
     "M",
     "L",
@@ -287,6 +308,16 @@
     "L",
     "XL",
     "review"
+   ]
+  },
+  {
+   "stage": "jury",
+   "ref": "references/taste.md",
+   "sections": "§13–14, §16",
+   "why": "When a page is finished, how a round is judged against the best so far by jurors whose eye was checked, and how a measured trigger is answered.",
+   "scopes": [
+    "L",
+    "XL"
    ]
   },
   {

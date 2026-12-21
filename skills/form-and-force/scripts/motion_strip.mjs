@@ -44,7 +44,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, slug, stamp, openTarget } from './browser.mjs';
-import { outDir } from './evidence.mjs';
+import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
 
 const args = process.argv.slice(2);
@@ -381,6 +381,7 @@ const report = { url, trigger: opts.trigger, before: opts.before, rate: opts.rat
     animations: r.animations.map((a) => ({ ...a, easing: easeName(a.easing) })), exitAnimations: r.exitAnimations.map((a) => ({ ...a, easing: easeName(a.easing) })),
     questions: r.questions, errors: r.errors })) };
 fs.writeFileSync(path.join(dir, 'motion.json'), JSON.stringify(report, null, 2));
+record('motion strip', { target: opts.target, trigger: opts.trigger, width: parseInt(opts.viewport, 10) || null, reduced: runs.length > 1, strip: sheet, file: path.join(dir, 'motion.json') });
 
 if (opts.json) console.log(JSON.stringify(report, null, 2));
 else {

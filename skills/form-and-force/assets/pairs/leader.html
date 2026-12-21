@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-side="finished">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="pair.css">
+<title>Pair: leader</title>
+<style>
+body { --ground: #e9ece6; --ink: #17241c; padding: 48px 56px; }
+main { height: 544px; }
+[data-side="crude"] main { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-content: center; }
+[data-side="crude"] h1 { font-size: 40px; line-height: 1.15; }
+[data-side="crude"] .date { font-size: 38px; line-height: 1.2; font-weight: 700; }
+[data-side="crude"] svg { width: 100%; height: 210px; }
+[data-side="crude"] .where { font-size: 30px; line-height: 1.3; font-weight: 600; }
+[data-side="finished"] main { position: relative; }
+[data-side="finished"] svg { position: absolute; right: -56px; top: -48px; width: 640px; height: 640px; }
+[data-side="finished"] h1 { position: absolute; left: 0; bottom: 0; font-size: 26px; line-height: 1.2; width: 260px; text-wrap: balance; }
+[data-side="finished"] .date { font-size: 17px; font-weight: 400; }
+[data-side="finished"] .where { font-size: 17px; font-weight: 400; width: 220px; margin-top: 8px; color: #52604f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bring the kettle that stopped</h1>
+  <p class="date">Saturday, 10 to 4</p>
+  <svg viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A kettle, opened">
+    <rect width="640" height="640" fill="#c9d3c2"/>
+    <path d="M150 560h360l-38-300a120 120 0 0 0-119-105h-46a120 120 0 0 0-119 105z" fill="#22382c"/>
+    <path d="M190 560l34-292a88 88 0 0 1 60-74l-24 366z" fill="#35543f"/>
+    <path d="M472 300c92-30 118 40 74 104l-34 50-10-80c26-30 14-52-22-40z" fill="#22382c"/>
+    <path d="M250 158c0-88 160-88 160 0h-34c0-46-92-46-92 0z" fill="#b5532f"/>
+    <ellipse cx="330" cy="566" rx="210" ry="14" fill="#8fa08a"/>
+  </svg>
+  <p class="where">The old fire station, Mill Lane. We fix it with you.</p>
+</main>
+</body>
+</html>

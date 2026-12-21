@@ -80,7 +80,7 @@ The skill already held most of these in [typography.md](../skills/form-and-force
 | C14 | Three.js Journey, [Realistic render](https://threejs-journey.com/lessons/realistic-render) | Free part | Tone mapping, an environment map and matching colour spaces come before any shader |
 | C15 | Rauno Freiberg, [Interaction design](https://rauno.me/craft/interaction-design); Information Architects, [Web design is 95% typography](https://ia.net/topics/the-web-is-all-about-typography-period) | First 40,000 characters; full | Qualitative |
 
-Not read: Material's and Apple's type pages (no body text came back), the three.js pages on physical materials (index only) and colour management (404), and "Problems with the 60-30-10 rule" (403). Nothing here rests on them. **No source with a measurement was found for the share of an accent colour, for how much larger the leading element should be, or for how many words a section should hold.** The numbers in the skill for those three are defaults, and `references/taste.md` says so beside each.
+Not read: Material's and Apple's type pages (no body text came back), the three.js pages on physical materials (index only) and colour management (404), and "Problems with the 60-30-10 rule" (403). Nothing here rests on them. **No source with a measurement was found for the share of an accent colour, for how much larger the leading element should be, or for how many words a section should hold.** The numbers in the skill for those three are defaults, and [taste.md](../skills/form-and-force/references/taste.md) says so beside each.
 
 ## Judging, studied
 
@@ -108,7 +108,7 @@ None of them measured anything. Together with this repository's own ten runs of 
 
 ## Where the moves come from
 
-The library in `moves.json` holds relationships in words. No layout, copy, colour or name of a site is in it. Each move was written from a site that this repository had already studied.
+The library in `skills/form-and-force/scripts/moves.json` holds relationships in words. No layout, copy, colour or name of a site is in it. Each move was written from a site that this repository had already studied.
 
 | Move | Studied in |
 |---|---|

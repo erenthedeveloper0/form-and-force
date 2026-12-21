@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-side="finished">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="pair.css">
+<title>Pair: arrive</title>
+<style>
+body { --ground: #202427; --ink: #dfe3e4; padding: 34px; }
+ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+li { position: relative; height: 262px; background: #f2f0ea; overflow: hidden; }
+time { position: absolute; left: 9px; bottom: 6px; font: 13px ui-monospace, Menlo, monospace; color: #6b6b66; z-index: 3; }
+li i { position: absolute; display: block; }
+.d { left: 30px; width: 152px; height: 96px; background: #c4552d; }
+</style>
+</head>
+<body><ol></ol>
+<script>
+const side = document.documentElement.dataset.side, crude = side === 'crude', ol = document.querySelector('ol');
+const out = (t) => 1 - Math.pow(1 - t, 4), lerp = (a, b, t) => a + (b - a) * t, clamp = (t) => Math.min(1, Math.max(0, t));
+const frame = (ms, html) => { ol.insertAdjacentHTML('beforeend', '<li>' + html + '<time>' + ms + ' ms</time></li>'); };
+for (let k = 0; k < 8; k++) { const t = k / 7, p = crude ? t : out(t); frame(Math.round(t * 700), `<i class="d" style="top:${lerp(262, 74, p)}px"></i>`); }
+</script>
+</body>
+</html>

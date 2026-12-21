@@ -9,8 +9,10 @@
 //                   with the files to fill in: .ff/direction.json (the subject), .ff/concepts.json (twelve
 //                   seeds, three treatments) and .ff/proposal.json (type, palette, motion, imagery)
 //   check-proposal  checks every step (concept.mjs, propose.mjs, direction_check.mjs), says what to answer
-//                   again, then writes .ff/plan.json and one empty sketch shell per treatment. A step that
-//                   fails three times falls back to a dealt answer, and the plan says so
+//                   again. Once the ideas hold it asks for the taste brief of the critic's first (.ff/taste.json,
+//                   taste.mjs), and only then writes .ff/plan.json and one empty sketch shell per treatment. A
+//                   step that fails three times falls back to a dealt answer, and the plan says so; the subject
+//                   and the taste brief are never dealt
 //   choose          commits the frame that won on the board: tokens, fonts, and the history that keeps the
 //                   next project away from this one. Nothing is remembered before that
 //
@@ -46,12 +48,13 @@ import { classify } from './activate.mjs';
 import { HERO_KINDS, SECTION_KINDS } from './design_facts.mjs';
 import { FACT_KINDS, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, budgetOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, keepFirst, partsOf, promptOf } from './concept.mjs';
 import { filterPool, fingerprint, loadIndex, query, recordRetrieval, registerFor, rememberChoice, scoreEntry, siteFor, withFrame } from './force.mjs';
-import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, today } from './history.mjs';
+import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, rememberTaste, today } from './history.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
 import { limitsError, parseLimits, sayLimits } from './limits.mjs';
 import { ACTIONS, derive, toCss } from './motion_tokens.mjs';
 import { css as paletteCss, hexToOklch, makePalette, STRATEGIES } from './palette.mjs';
 import { PROPOSAL_TEMPLATE, REGISTERS, STEPS, TRIES, TYPE, buildRequest, checkFingerprint, checkImagery, checkMotion, checkDealtStrategy, checkPalette, checkType, readBrand, recentChoices, rng } from './propose.mjs';
+import { checkTaste, decisionsOf, readTaste, recentTaste, skeleton } from './taste.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => JSON.parse(fs.readFileSync(path.join(HERE, f), 'utf8'));
@@ -413,7 +416,7 @@ function startJob() {
   const history = flag('no-history') ? {} : loadHistory(resolveHistory(argv));
   const job = { brief, site, guessed: s.guessed && !opt('site'), register, scope, kind: c.kind, webgl: s.webgl, has: h.has, hasWhy: h.why, own: h.own, sample: !h.own.length,
     seed: opt('seed') || crypto.randomBytes(6).toString('hex'), brand, limits: set.limits, history, recent: recentChoices(history, projectId()), frames: frames === null ? null : Number(frames) };
-  if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'proposal.json', 'sketches']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
+  if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'proposal.json', 'taste.json', 'sketches', 'flow.json', 'scores', 'signature', 'spike.json', 'storyboard', 'acts', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
   return (scope === 'L' || scope === 'XL') && !flag('deal') ? request(job) : deal(job);
 }
 
@@ -451,7 +454,8 @@ function printRequest(req) {
   L.push('  3. .ff/concepts.json   the three strongest as treatments, beat by beat. Then node concept_check.mjs --stage treatments');
   L.push('  4. .ff/critic.json     node concept_check.mjs critic-brief, for one fresh context that marks them cold');
   L.push('  5. .ff/proposal.json   your reading of the brief, and type, palette, motion and imagery for each treatment (faces and rules in .ff/request.json)');
-  L.push('  6. node start.mjs check-proposal   (says what to answer again, or writes the plan and three empty sketches)');
+  L.push('  6. node start.mjs check-proposal   (says what to answer again; once the ideas hold, asks for the taste brief)');
+  L.push('  7. .ff/taste.json      what this site always does, never does, spends on and holds back (references/taste.md §1). Then check-proposal again: it writes the plan and three empty sketches');
   L.push('Do not open the kit before step 3: a part that is looked at first becomes the idea.');
   console.log(L.join('\n'));
 }
@@ -566,7 +570,19 @@ function checkProposal() {
     f.rank = cr.ranking.findIndex((x) => x.id === t.id) + 1;
     return f;
   });
-  return writePlan(job, frames, { ranking: cr.ranking, round: concepts.round || 1, belowBar: !!cr.ranking.length && !cr.ranking[0].passes, warnings });
+  // Taste before the first line of a sketch: the brief of the strongest treatment, held to its rules. It is never dealt.
+  const lead = (cr.ranking[0] && treatments.find((t) => t.id === cr.ranking[0].id)) || treatments[0], tasteFile = path.join(FF, 'taste.json'), given = readJson(tasteFile, false);
+  if (!given) writeJson(tasteFile, skeleton(lead));
+  const about = given && treatments.find((t) => t.id === given.treatment) ? treatments.find((t) => t.id === given.treatment) : lead;
+  const taste = given && filled((given.idea || {}).line) ? checkTaste(given, { subject, treatment: about, register: job.register, frame: frames.find((f) => f.treatment.id === about.id), recent: recentTaste(loadHistory(resolveHistory(argv)), projectId()) }).map((i) => ({ step: 'taste', ...i }))
+    : [{ step: 'taste', where: 'taste.json', level: 'fail', text: `the ideas hold. Before anything is drawn, write the taste brief for ${lead.id} (${lead.title || 'the critic\'s first'}) in .ff/taste.json: the one idea, always and never, where it spends and holds back, the voice, and the ledger (references/taste.md §1)` }];
+  const unsaid = taste.filter((i) => i.level === 'fail');
+  if (unsaid.length) {
+    if (flag('json')) console.log(JSON.stringify({ status: 'FAIL', issues: unsaid, warnings, tries: req.tries, ranking: cr.ranking }, null, 2));
+    else { console.log(given ? `TASTE BRIEF: not yet. ${unsaid.length} thing(s) to answer again:` : 'PROPOSAL: the ideas hold. One thing before the sketches:'); for (const i of [...unsaid, ...taste.filter((x) => x.level === 'warn')]) console.log('  ' + say(i)); }
+    return 1;
+  }
+  return writePlan(job, frames, { ranking: cr.ranking, round: concepts.round || 1, belowBar: !!cr.ranking.length && !cr.ranking[0].passes, warnings: [...warnings, ...taste], taste: true });
 }
 // The parts a treatment's execution map calls for, with the job each was given.
 function kitOf(t) {
@@ -607,7 +623,7 @@ function deal(job) {
   return writePlan({ ...job, webgl: ctx.webgl, fp }, frames, { hand });
 }
 
-function writePlan(job, frames, { hand = null, ranking = null, round = null, belowBar = false, warnings = [] } = {}) {
+function writePlan(job, frames, { hand = null, ranking = null, round = null, belowBar = false, warnings = [], taste = false } = {}) {
   const { site, scope } = job;
   const fp = job.fp || { ...fingerprint(job.brief, { site, register: job.register, scope, has: job.has }), constraints: job.constraints || [] };
   const excluded = filterPool(KIT.parts, fp).excluded;
@@ -621,7 +637,7 @@ function writePlan(job, frames, { hand = null, ranking = null, round = null, bel
     kind: job.kind, webgl: job.webgl, has: job.has, hasWhy: job.hasWhy, ownImages: job.own, sample: job.sample, seed: job.seed, ...(hand ? { dealt: { seed: hand.seed, hand: hand.raw || null } } : {}),
     audience: job.audience || null, language: job.language || 'en', brand: job.brand || null, notes: job.notes || [], fallbacks, constraints: fp.constraints, limits: job.limits || {}, excluded,
     playbook: { expect: SITES[site].expect, proof: SITES[site].proof, imagery: SITES[site].imagery, sections: SITES[site].sections, twin: SITES[site].twin.lines },
-    fingerprint: fp, ...(ranking ? { ranking, round, belowBar } : {}), frames, chosen: null, reading,
+    fingerprint: fp, ...(ranking ? { ranking, round, belowBar } : {}), taste, frames, chosen: null, reading,
   };
   fs.mkdirSync(FF, { recursive: true });
   for (const f of frames) if (f._result) { recordRetrieval(f._result, { frame: f.label, args: ['--no-history'] }); delete f._result; }
@@ -788,6 +804,11 @@ ${f.motion.css}
     if (remembered) console.log(`(${remembered})`);
   }
   if (saved) console.log(`(${saved})`);
+  if (plan.taste) {
+    const { taste } = readTaste(ROOT);
+    if (taste && t && taste.treatment === t.id) rememberTaste(resolveHistory(argv), projectId(), decisionsOf({ taste, frame: f }));
+    else console.log(`The taste brief was written for ${taste ? taste.treatment : 'nothing'}: node taste.mjs init --treatment ${t ? t.id : 'T1'}, answer again what no longer holds, then node taste.mjs check`);
+  }
   return 0;
 }
 

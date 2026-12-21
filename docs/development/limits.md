@@ -65,6 +65,17 @@ Every hard limit in the skill and its tools, with a decision on each from the 0.
 | Similarity to a kit layout, a stock page or an earlier project | Calibrated thresholds | `layout_signature.mjs`, `design_facts.mjs` | Measured on real pages ([calibration](../../research/INSTRUMENT_CALIBRATION.md)). Change them with a new measurement only |
 | Contrast, keyboard use, target size | WCAG 2.2 AA | `audit_page.mjs`, [floor.md](../../skills/form-and-force/references/floor.md) | Not a matter of taste |
 
+## Taste: new in 0.5.1
+
+Numbers marked *default* are choices of this skill. No study was found for them ([taste research](../../research/TASTE_RESEARCH.md)).
+
+| Limit | Value | Where | Why |
+|---|---|---|---|
+| What a site always does, and never does | 3 and 3 | `taste.mjs` | *Default.* Few enough to hold in mind, and each is tied to a fact |
+| Loud sections | Quiet 1, composed 2, expressive and radical 3; never three sections in a row at one level | `taste.mjs` | *Default.* A page where everything is loud has no peak |
+| Words in a section | 35 where it is loud, 80 in the middle, 120 where it is quiet | `taste.mjs`, `measures.json` | *Default.* A reason in the ledger buys more |
+| A run that repeats a recent one | More than half of the decisions compared, against the last 6 projects | `taste.mjs` | *Default.* It is sent back, and a reason with a fact answers it |
+
 ## Hooks: kept
 
 | Limit | Value | Where | Why it stays |

@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships <span data-count="tools">24</span> command-line tools, <span data-count="shared-modules">8</span> shared modules and <span data-count="data-tables">8</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">25</span> command-line tools, <span data-count="shared-modules">9</span> shared modules and <span data-count="data-tables">10</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -26,6 +26,7 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 | [`slop_scan`](#slop_scan) | No | Read, floor |
 | [`deal`](#deal) | No | Direct |
 | [`palette`](#palette) | No | Direct (start deals one per frame) |
+| [`taste`](#taste) | No (reads the audit's report) | Direct, before the first sketch; floor |
 | [`direction_check`](#direction_check) | No | Direct |
 | [`force`](#force) | Only `check` | Direct, build, after the build |
 | [`kit`](#kit) | Only `check` | Build, floor |
@@ -138,7 +139,7 @@ node scripts/assets.mjs credits [--to <image folder>]
 
 ## gate
 
-The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, `slop_scan`), and reads `.ff/evidence.json` for the rendered ones, each of which must have run after the last change to the page's sources: the sketch board, the kit check, the audit and, for L and XL, uniqueness, the interaction check, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each.
+The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, the taste brief, `slop_scan`), and reads `.ff/evidence.json` for the rendered ones, each of which must have run after the last change to the page's sources: the sketch board, the kit check, the audit, what it measured of taste and, for L and XL, uniqueness, the interaction check, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each.
 
 ```bash
 node scripts/gate.mjs [--json]                       # 0 PASS, 1 not yet, 2 no build started
@@ -235,6 +236,31 @@ Every command accepts `--history <file>` and `--no-history`. The history is `~/.
 
 The register is read without regard to case (`--register Quiet` is `quiet`). A history or direction file that is not a JSON object is refused rather than read as empty. Exit 0, or 2 on a usage error (a missing or unknown register, a weak reason, a second swap on one frame, an unreadable file).
 
+## taste
+
+The taste brief, `.ff/taste.json`: what the site is for, written down before anything is drawn, so that every later choice has something to be judged against ([taste.md](../../skills/form-and-force/references/taste.md) §1). The model decides and this tool only refuses. It never suggests a look.
+
+```bash
+node scripts/taste.mjs init [--treatment T2]           # an empty brief, with a row for each section of the treatment
+node scripts/taste.mjs check [--json]                  # hold it to its rules; start.mjs check-proposal does this too
+node scripts/taste.mjs moves [--fact F3] [--json]      # the studied relationships, or those one fact can earn
+node scripts/taste.mjs measure [report.json] [--json]  # what the last audit measured of taste
+node scripts/taste.mjs recent [--json]                 # what recent projects decided
+node scripts/taste.mjs show                            # the brief on one page
+```
+
+| It refuses | Why |
+|---|---|
+| A line that shares nothing with the fact it names, once the brand's own name is crossed out | A rival could sign it |
+| Praise in place of a decision ("clean", "premium") | It cannot be checked or broken |
+| A decision that turned nothing down | It was the first answer |
+| A cliché without the one that comes after it | A model that is told to avoid one goes to the next |
+| A section with two jobs or two leading things, more loud sections than the register allows, a page that never rests | Dominance and pacing are decided here, not found later |
+| A move whose kind of fact the site does not have | It would be decoration |
+| More than half of its decisions the same as one of the last six projects | A house style in the making. A reason with a fact answers it |
+
+`measure` reads the facts `audit_page` recorded (`viewports[].taste`) against <span data-count="measures">23</span> measures in `measures.json`. Each value there says what it rests on: a source, or a default of this skill. What fires is a question. Fix it, or answer it under `justified` with a reason and a fact. Exit 0 when it holds, 1 when it does not, 2 when there is nothing to read.
+
 ## direction_check
 
 Checks a direction before anything is sketched: the subject model, the twin, and each frame in words and as a declared structure.
@@ -316,7 +342,7 @@ node scripts/audit_page.mjs <url|file> [more urls or /routes] [options]
 | `--chromium <path>` | Browser executable (or `FF_CHROMIUM_PATH`) |
 | `--json` | Print the full report as JSON |
 
-A path starting with `/` after an `http(s)` URL is a route on the same origin. Writes `first.jpg` (the first screen at each width, with a blurred copy), `flatplan.jpg` (every screen in order), `sheet.jpg` (the scroll and responsive contact sheet) and `report.json`: console errors, overflow (the outermost offending elements, each with how far it runs past the edge, leaving out anything inside a container that clips or scrolls sideways), broken images, font faces that failed to load and the roles left on a fallback face, focus visibility, target size, landmarks, headings, the reduced-motion response, LCP and CLS from one lab run, libraries detected, design facts with the page's structural signature, and the questions they raise. It waits for fonts before measuring.
+A path starting with `/` after an `http(s)` URL is a route on the same origin. Writes `first.jpg` (the first screen at each width, with a blurred copy), `flatplan.jpg` (every screen in order), `sheet.jpg` (the scroll and responsive contact sheet) and `report.json`: console errors, overflow (the outermost offending elements, each with how far it runs past the edge, leaving out anything inside a container that clips or scrolls sideways), broken images, font faces that failed to load and the roles left on a fallback face, focus visibility, target size, landmarks, headings, the reduced-motion response, LCP and CLS from one lab run, libraries detected, design facts with the page's structural signature, the questions they raise, and taste facts for each section (what leads, words, type, accent, shadows, curves) that [`taste measure`](#taste) reads. It waits for fonts before measuring.
 
 Three checks look for defects a still image can hide. Content that never becomes visible: each screen is scrolled into view, given time to settle, and anything still transparent, clipped or pushed off its place is listed (`unrevealed`), with full motion and again under reduced motion, where a reveal that was switched off but left hidden is the usual cause. Images out of proportion (`object-fit: fill` on a picture of a different shape) and images shown more than about 1.3 times larger than their files on the device's pixel ratio (`imagePresentation`). And a page whose document does not scroll because an element scrolls inside it (`nestedScroller`): the flatplan and the scroll shots then saw one screen, and the summary says so instead of treating the page as one screen long. A check that breaks on the page is listed as not measured (`notMeasured`), so that it is not read as clean. Exit 0 when the pages were opened and measured, whatever was found; 1 when a page could not be opened or answered with an error; 2 on a usage error (including an unknown option or viewport preset), a file that does not exist, or a missing browser.
 
@@ -370,7 +396,7 @@ node scripts/motion_strip.mjs <url|file> --trigger <what> [options]
 | `--out <dir>` | Default: `<tmp>/ff-motion/<slug>-<time>` |
 | `--json` | Print the inventory as JSON |
 
-Writes `strip.jpg` and `motion.json`, including layout shift during the moment and each animation's declared delay. `--clip` is honoured for `load` and `scroll` as well as for element triggers. A malformed trigger (`scroll:` without a range, `hover:` without a selector), an unknown `--exit`, and numbers out of range for `--span`, `--frames`, `--rate` or `--interrupt` are refused as usage errors before a browser opens. CSS animations, transitions and the Web Animations API are slowed through the DevTools playback rate, and JavaScript clocks are scaled by the same factor; video and network time are not. Exit 0; 1 when the trigger's element cannot be reached within 8 seconds, or the address answers with an error; 2 on a usage error or a missing browser.
+Writes `strip.jpg` and `motion.json`, including layout shift during the moment and each animation's declared delay. `--clip` is honoured for `load` and `scroll` as well as for element triggers. A malformed trigger (`scroll:` without a range, `hover:` without a selector), an unknown `--exit`, and numbers out of range for `--span`, `--frames`, `--rate` or `--interrupt` are refused as usage errors before a browser opens. CSS animations, transitions and the Web Animations API are slowed through the DevTools playback rate, and JavaScript clocks are scaled by the same factor; video and network time are not. Exit 0; 1 when the trigger's element cannot be reached within 8 seconds, or the address answers with an error; 2 on a usage error or a missing browser. Inside a build the strip is recorded as evidence.
 
 ## interaction_check
 
@@ -476,9 +502,12 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `evidence.mjs` | The rendered tools, `kit`, `force check`, `gate` | Records what ran, when, on what and what it found in `.ff/evidence.json`, only inside a build; holds tool names, times, paths and counts, never page text or screenshots |
 | `input.mjs` | Every tool with options; `start`, `concept_check`, `direction_check`, `gate` and `force` for their files | Refuses an unknown option, an option without its value, and an answer file of the wrong shape, in one sentence that names the place |
 | `limits.mjs` | `start`, `concept_check`, `audit_page`, `assets`, `jury_score`, `gate` | The six budgets one job can change, and what this job changed ([limits](../development/limits.md#adjustable-for-one-job)) |
+| `taste_facts.mjs` | `audit_page`, `taste` | The probe that measures taste inside the page, and the reading of its facts against `measures.json` |
 | `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback`, `start`, `force` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
 | `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |
+| `moves.json` | `taste` | <span data-count="moves">24</span> studied relationships in words, each with the kind of fact that can earn it and what it costs |
+| `measures.json` | `taste`, `audit_page` | What is measured of taste, the values, what each rests on, its usual fault and the repair |
 | `routes.json` | `route` | The reading routes: what every job of a scope reads, and what each mode and need adds or skips |
 | `catalog.json` | `force`, `kit`, `start` | Every reference F.O.R.C.E. can hand over: <span data-count="moments">38</span> moments, <span data-count="surfaces">12</span> surfaces, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments, <span data-count="experiences">3</span> experiences, each with its job, principle, adaptation, limits, source and the pages that run it |
 | `force.json` | `force` | The retrieval's taxonomy, aliases, constraints, profiles and weights, role rules and limits |

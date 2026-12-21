@@ -41,6 +41,7 @@ import { SHEET_CSS, dataUri, esc, launch, renderHtml, sleep, slug, stamp, openTa
 import { makeSheet } from './contact_sheet.mjs';
 import { LAYOUT_FACTS, rasterOf } from './layout_signature.mjs';
 import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
+import { TASTE_FACTS } from './taste_facts.mjs';
 import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
@@ -448,6 +449,7 @@ async function auditViewport(browser, url, vp, dir, label) {
     try { result.unrevealed = await revealPass(page, vp.height); } catch (e) { result.unrevealedError = String(e.message || e).split('\n')[0]; missed('content never revealed', e); }
     try { result.imagePresentation = await page.evaluate(IMAGE_FACTS); } catch (e) { missed('how the images are shown', e); }
     try { result.clippedText = await page.evaluate(CLIPPED_TEXT); } catch (e) { missed('letters cut off', e); }
+    try { await page.evaluate(() => window.scrollTo(0, 0)); result.taste = await page.evaluate(TASTE_FACTS); } catch (e) { missed('taste measures', e); }
     try { Object.assign(result, await page.evaluate(PICTURES_AND_WEIGHT)); } catch (e) { missed('pictures and weight', e); }
   }
   result.consoleErrors = log.consoleErrors; result.pageErrors = log.pageErrors;

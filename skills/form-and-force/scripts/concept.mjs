@@ -77,6 +77,7 @@ export function checkSubject(subject) {
 // The first answers. Asked the same brief, one model has the same favourites every time, whichever question it is dealt, and
 // asked for "obvious ideas" it lists bad pages and keeps the favourites (ten runs of one brief: research/CONCEPT_RESEARCH.md).
 // So it answers the eight questions where favourites turn up, first thing that comes to mind, and those answers are spent.
+export { meets, said, stems };
 export const FACT_KINDS = { mechanism: 'how it works', measures: 'its real numbers', artefacts: 'the things people here handle', vernacular: 'the words of the trade', material: 'what it is made of, and how that behaves', ritual: 'what people do around it', shape: 'how its content hangs together', equity: 'what it already owns: name, mark, place, history', tension: 'two true things that pull against each other', unsaid: 'what the category avoids showing' };
 const ORDINARY = new Set([...stems('page website site screen visitor studio brand whole every first last scroll scrolls scrolling section opens opening')]);
 const numbered = (t) => String(t || '').toLowerCase().replace(/\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/g, (w) => ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].indexOf(w) + 2).replace(/per ?cent\b|%/g, ' pct0 ');
@@ -87,6 +88,13 @@ export const vocabulary = (facts) => { const n = {}; for (const f of facts || []
 export function sameIdea(a, b, own = new Set()) {
   const of = (t) => [...stems(numbered(t))].filter((s) => !own.has(s) && !ORDINARY.has(s)), A = of(a), B = new Set(of(b)), shared = A.filter((s) => B.has(s)).length;
   return shared >= 3 && shared / Math.min(A.length, B.size) >= 0.25;
+}
+// What ties a sentence to a fact: a telling word or a number they share. The brand's name ties nothing, and neither does one word
+// of the trade, because a rival uses the same trade; two of them together do.
+export function tiedTo(line, fact, own = new Set(), name = '') {
+  const plain = words(name).length ? words(line).filter((w) => !words(name).includes(w)).join(' ') : String(line || ''), of = (t) => [...stems(numbered(t))].filter((s) => !ORDINARY.has(s) && !/^\d$/.test(s));
+  const B = of(fact), shared = of(/%/.test(line) ? `${plain} %` : plain).filter((s) => B.some((b) => b === s || (Math.min(b.length, s.length) >= 4 && (b.startsWith(s) || s.startsWith(b)))));   // glow and glowing
+  return shared.some((s) => !own.has(s)) || shared.length >= 2;
 }
 const FURNITURE = /\b(?:hero|full-bleed) (?:image|photo\w*|video|film)|\b(?:palette|serif|sans|masonry|grid of|parallax|newsletter|call to action|testimonials?|feature cards?|(?:photo|product) grid)\b/i;
 export const firstAnswers = (doc) => (Array.isArray(doc && doc.first) ? doc.first : []).filter((o) => o && filled(o.idea));

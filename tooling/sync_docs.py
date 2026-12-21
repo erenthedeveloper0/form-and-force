@@ -84,6 +84,9 @@ def counts():
     }
     out.update({f"{kind}s": kinds.count(kind) for kind in ("moment", "surface", "composition", "treatment", "experience")})
     out["parts"] = out["moments"] + out["surfaces"]
+    for name in ("moves", "measures"):
+        with open(os.path.join(SKILL, "scripts", name + ".json"), encoding="utf-8") as fh:
+            out[name] = len(json.load(fh)[name])
     return {name: str(n) for name, n in out.items()}
 
 

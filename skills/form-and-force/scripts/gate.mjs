@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: MIT
 // The finish gate. A build that start.mjs began is not finished because the
 // agent says so; it is finished when the evidence says so. The gate reads the
-// plan, runs the static checks itself (concept_check, direction_check, slop_scan,
-// the anti-clone check, what the brief ruled out) and reads .ff/evidence.json for
-// the rendered ones (sketch board, kit check, audit, uniqueness, interactions,
-// jury), each of which must have looked at the source as it is now, with its
-// report still there as it was written, and .ff/force.json for a verdict on each
-// reference F.O.R.C.E. handed a dealt frame. It prints what is missing, in the
-// order to do it, with the command for each.
+// plan, runs the static checks itself (concept_check, direction_check, the taste
+// brief, slop_scan, the anti-clone check, what the brief ruled out) and reads
+// .ff/evidence.json for the rendered ones (sketch board, kit check, audit, what it
+// measured of taste, uniqueness, interactions, jury), each of which
+// must have looked at the source as it is now, with its report still there as it
+// was written, and .ff/force.json for a verdict on each reference F.O.R.C.E. handed
+// a dealt frame. It prints what is missing, in the order to do it, with the command
+// for each.
 //
 // Without a browser (browser.mjs setup was tried and failed) the rendered checks
 // are "not run": they do not hold the build, and the report has to say that
@@ -35,6 +36,7 @@
 // Zero dependencies; Node 18+.
 
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -133,6 +135,13 @@ export function evaluate(cwd = process.cwd()) {
     }
   }
 
+  // The taste brief, for the frame that was chosen. A plan made before 0.5.1, or one that was dealt, has none and is not held to it.
+  if (plan && plan.taste) {
+    const c = node('taste.mjs', ['check', '--json', '--no-history'], cwd);
+    let out = null; try { out = JSON.parse(c.stdout); } catch { /* reported below */ }
+    add('taste', out && out.status === 'PASS', out ? (out.status === 'PASS' ? `the taste brief holds (${out.treatment})` : `taste brief: ${out.issues.filter((i) => i.level === 'fail').slice(0, 3).map((i) => `${i.where}: ${i.text}`).join(' | ')}`) : `no taste brief to hold the page to (${(c.stderr || '').trim().split('\n')[0]})`, 'answer again in .ff/taste.json (references/taste.md §1), then node taste.mjs check');
+  }
+
   // 3. Sketches compared by looking (L, XL), none of them a layout of the kit's.
   if (big) {
     const b = last('sketch board', (r) => Date.parse(r.at) >= since);
@@ -181,6 +190,13 @@ export function evaluate(cwd = process.cwd()) {
   const unseen = a ? missingWidths(a.widths, big) : [];
   const gaps = a && a.pass ? [...(unseen.length ? [`not audited at ${unseen.join(', ')}`] : []), ...(a.reduced ? [] : ['not audited with reduced motion']), ...(a.reducedHidden ? [`${a.reducedHidden} element(s) stay hidden under reduced motion`] : [])] : [];
   rendered('audit', good(a) && a.pass && !gaps.length, a ? (!a.pass ? `audit_page blockers: ${a.blockers.slice(0, 4).join('; ')}${age(a)}` : gaps.length ? `audit_page: ${gaps.join('; ')}${age(a)}` : `audit_page: no hard blockers at ${a.widths.join(', ')}, reduced motion included${age(a)}`) : 'the page was never rendered and audited', `node audit_page.mjs <page or URL>${big ? ' --viewports jury' : ''}   (then look at first.jpg, flatplan.jpg and sheet.jpg)`);
+
+  // What the audit measured of taste: each trigger is fixed, or answered with a fact.
+  if (plan && plan.taste && a && a.report) {
+    const m = node('taste.mjs', ['measure', path.resolve(cwd, a.report), '--json'], cwd);
+    let out = null; try { out = JSON.parse(m.stdout); } catch { /* reported below */ }
+    rendered('measures', good(a) && out && out.status === 'PASS', out ? (out.status === 'PASS' ? `taste, measured: nothing open${out.triggers.length ? ` (${out.triggers.length} answered with a reason)` : ''}${age(a)}` : `taste, measured: ${out.open.join(', ')}`) : `taste.mjs measure could not run: ${(m.stderr || '').trim().split('\n')[0]}`, 'node taste.mjs measure, then fix each, or answer it in .ff/taste.json, "justified"');
+  }
 
   // 9. The pictures the chosen frame planned: a page of type where pictures were promised was the measured failure of 0.4.0.
   const owed = chosen && chosen.pictures;
@@ -253,10 +269,10 @@ function hookReason(r) {
 // The build's own working files: the proposal, the plan and the sketches. Not its evidence, which every check rewrites.
 function buildDigest(cwd) {
   const ff = path.join(cwd, '.ff'); let t = 0; const parts = [];
-  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
-  try { for (const f of fs.readdirSync(path.join(ff, 'sketches'))) files.push(path.join(ff, 'sketches', f)); } catch { /* no sketches */ }
+  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'taste.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
+  for (const d of ['sketches']) try { for (const f of fs.readdirSync(path.join(ff, d))) if (/\.(?:html|json)$/.test(f)) files.push(path.join(ff, d, f)); } catch { /* none yet */ }
   for (const f of files) { const d = fileDigest(f); if (d) { parts.push(d); t = Math.max(t, fs.statSync(f).mtimeMs); } }
-  return { digest: parts.join('').slice(0, 400), t };
+  return { digest: createHash('sha256').update(parts.join('')).digest('hex'), t };
 }
 
 async function hook() {
