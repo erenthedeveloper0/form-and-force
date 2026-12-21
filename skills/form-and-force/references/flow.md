@@ -31,8 +31,10 @@ Taste comes first ([taste.md](taste.md)). The taste brief says what the page may
 | The moment is proven alone | `flow.mjs spike-brief`, then `spike` | `.ff/spike/` | one fresh juror each round |
 | The page is drawn in a row | `storyboard.mjs init`, `render`, `brief`, `check` | `.ff/storyboard/` | one fresh juror each round |
 | Each builder gets a folder | `flow.mjs handoff` | `.ff/handoff/` | |
+| The acts are joined | `assemble.mjs check`, then `build` | the page | the check |
+| One hand finishes it | `seams.mjs <url>`, then `seams.mjs finish` | `.ff/integration.json` | you, by looking |
 
-Then the floor, the taste review in rounds ([taste.md](taste.md) §14) and the jury.
+Then the floor, the taste review in rounds ([taste.md](taste.md) §14) and the jury. The gate reads every one of these and says which was skipped.
 
 A fresh critic or juror is a new context that is given one folder and nothing else. Where the host cannot start one, look cold yourself and set `"who": "same-context"`: it counts, and the gate and the report say so.
 
@@ -160,6 +162,8 @@ A builder reads this folder and nothing else. When a builder asks you something,
 
 The signature is brought in first, because the others share what it shares. Each builder makes the still page, then the key moment, then the seams, then the small responses, and then takes one thing out. A loud act comes back with two versions of its key moment. Whoever chooses did not make them: `review.mjs pick open act-<id> --files <strips> --jurors 1`.
 
+`assemble.mjs check` reads every act before it is joined and sends back what would break the page for the others: a rule that reaches outside its act, a colour or a face the tokens do not have, a second animation loop, canvas or scroller, an id used twice, a call to something the stage does not have. `build` joins them in the order of the score. It does not write over a file you have worked on since.
+
 **One stage.** `assets/stage/ff-stage.js` owns the clock, the scroll, the one WebGL canvas, reduced motion and visibility. An act registers and is told when it is on screen. If an act fails to start, the others go on and its still version stands.
 
 ## 9. One hand finishes the page
@@ -169,11 +173,11 @@ From here there is one hand, yours. Parts made well by several people do not mak
 1. **One finish.** One element with `data-finish` holds the grain, the grade and the light of the page. Take out whatever the acts brought.
 2. **One motion.** Two or three curves and the durations they go with. Give every tween one of them.
 3. **One type.** The sizes that are left after merging the ones a reader could not tell apart.
-4. **Every seam.** Look at the end, the middle and the start side by side at both widths, one seam at a time, and write down what you see. "Fine" is not something you see.
+4. **Every seam.** `seams.mjs <url>` puts the end, the middle and the start side by side at both widths. Look at one row at a time and write in `.ff/integration.json` what you see. "Fine" is not something you see.
 5. **Every length.** An act past its cap or half as long again as planned, and any stretch of a screen and a half in which nothing changes, is cut, not filled.
-6. **Take something out.** Go through [taste.md](taste.md) §13 and remove at least one thing that works.
+6. **Take something out.** Go through [taste.md](taste.md) §13 and remove at least one thing that works. Name it in `removed`; the check looks whether it was on the joined page and is gone now.
 
-Then the taste review compares this round with the last one.
+`seams.mjs finish` holds all of it to the page as it stands. Then the taste review compares this round with the last one.
 
 ## 10. When something does not pass
 

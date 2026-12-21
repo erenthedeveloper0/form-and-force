@@ -88,6 +88,7 @@ Numbers marked *default* are choices of this skill ([flow research](../../resear
 | Screens an act may run | Open 2.5, explain and prove 2, decide, act and close 1.5, the signature and its return 4 | `techniques.json` | *Default.* An act of the first scored build ran 6.8 screens with empty stretches |
 | Screens in which the scroll is held | 3 | `techniques.json` | *Default.* People recover from a short takeover and lose their place in a long one |
 | Screens of a page | Quiet 10, composed 13, expressive 16, radical 18 | `techniques.json` | *Default* |
+| A stretch in which nothing changes | 1.5 screens | `seams.mjs` | *Default.* It is a question at 1440 and at 390 |
 | Supporting moments, heavy techniques, WebGL surfaces, small responses, quiet acts | By register | `techniques.json` | *Default.* One moment is loud because the others are not |
 | Fades and hard cuts | 1 and 2 on a page | `score.mjs` | *Default.* A fade says that something ended |
 | Scores to choose from | 3, of different shape, verb and fact; 20 of 30 to be chosen | `flow.mjs` | *Default* |

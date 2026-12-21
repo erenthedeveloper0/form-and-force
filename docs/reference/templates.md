@@ -30,7 +30,7 @@
 
 ## Builder rules
 
-[`builder-rules.md`](../../skills/form-and-force/assets/builder-rules.md). What several builders have to agree on for their parts to become one page: the four files of an act and what each may hold, the order of work (the still page first, then the key moment in two versions, then the seams, then the small responses, then take one thing out), the tests at five widths, by touch, by keyboard and with reduced motion, and the limits. `flow.mjs handoff` copies it into every folder.
+[`builder-rules.md`](../../skills/form-and-force/assets/builder-rules.md). What several builders have to agree on for their parts to become one page: the four files of an act and what each may hold, the order of work (the still page first, then the key moment in two versions, then the seams, then the small responses, then take one thing out), the tests at five widths, by touch, by keyboard and with reduced motion, and the limits. `flow.mjs handoff` copies it into every folder, and `assemble.mjs check` enforces the part a script can read.
 
 ## Jury brief
 

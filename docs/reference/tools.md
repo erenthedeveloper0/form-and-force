@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships <span data-count="tools">28</span> command-line tools, <span data-count="shared-modules">12</span> shared modules and <span data-count="data-tables">12</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">30</span> command-line tools, <span data-count="shared-modules">12</span> shared modules and <span data-count="data-tables">12</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -39,6 +39,8 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 | [`interaction_check`](#interaction_check) | Yes | Floor, jury |
 | [`flow`](#flow) | Only `spike-brief` | After a frame is chosen, before any section |
 | [`storyboard`](#storyboard) | Yes | The same, before the builders start |
+| [`assemble`](#assemble) | No | Build |
+| [`seams`](#seams) | Yes (not for `finish`) | Build, and after each change to the page |
 | [`review`](#review) | Yes | Jury, in rounds; any blind choice |
 | [`jury_score`](#jury_score) | No | Jury |
 | [`feedback`](#feedback) | No | After each milestone |
@@ -475,6 +477,28 @@ node scripts/storyboard.mjs check --accept|--more "<the user's words>"
 ```
 
 `render` names frames in which nothing is drawn, frames that cannot be told apart from the one before or from the act before, and frames wider than their screen. `brief` packs the two boards for one fresh juror, and `check` counts the marks: 18 of 25, with nothing marked 1.
+
+## assemble
+
+Joins the acts that several builders made, in the order of the score ([flow.md](../../skills/form-and-force/references/flow.md) §8).
+
+```bash
+node scripts/assemble.mjs check [--json]
+node scripts/assemble.mjs build --out <page.html> [--shell <page.html>] [--force]
+```
+
+`check` reads `.ff/acts/<id>/` and sends back what would break the page for the others: markup round the section, styles that reach outside it, a colour or a typeface the tokens do not have, `!important`, a second animation loop, WebGL context or scroller, an id in two acts, a call to something `ff-stage.js` does not have. It also asks for the blind choice between two versions of each loud act's key moment. `build` writes the page at `<!-- ff:acts -->` in the shell, with `acts.css`, `acts.js` and `ff-stage.js` beside it. A file that was worked on by hand since is named and left alone unless `--force` is given.
+
+## seams
+
+The built page held to its score, and the pass in which one hand finishes it ([flow.md](../../skills/form-and-force/references/flow.md) §9).
+
+```bash
+node scripts/seams.mjs <url|file> [--out <dir>] [--json]   # seams.jpg, seams-phone.jpg, seams.json
+node scripts/seams.mjs finish [--json]                     # .ff/integration.json against the source
+```
+
+At 1440 and at 390 it measures how long each act really runs, with the room a pin takes, and names acts that pass their cap or run half as long again as planned, acts out of order, a screen and a half in which there is nothing or nothing changes, a script that failed, a page wider than the screen, and any count of `[data-finish]` other than one. It lays the end, the middle and the start of every seam side by side. `finish` holds the lead's notes: one finish, one motion, one type, a line for every seam, and something removed that was on the joined page and is gone now.
 
 ## review
 

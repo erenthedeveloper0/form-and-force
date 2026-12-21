@@ -131,6 +131,7 @@ The motion tokens come with the frame. Cast and time any sequence of two or more
   assets.mjs art --surface contour --count 4 --to <image folder>
   ```
 - **What is seen close up is scanned, photographed or modelled**: `assets.mjs material search "<what it is made of>"`. Marked low twice, it changes its source, not its shader.
+- **Builders** get their folder of `.ff/handoff/` and nothing else. `assemble.mjs build` joins their acts. Then **one hand** finishes: `seams.mjs <url>`, each seam and length looked at, one finish, one motion, one type, something taken out, `seams.mjs finish`.
 - **The kit executes, it never decides.** `kit.mjs add <the frame's parts> --to <public folder>`; `kit.mjs show <id>` gives a part's markup. Where no part does the beat, write it under the same contract ([references/kit.md](references/kit.md), [references/motion-craft.md](references/motion-craft.md)).
 - Mark each section with its row of the ledger (`data-act="J1"`) and each beat with its name (`data-beat`). Keep to its one leading thing and its words.
 - The project's stack and conventions. Real routes, every state: loading, empty, error, success, disabled, long text. Native elements first; ARIA only where they cannot do the job.
@@ -190,6 +191,8 @@ Run them, unread. Each has `--help`.
 | `scripts/review.mjs predict\|open\|close\|restore\|pick` | Rounds judged blind against the best so far; blind choices |
 | `scripts/flow.mjs init\|check\|choose\|signature\|spike\|handoff` | The page as a score, its signature proven alone, the hand-off |
 | `scripts/storyboard.mjs init\|render\|brief\|check` | Every act and seam as a rough frame |
+| `scripts/assemble.mjs check\|build` | The builders' acts, checked and joined |
+| `scripts/seams.mjs <url>\|finish` | Lengths and seams of the built page; the last pass |
 | `scripts/route.mjs --scope … --mode …` | The references a task needs, by stage |
 | `scripts/inspect_repo.mjs [dir]` | Inventory: stack, tokens, routes, motion, git state |
 | `scripts/slop_scan.mjs [dir] [--strict]` | Static scan for failures and defaults |
