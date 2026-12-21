@@ -149,7 +149,7 @@ node scripts/assets.mjs material get <id> [<id> …] --to <folder> [--size 1k|2k
 
 ## gate
 
-The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, the taste brief, `slop_scan`), and reads `.ff/evidence.json` for the rendered ones, each of which must have run after the last change to the page's sources: the sketch board, the kit check, the audit, what it measured of taste and, for L and XL, uniqueness, the interaction check, the taste review of the page as it is now, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each.
+The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, the taste brief, the score, `slop_scan`), and reads `.ff/evidence.json` for the others. The cold choice of the score, the blind choice of the signature, its spike and the storyboard have to be about the score as it is now. The rendered ones must have run after the last change to the page's sources: the sketch board, the kit check, the audit, what it measured of taste and, for L and XL, uniqueness, the interaction check, the seams, the finishing pass, the taste review of the page as it is now, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each.
 
 ```bash
 node scripts/gate.mjs [--json]                       # 0 PASS, 1 not yet, 2 no build started
@@ -158,7 +158,7 @@ node scripts/gate.mjs arm [--scope M|L|XL] | disarm | status
 node scripts/gate.mjs --hook                         # the plugin's Stop hook
 ```
 
-As a Stop hook it keeps the session working until the gate passes, and never traps it: it acts only where `.ff/gate.json` is armed and only in the session that first stopped there; a stop that changes nothing is let through, as is every stop after eight blocks, and the user is told the gate did not pass; a stop that ends on a question to the user is let through; an idle gate disarms itself. `FF_GATE=off` disables it. A review that stopped after three rounds without a pass lets the build end, and the gate says WITHOUT A PASS so that the report does too.
+As a Stop hook it keeps the session working until the gate passes, and never traps it: it acts only where `.ff/gate.json` is armed and only in the session that first stopped there; a stop that changes nothing is let through, as is every stop after eight blocks, and the user is told the gate did not pass; a stop that ends on a question to the user is let through; an idle gate disarms itself. `FF_GATE=off` disables it. A review that stopped after three rounds without a pass lets the build end, and the gate says WITHOUT A PASS so that the report does too. A spike or a storyboard that failed and was accepted in the user's words is shown as DID NOT PASS.
 
 ## browser
 

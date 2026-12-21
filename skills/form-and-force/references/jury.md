@@ -196,6 +196,15 @@ Rules the script enforces:
 
 This is the third version of the rubric. The first had eight dimensions led by originality at 20 points, which rewarded novelty for its own sake. The second had nine and none for the idea, so a polished page without one could ship. `jury_score.mjs` refuses a record marked on either, with a pointer to this one.
 
+### Taste and production, beside the ten
+
+The ten dimensions are the jury's. Two more readings stand beside them, and both come from the taste review ([taste.md](taste.md) §14), whose three jurors saw the page without its reasons:
+
+- **Taste**, three lenses out of 25.
+- **Production**, five of those marks read together, out of 25: **material** (it looks made of something), **response** (what answers the hand), **hand-offs** (one act becomes the next), **signature** (the one moment, on every input), **finish** (the small things are as good as the first screen).
+
+`jury_score.mjs` prints both and adds neither to the hundred. A page whose taste review has not passed cannot ship, whatever its total. The verdict is then REFINE, and the reason is on the line. A clever page of flat type on one colour can reach the total. It is held here.
+
 ## 7. What each register demands
 
 The thresholds are the same in every register. The register changes what earns a band, not the bar.

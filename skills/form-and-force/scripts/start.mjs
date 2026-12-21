@@ -416,7 +416,7 @@ function startJob() {
   const history = flag('no-history') ? {} : loadHistory(resolveHistory(argv));
   const job = { brief, site, guessed: s.guessed && !opt('site'), register, scope, kind: c.kind, webgl: s.webgl, has: h.has, hasWhy: h.why, own: h.own, sample: !h.own.length,
     seed: opt('seed') || crypto.randomBytes(6).toString('hex'), brand, limits: set.limits, history, recent: recentChoices(history, projectId()), frames: frames === null ? null : Number(frames) };
-  if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'proposal.json', 'taste.json', 'sketches', 'flow.json', 'scores', 'signature', 'spike.json', 'storyboard', 'acts', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
+  if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'proposal.json', 'taste.json', 'sketches', 'flow.json', 'scores', 'signature', 'spike', 'storyboard', 'handoff', 'acts', 'assembled', 'assembled.json', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
   return (scope === 'L' || scope === 'XL') && !flag('deal') ? request(job) : deal(job);
 }
 
@@ -582,7 +582,7 @@ function checkProposal() {
     else { console.log(given ? `TASTE BRIEF: not yet. ${unsaid.length} thing(s) to answer again:` : 'PROPOSAL: the ideas hold. One thing before the sketches:'); for (const i of [...unsaid, ...taste.filter((x) => x.level === 'warn')]) console.log('  ' + say(i)); }
     return 1;
   }
-  return writePlan(job, frames, { ranking: cr.ranking, round: concepts.round || 1, belowBar: !!cr.ranking.length && !cr.ranking[0].passes, warnings: [...warnings, ...taste], taste: true });
+  return writePlan(job, frames, { ranking: cr.ranking, round: concepts.round || 1, belowBar: !!cr.ranking.length && !cr.ranking[0].passes, warnings: [...warnings, ...taste], taste: true, flow: true });
 }
 // The parts a treatment's execution map calls for, with the job each was given.
 function kitOf(t) {
@@ -623,7 +623,7 @@ function deal(job) {
   return writePlan({ ...job, webgl: ctx.webgl, fp }, frames, { hand });
 }
 
-function writePlan(job, frames, { hand = null, ranking = null, round = null, belowBar = false, warnings = [], taste = false } = {}) {
+function writePlan(job, frames, { hand = null, ranking = null, round = null, belowBar = false, warnings = [], taste = false, flow = false } = {}) {
   const { site, scope } = job;
   const fp = job.fp || { ...fingerprint(job.brief, { site, register: job.register, scope, has: job.has }), constraints: job.constraints || [] };
   const excluded = filterPool(KIT.parts, fp).excluded;
@@ -637,7 +637,7 @@ function writePlan(job, frames, { hand = null, ranking = null, round = null, bel
     kind: job.kind, webgl: job.webgl, has: job.has, hasWhy: job.hasWhy, ownImages: job.own, sample: job.sample, seed: job.seed, ...(hand ? { dealt: { seed: hand.seed, hand: hand.raw || null } } : {}),
     audience: job.audience || null, language: job.language || 'en', brand: job.brand || null, notes: job.notes || [], fallbacks, constraints: fp.constraints, limits: job.limits || {}, excluded,
     playbook: { expect: SITES[site].expect, proof: SITES[site].proof, imagery: SITES[site].imagery, sections: SITES[site].sections, twin: SITES[site].twin.lines },
-    fingerprint: fp, ...(ranking ? { ranking, round, belowBar } : {}), taste, frames, chosen: null, reading,
+    fingerprint: fp, ...(ranking ? { ranking, round, belowBar } : {}), taste, flow, frames, chosen: null, reading,
   };
   fs.mkdirSync(FF, { recursive: true });
   for (const f of frames) if (f._result) { recordRetrieval(f._result, { frame: f.label, args: ['--no-history'] }); delete f._result; }
@@ -809,6 +809,7 @@ ${f.motion.css}
     if (taste && t && taste.treatment === t.id) rememberTaste(resolveHistory(argv), projectId(), decisionsOf({ taste, frame: f }));
     else console.log(`The taste brief was written for ${taste ? taste.treatment : 'nothing'}: node taste.mjs init --treatment ${t ? t.id : 'T1'}, answer again what no longer holds, then node taste.mjs check`);
   }
+  if (plan.flow) console.log('Next, before any section is built: node flow.mjs init (references/flow.md). Three shapes for the page, one chosen cold; then the signature, alone.');
   return 0;
 }
 

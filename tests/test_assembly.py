@@ -244,5 +244,58 @@ class OneHand(Joined):
         self.assertIn("a script failed: ff-stage: init needs gsap", out.stdout)
 
 
+# ---------------------------------------------------------------- the gate
+
+@require(NODE, "node")
+class Gate(Joined):
+    def gate(self, change=None):
+        out = self.run_in("gate.mjs", "--json")
+        return {c["id"]: c for c in json.loads(out.stdout)["checks"]}
+
+    def test_a_build_without_its_score_cannot_finish(self):
+        (self.ff / "flow.json").unlink()
+        got = self.gate()
+        self.assertFalse(got["score"]["ok"])
+        self.assertIn("the build began without a shape", got["score"]["text"])
+
+    def test_every_stage_is_asked_for_and_a_failure_is_not_a_pass(self):
+        got = self.gate()
+        for k in ("score", "signature", "spike", "storyboard", "seams", "integration"):
+            self.assertFalse(got[k]["ok"], k)
+        self.proven()
+        self.acts()
+        self.join()
+        self.record("seams", **{"pass": True, "faults": []})
+        self.record("integration", **{"pass": True, "removed": 1})
+        got = self.gate()
+        for k in ("score", "signature", "spike", "storyboard", "seams", "integration"):
+            self.assertTrue(got[k]["ok"], (k, got[k]["text"]))
+        _, sig = self.digests()
+        self.record("spike review", **{"pass": False, "total": 14, "round": 3, "signature": sig})
+        self.assertFalse(self.gate()["spike"]["ok"])
+        self.record("spike review", **{"pass": False, "accepted": True, "total": 14, "round": 3, "signature": sig})
+        spike = self.gate()["spike"]
+        self.assertTrue(spike["ok"])
+        self.assertIn("DID NOT PASS", spike["text"])
+
+    def test_changing_the_acts_reopens_the_storyboard(self):
+        self.proven()
+        d = load(self.ff / "flow.json")
+        act(d, "A3")["enter"]["handoff"] = "unfold"
+        (self.ff / "flow.json").write_text(json.dumps(d), encoding="utf-8")
+        got = self.gate()
+        self.assertFalse(got["storyboard"]["ok"])
+        self.assertIn("changed after the storyboard", got["storyboard"]["text"])
+        self.assertTrue(got["spike"]["ok"], "the signature is still the same one")
+
+    def test_a_plan_from_before_is_not_held_to_it(self):
+        plan = load(self.ff / "plan.json")
+        self.assertTrue(plan["flow"])
+        plan["flow"] = False
+        (self.ff / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+        got = self.gate()
+        self.assertFalse({"score", "signature", "spike", "storyboard", "seams", "integration"} & set(got))
+
+
 if __name__ == "__main__":
     unittest.main()
