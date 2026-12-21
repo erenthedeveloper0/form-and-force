@@ -28,16 +28,30 @@ export function loadEvidence(dir = process.cwd()) {
 export function record(tool, facts = {}, dir = process.cwd()) {
   const file = evidenceFile(dir);
   if (!process.env.FF_EVIDENCE && !fs.existsSync(path.dirname(file))) return false;
+  let mine = false;
   try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    mine = hold(file + '.lock');
     const d = loadEvidence(dir);
     const report = facts.report || facts.file;
     const sha = report ? fileDigest(path.resolve(dir, report)) : null;
     d.runs.push({ tool, at: new Date().toISOString(), source: sourceState(process.env.FF_EVIDENCE ? path.dirname(path.dirname(file)) : dir).digest, ...facts, ...(sha ? { sha } : {}) });
     d.runs = d.runs.slice(-KEEP);
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(d, null, 1));
+    const next = `${file}.${process.pid}`;
+    fs.writeFileSync(next, JSON.stringify(d, null, 1)); fs.renameSync(next, file);
     return true;
-  } catch { return false; }
+  } catch { return false; } finally { if (mine) try { fs.rmdirSync(file + '.lock'); } catch { /* gone already */ } }
+}
+// Several tools can run at the same time in one build, and each reads the log, adds a line and writes it back: one after the
+// other, then. A lock that is older than five seconds was left by a run that was stopped.
+function hold(lock) {
+  const wait = new Int32Array(new SharedArrayBuffer(4));
+  for (let i = 0; i < 200; i++) {
+    try { fs.mkdirSync(lock); return true; } catch (e) { if (e.code !== 'EEXIST') return false; }
+    try { if (Date.now() - fs.statSync(lock).mtimeMs > 5000) fs.rmdirSync(lock); } catch { /* let go in between */ }
+    Atomics.wait(wait, 0, 0, 15);
+  }
+  return false;
 }
 
 // ---- the page's own source ----------------------------------------------------------

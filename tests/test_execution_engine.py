@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import time
 import unittest
@@ -284,6 +285,20 @@ class Assets(unittest.TestCase):
                 self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
                 self.assertIn(says, out.stdout)
                 self.assertNotIn(not_says, out.stdout)
+
+
+# ---------------------------------------------------------------- evidence written by several tools at once
+
+@require(NODE, "node")
+class Together(Temp):
+    def test_tools_that_finish_together_all_leave_their_line(self):
+        Path(self.dir, ".ff").mkdir(exist_ok=True)
+        code = f"import {{ record }} from '{(SCRIPTS / 'evidence.mjs').as_uri()}'; record('film', {{ n: process.argv[1] }});"
+        runs = [subprocess.Popen([NODE, "--input-type=module", "-e", code, str(i)], cwd=self.dir) for i in range(10)]
+        for r in runs:
+            r.wait()
+        self.assertEqual(sorted(int(r["n"]) for r in load(Path(self.dir, ".ff", "evidence.json"))["runs"] if r["tool"] == "film"), list(range(10)))
+        self.assertEqual([p.name for p in Path(self.dir, ".ff").glob("evidence.json.*")], [], "no lock and no half-written file is left")
 
 
 # ---------------------------------------------------------------- start.mjs
