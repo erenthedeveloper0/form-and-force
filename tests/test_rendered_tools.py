@@ -484,6 +484,13 @@ class PagesThatAreNotThere(Rendered):
 
 
 class WithoutABrowser(unittest.TestCase):
+    def test_a_film_may_be_drawn_on_the_graphics_chip_and_only_when_asked(self):
+        code = f"import {{ glArgs }} from {json.dumps((Path(ROOT) / 'skills/form-and-force/scripts/browser.mjs').as_uri())}; console.log(JSON.stringify([['gpu', 'darwin'], ['gpu', 'linux'], ['gpu', 'win32'], ['', 'darwin'], ['gpu', 'sunos']].map((a) => glArgs(...a)[0])));"
+        out = subprocess.run([NODE, "--input-type=module", "-e", code], capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        soft = "--use-angle=swiftshader"
+        self.assertEqual(json.loads(out.stdout), ["--use-angle=metal", "--use-angle=gl-egl", "--use-angle=d3d11", soft, soft], "without a word, and where no chip is known, every machine draws the same")
+
     """What the rendered tools do when Playwright is absent: say so, install nothing, exit 2."""
 
     @unittest.skipUnless(NODE, "node not installed")

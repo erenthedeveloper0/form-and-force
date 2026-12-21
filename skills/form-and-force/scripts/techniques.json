@@ -79,9 +79,9 @@
  "lengths": {"about": "Screens an act may run, by what it is for. Defaults of this skill, set after an act of the first scored build ran 6.8 screens with empty stretches; long: '<why>' in the act lifts one.", "open": 2.5, "explain": 2, "prove": 2, "decide": 1.5, "act": 1.5, "close": 1.5, "signature": 4, "held": 3, "page": {"quiet": 10, "composed": 13, "expressive": 16, "radical": 18}},
  "atmosphere": ["grain", "grade", "light", "depth", "texture", "sound"],
  "budgets": {
-  "quiet": {"surfaces": 0, "highCost": 0, "cast": [2, 4], "details": 12, "quietShare": 0.5},
-  "composed": {"surfaces": 1, "highCost": 1, "cast": [3, 5], "details": 16, "quietShare": 0.34},
-  "expressive": {"surfaces": 2, "highCost": 2, "cast": [3, 6], "details": 20, "quietShare": 0.25},
-  "radical": {"surfaces": 3, "highCost": 3, "cast": [3, 6], "details": 20, "quietShare": 0.2}
+  "quiet": {"surfaces": 0, "highCost": 0, "cast": 4, "details": 12, "quietShare": 0.5},
+  "composed": {"surfaces": 1, "highCost": 1, "cast": 5, "details": 16, "quietShare": 0.34},
+  "expressive": {"surfaces": 2, "highCost": 2, "cast": 6, "details": 20, "quietShare": 0.25},
+  "radical": {"surfaces": 3, "highCost": 3, "cast": 6, "details": 20, "quietShare": 0.2}
  }
 }

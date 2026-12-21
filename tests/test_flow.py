@@ -99,7 +99,7 @@ class Score(unittest.TestCase):
         change(r"thread\.changes: A9 is not an act", lambda d: d["thread"]["changes"].update(A9="It is somewhere that does not exist."))
         # the cast and what it costs
         change(r"cast: the cast repeats hover-carry", A("A4", technique="hover-carry"))
-        change(r"cast: 2 supporting moment", A("A2", technique=None))
+        change(r"acts\.A3: a loud act names its technique", A("A3", technique=None))
         # the seams
         change(r"acts\.A3: enter\.handoff: how it is reached from A2", lambda d: act(d, "A3").pop("enter"))
         change(r"acts\.A3: enter\.how", lambda d: act(d, "A3")["enter"].update(how="nicely"))
@@ -138,6 +138,14 @@ class Score(unittest.TestCase):
         d = load(SCORES / "A.json")
         act(d, "A2").update(screens=3, long="The wait of a day and a half is the content, and it is walked at one screen a day.")
         self.assertEqual(ask("console.log(JSON.stringify(checkFlow(input, ctx).status))", d), "PASS")
+
+    def test_a_section_the_brief_keeps_quiet_owes_no_moment(self):
+        """There is a most for supporting moments and no least: a least pushed effects into sections meant to stay plain."""
+        d = load(SCORES / "A.json")
+        act(d, "A2").update(technique=None)
+        self.assertEqual(ask("console.log(JSON.stringify(checkFlow(input, ctx).status))", d), "PASS")
+        crowd = "const b = (await import('@/score.mjs')).VOCAB.budgets.radical; b.cast = 1; console.log(JSON.stringify(said(checkFlow(input, ctx))))"
+        self.assertTrue(any("supporting moments; the radical register carries at most 1" in s for s in ask(crowd, d)))
 
     def test_a_signature_that_comes_late_is_promised(self):
         d = load(SCORES / "A.json")
@@ -302,7 +310,10 @@ class Choosing(Flow):
     def test_the_critic_reads_scores_without_names_and_the_choice_becomes_the_score(self):
         out = self.flow("score-brief")
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
-        brief = (self.ff / "scores" / "brief.md").read_text(encoding="utf-8")
+        first, second = ((self.ff / "scores" / f).read_text(encoding="utf-8") for f in ("brief.md", "scores.md"))
+        self.assertNotIn("### X", first, "what you would expect is written before the scores can be seen")
+        self.assertIn("### X", second)
+        brief = first + second
         for name in ("A.json", "B.json", "Score A", "countdown", "zoom-through"):
             self.assertNotIn(name, brief)
         self.assertIn("The page this category usually gets", brief)
@@ -436,6 +447,39 @@ class HandingOut(Chosen):
         self.assertEqual((four / "rules.md").read_text(encoding="utf-8"), (SKILL / "assets" / "builder-rules.md").read_text(encoding="utf-8"))
         self.assertIn("signature", (out / "lead.md").read_text(encoding="utf-8"))
 
+    def test_what_several_acts_use_goes_to_everybody_with_a_bench(self):
+        self.proven()
+        shared = self.ff / "shared"
+        (shared / "lib").mkdir(parents=True)
+        (shared / "wall.js").write_text("// SPDX-License-Identifier: MIT\n// The wall of cups, drawn in the shared canvas.\n// draw(rect) paints it.\nexport const wall = 1;\n", encoding="utf-8")
+        (shared / "page.css").write_text("/* The faces, the header\n   and the fields. */\nbody { margin: 0 }\n", encoding="utf-8")
+        (shared / "lib" / "three.js").write_text("export {};\n", encoding="utf-8")
+        flow = json.loads((self.ff / "flow.json").read_text(encoding="utf-8"))
+        flow["lead"] = ["The header belongs to the lead: no act draws one."]
+        (self.ff / "flow.json").write_text(json.dumps(flow), encoding="utf-8")
+        out = self.flow("handoff")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        contract = (self.ff / "handoff" / "builder-4" / "contract.md").read_text(encoding="utf-8")
+        self.assertIn("- `wall.js` The wall of cups, drawn in the shared canvas. draw(rect) paints it.", contract)
+        self.assertIn("- `page.css` The faces, the header and the fields.", contract)
+        self.assertNotIn("lib/three.js", contract, "a library is not explained")
+        self.assertIn("The header belongs to the lead", contract)
+        for f in ("bench.html", "ff-stage.js", "tokens.css", "shared/wall.js", "shared/lib/three.js"):
+            self.assertTrue((self.ff / "acts" / f).is_file(), f)
+
+    def test_an_act_without_its_words_is_named(self):
+        self.proven()
+        flow = json.loads((self.ff / "flow.json").read_text(encoding="utf-8"))
+        for a in flow["acts"]:
+            a["copy"] = f"The words of {a['id']}."
+        (self.ff / "flow.json").write_text(json.dumps(flow), encoding="utf-8")
+        self.assertNotIn("no words yet", self.flow("handoff").stdout)
+        self.assertIn("The words of A4.", (self.ff / "handoff" / "builder-4" / "brief.md").read_text(encoding="utf-8"))
+        flow["acts"][3]["copy"] = ""
+        (self.ff / "flow.json").write_text(json.dumps(flow), encoding="utf-8")
+        self.assertIn("no words yet for A4:", self.flow("handoff").stdout)
+        self.assertIn("words are not a builder's to invent", (self.ff / "handoff" / "builder-4" / "brief.md").read_text(encoding="utf-8"))
+
     def test_the_contract_is_what_the_stage_can_do(self):
         """The first run promised builders a stage.gl that nobody had written. What is promised is now read from the code."""
         self.proven()
@@ -451,6 +495,21 @@ globalThis.window = globalThis;
 const { FFStage } = await import('@/../assets/stage/ff-stage.js'); let keys = [];
 FFStage.act('A1', { mount(e, stage) { keys = Object.keys(stage); } }); FFStage.init({ gsap: { registerPlugin() {}, context: () => ({ revert() {} }), ticker: { add() {}, lagSmoothing() {} } } }); FFStage.start(); await new Promise((r) => setTimeout(r, 20)); console.log(JSON.stringify(keys)); process.exit(0);"""
         self.assertEqual(named, set(module(code)))
+
+    def test_a_view_that_says_nothing_changed_is_not_drawn_again(self):
+        code = """
+globalThis.addEventListener = () => {}; globalThis.innerWidth = 1200; globalThis.innerHeight = 800; globalThis.devicePixelRatio = 1; globalThis.window = globalThis;
+globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
+let top = 0, still = false, drawn = 0; const cls = { add() {}, remove() {}, contains: () => false }, el = { dataset: { act: 'A1' }, classList: cls, getBoundingClientRect: () => ({ top, height: 800, bottom: top + 800, left: 0, width: 1200 }) };
+globalThis.document = { querySelector: () => el, querySelectorAll: () => [el], documentElement: { classList: cls }, body: { prepend() {} }, addEventListener() {}, createElement: () => ({ style: {}, setAttribute() {}, addEventListener() {} }), hidden: false };
+class WebGLRenderer { setScissorTest() {} setClearColor() {} setPixelRatio() {} getPixelRatio() { return 1; } setSize() {} setScissor() {} setViewport() {} clear() {} }
+const ticks = [], tick = () => { drawn = 0; for (const f of ticks) f(1); return drawn; };
+const { FFStage } = await import('@/../assets/stage/ff-stage.js');
+FFStage.act('A1', { mount(e, stage) { stage.view(el, { still: () => still, render() { drawn++; } }); } });
+FFStage.init({ THREE: { WebGLRenderer }, gsap: { registerPlugin() {}, context: () => ({ revert() {} }), ticker: { add: (f) => ticks.push(f), lagSmoothing() {} } } }); FFStage.start();
+const seen = [tick(), tick()]; still = true; seen.push(tick(), tick()); top = -40; seen.push(tick(), tick()); still = false; seen.push(tick()); console.log(JSON.stringify(seen)); process.exit(0);"""
+        # Moving, moving; still, still; scrolled, and still at the new place; moving again.
+        self.assertEqual(module(code), [1, 1, 0, 0, 1, 0, 1])
 
 
 JUDGE = """

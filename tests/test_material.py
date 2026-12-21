@@ -55,6 +55,19 @@ class Material(unittest.TestCase):
         env = {"FF_PLAYWRIGHT_DIR": "/nonexistent", "FF_NO_BROWSER": "1"}
         return run([NODE, "--import", stub.as_uri(), str(SCRIPTS / "assets.mjs"), "material", *args], cwd=self.dir, env={**os.environ, **env})
 
+    def test_a_picture_search_asks_for_no_larger_page_than_openverse_gives(self):
+        """Openverse answers 401 to more than 20 to a page without an account. Until 0.5.1 every ordinary search asked for 24."""
+        row = lambda i: {"id": f"{i:08d}-0000", "title": f"Road {i}", "creator": "A. Maker", "license": "cc0", "license_version": "1.0", "width": 3000, "height": 2000, "url": f"https://x.test/{i}.jpg", "thumbnail": f"https://x.test/t{i}.jpg"}
+        Path(self.dir, "stub.mjs").write_text("import fs from 'node:fs'; const rows = JSON.parse(fs.readFileSync(new URL('./rows.json', import.meta.url)));\n"
+            "globalThis.fetch = async (u) => { const q = new URL(u).searchParams, n = Number(q.get('page_size')), p = Number(q.get('page') || 1); if (!u.includes('openverse')) return new Response('', { status: 404 }); if (n > 20) return new Response('{}', { status: 401 }); return Response.json({ results: rows.slice((p - 1) * n, p * n) }); };\n", encoding="utf-8")
+        Path(self.dir, "rows.json").write_text(json.dumps([row(i) for i in range(60)]), encoding="utf-8")
+        env = {**os.environ, "FF_PLAYWRIGHT_DIR": "/nonexistent", "FF_NO_BROWSER": "1"}
+        for count, found in (("12", 12), ("24", 24)):
+            with self.subTest(count=count):
+                out = run([NODE, "--import", Path(self.dir, "stub.mjs").as_uri(), str(SCRIPTS / "assets.mjs"), "search", "winter road", "--source", "openverse", "--count", count, "--json"], cwd=self.dir, env=env)
+                self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+                self.assertEqual(out.stdout.count('"ov-'), found, out.stdout[:400])
+
     def test_a_set_is_found_fetched_and_its_origin_kept(self):
         out = self.tool("search", "wet slate")
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)

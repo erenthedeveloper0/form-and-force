@@ -9,7 +9,7 @@ One folder for each act, `.ff/acts/<id>/`:
 | File | Holds |
 |---|---|
 | `act.html` | One `<section data-act="<id>" data-beat="<beat>">` and nothing round it. No script, no style. Every `id` begins with the act's own (`A3-…`). One `<h1>` on the page, in its first act |
-| `act.css` | Every rule begins with `[data-act="<id>"]`. Colours only as `var(--ff-…)` or `color-mix()` of them, faces only as `var(--font-…)`. Names of keyframes begin with the act's id. No `!important` |
+| `act.css` | Every rule begins with `[data-act="<id>"]`, or with `html.ff-live [data-act="<id>"]` for what only the moving act needs. Colours only as `var(--ff-…)` or `color-mix()` of them, faces only as `var(--font-…)`. Names of keyframes begin with the act's id. No `!important` |
 | `act.js` | `import { FFStage } from '../ff-stage.js'`, then `FFStage.act('<id>', …)` once. It uses only what the contract lists under *The stage* |
 | `.ff/acts/<id>/note.md` | What you built, which of the small responses are in, what you could not do, and what the act shares over its seams |
 
@@ -17,13 +17,15 @@ Pictures and models go where the lead says, with their line in `credits.json`. Y
 
 ## How you work
 
-1. **Set the still page first.** The act is complete and good with scripts off: real words, one leading thing, the words the ledger allows. If it needs motion to be worth looking at, it is not finished.
-2. **Then the key moment**, at full finish. In a loud act, make two versions that differ in idea and not in a number, and film each (`motion_strip.mjs`). The lead chooses without knowing which one you prefer.
+1. **Set the still page first**, in the rules without `ff-live`. The act is complete and good with scripts off: real words, one leading thing, the words the ledger allows. If it needs motion to be worth looking at, it is not finished.
+2. **Then the key moment**, at full finish. In a loud act, make two versions that differ in idea and not in a number, the second in `.ff/acts/<id>-b/` under the same act's name, and film each (`motion_strip.mjs`; the bench opens it as `?act=<id>-b`). The lead chooses without knowing which one you prefer.
 3. **Then the seams.** Match the two frames of each seam in `frames/`. What crosses is shared under the name in the contract. Your first frame is the last frame of the act before.
 4. **Then the small responses**, all of them. Each is one input and one change.
 5. **Then take one thing out.** Say in the note what it was.
 
 ## Test before you hand back
+
+Open `.ff/acts/bench.html?act=<id>` for the act alone, and `?act=<the one before>,<id>` for its seam.
 
 - [ ] At 1440, 1280, 1024, 768 and 390 px: nothing runs over the edge, no text is hidden or cut, and the leading thing still leads. The narrow act is composed again, not made smaller.
 - [ ] With the pointer, by touch, and by keyboard alone. Focus is always visible.

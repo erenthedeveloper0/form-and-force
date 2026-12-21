@@ -33,7 +33,7 @@ Run `node skills/form-and-force/scripts/browser.mjs setup` once: it installs the
 Run `npx playwright install chromium` in the directory where Playwright is installed, or set `FF_CHROMIUM_PATH` to an existing Chromium or Chrome for Testing binary. On Linux, `npx playwright install --with-deps chromium` also installs the system libraries.
 
 **The audit hangs or shows only a loader.**
-Heavy WebGL can stall in headless Chromium. Raise `--wait`, audit a lighter route, and check the experience in a headed browser or on a device. Say in the report what was not observed.
+Heavy WebGL can stall in headless Chromium, which draws it in software. Set `FF_GL=gpu` to draw it on your graphics chip, raise `--wait`, audit a lighter route, and check the experience in a headed browser or on a device. Say in the report what was not observed.
 
 **`motion_strip` says it could not reach the trigger's element.**
 The selector did not match a visible element within 8 seconds. Check the selector, and use `--before` when something has to be opened first (a menu before its item).

@@ -15,7 +15,7 @@ from test_taste import load, module, needs_browser
 
 GOOD = {
     "act.html": '<section data-act="A4" data-beat="J3"><h2 id="A4-t">One cup</h2><img src="cup.webp" alt="A cup" width="800" height="600"></section>',
-    "act.css": '@keyframes A4-rule { to { transform: none } }\n[data-act="A4"] { color: var(--ff-ink); background: color-mix(in oklab, var(--ff-ground), var(--ff-ink) 8%); }\n@media (max-width: 700px) { [data-act="A4"] h2, [data-act="A4"] img { width: 100%; } }',
+    "act.css": '@keyframes A4-rule { to { transform: none } }\n[data-act="A4"] { color: var(--ff-ink); background: color-mix(in oklab, var(--ff-ground), var(--ff-ink) 8%); }\n@media (max-width: 700px) { [data-act="A4"] h2, [data-act="A4"] img { width: 100%; } }\nhtml.ff-live.ff-gl [data-act="A4"]:not(.ff-act-failed) { height: 200vh; }',
     "act.js": "import { FFStage } from '../ff-stage.js';\nFFStage.act('A4', { mount(el, stage) { stage.progress((p) => { el.style.setProperty('--p', p); }); return () => {}; } });",
     "note.md": "# A4\nThe cup between two rules, with both of its small responses. Nothing was left undone.",
 }
@@ -34,6 +34,7 @@ class Contract(unittest.TestCase):
         ("act.html", ' width="800"', "", r"without width and height"),
         ("act.css", '[data-act="A4"] {', "h2 {", r"\"h2\" reaches outside the act"),
         ("act.css", "[data-act=\"A4\"] img", "img", r"\"img\" reaches outside the act"),
+        ("act.css", "html.ff-live.ff-gl [data-act=\"A4\"]:not(.ff-act-failed)", "html.ff-live main", r"\"html\.ff-live main\" reaches outside the act"),
         ("act.css", "color: var(--ff-ink)", "color: #c4502c", r"#c4502c .*colours come from the tokens"),
         ("act.css", "color: var(--ff-ink)", "font-family: Georgia, serif", r"faces come from var\(--font-"),
         ("act.css", "width: 100%", "width: 100% !important", r"!important"),
@@ -109,6 +110,17 @@ class Assemble(Joined):
         out = self.run_in("assemble.mjs", "build", "--out", "part/acts.html")
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         self.assertNotIn("<html", Path(self.dir, "part", "acts.html").read_text(encoding="utf-8"), "without a shell it is the sections alone")
+
+    def test_what_the_acts_share_goes_with_the_page_and_nothing_flashes_still(self):
+        self.acts()
+        (self.ff / "acts" / "shared").mkdir()
+        (self.ff / "acts" / "shared" / "wall.js").write_text("export const wall = 1;\n", encoding="utf-8")
+        out = self.join()
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        page = Path(self.dir, "index.html").read_text(encoding="utf-8")
+        self.assertTrue(Path(self.dir, "shared", "wall.js").is_file())
+        self.assertEqual(page.count("classList.add('ff-live')"), 1)
+        self.assertLess(page.index("ff-live"), page.index("<link"), "before the first paint")
 
     def test_an_act_that_is_missing_or_shares_an_id_stops_it(self):
         self.acts()

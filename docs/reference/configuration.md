@@ -14,6 +14,7 @@ Form & Force has no configuration file. Its behaviour is set by the request you 
 | `FF_GATE=off` | `gate.mjs` (the stop hook) | Disables the finish gate in every project. `node gate.mjs --done "<the user's words>"` disarms it in one |
 | `FF_EVIDENCE` | Every tool that records evidence | Writes the evidence log to this file, even outside a build. Without it, evidence is written only where `.ff/` exists |
 | `FF_CHROMIUM_PATH` | The rendered tools | A Chromium or Chrome for Testing executable to use instead of Playwright's own. `audit_page.mjs --chromium` does the same for one run |
+| `FF_GL=gpu` | The rendered tools | Draws WebGL on this computer's graphics chip instead of in software. Films of a heavy scene take a fraction of the time (13 s against 40 in one case, on an Apple M5). Without it, every machine draws the same picture |
 | `FF_HISTORY` | `deal.mjs`, `direction_check.mjs`, `uniqueness.mjs`, `start.mjs`, `force.mjs` | Where the dealer's history is kept, instead of `~/.form-and-force/history.json`. `--history <file>` does the same for one run. F.O.R.C.E.'s log of retrieved ids and verdicts (`force-log.json`) is kept beside it |
 | `FF_LESSONS` | `feedback.mjs` | Where the lessons store is kept, instead of `~/.form-and-force/lessons.json`. `--lessons <file>` does the same for one run |
 

@@ -201,8 +201,8 @@ export function checkFlow(flow, ctx = {}) {
   }
 
   // 6. The cast, and what it costs.
-  const cast = acts.filter((a) => a.technique && a.id !== sig.act && a.id !== ret.act), used = cast.map((a) => a.technique), [cmin, cmax] = B.cast;
-  if (cast.length < cmin) fail('cast', `${cast.length} supporting moment(s); the ${register} register carries ${cmin} to ${cmax}`);
+  const cast = acts.filter((a) => a.technique && a.id !== sig.act && a.id !== ret.act), used = cast.map((a) => a.technique), cmax = B.cast;
+  // There is a most and no least: an act that is not quiet names its technique (above), and a section the taste brief keeps quiet owes none.
   if (cast.length > cmax) fail('cast', `${cast.length} supporting moments; the ${register} register carries at most ${cmax}: more is a chorus, not a cast`);
   const twice = [...new Set(used.filter((t, i) => used.indexOf(t) !== i))]; if (twice.length) fail('cast', `the cast repeats ${twice.join(', ')}: each supporting moment is a different technique`);
   const kinds = [...new Map(acts.map((a) => techOf(a.technique)).filter(Boolean).map((t) => [t.id, t])).values()], high = kinds.filter((t) => t.cost === 'high'), gpu = kinds.filter((t) => t.medium.some((m) => GPU.includes(m)));
@@ -271,7 +271,7 @@ export function describe(flow, { act = (a, i) => `${i + 1}` } = {}) {
 }
 
 // ---- the contract, from the stage's own code ------------------------------------------------------
-export const STAGE = path.join(HERE, '..', 'assets', 'stage', 'ff-stage.js');
+export const STAGE = path.join(HERE, '..', 'assets', 'stage', 'ff-stage.js'), BENCH = path.join(path.dirname(STAGE), 'bench.html');
 // What a builder may call: the keys of the object that an act is mounted with, each with the comment that stands on its line.
 export function stageKeys(file = STAGE) {
   const src = fs.readFileSync(file, 'utf8'), at = src.indexOf('const stage = {'), out = [];

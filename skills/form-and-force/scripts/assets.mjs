@@ -87,12 +87,16 @@ const licenceName = (code, version) => {
 const stripHtml = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/\s+/g, ' ').trim();
 
 // ---- search -------------------------------------------------------------------
+// Without an account Openverse gives 20 results to a page and answers 401 to a larger one, so more results are more pages.
+const OV_PAGE = 20;
 async function openverse(q, n, orientation) {
-  const base = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&mature=false&page_size=${Math.min(40, n * 2)}`;
+  const base = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&mature=false&page_size=${Math.min(OV_PAGE, n * 2)}`;
   const want = orientation === 'portrait' ? '&aspect_ratio=tall' : orientation === 'landscape' ? '&aspect_ratio=wide' : '';
-  let d = await get(base + '&size=large' + want);
-  if ((d.results || []).length < n / 2) d = await get(base + want);
-  return (d.results || []).filter((r) => r.width >= 1200 && OK_LICENCE.test(r.license)).map((r) => ({
+  let u = base + '&size=large' + want, d = await get(u);
+  if ((d.results || []).length < n / 2) d = await get(u = base + want);
+  const found = d.results || [];
+  if (n * 2 > OV_PAGE && found.length === OV_PAGE) found.push(...((await get(u + '&page=2').catch(() => ({}))).results || []));
+  return found.filter((r) => r.width >= 1200 && OK_LICENCE.test(r.license)).map((r) => ({
     id: 'ov-' + r.id.slice(0, 8), source: 'openverse', via: r.source || r.provider, title: stripHtml(r.title) || 'Untitled', creator: stripHtml(r.creator) || 'Unknown',
     licence: licenceName(r.license, r.license_version), licenceUrl: r.license_url, landing: r.foreign_landing_url, width: r.width, height: r.height,
     thumb: r.thumbnail, full: r.url, fullWidth: r.width,

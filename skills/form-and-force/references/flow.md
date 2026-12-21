@@ -90,7 +90,7 @@ A fade says that something ended. A page may have one. The same way twice in a r
 
 **The signature** stands in the first two acts, or is promised there, and comes back once, changed (§4). **The air** is what grain, grade, light and depth are for the whole page. **The details** of the whole site are the links, the focus, the press, the numbers, the forms and what happens when nobody does anything.
 
-**Choosing.** `score-brief` puts the three in one file without names, beside the category's usual page and the shapes of recent projects. The critic first writes the page they expect, then marks six things and picks. Under 20 of 30, none is good enough: `init` again. Make the critic's first change, and then stop improving the score. The next judgement is made by eye.
+**Choosing.** `score-brief` writes two pages. On the first the critic only writes down the page they expect. The second holds the three without names, beside the category's usual page and the shapes of recent projects; there they mark six things and pick. Under 20 of 30, none is good enough: `init` again. Make the critic's first change, and then stop improving the score. The next judgement is made by eye.
 
 ## 4. The signature
 
@@ -154,6 +154,8 @@ Then one fresh juror, with the same pass as the spike. This is the last cheap pl
 | `frames/` | The storyboard frames of its acts and of the seams on both sides |
 | `tokens.css`, `ff-stage.js` | The page's language, and its one stage |
 
+What several acts use goes into `.ff/shared/` before the hand-off: the signature's own module, its pictures, `page.css` (faces, header, links and fields, so that every act starts from the same ones), and `libs.js`, which exports the libraries of the page. The contract lists each file with what its first comment says. What you decide for everybody (who owns the header, how fields look) goes into `lead` in the score, a list of sentences, and is printed there too. Every act's words go into its `copy` before anything is handed out: a builder left without them invents them. Each builder tries an act on `.ff/acts/bench.html?act=<id>`, alone or beside its neighbour.
+
 A builder reads this folder and nothing else. When a builder asks you something, the answer belongs in the score: write it there and hand off again.
 
 **How many builders.** One for the signature and its return, then one for each act or pair of acts, all at once where the host can run them. Fewer than four acts: build them yourself, with the same folder. More hands save time. They do not add quality.
@@ -162,7 +164,7 @@ A builder reads this folder and nothing else. When a builder asks you something,
 
 The signature is brought in first, because the others share what it shares. Each builder makes the still page, then the key moment, then the seams, then the small responses, and then takes one thing out. A loud act comes back with two versions of its key moment. Whoever chooses did not make them: `review.mjs pick open act-<id> --files <strips> --jurors 1`.
 
-`assemble.mjs check` reads every act before it is joined and sends back what would break the page for the others: a rule that reaches outside its act, a colour or a face the tokens do not have, a second animation loop, canvas or scroller, an id used twice, a call to something the stage does not have. `build` joins them in the order of the score. It does not write over a file you have worked on since.
+`assemble.mjs check` reads every act before it is joined and sends back what would break the page for the others: a rule that reaches outside its act, a colour or a face the tokens do not have, a second animation loop, canvas or scroller, an id used twice, a call to something the stage does not have. An act is written still first: `html.ff-live` is there from the first paint when scripts run and motion is welcome, and what only the moving act needs begins with it. `build` joins them in the order of the score. It does not write over a file you have worked on since.
 
 **One stage.** `assets/stage/ff-stage.js` owns the clock, the scroll, the one WebGL canvas, reduced motion and visibility. An act registers and is told when it is on screen. If an act fails to start, the others go on and its still version stands.
 

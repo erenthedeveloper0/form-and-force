@@ -416,7 +416,7 @@ function startJob() {
   const history = flag('no-history') ? {} : loadHistory(resolveHistory(argv));
   const job = { brief, site, guessed: s.guessed && !opt('site'), register, scope, kind: c.kind, webgl: s.webgl, has: h.has, hasWhy: h.why, own: h.own, sample: !h.own.length,
     seed: opt('seed') || crypto.randomBytes(6).toString('hex'), brand, limits: set.limits, history, recent: recentChoices(history, projectId()), frames: frames === null ? null : Number(frames) };
-  if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'proposal.json', 'taste.json', 'sketches', 'flow.json', 'scores', 'signature', 'spike', 'storyboard', 'handoff', 'acts', 'assembled', 'assembled.json', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
+  if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'critic-treatments.md', 'proposal.json', 'taste.json', 'sketches', 'flow.json', 'scores', 'signature', 'spike', 'storyboard', 'handoff', 'acts', 'assembled', 'assembled.json', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
   return (scope === 'L' || scope === 'XL') && !flag('deal') ? request(job) : deal(job);
 }
 
@@ -533,6 +533,7 @@ function checkProposal() {
   const openSubject = open.filter((i) => i.level === 'fail');
   for (const step of STEPS) if (failed(step).length) {
     if (step === 'concept' && openSubject.length) continue;   // an idea cannot hold on a subject that has not been read
+    if (step === 'concept' && !(critic && critic.scores) && failed(step).every((i) => i.where === 'critic')) continue;   // the critic is still reading: nothing was tried
     req.tries[step] = (req.tries[step] || 0) + 1;
     if (req.tries[step] >= TRIES) fallbacks.push({ step, tries: req.tries[step], why: failed(step).slice(0, 3).map((i) => `${i.where}: ${i.text}`) });
   }

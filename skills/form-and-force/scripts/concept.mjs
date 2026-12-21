@@ -380,14 +380,17 @@ export function checkCritic(critic, treatments, { scope = 'L', register = 'expre
 }
 
 // What the critic reads: the brief, the subject and the three treatments. Never the seeds, the kills or who preferred what.
+// Two pages. A critic who can already see the treatments cannot say what it would have expected (seen in a run on 2026-12-21: both were in one file, and the critic said so).
 export function criticBrief({ brief, subject, treatments, register }) {
-  const L = ['# Critic\'s brief', '', 'You are reading three treatments for one website. You did not write them. Read only this page; do not open the project\'s other files.', '',
+  let L = ['# Critic\'s brief, first page', '', 'You are going to judge three ideas for one website. You did not write them. Read this page, do what it asks, and only then open the second one. Do not open the project\'s other files.', '',
     `**The brief:** ${brief}`, `**Register:** ${register}`, '', '## The subject', ''];
   const b = (subject && subject.brand) || {};
   if (b.name) L.push(`- name: ${b.name.text || ''} (literally: ${b.name.literal || '?'}; suggests: ${b.name.figurative || '?'})`);
   for (const k of ['mark', 'product', 'people', 'place', 'process', 'promise', 'audienceWorld']) if (filled(b[k])) L.push(`- ${k}: ${b[k]}`);
   for (const f of (subject && subject.facts) || []) L.push(`- ${f.id} (${f.status}): ${f.text}`);
-  L.push('', '## Stop here first', '', 'Before you read the treatments, write down the six ideas you would pitch for this brief and this subject, one sentence each: what the visitor sees happen, and to what. They go into `expected` as you wrote them, and you do not change them afterwards. A treatment you expected is not a surprise: it gets 1 or 2 for it.');
+  L.push('', '## Do this now', '', 'Write down the six ideas you would pitch for this brief and this subject, one sentence each: what the visitor sees happen, and to what. Save them as `expected` in `.ff/critic.json`:', '', '```json', JSON.stringify({ expected: ['', '', '', '', '', ''] }), '```', '', 'Then open `.ff/critic-treatments.md`. You do not change the six afterwards.', '');
+  const first = L.join('\n');
+  L = ['# Critic\'s brief, second page', '', 'Your six ideas are saved in `.ff/critic.json`. If they are not, stop and go back to the first page. A treatment you expected is not a surprise: it gets 1 or 2 for it.'];
   for (const t of treatments) {
     L.push('', `## ${t.id}: ${t.title || ''}`, '', t.idea || '', '', `From ${t.fact}. In any screenshot: ${t.rule}`, `Hero: ${t.hero && t.hero.kind}. ${(t.hero && t.hero.why) || ''}`, '', 'Opening:');
     for (const x of t.opening || []) L.push(`- ${x.at}: ${x.beat}`);
@@ -398,8 +401,8 @@ export function criticBrief({ brief, subject, treatments, register }) {
   }
   L.push('', '## Mark each treatment, 1 to 5', '', '1 is a page any agent makes, 3 is a good studio\'s competent day, 5 is the site people send each other. Give marks that separate the three. If you would not stop for any of them, say so in the marks.', '');
   for (const d of CONCEPT.critic.dimensions) L.push(`- **${d.id}**: ${d.ask}`);
-  L.push('', 'Write `.ff/critic.json` exactly in this form, with a reason of one sentence for each mark:', '', '```json', JSON.stringify({ judge: { who: 'fresh-context', saw: ['brief', 'subject', 'treatments'] }, expected: ['', '', '', '', '', ''], scores: Object.fromEntries(treatments.slice(0, 1).map((t) => [t.id, Object.fromEntries(CONCEPT.critic.dimensions.map((d) => [d.id, { mark: 0, why: '' }]))])), note: 'the one thing that would make the best of them better' }, null, 1), '```', '');
-  return L.join('\n');
+  L.push('', 'Complete `.ff/critic.json` exactly in this form, with your six ideas as they are, with a reason of one sentence for each mark:', '', '```json', JSON.stringify({ judge: { who: 'fresh-context', saw: ['brief', 'subject', 'treatments'] }, expected: ['', '', '', '', '', ''], scores: Object.fromEntries(treatments.slice(0, 1).map((t) => [t.id, Object.fromEntries(CONCEPT.critic.dimensions.map((d) => [d.id, { mark: 0, why: '' }]))])), note: 'the one thing that would make the best of them better' }, null, 1), '```', '');
+  return { first, second: L.join('\n') };
 }
 
 // ---- the file to fill in ------------------------------------------------------------

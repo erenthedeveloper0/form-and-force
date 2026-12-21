@@ -105,8 +105,14 @@ export function loadPlaywright(tool) {
   process.exit(2);
 }
 
-// WebGL in headless Chromium runs on SwiftShader; these flags keep it on instead of blocklisted.
-export const GL_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+// WebGL in headless Chromium runs on SwiftShader, which draws the same on every machine and slowly; these flags keep it on
+// instead of blocklisted. FF_GL=gpu draws on this computer's own graphics chip instead: a film of a heavy scene takes a
+// fraction of the time.
+const ANGLE = { darwin: 'metal', win32: 'd3d11', linux: 'gl-egl' };
+export const glArgs = (gl = process.env.FF_GL, platform = process.platform) => (gl === 'gpu' && ANGLE[platform]
+  ? [`--use-angle=${ANGLE[platform]}`, '--enable-gpu', '--ignore-gpu-blocklist']
+  : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']);
+export const GL_ARGS = glArgs();
 
 export async function launch(tool, executablePath = process.env.FF_CHROMIUM_PATH || null, { args = GL_ARGS } = {}) {
   const pw = loadPlaywright(tool);

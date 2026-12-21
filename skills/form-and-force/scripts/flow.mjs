@@ -34,7 +34,7 @@ import { historyFile, loadHistory, projectId, rememberTaste } from './history.mj
 import { optionError, shapeError, SHAPES } from './input.mjs';
 import { countReview, outOfRounds, packReview, PASS, reopen, roundsIn, ROUNDS, seal, shuffle, VAGUE, WHO } from './jurors.mjs';
 import { rng } from './propose.mjs';
-import { ARCS, arcOf, boardShot, checkFlow, checkSet, dealArcs, describe, drawArc, handoffOf, loadBuild, readJson, scoreDigest, seamsOf, shapeDigest, signatureDigest, STAGE, stageKeys, techOf, VOCAB } from './score.mjs';
+import { ARCS, arcOf, BENCH, boardShot, checkFlow, checkSet, dealArcs, describe, drawArc, handoffOf, loadBuild, readJson, scoreDigest, seamsOf, shapeDigest, signatureDigest, STAGE, stageKeys, techOf, VOCAB } from './score.mjs';
 import { checkTaste, contextOf, decisionsOf, readTaste, recentTaste, sheet } from './taste.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2);
@@ -72,7 +72,7 @@ const drafts = (b) => Object.fromEntries(DRAFTS.filter((k) => fs.existsSync(path
 export function draft(b, arc) {
   const rows = list(b.taste && b.taste.ledger), t = b.treatment || {}, sigRow = ((b.taste && list(b.taste.spend)[0]) || {}).on || 'open', step = arc && arc.step ? `<${arc.step}>` : undefined;
   const act = (r, i, last) => ({ id: `A${i + 1}`, row: r.id, title: '<a few words, as the visitor would call it>', beat: r.id === 'open' ? 'O1 SIG' : r.id, role: i === 0 ? 'open' : r.section === 'form' ? 'act' : last ? 'close' : 'explain | prove | decide', loud: r.loud, screens: i === 0 ? 2 : 1.5, held: 0, ...(step ? { step } : {}),
-    task: r.job, technique: r.loud === 'quiet' ? null : '<technique id, or null in a quiet act>', fact: '<fact id>', earned: '<why this technique is true here>', shows: '<what is seen to happen, in this act\'s own terms>',
+    task: r.job, technique: r.loud === 'quiet' ? null : '<technique id, or null in a quiet act>', fact: '<fact id>', earned: '<why this technique is true here>', shows: '<what is seen to happen, in this act\'s own terms>', copy: '',
     ...(i ? { enter: { handoff: '<hand-off id>', crosses: '<what goes over the seam>', how: '<what the visitor sees while the last act becomes this one>' } } : {}),
     owner: r.id === sigRow ? 'signature' : `builder-${i}`, details: ['<one input, one change>'], reduced: '<the designed still version>', phone: '<the designed touch version>',
     ...(r.loud === 'loud' ? { material: { kind: 'type | code | interface | model | photo | film | scan', what: '<the surface, the light on it, what is seen up close>', origin: '<for anything brought in: polyhaven:<id>, ambientcg:<id>, a page, the owner>', licence: '<CC0, CC BY, own work, the owner\'s>', lit: '<for code: the light map or scan it is lit or surfaced with>' } } : {}) });
@@ -85,7 +85,7 @@ export function draft(b, arc) {
       candidates: ['S1', 'S2', 'S3'].map((id) => ({ id, fact: '<a different fact for each>', technique: '<technique id>', does: '<what is seen, from the first second to the last>', input: ['scroll'] })) },
     atmosphere: Object.fromEntries(VOCAB.atmosphere.map((k) => [k, ''])),
     acts: rows.length ? rows.map((r, i) => act(r, i, i === rows.length - 1)) : [act({ id: 'open', loud: 'loud', job: '<its one job>' }, 0, false)],
-    details: ['<site-wide: links, focus, press, cursor, numbers, form states, idle>'],
+    lead: [], details: ['<site-wide: links, focus, press, cursor, numbers, form states, idle>'],
     performance: { first: '<what paints first>', heavy: '<the heaviest thing, and when it starts loading>', phone: '<what a phone does not get, and what it gets instead>' },
   };
 }
@@ -124,33 +124,35 @@ function scoreBrief() {
   const pb = b.plan.playbook || {}, stock = list(pb.sections || pb.expects).map((s) => (typeof s === 'string' ? s : s.section || s.name || s.id)).filter(Boolean), twin = [].concat(pb.twin || []).join(' ').replace(/[.\s]+$/, '');
   put(path.join(scoresDir(b), 'brief.md'), `# Choose the shape of a page
 
-You wrote none of these. Read this file only, and write only \`choice.json\` beside it.
+Three plans for one page are waiting in the file beside this one. You wrote none of them. Read this page, do what it asks, and only then open the other. Write only \`choice.json\`.
 
 The request was: "${b.plan.brief || ''}"
 
-## 1. Before you read on
+Write in "expected" in \`choice.json\` the page you would expect for that request: its parts, in order, and its one effect. Save it. Then open \`scores.md\` and leave "expected" as it is.
+`);
+  put(path.join(scoresDir(b), 'scores.md'), `# Three scores
 
-Write in "expected" the page you would expect for that request: its parts, in order, and its one effect.
+If "expected" in \`choice.json\` is still empty, go back to \`brief.md\` first.
 
-## 2. What it must not be
+## 1. What the page must not be
 
 ${twin ? `The page this category usually gets: ${twin}` : `The page this category usually gets${stock.length ? `: ${stock.join(', ')}` : ', as you wrote it'}`}.
-${recent.length ? `Shapes the last runs used: ${recent.map((c) => [c.taste.arc && (arcOf(c.taste.arc) || {}).name, c.taste.verb && `it ${c.taste.verb}s`].filter(Boolean).join(', ')).filter(Boolean).join(' · ') || 'none recorded'}.` : ''}
+${recent.length ? `Shapes the last runs used: ${recent.map((c) => [c.taste.arc && (arcOf(c.taste.arc) || {}).name, c.taste.verb && `it ${c.taste.verb}s`].filter(Boolean).join(', ')).filter(Boolean).join(' · ') || 'none recorded'}.` : 'No earlier run is recorded, so "distance" is measured against the usual page and the one you expected.'}
 
-## 3. Three scores
+## 2. The three
 
 One bar for each part: its height is how loud it is, its length how long it runs.
 
 ${order.map((k, i) => `### ${LETTERS[i]}\n\n${describe(all[k])}`).join('\n\n')}
 
-## 4. Mark each from 1 to 5
+## 3. Mark each from 1 to 5
 
 ${Object.entries(SCORE_MARKS).map(([k, v]) => `- **${k}** ${v}`).join('\n')}
 
 1 is absent, 3 works, 5 is an example you would show a colleague. Beside each mark, say which part it rests on. Then pick one, and say what to change first in it. A pick needs ${SCORE_PASS} of 30 and no mark of 1. If none has that, pick none: "pick": "none", and say what all three lack.
 `);
   put(path.join(scoresDir(b), 'choice.json'), { critic: { who: WHO.join(' | '), wrote: false }, expected: '', scores: Object.fromEntries(LETTERS.map((l) => [l, Object.fromEntries(Object.keys(SCORE_MARKS).map((k) => [k, { mark: 0, seen: '<which part, and what in it>' }]))])), pick: 'X | Y | Z | none', why: '', fix: '' });
-  console.log('Wrote .ff/scores/brief.md. Give that file to one fresh context that has seen nothing of this work; it answers in .ff/scores/choice.json. Then: node flow.mjs choose');
+  console.log('Wrote .ff/scores/brief.md. Give that file to one fresh context that has seen nothing of this work. It says what it expects first, then opens scores.md, and answers in .ff/scores/choice.json. Then: node flow.mjs choose');
   return 0;
 }
 export function readChoice(c, deal) {
@@ -210,7 +212,7 @@ function signature() {
   const pages = c.map((x) => path.join(b.dir, '.ff', 'signature', x.id, 'index.html'));
   if (!flag('take')) {
     const made = c.filter((x, i) => { if (fs.existsSync(pages[i])) return false; put(pages[i], PREVIS(x, null)); return true; });
-    console.log(`${made.length ? `Wrote ${made.map((x) => `.ff/signature/${x.id}/index.html`).join(', ')}. ` : ''}Make each a rough film of a few seconds, in greys, with real timing. Then film each and let three jurors choose blind:\n${c.map((x) => `  node motion_strip.mjs .ff/signature/${x.id}/index.html --trigger ${list(x.input).includes('scroll') ? 'scroll:0-1800' : list(x.input).includes('time') ? 'load' : '<press:selector | hover:selector>'} --clip viewport --out .ff/signature/${x.id}`).join('\n')}\n  node review.mjs pick open signature --files ${c.map((x) => `.ff/signature/${x.id}/strip.jpg`).join(',')} --task "The one moment a visitor would tell somebody about"\n  node review.mjs pick close signature, then node flow.mjs signature --take`);
+    console.log(`${made.length ? `Wrote ${made.map((x) => `.ff/signature/${x.id}/index.html`).join(', ')}. ` : ''}Make each a rough film of a few seconds, in greys, with real timing. Then film each and let three jurors choose blind:\n${c.map((x) => `  node motion_strip.mjs .ff/signature/${x.id}/index.html --trigger ${list(x.input).includes('scroll') ? 'scroll:0-1800' : list(x.input).includes('time') ? 'load' : '<click:selector | key:Space | hover:selector>'} --clip viewport --out .ff/signature/${x.id}`).join('\n')}\n  node review.mjs pick open signature --files ${c.map((x) => `.ff/signature/${x.id}/strip.jpg`).join(',')} --task "The one moment a visitor would tell somebody about"\n  node review.mjs pick close signature, then node flow.mjs signature --take`);
     return 0;
   }
   const pick = latest(loadEvidence(b.dir), 'taste pick', (r) => r.name === 'signature'); if (!pick) throw new Stop('no blind pick called "signature" has been closed: node flow.mjs signature says how');
@@ -281,7 +283,16 @@ function spike() {
 
 // ---- one folder for each builder ---------------------------------------------------------------------------------
 const orderOf = (flow) => { const sig = (list(flow.acts).find((a) => a.id === (flow.signature || {}).act) || {}).owner, all = [...new Set(list(flow.acts).map((a) => a.owner))]; return { first: sig, rest: all.filter((o) => o !== sig) }; };
-export function contract(flow, { keys = stageKeys(), brief = '' } = {}) {
+// What several acts use, with what each script says about itself in its first comment.
+export function sharedFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { recursive: true }).map(String).filter((f) => fs.statSync(path.join(dir, f)).isFile() && !/(?:^|[\\/])(?:lib[\\/]|\.)/.test(f)).sort().map((f) => {
+    const head = /\.m?js$/.test(f) ? fs.readFileSync(path.join(dir, f), 'utf8').split('\n') : [], from = head.findIndex((l) => l.startsWith('//') && !/SPDX/.test(l));
+    if (/\.css$/.test(f)) { const c = /\/\*([\s\S]*?)\*\//.exec(fs.readFileSync(path.join(dir, f), 'utf8')); return { file: f.split(path.sep).join('/'), says: c ? c[1].replace(/\s+/g, ' ').trim() : '' }; }
+    const to = from < 0 ? 0 : head.slice(from).findIndex((l) => !l.startsWith('//')); return { file: f.split(path.sep).join('/'), says: from < 0 ? '' : head.slice(from, from + (to < 0 ? 12 : to)).map((l) => l.replace(/^\/\/ ?/, '')).join(' ').trim() };
+  });
+}
+export function contract(flow, { keys = stageKeys(), brief = '', shared = [] } = {}) {
   const sig = flow.signature || {};
   return `# The contract every builder keeps
 
@@ -297,7 +308,7 @@ ${keys.map((k) => `- \`stage.${k.call}\` ${k.note}`).join('\n')}
 
 ${flow.sharedCanvas ? 'WebGL acts draw into the one canvas behind the page, through `stage.view`.' : 'The page has no shared canvas: at most one act draws in WebGL, through `stage.view`. Ask the lead before you add another.'} You start no animation loop, no WebGL context, no smooth scroller and no scroll listener of your own.
 
-## Every seam
+${shared.length ? `## Shared files\n\nSeveral acts use these, so nobody changes them alone. A script takes them as \`../shared/<file>\`; HTML and CSS as \`shared/<file>\`.\n\n${shared.map((s) => `- \`${s.file}\`${s.says ? ` ${s.says}` : ''}`).join('\n')}\n\n` : ''}${list(flow.lead).length ? `## Decided for everybody\n\n${list(flow.lead).map((x) => `- ${x}`).join('\n')}\n\n` : ''}## Every seam
 
 ${seamsOf(flow).map((s) => `- **${s.from} → ${s.to}**, ${(handoffOf(s.by) || { name: s.by }).name}: ${s.how}${s.crosses ? ` What crosses: ${s.crosses}.` : ''}`).join('\n')}
 
@@ -316,7 +327,7 @@ The lead adds grain and grade once, for the whole page. You add none.
 function actBrief(flow, a, taste) {
   const i = flow.acts.indexOf(a), t = techOf(a.technique), sig = flow.signature || {}, row = list(taste && taste.ledger).find((r) => r.id === a.row), prev = flow.acts[i - 1], next = flow.acts[i + 1], h = a.enter && handoffOf(a.enter.handoff), nh = next && next.enter && handoffOf(next.enter.handoff);
   return [`# ${a.id}: ${a.title}`, '', `${a.role}, ${a.loud}, ${a.screens} screen${Number(a.screens) === 1 ? '' : 's'}${a.held ? `, of which ${a.held} held` : ''}.${a.beat ? ` Beat: ${a.beat}.` : ''}${a.step ? ` Its step in the arc: ${a.step}.` : ''}`, '', `**The visitor's task here:** ${a.task}`,
-    ...(row ? ['', `**From the ledger (${row.id}):** its one job: ${row.job} What leads: ${row.dominant}. Words: ${a.words || row.words} at most. Already left out: ${row.cut}`] : []), ...(a.copy ? ['', `**The words:** ${a.copy}`] : []),
+    ...(row ? ['', `**From the ledger (${row.id}):** its one job: ${row.job} What leads: ${row.dominant}. Words: ${a.words || row.words} at most. Already left out: ${row.cut}`] : []), '', `**The words:** ${filled(a.copy) ? a.copy : 'not given yet. Ask the lead for them before you set any: words are not a builder\'s to invent.'}`,
     '', ...(t ? [`## What happens: ${t.name}`, '', ...(a.shows ? [a.shows, ''] : []), `The kind of thing it is: ${t.does}.`, '', `- True here because: ${a.earned} (${a.fact})`, `- Nearest kit parts: ${t.kit.length ? `${t.kit.join(', ')} (kit.mjs show <id>)` : 'none; write it'}`, `- Less motion: ${a.reduced}`, `- Phone: ${a.phone}`] : ['## Nothing performs here', '', 'A quiet act: familiar forms, set with great care.']),
     ...(a.material ? ['', `## Made of`, '', `${a.material.kind}: ${a.material.what}${filled(a.material.origin) ? ` From ${a.material.origin}, ${a.material.licence}.` : ''}${filled(a.material.lit) ? ` Lit or surfaced with ${a.material.lit}.` : ''} Its files are in the project already, or the lead fetches them. Never draw in code what a scan or a photograph should be.`] : []),
     ...(a.id === sig.act ? ['', '## This is the signature', '', `It was chosen by eye and has passed on its own. Bring \`.ff/spike/\` into the page unchanged in kind. Keyboard: ${sig.keyboard} Phone: ${sig.phone} Less motion: ${sig.reduced}`] : []),
@@ -333,7 +344,7 @@ function handoff() {
   if (!sb || (!sb.pass && !sb.accepted) || sb.shape !== shapeDigest(flow)) throw new Stop(sb && (sb.pass || sb.accepted) ? 'the acts or seams changed after the storyboard was reviewed: node storyboard.mjs render, brief, check' : 'the storyboard has not passed: node storyboard.mjs init');
   const out = path.join(b.dir, '.ff', 'handoff'), ord = orderOf(flow), builders = {}; for (const a of flow.acts) (builders[a.owner] ||= []).push(a);
   fs.rmSync(out, { recursive: true, force: true });
-  const tokens = path.join(b.dir, '.ff', 'tokens.css'), words = contract(flow, { brief: b.plan && b.plan.brief }), seams = seamsOf(flow);
+  const shared = path.join(b.dir, '.ff', 'shared'), tokens = path.join(b.dir, '.ff', 'tokens.css'), words = contract(flow, { brief: b.plan && b.plan.brief, shared: sharedFiles(shared) }), seams = seamsOf(flow);
   for (const [who, acts] of Object.entries(builders)) {
     const to = path.join(out, who.replace(/[^\w-]+/g, '-')), near = seams.filter((s) => acts.some((a) => a.id === s.from || a.id === s.to)).map((s) => s.id);
     put(path.join(to, 'brief.md'), acts.map((a) => actBrief(flow, a, b.taste)).join('\n\n---\n\n')); put(path.join(to, 'contract.md'), words);
@@ -341,19 +352,21 @@ function handoff() {
     fs.copyFileSync(path.join(HERE, '..', 'assets', 'builder-rules.md'), path.join(to, 'rules.md')); fs.copyFileSync(STAGE, path.join(to, 'ff-stage.js')); if (fs.existsSync(tokens)) fs.copyFileSync(tokens, path.join(to, 'tokens.css'));
     for (const id of [...acts.map((a) => a.id), ...near]) for (const w of [1440, 390]) { const f = boardShot(b.dir, id, w); if (fs.existsSync(f)) { fs.mkdirSync(path.join(to, 'frames'), { recursive: true }); fs.copyFileSync(f, path.join(to, 'frames', path.basename(f))); } }
   }
-  fs.mkdirSync(path.join(b.dir, '.ff', 'acts'), { recursive: true }); fs.copyFileSync(STAGE, path.join(b.dir, '.ff', 'acts', 'ff-stage.js'));
+  const bench = path.join(b.dir, '.ff', 'acts'); fs.mkdirSync(bench, { recursive: true }); fs.copyFileSync(STAGE, path.join(bench, 'ff-stage.js')); fs.copyFileSync(BENCH, path.join(bench, 'bench.html')); if (fs.existsSync(tokens)) fs.copyFileSync(tokens, path.join(bench, 'tokens.css'));
+  if (fs.existsSync(shared)) fs.cpSync(shared, path.join(bench, 'shared'), { recursive: true });
   const loud = flow.acts.filter((a) => a.loud === 'loud' && a.id !== flow.signature.act && a.id !== flow.signature.returns.act).map((a) => a.id);
   put(path.join(out, 'lead.md'), `# The lead's order of work
 
 1. **${ord.first}** brings the signature in first (${builders[ord.first].map((a) => a.id).join(', ')}): the others share what it shares.
 2. Then all at once, one builder for each folder, and nothing but that folder: ${ord.rest.map((o) => `**${o}** (${builders[o].map((a) => a.id).join(', ')})`).join('; ') || 'nobody else'}.
-3. Each hands back \`.ff/acts/<id>/\` with act.html, act.css, act.js and note.md${loud.length ? `. For ${loud.join(', ')} also two or more versions of the key moment, filmed. Choose without knowing which is which: \`node review.mjs pick open act-${loud[0]} --files <strips> --jurors 1\`` : ''}.
+3. Each hands back \`.ff/acts/<id>/\` with act.html, act.css, act.js and note.md${loud.length ? `. For ${loud.join(', ')} also a second version of the key moment, in \`.ff/acts/${loud[0]}-b/\`, both filmed. Choose without knowing which is which: \`node review.mjs pick open act-${loud[0]} --files <strips> --jurors 1\`` : ''}.
 4. \`node assemble.mjs check\`, then \`node assemble.mjs build --shell <page> --out <page>\`: the acts in the order of the score.
 5. You are now the only hand. One finish over the whole page, one motion, one type. \`node seams.mjs <url>\` lays every seam and every length side by side. Take something out. Write it in .ff/integration.json; \`node seams.mjs finish\`.
 6. The floor, the taste review in rounds, the jury.
 `);
   put(path.join(out, 'manifest.json'), { version: 2, created: new Date().toISOString(), flow: scoreDigest(b.dir), first: ord.first, parallel: ord.rest, builders: Object.fromEntries(Object.entries(builders).map(([k, v]) => [k, v.map((a) => a.id)])) });
   record('handoff', { pass: true, builders: Object.keys(builders).length, shape: shapeDigest(flow) }, b.dir);
+  const mute = flow.acts.filter((a) => !filled(a.copy)).map((a) => a.id); if (mute.length) console.log(`  ! no words yet for ${mute.join(', ')}: write them as "copy" in .ff/flow.json and hand off again, or a builder will invent them`);
   console.log(`HAND-OFF: ${Object.keys(builders).length} folder(s) in .ff/handoff/, and lead.md. First ${ord.first}; then together ${ord.rest.join(', ') || 'nobody'}.`);
   return 0;
 }

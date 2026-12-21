@@ -37,7 +37,10 @@ export const FFStage = {
       gsap.ticker.add((t) => L.lenis && L.lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
     }
-    mq.addEventListener('change', () => { if (mq.matches && L.lenis) { L.lenis.destroy(); L.lenis = null; } for (const fn of L.onReduced) fn(mq.matches); });
+    // `ff-live` on <html>: scripts run and motion is welcome. assemble.mjs sets it before the first paint, so that an act
+    // written still first is not seen still for a moment.
+    const live = () => document.documentElement.classList[mq.matches ? 'remove' : 'add']('ff-live'); live();
+    mq.addEventListener('change', () => { live(); if (mq.matches && L.lenis) { L.lenis.destroy(); L.lenis = null; } for (const fn of L.onReduced) fn(mq.matches); });
     document.addEventListener('visibilitychange', () => { L.visible = !document.hidden; });
     let last = performance.now() / 1000;
     gsap.ticker.add(() => {
@@ -96,9 +99,14 @@ function drawViews(dt, t) {
   const r = L.renderer; if (!r || L.lost) return;
   const H = innerHeight;
   let any = false;
-  for (const v of L.views) {
-    const rect = v.el.getBoundingClientRect();
-    if (rect.bottom <= 0 || rect.top >= H || rect.width === 0) continue;
+  const seen = [];
+  for (const v of L.views) { const rect = v.el.getBoundingClientRect(); if (rect.bottom > 0 && rect.top < H && rect.width > 0) seen.push([v, rect]); }
+  // A canvas keeps its picture until it is drawn again: when every view says that nothing changed, and none has moved,
+  // the frame is left out. A page that stands still costs nothing.
+  const where = [innerWidth, H, r.getPixelRatio(), ...seen.flatMap(([, b]) => [b.left, b.top, b.width, b.height])].join();
+  if (seen.length && where === L.where && seen.every(([v]) => v.still && v.still())) return;
+  L.where = where;
+  for (const [v, rect] of seen) {
     if (!any) { r.setScissor(0, 0, innerWidth, H); r.setViewport(0, 0, innerWidth, H); r.clear(); any = true; }
     const x = rect.left, y = H - rect.bottom;
     r.setViewport(x, y, rect.width, rect.height); r.setScissor(x, y, rect.width, rect.height);
@@ -136,7 +144,7 @@ function mountAct(id, def) {
     share(name, value) { L.shared.set(name, value); owned.shared.push(name); for (const f of L.waiting.get(name) || []) f(value); }, // hand something over the seam under a name: an element, a place, a colour, a uniform
     shared(name, fn) { if (L.shared.has(name)) fn(L.shared.get(name)); L.waiting.set(name, [...(L.waiting.get(name) || []), fn]); }, // fn(value) with what another act shared, now or when it does
     get renderer() { return ensureRenderer(); }, // the page's one WebGLRenderer, for render targets; null without WebGL
-    view(target, api) { if (!ensureRenderer()) return null; const v = { el: target, ...api }; L.views.add(v); owned.views.push(v); return v; }, // draw over target's box in the shared canvas: { render(renderer, rect, dt, t), resize(rect) }. Runs only on screen. Null without WebGL
+    view(target, api) { if (!ensureRenderer()) return null; const v = { el: target, ...api }; L.views.add(v); owned.views.push(v); return v; }, // draw over target's box in the shared canvas: { render(renderer, rect, dt, t), resize(rect), still() }. Runs only on screen; still() returns true when the picture has not changed, and then no frame is drawn. Null without WebGL
     frame(fn) { const f = (dt, t) => { const b = box(); if (b.bottom > 0 && b.top < innerHeight) fn(dt, t); }; L.frames.add(f); owned.frames.push(f); return () => L.frames.delete(f); }, // fn(dt, t) on the page's one clock, only while the act is on screen; returns a stop
     get lenis() { return L.lenis; }, // the smooth scroller, or null; use it to scroll to a place
   };

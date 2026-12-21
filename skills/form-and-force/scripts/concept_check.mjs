@@ -13,7 +13,7 @@
 //                                         each stage includes the ones before it; the default is critic
 //   node concept_check.mjs moves [--json]  the moves and lenses a seed may answer, with their questions
 //   node concept_check.mjs template        a blank concepts file to fill in
-//   node concept_check.mjs critic-brief    write .ff/critic-brief.md: all the critic reads, and nothing else
+//   node concept_check.mjs critic-brief    write the critic's two pages: the subject first, then the treatments
 //
 // It checks that the work was done and holds together. Whether an idea is good
 // is for the critic, then for whoever looks at the board (references/concept.md).
@@ -78,8 +78,9 @@ if (cmd === 'critic-brief') {
   const open = checkTreatments(doc, ctx).filter((i) => i.level === 'fail');
   if (open.length) { console.error(`concept_check: the treatments are not ready for a critic (${open.length} open; first: ${open[0].where}: ${open[0].text}). Run: node concept_check.mjs --stage treatments`); process.exit(1); }
   const out = path.join(dir, 'critic-brief.md');
-  fs.writeFileSync(out, criticBrief({ brief: request.brief || direction.project || '', subject: ctx.subject, treatments, register }));
-  console.log(`critic's brief: ${out}\nGive this file, and nothing else, to one fresh context (a subagent or a second session) or to the user. It writes ${path.join(dir, 'critic.json')}. Then: node concept_check.mjs`);
+  const pages = criticBrief({ brief: request.brief || direction.project || '', subject: ctx.subject, treatments, register });
+  fs.writeFileSync(out, pages.first); fs.writeFileSync(path.join(dir, 'critic-treatments.md'), pages.second);
+  console.log(`critic's brief: ${out}\nGive this file, and nothing else, to one fresh context (a subagent or a second session) or to the user. It asks for six ideas first, and then sends the critic to the treatments. The answer is ${path.join(dir, 'critic.json')}. Then: node concept_check.mjs`);
   process.exit(0);
 }
 

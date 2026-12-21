@@ -10,6 +10,7 @@
 //                      the page: the acts at <!-- ff:acts --> in the shell (or at the end of its <main>), acts.css and
 //                      acts.js beside it. Without a shell, acts.html holds the sections alone, for a framework to take.
 //                      A joined file that was changed by hand since is kept, and named, unless --force
+//                      .ff/acts/shared/ (what several acts use) goes with it, to shared/
 //
 // What it refuses: an act with no section of its own or with another's; CSS that reaches outside the act, or brings a
 // colour or a typeface; script with its own loop, context or scroller; a stage call that does not exist; one id in two
@@ -49,7 +50,7 @@ export function rulesOf(css) {
 const top = (sel) => { const out = []; let d = 0, s = ''; for (const c of sel) { if (c === '(' || c === '[') d++; if (c === ')' || c === ']') d--; if (c === ',' && !d) { out.push(s.trim()); s = ''; } else s += c; } return [...out, s.trim()].filter(Boolean); };
 
 export function lintAct(id, { html = '', css = '', js = '', note = '' }, keys = stageKeys().map((k) => k.key)) {
-  const out = [], fail = (where, text) => out.push({ act: id, where, text }), esc = id.replace(/[^\w-]/g, ''), mine = new RegExp(`^(?:html(?:\\.[\\w-]+)?\\s+)?\\[data-act=(["']?)${esc}\\1\\]`);
+  const out = [], fail = (where, text) => out.push({ act: id, where, text }), esc = id.replace(/[^\w-]/g, ''), mine = new RegExp(`^(?:html(?:\\.[\\w-]+)*\\s+)?\\[data-act=(["']?)${esc}\\1\\]`);
   // The section.
   const body = html.replace(/<!--[\s\S]*?-->/g, '').trim(), sections = [...body.matchAll(/data-act=["']([^"']+)["']/g)].map((m) => m[1]);
   if (!body) fail('act.html', 'is empty');
@@ -108,6 +109,7 @@ function check() {
   if (flag('json')) console.log(JSON.stringify({ status: issues.length ? 'FAIL' : 'PASS', acts: b.flow.acts.map((a) => a.id), issues }, null, 2)); else { say(issues); console.log(`ACTS: ${issues.length ? `${issues.length} thing(s) to send back to their builders` : `${b.flow.acts.length} keep the contract. Next: node assemble.mjs build --shell <page> --out <page>`}`); }
   return issues.length ? 1 : 0;
 }
+export const LIVE = "<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ff-live')</script>";
 const need = () => { const b = loadBuild(); if (!b.flow) throw new Stop('no score here: node flow.mjs init', 2); return b; };
 function build() {
   const b = need(), out = opt('out'), shell = opt('shell'); if (!out) throw new Stop('--out <page.html> is where the page goes', 2);
@@ -123,6 +125,8 @@ function build() {
     let page = fs.readFileSync(shell, 'utf8');
     if (page.includes('<!-- ff:acts -->')) page = page.replace('<!-- ff:acts -->', () => sections); else if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, (m) => `${sections}\n${m}`); else throw new Stop(`${shell} has neither <!-- ff:acts --> nor a <main>`, 2);
     if (!/acts\.css/.test(page)) page = page.replace(/<\/head>/i, (m) => `<link rel="stylesheet" href="./acts.css">\n${m}`);
+    // Before the first paint, so that an act written still first is not seen still for a moment.
+    if (!page.includes("classList.add('ff-live')")) page = page.replace(/<head(?:\s[^>]*)?>/i, (m) => `${m}\n${LIVE}`);
     files[path.basename(out)] = page;
   } else files['acts.html'] = sections + '\n';
   // From here on one hand finishes the page. What that hand changed is not written over.
@@ -130,6 +134,7 @@ function build() {
   const at = (f) => path.join(to, f), key = (f) => path.relative(b.dir, at(f)), touched = Object.keys(files).filter((f) => fs.existsSync(at(f)) && was[key(f)] !== fileDigest(at(f)) && !(shell && path.resolve(shell) === at(f)) && fs.readFileSync(at(f), 'utf8') !== files[f]);
   if (touched.length && !flag('force')) throw new Stop(`${touched.join(', ')} ${touched.length > 1 ? 'were' : 'was'} changed by hand since ${touched.length > 1 ? 'they were' : 'it was'} joined, and nothing was written. Work on in the page, or --force to join again from the acts`);
   for (const [f, text] of Object.entries(files)) { fs.mkdirSync(path.dirname(at(f)), { recursive: true }); fs.writeFileSync(at(f), text); }
+  const shared = path.join(src, 'shared'); if (fs.existsSync(shared)) fs.cpSync(shared, path.join(to, 'shared'), { recursive: true });
   // The page as it was joined, to see later that what the finishing hand says it took out was really there.
   const kept = path.join(b.dir, '.ff', 'assembled'); fs.rmSync(kept, { recursive: true, force: true }); for (const f of Object.keys(files)) if (f !== 'ff-stage.js') { fs.mkdirSync(path.dirname(path.join(kept, f)), { recursive: true }); fs.writeFileSync(path.join(kept, f), files[f]); }
   fs.writeFileSync(seal, JSON.stringify({ at: new Date().toISOString(), files: Object.fromEntries(Object.keys(files).map((f) => [key(f), fileDigest(at(f))])) }, null, 2) + '\n');
