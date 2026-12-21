@@ -224,7 +224,27 @@ It is **not** finished because everything works, because the list is ticked, or 
 
 ## 14. Judging a round
 
-The builder never marks its own taste. A fresh context does, from pictures, with the taste brief beside it ([jury.md](jury.md)).
+The builder never marks its own taste. `review.mjs` runs the round, with three fresh contexts that did not build and do not see each other.
+
+| Lens | Marks five things from 1 to 5 |
+|---|---|
+| Art director (`art`) | idea · dominance · restraint · material · pacing |
+| Type and colour director (`type`) | scale · setting · colour · words · finish |
+| Motion and interaction director (`motion`) | character · response · handoffs · signature · calm |
+
+**What the marks mean.** 1 a fault anyone sees · 2 works, and any agent would have made it · 3 decided, with something still loose · 4 a studio would sign it · 5 I would show this to a colleague as the example. Most good work is 3 and 4. A lens passes at 18 of 25 with no mark under 3 (*default*).
+
+**The order**
+1. `review.mjs predict` The builder writes down the marks it expects from each lens, and what this round took away. The file is sealed.
+2. `review.mjs open` Each juror gets a pack: the taste brief on a page, the pictures and strips of the last audit, the calibration pairs, and the round beside the best round so far, as X and Y, in an order that differs between jurors.
+3. *Calibrate.* Before the page, each juror answers six pairs from `assets/pairs/`. A pair shows one subject with a fault and with its repair, and one of the six has no difference. Five right of six, or the marks are set aside and a new juror is asked.
+4. *Compare, then mark.* X or Y, for each of the five things, before any number. A model judge is steadier when it compares, and prefers what came first (J2 to J6).
+5. *The largest thing first.* One finding is named the biggest. The next round starts there, not with the easy ones.
+6. `review.mjs close` checks the answers, lifts the seal, and says PASS, AGAIN or STOP.
+
+**Taste only goes up.** A round replaces the best one only when two of three jurors chose it without knowing which it was. Otherwise the best one stays, and `review.mjs restore` brings its source back. **Each round removes something,** by name, and the check looks for it in the source. **After three rounds without a pass it stops** and the user sees the best round, the marks and the open findings. Another round on the same idea is then the user's decision.
+
+**A juror that writes "feels premium"** has said nothing. A finding points at a file and a place, says what is seen there, why it is wrong on this page, and the smallest change that would show whether the juror is right.
 
 ## 15. Borrowed relationships
 

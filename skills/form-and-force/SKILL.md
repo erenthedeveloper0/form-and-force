@@ -17,7 +17,9 @@ Taste decides what to leave out, where to spend, when to hold back, when a frame
 
 1. **Write it down before you draw.** `.ff/taste.json`: the one idea, three things this site always does and three it never does, where it spends and where it stays plain, the sector's cliché and the one that comes after it, a voice, and a ledger with one job and one leading thing for each section. A brief that a rival could sign is refused, and no sketch is handed out before it holds.
 2. **Restraint is the default.** One signature, earned by a fact. When in doubt, take something out.
-3. **No house style.** A run that decides most things as a recent one did is sent back.
+3. **You never mark your own taste.** Three fresh jurors do, each checked first on pairs with a known answer.
+4. **It only goes up.** A round stays only if they choose it blind over the best one so far. Each round takes something away. After three without a pass you stop and show the user.
+5. **No house style.** A run that decides most things as a recent one did is sent back.
 
 [references/taste.md](references/taste.md): §1 before the first sketch, §2–13 while you derive and before every review, §14 when a round is ready. What it measures is a question that a reason from the subject answers, never a ban.
 
@@ -36,7 +38,7 @@ Taste decides what to leave out, where to spend, when to hold back, when a frame
 ```
 start → read → invent (seeds, treatments, critic) → taste brief → sketch, board, choose
       → derive → imagery → build → floor → uniqueness → interactions
-      → jury → gate → report
+      → taste review (rounds) → jury → gate → report
 ```
 
 ## Stance
@@ -148,7 +150,9 @@ Look at `first.jpg`, `flatplan.jpg` and `sheet.jpg` after every audit. The hard 
 
 ## 7. Sit the jury
 
-The rubric is in ([references/jury.md](references/jury.md)); judge the rendered work, never the memory of the code.
+**Taste, in rounds** ([references/taste.md](references/taste.md) §14; L and XL). Film the designed moments (`motion_strip.mjs <url> --trigger load --reduced`), then `review.mjs predict`, `open`, one fresh context for each of the three folders, `close`. Start the next round with the biggest finding and take one thing out.
+
+**Then the jury** ([references/jury.md](references/jury.md)); judge the rendered work, never the memory of the code.
 
 1. **Who judges:** never the builder. A fresh context or the user gets the evidence and [assets/jury-brief.md](assets/jury-brief.md) and nothing else until its cold read is written (XL, and L with a new direction).
 2. **Cold read** from `first.jpg` alone, then the flatplan; then the **twin test**: what the page does that the twin does not. Differences of finish only mean the direction failed.
@@ -180,6 +184,7 @@ Run them; you need not read them. Each explains itself with `--help`.
 | `scripts/start.mjs "<brief>"\|check-proposal\|choose\|show` | Opens a job, checks the proposal, writes the plan, commits the choice |
 | `scripts/concept_check.mjs [--stage …]\|moves\|critic-brief` | Seeds, treatments, the critic's marks |
 | `scripts/taste.mjs init\|check\|moves\|measure\|show` | The taste brief, relationships to borrow, what is measured of taste |
+| `scripts/review.mjs predict\|open\|close\|restore\|pick` | Rounds judged blind against the best so far; blind choices |
 | `scripts/route.mjs --scope … --mode …` | The references a task needs, by stage |
 | `scripts/inspect_repo.mjs [dir]` | Inventory: stack, tokens, routes, motion, git state |
 | `scripts/slop_scan.mjs [dir] [--strict]` | Static scan for failures and defaults |

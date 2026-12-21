@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships <span data-count="tools">25</span> command-line tools, <span data-count="shared-modules">9</span> shared modules and <span data-count="data-tables">10</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">26</span> command-line tools, <span data-count="shared-modules">10</span> shared modules and <span data-count="data-tables">10</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -37,6 +37,7 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 | [`uniqueness`](#uniqueness) | No (reads the audit's or the board's output) | Floor, jury |
 | [`motion_strip`](#motion_strip) | Yes | Jury |
 | [`interaction_check`](#interaction_check) | Yes | Floor, jury |
+| [`review`](#review) | Yes | Jury, in rounds; any blind choice |
 | [`jury_score`](#jury_score) | No | Jury |
 | [`feedback`](#feedback) | No | After each milestone |
 | [`gate`](#gate) | No (reads the evidence) | Finish (a hook) |
@@ -139,7 +140,7 @@ node scripts/assets.mjs credits [--to <image folder>]
 
 ## gate
 
-The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, the taste brief, `slop_scan`), and reads `.ff/evidence.json` for the rendered ones, each of which must have run after the last change to the page's sources: the sketch board, the kit check, the audit, what it measured of taste and, for L and XL, uniqueness, the interaction check, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each.
+The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, the taste brief, `slop_scan`), and reads `.ff/evidence.json` for the rendered ones, each of which must have run after the last change to the page's sources: the sketch board, the kit check, the audit, what it measured of taste and, for L and XL, uniqueness, the interaction check, the taste review of the page as it is now, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each.
 
 ```bash
 node scripts/gate.mjs [--json]                       # 0 PASS, 1 not yet, 2 no build started
@@ -148,7 +149,7 @@ node scripts/gate.mjs arm [--scope M|L|XL] | disarm | status
 node scripts/gate.mjs --hook                         # the plugin's Stop hook
 ```
 
-As a Stop hook it keeps the session working until the gate passes, and never traps it: it acts only where `.ff/gate.json` is armed and only in the session that first stopped there; a stop that changes nothing is let through, as is every stop after eight blocks, and the user is told the gate did not pass; a stop that ends on a question to the user is let through; an idle gate disarms itself. `FF_GATE=off` disables it.
+As a Stop hook it keeps the session working until the gate passes, and never traps it: it acts only where `.ff/gate.json` is armed and only in the session that first stopped there; a stop that changes nothing is let through, as is every stop after eight blocks, and the user is told the gate did not pass; a stop that ends on a question to the user is let through; an idle gate disarms itself. `FF_GATE=off` disables it. A review that stopped after three rounds without a pass lets the build end, and the gate says WITHOUT A PASS so that the report does too.
 
 ## browser
 
@@ -396,7 +397,7 @@ node scripts/motion_strip.mjs <url|file> --trigger <what> [options]
 | `--out <dir>` | Default: `<tmp>/ff-motion/<slug>-<time>` |
 | `--json` | Print the inventory as JSON |
 
-Writes `strip.jpg` and `motion.json`, including layout shift during the moment and each animation's declared delay. `--clip` is honoured for `load` and `scroll` as well as for element triggers. A malformed trigger (`scroll:` without a range, `hover:` without a selector), an unknown `--exit`, and numbers out of range for `--span`, `--frames`, `--rate` or `--interrupt` are refused as usage errors before a browser opens. CSS animations, transitions and the Web Animations API are slowed through the DevTools playback rate, and JavaScript clocks are scaled by the same factor; video and network time are not. Exit 0; 1 when the trigger's element cannot be reached within 8 seconds, or the address answers with an error; 2 on a usage error or a missing browser. Inside a build the strip is recorded as evidence.
+Writes `strip.jpg` and `motion.json`, including layout shift during the moment and each animation's declared delay. `--clip` is honoured for `load` and `scroll` as well as for element triggers. A malformed trigger (`scroll:` without a range, `hover:` without a selector), an unknown `--exit`, and numbers out of range for `--span`, `--frames`, `--rate` or `--interrupt` are refused as usage errors before a browser opens. CSS animations, transitions and the Web Animations API are slowed through the DevTools playback rate, and JavaScript clocks are scaled by the same factor; video and network time are not. Exit 0; 1 when the trigger's element cannot be reached within 8 seconds, or the address answers with an error; 2 on a usage error or a missing browser. Inside a build the strip is recorded as evidence, which `review` asks for.
 
 ## interaction_check
 
@@ -428,6 +429,26 @@ Actions: `click:<sel>` (a tap at a touch width), `hover:<sel>`, `unhover`, `focu
 
 After each action it waits until nothing finite is animating (CSS, Web Animations, GSAP), up to `--settle`, instead of sleeping a fixed time. Motion driven by a hand-written `requestAnimationFrame` loop is invisible to that wait: give those steps a `wait:`. The inventory's grammar is in [motion-craft.md §15](../../skills/form-and-force/references/motion-craft.md#15-proving-that-every-trigger-fires). Without `--plan`, the inventory in `.ff/interactions.json` is played when there is one. An interaction with a `viewports` list is run only at those widths; one whose widths were all left out of the run is reported NOT RUN, never passed. A hover at a touch width without a `touch` path is NOT RUN too, with a note. Writes `interactions.json` (its path is what the jury record cites). Exit 0 every check passed, 1 an interaction or a probe failed, 2 a usage error, an unreadable inventory or a missing browser.
 
+## review
+
+Taste judged in rounds that can only go up ([taste.md](../../skills/form-and-force/references/taste.md) §14). The builder never marks its own page.
+
+```bash
+node scripts/review.mjs predict --marks art=18,type=17,motion=16 --why "<where it is weakest>" [--removed "…" --gone "<selector or text>"]
+node scripts/review.mjs open | close [--json] | recall <lens> | status [--json] | restore
+node scripts/review.mjs more "<the user's words>"
+node scripts/review.mjs pick open <name> --files a.jpg,b.jpg[,…] [--jurors 1-3] [--task "…"]
+node scripts/review.mjs pick close <name> [--json]
+```
+
+1. **`predict`** seals what the builder expects of each juror. From the second round on it also says what was taken away, and the check looks for it in the source.
+2. **`open`** needs a current audit at five widths with its measures answered, and a current film strip. It writes one folder for each lens: art direction, type and colour, motion and interaction. Each goes to one fresh context, with nothing else.
+3. **Each juror is checked first**: six pairs of crude and finished work whose answers are known, one of them the same picture twice. Under five right, its marks are not used and `recall` draws new pairs for a new juror.
+4. **Then it compares** this round with the best one so far, without being told which is which, and only then marks five things out of five.
+5. **`close`** lifts the seals. A round is kept when two of three would keep it. It passes with 18 of 25 or more from each juror and nothing under 3. After three rounds without a pass it stops, and only the user can ask for `more`. `restore` brings back the source of the best round and sets aside what is there.
+
+`pick` is the same blind choice between versions of one thing, with the letters dealt again for each juror. Exit 0 when done or passed; 1 for not yet, AGAIN or STOP; 2 when it cannot run.
+
 ## jury_score
 
 Checks a jury's record (`.ff/jury.json`) against its evidence, totals the marks and derives the verdict.
@@ -457,6 +478,8 @@ The ship threshold is 86. The record is refused (INVALID) when the juror is the 
 The interaction check binds the record. `evidence.interactions` gives its status, or the path of its JSON report. When it failed, the failure must be recorded as one of the disqualifiers it can prove (dead interactions, broken animation states, broken functionality, unusable navigation, an accessibility defect) and components and interaction cannot be marked strong. A components mark of strong or above must cite what was operated: keyboard, focus, touch, states or the check itself.
 
 The verdict follows the cause. REDIRECT for a concept finding or disqualifier, a twin test that found differences of finish only (or found the twin better), weak originality, or specificity under its minimum. REWORK for a system finding or disqualifier, a twin test that fails only on the first screen, or art direction, composition or motion under its minimum. REFINE for a total under 86, components under its minimum, any weak dimension, an execution disqualifier, or a failed floor. A record written for the first rubric (eight dimensions, with craft and authenticity) is refused with a pointer to `template`, because its weights cannot be converted honestly. With `--previous`, it names the findings that survived a round and the marks that fell. Exit 0 SHIP, 1 REFINE, REWORK or REDIRECT, 2 INVALID, 3 BLOCKED (no rendered evidence: the verdict is provisional).
+
+Beside the ten dimensions it shows what the taste review marked, and from the same marks how the page was made: material, response, hand-offs, signature and finish, out of 25. They add nothing to the hundred. A page whose plan has a taste brief cannot SHIP until its review has passed; the verdict is then REFINE at best.
 
 ## contact_sheet
 
@@ -503,6 +526,7 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `input.mjs` | Every tool with options; `start`, `concept_check`, `direction_check`, `gate` and `force` for their files | Refuses an unknown option, an option without its value, and an answer file of the wrong shape, in one sentence that names the place |
 | `limits.mjs` | `start`, `concept_check`, `audit_page`, `assets`, `jury_score`, `gate` | The six budgets one job can change, and what this job changed ([limits](../development/limits.md#adjustable-for-one-job)) |
 | `taste_facts.mjs` | `audit_page`, `taste` | The probe that measures taste inside the page, and the reading of its facts against `measures.json` |
+| `jurors.mjs` | `review` | The three lenses and what each marks, the pairs that check a juror's eye, the seals, and the rule that decides a round |
 | `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback`, `start`, `force` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
 | `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |

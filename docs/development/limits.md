@@ -75,6 +75,9 @@ Numbers marked *default* are choices of this skill. No study was found for them 
 | Loud sections | Quiet 1, composed 2, expressive and radical 3; never three sections in a row at one level | `taste.mjs` | *Default.* A page where everything is loud has no peak |
 | Words in a section | 35 where it is loud, 80 in the middle, 120 where it is quiet | `taste.mjs`, `measures.json` | *Default.* A reason in the ledger buys more |
 | A run that repeats a recent one | More than half of the decisions compared, against the last 6 projects | `taste.mjs` | *Default.* It is sent back, and a reason with a fact answers it |
+| A juror's eye | 5 of 6 pairs right | `jurors.mjs` | By guessing, about one in sixty would get there with three answers to choose from |
+| To pass a taste review | 18 of 25 from each of three jurors, nothing under 3 | `jurors.mjs` | *Default*, kept from the first scored build |
+| Taste rounds | 3, then the user decides | `review.mjs` | The first scored build went to four and did not pass. More rounds were not what it lacked |
 
 ## Hooks: kept
 

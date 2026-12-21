@@ -5,7 +5,7 @@
 // plan, runs the static checks itself (concept_check, direction_check, the taste
 // brief, slop_scan, the anti-clone check, what the brief ruled out) and reads
 // .ff/evidence.json for the rendered ones (sketch board, kit check, audit, what it
-// measured of taste, uniqueness, interactions, jury), each of which
+// measured of taste, uniqueness, interactions, taste review, jury), each of which
 // must have looked at the source as it is now, with its report still there as it
 // was written, and .ff/force.json for a verdict on each reference F.O.R.C.E. handed
 // a dealt frame. It prints what is missing, in the order to do it, with the command
@@ -222,6 +222,13 @@ export function evaluate(cwd = process.cwd()) {
       const open = refs.filter((id) => !judged.has(id));
       add('refs', open.length === 0, open.length ? `no verdict on ${open.length} of ${refs.length} reference(s): ${open.join(', ')}` : `a verdict on each of the ${refs.length} reference(s)`, `node force.mjs feedback ${open.join(' ') || '<id>'} --verdict used|adapted|unused|redundant|failed|generic [--note "why"]`);
     }
+    // Rounds judged by fresh jurors: passed, or stopped after the last one with the best round in place and the user told.
+    if (plan && plan.taste) {
+      const v = last('taste review'), there = v && v.bestSource === src.digest && !proof(v), marks = v && Object.entries(v.bestMarks || v.marks || {}).map(([k, n]) => `${k} ${n}/25`).join(', ');
+      const text = !v ? 'no taste review: nobody but the builder has judged the taste of this page' : proof(v) ? `taste review: ${proof(v)}` : v.verdict === 'AGAIN' ? `taste review: round ${v.round} did not pass (${marks})` : !there ? `taste review: the page is not the round that was judged best (round ${v.best})`
+        : v.verdict === 'PASS' ? `taste review: PASS in round ${v.round} (${marks})${v.cold ? '; a juror was the builder, looking cold: say so' : ''}` : `taste review: stopped after round ${v.round} WITHOUT A PASS (${marks}); show the user the best round and say so`;
+      rendered('review', there && ['PASS', 'STOP'].includes(v.verdict), text, !v || v.verdict === 'AGAIN' ? 'node review.mjs predict, open, three fresh jurors, close (references/taste.md §14)' : 'node review.mjs restore brings the best round back; a page that changed since is judged in a new round');
+    }
     const j = last('jury score');
     const shipped = good(j) && j.verdict === 'SHIP';
     const spent = good(j) && j.verdict === 'REFINE' && j.round >= j.limit;
@@ -270,7 +277,7 @@ function hookReason(r) {
 function buildDigest(cwd) {
   const ff = path.join(cwd, '.ff'); let t = 0; const parts = [];
   const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'taste.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
-  for (const d of ['sketches']) try { for (const f of fs.readdirSync(path.join(ff, d))) if (/\.(?:html|json)$/.test(f)) files.push(path.join(ff, d, f)); } catch { /* none yet */ }
+  for (const d of ['sketches', 'review']) try { for (const f of fs.readdirSync(path.join(ff, d))) if (/\.(?:html|json)$/.test(f)) files.push(path.join(ff, d, f)); } catch { /* none yet */ }
   for (const f of files) { const d = fileDigest(f); if (d) { parts.push(d); t = Math.max(t, fs.statSync(f).mtimeMs); } }
   return { digest: createHash('sha256').update(parts.join('')).digest('hex'), t };
 }
