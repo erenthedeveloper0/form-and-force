@@ -47,6 +47,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, slug, stamp, openTarget } from './browser.mjs';
+import { waitStill } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
 
@@ -246,6 +247,8 @@ async function capture(browser, reduced) {
       await sleep(260);
       await shoot(`y=${y}`, clip);
     }
+    // What the last position sets going by itself is part of what a visitor sees there.
+    if ((await waitStill(page)).moved) await shoot(`y=${Number(m[2])}, at rest`, clip);
   } else {
     const step = span / (opts.frames - 1);
     let clip = null, t0;

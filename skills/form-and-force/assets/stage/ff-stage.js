@@ -129,23 +129,26 @@ function mountAct(id, def) {
   const el = document.querySelector(`[data-act="${id}"]`);
   if (!el) { console.warn(`ff-stage: no section for act ${id}`); return; }
   const owned = { views: [], frames: [], reduced: [], ctx: [], offs: [], shared: [] };
+  // What an act gives the stage runs inside other acts and inside the one clock. When it fails, this act has failed, and no other.
+  let told = '';
+  const safe = (fn) => (...a) => { try { return fn(...a); } catch (e) { el.classList.add('ff-act-failed'); if (told !== String(e)) { told = String(e); console.error(`ff-stage: act ${id} failed`, e); } return undefined; } };
   const box = () => (el.parentElement && el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el).getBoundingClientRect();
   const stage = {
     gsap: L.gsap, // GSAP, with ScrollTrigger registered when the lead passed it
     ScrollTrigger: L.ScrollTrigger, // for pins and scrubs of this act; null when the page has none
     THREE: L.THREE, // three.js, or null
     get reduced() { return L.mq.matches; }, // true under prefers-reduced-motion
-    onReduced(fn) { L.onReduced.add(fn); owned.reduced.push(fn); }, // fn(on) when the visitor changes the setting
+    onReduced(fn) { const f = safe(fn); L.onReduced.add(f); owned.reduced.push(f); }, // fn(on) when the visitor changes the setting
     narrow: () => innerWidth < 768, // true on a phone's width
     context(fn) { const c = L.gsap.context(fn, el); owned.ctx.push(c); return c; }, // put every tween and trigger in here: it is reverted on clean-up
-    progress(fn) { const off = follow(() => { const b = box(); return -b.top / Math.max(1, b.height - innerHeight); }, fn); owned.offs.push(off); return off; }, // fn(p): 0 when the act's top meets the top of the screen, 1 when its end meets the bottom
-    enter(fn) { const off = follow(() => 1 - box().top / innerHeight, fn); owned.offs.push(off); return off; }, // fn(p): the seam in. 0 when the act shows at the bottom edge, 1 when it fills the screen
-    leave(fn) { const off = follow(() => 1 - box().bottom / innerHeight, fn); owned.offs.push(off); return off; }, // fn(p): the seam out. 0 when its end shows at the bottom edge, 1 when it is gone
+    progress(fn) { const off = follow(() => { const b = box(); return -b.top / Math.max(1, b.height - innerHeight); }, safe(fn)); owned.offs.push(off); return off; }, // fn(p): 0 when the act's top meets the top of the screen, 1 when its end meets the bottom
+    enter(fn) { const off = follow(() => 1 - box().top / innerHeight, safe(fn)); owned.offs.push(off); return off; }, // fn(p): the seam in. 0 when the act shows at the bottom edge, 1 when it fills the screen
+    leave(fn) { const off = follow(() => 1 - box().bottom / innerHeight, safe(fn)); owned.offs.push(off); return off; }, // fn(p): the seam out. 0 when its end shows at the bottom edge, 1 when it is gone
     share(name, value) { L.shared.set(name, value); owned.shared.push(name); for (const f of L.waiting.get(name) || []) f(value); }, // hand something over the seam under a name: an element, a place, a colour, a uniform
-    shared(name, fn) { if (L.shared.has(name)) fn(L.shared.get(name)); L.waiting.set(name, [...(L.waiting.get(name) || []), fn]); }, // fn(value) with what another act shared, now or when it does
+    shared(name, fn) { const f = safe(fn); if (L.shared.has(name)) f(L.shared.get(name)); L.waiting.set(name, [...(L.waiting.get(name) || []), f]); }, // fn(value) with what another act shared, now or when it does
     get renderer() { return ensureRenderer(); }, // the page's one WebGLRenderer, for render targets; null without WebGL
-    view(target, api) { if (!ensureRenderer()) return null; const v = { el: target, ...api }; L.views.add(v); owned.views.push(v); return v; }, // draw over target's box in the shared canvas: { render(renderer, rect, dt, t), resize(rect), still() }. Runs only on screen; still() returns true when the picture has not changed, and then no frame is drawn. Null without WebGL
-    frame(fn) { const f = (dt, t) => { const b = box(); if (b.bottom > 0 && b.top < innerHeight) fn(dt, t); }; L.frames.add(f); owned.frames.push(f); return () => L.frames.delete(f); }, // fn(dt, t) on the page's one clock, only while the act is on screen; returns a stop
+    view(target, api) { if (!ensureRenderer()) return null; const v = { el: target, ...api }; for (const k of ['render', 'resize', 'still']) if (v[k]) v[k] = safe(v[k].bind(v)); L.views.add(v); owned.views.push(v); return v; }, // draw over target's box in the shared canvas: { render(renderer, rect, dt, t), resize(rect), still() }. Runs only on screen; still() returns true when the picture has not changed, and then no frame is drawn. Null without WebGL
+    frame(fn) { const run = safe(fn), f = (dt, t) => { const b = box(); if (b.bottom > 0 && b.top < innerHeight) run(dt, t); }; L.frames.add(f); owned.frames.push(f); return () => L.frames.delete(f); }, // fn(dt, t) on the page's one clock, only while the act is on screen; returns a stop
     get lenis() { return L.lenis; }, // the smooth scroller, or null; use it to scroll to a place
   };
   let cleanup = null;

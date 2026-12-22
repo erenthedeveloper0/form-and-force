@@ -56,6 +56,8 @@ Then taste and flow. The two sites built with the concept engine had an idea and
 - **The audit waits for a scene to have its turn.** A caption in a scene held by `position: sticky` was called never revealed when its turn fell between two scroll steps, and a line still rising out of its mask was called cut off. A line that stays cut inside a mask used to be missed, because the audit scrolled the mask itself; now it is named.
 - **A film strip no longer prints the address of its page.** In a blind choice it told the juror which version was which.
 - **What the finishing hand takes out in an act counts** after the acts are joined again. The page as it was first joined stays as the reference for as long as the score is the same.
+- **Every picture is taken at rest.** The audit photographed each screen a third of a second after it scrolled there, and the seams after two thirds, so that a scene that plays by itself was judged half way: a closing name still open, a result still transparent. They wait until the screen stands still now, and a scroll film ends with the picture at rest.
+- **An act that fails takes no other act with it.** What one act hands to the shared stage runs inside another act, and an error there used to stop that one instead.
 - **A picture search** asks Openverse for no more than it gives without an account, and reads a second page when it needs one. It used to be refused.
 - **Checking a proposal while the critic is still reading** does not count as one of the three tries.
 - **The guide to the jury** listed the marks of 0.5.0. It lists the ten that the tool uses.

@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dataUri, launch, openTarget, renderHtml, esc } from './browser.mjs';
+import { waitStill } from './page_probes.mjs';
 import { said } from './concept.mjs';
 import { latest, loadEvidence, outDir, record, sourceFiles, sourceState } from './evidence.mjs';
 import { optionError } from './input.mjs';
@@ -72,7 +73,7 @@ async function measure() {
       const pics = []; for (let y = 0, i = 0; y <= end + 1 && i < 90; y += h / 2, i++) { await go(y); steps.push(y / h); pics.push(`data:image/jpeg;base64,${(await page.screenshot({ type: 'jpeg', quality: 40 })).toString('base64')}`); }
       const blank = await browser.newPage(), seen = await blank.evaluate(CHANGE, pics); await blank.close();
       const nothing = holes(seen.map((s, i) => ({ at: steps[i], ...s }))), where = (at) => { const a = [...m.acts].reverse().find((x) => x.top / m.view <= at + 0.01); return a ? a.id : 'the top'; };
-      const rows = []; for (const s of seams) { const next = m.acts.find((a) => a.id === s.to); if (!next) continue; const shots = []; for (const [i, back] of [0.95, 0.5, 0].entries()) { const f = path.join(out, 'shots', `${s.id}-${w}-${i + 1}.jpg`); await go(Math.min(end, Math.max(0, next.top - back * h)), 650); await page.screenshot({ path: f, type: 'jpeg', quality: 78 }); shots.push(f); } rows.push({ title: `${s.from} → ${s.to}, ${s.by}. ${s.how}`, shots }); }
+      const rows = []; for (const s of seams) { const next = m.acts.find((a) => a.id === s.to); if (!next) continue; const shots = []; for (const [i, back] of [0.95, 0.5, 0].entries()) { const f = path.join(out, 'shots', `${s.id}-${w}-${i + 1}.jpg`); await go(Math.min(end, Math.max(0, next.top - back * h)), 300); await waitStill(page); await page.screenshot({ path: f, type: 'jpeg', quality: 78 }); shots.push(f); } rows.push({ title: `${s.from} → ${s.to}, ${s.by}. ${s.how}`, shots }); }
       const board = path.join(out, phone ? 'seams-phone.jpg' : 'seams.jpg'); if (rows.length) await renderHtml(browser, sheet(rows, w), board, { quality: 80, maxSide: 9000 });
       widths[w] = { acts, screens: round(m.height / m.view), holes: nothing.map((x) => ({ ...x, act: where(x.from) })), finishes: m.finishes, wide: m.wide, board };
       for (const f of lengths(b.flow, acts)) faults.push(`at ${w}: ${f}`);

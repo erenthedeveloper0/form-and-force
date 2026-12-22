@@ -371,6 +371,21 @@ export async function waitSettled(page, max = 2000) {
   return false;
 }
 
+// From Node: wait until the screen has looked the same for `still` ms, up to `max` ms. A scene may start by itself a moment
+// after one has arrived, and take a second to end: a fixed wait photographs it half way, and whoever judges the picture
+// judges a ghost. Returns whether anything moved meanwhile, and whether it came to rest.
+export async function waitStill(page, { still = 700, max = 3500 } = {}) {
+  const look = () => page.screenshot({ type: 'jpeg', quality: 30, scale: 'css' }).catch(() => null);
+  const end = Date.now() + max; let last = await look(), since = Date.now(), moved = false;
+  while (Date.now() - since < still) {
+    if (Date.now() > end) return { moved, rest: false };
+    await new Promise((r) => setTimeout(r, 160));
+    const now = await look();
+    if (!last || !now || !now.equals(last)) { moved = true; since = Date.now(); last = now; }
+  }
+  return { moved, rest: true };
+}
+
 // Scroll the page through at the viewport's height, noting what is hidden while on screen; then bring
 // each suspect into view, let it settle, and keep only what is still hidden. Returns the facts.
 export async function revealPass(page, viewportHeight, { maxSteps = 80, recheck = 12 } = {}) {

@@ -42,7 +42,7 @@ import { makeSheet } from './contact_sheet.mjs';
 import { LAYOUT_FACTS, rasterOf } from './layout_signature.mjs';
 import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
 import { TASTE_FACTS } from './taste_facts.mjs';
-import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary } from './page_probes.mjs';
+import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary, waitStill } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
 import { NORMAL, limitsFor } from './limits.mjs';
@@ -463,11 +463,13 @@ async function capturePlan(page, vp, dir, label) {
   const height = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
   const screens = Math.max(1, Math.ceil(height / vp.height));
   const n = Math.min(opts.planTiles, screens);
-  const files = []; const collisions = new Set(); const over = [];
+  const files = []; const collisions = new Set(); const over = []; let restless = 0;
   for (let i = 0; i < n; i++) {
     const y = n === 1 ? 0 : Math.round(((height - vp.height) * i) / (n - 1));
     await page.evaluate((to) => window.scrollTo(0, to), y);
-    await sleep(i === 0 ? 200 : 340);
+    await sleep(200);
+    // Photographed at rest. A page that never rests (a band that runs, a film) is not waited for on every screen.
+    if (restless < 2 && !(await waitStill(page)).rest) restless++; else if (restless >= 2) await sleep(700);
     const f = path.join(dir, `${label}-plan-${String(i + 1).padStart(2, '0')}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 60 });
     files.push(f);

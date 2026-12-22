@@ -264,6 +264,21 @@ class OneHand(Joined):
         self.assertIn("0 elements carry data-finish", out.stdout)
 
     @needs_browser
+    def test_an_act_that_fails_takes_no_other_act_with_it(self):
+        self.acts()
+        js = "import {{ FFStage }} from '../ff-stage.js';\nFFStage.act('{0}', {{ mount(el, stage) {{ {1} }} }});"
+        for s, body in (("A1", "stage.share('wall', 1);"), ("A2", "stage.shared('wall', () => { throw new Error('no wall here'); }); stage.shared('road', () => {});"),
+                        ("A3", "stage.frame(() => { throw new Error('no clock here'); });")):
+            (self.ff / "acts" / s / "act.js").write_text(js.format(s, body), encoding="utf-8")
+        self.join()
+        # A1 hands the wall over a moment later, as an act does that has to load it first.
+        first = Path(self.dir, "acts", "A1.js")
+        first.write_text(first.read_text(encoding="utf-8").replace("stage.share('wall', 1);", "Promise.resolve().then(() => stage.share('wall', 1)).catch(() => el.classList.add('ff-act-failed'));"), encoding="utf-8")
+        out = self.run_in("seams.mjs", "index.html")
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertEqual(set(re.findall(r"\bA\d(?= failed)", out.stdout)), {"A2", "A3"}, out.stdout)
+
+    @needs_browser
     def test_a_page_whose_script_failed_is_not_a_finished_page(self):
         self.acts()
         self.join()

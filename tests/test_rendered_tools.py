@@ -417,6 +417,16 @@ class HeldScenes(Rendered):
         self.assertEqual((view["unrevealed"]["count"], view["unrevealed"]["samples"]), (0, []))
         self.assertEqual(view["clippedText"], [])
 
+    def test_a_screen_is_photographed_when_it_has_come_to_rest(self):
+        page = Path(self.tmp, "late.html")
+        page.write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Late</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0}section{height:100vh}#late{transition:background-color .4s .5s linear}#late.in{background:#101010}</style></head><body><main><h1>One</h1><section></section><section></section><section id="late"></section></main><script>
+new IntersectionObserver((e)=>late.classList.toggle('in',e.at(-1).intersectionRatio>.8),{threshold:[0,.8,.95]}).observe(late)</script></body></html>""", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "late"), "--wait", "200", "--viewports", "390x844", "--scroll-shots", "0", "--focus-steps", "0", "--no-reduced", "--json")
+        self.assertEqual(self.json(out)[0]["viewports"][0]["design"]["pacing"]["groundChanges"], 1, "the last screen goes dark half a second after one arrives")
+        film = tool("motion_strip.mjs", page, "--trigger", "scroll:0-2500", "--frames", "3", "--wait", "200", "--viewport", "390x844", "--out", Path(self.tmp, "late-film"), "--json")
+        self.assertEqual(self.json(film)["runs"][0]["frames"][-1][-9:], ", at rest")
+
     def test_a_caption_whose_turn_never_comes_and_a_line_that_stays_cut_are_named(self):
         view = self.seen("stuck", "hidden", "i===1", "h.style.transform='translateY(40%)'")
         self.assertEqual(view["unrevealed"]["count"], 1)
