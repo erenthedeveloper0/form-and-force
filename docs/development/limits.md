@@ -98,6 +98,18 @@ Numbers marked *default* are choices of this skill ([flow research](../../resear
 | Material marked low from one source | 2 rounds, then another source | `flow.mjs` | Four rounds of other shaders left it at 2 |
 | An act's files | 60 KB of script, 700 KB a picture, 4 ms a frame | `builder-rules.md` | *Default.* Told to builders. The audit measures the page |
 
+## Layout: new
+
+| Limit | Value | Where | Why |
+|---|---|---|---|
+| Two sections stand alike | 70% of the weighted properties both are known to have | `composition.mjs` | *Default.* What leads counts twice. At this value four template pages are named and five directed ones are not |
+| Forces a section pushes | Two, one for a quiet section; one fewer on a built page | `composition.mjs` | From composition.md §1. A browser cannot read two of the ten properties |
+| Led by the same thing in a row | 3 | `composition.mjs` | *Default* |
+| Led by words | 60% of the sections, where the page has pictures | `composition.mjs` | *Default* |
+| Drift from the plan | 3 properties of the six that are read reliably | `compose.mjs` | *Default.* It is said and does not fail |
+| Offers | 3 | `compose.mjs` | As with ideas, frames and scores |
+| Remembered | The layouts of the last six projects | `compose.mjs` | As with decisions of taste. They are offered last, not refused |
+
 ## Hooks: kept
 
 | Limit | Value | Where | Why it stays |

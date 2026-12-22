@@ -2,6 +2,28 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+What comes under the first screen. The kit had fifteen layouts and every one was an opening; how to compose the rest was advice that no tool read. Now each section is decided from the shape of what it holds, drawn as boxes before any markup, and read again on the built page. The reasons, and what was compared with Taste Skill, are in [layout decisions](docs/development/layout-decisions.md). Nothing here has been measured against people, and no new page has been built with it.
+
+### Added
+- **How each section stands** (`compose.mjs`, `.ff/layout.json`). `init` names the shape of each section's content with its reason (a sequence, a comparison, a price, an archive…) and offers three layouts, far from each other, from the neighbours and from recent projects; the same seed gives the same three. `draw` shows them as boxes, wide and narrow, with the page's own headings. `check` refuses cards by default, neighbours that stand alike, a phone that only stacks and a layout that says nothing with its heading covered. A reason from the subject answers any of them.
+- **The improver** (`compose.mjs read <file|url>`), for any page, with or without a job. It measures how every section of a rendered page stands, names what repeats, says what drifted from the plan, and proposes three other layouts for the sections it names.
+- **A composition grammar** (`grammar.json`, [composition.md](skills/form-and-force/references/composition.md) §14): ten properties, thirteen content shapes, 38 layouts described in them. Every shape has three that need no picture; where fewer can hold a content, the tool says so.
+- **Seven sections in the kit**, a kind of their own: `parting-lines`, `sorted-by-the-question`, `camera-on-the-thing`, `price-as-a-line`, `is-anybody-there`, `two-clocks` and `three-distances`, for services, an archive, an object, pricing, contact, a process and a case.
+- **Six parts**: `part-lines`, `regroup`, `view-travel`, `cost-lines` and `open-hours`, and the surface `raking-light`, which lights a photographed surface from the side with a lamp the hand carries. Each works from the keyboard, at 390 and with reduced motion, and cleans up.
+
+### Changed
+- **A build has sixteen stages.** The layout comes after the sketch and before the score, and the gate asks for it (`layout`) and for the reading of the built page (`sections`). A plan made by an earlier version has neither and is not asked. Each builder's hand-off says how its section stands.
+- **F.O.R.C.E. serves one section.** A brief that names a section wants that section and not the rest of the site, and stands on a layout made for it where the kit has one. `force.mjs check` renders the sections and compares each with what the grammar says of it.
+- `assets/page-plan.md` keeps the conventions and the media plan. The section ledger that was filled in by hand is gone: the tool has it.
+- The retrieval benchmark has 39 cases. `view-travel` was added to what is acceptable for the shop; the seven new cases were written with the rule they guard.
+- **The anti-clone check knows the sections.** One pasted into a page is named by its source, also without its attribute.
+
+### Fixed
+- "A pricing section for a scheduling tool" was read as a whole site. A section that is named is one part of a page.
+- "Opening hours" was read as a wish for an opening screen.
+
 ## [0.5.2] - 2026-12-22
 
 The way through a build. 0.5.1 had the stages and no guide between them: the gate listed everything that was open from the first minute, the words were written while the markup was, and the reference engine did not run for an idea that was found, which is every page and site by default. Now one command says what comes next, the words come before the first sketch and hold the page, and each stage gets the references that belong to it. Nothing here has been measured against people, and no new page has been built and judged with it yet.

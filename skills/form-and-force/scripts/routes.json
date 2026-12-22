@@ -228,7 +228,7 @@
   {
    "stage": "derive",
    "ref": "assets/page-plan.md",
-   "why": "The section ledger, the media plan and the conventions kept, written before building so the device reaches past the first screen without becoming a costume.",
+   "why": "The conventions kept, the media plan, and how far the device and the motion reach down the page. How each section stands is in .ff/layout.json.",
    "scopes": [
     "L",
     "XL"

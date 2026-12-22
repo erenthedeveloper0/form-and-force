@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: parting-lines</title>
+<!-- F.O.R.C.E. section "parting-lines". What a workshop makes, as one paragraph at display size. Pressing a word parts the lines under it. Part: part-lines. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #f3c321; --ff-surface: #e4b30f; --ff-ink: #17150c; --ff-muted: #76600a; --ff-line: #a88508; --ff-accent: #17150c; --ff-accent-text: #17150c; --ff-on-accent: #f3c321; --font-display: 'Archivo', 'Arial Narrow', sans-serif; --font-text: 'Archivo', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="parting-lines"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    min-height: 100svh; padding: var(--gut); display: grid; grid-template-rows: auto 1fr; row-gap: clamp(28px, 7vh, 80px);
+    & .pl-top { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--gut); font: 500 17px/1.4 var(--font-text); }
+    & .pl-top h2 { margin: 0; font: inherit; font-weight: 700; } & .pl-top p { margin: 0; max-width: 46ch; }
+    /* the paragraph: as large as two or three names a line allow, the same size open or closed */
+    & [data-ff="part-lines"] { align-self: end; font: 800 clamp(46px, 9.4vw, 178px)/0.9 var(--font-display); font-stretch: 72%; letter-spacing: -0.035em; word-spacing: 0.09em; }
+    & [data-ff="part-lines"] button:hover { text-decoration: underline; text-decoration-thickness: 0.045em; text-underline-offset: 0.09em; }
+    & [data-ff="part-lines"] button:focus-visible { outline: 4px solid var(--ff-ink); outline-offset: 2px; }
+    & .pl-gap { display: grid; grid-template-columns: 5fr 4fr 3fr; column-gap: var(--gut); align-items: end; padding: clamp(14px, 2vw, 30px) 0 clamp(20px, 3vw, 46px); font: 500 clamp(18px, 1.5vw, 25px)/1.32 var(--font-text); font-stretch: 100%; letter-spacing: -0.005em; word-spacing: 0; }
+    & .pl-gap[hidden] { display: none; }
+    & figure { margin: 0; aspect-ratio: 16 / 9; overflow: hidden; } & img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    & .pl-gap p { margin: 0; text-wrap: pretty; } & .pl-fact { font-weight: 700; font-size: 0.84em; }
+    @media (max-width: 760px) {
+      & .pl-top { grid-template-columns: 1fr; row-gap: 10px; } & [data-ff="part-lines"] { font-size: clamp(46px, 15.4vw, 96px); align-self: start; }
+      & [data-ff="part-lines"].is-live .pl-gap { flex-basis: calc(100% + 2 * var(--gut)); } & .pl-gap { grid-template-columns: 1fr; row-gap: 14px; margin-inline: calc(var(--gut) * -1); } & .pl-gap p { padding-inline: var(--gut); }
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="parting-lines" aria-labelledby="pl-h">
+  <div class="pl-top"><h2 id="pl-h">What the workshop makes</h2><p>Two carpenters and one long bench. Press a word to see what we mean by it.</p></div>
+  <div data-ff="part-lines" data-ff-opts='{"open":1}'><ul>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="pl-0">Roofs</button></h3>
+      <div id="pl-0" class="pl-gap"><figure><img src="../placeholders/after.svg" alt="Placeholder: the finished roof, from the yard" width="1600" height="1000" loading="lazy"></figure><p>Cut on the floor, stood in a day. We have not used a crane since the second one.</p><p class="pl-fact">11 of them, all still dry (sample)</p></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="pl-1">Stairs</button></h3>
+      <div id="pl-1" class="pl-gap"><figure><img src="../placeholders/detail.svg" alt="Placeholder: where a tread meets the string" width="1600" height="1000" loading="lazy"></figure><p>Drawn at full size on the workshop wall first, so that the third step is right before the first is cut.</p><p class="pl-fact">Ash or oak, 14 weeks (sample)</p></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="pl-2">Barn doors</button></h3>
+      <div id="pl-2" class="pl-gap"><figure><img src="../placeholders/in-place.svg" alt="Placeholder: the doors, open" width="1600" height="1000" loading="lazy"></figure><p>Ledged and braced, hung on one long strap. A child can move them.</p><p class="pl-fact">From 2.4 m wide (sample)</p></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="pl-3">Window seats</button></h3>
+      <div id="pl-3" class="pl-gap"><figure><img src="../placeholders/portrait.svg" alt="Placeholder: the seat, with the morning in it" width="1600" height="1000" loading="lazy"></figure><p>Measured for whoever will sit in it, and then for the wall.</p><p class="pl-fact">One in every house so far (sample)</p></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="pl-4">Boats</button></h3>
+      <div id="pl-4" class="pl-gap"><figure><img src="../placeholders/process.svg" alt="Placeholder: the ribs, before the planks" width="1600" height="1000" loading="lazy"></figure><p>Once. It floated.</p><p class="pl-fact">1, in 2019 (sample)</p></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="pl-5">Repairs</button></h3>
+      <div id="pl-5" class="pl-gap"><figure><img src="../placeholders/material.svg" alt="Placeholder: old oak beside new" width="1600" height="1000" loading="lazy"></figure><p>The new piece is let in where the old one failed, and left a shade lighter so that nobody is misled.</p><p class="pl-fact">About a third of the year (sample)</p></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="pl-6">Gates</button></h3>
+      <div id="pl-6" class="pl-gap"><figure><img src="../placeholders/above.svg" alt="Placeholder: the gate and the lane" width="1600" height="1000" loading="lazy"></figure><p>Five bars, or whatever the field already has.</p><p class="pl-fact">Six weeks (sample)</p></div></li>
+    <li><h3><button type="button" aria-expanded="false" aria-controls="pl-7">Bell frames</button></h3>
+      <div id="pl-7" class="pl-gap"><figure><img src="../placeholders/parts.svg" alt="Placeholder: the frame, laid out" width="1600" height="1000" loading="lazy"></figure><p>Two, for the same tower. The first is in the churchyard, under the yew, as a bench.</p><p class="pl-fact">Pegged, no steel (sample)</p></div></li>
+  </ul></div>
+</section>
+</main>
+<p class="ff-credit">Sample workshop, sample words. Drawn placeholders stand where photographs go.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

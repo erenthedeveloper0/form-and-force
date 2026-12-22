@@ -107,11 +107,12 @@ For L and XL, [references/concept.md](references/concept.md) is the core. The ki
 
 **Then the flow** ([references/flow.md](references/flow.md); L and XL), before any section is built:
 
-1. **Three scores** (`flow.mjs`): acts with a length and a loudness, one signature, a hand-off at every seam. One fresh critic chooses cold.
-2. **The signature**: three rough films, picked blind; the winner built alone at full finish, filmed, and judged by one fresh juror.
-3. **The storyboard**: each act and seam as a rough frame at two widths, reviewed (`storyboard.mjs`). Then `flow.mjs handoff`.
+1. **How each section stands** ([references/composition.md](references/composition.md) §13): `compose.mjs init`, `draw --offers`, look, answer `.ff/layout.json`, `check`. From what it holds; never cards by default.
+2. **Three scores** (`flow.mjs`): acts with a length and a loudness, one signature, a hand-off at every seam. A fresh critic chooses.
+3. **The signature**: three rough films, picked blind; the winner built alone at full finish, and judged by a fresh juror.
+4. **The storyboard**: each act and seam as a rough frame at two widths, reviewed (`storyboard.mjs`). Then `flow.mjs handoff`.
 
-For M, answer the dealt lenses as devices (*fact, therefore a rule you could see in a screenshot*) and run `direction_check.mjs` ([references/direction.md](references/direction.md) §5–7).
+For M, answer the dealt lenses as devices (*fact, therefore a rule you could see in a screenshot*), see three ways the content can stand (`compose.mjs offer "<what it holds>"`), and run `direction_check.mjs` ([references/direction.md](references/direction.md) §5–7).
 
 A direction the user supplied is one of the three. A brand's own marks, colours and typefaces are binding.
 
@@ -131,7 +132,7 @@ The chosen frame is the source of truth. Import its tokens; use `var(--ff-…)` 
 | The journey, state inventories | [references/experience-flow.md](references/experience-flow.md) |
 | Tokens in three tiers, component contracts | [references/component-architecture.md](references/component-architecture.md), [assets/component-spec.md](assets/component-spec.md) |
 
-Cast and time any sequence of two or more movers in [assets/motion-score.md](assets/motion-score.md) before coding it. L and XL: [references/craft-curriculum.md](references/craft-curriculum.md), and the sections in [assets/page-plan.md](assets/page-plan.md).
+Cast and time any sequence of two or more movers in [assets/motion-score.md](assets/motion-score.md) before coding it. L and XL: [references/craft-curriculum.md](references/craft-curriculum.md), and the media in [assets/page-plan.md](assets/page-plan.md).
 
 ## 5. Build
 
@@ -141,7 +142,7 @@ Cast and time any sequence of two or more movers in [assets/motion-score.md](ass
   assets.mjs art --surface contour --count 4 --to <image folder>
   ```
 - **What is seen close up is scanned, photographed or modelled**: `assets.mjs material search "<what it is made of>"`.
-- **Builders** get their folder of `.ff/handoff/` and nothing else. `assemble.mjs build` joins their acts. Then **one hand** finishes: `seams.mjs <url>`, one finish, one motion, one type, something taken out, `seams.mjs finish`.
+- **Builders** get their folder of `.ff/handoff/` and nothing else. `assemble.mjs build` joins their acts. Then **one hand** finishes: `compose.mjs read <url>`, `seams.mjs <url>`, one finish, one motion, one type, something taken out, `seams.mjs finish`.
 - **New words go into `.ff/copy.json` first**; `copy.mjs page` compares.
 - **The kit executes, it never decides.** `force.mjs packet --stage build` names the files worth reading; `kit.mjs add <the frame's parts> --to <public folder>`; `kit.mjs show <id>` gives a part's markup. Where no part does the beat, write it under the same contract ([references/kit.md](references/kit.md), [references/motion-craft.md](references/motion-craft.md)).
 - Mark each section with its row of the ledger (`data-act="J1"`) and each beat with its name (`data-beat`).
@@ -198,36 +199,37 @@ Run them, unread. Each has `--help`.
 
 | Script | Purpose |
 |---|---|
-| `scripts/start.mjs "<brief>"\|check-proposal\|choose\|show` | Opens a job, checks the proposal, writes the plan |
-| `scripts/next.mjs [--all]` | The one next step: what to read, run and study |
-| `scripts/copy.mjs init\|check\|page\|show` | The words before the markup, and the page against them |
-| `scripts/concept_check.mjs [--stage …]\|moves\|critic-brief` | Seeds, treatments, the critic's marks |
-| `scripts/taste.mjs init\|check\|moves\|measure\|show` | The taste brief, relationships to borrow, what is measured of taste |
-| `scripts/review.mjs predict\|open\|close\|restore\|pick` | Rounds judged blind against the best so far; blind choices |
-| `scripts/flow.mjs init\|check\|choose\|signature\|spike\|handoff` | The page as a score, its signature proven alone, the hand-off |
-| `scripts/storyboard.mjs init\|render\|brief\|check` | Every act and seam as a rough frame |
-| `scripts/assemble.mjs check\|build` | The builders' acts, checked and joined |
-| `scripts/seams.mjs <url>\|finish` | Lengths and seams of the built page; the last pass |
+| `scripts/start.mjs "<brief>"\|check-proposal\|choose\|show` | Opens a job, checks it, writes the plan |
+| `scripts/next.mjs [--all]` | The one next step |
+| `scripts/copy.mjs init\|check\|page\|show` | The words, and the page against them |
+| `scripts/compose.mjs init\|draw\|check\|read <url>\|offer` | How each section stands, planned and as built |
+| `scripts/concept_check.mjs [--stage …]\|moves\|critic-brief` | Seeds, treatments, marks |
+| `scripts/taste.mjs init\|check\|moves\|measure\|show` | The taste brief, and what is measured of taste |
+| `scripts/review.mjs predict\|open\|close\|restore\|pick` | Rounds judged blind; blind choices |
+| `scripts/flow.mjs init\|check\|choose\|signature\|spike\|handoff` | The page as a score, its signature, the hand-off |
+| `scripts/storyboard.mjs init\|render\|brief\|check` | Acts and seams as rough frames |
+| `scripts/assemble.mjs check\|build` | The builders' acts, joined |
+| `scripts/seams.mjs <url>\|finish` | Seams of the built page; the last pass |
 | `scripts/route.mjs --scope … --mode …` | The references a task needs, by stage |
-| `scripts/inspect_repo.mjs [dir]` | Inventory: stack, tokens, routes, motion, git state |
-| `scripts/slop_scan.mjs [dir] [--strict]` | Static scan for failures and defaults |
-| `scripts/deal.mjs hand\|swap\|record\|recent` | Deals lenses, structures and media for M, or when a step falls back |
-| `scripts/palette.mjs [--strategy …]` | A palette as contrast-checked OKLCH tokens |
+| `scripts/inspect_repo.mjs [dir]` | Stack, tokens, routes, motion, git state |
+| `scripts/slop_scan.mjs [dir] [--strict]` | Static scan for faults |
+| `scripts/deal.mjs hand\|swap\|record\|recent` | Deals frames for M, or when a step falls back |
+| `scripts/palette.mjs [--strategy …]` | A contrast-checked palette |
 | `scripts/direction_check.mjs [file]` | Rejects frames before they are drawn |
-| `scripts/sketch_board.mjs <frames…>` | Sketches side by side; whether they differ |
-| `scripts/motion_tokens.mjs --action …` | Durations, curves and stagger from a motion character |
-| `scripts/kit.mjs list\|show\|add\|check` | The kit: catalogue, markup, install, rendered check |
+| `scripts/sketch_board.mjs <frames…>` | Sketches side by side |
+| `scripts/motion_tokens.mjs --action …` | Timings from a motion character |
+| `scripts/kit.mjs list\|show\|add\|check` | The kit: markup, install, rendered check |
 | `scripts/force.mjs packet --stage …\|query\|show\|feedback` | F.O.R.C.E.: references to study, by stage ([references/kit.md](references/kit.md) §9) |
-| `scripts/assets.mjs search\|get\|material\|art` | Licensed photographs, CC0 surfaces, light and models, generated stills |
+| `scripts/assets.mjs search\|get\|material\|art` | Licensed photographs, CC0 surfaces and models, stills |
 | `scripts/browser.mjs doctor\|setup` | Finds or installs Playwright and a browser |
-| `scripts/audit_page.mjs <url…>` | Rendered audit: pictures, facts, keyboard, overflow, speed |
-| `scripts/uniqueness.mjs <report.json>` | The page against stock pages, the kit, its frame, earlier projects |
-| `scripts/layout_signature.mjs <page.html>` | The clone check from the source: weaker evidence |
+| `scripts/audit_page.mjs <url…>` | Rendered audit |
+| `scripts/uniqueness.mjs <report.json>` | The page against stock pages, the kit and earlier projects |
+| `scripts/layout_signature.mjs <page.html>` | The clone check from the source |
 | `scripts/motion_strip.mjs <url> --trigger …` | A moment as a filmstrip, interrupted and undone |
-| `scripts/interaction_check.mjs <url>` | Plays every interaction at every width |
+| `scripts/interaction_check.mjs <url>` | Plays every interaction |
 | `scripts/jury_score.mjs [file]` | Checks a jury's marks and derives the verdict |
 | `scripts/gate.mjs [--hook\|--done]` | The finish gate, and the Stop hook |
-| `scripts/activate.mjs` | The prompt hook that loads this skill |
+| `scripts/activate.mjs` | The hook that loads this skill |
 | `scripts/feedback.mjs add\|next\|learn` | Checkpoints; lessons kept locally |
 | `scripts/contact_sheet.mjs <dir>` | Screenshots as one sheet |
 

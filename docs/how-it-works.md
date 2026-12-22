@@ -7,7 +7,7 @@ Form & Force is a method with tools attached. This page follows one job from req
 ```text
 read → register → twin → questions → twelve seeds → three treatments → cold critic
      → check → taste brief → words → sketches on a board → commit
-     → derive the language → score → signature alone → storyboard → builders → one hand
+     → derive the language → how each section stands → score → signature alone → storyboard → builders → one hand
      → floor (hard gates) → uniqueness → taste review → jury (scored, cold) → ship | refine | rework | redirect
 ```
 
@@ -17,7 +17,7 @@ read → register → twin → questions → twelve seeds → three treatments �
 4. **Write the taste brief**: what this site will always do, what it will never do, where it spends and where it holds back. A brief that a rival could sign is refused, and nothing is drawn before it holds. Then **write the words**, each from a fact, before any markup. A figure or a claim that nobody has supported is refused, and the finished page is compared with the draft.
 5. **Sketch** each treatment from nothing as a rough standalone page, put them on one **board**, and **choose by looking**. A sketch that stands like one of the kit's own layouts, or like an earlier project, is refused.
 6. **Derive** composition, typography, colour, imagery and motion from the chosen frame.
-7. **Compose the page as a score**, for a page or a site: its shape, its one signature, the hand-off between every two sections. Three are written and a fresh reader chooses. The signature is proven alone, on film, and every act is drawn as a storyboard before any of it is built.
+7. **Decide how each section stands**, from the shape of its content, as boxes before any markup, then **compose the page as a score**: its shape, its one signature, the hand-off between every two sections. Three are written and a fresh reader chooses. The signature is proven alone, on film, and every act is drawn as a storyboard before any of it is built.
 8. **Build** in the project's stack, by one agent or several, each with a contract and its own acts. A tool joins them and one hand finishes the page.
 9. **Clear the floor**: ten hard gates for accessibility, function, responsiveness, performance and honesty.
 10. **Review its taste** in rounds that can only go up: three fresh jurors, each checked first, compare the round with the best so far without knowing which is which. After three without a pass, you decide.
@@ -89,7 +89,8 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
             deal ────────── for one section (M): hand │ swap │ record │ recent
             direction_check ─ the subject model, and dealt frames before they are drawn
  derive     motion_tokens ─ durations, curves, spring, stagger from one character
- compose    flow ────────── three scores, a cold choice; the signature filmed, picked and proven alone
+ compose    compose ─────── each section from what it holds: three layouts, drawn; the built page read again
+            flow ────────── three scores, a cold choice; the signature filmed, picked and proven alone
             storyboard ──── every act and every hand-off as a frame, judged before it is built (needs a browser)
             flow handoff ── a folder for each builder, with a contract written from the stage's code
  build      kit ─────────── add │ show │ check ── tested GSAP and WebGL parts, played at two widths
@@ -108,7 +109,7 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
  report     report template ── commands with their actual results
 ```
 
-`concept.mjs`, `design_facts.mjs`, `evidence.mjs`, `history.mjs`, `input.mjs`, `jurors.mjs`, `limits.mjs`, `materials.mjs`, `page_probes.mjs`, `propose.mjs`, `score.mjs` and `taste_facts.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `arcs.json`, `catalog.json`, `concept.json`, `deck.json`, `force.json`, `layouts.json`, `measures.json`, `moves.json`, `routes.json`, `sites.json`, `techniques.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
+`composition.mjs`, `concept.mjs`, `design_facts.mjs`, `evidence.mjs`, `history.mjs`, `input.mjs`, `jurors.mjs`, `limits.mjs`, `materials.mjs`, `page_probes.mjs`, `propose.mjs`, `score.mjs` and `taste_facts.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `arcs.json`, `catalog.json`, `concept.json`, `deck.json`, `force.json`, `grammar.json`, `layouts.json`, `measures.json`, `moves.json`, `routes.json`, `sites.json`, `techniques.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
 
 Where the taste brief, the score, the storyboard and the rounds fit together is told in [taste and flow](guides/taste-and-flow.md).
 

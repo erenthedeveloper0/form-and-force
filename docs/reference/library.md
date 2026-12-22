@@ -28,7 +28,7 @@ How the language is derived from the chosen frame. Only what the direction uses 
 
 | Reference | What it is for |
 |---|---|
-| [composition.md](../../skills/form-and-force/references/composition.md) | Seven forces, three reads, building each structure, the grid as a decision, the flatplan, image and text, density, the narrow screen as a second composition, CSS layout mechanics, composing each section from its content, the section ledger |
+| [composition.md](../../skills/form-and-force/references/composition.md) | Seven forces, three reads, building each structure, the grid as a decision, the flatplan, image and text, density, the narrow screen as a second composition, CSS layout mechanics, composing each section from its content, how each section stands, the grammar of ten properties |
 | [typography.md](../../skills/form-and-force/references/typography.md) | Voice before typeface, a map of voices, pairing, the type system, display and text craft, variable fonts, type as image and interaction, responsive type, loading and licences |
 | [colour-and-imagery.md](../../skills/form-and-force/references/colour-and-imagery.md) | Colour strategies with proportions, where colour comes from, building the system, material and light, choosing a medium, working with no assets, art-directing photographs, delivery, the media plan, sourcing and rights, presenting images |
 | [creative-coding.md](../../skills/form-and-force/references/creative-coding.md) | SVG, Canvas 2D, fragment shaders, three.js and React Three Fiber, product scenes, scroll-linked scenes, pointer systems, budgets, fallbacks and testing. Only when a coded medium is dealt or chosen |

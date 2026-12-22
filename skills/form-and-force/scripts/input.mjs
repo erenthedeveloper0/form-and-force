@@ -44,6 +44,7 @@ export const SHAPES = {
   proposal: ['frames', 'frames.*.type.options', 'frames.*.motion.scores', 'frames.*.motion.scores.*.cues', 'frames.*.imagery'],
   taste: ['always', 'never', 'spend', 'hold', 'voice.pairs', 'ledger', 'borrows'],
   copy: ['sections!'],
+  layout: ['sections!'],
   flow: ['acts!', 'signature.candidates'],
   plan: ['frames!', 'frames.*.treatment.execution'],
 };

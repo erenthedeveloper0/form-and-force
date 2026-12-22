@@ -106,13 +106,13 @@ Rebuilding the brand's raster files (`node brand/build.mjs`) also needs a browse
 
 ### The retrieval benchmark
 
-`tests/fixtures/force/bench.json` holds 32 briefs (a generic portfolio, a creative developer, an agency, SaaS, architecture, editorial, a WebGL hero, a GSAP sequence, typography, navigation, transitions, a gallery, constrained and negated briefs, effects asked for by name, and others), each with the catalogue entries a person judged acceptable for each role and what the brief rules out. The sets are deliberately wider than any single pick, and they were reviewed while reading the ranker's output, so they record judgement, not the ranker's scores. `test_force.py` runs it; to see it:
+`tests/fixtures/force/bench.json` holds 39 briefs (a generic portfolio, a creative developer, an agency, SaaS, architecture, editorial, a WebGL hero, a GSAP sequence, typography, navigation, transitions, a gallery, constrained and negated briefs, effects asked for by name, seven single sections, and others), each with the catalogue entries a person judged acceptable for each role and what the brief rules out. The sets are deliberately wider than any single pick, and they were reviewed while reading the ranker's output, so they record judgement, not the ranker's scores. `test_force.py` runs it; to see it:
 
 ```bash
 node skills/form-and-force/scripts/force.mjs bench --file tests/fixtures/force/bench.json
 ```
 
-It reports, per case, the reference chosen for each role and any problem, and overall the cases as reviewed, precision, diversity, packet size and time. After changing `catalog.json`, `force.json` or `sites.json`, run it and `force.mjs validate`; a change that makes a reviewed case fail is a change to justify or revert, not a reason to edit the case.
+It reports, per case, the reference chosen for each role and any problem, and overall the cases as reviewed, precision, diversity, packet size and time. After changing `catalog.json`, `force.json` or `sites.json`, run it and `force.mjs validate`; a change that makes a reviewed case fail is a change to justify or revert, not a reason to edit the case. A new entry of the catalogue is the exception: no set could have named it, so it is judged for each case that now returns it (`view-travel` for a shop was added this way). The seven `section-` cases were written together with the rule that serves them. They guard it and prove nothing about it.
 
 ## 3. Model evaluations (paid, opt-in)
 

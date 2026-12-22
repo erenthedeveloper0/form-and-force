@@ -28,6 +28,14 @@ Before the first sketch, the agent writes what the page says (`.ff/copy.json`): 
 
 If you have your own copy, give it to the agent: it goes into the draft as it is, and the checks say what they would question. You decide.
 
+## How each section stands
+
+[composition.md §13](../../skills/form-and-force/references/composition.md#13-how-each-section-stands) · [`compose`](../reference/tools.md#compose)
+
+The first screen of a page gets the attention, and what comes under it gets the template: three cards, a picture beside text, a line in the middle. So when a sketch is chosen, every other section is decided too, from what it holds. Nine weeks of work is a length of time. Four plans are lines that cross. `compose.mjs` names the shape it reads in the words, offers three layouts that are far from each other and from the neighbours, and draws them with the page's own headings. The agent chooses by looking, or draws its own, and has to say what a stranger could still tell with the heading covered.
+
+After the build the same tool reads the page: which sections stand alike, where three in a row are led by words, what drifted from the plan, and three other ways for each. You can run it on any page, with no job around it: `compose.mjs read <url>`.
+
 ## Three scores, chosen cold
 
 [flow.md](../../skills/form-and-force/references/flow.md) · [`flow`](../reference/tools.md#flow)

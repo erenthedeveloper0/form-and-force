@@ -1,5 +1,5 @@
 {
-  "about": "F.O.R.C.E. retrieval benchmark. Each case is a brief and what its author judged acceptable for it, case by case against catalog.json: for each role, every entry that can be defended for that brief, so a set is deliberately wider than any single pick; 'never' lists what the brief rules out. The author is the agent that built the kit, not a panel, and the sets were reviewed while reading the ranker's output, so they record judgement about fit, not the ranker's own scores. Run: node skills/form-and-force/scripts/force.mjs bench --file tests/fixtures/force/bench.json A case may also list 'relevant': entries acceptable as a supporting reference in any role; precision counts the selected entries found in the role sets or there.",
+  "about": "F.O.R.C.E. retrieval benchmark. Each case is a brief and what its author judged acceptable for it, case by case against catalog.json: for each role, every entry that can be defended for that brief, so a set is deliberately wider than any single pick; 'never' lists what the brief rules out. The author is the agent that built the kit, not a panel, and the sets were reviewed while reading the ranker's output, so they record judgement about fit, not the ranker's own scores. Run: node skills/form-and-force/scripts/force.mjs bench --file tests/fixtures/force/bench.json A case may also list 'relevant': entries acceptable as a supporting reference in any role; precision counts the selected entries found in the role sets or there. The 'section-' cases were written together with the section layouts and the rule that serves them: they guard against regressions and say nothing about quality.",
   "cases": [
     {
       "id": "generic-portfolio",
@@ -722,7 +722,8 @@
             "frame-drift",
             "zoom-through",
             "one-of-many",
-            "staged-subject"
+            "staged-subject",
+            "view-travel"
           ]
         },
         "relevant": [
@@ -992,6 +993,104 @@
             "lines-mask"
           ]
         }
+      }
+    },
+    {
+      "id": "section-pricing",
+      "brief": "A pricing section for a scheduling tool, the price depends on seats",
+      "expect": {
+        "roles": {
+          "structure": [
+            "price-as-a-line"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "section-contact",
+      "brief": "Contact section for a blacksmith with opening hours",
+      "expect": {
+        "roles": {
+          "structure": [
+            "is-anybody-there"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "section-archive",
+      "brief": "An archive section for an architect, twenty houses by year and size",
+      "expect": {
+        "roles": {
+          "structure": [
+            "sorted-by-the-question"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "section-specs",
+      "brief": "A specs section for a desk lamp that can be repaired",
+      "expect": {
+        "roles": {
+          "structure": [
+            "camera-on-the-thing"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "section-case-study",
+      "brief": "A case study section for an architecture studio",
+      "expect": {
+        "roles": {
+          "structure": [
+            "three-distances"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "section-process",
+      "brief": "A process section for a joinery",
+      "expect": {
+        "roles": {
+          "structure": [
+            "two-clocks"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "section-services",
+      "brief": "A services section for a carpentry workshop, only type, no pictures",
+      "expect": {
+        "roles": {
+          "structure": [
+            "parting-lines"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
       }
     }
   ]

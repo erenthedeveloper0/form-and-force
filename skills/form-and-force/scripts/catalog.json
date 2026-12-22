@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "The F.O.R.C.E. catalogue: every reference the engine can retrieve, one entry each, with the source that implements it. Kinds: composition (a layout as HTML and CSS on the frame's tokens, seeded into the sketch), moment (a GSAP behaviour mounted by data-ff), surface (a WebGL or canvas ground), treatment (a CSS or SVG visual treatment), experience (a complete page combining them). force.mjs ranks it; kit.mjs installs and checks the moments and surfaces; `node force.mjs validate` holds it to its schema, its taxonomy and its files. An entry enters only with a real implementation and a page a rendered test plays (checkedIn).",
+ "about": "The F.O.R.C.E. catalogue: every reference the engine can retrieve, one entry each, with the source that implements it. Kinds: composition (a layout as HTML and CSS on the frame's tokens, seeded into the sketch), section (a layout for what comes after the opening, on its own tokens), moment (a GSAP behaviour mounted by data-ff), surface (a WebGL or canvas ground), treatment (a CSS or SVG visual treatment), experience (a complete page combining them). force.mjs ranks it; kit.mjs installs and checks the moments and surfaces; `node force.mjs validate` holds it to its schema, its taxonomy and its files. An entry enters only with a real implementation and a page a rendered test plays (checkedIn).",
  "registers": [
   "quiet",
   "composed",
@@ -4391,6 +4391,102 @@
    ]
   },
   {
+   "id": "raking-light",
+   "name": "A picture lit from the side",
+   "kind": "surface",
+   "categories": [
+    "shader",
+    "visual",
+    "interaction"
+   ],
+   "family": "field",
+   "job": "A lamp carried by the hand lies low over a picture of a surface, and its weave, chisel marks, glaze or brushwork stand up in the light.",
+   "principle": "The light shows how the thing was made, the way a conservator or a carver looks at it.",
+   "adapt": "A photograph of one material in even light, 2000 px or more, or a height map with it; let it rest lit from the upper left.",
+   "dontCopy": "Never on a face, a scene or a picture with words in it: the light would find edges, not form.",
+   "fits": [
+    "brand",
+    "commerce",
+    "place",
+    "studio",
+    "portfolio",
+    "product",
+    "campaign",
+    "editorial",
+    "experimental"
+   ],
+   "sections": [
+    "gallery",
+    "specs",
+    "story",
+    "background",
+    "opening"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "image-first",
+    "immersive"
+   ],
+   "structures": [
+    "specimen",
+    "monolith"
+   ],
+   "direction": [
+    "organic",
+    "luxurious",
+    "warm",
+    "cinematic"
+   ],
+   "media": [
+    "photo",
+    "object"
+   ],
+   "motion": [
+    "feedback",
+    "ambient"
+   ],
+   "narratives": [
+    "examination",
+    "one-world"
+   ],
+   "triggers": [
+    "hover",
+    "pointer",
+    "keyboard"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "full",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "A picture of a real surface, evenly lit.",
+   "reduced": "One lit frame; the lamp still goes where it is put.",
+   "narrow": "Runs; a finger or the slider carries the lamp.",
+   "markup": "<figure data-ff=\"raking-light\"><img src=\"linen-2400.webp\" width=\"2400\" height=\"1600\" alt=\"…\"></figure>",
+   "avoid": [
+    "Faces, scenes, pictures with words"
+   ],
+   "avoidWith": [
+    "lens",
+    "liquid-reveal"
+   ],
+   "source": "assets/kit/surfaces/raking-light.js",
+   "checkedIn": [
+    "assets/kit/gallery-surfaces.html"
+   ]
+  },
+  {
    "id": "assemble",
    "name": "The page is put together in front of you",
    "kind": "moment",
@@ -5736,6 +5832,450 @@
    ]
   },
   {
+   "id": "part-lines",
+   "name": "Names in one paragraph, whose lines part",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "typography",
+    "component"
+   ],
+   "family": "type",
+   "job": "The things somebody makes or does run on as one paragraph at display size; pressing a name opens the paragraph under its line and sets what it stands for in the gap.",
+   "principle": "The list and its details are one text: the reader never leaves the sentence to find out more, and every name keeps its place.",
+   "adapt": "Four to fourteen names of one to three words; one picture, one or two sentences and one fact for each.",
+   "dontCopy": "Do not use it for names that need explaining before they can be chosen, or for a menu of the site.",
+   "fits": [
+    "studio",
+    "portfolio",
+    "service",
+    "brand",
+    "place",
+    "editorial",
+    "campaign",
+    "experimental"
+   ],
+   "sections": [
+    "about",
+    "work-index"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "typographic"
+   ],
+   "structures": [
+    "texture",
+    "index"
+   ],
+   "direction": [
+    "editorial",
+    "brutal",
+    "warm",
+    "playful"
+   ],
+   "media": [
+    "type",
+    "photo"
+   ],
+   "motion": [
+    "transition",
+    "feedback"
+   ],
+   "narratives": [
+    "catalogue",
+    "one-world"
+   ],
+   "triggers": [
+    "click",
+    "keyboard"
+   ],
+   "tech": [
+    "gsap",
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "Four names or more, each with a sentence and a picture or a fact.",
+   "reduced": "The lines part at once, without moving.",
+   "narrow": "The same paragraph; the gap takes the full width.",
+   "markup": "<div data-ff=\"part-lines\"><ul><li><h3><button type=\"button\" aria-expanded=\"false\" aria-controls=\"roofs\">Roofs</button></h3><div id=\"roofs\">…</div></li> …</ul></div>",
+   "avoid": [
+    "Names longer than three words",
+    "Fewer than four names"
+   ],
+   "avoidWith": [
+    "telegram-type"
+   ],
+   "source": "assets/kit/moments/part-lines.js",
+   "checkedIn": [
+    "assets/kit/sections/parting-lines.html"
+   ]
+  },
+  {
+   "id": "regroup",
+   "name": "One collection, sorted by the question",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "motion",
+    "component"
+   ],
+   "family": "object",
+   "job": "The works stand along an axis that means something (when, how large, where) and travel to their new places when another question is asked.",
+   "principle": "Position carries the answer: gaps in the axis stay gaps, so the shape of the whole collection is read before any one work.",
+   "adapt": "Two or three questions the visitor really has; real values; pictures that hold at 100 px.",
+   "dontCopy": "Do not invent a dimension to have a second button, and never space unequal values evenly.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "commerce",
+    "editorial",
+    "place",
+    "brand",
+    "product",
+    "experimental"
+   ],
+   "sections": [
+    "work-index",
+    "archive",
+    "gallery"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first",
+    "dense"
+   ],
+   "structures": [
+    "matrix",
+    "index"
+   ],
+   "direction": [
+    "editorial",
+    "technical",
+    "minimal",
+    "severe"
+   ],
+   "media": [
+    "photo",
+    "object",
+    "data"
+   ],
+   "motion": [
+    "spatial",
+    "choreography",
+    "transition"
+   ],
+   "narratives": [
+    "catalogue",
+    "atlas"
+   ],
+   "triggers": [
+    "click",
+    "keyboard"
+   ],
+   "tech": [
+    "gsap",
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "adapted",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "Eight works or more, each with a picture and two real values.",
+   "reduced": "The works change places without travelling.",
+   "narrow": "The axis runs down the page, in equal steps, works beside their step.",
+   "markup": "<section data-ff=\"regroup\"><div data-ff-questions role=\"group\" aria-label=\"Sort by\"><button type=\"button\" data-ff-by=\"year\">When</button> …</div><ul data-ff-field><li data-year=\"2014\" data-area=\"120\"><a href=\"…\"><img …><span>…</span></a></li> …</ul></section>",
+   "avoid": [
+    "Fewer than eight works",
+    "Values nobody asked for"
+   ],
+   "avoidWith": [
+    "flip-index"
+   ],
+   "source": "assets/kit/moments/regroup.js",
+   "checkedIn": [
+    "assets/kit/sections/sorted-by-the-question.html"
+   ]
+  },
+  {
+   "id": "view-travel",
+   "name": "The view travels to a part of one picture",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "motion",
+    "component"
+   ],
+   "family": "object",
+   "job": "One large picture and a list of its parts: the row under the hand, the focus or the finger takes the view to that part, stepping back on the way when the part is far.",
+   "principle": "The thing is shown once and looked at closely many times, so its parts keep their place in the whole.",
+   "adapt": "A picture with two to four times the pixels of its frame, or a drawing; three to eight parts, each with one fact.",
+   "dontCopy": "Do not blow up a small photograph, and do not point at parts that say nothing.",
+   "fits": [
+    "product",
+    "commerce",
+    "brand",
+    "saas",
+    "place",
+    "editorial",
+    "portfolio",
+    "docs",
+    "campaign"
+   ],
+   "sections": [
+    "specs",
+    "product-tour",
+    "story"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "split-screen",
+    "image-first"
+   ],
+   "structures": [
+    "specimen",
+    "stage"
+   ],
+   "direction": [
+    "technical",
+    "industrial",
+    "luxurious",
+    "cinematic"
+   ],
+   "media": [
+    "object",
+    "drawing",
+    "photo"
+   ],
+   "motion": [
+    "spatial",
+    "feedback"
+   ],
+   "narratives": [
+    "examination",
+    "specimen"
+   ],
+   "triggers": [
+    "click",
+    "hover",
+    "keyboard"
+   ],
+   "tech": [
+    "gsap",
+    "css"
+   ],
+   "material": [
+    "photo",
+    "svg-art"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "One picture of 3000 px or more, or a plain SVG (blur and many gradients make the way there stutter), and three named parts.",
+   "reduced": "The view changes at once.",
+   "narrow": "The view stays at the top, the rows pass under it.",
+   "markup": "<section data-ff=\"view-travel\"><figure data-ff-view><img …></figure><ol data-ff-places><li><button type=\"button\" data-ff-to=\"62 38 3\">The hinge</button> …</li> …</ol></section>",
+   "avoid": [
+    "A picture that is soft at that size"
+   ],
+   "avoidWith": [
+    "lens"
+   ],
+   "source": "assets/kit/moments/view-travel.js",
+   "checkedIn": [
+    "assets/kit/sections/camera-on-the-thing.html"
+   ]
+  },
+  {
+   "id": "cost-lines",
+   "name": "What each plan costs at your size",
+   "kind": "moment",
+   "categories": [
+    "interaction",
+    "component",
+    "visual"
+   ],
+   "family": "object",
+   "job": "Every plan is a line on one graph; the reader sets their own size and the lowest line there is named, with its sum and the point at which another costs less.",
+   "principle": "A price that depends on something is a line, not a box: the difference between plans is seen as distance and as a crossing.",
+   "adapt": "The page's own table with its real figures; the unit people count in; the size most of them are.",
+   "dontCopy": "Do not use it for plans that differ in features and not in size; print the table.",
+   "fits": [
+    "saas",
+    "service",
+    "product",
+    "commerce",
+    "dashboard",
+    "docs"
+   ],
+   "sections": [
+    "pricing"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "dense",
+    "split-screen"
+   ],
+   "structures": [
+    "console",
+    "matrix"
+   ],
+   "direction": [
+    "technical",
+    "minimal",
+    "editorial"
+   ],
+   "media": [
+    "data",
+    "interface"
+   ],
+   "motion": [
+    "feedback"
+   ],
+   "narratives": [
+    "procedure",
+    "claim-evidence"
+   ],
+   "triggers": [
+    "drag",
+    "keyboard",
+    "enter"
+   ],
+   "tech": [
+    "gsap",
+    "svg"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "Two plans or more whose price depends on one number.",
+   "reduced": "The graph stands drawn; the marker moves at once.",
+   "narrow": "The graph at full width, the control under it.",
+   "markup": "<section data-ff=\"cost-lines\" data-ff-opts='{\"max\":60,\"unit\":\"seats\",\"currency\":\"EUR\"}'><div data-ff-graph></div><table>…<tr data-ff-plan data-base=\"0\" data-per=\"12\" data-cap=\"20\"><th scope=\"row\">Open</th>…</tr></table></section>",
+   "avoid": [
+    "Prices that are not public",
+    "Plans with nothing to count"
+   ],
+   "source": "assets/kit/moments/cost-lines.js",
+   "checkedIn": [
+    "assets/kit/sections/price-as-a-line.html"
+   ]
+  },
+  {
+   "id": "open-hours",
+   "name": "Is anybody there now",
+   "kind": "moment",
+   "categories": [
+    "component",
+    "visual",
+    "interaction"
+   ],
+   "family": "object",
+   "job": "The day as a band of twenty-four hours with the open ones filled in and a mark for this minute, in the maker's time zone, and one sentence that says what it means for the reader.",
+   "principle": "The question behind every contact page is whether somebody will answer; this answers it before it is asked.",
+   "adapt": "Real hours, the real time zone, the days on which nobody is there; the sentence in the site's own voice.",
+   "dontCopy": "Do not show hours nobody keeps.",
+   "fits": [
+    "service",
+    "place",
+    "studio",
+    "commerce",
+    "portfolio",
+    "brand"
+   ],
+   "sections": [
+    "contact",
+    "footer",
+    "about"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "sparse"
+   ],
+   "structures": [
+    "strip",
+    "strata"
+   ],
+   "direction": [
+    "warm",
+    "editorial",
+    "technical",
+    "minimal"
+   ],
+   "media": [
+    "data",
+    "type"
+   ],
+   "motion": [
+    "reveal"
+   ],
+   "narratives": [
+    "one-world",
+    "objection"
+   ],
+   "triggers": [
+    "time",
+    "enter"
+   ],
+   "tech": [
+    "gsap",
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "webgl": 0,
+   "gsap": [],
+   "needs": "Opening hours that somebody keeps, and a time zone.",
+   "reduced": "The band stands filled; the mark is where it is.",
+   "narrow": "The band keeps the whole day.",
+   "markup": "<div data-ff=\"open-hours\" data-ff-opts='{\"zone\":\"Europe/Lisbon\"}'><p data-ff-now>…</p><table>…<tr data-ff-day=\"1\" data-open=\"9:00-13:00 14:00-18:00\">…</tr></table></div>",
+   "avoid": [
+    "A business that answers whenever it can"
+   ],
+   "source": "assets/kit/moments/open-hours.js",
+   "checkedIn": [
+    "assets/kit/sections/is-anybody-there.html"
+   ]
+  },
+  {
    "id": "swiss-axis",
    "name": "One hard vertical",
    "kind": "composition",
@@ -6147,6 +6687,534 @@
    "source": "assets/kit/compositions/plan-key.html",
    "checkedIn": [
     "assets/kit/compositions/plan-key.html"
+   ]
+  },
+  {
+   "id": "parting-lines",
+   "name": "What we make, as one paragraph",
+   "kind": "section",
+   "categories": [
+    "layout",
+    "typography"
+   ],
+   "family": "layout",
+   "job": "The things a workshop or a studio does, set as one running paragraph across the whole width; each opens where it stands.",
+   "principle": "A list of equals becomes one object: the paragraph is the picture, and the details live inside it.",
+   "adapt": "Your own names at the size at which two or three fill a line; one picture and one fact in each gap.",
+   "dontCopy": "Not the yellow, the narrow face or the words: they are a sample.",
+   "fits": [
+    "studio",
+    "service",
+    "portfolio",
+    "brand",
+    "place"
+   ],
+   "sections": [
+    "about",
+    "work-index"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "typographic"
+   ],
+   "structures": [
+    "texture",
+    "index"
+   ],
+   "direction": [
+    "editorial",
+    "brutal",
+    "warm"
+   ],
+   "media": [
+    "type",
+    "photo"
+   ],
+   "motion": [
+    "transition"
+   ],
+   "narratives": [
+    "catalogue"
+   ],
+   "triggers": [
+    "click",
+    "keyboard"
+   ],
+   "tech": [
+    "css",
+    "gsap"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Four to fourteen short names, each with a sentence.",
+   "reduced": "The lines part without moving.",
+   "narrow": "Larger against the screen, the gap edge to edge.",
+   "uses": [
+    "part-lines"
+   ],
+   "source": "assets/kit/sections/parting-lines.html",
+   "checkedIn": [
+    "assets/kit/sections/parting-lines.html"
+   ]
+  },
+  {
+   "id": "sorted-by-the-question",
+   "name": "A collection along the axis of the question",
+   "kind": "section",
+   "categories": [
+    "layout",
+    "interaction"
+   ],
+   "family": "layout",
+   "job": "An archive that stands on an axis: when, how large, where. The pictures pile up where the work is, and a gap is a gap.",
+   "principle": "An index that shows the shape of a body of work before it shows any one of them.",
+   "adapt": "The two or three values you really have for every work; give the axis the full width.",
+   "dontCopy": "Not the pile for its own sake: with ten works of one year it says nothing.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "commerce",
+    "place",
+    "editorial",
+    "brand"
+   ],
+   "sections": [
+    "work-index",
+    "archive",
+    "gallery"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first",
+    "dense"
+   ],
+   "structures": [
+    "matrix",
+    "index"
+   ],
+   "direction": [
+    "editorial",
+    "technical",
+    "minimal"
+   ],
+   "media": [
+    "photo",
+    "data"
+   ],
+   "motion": [
+    "spatial",
+    "choreography"
+   ],
+   "narratives": [
+    "catalogue",
+    "atlas"
+   ],
+   "triggers": [
+    "click",
+    "keyboard"
+   ],
+   "tech": [
+    "css",
+    "gsap"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "adapted",
+   "needs": "Eight works or more with pictures and two values each.",
+   "reduced": "The works change places without travelling.",
+   "narrow": "The axis runs down in equal steps, the works beside it.",
+   "uses": [
+    "regroup"
+   ],
+   "source": "assets/kit/sections/sorted-by-the-question.html",
+   "checkedIn": [
+    "assets/kit/sections/sorted-by-the-question.html"
+   ]
+  },
+  {
+   "id": "camera-on-the-thing",
+   "name": "One thing, and a view that goes to its parts",
+   "kind": "section",
+   "categories": [
+    "layout",
+    "interaction"
+   ],
+   "family": "layout",
+   "job": "A product or a machine fills two thirds of the screen; the list of its parts moves the view to each of them.",
+   "principle": "The whole and its details share one picture, so the reader always knows where they are.",
+   "adapt": "One picture with the pixels for it; three to eight parts, each with the fact that makes it worth a look.",
+   "dontCopy": "Not a feature list with a picture beside it: every row has to have a place in the picture.",
+   "fits": [
+    "product",
+    "commerce",
+    "brand",
+    "saas",
+    "place"
+   ],
+   "sections": [
+    "specs",
+    "product-tour"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "split-screen",
+    "image-first"
+   ],
+   "structures": [
+    "specimen",
+    "stage"
+   ],
+   "direction": [
+    "technical",
+    "industrial",
+    "cinematic",
+    "dark"
+   ],
+   "media": [
+    "object",
+    "drawing",
+    "photo"
+   ],
+   "motion": [
+    "spatial"
+   ],
+   "narratives": [
+    "examination",
+    "specimen"
+   ],
+   "triggers": [
+    "hover",
+    "click",
+    "keyboard"
+   ],
+   "tech": [
+    "css",
+    "gsap"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "A picture of 3000 px or an SVG, and named parts.",
+   "reduced": "The view changes at once.",
+   "narrow": "The view stays under the top edge while the parts are read.",
+   "uses": [
+    "view-travel"
+   ],
+   "source": "assets/kit/sections/camera-on-the-thing.html",
+   "checkedIn": [
+    "assets/kit/sections/camera-on-the-thing.html"
+   ]
+  },
+  {
+   "id": "price-as-a-line",
+   "name": "Pricing as one graph",
+   "kind": "section",
+   "categories": [
+    "layout",
+    "component"
+   ],
+   "family": "layout",
+   "job": "What it costs at your size: the plans as lines, your size as a marker, the answer at display size, the table under it.",
+   "principle": "The reader asks one question, what will it cost me, and gets one name and one sum.",
+   "adapt": "Your real plans, your unit, the size most customers are; keep the table.",
+   "dontCopy": "Not for plans told apart by features.",
+   "fits": [
+    "saas",
+    "service",
+    "product",
+    "dashboard"
+   ],
+   "sections": [
+    "pricing"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "split-screen",
+    "dense"
+   ],
+   "structures": [
+    "console",
+    "matrix"
+   ],
+   "direction": [
+    "technical",
+    "minimal",
+    "editorial"
+   ],
+   "media": [
+    "data",
+    "interface"
+   ],
+   "motion": [
+    "feedback"
+   ],
+   "narratives": [
+    "procedure",
+    "claim-evidence"
+   ],
+   "triggers": [
+    "drag",
+    "keyboard"
+   ],
+   "tech": [
+    "css",
+    "svg",
+    "gsap"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Public prices that depend on one number.",
+   "reduced": "The graph stands drawn.",
+   "narrow": "The answer first, then the graph at full width, then the table as rows.",
+   "uses": [
+    "cost-lines"
+   ],
+   "source": "assets/kit/sections/price-as-a-line.html",
+   "checkedIn": [
+    "assets/kit/sections/price-as-a-line.html"
+   ]
+  },
+  {
+   "id": "is-anybody-there",
+   "name": "Contact, and whether somebody answers",
+   "kind": "section",
+   "categories": [
+    "layout",
+    "typography"
+   ],
+   "family": "layout",
+   "job": "The way to reach somebody, set to the width of the page, under the day drawn as a band with a mark for now.",
+   "principle": "Contact is a person and a time, not a form: both are in one view.",
+   "adapt": "Your address at the width of the page (set the factor for its length), your hours, your time zone.",
+   "dontCopy": "Not the hours of somebody who does not keep any.",
+   "fits": [
+    "service",
+    "place",
+    "studio",
+    "commerce",
+    "portfolio"
+   ],
+   "sections": [
+    "contact",
+    "footer"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "full-bleed"
+   ],
+   "structures": [
+    "strata",
+    "off-frame"
+   ],
+   "direction": [
+    "warm",
+    "editorial"
+   ],
+   "media": [
+    "type",
+    "data"
+   ],
+   "motion": [
+    "reveal"
+   ],
+   "narratives": [
+    "one-world",
+    "objection"
+   ],
+   "triggers": [
+    "time"
+   ],
+   "tech": [
+    "css",
+    "gsap"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "A real address and hours somebody keeps.",
+   "reduced": "The band stands filled.",
+   "narrow": "The address breaks after the @, the days become rows.",
+   "uses": [
+    "open-hours"
+   ],
+   "source": "assets/kit/sections/is-anybody-there.html",
+   "checkedIn": [
+    "assets/kit/sections/is-anybody-there.html"
+   ]
+  },
+  {
+   "id": "two-clocks",
+   "name": "A process as two clocks, yours and ours",
+   "kind": "section",
+   "categories": [
+    "layout",
+    "typography"
+   ],
+   "family": "layout",
+   "job": "A process at its true length: what the client does on one side of a line of days, what the maker does on the other, each as tall as it is long.",
+   "principle": "The visitor sees what is asked of them, and that it is little, because time is drawn and not described.",
+   "adapt": "Your real days; the number of people as the width of a bar; the sum at the end.",
+   "dontCopy": "Not three equal steps with icons, and no invented durations.",
+   "fits": [
+    "service",
+    "studio",
+    "portfolio",
+    "saas",
+    "brand",
+    "place"
+   ],
+   "sections": [
+    "process",
+    "story"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "asymmetric",
+    "grid-breaking"
+   ],
+   "structures": [
+    "spine",
+    "strata"
+   ],
+   "direction": [
+    "editorial",
+    "technical",
+    "severe"
+   ],
+   "media": [
+    "data",
+    "type"
+   ],
+   "motion": [],
+   "narratives": [
+    "procedure",
+    "chronicle"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Real durations for each step.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "One line of days at the left; both sides hang from it.",
+   "pairs": [
+    "draw-line",
+    "lines-mask"
+   ],
+   "source": "assets/kit/sections/two-clocks.html",
+   "checkedIn": [
+    "assets/kit/sections/two-clocks.html"
+   ]
+  },
+  {
+   "id": "three-distances",
+   "name": "One place, from three distances",
+   "kind": "section",
+   "categories": [
+    "layout",
+    "visual"
+   ],
+   "family": "layout",
+   "job": "A case told by coming closer: the place across the page, the whole at half, a detail lying over its corner, and the words in the room they leave.",
+   "principle": "The change of distance is the story; overlap says that the detail belongs to the whole.",
+   "adapt": "Three pictures of one subject from really different distances, with the distance in the caption.",
+   "dontCopy": "Not three pictures from one afternoon at one focal length.",
+   "fits": [
+    "studio",
+    "portfolio",
+    "place",
+    "brand",
+    "commerce",
+    "editorial",
+    "campaign"
+   ],
+   "sections": [
+    "case-study",
+    "story",
+    "gallery"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "layered",
+    "asymmetric",
+    "image-first"
+   ],
+   "structures": [
+    "overlap",
+    "oblique"
+   ],
+   "direction": [
+    "editorial",
+    "luxurious",
+    "cinematic",
+    "warm"
+   ],
+   "media": [
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "chronicle",
+    "scale-shift",
+    "examination"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Three photographs of one subject, far, middle and near.",
+   "reduced": "Static: nothing moves.",
+   "narrow": "Full width, then indented to the right edge, then small over its lower left.",
+   "pairs": [
+    "clip-reveal",
+    "frame-drift",
+    "shared-detail"
+   ],
+   "source": "assets/kit/sections/three-distances.html",
+   "checkedIn": [
+    "assets/kit/sections/three-distances.html"
    ]
   }
  ]

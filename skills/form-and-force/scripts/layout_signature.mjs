@@ -171,7 +171,7 @@ export function staticSignature(text) {
   const html = String(text);
   const css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].filter((m) => !/<style[^>]*data-ff-demo/.test(m[0])).map((m) => m[1]).join('\n') + '\n' + [...html.matchAll(/style="([^"]*)"/g)].map((m) => `{${m[1]}}`).join('\n')
     + (/<[a-z]/i.test(html) ? '' : html);
-  const residue = [...new Set([...html.matchAll(/data-ff-(?:composition|experience)=\\?["']([\w-]+)/g)].map((m) => m[1]))];
+  const residue = [...new Set([...html.matchAll(/data-ff-(?:composition|section|experience)=\\?["']([\w-]+)/g)].map((m) => m[1]))];
   return { shingles: shingles(html), places: placements(css), residue };
 }
 let KIT_STATIC = null;
@@ -185,7 +185,13 @@ function kitStatic() {
   // A placement most layouts share says nothing about which one this is.
   const seen = new Map(); for (const l of list) for (const p of l.places) seen.set(p, (seen.get(p) || 0) + 1);
   for (const l of list) l.places = new Set([...l.places].filter((p) => seen.get(p) <= 2));
-  return (KIT_STATIC = list);
+  // The sections, too, by their source alone: they are pasted into a page and not worn by it, so where a page stands says nothing.
+  // They are held against each other, so that the measure of the layouts stays as it was calibrated.
+  const parts = []; let names = []; try { names = fs.readdirSync(path.join(KIT, 'sections')); } catch { /* as above */ }
+  for (const n of names.filter((x) => x.endsWith('.html')).sort()) parts.push({ id: n.replace(/\.html$/, ''), kind: 'section', file: path.join(KIT, 'sections', n), ...staticSignature(fs.readFileSync(path.join(KIT, 'sections', n), 'utf8')) });
+  const met = new Map(); for (const l of parts) for (const x of l.places) met.set(x, (met.get(x) || 0) + 1);
+  for (const l of parts) l.places = new Set([...l.places].filter((x) => met.get(x) <= 1 && !seen.has(x)));
+  return (KIT_STATIC = [...list, ...parts]);
 }
 const share = (A, B) => { let n = 0; for (const k of A.keys()) if (B.has(k)) n++; return A.size ? n / A.size : 0; };   // how much of A is in B
 export function nearestStatic(sig, others = []) {
@@ -205,25 +211,25 @@ export function staticClone(target) {
   if (!best) return { status: 'NOT RUN', best: null };
   const status = best.residue || best.score >= CLONE.static ? 'CLONE' : best.score >= CLONE.staticWarn ? 'CLOSE' : 'CLEAR';
   return { status, best, text: status === 'CLEAR' ? `the source shares ${Math.round(best.score * 100)}% of its closest kit layout (${best.id}); a pasted one shares ${Math.round(CLONE.static * 100)}% or more`
-    : `the page is the kit's ${best.kind} "${best.id}"${best.residue ? ' (its data attribute is still in the source)' : ''}: ${Math.round(best.nesting * 100)}% of its nesting and ${Math.round(best.grid * 100)}% of its grid are here. Compositions are references to study, not markup to paste: draw this page's own structure from its idea.` };
+    : `the page is the kit's ${best.kind} "${best.id}"${best.residue ? ' (its data attribute is still in the source)' : ''}: ${Math.round(best.nesting * 100)}% of its nesting and ${Math.round(best.grid * 100)}% of its grid are here. The kit is there to study, not markup to paste: draw this page's own structure from its idea.` };
 }
 export function renderedClone(raster, others = []) {
   const near = nearestRendered(raster, others), best = near[0] || null;
   if (!best) return { status: 'NOT RUN', best: null, text: 'no layout facts' };
   const status = best.score >= CLONE.rendered ? 'CLONE' : best.score >= CLONE.renderedWarn ? 'CLOSE' : 'CLEAR';
   const name = best.kind === 'project' ? `the project of ${best.at}` : `the kit's ${best.kind} "${best.id}"`;
-  return { status, best, text: status === 'CLEAR' ? `closest layout: ${name}, similarity ${best.score}` : `the page stands where ${name} stands (similarity ${best.score}: ${Math.round(best.fold * 100)}% of the first screen in the same places${best.order !== null ? `, ${Math.round(best.order * 100)}% of the blocks in the same order and columns` : ''}). ${best.kind === 'project' ? 'Your last project is taken.' : 'Compositions are references to study, not layouts to wear.'} Draw this page's own structure from its idea.` };
+  return { status, best, text: status === 'CLEAR' ? `closest layout: ${name}, similarity ${best.score}` : `the page stands where ${name} stands (similarity ${best.score}: ${Math.round(best.fold * 100)}% of the first screen in the same places${best.order !== null ? `, ${Math.round(best.order * 100)}% of the blocks in the same order and columns` : ''}). ${best.kind === 'project' ? 'Your last project is taken.' : 'The kit is there to study, not layouts to wear.'} Draw this page's own structure from its idea.` };
 }
 
 // ---- the store ---------------------------------------------------------------------------
 const hashOf = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 12);
-export const storeStale = () => { const have = new Map(kitLayouts().map((l) => [l.id, l.source])); return kitStatic().filter((l) => have.get(l.id) !== hashOf(l.file)).map((l) => l.id); };
+export const storeStale = () => { const have = new Map(kitLayouts().map((l) => [l.id, l.source])); return kitStatic().filter((l) => l.kind !== 'section' && have.get(l.id) !== hashOf(l.file)).map((l) => l.id); };
 async function build() {
   const { launch, serve, sleep } = await import('./browser.mjs');
   const browser = await launch('layout_signature');
   const site = await serve(KIT);
   const layouts = [];
-  for (const l of kitStatic()) {
+  for (const l of kitStatic().filter((x) => x.kind !== 'section')) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     await page.goto(`${site.origin}/${path.relative(KIT, l.file).split(path.sep).join('/')}`, { waitUntil: 'load', timeout: 45000 });

@@ -278,7 +278,7 @@ class Validate(Temp):
         self.assertEqual(out.returncode, 0, out.stdout)
         v = json.loads(out.stdout)
         self.assertTrue(v["ok"], v["errors"])
-        self.assertEqual(v["counts"], {"moment": 38, "surface": 13, "composition": 15, "treatment": 2, "experience": 3})
+        self.assertEqual(v["counts"], {"moment": 43, "surface": 14, "composition": 15, "section": 7, "treatment": 2, "experience": 3})
         self.assertFalse(v["warnings"], v["warnings"])
 
     def test_a_script_reached_through_a_symlink_still_runs(self):
@@ -473,7 +473,7 @@ class Rendered(Temp):
         self.assertEqual(out.returncode, 0, out.stdout[-2000:] + out.stderr)
         r = json.loads(out.stdout)
         self.assertTrue(r["pass"])
-        self.assertEqual(len(r["rows"]), 18, "fifteen layouts and three experiences")
+        self.assertEqual(len(r["rows"]), 25, "fifteen openings, seven sections and three experiences")
         self.assertEqual({row["id"]: row["problems"] for row in r["rows"] if row["problems"]}, {})
 
     def test_the_new_parts_respond_to_a_hand(self):
@@ -521,6 +521,12 @@ class Rendered(Temp):
         out = run([NODE, str(SCRIPTS / "kit.mjs"), "check", str(page), "--no-plan", "--widths", "1440"], cwd=self.dir, env=self.env_pw())
         self.assertIn("material-seam yes", out.stdout, out.stdout[-600:] + out.stderr[-600:])
         self.assertEqual(out.returncode, 0, out.stdout[-600:])
+
+    def test_the_sections_that_mount_a_part_play_and_clean_up(self):
+        for page in sorted((SKILL / "assets" / "kit" / "sections").glob("*.html")):
+            if "data-ff=" in page.read_text(encoding="utf-8"):
+                with self.subTest(page.stem):
+                    self.play(f"sections/{page.name}")
 
     def test_the_surfaces_play_and_clean_up(self):
         self.play("gallery-surfaces.html")

@@ -13,6 +13,7 @@
   "taxonomy": {
     "kinds": [
       "composition",
+      "section",
       "moment",
       "surface",
       "treatment",
@@ -355,15 +356,15 @@
   },
   "aliases": {
     "sections": {
-      "opening": "\\b(?:hero|first\\s+screen|above\\s+the\\s+fold|opening|intro(?:duction)?\\s+(?:section|screen))\\b",
+      "opening": "\\b(?:hero|first\\s+screen|above\\s+the\\s+fold|opening(?!\\s+(?:hours|times|days))|intro(?:duction)?\\s+(?:section|screen))\\b",
       "navigation": "\\b(?:nav(?:igation|bar)?|menu|header)\\b",
       "work-index": "\\b(?:work\\s+(?:index|list|grid)|projects?\\s+(?:list|index|grid)|selected\\s+work|portfolio\\s+grid)\\b",
       "case-study": "\\bcase\\s+stud(?:y|ies)\\b",
       "gallery": "\\b(?:galler(?:y|ies)|lookbook|photo\\s+grid|image\\s+grid)\\b",
       "archive": "\\b(?:archive|catalogu?e\\s+of\\s+projects|project\\s+archive)\\b",
-      "about": "\\babout\\s+(?:page|section|me|us)\\b",
+      "about": "\\b(?:about\\s+(?:page|section|me|us)|services\\s+section|capabilities|what\\s+we\\s+(?:do|make))\\b",
       "process": "\\b(?:process|how\\s+it\\s+works|methodology|steps)\\b",
-      "product-tour": "\\b(?:product\\s+tour|feature\\s+tour|walk-?through|demo\\s+section)\\b",
+      "product-tour": "\\b(?:product\\s+tour|features?\\s+(?:tour|section)|walk-?through|demo\\s+section)\\b",
       "story": "\\b(?:story(?:telling)?|narrative|timeline|history)\\b",
       "article": "\\b(?:articles?|essays?|long-?form|long\\s+reads?|stories)\\b",
       "statement": "\\b(?:manifesto|statement|mission)\\b",
@@ -566,6 +567,8 @@
   },
   "named": {
     "about": "What people call an effect when they ask for it by name. A brief that uses the name gets the part, ahead of the ranking, unless a constraint forbids it.",
+    "raking-light": "\\brak(?:ing|ed)\\s+light\\b|\\blit\\s+from\\s+the\\s+side\\b",
+    "regroup": "\\b(?:re-?sort|sort|regroup|re-?arrang)\\w*\\b[^.]{0,30}\\b(?:by|along)\\s+(?:year|date|size|place|when)\\b",
     "liquid-reveal": "\\bliquid\\b[^.]{0,30}\\b(?:cursor|reveal|mask|hover|mouse)\\b|\\b(?:cursor|mouse)\\b[^.]{0,20}\\breveal\\w*\\b",
     "disperse": "\\bdisintegrat\\w*|\\b(?:dissolv\\w*|shatter\\w*|explod\\w*|break\\w*|scatter\\w*|turn\\w*)\\b[^.]{0,20}\\b(?:into|to)\\s+(?:particles?|dust|pieces|shards)\\b",
     "assemble": "\\b(?:assembl\\w*|builds?|constructs?)\\s+itself\\b|\\bagentic\\s+build\\b|\\bself[-\\s](?:building|assembling)\\b",
@@ -918,6 +921,7 @@
       ],
       "prefer": [
         "composition",
+        "section",
         "experience"
       ],
       "tech": [

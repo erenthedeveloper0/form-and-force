@@ -140,7 +140,7 @@ step and every word the method uses is explained in [How it works](docs/how-it-w
 | Taste and flow | A taste brief before the first sketch; the page as a score with <span data-count="arcs">12</span> shapes and <span data-count="handoffs">20</span> hand-offs; a signature proven before the page is built; a contract for several builders; review in blind rounds that only go up | [Guide](docs/guides/taste-and-flow.md) |
 | Design language | Composition, typography, colour, imagery, coded visuals and design-system tokens, derived from the chosen frame | [Guide](docs/guides/design-language.md) |
 | Motion | A gate that can say no, one character that generates every duration and curve, a designed reduced-motion version, and a filmstrip of the result | [Guide](docs/guides/motion.md) |
-| The kit | <span data-count="moments">38</span> GSAP moments and <span data-count="surfaces">13</span> WebGL and canvas surfaces mounted by data attributes, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> complete experiences, each played in a browser at two widths, reduced and after clean-up | [kit.md](skills/form-and-force/references/kit.md) |
+| The kit | <span data-count="moments">43</span> GSAP moments and <span data-count="surfaces">14</span> WebGL and canvas surfaces mounted by data attributes, <span data-count="compositions">15</span> layouts and <span data-count="sections">7</span> sections, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> complete experiences, each played in a browser at two widths, reduced and after clean-up | [kit.md](skills/form-and-force/references/kit.md) |
 | F.O.R.C.E. | Retrieval of at most three references per frame that fit the brief and complement each other: a structure, a motion and a visual direction, in a packet of about 800 tokens | [kit.md §9](skills/form-and-force/references/kit.md#9-force-retrieving-references) |
 | Imagery and material | Licensed photographs from open collections with their credits, CC0 scanned surfaces, light and models from Poly Haven and ambientCG, and generated stills in the page's palette, labelled as sample | [Imagery sourcing](skills/form-and-force/references/imagery-sourcing.md) |
 | Component atlas | 180 components with their job, states, behaviour and tests, searched one at a time, never copied | [Reference](docs/reference/component-atlas.md) |
@@ -155,7 +155,7 @@ report says what ran, what passed and what was not verified.
 
 ## Tools
 
-The skill ships with <span data-count="tools">32</span> command-line tools. They need nothing beyond Node and work offline,
+The skill ships with <span data-count="tools">33</span> command-line tools. They need nothing beyond Node and work offline,
 except `assets` (open collections of images and scans) and `browser setup`; the rendered tools also use Playwright,
 which `browser` finds or installs into the skill's own cache.
 
@@ -179,6 +179,7 @@ which `browser` finds or installs into the skill's own cache.
 | `direction_check` | Direct | No | Checks written directions before they are sketched: facts, distinct cards, a device you could see, history echoes |
 | `motion_tokens` | Derive | No | Generates durations, curves, a spring, travel and stagger from one motion character |
 | `sketch_board` | Direct | Yes | Renders sketches side by side, wide, narrow and blurred, and measures whether they differ |
+| `compose` | Compose, finish | Only `read`; `draw` for its picture | How each section stands: three ways to set it, from what it holds, the page as boxes before any markup, and the built page read in the same terms, with what to do instead |
 | `flow` | Compose | Only `spike-brief` | Three scores and a cold choice, the signature's films and spike, the hand-off to builders with a contract read from the stage's code |
 | `storyboard` | Compose | Yes | Every act and every hand-off as a frame, wide and narrow, for one fresh juror |
 | `assemble` | Build | No | Checks each builder's acts against the contract and joins them in the order of the score |
@@ -265,9 +266,9 @@ version were judged by an independent juror, and neither passed its first round.
 - **<span data-count="references">27</span> references** covering direction, composition, typography, colour and imagery, creative
   coding, motion, the kit, site types, imagery sourcing, experience flow, components, accessibility,
   responsive design, performance, security, taste and flow, and **<span data-count="templates">7</span> templates** the agent fills in.
-- **<span data-count="tools">32</span> tools** with one command-line contract; the rendered ones work in a real browser.
-- **The kit**: <span data-count="parts">51</span> parts, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> experiences, and **F.O.R.C.E.**, which
-  retrieves the few that fit, benchmarked on 32 reviewed briefs.
+- **<span data-count="tools">33</span> tools** with one command-line contract; the rendered ones work in a real browser.
+- **The kit**: <span data-count="parts">57</span> parts, <span data-count="compositions">15</span> layouts, <span data-count="sections">7</span> sections, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> experiences, and **F.O.R.C.E.**, which
+  retrieves the few that fit, benchmarked on 39 reviewed briefs.
 - **Two hooks** in the plugin: activation before the first file, and the finish gate.
 - **A distribution** that installs as a Claude Code plugin from GitHub or a clone, and builds a
   standalone ZIP that is byte-for-byte reproducible.
@@ -347,6 +348,7 @@ release checklist.
 | `test_kit_runtime.py` | The kit's loader, clean-up, pause and libraries, without and with a browser |
 | `test_inputs.py`, `test_limits.py` | Bad input is refused in one sentence by every tool; the budgets one job can change reach every check |
 | `test_execution_engine.py` | Activation on positive and negative prompts, `start`, the type and palette libraries, the kit, the evidence log, the gate that never traps a session, and the execution-default detectors |
+| `test_compose.py` | The composition grammar: the shape of a content, offers that differ and repeat with their seed, each rule broken by one change, the built page read in a browser, and the sections of the kit |
 | `test_force.py` | F.O.R.C.E.: fingerprint, filtering, ranking, limits, triangulation, caches, packets, validation against invented metadata, feedback that changes nothing, the reviewed benchmark, the copy rules, and the layouts and new parts in a browser |
 
 ## Optional model evaluations

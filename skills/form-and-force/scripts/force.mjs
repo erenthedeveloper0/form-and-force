@@ -30,7 +30,7 @@
 //   node force.mjs show <id> [--source]                one entry; --source prints its implementation
 //   node force.mjs list [--kind <k>] [--category <c>] [--json]
 //   node force.mjs validate [--json]                   schema, taxonomy, files, checked pages, kit routing
-//   node force.mjs check [<id…>] [--kind composition|experience] [--json]
+//   node force.mjs check [<id…>] [--kind composition|section|experience]
 //                                                      render layouts and experiences at 1440 and 390: the signature
 //                                                      each declares is the one it measures; no overflow, no collisions
 //   node force.mjs bench --file <bench.json> [--json]  retrieval benchmark against reviewed expectations
@@ -56,6 +56,7 @@ const SKILL = path.join(HERE, '..');
 const readText = (f) => fs.readFileSync(path.join(HERE, f), 'utf8');
 export const CONFIG = JSON.parse(readText('force.json'));
 export const SITES = JSON.parse(readText('sites.json')).sites;
+const GRAMMAR = JSON.parse(readText('grammar.json'));
 const REGISTERS = ['quiet', 'composed', 'expressive', 'radical'];
 const DIMS = CONFIG.dimensions;
 const ROLE_NAMES = Object.keys(CONFIG.roles);
@@ -178,6 +179,7 @@ export function fingerprint(brief, given = {}) {
   if (!SITES[site]) throw new Error(`unknown site type "${site}"`);
   const siteSource = given.site ? 'explicit' : s.guessed ? 'inferred' : 'explicit';
   const register = given.register || registerFor(site, text, s.webgl);
+  const scope = given.scope || (c.scope && c.scope !== 'review' ? c.scope : 'L');
   const positive = stripNegated(text);
   const wants = { sections: {}, composition: {}, direction: {}, motion: {}, triggers: {}, tech: {} };
   for (const [key, table] of Object.entries(CONFIG.aliases)) {
@@ -189,7 +191,9 @@ export function fingerprint(brief, given = {}) {
   const subjects = Object.entries(CONFIG.subjects || {}).filter(([, s]) => s.rx && rx(s.rx).test(positive)).map(([id]) => id);
   for (const id of subjects) for (const [key, values] of Object.entries(CONFIG.subjects[id])) if (Array.isArray(values)) for (const v of values) { const dim = ALIAS_DIM[key] || key; if (!wants[dim][v]) wants[dim][v] = 'inferred'; }
   // Inferred from the site type: the sections its playbook expects. Nothing about taste is inferred.
-  for (const sec of CONFIG.siteSections[site] || []) if (!wants.sections[sec]) wants.sections[sec] = 'inferred';
+  // One section, named, is all that is asked for: the rest of the site it belongs to is not wanted.
+  const oneSection = ['S', 'M'].includes(scope) && Object.values(wants.sections).includes('explicit');
+  if (!oneSection) for (const sec of CONFIG.siteSections[site] || []) if (!wants.sections[sec]) wants.sections[sec] = 'inferred';
   const constraints = CONFIG.constraints.filter((k) => rx(k.rx).test(text)).map((k) => k.id);
   if (constraints.includes('no-webgl')) delete wants.tech.webgl;
   const profile = wants.tech.webgl === 'explicit' ? 'shader' : (c.kind === 'motion' ? 'motion' : CONFIG.profileFor[site] || 'default');
@@ -200,7 +204,7 @@ export function fingerprint(brief, given = {}) {
     subjects,
     named: Object.entries(CONFIG.named || {}).filter(([id, p]) => id !== 'about' && rx(p).test(positive)).map(([id]) => id),
     kind: c.kind === 'none' ? 'site' : c.kind,
-    scope: given.scope || (c.scope && c.scope !== 'review' ? c.scope : 'L'),
+    scope,
     register: { value: register, source: given.register ? 'explicit' : 'inferred' },
     wants,
     unknown: [],
@@ -284,7 +288,7 @@ function purposeMatch(e, fp, relaxed) {
   const preferred = playbook(e, site);
   const near = (CONFIG.near[site] || []).some((n) => e.fits.includes(n));
   // The site type's playbook names the parts and the layouts it opens with; anything else that fits is a step down.
-  const layout = e.kind === 'composition' || e.kind === 'experience';
+  const layout = ['composition', 'section', 'experience'].includes(e.kind);
   const siteM = e.fits.includes(site) ? (preferred ? 1 : layout ? 0.9 : 0.85) : near ? (relaxed ? 0.85 : 0.5) : 0;
   const secWants = fp.wants.sections;
   let secM = null, hit = [];
@@ -298,6 +302,8 @@ function purposeMatch(e, fp, relaxed) {
   const k = 0.6 * (secM === null ? 0 : strength(secWants));
   return { m: (1 - k) * siteM + k * (secM || 0), hit: [e.fits.includes(site) ? site : near ? `near ${site}` : null, ...hit].filter(Boolean), miss: e.fits.includes(site) || near ? [] : [site] };
 }
+// One section, named, that is not the opening: a composition is a first screen and an experience a whole page, so both are a step down for it.
+const lowerSection = (fp) => ['S', 'M'].includes(fp.scope) && Object.values(fp.wants.sections).includes('explicit') && !fp.wants.sections.opening;
 // Each role is judged on its own techniques (force.json roles.*.tech): WebGL is the visual reference's
 // business, GSAP the motion reference's, so a brief that wants both does not mark a motion part down for
 // drawing no shader.
@@ -345,7 +351,7 @@ export function scoreEntry(e, fp, { relaxed = false } = {}) {
     const use = CONFIG.roles[r].dims.filter((d) => rd[d] && rd[d].w > 0);
     const W = use.reduce((a, d) => a + rd[d].w, 0);
     // A role has a kind it is best served by (a layout anchors the structure); another kind may still take it, a step down.
-    const kindFit = (CONFIG.roles[r].prefer || []).includes(e.kind) ? 1 : CONFIG.limits.offKind;
+    const kindFit = (CONFIG.roles[r].prefer || []).includes(e.kind) && !(['composition', 'experience'].includes(e.kind) && lowerSection(fp)) ? 1 : CONFIG.limits.offKind;
     // A page that has to be remembered needs a scene, and an entrance is not one (force.json roles.motion.finish).
     const f = CONFIG.roles[r].finish;
     const finish = f && f.ids.includes(e.id) && f.registers.includes(fp.register.value) && !(fp.named || []).includes(e.id) ? f.factor : 1;
@@ -384,18 +390,23 @@ function rankOnce(fp, index, opts) {
   // nothing, the site type's own playbook. Site fit alone never decides a taste the
   // brief left open.
   const said = (r, d) => Object.keys(fp.wants[d] || {}).filter((v) => d !== 'tech' || !CONFIG.roles[r].tech || CONFIG.roles[r].tech.includes(v)).length > 0;
-  const clash = (a, b) => a.id !== b.id && ((a.avoidWith || []).includes(b.id) || (b.avoidWith || []).includes(a.id));
+  const holds = (a, b) => a.kind === 'section' && (a.uses || []).includes(b.id);   // a section brings its own part with it
+  const clash = (a, b) => a.id !== b.id && (holds(a, b) || holds(b, a) || (a.avoidWith || []).includes(b.id) || (b.avoidWith || []).includes(a.id));
   const known = Object.fromEntries(ROLE_NAMES.map((r) => [r, CONFIG.roles[r].core.some((d) => said(r, d))]));
   const asked = (e) => (e.sections || []).some((sec) => fp.wants.sections[sec] === 'explicit');
-  // A whole page stands on a layout; a section may stand on the part it is (a menu, a comparison).
+  // A whole page stands on a layout for its opening; its other sections get theirs one at a time (compose.mjs). A section may
+  // stand on a section layout, or on the part it is (a menu, a comparison).
   const page = fp.scope === 'L' || fp.scope === 'XL';
-  const anchors = (e) => !page || ['composition', 'experience'].includes(e.kind);
+  // The kit's compositions are first screens: they serve a section only when the section is the opening.
+  // Where a layout was made for the section that was named, that is what the section stands on, not a behaviour that passes through it.
+  const made = lowerSection(fp) && scored.some((x) => x.e.kind === 'section' && asked(x.e) && x.s.roles.structure >= L.roleFloor);
+  const anchors = (e) => (page ? ['composition', 'experience'].includes(e.kind) : made ? e.kind === 'section' && asked(e) : !(lowerSection(fp) && e.kind === 'composition' && !asked(e)));
   const can = (x, r) => x.s.roles[r] >= L.roleFloor && (r !== 'structure' || anchors(x.e)) && (known[r] || (r !== 'visual' && (playbook(x.e, fp.site.value, r) || asked(x.e))));
   // An effect the brief asks for by name is an instruction, not a preference: it takes its role before anything is ranked.
   const claims = {};
   for (const id of fp.named || []) {
     const x = scored.find((y) => y.e.id === id);
-    const r = x && (['composition', 'experience'].includes(x.e.kind) ? ['structure'] : CONFIG.roles.visual.prefer.slice(0, 2).includes(x.e.kind) ? ['visual', 'motion'] : ['motion', 'visual']).find((q) => x.e.roles.includes(q) && !claims[q]);
+    const r = x && (['composition', 'section', 'experience'].includes(x.e.kind) ? ['structure'] : CONFIG.roles.visual.prefer.slice(0, 2).includes(x.e.kind) ? ['visual', 'motion'] : ['motion', 'visual']).find((q) => x.e.roles.includes(q) && !claims[q]);
     if (r) claims[r] = x;
   }
   // The shortlist: the best of each role first (so a page is never all motion), then by fit, each against what is in it.
@@ -576,6 +587,12 @@ export function validate() {
       if (!/<style data-ff-layout>/.test(text)) errors.push(`${at}: ${e.source} has no <style data-ff-layout> block to seed a sketch with`);
       if (!e.signature || !e.signature.hero) errors.push(`${at}: a composition declares the signature it renders (hero, lead)`);
     }
+    if (e.kind === 'section') {
+      if (e.source !== `assets/kit/sections/${e.id}.html`) errors.push(`${at}: a section lives at assets/kit/sections/${e.id}.html`);
+      if (!text.includes(`data-ff-section="${e.id}"`) || !/<style data-ff-layout>/.test(text)) errors.push(`${at}: ${e.source} needs a data-ff-section="${e.id}" root and a <style data-ff-layout> block`);
+      for (const u of e.uses || []) if (!text.includes(`data-ff="${u}"`)) errors.push(`${at}: says it uses "${u}" and does not mount it`);
+      if (!GRAMMAR.layouts.some((l) => l.kit === e.id)) errors.push(`${at}: no layout of grammar.json leads to it, so compose.mjs never offers it`);
+    }
     if (e.kind === 'treatment' && !text.includes(`ff-${e.id}`)) errors.push(`${at}: ${e.source} defines no .ff-${e.id} class`);
     if (e.kind === 'experience' && !(e.uses || []).length) errors.push(`${at}: an experience lists the entries it uses`);
     for (const u of e.uses || []) if (!ids.has(u)) errors.push(`${at}: uses unknown entry "${u}"`);
@@ -583,7 +600,7 @@ export function validate() {
       const p = path.join(SKILL, page);
       if (!fs.existsSync(p)) { errors.push(`${at}: checked page ${page} does not exist`); continue; }
       const html = fs.readFileSync(p, 'utf8');
-      const present = html.includes(`data-ff="${e.id}"`) || html.includes(`data-ff-composition="${e.id}"`) || html.includes(`ff-${e.id}`) || (e.kind === 'experience' && page === e.source);
+      const present = html.includes(`data-ff="${e.id}"`) || html.includes(`data-ff-composition="${e.id}"`) || html.includes(`data-ff-section="${e.id}"`) || html.includes(`ff-${e.id}`) || (e.kind === 'experience' && page === e.source);
       if (!present) errors.push(`${at}: ${page} does not use it, so it is not checked there`);
     }
     for (const r of e.roles) for (const d of CONFIG.roles[r].core) if (!e.sets[d].length) errors.push(`${at}: plays the ${r} role but declares nothing for ${d}`);
@@ -591,6 +608,7 @@ export function validate() {
     for (const k of [...(e.avoidWith || []), ...(e.pairs || [])]) if (!ids.has(k)) errors.push(`${at}: names unknown entry "${k}"`);
     if (e.signature && e.signature.hero && !HERO_KINDS.includes(e.signature.hero)) errors.push(`${at}: signature hero "${e.signature.hero}" is not a kind design_facts.mjs measures`);
   }
+  for (const l of GRAMMAR.layouts) if (l.kit && !ids.has(l.kit)) errors.push(`grammar.json ${l.id}: leads to unknown entry "${l.kit}"`);
   // The loader routes surfaces by a list of its own; it must match the catalogue.
   const loader = fs.readFileSync(path.join(SKILL, 'assets', 'kit', 'ff-kit.js'), 'utf8');
   const routed = new Set(((/const SURFACES = new Set\(\[([^\]]*)\]/.exec(loader) || [])[1] || '').match(/'[^']+'/g)?.map((s) => s.slice(1, -1)) || []);
@@ -750,6 +768,7 @@ export function bench(cases, { noCache = true } = {}) {
 export async function renderCheck(entries, { widths = [1440, 390], out = null } = {}) {
   const { launch, serve, sleep } = await import('./browser.mjs');
   const { DOM_FACTS, TEXT_COLLISIONS, designSignature } = await import('./design_facts.mjs');
+  const { SECTION_FACTS, drift } = await import('./composition.mjs');
   const browser = await launch('force');
   const server = await serve(SKILL);
   const rows = [];
@@ -762,6 +781,7 @@ export async function renderCheck(entries, { widths = [1440, 390], out = null } 
         const errors = [];
         page.on('pageerror', (err) => errors.push(String(err.message || err)));
         await page.goto(`${server.origin}/${e.source}`, { waitUntil: 'load' });
+        if (e.kind === 'section' && (e.uses || []).length) await page.waitForSelector('.ff-ready, [data-ff-failed]', { state: 'attached', timeout: 8000 }).catch(() => {});
         await sleep(250);
         const dom = await page.evaluate(DOM_FACTS);
         const sig = designSignature(dom, null);
@@ -771,6 +791,13 @@ export async function renderCheck(entries, { widths = [1440, 390], out = null } 
         row.widths[w] = { hero: sig ? sig.hero : 'unknown', lead: sig ? sig.lead : 'unknown', sequence: sig ? sig.sequence : [], overflow, collisions: hits.length };
         if (overflow > 1) row.problems.push(`${w}px: the page is ${overflow}px wider than the screen`);
         if (hits.length) row.problems.push(`${w}px: ${hits.length} text collision(s), e.g. ${JSON.stringify(hits[0]).slice(0, 120)}`);
+        if (e.kind === 'section') { // it has no opening to measure: it stands as grammar.json says it does, nothing is cut off, and its part runs
+          const [stands] = await page.evaluate(SECTION_FACTS, '[data-ff-section]'), l = GRAMMAR.layouts.find((x) => x.kit === e.id), off = w >= 900 && stands && l ? drift(l.grammar, stands.g) : [];
+          if (off.length >= 3) row.problems.push(`${w}px: grammar.json says ${off.map((p) => `${p} ${l.grammar[p]}`).join(', ')}; it renders ${off.map((p) => stands.g[p]).join(', ')}`);
+          const lost = await page.evaluate(() => ({ cut: [...document.querySelectorAll('main :is(p, h1, h2, h3, a, td, th, button)')].filter((x) => { const r = x.getBoundingClientRect(); return r.width > 1 && !x.closest('svg, [aria-hidden]') && (r.right > innerWidth + 1 || r.left < -1); }).map((x) => x.textContent.trim().slice(0, 30)), failed: [...document.querySelectorAll('[data-ff-failed]')].map((x) => `${x.dataset.ff}: ${x.dataset.ffFailed}`), waiting: [...document.querySelectorAll('[data-ff]:not([data-ff-mounted]):not([data-ff-failed])')].map((x) => x.dataset.ff) }));
+          if (lost.cut.length) row.problems.push(`${w}px: runs off the screen: ${lost.cut.slice(0, 3).map((x) => `"${x}"`).join(', ')}`);
+          for (const f of [...lost.failed, ...lost.waiting.map((x) => `${x} did not mount`)]) row.problems.push(`${w}px: ${f}`);
+        }
         if (errors.length) row.problems.push(`${w}px: script error: ${errors[0]}`);
         await ctx.close();
       }
@@ -785,9 +812,9 @@ export async function renderCheck(entries, { widths = [1440, 390], out = null } 
 async function checkRendered() {
   const index = loadIndex();
   const ids = positional();
-  let es = ids.length ? ids.map((id) => index.byId[id] || die(`no entry "${id}"`)) : index.entries.filter((e) => e.kind === 'composition' || e.kind === 'experience');
+  let es = ids.length ? ids.map((id) => index.byId[id] || die(`no entry "${id}"`)) : index.entries.filter((e) => ['composition', 'section', 'experience'].includes(e.kind));
   if (opt('kind')) es = es.filter((e) => e.kind === opt('kind'));
-  if (!es.length) die('nothing to check: compositions and experiences are rendered here; moments and surfaces with kit.mjs check');
+  if (!es.length) die('nothing to check: layouts, sections and experiences are rendered here; moments and surfaces with kit.mjs check');
   const { outDir } = await import('./evidence.mjs');
   const out = outDir('force-check', new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19));
   const rows = await renderCheck(es, { out });

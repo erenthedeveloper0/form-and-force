@@ -17,7 +17,7 @@ F.O.R.C.E. (§9) retrieves the few that fit a frame. All of it is infrastructure
 5. GSAP architecture
 6. Smooth scrolling with Lenis
 7. WebGL surfaces: purpose, budget, fallback
-8. Layouts, treatments and experiences
+8. Layouts, sections, treatments and experiences
 9. F.O.R.C.E.: retrieving references
 10. Frameworks and route changes
 11. Writing a new entry
@@ -60,8 +60,10 @@ The loader marks `<html class="ff-js">` at once, `ff-ready` when every part is m
 | Words arriving | `lines-mask` (lines rise inside masks), `scrub-type` (a statement fills from muted to ink as it is read), `scramble-text` (a short label decodes into place), `type-weight` (variable axes follow pointer or scroll), `telegram-type` (the key words stand first, the rest rises between them), `depth-type` (lines hang in depth and scrolling walks between them), `marquee` (a pausable band) | Text shown settled; the marquee stands still (live, it has a pause control) |
 | A sequence held on screen | `pinned-steps` (pin, wipes between visuals, steps marked as current; snap only on request), `observer-slides` (one gesture, one whole chapter; the page still scrolls), `horizontal-track` (vertical scroll drives a lateral strip), `zoom-through` (a window opens to the full screen), `aperture-pass` (through a letter of one word into the picture), `staged-subject` (one frame travels through two to six scenes), `one-of-many` (walk up to one picture in a wall, or back out of it) | Stacked sections; the track becomes a native snap row |
 | Images arriving, moving, compared | `clip-reveal` (wipe from an edge, in batches), `frame-drift` (images drift inside their frames), `compare` (two states divided by a line, on a real range input), `image-dissolve` (noise or tonal dissolve between pictures), `image-displace` (pointer displacement), `slice-shift` (strips slide into agreement), `plate-register` (colour plates pulled into register), `title-river` (a title parts and its pictures stream through) | Images shown whole; the comparison still works; dissolve becomes a crossfade with controls |
+| One picture, looked at closely | `view-travel` (the view goes to the part the reader names, stepping back on the way), `raking-light` (a lamp carried by the hand; the surface of the thing stands up in its light) | The view changes at once; one lit frame, the lamp goes where it is put |
+| Figures a visitor asks about | `cost-lines` (plans as lines over the visitor's own size), `open-hours` (the day as a band, with now on it, in the maker's time zone) | Drawn in full; the control still works |
 | One picture through another | `liquid-reveal` (the hand paints an opening onto a second picture), `lens` (a glass that magnifies or shows what is underneath), `disperse` (a picture breaks into its own pieces and settles as the next), `hung-prints` (pictures hang as sheets of paper that catch the air as the reader passes), `material-seam` (the picture's edge behaves like ink, thread, earth or paper), `set-in-words` (a photograph becomes a passage about it) | Both pictures, whole; buttons and keys do what the hand does |
-| Finding things | `flip-index` (filters and sorts with a continuous move), `shared-detail` (a picture travels into its detail dialog and back), `hover-preview` (the image follows the pointer over a list), `drag-strip` (a native row a mouse can throw, with inertia), `open-plane` (a collection laid out larger than the screen), `time-rail` (years at their true distances, dragged) | Works without motion; previews inline on touch; the strip is a native scroller |
+| Finding things | `flip-index` (filters and sorts with a continuous move), `regroup` (one collection travels along the axis of the question that is asked), `part-lines` (names run on as a paragraph; its lines part for the one that is pressed), `shared-detail` (a picture travels into its detail dialog and back), `hover-preview` (the image follows the pointer over a list), `drag-strip` (a native row a mouse can throw, with inertia), `open-plane` (a collection laid out larger than the screen), `time-rail` (years at their true distances, dragged) | Works without motion; previews inline on touch; the strip is a native scroller |
 | Lines and drawings | `draw-line` (strokes drawn by scroll), `path-traveller` (a marker along a route with its places), `shape-shift` (one outline becomes the next), `to-drawing` (a thing becomes its measured drawing) | Drawn in full, with the places and measurements listed |
 | Grounds made in code | `noise-field`, `contour`, `dither` (WebGL, in the palette), `point-field` (a word as points) | One still frame, drawn once |
 | Pointer, menu, leaving | `magnetic`, `cursor`, `image-trail`, `ink-trail`, `menu-overlay`, `page-transition` | Off on touch and reduced motion; the loader never blocks reading. With `data-ff-carry`, `page-transition` lets the pressed picture travel into the next page |
@@ -111,7 +113,7 @@ Every surface answers three questions before it ships: what it means here (§4),
 - **Clean-up:** each surface's `destroy()` stops its loop, removes its observers and listeners and calls `WEBGL_lose_context`.
 - **Still images** of a surface for sample covers or posters come from `assets.mjs art`, in the page's palette.
 
-## 8. Layouts, treatments and experiences
+## 8. Layouts, sections, treatments and experiences
 
 **Layouts** (`assets/kit/compositions/*.html`) are first screens composed as code: a grid, the slots it holds and how it re-composes at 390 px, in stand-in tokens with sample content that says it is sample. Each declares the opening kind it renders (its `signature.hero`, measured by `design_facts.mjs`), and `force.mjs check` renders it to prove it. **They are references, never markup to paste.** Read how one holds its proportions, then compose your own from the idea. `sketch_board.mjs` and `uniqueness.mjs` compare every sketch and every build with all fifteen layouts and the three experiences, and one that stands like any of them fails with its name. Their pictures are drawn placeholders that say what belongs there, and `kit.mjs add` never copies one.
 
@@ -132,6 +134,18 @@ Every surface answers three questions before it ships: what it means here (§4),
 | `horizon-strip` | offset | Pictures cut to one height along a horizon that runs off both sides |
 | `plan-key` | offset | A building's plan at one scale, with its rooms as the index |
 | `console-stage` | tool | A product that is its interface: the tool is the first screen |
+
+**Sections** (`assets/kit/sections/*.html`) are layouts for what comes after the opening, each made for one kind of content. `compose.mjs` offers them by that content ([composition.md](composition.md) §13), and `force.mjs` when a brief names the section. The same rule holds: study how it stands, build your own from your content. Each works without its script, at 390 and with reduced motion.
+
+| Section | Made for | It needs |
+|---|---|---|
+| `parting-lines` | What a workshop or studio does, as one paragraph that opens where it is pressed | Four to fourteen short names, a sentence and a fact for each |
+| `sorted-by-the-question` | An archive along the axis of when, how large or where | Eight works or more, with two real values each |
+| `camera-on-the-thing` | One object and its parts, in one picture | 3000 px or a drawing, and three parts worth a look |
+| `price-as-a-line` | Pricing that depends on one number | Public prices, and the size most customers are |
+| `is-anybody-there` | Contact, and whether somebody answers now | An address, and hours somebody keeps |
+| `two-clocks` | A process at its true length, with the client's part beside the maker's | The real days |
+| `three-distances` | A case told by coming closer | Three pictures of one subject from different distances |
 
 **Treatments** are classes in `ff-kit.css`: `ff-duotone` maps a photograph's darks and lights to two palette colours (`--ff-duo-dark`, `--ff-duo-light`) so pictures from different sources sit as one set; `ff-grain` is a still print grain for subjects that are paper, film or print. Neither moves.
 

@@ -19,7 +19,7 @@ From [SKILL.md §5](../../skills/form-and-force/SKILL.md#5-build):
 - Real content, real routes, every state: loading, empty, error, success, disabled, long text.
 - Native elements first (`button`, `a`, `dialog`, `details`, form controls). ARIA patterns only where native elements cannot do the job.
 - Carry the device past the first screen, where the direction said to spend it, and keep the conventions it said to keep.
-- Compose each section from its content: the visitor's question it answers decides its layout, and no two neighbours share a composition by habit. For L and XL work the page plan holds one row per section and one per image before code is written.
+- Compose each section from its content: the visitor's question it answers decides its layout, and no two neighbours share a composition by habit. For L and XL work [`compose`](../reference/tools.md#compose) offers three layouts for each section from what it holds, and the page is drawn as boxes before code is written; the page plan holds one row per image.
 - Images are directed, sourced lawfully and presented at their ratio and focal point; a missing photograph becomes a labelled slot, never a stock substitute or a fabricated screenshot.
 - Compose the narrow screen again. Hover is never the only way to learn or do anything.
 - Motion uses the generated tokens, one owner per animated property, the settled state as the base style, and cleanup for every listener, observer, loop, timeline and GPU resource.

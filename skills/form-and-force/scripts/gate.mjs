@@ -155,6 +155,14 @@ export function evaluate(cwd = process.cwd()) {
     if (src.files && plan.chosen && draft.status === 'PASS') { const page = ask(['page']); add('copy page', page.status === 'PASS', page.status === 'PASS' ? 'the page says what was written, and nothing nobody could have known' : `the page and its words: ${few(page)}`, 'node copy.mjs page, then put the draft\'s words on the page, or take out what has no source'); }
   }
 
+  // How each section stands, decided before the markup (an earlier plan has no such file, and is not asked).
+  if (plan && plan.layout && plan.chosen) {
+    const c = node('compose.mjs', ['check', '--json', '--no-history'], cwd); let out = null; try { out = JSON.parse(c.stdout); } catch { /* said below */ }
+    const wrong = out ? out.issues.filter((i) => i.level === 'fail') : [];
+    add('layout', out && out.status === 'PASS', !out ? `how the sections stand is not decided (${(c.stderr || '').trim().split('\n')[0].replace(/^compose: /, '')})` : wrong.length ? `the sections: ${wrong.slice(0, 3).map((i) => `${i.where.join(' + ')}: ${i.text}`).join(' | ')}${wrong.length > 3 ? ` (+${wrong.length - 3})` : ''}` : `every section stands as its content asks (${out.sections} drawn)`, 'node compose.mjs init, draw --offers, answer .ff/layout.json (references/composition.md §13), then node compose.mjs check');
+    if (src.files && out && out.status === 'PASS') { const r = last('compose'); rendered('sections', good(r) && r.pass, !r ? 'nobody read how the sections of the built page stand' : r.pass ? `${r.sections} sections read on the page: they hold as a sequence${age(r)}` : `the sections as built: ${r.fails} thing(s) to change${age(r)}`, 'node compose.mjs read <page or URL>, then change what it names, or answer it under "justified" in .ff/layout.json'); }
+  }
+
   // The flow of the page: a score chosen cold, a signature that works alone, a storyboard, and what was handed out.
   if (plan && plan.flow && plan.chosen) {
     let flow = null; try { flow = JSON.parse(fs.readFileSync(path.join(ff, 'flow.json'), 'utf8')); } catch { /* said below */ }
@@ -311,7 +319,7 @@ function hookReason(r) {
 // The build's own working files: the proposal, the plan and the sketches. Not its evidence, which every check rewrites.
 function buildDigest(cwd) {
   const ff = path.join(cwd, '.ff'); let t = 0; const parts = [];
-  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'taste.json', 'copy.json', 'flow.json', 'integration.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
+  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'taste.json', 'copy.json', 'layout.json', 'flow.json', 'integration.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
   for (const d of ['sketches', 'scores', 'storyboard', 'review']) try { for (const f of fs.readdirSync(path.join(ff, d))) if (/\.(?:html|json)$/.test(f)) files.push(path.join(ff, d, f)); } catch { /* none yet */ }
   for (const f of files) { const d = fileDigest(f); if (d) { parts.push(d); t = Math.max(t, fs.statSync(f).mtimeMs); } }
   return { digest: createHash('sha256').update(parts.join('')).digest('hex'), t };

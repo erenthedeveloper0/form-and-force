@@ -82,8 +82,10 @@ def counts():
         "shared-modules": len(scripts) - len(tools),
         "data-tables": len(files("scripts", ".json")),
     }
-    out.update({f"{kind}s": kinds.count(kind) for kind in ("moment", "surface", "composition", "treatment", "experience")})
+    out.update({f"{kind}s": kinds.count(kind) for kind in ("moment", "surface", "composition", "section", "treatment", "experience")})
     out["parts"] = out["moments"] + out["surfaces"]
+    with open(os.path.join(SKILL, "scripts", "grammar.json"), encoding="utf-8") as fh:
+        out["layouts"] = len(json.load(fh)["layouts"])
     for name, file in (("moves", "moves"), ("measures", "measures"), ("arcs", "arcs"), ("handoffs", "techniques")):
         with open(os.path.join(SKILL, "scripts", file + ".json"), encoding="utf-8") as fh:
             out[name] = len(json.load(fh)[name])
