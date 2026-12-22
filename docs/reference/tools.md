@@ -269,7 +269,7 @@ node scripts/taste.mjs show                            # the brief on one page
 | A move whose kind of fact the site does not have | It would be decoration |
 | More than half of its decisions the same as one of the last six projects | A house style in the making. A reason with a fact answers it |
 
-`measure` reads the facts `audit_page` recorded (`viewports[].taste`) against <span data-count="measures">23</span> measures in `measures.json`. Each value there says what it rests on: a source, or a default of this skill. What fires is a question. Fix it, or answer it under `justified` with a reason and a fact. Exit 0 when it holds, 1 when it does not, 2 when there is nothing to read.
+`measure` reads the facts `audit_page` recorded (`viewports[].taste`) against <span data-count="measures">25</span> measures in `measures.json`. Each value there says what it rests on: a source, or a default of this skill. What fires is a question. Fix it, or answer it under `justified` with a reason and a fact. Exit 0 when it holds, 1 when it does not, 2 when there is nothing to read.
 
 ## direction_check
 

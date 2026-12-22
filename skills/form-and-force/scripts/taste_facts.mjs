@@ -71,6 +71,14 @@ export const TASTE_FACTS = () => {
   const median = (l) => (l.length ? [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)] : null);
   const body = median(long.flatMap((b) => Array(Math.min(20, b.lines)).fill(b.px))) || median(blocks.filter((b) => !b.heading).map((b) => b.px)) || 16;
 
+  // ---- how many sizes of type one screen holds: the fullest of the screens, half a screen apart ----
+  let sizes = { n: 0, list: [], at: 0 };
+  for (let top = 0; top < Math.max(1, page.scrollHeight - H / 2); top += H / 2) {
+    const here = blocks.filter((b) => Math.min(b.y + b.h, top + H) - Math.max(b.y, top) > Math.min(b.h, H) * 0.5).map((b) => b.px).sort((a, b) => a - b), apart = [];
+    for (const px of here) if (!apart.length || px > apart[apart.length - 1] * 1.06) apart.push(px);   // 16 and 16.5 px are one size to the eye
+    if (apart.length > sizes.n) sizes = { n: apart.length, list: apart.map((x) => Math.round(x)), at: Math.round(top) };
+  }
+
   // ---- the sections, and what leads each ----
   let parts = [...document.querySelectorAll('[data-act]')];
   if (parts.length < 2) parts = [...document.querySelectorAll('main > section, main > article, main > header, body > section, body > header, body > article')].filter((e) => !e.parentElement.closest('section'));
@@ -187,12 +195,12 @@ export const TASTE_FACTS = () => {
   return {
     viewport: `${W}x${H}`, acts,
     words: { page: pageWords, screens: round(H1 / H, 1), perScreen: Math.round(pageWords / Math.max(1, H1 / H)) },
-    type: { bodyPx: body, bodyLeading: round(median(long.map((b) => b.lh / b.px)) || 0) || null, measure: perLine.length ? Math.round(median(perLine)) : null, measureMax: perLine.length ? Math.round(Math.max(...perLine)) : null, displayLeading: display.length ? round(Math.max(...display.map((b) => b.lh / b.px))) : null,
+    type: { sizesInView: sizes.n, sizeSamples: sizes.n ? [`${sizes.list.join(', ')} px, ${sizes.at} px down the page`] : [], bodyPx: body, bodyLeading: round(median(long.map((b) => b.lh / b.px)) || 0) || null, measure: perLine.length ? Math.round(median(perLine)) : null, measureMax: perLine.length ? Math.round(Math.max(...perLine)) : null, displayLeading: display.length ? round(Math.max(...display.map((b) => b.lh / b.px))) : null,
       largest: Math.round(Math.max(0, ...blocks.map((b) => b.px))), scale: round(Math.max(0, ...blocks.map((b) => b.px)) / body, 1), capsTight: tight.length, capsSamples: tight.slice(0, 3).map((b) => say(b.el)), widows: widows.length, widowSamples: widows.slice(0, 3).map((b) => say(b.el)), quotes, dots, hyphens, looseFigures: loose.length },
     grouping: { headings: headed, floating: floating.length, share: headed ? round(floating.length / headed) : 0, samples: floating.slice(0, 4) },
     accent: accent ? { places, perScreen: round(places / Math.max(1, H1 / H), 1), areaShare: round(area / (W * H1), 3), uses } : null,
     light: { shadows, directions: lights.size, black, corners: corners.length, cornerSamples: corners.slice(0, 3) },
-    motion: { curves: curves.size, samples: [...curves].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, n]) => `${c} (${n})`) },
+    motion: { curves: curves.size, plain: curves.get('ease') || 0, samples: [...curves].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, n]) => `${c} (${n})`) },
     finish: { ...finish, missing: Object.entries(finish).filter(([, v]) => !v).map(([k]) => k) },
   };
 };

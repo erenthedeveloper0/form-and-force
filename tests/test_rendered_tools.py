@@ -62,6 +62,14 @@ class Rendered(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr[-600:])
         return json.loads(out.stdout)
 
+    def seen_apart(self, one, two):
+        """How many pixels of two pictures an eye could tell apart. The bytes can differ alone: a browser writes a colour profile into one file and not into the next."""
+        code = ("const { launch, dataUri } = await import(process.argv[1]); const b = await launch('test'), p = await b.newPage();"
+                "const n = await p.evaluate(async (uris) => { const [a, z] = await Promise.all(uris.map(async (u) => { const i = new Image(); i.src = u; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height); }));"
+                "if (a.width !== z.width || a.height !== z.height) return Infinity; let n = 0; for (let k = 0; k < a.data.length; k += 4) if (Math.abs(a.data[k] - z.data[k]) + Math.abs(a.data[k + 1] - z.data[k + 1]) + Math.abs(a.data[k + 2] - z.data[k + 2]) > 90) n++; return n; }, process.argv.slice(2).map(dataUri));"
+                "await b.close(); console.log(n === Infinity ? 1e9 : n)")
+        return self.json(run([NODE, "--input-type=module", "-e", code, (SCRIPTS / "browser.mjs").as_uri(), str(one), str(two)], env={**os.environ, "FF_PLAYWRIGHT_DIR": PW or ""}))
+
 
 @needs_browser
 class AuditPage(Rendered):
@@ -309,8 +317,8 @@ let at=0;addEventListener('scroll',()=>{if(!at&&scrollY>800)at=setTimeout(()=>go
         for name in ("version-a", "the-one-i-would-pick"):
             page = Path(self.tmp, f"{name}.html")
             page.write_text('<!doctype html><html lang="en"><title>x</title><body style="margin:0;height:2000px;background:linear-gradient(#fff,#345)">', encoding="utf-8")
-            pictures.append(Path(self.strip(page, "--trigger", "scroll:0-400")["strip"]).read_bytes())
-        self.assertEqual(*pictures, "one page at two addresses gives two different strips: a juror could tell the versions apart")
+            pictures.append(self.strip(page, "--trigger", "scroll:0-400")["strip"])
+        self.assertEqual(self.seen_apart(*pictures), 0, "one page at two addresses gives two different strips: a juror could tell the versions apart")
 
     def test_clip_frames_one_element_for_load_and_scroll(self):
         report = self.strip("motion-crafted.html", "--trigger", "load", "--clip", "h1", "--span", "300")
@@ -437,6 +445,18 @@ addEventListener('wheel',(e)=>{e.preventDefault();if(!on)at=to=scrollY;to=Math.m
         view = self.json(out)[0]["viewports"][0]
         self.assertGreater(view["scrollYAfter"], 300, "the wheel moved it")
         self.assertEqual(view["design"]["pacing"]["groundChanges"], 1, "dark first, light from there on: the first picture is the top, not where the glide had got to")
+
+    def test_the_sheets_a_juror_gets_do_not_say_where_the_page_is(self):
+        sheets = []
+        for name in ("one", "the-second-round"):
+            page = Path(self.tmp, name, "index.html")
+            page.parent.mkdir()
+            page.write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Same</title><style>body{margin:0}section{height:100vh;background:#ddd}</style></head><body><main><h1>One</h1><section></section><section></section></main></body></html>', encoding="utf-8")
+            out = tool("audit_page.mjs", page, "--out", Path(self.tmp, name, "look"), "--wait", "100", "--viewports", "390x844", "--scroll-shots", "0", "--plan-tiles", "2", "--focus-steps", "0", "--no-reduced", "--json")
+            self.json(out)
+            sheets.append([Path(self.tmp, name, "look", f) for f in ("first.jpg", "flatplan.jpg")])
+        for one, two in zip(*sheets):
+            self.assertEqual(self.seen_apart(one, two), 0, f"one page at two addresses gives two different pictures: {one.name}")
 
     def test_a_caption_whose_turn_never_comes_and_a_line_that_stays_cut_are_named(self):
         view = self.seen("stuck", "hidden", "i===1", "h.style.transform='translateY(40%)'")

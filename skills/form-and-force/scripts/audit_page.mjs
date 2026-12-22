@@ -507,11 +507,11 @@ async function addPixelFacts(browser, report) {
 
 // first.jpg: the first screen at every viewport, plus a blurred greyscale copy
 // (the squint test). Read this before anything else.
-async function makeFirst(browser, report, dir, url) {
+async function makeFirst(browser, report, dir) {
   const tops = report.viewports.filter((v) => !v.navigationError && v.shots && v.shots[0]).map((v) => ({ label: v.viewport, file: v.shots[0] }));
   if (!tops.length) return null;
   const fig = (t, h) => `<figure><img style="height:${h}px" src="${dataUri(t.file)}"><figcaption>${esc(t.label)}</figcaption></figure>`;
-  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS}</style><h1>first screen · ${esc(url)}</h1>
+  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS}</style><h1>first screen</h1>
     <div class="row">${tops.map((t) => fig(t, 560)).join('')}</div>
     <h2>squint: masses and hierarchy only</h2><div class="row squint">${tops.map((t) => fig(t, 240)).join('')}</div>`;
   return renderHtml(browser, html, path.join(dir, 'first.jpg'));
@@ -519,10 +519,10 @@ async function makeFirst(browser, report, dir, url) {
 
 // flatplan.jpg: every sampled screen in reading order, small, so the page's
 // pacing can be judged as a sequence.
-async function makeFlatplan(browser, report, dir, url) {
+async function makeFlatplan(browser, report, dir) {
   const rows = report.viewports.filter((v) => v.plan && v.plan.files.length > 1);
   if (!rows.length) return null;
-  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .plan{display:flex;flex-wrap:wrap;gap:6px;max-width:1900px}</style><h1>flatplan · ${esc(url)}</h1>${rows.map((v) => {
+  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .plan{display:flex;flex-wrap:wrap;gap:6px;max-width:1900px}</style><h1>flatplan</h1>${rows.map((v) => {
     const w = parseInt(v.viewport, 10) < 900 ? 120 : 250;
     return `<h2>${esc(v.viewport)} · ${v.plan.screens} screen(s)${v.plan.sampled ? `, ${v.plan.files.length} sampled` : ''}</h2><div class="plan">${v.plan.files.map((f, i) => `<figure><img style="width:${w}px" src="${dataUri(f)}"><figcaption>${i + 1}</figcaption></figure>`).join('')}</div>`;
   }).join('')}`;
@@ -765,8 +765,8 @@ for (const raw of opts.urls) {
     if (shots.length && !report.sheet) report.sheet = await step('contact sheet', () => makeSheet(browser, shots, path.join(dir, 'sheet.jpg'), url));
     if (!report.unreachable && opts.planTiles > 0) {
       await step('pixel facts', () => addPixelFacts(browser, report));
-      if (!report.first) report.first = await step('first screen', () => makeFirst(browser, report, dir, url));
-      if (!report.flatplan) report.flatplan = await step('flatplan', () => makeFlatplan(browser, report, dir, url));
+      if (!report.first) report.first = await step('first screen', () => makeFirst(browser, report, dir));
+      if (!report.flatplan) report.flatplan = await step('flatplan', () => makeFlatplan(browser, report, dir));
     }
     return failed;
   };

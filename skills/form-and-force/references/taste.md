@@ -6,7 +6,7 @@ A model has no reason to trust its own eye, so nothing here asks it to. The deci
 
 **Read** §1 before the first sketch, §2 to §13 while the language is derived and again before each review, §14 when a round is ready to be judged.
 
-**Numbers.** A number with a source is marked with it (§17). A number marked *default* was set by hand for this skill, because no source with a measurement was found. Every number is a trigger: it asks a question, and a written reason from the subject answers it (§16). None of them is a ban.
+**Numbers.** A number with a source is marked with it (§17). A number marked *default* was set by hand for this skill, because no source with a measurement was found. A test with neither mark is this project's own judgement: §9, §10 and §12 are almost all that. Every number is a trigger: it asks a question, and a written reason from the subject answers it (§16). None of them is a ban.
 
 ## Contents
 
@@ -76,7 +76,7 @@ Choosing faces and building the system: [typography.md](typography.md). Here: wh
 **Principle.** Type is most of what anyone sees. Two or three sizes, used with conviction, do more than eight used politely.
 
 **Tests**
-1. *Scale.* The largest type is at least 2.6 times the body on a wide screen, unless the register is quiet (*default*). At most three sizes in one view (C5).
+1. *Scale.* The largest type is at least 2.6 times the body on a wide screen, unless the register is quiet (*default*). At most three sizes in one view (C5); the measure asks from six on (*default*).
 2. *Measure.* 45 to 75 characters a line, 66 is ideal; over 80 is a trigger (C1, C2).
 3. *Leading.* Body 1.3 to 1.6. Longer lines need more, and so does light text on dark. Display 0.9 to 1.15: large lines set loose fall apart (C1; the display value is a *default*).
 4. *Capitals.* Small capitals are spaced 5 to 12% (C1). Large display is tightened a little, never small text.
@@ -121,7 +121,7 @@ Strategies and proportions: [colour-and-imagery.md](colour-and-imagery.md).
 1. *Squint at the whole page.* On the contact sheet, neighbouring screens should differ in scale, density or ground. If you cannot tell screen 4 from screen 6, one of them goes.
 2. *Loudness* follows the ledger. Never three sections of one level in a row.
 3. *The peak* is where the idea is fullest, and the last screen is the second most remembered. Neither is the pricing table.
-4. *Length.* A section is as long as its one job. Two screens of scroll in which nothing changes is a hole.
+4. *Length.* A section is as long as its one job. A screen and a half in which nothing changes is a hole (*default*; `seams.mjs` looks for it).
 
 **Usual fault:** eight sections of the same height, each with an eyebrow, a heading, a paragraph and a row. **Instead:** join two, cut one, and give the room to the section the page is remembered for.
 
@@ -261,10 +261,10 @@ They are relationships in words. There is no layout, colour, line or name of a s
 | Part | Triggers |
 |---|---|
 | Composition | nothing leads · headings float between two groups |
-| Type | flat scale · lines too long or too short · body too tight or too loose · loose display · tight capitals |
+| Type | flat scale · more than five sizes on one screen · lines too long or too short · body too tight or too loose · loose display · tight capitals |
 | Colour | the accent is everywhere · the accent floods |
 | Words | more words than the ledger gave |
-| Motion | slow controls · `transition: all` · more than four curves |
+| Motion | slow controls · `transition: all` · more than four curves · the browser's own `ease` |
 | Material | light from two sides · black shadows |
 | Detail | corners that do not nest · a last word alone · typewriter marks · typed dots · loose figures · the page's edge unfinished |
 
@@ -277,6 +277,8 @@ Fix it, or answer it in the taste brief:
 The reason has to stand on a fact. "It looks better" is not an answer, and neither is "the user will like it". A trigger that was answered is shown to the jurors, who may disagree.
 
 **What a clear list means:** that these faults are absent. It does not mean that the page is good. That is what §14 is for.
+
+Curves are read from the stylesheets. One that a script sets (GSAP, the Web Animations API) is not counted here: the motion juror sees it on film.
 
 ## 17. Sources
 

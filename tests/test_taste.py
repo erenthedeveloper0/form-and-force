@@ -307,6 +307,7 @@ class Measures(unittest.TestCase):
         "loose-figures": lambda t, d: t["type"].update(looseFigures=9), "accent-everywhere": lambda t, d: t["accent"].update(perScreen=9), "accent-floods": lambda t, d: t["accent"].update(areaShare=0.4), "two-suns": lambda t, d: t["light"].update(directions=2),
         "black-shadows": lambda t, d: t["light"].update(black=1), "corners-do-not-nest": lambda t, d: t["light"].update(corners=1), "too-many-words": lambda t, d: t["acts"][1].update(words=400), "slow-controls": lambda t, d: d["motion"].update(controlsOver300ms=3),
         "animates-everything": lambda t, d: d["motion"].update(transitionAll=3), "many-accents-of-motion": lambda t, d: t["motion"].update(curves=8), "unfinished": lambda t, d: t["finish"].update(missing=["icon", "description"]),
+        "many-sizes": lambda t, d: t["type"].update(sizesInView=6), "browser-curve": lambda t, d: t["motion"].update(plain=4),
     }
 
     def read(self, change=None, **options):
@@ -389,6 +390,20 @@ class MeasuresInABrowser(Build):
         self.assertIn("nothing-leads", cards["ids"])
         self.assertNotIn("nothing-leads", led["ids"])
         self.assertEqual(led["lead"]["kind"], "picture")
+        # Six sizes on one screen and the browser's own curve everywhere belong to the page nobody decided.
+        self.assertLessEqual({"many-sizes", "browser-curve"}, set(cards["ids"]))
+        self.assertFalse({"many-sizes", "browser-curve"} & set(led["ids"]))
+
+    def test_words_that_are_cut_away_stand_on_no_picture(self):
+        """One name in two colours, each cut along an edge: the copy that is cut away is not a name nobody can read."""
+        page = ("<!doctype html><style>body{margin:0}img{position:absolute;inset:0;width:1440px;height:300px}b{position:absolute;top:40px;left:40px;font:700 90px serif;color:#777}</style>"
+                "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E\">")
+        cuts = {"whole": "", "gone": "clip-path:inset(0 0 100% 0)", "round it": "clip-path:inset(-4px)", "a corner": "clip-path:polygon(0 0,100% 0,100% 2px,0 2px)", "its parent": ""}
+        pages = [page + (f'<div style="position:absolute;inset:0;clip-path:inset(0 0 90% 0)"><b>{k}</b></div>' if k == "its parent" else f'<b style="{v}">{k}</b>') for k, v in cuts.items()]
+        code = ("import { launch } from '@/browser.mjs'; import { TEXT_OVER_PICTURE } from '@/design_facts.mjs'; const b = await launch('test');"
+                "const out = await Promise.all(JSON.parse(process.argv[1]).map(async (h) => { const p = await b.newPage({ viewport: { width: 1440, height: 300 } }); await p.setContent(h); const t = await p.evaluate(TEXT_OVER_PICTURE); await p.close(); return t.length; }));"
+                "await b.close(); console.log(JSON.stringify(out))")
+        self.assertEqual(dict(zip(cuts, module(code, json.dumps(pages), env=self.env))), {"whole": 1, "gone": 0, "round it": 1, "a corner": 0, "its parent": 0})
 
 
 if __name__ == "__main__":

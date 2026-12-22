@@ -71,7 +71,7 @@ The gap between what the builder expected and what the jurors gave is kept. It i
 
 ## What is measured
 
-`taste.mjs measure` reads <span data-count="measures">23</span> things off the rendered page: how much larger the leading element is, whether what belongs together stands together, how often the accent is spent, the length of a line, the words on a screen, and small details such as quotes and dashes. Each value says whether it has a source or is a default of this skill. What fires is a question. Fix it, or answer it with a reason from the subject.
+`taste.mjs measure` reads <span data-count="measures">25</span> things off the rendered page: how much larger the leading element is, whether what belongs together stands together, how often the accent is spent, the length of a line, the words on a screen, and small details such as quotes and dashes. Each value says whether it has a source or is a default of this skill. What fires is a question. Fix it, or answer it with a reason from the subject.
 
 ## What this cannot do
 
