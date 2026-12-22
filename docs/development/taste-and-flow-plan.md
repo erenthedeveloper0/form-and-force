@@ -88,4 +88,54 @@ Taste comes first. The brief says how much each section may spend, and a score t
 
 ## The trial
 
-Written after the build. See the end of this page once it has run.
+One build, on the brief of the committed example: "Make me a website for VisionPilot.", with nothing else. It went through every stage, in a folder outside this repository, and it is not committed. It is **one reading**: one brief, one model, and jurors that are the same model in fresh contexts. It says that the pipeline can be walked from end to end and what broke on the way. It does not say that pages made this way are better.
+
+**The taste brief.** *Between Vision and Pilot lies the road a car covers in the second before it brakes, and every section of the page takes some of that road away until the name closes.*
+
+| | |
+|---|---|
+| Always | The two halves of the name at the two ends of one stretch of road, with the true metres between them · orange for the person on the road and nothing else · every distance on a screen at one scale, written beside it |
+| Never | Show the car, the camera or anybody at a wheel · put a label on the person · claim a reaction time for VisionPilot, because nobody has given one |
+| Spends on | The first screen, one pixel as a block of orange snow, and the brake test, in which the visitor is the product |
+| Holds back | In the arithmetic after the test, and at the close, where nothing stands beside the name |
+| Made with | Hedvig Letters Serif and Hanken Grotesk; snow, asphalt and one orange; movement that is pressed and never bounces; one CC0 photograph and one CC0 scan of snow |
+
+**Stage by stage**
+
+| Stage | Result |
+|---|---|
+| Concepts | Round 1: 62, 51 and 54, none passed. Round 2: 80, 68 and 54 |
+| Three scores, one cold reader | Rondo 18, zoom in 17, **two worlds 25** of 30 |
+| Three films of the signature, three jurors, blind | All three put the same one first. The builder had expected another |
+| The spike | Passed in its first round, 19 of 25, material 4. The first flow run failed four rounds with 13, 14, 13 and 15, and material 2 each time |
+| The storyboard | Passed, 18 of 25 |
+| Builders | One act from the spike, four acts from three builders. One act in two versions, picked blind by one juror |
+| Joined | Five acts kept the contract. 9 screens at 1440 and 8.7 at 390, every act within its length |
+
+**The rounds.** A lens passes at 18 of 25 with nothing under 3.
+
+| Round | Art | Type | Motion | Guessed by the builder | Result |
+|---|---|---|---|---|---|
+| 1 | 15 | 16 | 17 | 19, 17, 19 | Not passed: pacing 2, finish 1 |
+| 2 | 17 | 18 | 18 | 18, 18, 19 | Not passed, one mark short. Three of three kept it over round 1 |
+| 3 | 16 | 18 | 19 | 18, 19, 19 | **Stopped without a pass.** Finish 2 from the type juror. Three of three kept it over round 2, which the same eyes marked 16, 17 and 17 |
+
+So the best round is the third, and **it did not pass**: the art director gave 16 where 18 is needed. The rule says to stop there and to show the user, so there was no fourth round.
+
+**The last juror.** One more fresh context, which had seen none of this, judged the page for the finish gate: **79 of 100, REWORK**. 86 ships. The idea got 12 of 14, movement 11 of 14, originality 3.5 of 4; composition 9 of 12, typography 4.5 of 6 and technical finish 5.5 of 8. One finding was about the system and not a detail, and that alone holds a page back: on the first screen the orange block takes the whole first look, and the name beside it nearly disappears. The gate is still open for this reason, as it should be.
+
+**What the jurors named most.** The two peaks are the block that turns out to be somebody's jacket, and the road that opens under the name. The faults are of finish: a grey bar that ends the brake test askew and says nothing, a screen after 0 km/h with little on it but four buttons, a dark panel beside three passages that were meant to be quiet, the name cut at both edges on a phone.
+
+**Beside the committed example.** [`examples/visionpilot`](../../examples/visionpilot/README.md) was built from the same sentence by the concept engine alone, and its juror gave 78.5, also REWORK. The totals are the same. One juror each cannot show a difference of half a point or of five, and nobody has laid the two pages side by side blind. What can be said is narrower: this page got its material past the first jurors, which the first flow run never did, no act ran past its length, and the final juror marked its idea highest and its finish lowest.
+
+**The builder's guesses.** Too high for art in every round, by 4, 1 and 2, and never too low for any lens. That is one builder and one page.
+
+**What does not count fully.** In rounds 1 and 2 the page plan showed a wrong first screen at desktop widths, a fault of the audit that was found before round 3. In round 2 the names of the pictures told the jurors which round was the new one. Both were repaired, and the pictures of round 2 were taken again from its unchanged source before round 3 was laid beside it. No jurors were asked again about the earlier rounds.
+
+**What it changed in the plugin.** Most repairs in this half came from building something real with it:
+
+- The audit called a caption *never shown* when its turn in a held scene fell between two scroll steps, photographed scenes that were still moving, and called a name unreadable that was cut along an edge.
+- A film could not wait for a moment that takes a while, which the strongest moment of this page does.
+- A failure in one act took the act beside it down.
+- The address of a page stood on its film strips and sheets, and could tell a juror which version was which.
+- A builder needed the shared files, the words and a way to run one act alone. The hand-off carries all three now.

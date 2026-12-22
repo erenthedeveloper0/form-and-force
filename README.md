@@ -178,7 +178,7 @@ which `browser` finds or installs into the skill's own cache.
 | `direction_check` | Direct | No | Checks written directions before they are sketched: facts, distinct cards, a device you could see, history echoes |
 | `motion_tokens` | Derive | No | Generates durations, curves, a spring, travel and stagger from one motion character |
 | `sketch_board` | Direct | Yes | Renders sketches side by side, wide, narrow and blurred, and measures whether they differ |
-| `flow` | Compose | No | Three scores and a cold choice, the signature's films and spike, the hand-off to builders with a contract read from the stage's code |
+| `flow` | Compose | Only `spike-brief` | Three scores and a cold choice, the signature's films and spike, the hand-off to builders with a contract read from the stage's code |
 | `storyboard` | Compose | Yes | Every act and every hand-off as a frame, wide and narrow, for one fresh juror |
 | `assemble` | Build | No | Checks each builder's acts against the contract and joins them in the order of the score |
 | `seams` | Build, finish | Yes | Measures every act's real length, lays every hand-off side by side, and checks what one hand did to finish |
@@ -187,7 +187,7 @@ which `browser` finds or installs into the skill's own cache.
 | `motion_strip` | Jury | Yes | A moment in slow motion as a filmstrip, interrupted and reversed, with what really animated |
 | `contact_sheet` | Jury | Yes | Any folder of screenshots as one labelled sheet |
 | `interaction_check` | Floor, jury | Yes | Plays every trigger once, repeated, interrupted, at every width and reduced, and counts what leaks |
-| `review` | Taste review | No | Rounds judged blind by jurors whose eye was checked, against the best round so far; also any blind pick between versions |
+| `review` | Taste review | Yes | Rounds judged blind by jurors whose eye was checked, against the best round so far; also any blind pick between versions |
 | `jury_score` | Jury | No | Checks the jury's marks against the evidence and computes the verdict from them |
 | `feedback` | After each milestone | No | Short checkpoints between stages, and the lessons that outlast a project |
 

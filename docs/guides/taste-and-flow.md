@@ -65,7 +65,7 @@ The builder never marks its own taste. For every round:
 3. Each compares this round with the best one so far without being told which is which, and only then marks both. The new round's marks count.
 4. The round replaces the best one when two of three prefer it. Otherwise the best one stays, and its source can be put back.
 
-It passes when each juror gives 18 of 25 or more and nothing under 3. After three rounds without a pass the agent stops and shows you what it has, with the marks. Only you can ask for more.
+It passes when each juror gives 18 of 25 or more and nothing under 3. After three rounds without a pass the agent stops and shows you what it has, with the marks. Only you can ask for more. Where your agent cannot start fresh contexts, you are the best juror. If it looks cold itself, high marks stop the rounds as well and are not a pass: you decide.
 
 The gap between what the builder expected and what the jurors gave is kept. It is the honest measure of how far an agent's own opinion of its work can be trusted.
 
@@ -75,6 +75,7 @@ The gap between what the builder expected and what the jurors gave is kept. It i
 
 ## What this cannot do
 
+- **It does not guarantee a page that passes.** In [the one recorded trial](../development/taste-and-flow-plan.md#the-trial) every stage worked and the page stopped after three rounds without a pass: 16, 18 and 19 of 25, and 79 of 100 from the final juror, where 86 ships.
 - It cannot promise a good idea or an award. It makes looking, choosing and leaving out hard to skip.
 - Jurors are models too. The calibration pairs catch a bad eye. They do not prove a good one.
 - The thresholds (18 of 25, five of six, three rounds) are reasoned, not measured on people.
