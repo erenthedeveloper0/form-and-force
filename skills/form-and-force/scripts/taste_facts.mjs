@@ -177,6 +177,27 @@ export const TASTE_FACTS = () => {
     }
   }
 
+  // ---- one system or several: do the controls, the corners and the left edges agree? ----
+  // A control's build is its size of type, its corner and its case; its colour and its padding may differ (primary, quiet).
+  const builds = new Map(), radii = new Map(), lefts = [];
+  for (const el of document.body.querySelectorAll('button,a,[role="button"],input[type="submit"]')) {
+    const s = style(el), r = el.getBoundingClientRect(); if (r.width < 24 || r.height < 20 || hidden(el) || el.closest('nav,header,footer,[role="tablist"],[role="toolbar"],[role="img"],table,form fieldset')) continue;
+    const g = rgb(s.backgroundColor), box = (g && g[3] > 0.05) || parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderLeftWidth) > 0;
+    if (!box || r.height > 90 || el.querySelector('img,video,canvas,h1,h2,h3,p') || !el.textContent.trim()) continue;
+    const R = parseFloat(s.borderTopLeftRadius) || 0, key = `${Math.round(parseFloat(s.fontSize))} px type, ${R >= r.height / 2 - 1 ? 'pill' : `${Math.round(R)} px corner`}${s.textTransform === 'uppercase' ? ', capitals' : ''}`;
+    if (!builds.has(key)) builds.set(key, say(el));
+  }
+  for (const el of document.body.querySelectorAll('*')) {
+    const s = style(el), R = parseFloat(s.borderTopLeftRadius) || 0; if (R < 2 || /%/.test(s.borderTopLeftRadius)) continue;
+    const r = el.getBoundingClientRect(); if (r.width < 40 || r.height < 24 || R >= Math.min(r.width, r.height) / 2 - 1 || hidden(el)) continue;
+    const g = rgb(s.backgroundColor); if (!((g && g[3] > 0.05) || parseFloat(s.borderTopWidth) > 0 || s.boxShadow !== 'none' || /^(?:IMG|VIDEO|CANVAS)$/.test(el.tagName) || (s.overflow !== 'visible' && el.querySelector('img,video,canvas')))) continue;
+    radii.set(Math.round(R), (radii.get(Math.round(R)) || 0) + 1);
+  }
+  // Left edges that almost agree: a block 3 to 12 px beside an edge that three others share. A larger step is a decision.
+  for (const b of blocks) { const s = style(b.el); if (b.y < 0 || b.words < 2 || !['start', 'left'].includes(s.textAlign) || s.position === 'fixed' || b.el.closest('button,a,li,td,th,label,figcaption,svg,[role="img"],[data-ff]') || s.transform !== 'none') continue; lefts.push({ x: Math.round(b.x), el: b.el }); }
+  const shared = new Map(); for (const l of lefts) shared.set(l.x, (shared.get(l.x) || 0) + 1);
+  const axes = [...shared].filter(([, n]) => n >= 3).map(([x]) => x), off = lefts.filter((l) => !axes.some((x) => Math.abs(x - l.x) <= 2) && axes.some((x) => Math.abs(x - l.x) >= 3 && Math.abs(x - l.x) <= 12));
+
   // ---- how it moves: the curves in use, whatever they are on ----
   const curves = new Map();
   for (const el of document.body.querySelectorAll('*')) {
@@ -200,6 +221,7 @@ export const TASTE_FACTS = () => {
     grouping: { headings: headed, floating: floating.length, share: headed ? round(floating.length / headed) : 0, samples: floating.slice(0, 4) },
     accent: accent ? { places, perScreen: round(places / Math.max(1, H1 / H), 1), areaShare: round(area / (W * H1), 3), uses } : null,
     light: { shadows, directions: lights.size, black, corners: corners.length, cornerSamples: corners.slice(0, 3) },
+    system: { buttons: builds.size, buttonSamples: [...builds].slice(0, 5).map(([k, t]) => `${t}: ${k}`), radii: radii.size, radiusSamples: [[...radii].sort((a, b) => b[1] - a[1]).map(([r, n]) => `${r} px (${n})`).join(', ')].filter(Boolean), offAxis: off.length, offSamples: off.slice(0, 3).map((l) => `${say(l.el)} at ${l.x} px, beside ${axes.find((x) => Math.abs(x - l.x) <= 12)} px`) },
     motion: { curves: curves.size, plain: curves.get('ease') || 0, samples: [...curves].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, n]) => `${c} (${n})`) },
     finish: { ...finish, missing: Object.entries(finish).filter(([, v]) => !v).map(([k]) => k) },
   };
