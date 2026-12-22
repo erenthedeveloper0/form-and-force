@@ -238,9 +238,9 @@ The builder never marks its own taste. `review.mjs` runs the round, with three f
 
 **The order**
 1. `review.mjs predict` The builder writes down the marks it expects from each lens, and what this round took away. The file is sealed.
-2. `review.mjs open` Each juror gets a pack: the taste brief on a page, the pictures and strips of the last audit, the calibration pairs, and the round beside the best round so far, as X and Y, in an order that differs between jurors.
+2. `review.mjs open` Each juror gets a pack: the taste brief on a page, the calibration pairs, and the pictures and strips of this round and of the best one so far, as X and Y, in an order that differs between jurors.
 3. *Calibrate.* Before the page, each juror answers six pairs from `assets/pairs/`. A pair shows one subject with a fault and with its repair, and one of the six has no difference. Five right of six, or the marks are set aside and a new juror is asked.
-4. *Compare, then mark.* X or Y, for each of the five things, before any number. A model judge is steadier when it compares, and prefers what came first (J2 to J6).
+4. *Compare, then mark both.* X or Y, for each of the five things, before any number. Then X and Y are marked alike: one page alone would be the new one, and the choice no longer blind. The marks the best round gets again are the ones to compare with. A model judge is steadier when it compares, and prefers what came first (J2 to J6).
 5. *The largest thing first.* One finding is named the biggest. The next round starts there, not with the easy ones.
 6. `review.mjs close` checks the answers, lifts the seal, and says PASS, AGAIN or STOP.
 

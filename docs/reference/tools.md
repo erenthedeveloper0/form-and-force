@@ -516,7 +516,7 @@ node scripts/review.mjs pick close <name> [--json]
 1. **`predict`** seals what the builder expects of each juror. From the second round on it also says what was taken away, and the check looks for it in the source.
 2. **`open`** needs a current audit at five widths with its measures answered, and a current film strip. It writes one folder for each lens: art direction, type and colour, motion and interaction. Each goes to one fresh context, with nothing else.
 3. **Each juror is checked first**: six pairs of crude and finished work whose answers are known, one of them the same picture twice. Under five right, its marks are not used and `recall` draws new pairs for a new juror.
-4. **Then it compares** this round with the best one so far, without being told which is which, and only then marks five things out of five.
+4. **Then it compares** this round with the best one so far, without being told which is which, and only then marks five things out of five, for both: a page marked alone would be the new one.
 5. **`close`** lifts the seals. A round is kept when two of three would keep it. It passes with 18 of 25 or more from each juror and nothing under 3. After three rounds without a pass it stops, and only the user can ask for `more`. `restore` brings back the source of the best round and sets aside what is there.
 
 `pick` is the same blind choice between versions of one thing, with the letters dealt again for each juror. Exit 0 when done or passed; 1 for not yet, AGAIN or STOP; 2 when it cannot run.
@@ -602,7 +602,7 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `score.mjs` | `flow`, `storyboard`, `assemble`, `seams`, `gate` | The rules of a score, the twelve shapes as checks, the drawing of a page as bars, and the contract read from the code of `ff-stage.js` |
 | `materials.mjs` | `assets` | Finds surfaces, light and models in two CC0 libraries, checks what arrives, and unpacks it |
 | `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback`, `start`, `force` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
-| `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
+| `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, the wait until nothing finite is animating, and a jump that is checked to hold |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |
 | `moves.json` | `taste` | <span data-count="moves">24</span> studied relationships in words, each with the kind of fact that can earn it and what it costs |
 | `arcs.json` | `flow` | Twelve shapes a page can take, in five families, each with the rule that a score is checked against, what it needs and how it goes wrong |

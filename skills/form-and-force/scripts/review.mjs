@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 // The taste review: rounds that can only go up (references/taste.md §14). The builder writes down what it expects and
 // what this round took away. Three fresh jurors, one for each lens, are first checked on pairs with a known answer.
-// They compare this round with the best one so far, side by side, without being told which is which, and only then give
-// marks. The round is kept if two of three would keep it. After three rounds without a pass it stops, and the user
-// sees where it stands.
+// They compare this round with the best one so far, side by side, without being told which is which, and then mark both,
+// so that nothing they are handed says which one is new. The round is kept if two of three would keep it. After three
+// rounds without a pass it stops, and the user sees where it stands.
 //
 // Usage:
 //   node review.mjs predict --marks art=18,type=17,motion=16 --why "<where it is weakest>"
@@ -33,7 +33,7 @@ import { launch } from './browser.mjs';
 import { said } from './concept.mjs';
 import { fileDigest, latest, loadEvidence, record, sourceFiles, sourceState } from './evidence.mjs';
 import { optionError } from './input.mjs';
-import { LENSES, LEAST, PASS, RIGHT, ROUNDS, VAGUE, answerSheet, calibration, checkSheet, dealPairs, decide, drawChoice, drawPairs, jurorBrief, shuffle, tally } from './jurors.mjs';
+import { LENSES, LEAST, PASS, RIGHT, ROUNDS, VAGUE, answerSheet, calibration, checkSheet, dealPairs, decide, drawChoice, drawPairs, jurorBrief, shuffle, tally, total } from './jurors.mjs';
 import { rng } from './propose.mjs';
 import { checkTaste, contextOf, openTriggers, readTaste, sheet } from './taste.mjs';
 
@@ -126,15 +126,18 @@ async function openRound() {
     for (const lens of lenses) {
       const to = path.join(dir, lens), deal = dealPairs(lens, sd); fs.mkdirSync(to, { recursive: true });
       seals[lens] = deal.sealed; await drawPairs(browser, deal.pairs, to);
-      const mine = { art: [pics.first, pics.flatplan], type: [], motion: [...pics.strips, pics.flatplan] }[lens].filter(Boolean);
-      for (const f of mine) fs.copyFileSync(at(n, f), path.join(to, f));
-      if (lens === 'type') {
-        for (let i = 0; i < pics.wide.length; i += 4) mine.push(path.basename(await drawChoice(browser, [0, 2].map((k) => ({ title: `1440 wide, screens ${i + k + 1} on`, items: pics.wide.slice(i + k, i + k + 2).map((f) => ({ letter: '', files: [at(n, f)] })) })).filter((r) => r.items.length), path.join(to, `wide-${i / 4 + 1}.jpg`), { width: 960 })));
-        if (pics.phone.length) mine.push(path.basename(await drawChoice(browser, [{ title: '390 wide', items: pics.phone.map((f) => ({ letter: '', files: [at(n, f)] })) }], path.join(to, 'phone.jpg'), { width: 390 })));
-      }
-      const compared = [];
+      const here = { n, pictures: pics }, on = (letter) => (letter === sides[lens] ? here : best);
+      // The pictures this lens marks, of one round. Beside another round they are called x- and y-: a name of its own would say which is new.
+      const lay = async ({ n: of, pictures: p }, pre = '') => {
+        const names = { art: [p.first, p.flatplan], type: [], motion: [...p.strips, p.flatplan] }[lens].filter(Boolean).map((f) => { fs.copyFileSync(at(of, f), path.join(to, pre + f)); return pre + f; });
+        if (lens !== 'type') return names;
+        for (let i = 0; i < p.wide.length; i += 4) names.push(path.basename(await drawChoice(browser, [0, 2].map((k) => ({ title: `1440 wide, screens ${i + k + 1} on`, items: p.wide.slice(i + k, i + k + 2).map((f) => ({ letter: '', files: [at(of, f)] })) })).filter((r) => r.items.length), path.join(to, `${pre}wide-${i / 4 + 1}.jpg`), { width: 960 })));
+        if (p.phone.length) names.push(path.basename(await drawChoice(browser, [{ title: '390 wide', items: p.phone.map((f) => ({ letter: '', files: [at(of, f)] })) }], path.join(to, `${pre}phone.jpg`), { width: 390 })));
+        return names;
+      };
+      const mine = best ? { X: await lay(on('X'), 'x-'), Y: await lay(on('Y'), 'y-') } : await lay(here), compared = [];
       if (best) {
-        const of = (letter, key) => { const r = letter === sides[lens] ? { n, pictures: pics } : best; return [].concat(r.pictures[key] || []).map((f) => at(r.n, f)); };
+        const of = (letter, key) => { const r = on(letter); return [].concat(r.pictures[key] || []).map((f) => at(r.n, f)); };
         const rows = { art: [['The whole page', 'flatplan', 1500], ['The first screen', 'first', 1500]], type: [['Screens at 1440', 'wide', 900], ['Screens at 390', 'phone', 390]], motion: [['The film strips', 'strips', 1500], ['The whole page', 'flatplan', 1500]] }[lens];
         for (const [title, key, width] of rows) compared.push(path.basename(await drawChoice(browser, [{ title, items: ['X', 'Y'].map((letter) => ({ letter, files: of(letter, key).slice(0, key === 'wide' ? 5 : 3) })) }], path.join(to, `compare-${compared.length + 1}.jpg`), { width, stacked: key !== 'wide' && key !== 'phone' })));
       }
@@ -160,19 +163,21 @@ function closeRound() {
     if (wrong.length) { open.push(`${lens}: ${wrong.slice(0, 4).join('; ')}${wrong.length > 4 ? ` (+${wrong.length - 4})` : ''}`); continue; }
     const c = calibration(d.pairs, r.seals[lens]);
     if (!c.eye) { open.push(`${lens}: this juror saw ${c.right} of ${c.of} pairs, and ${RIGHT} are needed. The marks are set aside: node review.mjs recall ${lens}, and ask somebody new`); continue; }
-    jurors.push({ lens, marks: d.marks, who: d.juror.who, pairs: c.right, side: first ? null : r.sides[lens], better: first ? null : d.compare.better === r.sides[lens] ? 'round' : 'best', compare: first ? null : Object.fromEntries(Object.keys(LENSES[lens].things).map((k) => [k, d.compare[k] === r.sides[lens] ? 'round' : 'best'])), why: first ? null : d.compare.why, biggest: d.biggest, findings: d.findings || [], remove: d.remove });
+    const page = first ? d : d.pages[r.sides[lens]], other = first ? null : d.pages[r.sides[lens] === 'X' ? 'Y' : 'X'];
+    jurors.push({ lens, marks: page.marks, again: other && total(other.marks), who: d.juror.who, pairs: c.right, side: first ? null : r.sides[lens], better: first ? null : d.compare.better === r.sides[lens] ? 'round' : 'best', compare: first ? null : Object.fromEntries(Object.keys(LENSES[lens].things).map((k) => [k, d.compare[k] === r.sides[lens] ? 'round' : 'best'])), why: first ? null : d.compare.why, biggest: page.biggest, findings: page.findings || [], remove: page.remove });
   }
   if (open.length) throw new Stop(`round ${r.n} cannot be counted yet:\n  ${open.join('\n  ')}`);
   const lastPass = s.rounds.map((x) => x.verdict).lastIndexOf('PASS'), v = decide({ jurors, since: s.rounds.length - 1 - lastPass, limit: s.limit, first });
-  Object.assign(r, { verdict: v.verdict, marks: v.marks, low: v.low, wins: v.wins, oneSided: v.oneSided, kept: v.better, expected: guess.marks, gap: Object.fromEntries(lenses.map((l) => [l, guess.marks[l] - v.marks[l]])), removed: guess.removed, cold: jurors.some((j) => j.who === 'self-cold') });
+  const again = first ? null : Object.fromEntries(jurors.map((j) => [j.lens, j.again])); // what the same eyes gave the round it was laid beside
+  Object.assign(r, { verdict: v.verdict, marks: v.marks, again, low: v.low, wins: v.wins, oneSided: v.oneSided, kept: v.better, expected: guess.marks, gap: Object.fromEntries(lenses.map((l) => [l, guess.marks[l] - v.marks[l]])), removed: guess.removed, cold: jurors.some((j) => j.who === 'self-cold') });
   if (v.better) s.best = r.n;
   const best = s.rounds.find((x) => x.n === s.best), file = path.join(dir, 'result.json');
-  put(file, { round: r.n, ...v, expected: r.expected, gap: r.gap, against: r.against, best: s.best, jurors });
+  put(file, { round: r.n, ...v, expected: r.expected, gap: r.gap, against: r.against, again, best: s.best, jurors });
   put(STATE, s);
-  record('taste review', { round: r.n, verdict: v.verdict, pass: v.verdict === 'PASS', marks: v.marks, low: v.low, wins: v.wins, gap: r.gap, best: s.best, bestSource: best.source, bestMarks: best.marks, cold: r.cold, report: rel(file) }, ROOT);
-  if (flag('json')) { console.log(JSON.stringify({ round: r.n, ...v, expected: r.expected, gap: r.gap, best: s.best, jurors }, null, 2)); return v.verdict === 'PASS' ? 0 : 1; }
+  record('taste review', { round: r.n, verdict: v.verdict, pass: v.verdict === 'PASS', marks: v.marks, low: v.low, wins: v.wins, again, gap: r.gap, best: s.best, bestSource: best.source, bestMarks: best.marks, cold: r.cold, report: rel(file) }, ROOT);
+  if (flag('json')) { console.log(JSON.stringify({ round: r.n, ...v, expected: r.expected, gap: r.gap, again, best: s.best, jurors }, null, 2)); return v.verdict === 'PASS' ? 0 : 1; }
   const L = [`TASTE REVIEW, round ${r.n}: ${v.verdict}`, ...jurors.map((j) => `  ${j.lens.padEnd(7)} ${v.marks[j.lens]}/25  (you guessed ${guess.marks[j.lens]})  ${Object.entries(j.marks).map(([k, m]) => `${k} ${m.mark}`).join(' · ')}${j.better ? `   would keep ${j.better === 'round' ? 'this round' : `round ${r.against}`}: ${j.why}` : ''}`)];
-  if (!first) L.push(v.oneSided ? '  All three chose the same side of the sheet, so nothing was chosen. The best round stays.' : v.better ? `  ${v.wins} of 3 would keep this round: it is the best so far.` : `  ${v.wins} of 3 would keep this round, so round ${s.best} stays the best. node review.mjs restore brings it back.`);
+  if (!first) L.push(v.oneSided ? '  All three chose the same side of the sheet, so nothing was chosen. The best round stays.' : v.better ? `  ${v.wins} of 3 would keep this round: it is the best so far.` : `  ${v.wins} of 3 would keep this round, so round ${s.best} stays the best. node review.mjs restore brings it back.`, `  The same eyes marked round ${r.against} again, without knowing it: ${lenses.map((l) => `${l} ${again[l]}`).join(', ')}. Compare with those, not with what other jurors gave it.`);
   if (v.low.length) L.push(`  Under ${LEAST}: ${v.low.join(', ')}`);
   const far = lenses.filter((l) => Math.abs(r.gap[l]) >= 4); if (far.length) L.push(`  Your guess was off by ${far.map((l) => `${r.gap[l] > 0 ? '+' : ''}${r.gap[l]} for ${l}`).join(', ')}: look again at what that juror saw before you change anything.`);
   if (jurors.some((j) => j.marks.material && j.marks.material.mark <= 2) && s.rounds.filter((x) => (x.low || []).some((l) => /material/.test(l))).length >= 2) L.push('  Material was low twice. Stop adjusting it: change where it comes from (a scan, a photograph, a model). node assets.mjs material search "<what it is made of>"');

@@ -57,6 +57,8 @@ Then taste and flow. The two sites built with the concept engine had an idea and
 - **A film strip no longer prints the address of its page.** In a blind choice it told the juror which version was which.
 - **What the finishing hand takes out in an act counts** after the acts are joined again. The page as it was first joined stays as the reference for as long as the score is the same.
 - **Every picture is taken at rest.** The audit photographed each screen a third of a second after it scrolled there, and the seams after two thirds, so that a scene that plays by itself was judged half way: a closing name still open, a result still transparent. They wait until the screen stands still now, and a scroll film ends with the picture at rest.
+- **The first screen of the page plan is the top of the page.** After the audit had turned the wheel, a page with smooth scrolling was still gliding and took the jump to the top back, so at desktop widths the first picture, and what was measured in it, came from further down. The audit now looks whether the page stayed where it was put.
+- **A juror marks both rounds.** It compared X with Y without being told which was new, and then marked "the page" under its own name, so that it could tell. Both are marked now, under names that do not say, and the same eyes give the best round so far its marks again.
 - **An act that fails takes no other act with it.** What one act hands to the shared stage runs inside another act, and an error there used to stop that one instead.
 - **A picture search** asks Openverse for no more than it gives without an account, and reads a second page when it needs one. It used to be refused.
 - **Checking a proposal while the critic is still reading** does not count as one of the three tries.

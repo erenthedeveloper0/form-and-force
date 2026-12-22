@@ -62,7 +62,7 @@ The builder never marks its own taste. For every round:
 
 1. It writes down the marks it expects, which are sealed.
 2. Three fresh jurors get one folder each: art direction, type and colour, motion and interaction. Each first sorts six pairs whose answers are known, one of them the same picture twice. Under five right, their marks are not used.
-3. Each compares this round with the best one so far without being told which is which, and only then gives marks.
+3. Each compares this round with the best one so far without being told which is which, and only then marks both. The new round's marks count.
 4. The round replaces the best one when two of three prefer it. Otherwise the best one stays, and its source can be put back.
 
 It passes when each juror gives 18 of 25 or more and nothing under 3. After three rounds without a pass the agent stops and shows you what it has, with the marks. Only you can ask for more.

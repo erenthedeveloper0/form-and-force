@@ -386,6 +386,22 @@ export async function waitStill(page, { still = 700, max = 3500 } = {}) {
   return { moved, rest: true };
 }
 
+// Put the page at y and see that it stays there. A smooth-scroll library that still glides from the last wheel takes a jump
+// back in the next frame, and whatever is photographed then is another screen. True when it stayed. A page that holds a place
+// of its own (scroll-snap, a locked body) is left where it is once it has stood there for a second: the last pixels of a glide
+// look the same for a moment.
+export async function holdAt(page, y, { max = 6000, own = 1100, wait = 140 } = {}) {
+  const end = Date.now() + max; let was = null, since = Date.now();
+  do {
+    await page.evaluate((to) => window.scrollTo({ top: to, behavior: 'instant' }), y);
+    await new Promise((r) => setTimeout(r, wait));
+    const { at, want } = await page.evaluate((to) => ({ at: window.scrollY, want: Math.min(to, Math.max(0, document.documentElement.scrollHeight - window.innerHeight)) }), y);
+    if (Math.abs(at - want) <= 2) return true;
+    if (was === null || Math.abs(at - was) >= 1) { was = at; since = Date.now(); } else if (Date.now() - since > own) return false;
+  } while (Date.now() < end);
+  return false;
+}
+
 // Scroll the page through at the viewport's height, noting what is hidden while on screen; then bring
 // each suspect into view, let it settle, and keep only what is still hidden. Returns the facts.
 export async function revealPass(page, viewportHeight, { maxSteps = 80, recheck = 12 } = {}) {

@@ -427,6 +427,17 @@ new IntersectionObserver((e)=>late.classList.toggle('in',e.at(-1).intersectionRa
         film = tool("motion_strip.mjs", page, "--trigger", "scroll:0-2500", "--frames", "3", "--wait", "200", "--viewport", "390x844", "--out", Path(self.tmp, "late-film"), "--json")
         self.assertEqual(self.json(film)["runs"][0]["frames"][-1][-9:], ", at rest")
 
+    def test_the_first_screen_is_the_top_of_a_page_that_still_glides(self):
+        page = Path(self.tmp, "glide.html")
+        page.write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Glide</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0;background:#fff}section{height:100vh}#top{background:#101010}h1{margin:0;color:#fff}</style></head><body><main><section id="top"><h1>One</h1></section><section></section><section></section><section></section><section></section></main><script>
+let to=0,at=0,on=false;const step=()=>{at+=(to-at)*.04;scrollTo(0,at);if(Math.abs(to-at)>1)requestAnimationFrame(step);else on=false};
+addEventListener('wheel',(e)=>{e.preventDefault();if(!on)at=to=scrollY;to=Math.min(document.body.scrollHeight-innerHeight,to+e.deltaY);if(!on){on=true;requestAnimationFrame(step)}},{passive:false})</script></body></html>""", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "glide"), "--wait", "200", "--viewports", "1024x768", "--scroll-shots", "2", "--plan-tiles", "3", "--focus-steps", "0", "--no-reduced", "--json")
+        view = self.json(out)[0]["viewports"][0]
+        self.assertGreater(view["scrollYAfter"], 300, "the wheel moved it")
+        self.assertEqual(view["design"]["pacing"]["groundChanges"], 1, "dark first, light from there on: the first picture is the top, not where the glide had got to")
+
     def test_a_caption_whose_turn_never_comes_and_a_line_that_stays_cut_are_named(self):
         view = self.seen("stuck", "hidden", "i===1", "h.style.transform='translateY(40%)'")
         self.assertEqual(view["unrevealed"]["count"], 1)

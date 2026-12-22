@@ -42,7 +42,7 @@ import { makeSheet } from './contact_sheet.mjs';
 import { LAYOUT_FACTS, rasterOf } from './layout_signature.mjs';
 import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
 import { TASTE_FACTS } from './taste_facts.mjs';
-import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary, waitStill } from './page_probes.mjs';
+import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, holdAt, revealPass, revealVocabulary, waitStill } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
 import { NORMAL, limitsFor } from './limits.mjs';
@@ -431,6 +431,7 @@ async function auditViewport(browser, url, vp, dir, label) {
   }
   result.scrollYAfter = await page.evaluate(() => Math.round(window.scrollY)).catch(() => null);
   try { Object.assign(result, await page.evaluate(COLLECT, { isMobile, deviceWidth: vp.width })); } catch (e) { result.collectError = String(e.message || e).split('\n')[0]; }
+  await holdAt(page, 0).catch(() => {});   // the wheel above may still be gliding, and would take the first jump back
   if (opts.planTiles > 0 && !result.collectError) {
     try {
       result.plan = await capturePlan(page, vp, dir, label);

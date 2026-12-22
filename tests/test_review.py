@@ -72,16 +72,17 @@ class Jurors(unittest.TestCase):
 
     def test_a_feeling_is_not_evidence_and_the_builder_is_not_a_juror(self):
         code = ("import * as J from '@/jurors.mjs'; const s = J.answerSheet('type', { compare: true }), T = Object.keys(J.LENSES.type.things); s.juror = { who: 'fresh-context', built: false }; s.pairs.forEach((p) => (p.pick = 'X'));"
-                "for (const k of [...T, 'better']) s.compare[k] = 'Y'; s.compare.why = 'the figures in this one stand under each other'; for (const k of T) s.marks[k] = { mark: 3, seen: 'wide-1.jpg, screen 2: the caption is as large as the text' };"
-                "s.biggest = { where: 'wide-1.jpg', seen: 'four sizes between 16 and 24 px', why: 'nothing leads, and this is a table of tides', change: 'keep two sizes and look again' }; s.remove = 'the second rule';"
+                "for (const k of [...T, 'better']) s.compare[k] = 'Y'; s.compare.why = 'the figures in this one stand under each other'; for (const side of ['X', 'Y']) { const p = s.pages[side]; for (const k of T) p.marks[k] = { mark: 3, seen: 'wide-1.jpg, screen 2: the caption is as large as the text' };"
+                "p.biggest = { where: 'wide-1.jpg', seen: 'four sizes between 16 and 24 px', why: 'nothing leads, and this is a table of tides', change: 'keep two sizes and look again' }; p.remove = 'the second rule'; }"
                 "const say = (f) => { const c = structuredClone(s); f(c); return J.checkSheet(c, 'type', { compare: true }); };"
-                "console.log(JSON.stringify([say(() => {}), say((c) => (c.marks.scale.seen = 'the type on wide-1.jpg feels premium')), say((c) => (c.juror.built = true)), say((c) => (c.compare.better = 'both')), say((c) => (c.marks.words.mark = 6))]))")
-        good, vague, builder, tie, over = module(code)
+                "console.log(JSON.stringify([say(() => {}), say((c) => (c.pages.X.marks.scale.seen = 'the type on wide-1.jpg feels premium')), say((c) => (c.juror.built = true)), say((c) => (c.compare.better = 'both')), say((c) => (c.pages.Y.marks.words.mark = 6)), say((c) => (delete c.pages.Y))]))")
+        good, vague, builder, tie, over, half = module(code)
         self.assertEqual(good, [])
         self.assertRegex(vague[0], "is a feeling")
         self.assertRegex(builder[0], "whoever built the page does not judge it")
         self.assertRegex(tie[0], "There is no tie")
-        self.assertRegex(over[0], "from 1 to 5")
+        self.assertRegex(over[0], r"pages\.Y\.marks\.words.+from 1 to 5")
+        self.assertTrue(half and all(e.startswith("pages.Y.") for e in half), "one page alone is not enough: which one was marked would say which one is new")
 
     def test_every_lens_has_six_pairs_that_change_one_thing(self):
         lib = module("import { PAIRS, LENSES } from '@/jurors.mjs'; console.log(JSON.stringify({ PAIRS, things: Object.values(LENSES).map((l) => Object.keys(l.things).length) }))")
@@ -108,8 +109,11 @@ for (const lens of Object.keys(LENSES)) {
   d.juror = { who: 'fresh-context', built: false };
   for (const p of d.pairs) p.pick = ['X', 'Y', 'same'].find((v) => (seal(k.salt, p.n, v) === k.answers[p.n]) !== (wrong === lens));
   if (d.compare) { const v = want === 'round' ? r.sides[lens] : r.sides[lens] === 'X' ? 'Y' : 'X'; for (const c of Object.keys(d.compare)) d.compare[c] = v; d.compare.why = 'the last line under the text is gone in this one'; }
-  for (const m of Object.keys(d.marks)) d.marks[m] = { mark: Number(mark), seen: 'flatplan.jpg, screen 3: the text stands beside the picture' };
-  d.biggest = { where: 'first.jpg', seen: 'the headline lies on the horizon', why: 'the road is the subject and it is covered', change: 'move it above the horizon and look' }; d.remove = 'the second caption';
+  for (const [side, page] of d.pages ? Object.entries(d.pages) : [[null, d]]) {
+    const fresh = !side || side === r.sides[lens];
+    for (const m of Object.keys(page.marks)) page.marks[m] = { mark: fresh ? Number(mark) : 2, seen: 'flatplan.jpg, screen 3: the text stands beside the picture' };
+    page.biggest = { where: 'first.jpg', seen: 'the headline lies on the horizon', why: 'the road is the subject and it is covered', change: 'move it above the horizon and look' }; page.remove = fresh ? 'the second caption' : 'the kicker';
+  }
   fs.writeFileSync(f, JSON.stringify(d));
 }
 console.log('0');
@@ -226,10 +230,18 @@ class RoundsInABrowser(Rounds):
         self.assertEqual(set(state["rounds"][1]["sides"].values()), {"X", "Y"}, "the new round is not on one side for everybody")
         self.assertNotIn("side", (self.ff / "review" / "round-2" / "art" / "brief.md").read_text(encoding="utf-8").split("## 2.")[1].split("## 3.")[0])
 
+        # Nothing a juror is handed says which of the two is new: both have the same pictures, under names that do not tell.
+        for lens in ("art", "type", "motion"):
+            folder = self.ff / "review" / "round-2" / lens
+            names = {p.name for p in folder.glob("*.jpg")}
+            self.assertEqual({n for n in names if not n.startswith(("x-", "y-", "compare-", "pairs-"))}, set(), lens)
+            self.assertEqual({n[2:] for n in names if n.startswith("x-")}, {n[2:] for n in names if n.startswith("y-")}, lens)
+            self.assertTrue(all(f"`{n}`" in (folder / "brief.md").read_text(encoding="utf-8") for n in names if n[:2] in ("x-", "y-")), lens)
         # High marks, and the jurors would keep the round before: it stays, and comes back.
         self.answer(5, want="best")
         got = json.loads(self.review("close", "--json").stdout)
         self.assertEqual((got["verdict"], got["better"], got["best"]), ("AGAIN", False, 1))
+        self.assertEqual((got["marks"]["art"], got["again"]["art"], got["jurors"][0]["remove"]), (25, 10, "the second caption"), "the marks of the new round count, and the same eyes marked the other one too")
         self.assertEqual(self.review("restore").returncode, 0)
         self.assertIn("A line that will go", Path(self.dir, "index.html").read_text(encoding="utf-8"))
         aside = next((self.ff / "review").glob("set-aside-*"))

@@ -61,13 +61,16 @@ export function calibration(answers, sealed) {
   return { right: all.length - missed.length, of: all.length, missed, eye: all.length - missed.length >= Math.ceil(all.length * RIGHT / OF) };
 }
 
-export const answerSheet = (lens, { compare = false } = {}) => ({
-  lens, juror: { who: WHO.join(' | '), built: false },
-  pairs: Array.from({ length: OF }, (_, i) => ({ n: i + 1, pick: 'X | Y | same', why: '<what you saw>' })),
-  ...(compare ? { compare: { ...Object.fromEntries(Object.keys(LENSES[lens].things).map((k) => [k, 'X | Y'])), better: 'X | Y', why: '<the one difference that decided it>' } } : {}),
+// With something to compare, X and Y are marked alike: one page alone would be the new one, and the choice no longer blind.
+const blankPage = (lens) => ({
   marks: Object.fromEntries(Object.keys(LENSES[lens].things).map((k) => [k, { mark: 0, seen: '<which picture, which place, what is there>' }])),
   biggest: { where: '<picture and place>', seen: '<what is there>', why: '<why it is wrong on this page>', change: '<the smallest change that would show whether you are right>' },
   findings: [], remove: '<the next thing you would take out, or "nothing">',
+});
+export const answerSheet = (lens, { compare = false } = {}) => ({
+  lens, juror: { who: WHO.join(' | '), built: false },
+  pairs: Array.from({ length: OF }, (_, i) => ({ n: i + 1, pick: 'X | Y | same', why: '<what you saw>' })),
+  ...(compare ? { compare: { ...Object.fromEntries(Object.keys(LENSES[lens].things).map((k) => [k, 'X | Y'])), better: 'X | Y', why: '<the one difference that decided it>' }, pages: { X: blankPage(lens), Y: blankPage(lens) } } : blankPage(lens)),
 });
 // What is wrong with a juror's sheet before anything is counted. [] when it can be read.
 export function checkSheet(doc, lens, { compare = false } = {}) {
@@ -81,18 +84,20 @@ export function checkSheet(doc, lens, { compare = false } = {}) {
     for (const k of [...Object.keys(L.things), 'better']) if (!['X', 'Y'].includes(c[k])) out.push(`compare.${k}: X or Y. There is no tie: choose the one you would keep`);
     if (!said(c.why, 5) || VAGUE.test(c.why)) out.push('compare.why names the one difference that decided it');
   }
-  for (const k of Object.keys(L.things)) {
-    const m = (d.marks || {})[k] || {};
-    if (!Number.isInteger(m.mark) || m.mark < 1 || m.mark > 5) out.push(`marks.${k}.mark is a whole number from 1 to 5`);
-    if (!said(m.seen, 5)) out.push(`marks.${k}.seen says what is there, and where`);
-    else if (VAGUE.test(m.seen)) out.push(`marks.${k}: "${String(m.seen).slice(0, 60)}" is a feeling, not something seen`);
+  for (const [on, page] of compare ? ['X', 'Y'].map((side) => [`pages.${side}.`, (d.pages || {})[side] || {}]) : [['', d]]) {
+    for (const k of Object.keys(L.things)) {
+      const m = (page.marks || {})[k] || {};
+      if (!Number.isInteger(m.mark) || m.mark < 1 || m.mark > 5) out.push(`${on}marks.${k}.mark is a whole number from 1 to 5`);
+      if (!said(m.seen, 5)) out.push(`${on}marks.${k}.seen says what is there, and where`);
+      else if (VAGUE.test(m.seen)) out.push(`${on}marks.${k}: "${String(m.seen).slice(0, 60)}" is a feeling, not something seen`);
+    }
+    for (const [at, f] of [['biggest', page.biggest], ...(Array.isArray(page.findings) ? page.findings : []).map((f, i) => [`findings[${i}]`, f])]) {
+      const open = ['where', 'seen', 'why', 'change'].filter((k) => !said(f && f[k], k === 'where' ? 1 : 4));
+      if (open.length) out.push(`${on}${at} needs ${open.join(', ')}`);
+      else for (const k of ['seen', 'why', 'change']) if (VAGUE.test(f[k])) out.push(`${on}${at}.${k}: "${String(f[k]).slice(0, 60)}" names no place, cause or change`);
+    }
+    if (!filled(page.remove)) out.push(`${on}remove: the next thing you would take out, or "nothing"`);
   }
-  for (const [at, f] of [['biggest', d.biggest], ...(Array.isArray(d.findings) ? d.findings : []).map((f, i) => [`findings[${i}]`, f])]) {
-    const open = ['where', 'seen', 'why', 'change'].filter((k) => !said(f && f[k], k === 'where' ? 1 : 4));
-    if (open.length) out.push(`${at} needs ${open.join(', ')}`);
-    else for (const k of ['seen', 'why', 'change']) if (VAGUE.test(f[k])) out.push(`${at}.${k}: "${String(f[k]).slice(0, 60)}" names no place, cause or change`);
-  }
-  if (!filled(d.remove)) out.push('remove: the next thing you would take out, or "nothing"');
   return out;
 }
 
@@ -138,7 +143,7 @@ export async function drawChoice(browser, rows, file, { width = 1100, stacked = 
 }
 
 export function jurorBrief(lens, { compare = false, task = '', pictures = [], sheet = '' } = {}) {
-  const L = LENSES[lens];
+  const L = LENSES[lens], list = (files) => files.map((p) => `\`${p}\``).join(', ');
   return `# You are the ${L.name}
 
 You did not build this page. Do not look for who did, or for how it was made: open only the pictures named here. Write your answers into \`answers.json\` in this folder, and nothing else anywhere.
@@ -149,17 +154,17 @@ Open \`pairs-1.jpg\` and \`pairs-2.jpg\`. Six pairs: each shows one subject twic
 
 ${compare ? `## 2. Which one stays
 
-Open the pictures that begin with \`compare\`. X and Y are two rounds of one page. You are not told which is newer. For each of the five things below choose X or Y, then the one you would keep. There is no tie.
+Open the pictures that begin with \`compare\`. X and Y are two rounds of one page. You are not told which is newer, and nothing in this folder says so. For each of the five things below choose X or Y, then the one you would keep. There is no tie.
 
-` : ''}## ${compare ? 3 : 2}. The page
+` : ''}## ${compare ? '3. Both pages' : '2. The page'}
 
-Open ${pictures.map((p) => `\`${p}\``).join(', ')}. Mark five things from 1 to 5:
+${compare ? `X: ${list(pictures.X)}. Y: ${list(pictures.Y)}. Look at one, answer for it under \`pages\`, then do the same for the other. Mark each as if you had seen only that one: both can be good, and both can be weak.` : `Open ${list(pictures)}.`} Mark five things from 1 to 5:
 
 ${Object.entries(L.things).map(([k, q]) => `- **${k}** ${q}`).join('\n')}
 
 What the marks mean: ${MARKS.join(' · ')}. Most good work is 3 and 4. Beside each mark, say which picture and which place it rests on, and what is there. "Feels premium" is not something seen, and is refused.
 
-Then **the biggest thing wrong**: one, the largest, not the easiest. Where, what is there, why it is wrong on *this* page, and the smallest change that would show whether you are right. Other findings if there are any. Last, the next thing you would take out.
+Then **the biggest thing wrong**${compare ? ' with that page' : ''}: one, the largest, not the easiest. Where, what is there, why it is wrong on *this* page, and the smallest change that would show whether you are right. Other findings if there are any. Last, the next thing you would take out.
 
 ## What this page set out to do
 
