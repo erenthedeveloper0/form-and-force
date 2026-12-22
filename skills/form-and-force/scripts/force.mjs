@@ -24,7 +24,9 @@
 //   node force.mjs query "<brief>" [--site <type>] [--register <r>] [--scope S|M|L|XL]
 //        [--frame <A|B|C> (from .ff/plan.json)] [--structure <id>] [--narrative <id>] [--medium <id>]
 //        [--avoid id,id] [--candidates 5] [--select 3] [--json] [--explain] [--no-cache] [--no-history]
-//   node force.mjs packet [--frame <A|B|C>] [--json]   the packet start.mjs stored for a frame (default: the chosen one)
+//   node force.mjs packet [--frame <A|B|C>] [--stage sketch|motion|build] [--json]
+//                                                      the packet start.mjs stored for a frame (default: the chosen one), cut to
+//                                                      what one stage decides: principles, the signature's motion, the files
 //   node force.mjs show <id> [--source]                one entry; --source prints its implementation
 //   node force.mjs list [--kind <k>] [--category <c>] [--json]
 //   node force.mjs validate [--json]                   schema, taxonomy, files, checked pages, kit routing
@@ -223,6 +225,24 @@ export function withFrame(fp, frame) {
   put('direction', frame.medium, 'dealt');
   for (const d of CONFIG.deck.lensDirection[frame.lensFamily] || []) put('direction', d, 'inferred');
   out.frame = { label: frame.label || null, structure: frame.structure || null, narrative: frame.narrative || null, medium: frame.medium || null, lensFamily: frame.lensFamily || null };
+  out.unknown = out.unknown.filter((d) => !Object.keys(out.wants[d]).length);
+  return out;
+}
+
+// An idea that was found has no cards. It says what it needs in its own words: what leads it, how it opens, what sets its
+// signature off, which sections follow and what builds them. force.json, "treatment", puts those into the catalogue's terms.
+export function withTreatment(fp, { label = null, treatment: t }) {
+  const M = CONFIG.treatment, out = JSON.parse(JSON.stringify(fp)), list = (v) => (Array.isArray(v) ? v : []);
+  const put = (dim, value, source) => { if (value && CONFIG.taxonomy[dim === 'direction' ? 'media' : dim]?.includes(value) && !out.wants[dim][value]) out.wants[dim][value] = source; };
+  const opens = t.opens || {}, sig = t.signature || {}, on = M.trigger[sig.trigger] || {};
+  for (const c of M.opens[opens.hero] || []) put('composition', c, 'dealt');
+  for (const v of on.triggers || []) put('triggers', v, 'dealt');
+  for (const v of on.motion || []) put('motion', v, 'dealt');
+  for (const j of list(t.journey)) if (j && j.strength !== 'quiet') put('sections', M.sections[j.section], 'inferred');
+  for (const x of list(t.execution)) if (x && [].concat(x.beats || []).includes('SIG')) for (const v of list(x.tech)) put('tech', M.tech[v] || v, 'inferred');
+  const medium = M.hero[(t.hero || {}).kind] || null;
+  put('direction', medium, 'dealt');
+  out.frame = { label, structure: null, narrative: null, medium, lensFamily: null };
   out.unknown = out.unknown.filter((d) => !Object.keys(out.wants[d]).length);
   return out;
 }
@@ -781,11 +801,41 @@ async function checkRendered() {
 }
 
 // ---- command line -------------------------------------------------------------------------
+// What a build keeps of a retrieval (plan.json, frames[].refs): enough to print the packet of any stage again.
+export function refsOf(result) {
+  const why = (s) => Object.entries(s.why).filter(([d, v]) => d !== 'quality' && d !== 'register' && v.hit.length).map(([d, v]) => `${d} ${v.hit.join('+')}`).join(' · ');
+  return { key: result.key, profile: result.profile, passes: result.passes, selected: result.selected.map((x) => ({ id: x.id, kind: x.kind, role: x.role, fit: x.roles[x.role], matched: why(x) })), candidates: result.candidates.map((x) => ({ id: x.id, fit: x.fit })), packet: result.packet, tokens: result.tokens };
+}
+
+// The same three references, cut to what one stage decides. A sketch is drawn from principles: it is told no source, because
+// a part that is opened first becomes the idea. The signature gets the motion reference alone. The build gets the files.
+export const STAGES = { sketch: ['structure', 'visual'], motion: ['motion'], build: ['structure', 'motion', 'visual'] };
+export function stagePacket(frame, stage, index = loadIndex()) {
+  const t = frame.treatment || null, picked = ((frame.refs && frame.refs.selected) || []).filter((r) => STAGES[stage].includes(r.role) && index.byId[r.id]);
+  const here = t ? { structure: `the opening: ${(t.opening || []).map((o) => o.beat).slice(0, 1).join('') || t.title}`, motion: `the signature, on ${(t.signature || {}).trigger}: ${(t.signature || {}).moment}`, visual: `the world of the idea: ${t.rule || t.idea}` } : {};
+  const L = [`F.O.R.C.E. for the ${stage === 'build' ? 'build' : stage === 'motion' ? 'signature' : 'sketches'} · frame ${frame.label} · ${picked.length} reference(s)`];
+  for (const r of picked) {
+    const e = index.byId[r.id];
+    L.push('', `${ROLE_LABEL[r.role]} · ${e.name}${stage === 'sketch' ? '' : ` (${e.id})`} · fit ${r.fit}`);
+    if (here[r.role]) L.push(`  Serves       ${here[r.role]}`);
+    if (r.matched) L.push(`  Chosen for   ${r.matched}`);
+    L.push(`  Learn        ${e.principle}`, `  Adapt        ${e.adapt}`, `  Leave        ${e.dontCopy}`);
+    if (stage === 'sketch') continue;
+    L.push(`  Needs        ${[e.needs, `tech ${e.tech.join(', ')}`, `cost ${e.cost}`].filter(Boolean).join('; ')}`, `  Phone        ${e.narrow}  Reduced: ${e.reduced}`);
+    if ((e.avoid || []).length) L.push(`  Limits       ${e.avoid.join('; ')}`);
+    L.push(`  Source       ${e.source}${e.kind === 'moment' || e.kind === 'surface' ? `  (node kit.mjs show ${e.id})` : ''}`);
+  }
+  if (!picked.length) L.push('Nothing in the catalogue fits this stage well enough. Work from the idea and the references the plan routes to.');
+  L.push('', stage === 'sketch' ? 'Principles only. The sketch is drawn from the idea; the files come with the build: node force.mjs packet --stage build' : 'Read only these. Take the principle, never the look.');
+  return L.join('\n');
+}
+
 function frameFromPlan(label) {
   const plan = readJson(path.join(process.cwd(), '.ff', 'plan.json'), null);
   if (!plan) die('no .ff/plan.json here: run start.mjs first, or give --structure/--narrative/--medium', 1);
   const f = plan.frames.find((x) => x.label === String(label).toUpperCase());
   if (!f) die(`no frame ${label} in the plan`);
+  if (f.treatment) return { plan, frame: null, treatment: f.treatment, label: f.label };
   return { plan, frame: { label: f.label, structure: f.structure.id, narrative: f.narrative.id, medium: f.medium.id, lensFamily: f.lens.family } };
 }
 
@@ -796,7 +846,7 @@ function main() {
     console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     return cmd ? 0 : 2;
   }
-  const wrong = optionError(argv, { values: ['site', 'register', 'scope', 'frame', 'structure', 'narrative', 'medium', 'avoid', 'candidates', 'select', 'kind', 'category', 'file', 'verdict', 'note', 'with', 'gap', 'history'], flags: ['json', 'explain', 'source', 'no-cache', 'no-history'] });
+  const wrong = optionError(argv, { values: ['site', 'register', 'scope', 'frame', 'structure', 'narrative', 'medium', 'avoid', 'candidates', 'select', 'kind', 'category', 'file', 'verdict', 'note', 'with', 'gap', 'history', 'stage'], flags: ['json', 'explain', 'source', 'no-cache', 'no-history'] });
   if (wrong) die(wrong);
   if (cmd === 'fingerprint') {
     const brief = positional().join(' ');
@@ -813,19 +863,19 @@ function main() {
   }
   if (cmd === 'query') {
     let brief = positional().join(' ');
-    let frame = null;
-    if (opt('frame')) { const r = frameFromPlan(opt('frame')); frame = r.frame; brief = brief || r.plan.brief; }
+    let frame = null, found = null;
+    if (opt('frame')) { const r = frameFromPlan(opt('frame')); frame = r.frame; if (r.treatment) found = r; brief = brief || r.plan.brief; }
     if (!brief) die('give the brief in quotes (or --frame inside a build)');
     if (opt('structure') || opt('narrative') || opt('medium')) frame = { ...(frame || {}), structure: opt('structure') || frame?.structure, narrative: opt('narrative') || frame?.narrative, medium: opt('medium') || frame?.medium };
     let fp;
-    try { fp = withFrame(fingerprint(brief, { site: opt('site'), register: opt('register'), scope: opt('scope') }), frame); } catch (e) { die(e.message); }
+    try { fp = withFrame(fingerprint(brief, { site: opt('site'), register: opt('register'), scope: opt('scope') }), frame); if (found) fp = withFrame(withTreatment(fp, found), frame ? { ...frame, label: found.label } : null); } catch (e) { die(e.message); }
     const limits = {};
     if (opt('candidates')) limits.candidates = Math.max(1, Math.min(10, Number(opt('candidates'))));
     if (opt('select')) limits.select = Math.max(1, Math.min(3, Number(opt('select'))));
     const history = flag('no-history') ? {} : loadHistory(historyFile(argv));
     const inBuild = fs.existsSync(path.join(process.cwd(), '.ff'));
     const r = query(fp, { avoid: (opt('avoid') || '').split(',').filter(Boolean), limits, history, noCache: flag('no-cache'), cacheDir: inBuild ? path.join(process.cwd(), '.ff', 'force-cache') : null });
-    if (inBuild) recordRetrieval(r, { frame: frame?.label || null, args: argv });
+    if (inBuild) recordRetrieval(r, { frame: frame?.label || found?.label || null, args: argv });
     if (flag('json')) console.log(JSON.stringify(r, null, 1));
     else {
       console.log(r.packet);
@@ -843,7 +893,10 @@ function main() {
     const label = (opt('frame') || plan.chosen?.label || '').toUpperCase();
     const f = plan.frames.find((x) => x.label === label);
     if (!f) die(label ? `no frame ${label}` : 'no frame chosen yet: name one with --frame', 1);
-    if (!f.refs) die(`frame ${label} has no packet (made by an older start.mjs)`, 1);
+    if (!f.refs) die(`frame ${label} has no packet (made by an older start.mjs): node force.mjs query --frame ${label}`, 1);
+    const stage = opt('stage');
+    if (stage && !STAGES[stage]) die(`--stage takes ${Object.keys(STAGES).join(', ')}`);
+    if (stage && !flag('json')) { console.log(stagePacket(f, stage)); return 0; }
     if (flag('json')) console.log(JSON.stringify(f.refs, null, 1)); else console.log(f.refs.packet);
     return 0;
   }

@@ -783,6 +783,122 @@
     "service": "saas",
     "dashboard": "saas"
   },
+  "treatment": {
+    "about": "How a treatment (an idea that was found, not dealt) says what it needs from the catalogue: its hero, the way it opens, its signature's trigger and the sections of its journey, in the catalogue's own terms. Read by withTreatment in force.mjs.",
+    "hero": {
+      "brand": "type",
+      "product": "object",
+      "image": "photo",
+      "type": "type",
+      "world": "generative"
+    },
+    "opens": {
+      "centred-stack": [
+        "centred",
+        "sparse"
+      ],
+      "split": [
+        "split-screen"
+      ],
+      "full-bleed-media": [
+        "full-bleed",
+        "image-first"
+      ],
+      "type-mass": [
+        "oversized-type",
+        "typographic"
+      ],
+      "artefact": [
+        "image-first",
+        "sparse"
+      ],
+      "index": [
+        "tabular",
+        "dense"
+      ],
+      "offset": [
+        "asymmetric",
+        "sparse"
+      ],
+      "tool": [
+        "dense",
+        "columns"
+      ]
+    },
+    "trigger": {
+      "load": {
+        "triggers": [
+          "load"
+        ],
+        "motion": [
+          "reveal",
+          "choreography"
+        ]
+      },
+      "scroll": {
+        "triggers": [
+          "scroll"
+        ],
+        "motion": [
+          "storytelling",
+          "scrub"
+        ]
+      },
+      "pointer": {
+        "triggers": [
+          "pointer",
+          "hover"
+        ],
+        "motion": [
+          "feedback",
+          "spatial"
+        ]
+      },
+      "gesture": {
+        "triggers": [
+          "drag",
+          "click"
+        ],
+        "motion": [
+          "physics",
+          "spatial"
+        ]
+      },
+      "key": {
+        "triggers": [
+          "keyboard",
+          "click"
+        ],
+        "motion": [
+          "transition"
+        ]
+      },
+      "time": {
+        "triggers": [
+          "time"
+        ],
+        "motion": [
+          "ambient",
+          "drift"
+        ]
+      }
+    },
+    "sections": {
+      "index": "work-index",
+      "quote": "statement",
+      "media": "gallery",
+      "text": "story",
+      "split": "process",
+      "form": "contact",
+      "cta": "contact",
+      "pricing": "pricing",
+      "footer": "footer"
+    },
+    "tech": {
+      "three": "webgl",
+      "webgpu": "webgl"
+    }
+  },
   "roles": {
     "structure": {
       "categories": [
