@@ -20,6 +20,7 @@
       "pages": [
         { "source": "docs/guides/creative-direction.md", "url": "docs/guides/creative-direction.html" },
         { "source": "docs/guides/visual-exploration.md", "url": "docs/guides/visual-exploration.html" },
+        { "source": "docs/guides/taste-and-flow.md", "url": "docs/guides/taste-and-flow.html" },
         { "source": "docs/guides/design-language.md", "url": "docs/guides/design-language.html" },
         { "source": "docs/guides/motion.md", "url": "docs/guides/motion.html" },
         { "source": "docs/guides/building.md", "url": "docs/guides/building.html" },

@@ -25,6 +25,10 @@ From [SKILL.md §5](../../skills/form-and-force/SKILL.md#5-build):
 - Motion uses the generated tokens, one owner per animated property, the settled state as the base style, and cleanup for every listener, observer, loop, timeline and GPU resource.
 - No fabricated proof: missing testimonials, logos, metrics or screenshots become labelled slots.
 
+## When several agents build one page
+
+A page or a site is built act by act from its score. Each builder gets a folder with its acts, a contract, the taste brief and one page of rules; `assemble.mjs` checks and joins what comes back, and one hand finishes it. See [taste and flow](taste-and-flow.md#several-builders-one-hand).
+
 ## Components and the atlas
 
 [component-atlas.md](../../skills/form-and-force/references/component-atlas.md) · [atlas reference](../reference/component-atlas.md)

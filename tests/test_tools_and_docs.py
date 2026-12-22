@@ -375,10 +375,10 @@ class Counts(Temp):
         data = json.loads(read(root, f"{skill}/scripts/catalog.json"))
         data["entries"] += [{"id": f"new-{kind}", "kind": kind} for kind in ("moment", "surface", "composition", "treatment", "experience")]
         write(root, f"{skill}/scripts/catalog.json", json.dumps(data))
-        for name in ("moves", "measures"):
-            data = json.loads(read(root, f"{skill}/scripts/{name}.json"))
+        for name, file in (("moves", "moves"), ("measures", "measures"), ("arcs", "arcs"), ("handoffs", "techniques")):
+            data = json.loads(read(root, f"{skill}/scripts/{file}.json"))
             data[name].append({"id": "new"})
-            write(root, f"{skill}/scripts/{name}.json", json.dumps(data))
+            write(root, f"{skill}/scripts/{file}.json", json.dumps(data))
         stale = self.sync(root, "--check")
         self.assertEqual(stale.returncode, 1)
         for name in ("references", "templates", "tools", "moments", "surfaces", "compositions", "treatments", "experiences", "parts"):

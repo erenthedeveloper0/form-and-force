@@ -85,17 +85,18 @@ The jury judges the rendered work, never its memory of the code.
 
 | Dimension | Points | Ship needs |
 |---|---|---|
-| Art direction and visual coherence | 16 | 12 |
-| Composition and layout | 14 | 10 |
-| Motion and transitions | 16 | 12 |
-| Imagery and media | 12 | |
-| Components and interaction | 12 | 9 |
-| Specificity and coherence | 10 | 8 |
-| Typography and hierarchy | 7 | |
-| Originality | 5 | |
-| Finish and responsiveness | 8 | |
+| Concept | 14 | 10 |
+| Art direction and visual impact | 12 | 9 |
+| Composition and layout quality | 12 | 9 |
+| Motion and transitions | 14 | 10 |
+| Imagery and media direction | 11 | |
+| Component and interaction craftsmanship | 11 | 8 |
+| Subject specificity and site coherence | 8 | 6 |
+| Typography and hierarchy | 6 | |
+| Originality and distinctiveness | 4 | |
+| Responsive, accessible and technical finish | 8 | |
 
-   The weights follow what makes a finished site excellent rather than merely unusual: art direction, composition and motion carry the most, and originality is a small dimension because the twin test, the uniqueness gate and the disqualifiers already reject generic work. A page can be original and still fail; it cannot be generic and pass. Fourteen **disqualifiers** are answered too: broken functionality, a major responsive failure, unusable navigation, a serious accessibility defect, fabricated claims, fake proof, interactions that do nothing, broken animation states, severe layout defects, major visual inconsistency, unfinished sections, missing essential content, a build that does not match its direction, and generic template output. Any one open prevents shipping.
+   The idea and its movement carry the most. Originality is a small dimension, because the twin test, the uniqueness gate and the disqualifiers already reject generic work. A page can be original and still fail; it cannot be generic and pass. Sixteen **disqualifiers** are answered too: broken functionality, a major responsive failure, unusable navigation, a serious accessibility defect, fabricated claims, fake proof, interactions that do nothing, broken animation states, severe layout defects, major visual inconsistency, unfinished sections, missing essential content, a build that does not match its direction, imagery that does not belong to the brand, generic template output, and an idea a competitor could use. Any one open prevents shipping.
 6. **Findings,** each with five parts: where, what is seen, why it weakens this work, the change, and its level (concept, system or execution). "Make it more premium" is not a finding.
 7. **Verdict, computed** by `jury_score.mjs` from the record:
 
@@ -105,6 +106,8 @@ The jury judges the rendered work, never its memory of the code.
 | **Refine** | Direction and system hold; the total is short, or execution findings remain | Fix, regather, judge again |
 | **Rework** | The device is right; the system built from it does not carry it (art direction, composition or motion under its minimum, a twin test that fails after the first screen), or the build does not match the frame | Back to the chosen frame |
 | **Redirect** | No idea of its own: finish-only differences from the twin, weak originality, specificity under its minimum, template output | Back to the hand |
+
+Two readings stand beside the ten and add nothing to the hundred. Both come from the [taste review](taste-and-flow.md#rounds-that-only-go-up): **taste**, three lenses out of 25 each, and **production**, five of their marks read together (material, response, hand-offs, signature, finish). A page whose taste review has not passed cannot ship, whatever its total.
 
 ```bash
 node scripts/jury_score.mjs template --scope L > .ff/jury.json   # a blank record
