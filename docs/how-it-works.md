@@ -6,7 +6,7 @@ Form & Force is a method with tools attached. This page follows one job from req
 
 ```text
 read → register → twin → questions → twelve seeds → three treatments → cold critic
-     → check → taste brief → sketches on a board → commit
+     → check → taste brief → words → sketches on a board → commit
      → derive the language → score → signature alone → storyboard → builders → one hand
      → floor (hard gates) → uniqueness → taste review → jury (scored, cold) → ship | refine | rework | redirect
 ```
@@ -14,7 +14,7 @@ read → register → twin → questions → twelve seeds → three treatments �
 1. **Read** the repository and the subject: the stack and its conventions, the design-defining files, and fifteen or more concrete facts about what the project is for.
 2. **Set the register** (Quiet, Composed, Expressive or Radical), and write down **the twin**: the page any competent agent would make from this brief.
 3. **Find the idea.** A script asks eight questions that change from run to run, such as "What does this business have many of?" The agent answers with twelve or more one-sentence seeds, tests each one (would it work with a rival's name on it? would any agent reach it?) and kills the obvious ones. The three strongest become treatments: beat by beat, with a signature moment, a phone version, a still version and a keyboard path. A fresh reader marks them cold, and a script checks everything before anything is drawn.
-4. **Write the taste brief**: what this site will always do, what it will never do, where it spends and where it holds back. A brief that a rival could sign is refused, and nothing is drawn before it holds.
+4. **Write the taste brief**: what this site will always do, what it will never do, where it spends and where it holds back. A brief that a rival could sign is refused, and nothing is drawn before it holds. Then **write the words**, each from a fact, before any markup. A figure or a claim that nobody has supported is refused, and the finished page is compared with the draft.
 5. **Sketch** each treatment from nothing as a rough standalone page, put them on one **board**, and **choose by looking**. A sketch that stands like one of the kit's own layouts, or like an earlier project, is refused.
 6. **Derive** composition, typography, colour, imagery and motion from the chosen frame.
 7. **Compose the page as a score**, for a page or a site: its shape, its one signature, the hand-off between every two sections. Three are written and a fresh reader chooses. The signature is proven alone, on film, and every act is drawn as a storyboard before any of it is built.

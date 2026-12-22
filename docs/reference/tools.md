@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships <span data-count="tools">30</span> command-line tools, <span data-count="shared-modules">12</span> shared modules and <span data-count="data-tables">12</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">32</span> command-line tools, <span data-count="shared-modules">13</span> shared modules and <span data-count="data-tables">12</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -21,12 +21,14 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 |---|---|---|
 | [`activate`](#activate) | No | Before the first file (a hook) |
 | [`start`](#start) | No | Size, direct, derive: one command |
+| [`next`](#next) | No | Every stage: which one comes next |
 | [`route`](#route) | No | Size |
 | [`inspect_repo`](#inspect_repo) | No | Read |
 | [`slop_scan`](#slop_scan) | No | Read, floor |
 | [`deal`](#deal) | No | Direct |
 | [`palette`](#palette) | No | Direct (start deals one per frame) |
 | [`taste`](#taste) | No (reads the audit's report) | Direct, before the first sketch; floor |
+| [`copy`](#copy) | No | Direct, before the first sketch; build, floor |
 | [`direction_check`](#direction_check) | No | Direct |
 | [`force`](#force) | Only `check` | Direct, build, after the build |
 | [`kit`](#kit) | Only `check` | Build, floor |
@@ -75,6 +77,18 @@ node scripts/start.mjs sites                             # the site types and wh
 
 It writes `.ff/plan.json`, `.ff/direction.json` (the cards and the site's twin filled in; the subject, position and device are yours), for L and XL one sketch per frame in `.ff/sketches/`, each seeded with its layout and wired to its fonts, tokens and a copy of the kit, and `.ff/gate.json`, which arms the finish gate unless `--no-gate`. Each sketch's declared structure is the layout's measured signature, so `uniqueness` holds the build to it. Nothing in it is a reason to ask the user a question: every default is written in the plan. A second `start` in the same project is refused without `--force` (exit 1). Exit 0, or 2 on bad input.
 
+## next
+
+Prints the one next step of the build in this folder, or in the build a folder inside it belongs to.
+
+```bash
+node scripts/next.mjs            # the first stage that is not done
+node scripts/next.mjs --all      # all of them, in order: fifteen for a site, fewer for a section
+node scripts/next.mjs --json     # { stage, of, id, does, read, run, force, open, done }
+```
+
+Before there is a plan it reads the answer files itself, and never calls `start.mjs check-proposal`, which counts its tries. After that every stage is proved by checks of [`gate`](#gate), asked in the order of the work. It writes nothing. Exit 1 means that no build is open here.
+
 ## palette
 
 A palette as tokens, not adjectives: a strategy (how much of the page is colour and where it sits) and a hue, computed in OKLCH and corrected until every text pair passes WCAG contrast. Hue is drawn away from the two defaults agents reach for (cream with terracotta, near-black with violet) and from recent projects; each frame of a hand gets a different strategy.
@@ -87,14 +101,14 @@ node scripts/palette.mjs check <ground hex> <ink hex>   # exit 0 at 4.5:1 or mor
 
 ## force
 
-F.O.R.C.E. retrieves, for a brief or a dealt frame, at most three references from the catalogue (`catalog.json`: the kit's parts, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> complete experiences) that fit it and complement each other, and prints a packet of what to take from each. How it ranks is in [kit.md §9](../../skills/form-and-force/references/kit.md#9-force-retrieving-references).
+F.O.R.C.E. retrieves, for a brief or a frame, found or dealt, at most three references from the catalogue (`catalog.json`: the kit's parts, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> complete experiences) that fit it and complement each other, and prints a packet of what to take from each. How it ranks is in [kit.md §9](../../skills/form-and-force/references/kit.md#9-force-retrieving-references).
 
 ```bash
 node scripts/force.mjs fingerprint "<brief>" [--json]
 node scripts/force.mjs query "<brief>" [--site <type>] [--register <r>] [--scope S|M|L|XL]
      [--frame <A|B|C>] [--structure <id>] [--narrative <id>] [--medium <id>]
      [--avoid id,id] [--candidates 5] [--select 3] [--json] [--explain] [--no-cache] [--no-history]
-node scripts/force.mjs packet [--frame <A|B|C>] [--json]   # the packet start stored for a frame
+node scripts/force.mjs packet [--frame <A|B|C>] [--stage sketch|motion|build] [--json]   # the packet start stored for a frame, or what one stage needs of it
 node scripts/force.mjs show <id> [--source] | list [--kind <k>] [--category <c>]
 node scripts/force.mjs validate [--json]
 node scripts/force.mjs check [<id…>] [--kind composition|experience] [--json]
@@ -269,7 +283,30 @@ node scripts/taste.mjs show                            # the brief on one page
 | A move whose kind of fact the site does not have | It would be decoration |
 | More than half of its decisions the same as one of the last six projects | A house style in the making. A reason with a fact answers it |
 
-`measure` reads the facts `audit_page` recorded (`viewports[].taste`) against <span data-count="measures">25</span> measures in `measures.json`. Each value there says what it rests on: a source, or a default of this skill. What fires is a question. Fix it, or answer it under `justified` with a reason and a fact. Exit 0 when it holds, 1 when it does not, 2 when there is nothing to read.
+`measure` reads the facts `audit_page` recorded (`viewports[].taste`) against <span data-count="measures">28</span> measures in `measures.json`. Each value there says what it rests on: a source, or a default of this skill. What fires is a question. Fix it, or answer it under `justified` with a reason and a fact. Exit 0 when it holds, 1 when it does not, 2 when there is nothing to read.
+
+## copy
+
+The words of the page, `.ff/copy.json`: written after the taste brief holds and before the first sketch, and held to until the page ships ([writing.md](../../skills/form-and-force/references/writing.md)). It writes no words; it refuses some.
+
+```bash
+node scripts/copy.mjs init [--treatment T1]          # an empty draft with a row for each section of the ledger; keeps what is written
+node scripts/copy.mjs check [--json]                 # the draft
+node scripts/copy.mjs page [<file or folder>] [--json]   # the page's source against the draft
+node scripts/copy.mjs show                           # the draft as text, to read aloud
+```
+
+| Rule | It refuses |
+|---|---|
+| `what-it-is` | An opening from which a stranger cannot tell what this is |
+| `figure`, `claim` | A figure that is in no fact and not in the brief; praise or proof nobody has supported |
+| `fact` | A section that stands on no fact, or says nothing its fact says |
+| `label`, `contrast`, `echo` | A heading that names the section, says what something is not, or is said again by its lead |
+| `voice`, `room`, `register` | A banned word, a sentence too long for the voice, more words than the ledger gives, a worn word where a fact should be |
+| `action` | A button or link that does not say where it goes |
+| `missing`, `late` | On the page: a heading or the action that was lost (fails); a heading that was written while building (said) |
+
+`"justified": {"<rule>": "<reason>"}` answers a rule. `figure`, `claim`, `residue` and `what-it-is` have no such answer; a section marked `"sample": true` may carry sample figures, and has to be labelled on the page. The worn words are English; the other rules work in any language. `page` reads source, so words that only exist in a database or a CMS are not seen.
 
 ## direction_check
 
@@ -596,6 +633,7 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `design_facts.mjs` | `audit_page`, `sketch_board`, `uniqueness`, `direction_check` | Measures the rendered page and phrases what it finds as questions. Calibrated on 19 reference sites and 11 templates ([instrument calibration](../../research/INSTRUMENT_CALIBRATION.md)). Also builds the structural signature, compares two signatures, and holds the category's stock pages; those were calibrated on fixture pages only ([design intelligence](../../research/DESIGN_INTELLIGENCE.md)) |
 | `evidence.mjs` | The rendered tools, `kit`, `force check`, `gate` | Records what ran, when, on what and what it found in `.ff/evidence.json`, only inside a build; holds tool names, times, paths and counts, never page text or screenshots |
 | `input.mjs` | Every tool with options; `start`, `concept_check`, `direction_check`, `gate` and `force` for their files | Refuses an unknown option, an option without its value, and an answer file of the wrong shape, in one sentence that names the place |
+| `lexicon.mjs` | `copy`, `slop_scan` | The worn words, vague labels, claims and counts, and how the words of a page are read out of its source |
 | `limits.mjs` | `start`, `concept_check`, `audit_page`, `assets`, `jury_score`, `gate` | The six budgets one job can change, and what this job changed ([limits](../development/limits.md#adjustable-for-one-job)) |
 | `taste_facts.mjs` | `audit_page`, `taste` | The probe that measures taste inside the page, and the reading of its facts against `measures.json` |
 | `jurors.mjs` | `review`, `flow`, `storyboard` | The three lenses and what each marks, the pairs that check a juror's eye, the seals, the pack one juror gets, and the rules that decide a round and open the next |
@@ -609,7 +647,7 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `techniques.json` | `flow` | Nine verbs, 37 techniques by verb with what earns each, 20 hand-offs by what crosses, the budgets of each register and the longest an act may run |
 | `measures.json` | `taste`, `audit_page` | What is measured of taste, the values, what each rests on, its usual fault and the repair |
 | `routes.json` | `route` | The reading routes: what every job of a scope reads, and what each mode and need adds or skips |
-| `catalog.json` | `force`, `kit`, `start` | Every reference F.O.R.C.E. can hand over: <span data-count="moments">38</span> moments, <span data-count="surfaces">12</span> surfaces, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments, <span data-count="experiences">3</span> experiences, each with its job, principle, adaptation, limits, source and the pages that run it |
+| `catalog.json` | `force`, `kit`, `start` | Every reference F.O.R.C.E. can hand over: <span data-count="moments">38</span> moments, <span data-count="surfaces">13</span> surfaces, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments, <span data-count="experiences">3</span> experiences, each with its job, principle, adaptation, limits, source and the pages that run it |
 | `force.json` | `force` | The retrieval's taxonomy, aliases, constraints, profiles and weights, role rules and limits |
 | `sites.json` | `start`, `force` | Site-type playbooks: how a brief is recognised, the register a casual request means, the expected sections, the layouts and parts it opens with, and its twin |
 | `type.json` | `start` | Typefaces with their sources, licences and pairings; the common defaults are marked so they are dealt only when nothing else fits |

@@ -2,6 +2,28 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.2] - 2026-12-22
+
+The way through a build. 0.5.1 had the stages and no guide between them: the gate listed everything that was open from the first minute, the words were written while the markup was, and the reference engine did not run for an idea that was found, which is every page and site by default. Now one command says what comes next, the words come before the first sketch and hold the page, and each stage gets the references that belong to it. Nothing here has been measured against people, and no new page has been built and judged with it yet.
+
+### Added
+- **The one next step** (`next.mjs`). It reads the job's files and evidence and prints the first stage that is not done: what it decides, what to read, what to run, which references to study and what is open. It keeps no state, so a stage undone by a later change comes back, and a session that starts again knows where it is. `--all` lists the stages: fifteen for a page or a site, only those that apply for a section.
+- **The words before the markup** ([writing.md](skills/form-and-force/references/writing.md), `copy.mjs`). `.ff/copy.json` says what this is in one plain sentence, the one action, the limit the page admits, and for each section what is seen, a heading, a lead and the facts it stands on. `check` refuses an opening that does not say what this is, a heading that names a drawer, a section a rival could print, a sentence longer than the voice allows, and any figure or claim that is in no fact. There is no reason that lifts the last one.
+- **The page against its words** (`copy.mjs page`): headings that were lost or written while building, counts and prizes that came from nowhere, links that do not say where they go. The gate runs both checks, and each act of the score, and so each builder, starts with the words of its section. A plan made before 0.5.2 has no draft and is not asked for one.
+- **References by stage** (`force.mjs packet --stage sketch|motion|build`). A sketch gets principles and no file names, the signature gets the motion reference beside the moment it serves, the build gets sources, needs and limits.
+- **Three measures of one system** in `taste.mjs measure`: builds of button, corner radii, and text that stands 3 to 12 px beside an edge the rest shares. None fires on the 33 layouts, experiences, examples and other test pages they were tried on; all three fire on the new page that has the faults.
+- **`hung-prints`**, a kit surface: pictures hang as sheets of paper held at two corners. Scrolling past stirs the air, each sheet bends, catches the light and settles, and the one under the hand or the focus lifts its edge. The links, captions and alt texts are the page's own, it draws nothing once it has settled, and reduced motion gets one still, lit frame.
+
+### Changed
+- **An idea that was found gets references too.** 0.5.1 left them to be asked for, one beat at a time, and nothing asked. They come after the ideas hold, never before, and no two frames study the same one. The gate asks for a verdict on them, as it did for dealt frames.
+- **`page-transition` can carry a picture.** From an index into a case, the pressed picture grows into the next page's lead picture (`data-ff-carry`, `data-ff-carried`), in browsers with view transitions between pages. The panel stays for the rest.
+- `SKILL.md` hands the order of the work to `next.mjs` and is shorter where the tool now speaks.
+- The lists of worn words moved to one module (`lexicon.mjs`) that `slop_scan` and `copy` share.
+
+### Fixed
+- `force.mjs query --frame <X>` ended in a stack trace for every frame that came from a found idea, and `packet` told the reader that the plan was made by an older version.
+- A coded surface that asked for its next frame while it drew the current one was given two, then four, until the page stopped answering. No part of the kit did so; one written for a project could.
+
 ## [0.5.1] - 2026-12-22
 
 The concept engine. 0.5.0 made choices concrete by dealing them from fixed tables, and its sites were polished and alike: one brief over 40 seeds gave 4 type pairs, 3 palettes and the same signature part in 120 of 120 frames, on layouts pasted from the kit. Now the model invents an idea from the brand's own facts, scripts refuse the ones that would fit anybody, and the kit carries out the one that is chosen.

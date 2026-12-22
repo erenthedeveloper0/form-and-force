@@ -22,6 +22,12 @@ Before the first sketch, the agent writes `.ff/taste.json`, a page of commitment
 
 A limit in the brief is a question and not a law. "This section plans 110 words where a loud one usually holds 35" is answered by a line that says what needs them.
 
+## The words
+
+Before the first sketch, the agent writes what the page says (`.ff/copy.json`): what this is in one plain sentence, the one action, one thing the page admits, and for each section of the ledger what the visitor sees, a heading that makes its point, and the facts it stands on. `copy.mjs check` refuses an opening that leaves a stranger guessing, a heading that only names its section, and any figure or claim without a source. The sketches are drawn with these words, each act of the score starts with its own, and `copy.mjs page` compares the finished page with them.
+
+If you have your own copy, give it to the agent: it goes into the draft as it is, and the checks say what they would question. You decide.
+
 ## Three scores, chosen cold
 
 [flow.md](../../skills/form-and-force/references/flow.md) · [`flow`](../reference/tools.md#flow)
@@ -71,7 +77,7 @@ The gap between what the builder expected and what the jurors gave is kept. It i
 
 ## What is measured
 
-`taste.mjs measure` reads <span data-count="measures">25</span> things off the rendered page: how much larger the leading element is, whether what belongs together stands together, how often the accent is spent, the length of a line, the words on a screen, and small details such as quotes and dashes. Each value says whether it has a source or is a default of this skill. What fires is a question. Fix it, or answer it with a reason from the subject.
+`taste.mjs measure` reads <span data-count="measures">28</span> things off the rendered page: how much larger the leading element is, whether what belongs together stands together, how often the accent is spent, the length of a line, the words on a screen, and small details such as quotes and dashes. Each value says whether it has a source or is a default of this skill. What fires is a question. Fix it, or answer it with a reason from the subject.
 
 ## What this cannot do
 
