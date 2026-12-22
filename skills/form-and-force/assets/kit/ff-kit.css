@@ -103,6 +103,11 @@ html[data-motion="reduce"] [data-ff="curtain-loader"] { display: none !important
 .ff-lens-handle { position: absolute; z-index: 1; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; }
 .ff-lens-handle:focus-visible { outline: 3px solid var(--ff-accent, Highlight); outline-offset: 4px; }
 /* disperse: side by side until it runs; then the page's own picture stands at each end and the pieces fly between. */
+/* hung-prints: the pictures keep their boxes, and the sheets are drawn over them. */
+[data-ff="hung-prints"] { position: relative; }
+[data-ff="hung-prints"] img { display: block; }
+[data-ff="hung-prints"].is-live img { opacity: 0; }
+[data-ff="hung-prints"] .ff-canvas { z-index: 1; pointer-events: none; }
 [data-ff="disperse"] { position: relative; overflow: hidden; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; }
 [data-ff="disperse"] > img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 [data-ff="disperse"].is-live > :is(img, [data-ff-word]) { grid-area: 1 / 1; }
@@ -153,6 +158,11 @@ html.ff-menu-open .ff-menu [data-ff-menu-toggle] { color: var(--ff-menu-ink, var
 .ff-cursor[data-state="word"] .ff-cursor-label { opacity: 1; }
 .ff-cursor-none, .ff-cursor-none * { cursor: none; }
 .ff-cursor-none :is(input, textarea, select, [contenteditable="true"]) { cursor: auto; }
+
+/* A picture that travels from one page to the next (page-transition, data-ff-carry). */
+[data-ff-carried] { view-transition-name: ff-carried; }
+::view-transition-group(ff-carried) { animation-duration: var(--dur-scene, 0.9s); animation-timing-function: var(--ease-move, cubic-bezier(0.65, 0, 0.35, 1)); }
+::view-transition-old(ff-carried), ::view-transition-new(ff-carried) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
 
 /* page-transition: the panel that covers the page between two pages. html.ff-arrive is set by the
    one line in the head, before the first paint; it lifts by itself if the script never comes. */

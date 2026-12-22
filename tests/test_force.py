@@ -278,7 +278,7 @@ class Validate(Temp):
         self.assertEqual(out.returncode, 0, out.stdout)
         v = json.loads(out.stdout)
         self.assertTrue(v["ok"], v["errors"])
-        self.assertEqual(v["counts"], {"moment": 38, "surface": 12, "composition": 15, "treatment": 2, "experience": 3})
+        self.assertEqual(v["counts"], {"moment": 38, "surface": 13, "composition": 15, "treatment": 2, "experience": 3})
         self.assertFalse(v["warnings"], v["warnings"])
 
     def test_a_script_reached_through_a_symlink_still_runs(self):

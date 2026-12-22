@@ -1855,7 +1855,7 @@
    "family": "arrival",
    "job": "Leaving the page, a panel in the page's colour wipes over it; the next page opens covered and the panel wipes off. Same-origin links only; never waits more than 1.2 s.",
    "principle": "Moving between pages is covered by one continuous veil, so a multi-page site feels like one place.",
-   "adapt": "Colour the veil from the ground or accent token; keep it short and never delay a navigation the visitor can't see.",
+   "adapt": "Colour the veil from the ground or accent token; keep it short and never delay a navigation the visitor can't see. From an index into a case, let the picture that was pressed travel instead of the panel (data-ff-carry on it, data-ff-carried on the next page's lead picture).",
    "dontCopy": "Do not add it to a one-page site or with a curtain loader.",
    "fits": [
     "portfolio",
@@ -4196,6 +4196,104 @@
    ],
    "avoidWith": [],
    "source": "assets/kit/surfaces/material-seam.js",
+   "checkedIn": [
+    "assets/kit/gallery-surfaces.html"
+   ]
+  },
+  {
+   "id": "hung-prints",
+   "name": "Prints hung on the wall, in moving air",
+   "kind": "surface",
+   "categories": [
+    "visual",
+    "shader",
+    "interaction"
+   ],
+   "family": "image",
+   "job": "A row or a wall of work hangs as sheets of paper held at two corners; scrolling past stirs the air, so each sheet lifts, bends, catches the light and settles, and the one under the hand lifts its edge.",
+   "principle": "The material answers for the work: a picture that behaves like the paper it was printed on is an object somebody made, and the movement comes from the reader's own passing.",
+   "adapt": "Use it where the work really is on paper, cloth or film (prints, posters, plates, drawings, photographs). Give the prints their own sizes and real gaps, set the wall in the page's ground, and match `paper` to the stock. Turn `air` down until it is noticed the second time.",
+   "dontCopy": "Do not hang screenshots of software, and do not hang everything: one wall on a page, where the work is met for the first time.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "editorial",
+    "brand",
+    "commerce",
+    "place",
+    "experimental"
+   ],
+   "sections": [
+    "gallery",
+    "work-index",
+    "archive",
+    "opening"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "image-first",
+    "sparse",
+    "horizontal"
+   ],
+   "structures": [
+    "strip",
+    "index",
+    "specimen"
+   ],
+   "direction": [
+    "warm",
+    "organic",
+    "editorial"
+   ],
+   "media": [
+    "photo",
+    "drawing",
+    "object"
+   ],
+   "motion": [
+    "physics",
+    "ambient",
+    "feedback"
+   ],
+   "narratives": [
+    "catalogue",
+    "atlas"
+   ],
+   "triggers": [
+    "scroll",
+    "pointer",
+    "hover",
+    "keyboard"
+   ],
+   "tech": [
+    "webgl"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "mid",
+   "mobile": "adapted",
+   "webgl": 1,
+   "gsap": [],
+   "needs": "Two to eight pictures of real work, from your own origin or one that allows CORS, with 40 px of room around them.",
+   "reduced": "One still frame: the sheets stand a little off the wall, lit, and nothing moves.",
+   "narrow": "Scrolling moves the air; there is no pointer to follow. Two or three prints to a screen.",
+   "markup": "<div data-ff=\"hung-prints\"><ul><li><a href=\"…\"><img src=\"img/a.webp\" alt=\"…\"><span>Title, year</span></a></li>…</ul></div>",
+   "avoid": [
+    "More than eight sheets in one host",
+    "Pictures with a transparent ground",
+    "Work that never was on paper"
+   ],
+   "avoidWith": [
+    "image-displace",
+    "hover-preview",
+    "image-trail"
+   ],
+   "source": "assets/kit/surfaces/hung-prints.js",
    "checkedIn": [
     "assets/kit/gallery-surfaces.html"
    ]
