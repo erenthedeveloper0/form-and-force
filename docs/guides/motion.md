@@ -73,6 +73,8 @@ Before anything moves on an event, every trigger is listed in the motion score's
 
 ## Scroll, transitions and the signature moment
 
+How the page moves from one section to the next, and how its one signature is chosen from three and proven alone, is composed before it is built: [taste and flow](taste-and-flow.md#three-scores-chosen-cold).
+
 Scroll is directed, not decorated: scrubbed scenes explain a mechanism, pins are short, and every state is reachable and readable without script (kit part: `pinned-steps`). View transitions keep their bearings (kit parts: `page-transition` between pages, `shared-detail` from a picture to its detail). With client-side routing, every piece of motion has a lifecycle: torn down when its view leaves, set up again when it returns, focus moved and the title changed on arrival, and a second navigation during a transition wins cleanly. Most broken motion on otherwise finished sites is a missing half of that cycle ([motion-craft.md §16](../../skills/form-and-force/references/motion-craft.md#16-route-transitions-and-re-initialisation)). Each project has at most one or two signature moments, and the register decides whether it has any. The implementation recipes (CSS transitions, the Web Animations API, View Transitions and FLIP, ScrollTrigger, springs and gestures) and the lifecycles of GSAP, Motion and Lenis, with cleanup, are in [motion-craft.md](../../skills/form-and-force/references/motion-craft.md).
 
 ## Reduced motion is a designed version

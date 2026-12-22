@@ -6,13 +6,14 @@ It is an [Agent Skill](https://agentskills.io/specification): a folder of instru
 
 ## The problem
 
-Ask a capable agent for a website and you get competent, predictable work: a centred hero, three feature cards, a violet gradient, a tasteful serif, a fade-up on every section. Ask it to be original and you get the most typical original thing. The research behind this project ([creative method](../research/CREATIVE_METHOD.md)) traces this to three causes, and a fourth shows across projects ([design intelligence](../research/DESIGN_INTELLIGENCE.md)):
+Ask a capable agent for a website and you get competent, predictable work: a centred hero, three feature cards, a violet gradient, a tasteful serif, a fade-up on every section. Ask it to be original and you get the most typical original thing. The research behind this project ([creative method](../research/CREATIVE_METHOD.md)) traces this to three causes. A fourth showed in the pages of 0.5 ([flow](../research/FLOW_RESEARCH.md)), and a fifth shows across projects ([design intelligence](../research/DESIGN_INTELLIGENCE.md)):
 
 | Cause | What happens |
 |---|---|
 | **The mode** | Asked to choose, a model chooses the most typical option, including the most typical "unusual" one |
 | **Words** | Directions described in prose sound different and render as the same page |
 | **Self-defence** | Whoever wrote the rationale finds the result convincing |
+| **Nothing left out** | Every section is made as well as it can be, and none is held back, so the page has no shape and no moment |
 | **Repetition** | One agent, project after project, converges on the same few page structures, whatever their surface |
 
 Instructions alone do not fix these. "Be bold" and lists of things to avoid move the output to the nearest thing not on the list.
@@ -26,6 +27,7 @@ Each cause gets a mechanism, not an instruction.
 | The mode | The idea comes before the layout. The agent answers questions that **change from run to run**, writes twelve ideas, and kills every one that a rival could use or another agent would reach; a script refuses worn-out moves and repeats |
 | Words | A direction is **drawn** before it is chosen: three sketches written from nothing, rendered side by side, chosen by looking |
 | Self-defence | The built page is **judged cold**, from screenshots, against the page any competent agent would have made; a script checks the jury's marks against the evidence and computes the verdict |
+| Nothing left out | Before the first sketch the agent writes a **taste brief**: what this site always does, what it never does, where it spends. The page is composed as a **score** with one signature, and judged in rounds that can only go up, by fresh jurors whose eye was checked |
 | Repetition | Every page's structure is **measured** (its opening, where the picture sits, the order of its sections) and compared with the category's stock pages and with earlier projects |
 
 Around those mechanisms sits a full method: reading the repository and the subject, setting how ambitious the project should be, deriving composition, type, colour and motion from the chosen sketch, building in the project's own stack, and clearing ten hard gates for accessibility, function, responsiveness, performance and honesty. [How it works](how-it-works.md) walks through it.
@@ -44,7 +46,7 @@ Around those mechanisms sits a full method: reading the repository and the subje
 
 - **Not a component library or a template.** It produces no house style. The [component atlas](reference/component-atlas.md) describes jobs, states and tests, never designs.
 - **Not a website generator.** It works inside a coding agent, on your repository, in your stack.
-- **Not a guarantee of taste or awards.** It makes divergence, looking and rejection unavoidable. It cannot promise a good idea.
+- **Not a guarantee of taste or awards.** It makes divergence, looking, leaving out and rejection hard to skip. It cannot promise a good idea.
 - **Not for native apps.** iOS and Android guidance is out of scope.
 
 ## Who it is for

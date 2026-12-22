@@ -7,8 +7,9 @@ Asked to "audit this" or "critique this", Form & Force reviews what exists and r
 1. **Reads** the repository, if there is one: `inspect_repo.mjs` for the stack and git state, `slop_scan.mjs` for failures and default patterns, with its coverage stated.
 2. **Gathers rendered evidence** with `audit_page.mjs` on the routes that matter, at narrow and wide widths, and filmstrips of the entrance and the main interactions with `motion_strip.mjs`.
 3. **Runs the floor** on what exists: each of the ten gates passes or fails, with evidence.
-4. **Sits the jury**: cold read, twin test, the uniqueness gate, the interaction check, ten dimensions marked out of 100 with evidence, the disqualifiers, findings with a location and a change, and a verdict computed by `jury_score.mjs` from the record.
-5. **Reports** the findings in order of level (concept, system, execution) and severity. It does not change code unless you ask.
+4. **Reads its taste**, where that helps: `taste.mjs measure` on the audit's facts, each a question and not a verdict.
+5. **Sits the jury**: cold read, twin test, the uniqueness gate, the interaction check, ten dimensions marked out of 100 with evidence, the disqualifiers, findings with a location and a change, and a verdict computed by `jury_score.mjs` from the record.
+6. **Reports** the findings in order of level (concept, system, execution) and severity. It does not change code unless you ask.
 
 ## Asking for a review
 

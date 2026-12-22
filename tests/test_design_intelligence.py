@@ -63,6 +63,11 @@ class Routing(Temp):
         big, _ = refs("--scope", "L", "--mode", "saas-marketing")
         for ref in ("references/direction.md", "references/jury.md", "references/floor.md", "assets/jury-brief.md"):
             self.assertIn(ref, big)
+        # Taste is read before the first sketch, while the language is derived and before the jury; flow before and during the build.
+        _, route = refs("--scope", "L", "--mode", "saas-marketing")
+        read = {name: [s["id"] for s in route["stages"] if any(r["ref"] == f"references/{name}.md" for r in s["read"])] for name in ("taste", "flow")}
+        self.assertEqual(read, {"taste": ["direct", "derive", "jury"], "flow": ["direct", "build"]})
+        self.assertNotIn("references/flow.md", refs("--scope", "M", "--mode", "saas-marketing")[0], "a section is not composed as a page")
         fix, _ = refs("--scope", "S", "--mode", "saas-app", "--needs", "motion")
         self.assertNotIn("references/direction.md", fix, "a fix is not directed")
         self.assertIn("references/motion-craft.md", fix)

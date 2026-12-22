@@ -65,6 +65,20 @@ From reading every file of the skill, running its tools on fixtures, and running
 | Its tests | CI checks front matter, text encoding and `node --check`. `tests/` holds three files of the same kind | Behavioural tests of every tool on fixtures | More, in both directions: every check has a case that passes and the smallest change that fails | Taste: a **weakness** at this commit. Here: in-repository evidence only |
 | Claims | CHANGELOG 2.5.1 (2026-11-07): "a 44-site test of 2.5.0" | — | — | **Unverified**: no data for it was found in the repository |
 
+**Read again on 2026-12-21**, at commit `bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb` (2026-12-17, version 2.6.0; MIT, © 2026 Leonxlnx), this time for how it makes and checks taste. Cloned outside this repository. Read: `SKILL.md` (5,875 bytes, a map rather than a manual), the references and sub-skills it opens, its library, the CHANGELOG, eight scripts that judge taste, and its field notes. Read, not run. Nothing was copied.
+
+| Mechanism, at `bada7b70` | What it does | Here, after this reading |
+|---|---|---|
+| `look.mjs` | Takes the pictures and says "No taste score." It exits 1 for something broken or a step that failed, 2 when incomplete, 0 otherwise | **Agreed.** What is measured is a trigger, never a mark for taste (`taste.mjs measure`) |
+| 30 pairs of crude and finished work in `assets/craft/pairs/` | The craft checks are tested on them: they fire on one side and not on the other | **Adapted and taken further.** Eighteen pairs written for this project test the measures **and the jurors**: a juror's marks count only after five right answers of six, one of them "no difference" |
+| `craft-checks.mjs`, `finish-checks.mjs`, `rule-checks.mjs` | Craft findings are warnings. The finish and rule checks fail a page on the owner's house rules | Warnings with a repair: **adapted**. House rules as failures: **unsuitable** here |
+| "Critique the biggest issue first", "Compare the weakest view to a peer and fix it" | Instructions to the builder about its own page | **Adapted.** Each fresh juror names one biggest finding, and the peer is the best round so far, shown blind |
+| "Study three peers… Borrow a relationship, then close them" | Studying with a limit | **Adapted.** 24 relationships in words, each earned by a kind of fact, none with a site's name |
+| `idea-check.mjs`, and the voice card in `copy-lint.mjs` | An idea written down; a voice with pairs, a person, words never used, and budgets | **Adapted** into one brief that is held to its facts before a sketch exists |
+| `page-rhythm.mjs` | Deals the order of sections | Dealing an order: **unsuitable**. Pacing is held by the ledger, and shapes of pages are chosen from three competing scores |
+| `motion-lint.mjs` | Reads curves and durations in the source | Measured on the rendered page instead |
+| Field notes in `taste-skill:tests/field/` | `pilot.md`: 34 builds of 11 briefs, in which a strong prompt without the skill gave the preferred first screen for a lamp. No human panel. `subjects.md`: five isolated builds shared one slanted lettering, and all were red over navy | **The most useful pages of the repository.** They show that a skill with taste drifts into a house style, and that a strong prompt is the control to beat. Both are in the [roadmap](../ROADMAP.md) |
+
 **What this comparison cannot say.** Which skill produces better pages. That would need the same briefs built with each, judged blind, which is a paid evaluation and was not run. The table compares mechanisms and code. It is not evidence that Form & Force beats Taste, and nothing in this repository claims it does.
 
 ## The structural signature, calibrated on fixtures
@@ -110,4 +124,4 @@ What this does not solve: a fresh context of the same model is not an independen
 - **The signature** has been calibrated on seven invented fixture pages only.
 - **The narrative cards** were written from the method's own vocabulary and have not been played in a real session.
 - **`direction_check.mjs`'s language checks** (mood words, style-only thumbnails) are lexical and English-only. A device can pass them and still be weak; that is the board's to see.
-- **The comparison with Taste** is of mechanisms and code at one commit, read once. It says nothing about the quality of either skill's output.
+- **The comparison with Taste** is of mechanisms and code at two commits, read on 2026-12-12 and 2026-12-21, and never run. It says nothing about the quality of either skill's output.

@@ -612,9 +612,10 @@ await page.waitForFunction(() => {
   const ks = [...document.querySelectorAll('[data-ff="telegram-type"] [data-ff-key]')];
   if (!ks.every((k) => Number(getComputedStyle(k).opacity) === 1)) return false;
   gsap.globalTimeline.pause(); return true;
-}, null, { timeout: 8000, polling: 'raf' });
+}, null, { timeout: 30000, polling: 'raf' });
 r.gist = await shown();
-await page.evaluate(() => { gsap.globalTimeline.resume(); });   // braces: a returned timeline would be serialised whole
+// GSAP counts a frame of more than half a second as 33 ms, so on a busy machine the rest would take minutes. From here on it keeps real time.
+await page.evaluate(() => { gsap.ticker.lagSmoothing(0); gsap.globalTimeline.resume(); });   // braces: a returned timeline would be serialised whole
 await page.waitForFunction(() => !document.querySelector('[data-ff="telegram-type"] .ff-rest'), null, { timeout: 8000 });
 r.text = await page.evaluate(() => document.querySelector('[data-ff="telegram-type"]').textContent);
 console.log(JSON.stringify(r));

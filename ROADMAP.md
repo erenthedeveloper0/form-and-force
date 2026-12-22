@@ -6,6 +6,8 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 The method is argued, not measured. Closing that gap comes before adding to it.
 
+- **Taste and flow, measured blind.** The first evidence the next release needs: the same briefs built three ways, with 0.5.1 as it is, with 0.5.1 without the taste brief, score and review rounds, and by the same model with only a strong prompt. Pages without names, compared by people. Until then the [one recorded trial](docs/development/taste-and-flow-plan.md#the-trial) is a reading, not proof.
+- **The jurors' eye against people.** Whether fresh jurors who sort the calibration pairs correctly also agree with designers on real pages, and whether 18 of 25 means anything to a person. The gap between a builder's sealed prediction and the marks is recorded from now on; it needs many runs to say something.
 - **The concept stage measured on a model.** Ten recorded runs of one brief found three ideas in 25 of 30 treatments, and the rules added because of it have been run on a model only once, on two similar briefs ([concept research, section e](research/CONCEPT_RESEARCH.md)). The same ten runs, repeated, say whether they work.
 - **A generation benchmark of 0.5**: the comparison in the [execution study](research/EXECUTION_STUDY.md#1-what-was-measured) repeated on the current release, for a portfolio, a creative studio, an architecture studio, a SaaS landing page and an editorial site, with screenshots, judged blind. 0.5's changes are argued from the measured failure of 0.4.0, not yet measured themselves.
 - **Activation re-measured on a model** with the current classifier; the 12 of 12 was measured on an earlier version of the hook.

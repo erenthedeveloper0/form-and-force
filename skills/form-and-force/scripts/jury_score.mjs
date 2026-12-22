@@ -12,6 +12,8 @@
 //     in words (the words are the judgement; the number only encodes it);
 //   - the marks do not contradict the measured evidence or the twin test;
 //   - no vague finding ("make it more premium") is accepted.
+// Beside the ten dimensions it shows what the taste review's three jurors marked (review.mjs), and from the same marks
+// how the page was made: material, response, hand-offs, signature and finish. A page whose taste did not pass cannot SHIP.
 // Then it computes the total, applies the thresholds and the disqualifiers, and
 // derives the verdict: SHIP, REFINE, REWORK or REDIRECT. A juror may be stricter
 // than the computed verdict, never more lenient.
@@ -27,6 +29,7 @@
 // references/jury.md §6. Zero dependencies; Node 18+.
 
 import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { latest, loadEvidence, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
@@ -295,6 +298,8 @@ if (uniqReport) {
 }
 
 // ---- the verdict ----
+const PRODUCTION = ['material', 'response', 'handoffs', 'signature', 'finish'];
+const readPlan = () => { try { const p = JSON.parse(fs.readFileSync(path.join('.ff', 'plan.json'), 'utf8')); return p && typeof p === 'object' ? p : null; } catch { return null; } };
 const below = marks.filter((m) => m.belowMin).map((m) => m.id);
 // Nothing may be weak, in any register: a weak mark on a dimension without a minimum still blocks SHIP.
 const weak = marks.filter((m) => m.band === 'weak' && m.min === null).map((m) => m.id);
@@ -323,11 +328,23 @@ if ((serious('concept') || openAt('concept') || ['finish', 'worse'].includes(twi
   because = [total < PASS_TOTAL && `${total}/100 is below ${PASS_TOTAL}`, ...below.map(belowText), weak.length && `${weak.join(', ')} marked weak`, ...open.filter((o) => o.level === 'execution').map((o) => o.name.toLowerCase()), serious('execution') && 'execution findings remain', floorStatus !== 'PASS' && `the floor is ${floorStatus}`].filter(Boolean).join('; ');
 } else { computed = 'SHIP'; because = `${total}/100, every minimum met, nothing disqualifying open`; }
 
+// Taste and production, from the three jurors of the best round. They add nothing to the hundred; they can hold a SHIP back.
+const plan = readPlan(), review = latest(loadEvidence(), 'taste review');
+let taste = null;
+if (review) {
+  let round = null; try { round = JSON.parse(fs.readFileSync(path.join('.ff', 'review', `round-${review.best}`, 'result.json'), 'utf8')); } catch { /* the marks are in the evidence too */ }
+  const all = Object.assign({}, ...((round && round.jurors) || []).map((x) => Object.fromEntries(Object.entries(x.marks).map(([k, m]) => [k, m.mark])))), made = PRODUCTION.filter((k) => all[k]).map((k) => [k, all[k]]);
+  taste = { verdict: review.bestVerdict === 'PASS' ? 'PASS' : review.verdict, round: review.best, marks: review.bestMarks || review.marks, production: made.length === PRODUCTION.length ? { total: made.reduce((n, [, m]) => n + m, 0), of: PRODUCTION.length * 5, marks: Object.fromEntries(made) } : null };
+}
+const heldBy = plan && plan.taste && (!taste || taste.verdict !== 'PASS') ? (taste ? `the taste review ${taste.verdict === 'STOP' ? 'stopped without a pass' : 'has not passed'} (${Object.entries(taste.marks).map(([k, n]) => `${k} ${n}/25`).join(', ')})` : 'no taste review has judged this page') : null;
+
 const stated = String(j.verdict || '').toUpperCase();
 if (!VERDICTS.includes(stated)) errors.push('verdict must be SHIP, REFINE, REWORK or REDIRECT');
 else if (VERDICTS.indexOf(stated) < VERDICTS.indexOf(computed)) errors.push(`the stated verdict ${stated} is more lenient than the marks allow (${computed}: ${because})`);
 else if (stated !== computed && !filled(j.reason)) errors.push(`the stated verdict ${stated} is stricter than the marks (${computed}); give the reason in one sentence`);
-const verdict = VERDICTS.includes(stated) && VERDICTS.indexOf(stated) >= VERDICTS.indexOf(computed) ? stated : computed;
+const byMarks = VERDICTS.includes(stated) && VERDICTS.indexOf(stated) >= VERDICTS.indexOf(computed) ? stated : computed;
+const verdict = byMarks === 'SHIP' && heldBy ? 'REFINE' : byMarks;
+if (verdict !== byMarks) because = `${because}, but ${heldBy}`;
 
 // ---- rounds ----
 const round = Number(j.round) || 1, limit = limitsFor().rounds ?? (ROUNDS[scope] || 1);
@@ -346,12 +363,13 @@ if (prev) {
 
 const status = errors.length ? 'INVALID' : blocked ? 'BLOCKED' : verdict;
 const out = { status, rubric: RUBRIC_VERSION, verdict: errors.length ? null : verdict, computed, because, total, passTotal: PASS_TOTAL, marks, belowMinimum: below, weak, open, findings: findings.length,
-  floor: floorStatus, uniqueness: uniqStatus, interactions: interStatus, juror: juror.context || null, round, limit, persisting, errors, warnings, notes };
+  floor: floorStatus, uniqueness: uniqStatus, interactions: interStatus, taste, juror: juror.context || null, round, limit, persisting, errors, warnings, notes };
 if (argv.includes('--json')) console.log(JSON.stringify(out, null, 2));
 else {
   console.log(`jury_score: ${file} · ${scope} · round ${round} of ${limit} · judged by ${juror.context || '?'}`);
   for (const m of marks) console.log(`  ${String(m.points).padStart(4)}/${String(m.weight).padEnd(2)} ${m.band.padEnd(13)} ${m.id}${m.belowMin ? `   below the minimum of ${m.min}` : ''}`);
   console.log(`  ${String(total).padStart(4)}/100 (pass at ${PASS_TOTAL}) · floor ${floorStatus} · uniqueness ${uniqStatus} · interactions ${interStatus} · ${open.length} disqualifier(s) open · ${findings.length} finding(s)`);
+  if (taste) console.log(`  Taste ${Object.values(taste.marks).reduce((a, b) => a + b, 0)}/75 (${Object.entries(taste.marks).map(([k, n]) => `${k} ${n}`).join(' · ')}), ${taste.verdict === 'PASS' ? 'passed' : taste.verdict === 'STOP' ? 'stopped without a pass' : 'not passed'} in round ${taste.round}${taste.production ? ` · production ${taste.production.total}/${taste.production.of} (${Object.entries(taste.production.marks).map(([k, n]) => `${k} ${n}`).join(' · ')})` : ''}`);
   for (const o of open) console.log(`  ! ${o.name}: ${o.where}`);
   for (const e of errors) console.log(`  x ${e}`);
   for (const w of warnings) console.log(`  ? ${w}`);

@@ -20,6 +20,7 @@
       "pages": [
         { "source": "docs/guides/creative-direction.md", "url": "docs/guides/creative-direction.html" },
         { "source": "docs/guides/visual-exploration.md", "url": "docs/guides/visual-exploration.html" },
+        { "source": "docs/guides/taste-and-flow.md", "url": "docs/guides/taste-and-flow.html" },
         { "source": "docs/guides/design-language.md", "url": "docs/guides/design-language.html" },
         { "source": "docs/guides/motion.md", "url": "docs/guides/motion.html" },
         { "source": "docs/guides/building.md", "url": "docs/guides/building.html" },
@@ -49,6 +50,8 @@
         { "source": "skills/form-and-force/SKILL.md", "url": "docs/skill/index.html", "title": "SKILL.md" },
         { "source": "skills/form-and-force/references/project-modes.md", "url": "docs/skill/project-modes.html", "title": "project-modes.md" },
         { "source": "skills/form-and-force/references/repository-workflow.md", "url": "docs/skill/repository-workflow.html", "title": "repository-workflow.md" },
+        { "source": "skills/form-and-force/references/taste.md", "url": "docs/skill/taste.html", "title": "taste.md" },
+        { "source": "skills/form-and-force/references/flow.md", "url": "docs/skill/flow.html", "title": "flow.md" },
         { "source": "skills/form-and-force/references/direction.md", "url": "docs/skill/direction.html", "title": "direction.md" },
         { "source": "skills/form-and-force/references/composition.md", "url": "docs/skill/composition.html", "title": "composition.md" },
         { "source": "skills/form-and-force/references/typography.md", "url": "docs/skill/typography.html", "title": "typography.md" },
@@ -78,6 +81,7 @@
         { "source": "CONTRIBUTING.md", "url": "docs/development/contributing.html", "title": "Contributing" },
         { "source": "ARCHITECTURE.md", "url": "docs/development/architecture.html", "title": "Architecture" },
         { "source": "docs/development/progress.md", "url": "docs/development/progress.html" },
+        { "source": "docs/development/taste-and-flow-plan.md", "url": "docs/development/taste-and-flow-plan.html" },
         { "source": "docs/development/known-issues.md", "url": "docs/development/known-issues.html" },
         { "source": "docs/development/limits.md", "url": "docs/development/limits.html" },
         { "source": "docs/development/testing.md", "url": "docs/development/testing.html" },
@@ -109,6 +113,8 @@
         { "source": "research/ANTI_SLOP_TAXONOMY.md", "url": "docs/research/anti-slop-taxonomy.html", "title": "Anti-slop taxonomy" },
         { "source": "research/TECHNICAL_FOUNDATIONS.md", "url": "docs/research/technical-foundations.html", "title": "Technical foundations" },
         { "source": "research/REFERENCE_CORPUS.md", "url": "docs/research/reference-corpus.html", "title": "Reference corpus" },
+        { "source": "research/TASTE_RESEARCH.md", "url": "docs/research/taste.html", "title": "Taste" },
+        { "source": "research/FLOW_RESEARCH.md", "url": "docs/research/flow.html", "title": "Flow" },
         { "source": "research/RESEARCH_LEDGER.md", "url": "docs/research/ledger.html", "title": "Research ledger" },
         { "source": "research/RESEARCH_GAPS.md", "url": "docs/research/gaps.html", "title": "Research gaps" },
         { "source": "research/SOURCE_STATUS.md", "url": "docs/research/source-status.html", "title": "Source status" }

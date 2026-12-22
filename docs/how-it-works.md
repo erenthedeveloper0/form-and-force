@@ -6,19 +6,23 @@ Form & Force is a method with tools attached. This page follows one job from req
 
 ```text
 read → register → twin → questions → twelve seeds → three treatments → cold critic
-     → check → sketches on a board → commit
-     → derive the language from the chosen frame → build
-     → floor (hard gates) → uniqueness → jury (scored, cold) → ship | refine | rework | redirect
+     → check → taste brief → sketches on a board → commit
+     → derive the language → score → signature alone → storyboard → builders → one hand
+     → floor (hard gates) → uniqueness → taste review → jury (scored, cold) → ship | refine | rework | redirect
 ```
 
 1. **Read** the repository and the subject: the stack and its conventions, the design-defining files, and fifteen or more concrete facts about what the project is for.
 2. **Set the register** (Quiet, Composed, Expressive or Radical), and write down **the twin**: the page any competent agent would make from this brief.
 3. **Find the idea.** A script asks eight questions that change from run to run, such as "What does this business have many of?" The agent answers with twelve or more one-sentence seeds, tests each one (would it work with a rival's name on it? would any agent reach it?) and kills the obvious ones. The three strongest become treatments: beat by beat, with a signature moment, a phone version, a still version and a keyboard path. A fresh reader marks them cold, and a script checks everything before anything is drawn.
-4. **Sketch** each treatment from nothing as a rough standalone page, put them on one **board**, and **choose by looking**. A sketch that stands like one of the kit's own layouts, or like an earlier project, is refused.
-5. **Derive** composition, typography, colour, imagery and motion from the chosen frame, and **build** in the project's stack.
-6. **Clear the floor**: ten hard gates for accessibility, function, responsiveness, performance and honesty.
-7. **Sit the jury** on the rendered page: a cold read, a test against the twin, the page's measured structure against the category's stock pages, ten dimensions marked out of 100 with evidence, and a verdict, computed by a script, that can send the work back to the idea.
-8. **Report** what changed, what ran and what was not verified.
+4. **Write the taste brief**: what this site will always do, what it will never do, where it spends and where it holds back. A brief that a rival could sign is refused, and nothing is drawn before it holds.
+5. **Sketch** each treatment from nothing as a rough standalone page, put them on one **board**, and **choose by looking**. A sketch that stands like one of the kit's own layouts, or like an earlier project, is refused.
+6. **Derive** composition, typography, colour, imagery and motion from the chosen frame.
+7. **Compose the page as a score**, for a page or a site: its shape, its one signature, the hand-off between every two sections. Three are written and a fresh reader chooses. The signature is proven alone, on film, and every act is drawn as a storyboard before any of it is built.
+8. **Build** in the project's stack, by one agent or several, each with a contract and its own acts. A tool joins them and one hand finishes the page.
+9. **Clear the floor**: ten hard gates for accessibility, function, responsiveness, performance and honesty.
+10. **Review its taste** in rounds that can only go up: three fresh jurors, each checked first, compare the round with the best so far without knowing which is which. After three without a pass, you decide.
+11. **Sit the jury** on the rendered page: a cold read, a test against the twin, the page's measured structure against the category's stock pages, ten dimensions marked out of 100 with evidence, and a verdict, computed by a script, that can send the work back to the idea.
+12. **Report** what changed, what ran and what was not verified.
 
 ## Scaled to the job
 
@@ -44,6 +48,12 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
 | **Seed** | One sentence with a verb: what the visitor sees happen, and to what. Kept, killed, or pushed into something better |
 | **Treatment** | A seed worked out beat by beat (`O1`…, `SIG`, `J1`…), with its rule, its signature moment, what carries it down the page and what builds each beat |
 | **Cold critic** | A fresh context, or the user, that reads only the brief, the subject and the treatments, and marks each on six criteria. The bar is 70 of 100 |
+| **Taste brief** | One page of commitments, made before the first sketch: the idea, three always, three never, where the page spends, the sector's cliché and the one after it, a voice, and a ledger with one job and one leading thing for each section |
+| **Score** | The page composed as one piece: acts in an order, each with a job, a loudness and a length; one signature that comes back changed; one thread; a hand-off between every two acts |
+| **Arc** | The shape of a page, such as a countdown or a held breath, each with a rule a score can be checked against. <span data-count="arcs">12</span> of them; three are dealt, away from recent projects |
+| **Hand-off** | How one act becomes the next. <span data-count="handoffs">20</span> ways in six groups; a page made only of fades is refused |
+| **Spike** | The signature built alone at full finish and judged on film, before a page is built around it |
+| **Champion** | The best round of a review so far. The next round replaces it only when jurors choose it blind |
 | **Hand** | For one section or component (M), and when a step fails three times: key frames with four cards each, dealt by `deal.mjs`. No two frames share a lens, structure or narrative family |
 | **Lens** | A question that forces a position out of the subject, such as "What is the true size of the thing, unrounded?" 26 lenses in 8 families |
 | **Structure** | A compositional principle for the key frame, such as *spine* or *specimen*. 17 structures in 6 families |
@@ -64,7 +74,7 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
 ## Which tool serves which stage
 
 ```text
-            ┌──────────── the skill: SKILL.md + 24 references + 6 templates + the kit ───────────────────────┐
+            ┌──────────── the skill: SKILL.md + 26 references + 7 templates + the kit ───────────────────────┐
  prompt     activate ────── design work? load the skill first (the plugin's prompt hook)
  start      start ───────── the brief, the twin, this run's questions, faces and rules; empty answers
  size       route ───────── the references this job reads, by stage; check validates the routes
@@ -72,16 +82,23 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
             audit_page ──── the existing site as "before" evidence
  direct     concept_check ─ the seeds, the treatments, the critic's brief and marks
             start ───────── check-proposal: type, colour, motion, imagery; the plan and empty sketches
+            taste ───────── the taste brief, before anything is drawn; measures it on the page later
             force ───────── the few references that fit one beat, when a part is needed
             layout_signature ─ a sketch against the kit's layouts and your earlier projects
             sketch_board ── the sketches side by side, measured                    (needs a browser)
             deal ────────── for one section (M): hand │ swap │ record │ recent
             direction_check ─ the subject model, and dealt frames before they are drawn
  derive     motion_tokens ─ durations, curves, spring, stagger from one character
+ compose    flow ────────── three scores, a cold choice; the signature filmed, picked and proven alone
+            storyboard ──── every act and every hand-off as a frame, judged before it is built (needs a browser)
+            flow handoff ── a folder for each builder, with a contract written from the stage's code
  build      kit ─────────── add │ show │ check ── tested GSAP and WebGL parts, played at two widths
-            assets ──────── licensed photographs with credits, or generated stills in the palette
+            assets ──────── licensed photographs with credits, scanned surfaces and light, or generated stills
             component atlas ── jobs, states and tests for one component at a time (searched, not read)
+            assemble ────── what several builders made, checked and joined in the order of the score
+            seams ───────── every hand-off side by side, every act's real length (needs a browser)
  floor      slop_scan --strict ── failures; coverage stated     audit_page ── focus, overflow, LCP, CLS
+ taste      review ──────── three checked jurors, blind, against the best round so far
  jury       audit_page ──── first.jpg, flatplan.jpg, sheet.jpg, design facts      (needs a browser)
             motion_strip ── a moment in slow motion, interrupted and reversed      (needs a browser)
             uniqueness ──── the page's structure against stock pages, the frame, history
@@ -91,7 +108,9 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
  report     report template ── commands with their actual results
 ```
 
-`concept.mjs`, `propose.mjs`, `design_facts.mjs`, `page_probes.mjs`, `history.mjs`, `evidence.mjs`, `input.mjs` and `limits.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `concept.json`, `layouts.json`, `deck.json`, `routes.json`, `catalog.json`, `force.json`, `sites.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
+`concept.mjs`, `design_facts.mjs`, `evidence.mjs`, `history.mjs`, `input.mjs`, `jurors.mjs`, `limits.mjs`, `materials.mjs`, `page_probes.mjs`, `propose.mjs`, `score.mjs` and `taste_facts.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `arcs.json`, `catalog.json`, `concept.json`, `deck.json`, `force.json`, `layouts.json`, `measures.json`, `moves.json`, `routes.json`, `sites.json`, `techniques.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
+
+Where the taste brief, the score, the storyboard and the rounds fit together is told in [taste and flow](guides/taste-and-flow.md).
 
 ## How a build starts and ends
 

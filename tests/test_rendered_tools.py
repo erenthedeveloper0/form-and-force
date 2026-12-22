@@ -62,6 +62,14 @@ class Rendered(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr[-600:])
         return json.loads(out.stdout)
 
+    def seen_apart(self, one, two):
+        """How many pixels of two pictures an eye could tell apart. The bytes can differ alone: a browser writes a colour profile into one file and not into the next."""
+        code = ("const { launch, dataUri } = await import(process.argv[1]); const b = await launch('test'), p = await b.newPage();"
+                "const n = await p.evaluate(async (uris) => { const [a, z] = await Promise.all(uris.map(async (u) => { const i = new Image(); i.src = u; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height); }));"
+                "if (a.width !== z.width || a.height !== z.height) return Infinity; let n = 0; for (let k = 0; k < a.data.length; k += 4) if (Math.abs(a.data[k] - z.data[k]) + Math.abs(a.data[k + 1] - z.data[k + 1]) + Math.abs(a.data[k + 2] - z.data[k + 2]) > 90) n++; return n; }, process.argv.slice(2).map(dataUri));"
+                "await b.close(); console.log(n === Infinity ? 1e9 : n)")
+        return self.json(run([NODE, "--input-type=module", "-e", code, (SCRIPTS / "browser.mjs").as_uri(), str(one), str(two)], env={**os.environ, "FF_PLAYWRIGHT_DIR": PW or ""}))
+
 
 @needs_browser
 class AuditPage(Rendered):
@@ -294,6 +302,24 @@ class MotionStrip(Rendered):
         self.assertTrue(report["touch"])
         self.assertEqual(report["runs"][0]["animations"], [])
 
+    def test_a_moment_that_comes_after_a_while_is_waited_for(self):
+        page = Path(self.tmp, "late.html")
+        page.write_text("""<!doctype html><html lang="en"><title>x</title><style>body{margin:0;height:3000px}#go{position:absolute;top:1300px;left:40px;transition:transform 300ms ease-out}#go.gone{transform:translateX(200px)}</style><button id="go">Brake</button><script>
+let at=0;addEventListener('scroll',()=>{if(!at&&scrollY>800)at=setTimeout(()=>go.classList.add('here'),1500)});go.onclick=()=>go.classList.contains('here')&&go.classList.add('gone')</script>""", encoding="utf-8")
+        film = lambda *more: self.strip(page, "--trigger", "click:#go", "--before", "scroll:1000", "--span", "400", *more)["runs"][0]["animations"]
+        self.assertEqual([a["props"] for a in film("--until", "#go.here")], [["transform"]])
+        self.assertEqual(film(), [], "without the wait the press comes before there is anything to press")
+        early = tool("motion_strip.mjs", page, "--trigger", "load", "--until", "#go.here")
+        self.assertEqual((early.returncode, "nothing before it" in early.stderr), (2, True), early.stderr)
+
+    def test_a_strip_does_not_say_whose_page_it_shows(self):
+        pictures = []
+        for name in ("version-a", "the-one-i-would-pick"):
+            page = Path(self.tmp, f"{name}.html")
+            page.write_text('<!doctype html><html lang="en"><title>x</title><body style="margin:0;height:2000px;background:linear-gradient(#fff,#345)">', encoding="utf-8")
+            pictures.append(self.strip(page, "--trigger", "scroll:0-400")["strip"])
+        self.assertEqual(self.seen_apart(*pictures), 0, "one page at two addresses gives two different strips: a juror could tell the versions apart")
+
     def test_clip_frames_one_element_for_load_and_scroll(self):
         report = self.strip("motion-crafted.html", "--trigger", "load", "--clip", "h1", "--span", "300")
         width, height = jpeg_size(Path(report["dir"], "full-00.jpg"))
@@ -371,6 +397,72 @@ await p.goto('{page.as_uri()}'); for (let i = 0; i < 14; i++) await p.screenshot
         sheet = Path(self.tmp, "wide.jpg")
         self.assertEqual(tool("contact_sheet.mjs", folder, "--out", sheet).returncode, 0)
         self.assertLessEqual(jpeg_size(sheet)[0], 4000)
+
+
+HELD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Held</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0;font:18px/1.5 Georgia,serif}.scene{height:340vh}.stage{position:sticky;top:0;height:100vh;overflow:clip;display:grid;place-content:center}.stage p{grid-area:1/1;visibility:hidden}.stage p.on{visibility:visible}
+.mask{overflow:%s;margin:60px 20px;height:52px}.mask h2{margin:0;font-size:40px;line-height:52px;transform:translateY(110%%)}.mask h2.in{transform:none;transition:transform 1s cubic-bezier(.8,0,.2,1)}section{min-height:90vh}
+</style></head><body><main><h1>One scene, three captions</h1><div class="scene"><div class="stage"><p>The first caption</p><p>The second caption</p><p>The third caption</p></div></div>
+<section><div class="mask"><h2>A line that rises</h2></div></section></main><script>
+const s=document.querySelector('.scene'),ps=[...document.querySelectorAll('.stage p')],h=document.querySelector('h2');
+const f=()=>{const p=Math.min(1,Math.max(0,-s.getBoundingClientRect().top/(s.offsetHeight-innerHeight))),k=p<.58?0:p<.67?1:2;ps.forEach((n,i)=>n.classList.toggle('on',i===k&&!(%s)))};addEventListener('scroll',f);f();
+new IntersectionObserver((e)=>{const seen=e.at(-1).isIntersecting;%s}).observe(h.parentElement);
+</script></body></html>"""
+
+
+@needs_browser
+class HeldScenes(Rendered):
+    """A caption with a short turn in a scene held by position: sticky, and a line still rising, are not defects. What stays hidden or cut is."""
+
+    def seen(self, name, mask, never, rise):
+        page = Path(self.tmp, f"{name}.html")
+        page.write_text(HELD % (mask, never, rise))
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, name), "--wait", "200", "--viewports", "390x844", "--scroll-shots", "1", "--focus-steps", "1", "--plan-tiles", "2", "--no-reduced", "--json")
+        return self.json(out)[0]["viewports"][0]
+
+    def test_captions_that_take_turns_and_a_line_that_rises_are_whole(self):
+        view = self.seen("held", "clip", "false", "h.classList.toggle('in',seen)")
+        self.assertEqual((view["unrevealed"]["count"], view["unrevealed"]["samples"]), (0, []))
+        self.assertEqual(view["clippedText"], [])
+
+    def test_a_screen_is_photographed_when_it_has_come_to_rest(self):
+        page = Path(self.tmp, "late.html")
+        page.write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Late</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0}section{height:100vh}#late{transition:background-color .4s .5s linear}#late.in{background:#101010}</style></head><body><main><h1>One</h1><section></section><section></section><section id="late"></section></main><script>
+new IntersectionObserver((e)=>late.classList.toggle('in',e.at(-1).intersectionRatio>.8),{threshold:[0,.8,.95]}).observe(late)</script></body></html>""", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "late"), "--wait", "200", "--viewports", "390x844", "--scroll-shots", "0", "--focus-steps", "0", "--no-reduced", "--json")
+        self.assertEqual(self.json(out)[0]["viewports"][0]["design"]["pacing"]["groundChanges"], 1, "the last screen goes dark half a second after one arrives")
+        film = tool("motion_strip.mjs", page, "--trigger", "scroll:0-2500", "--frames", "3", "--wait", "200", "--viewport", "390x844", "--out", Path(self.tmp, "late-film"), "--json")
+        self.assertEqual(self.json(film)["runs"][0]["frames"][-1][-9:], ", at rest")
+
+    def test_the_first_screen_is_the_top_of_a_page_that_still_glides(self):
+        page = Path(self.tmp, "glide.html")
+        page.write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Glide</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0;background:#fff}section{height:100vh}#top{background:#101010}h1{margin:0;color:#fff}</style></head><body><main><section id="top"><h1>One</h1></section><section></section><section></section><section></section><section></section></main><script>
+let to=0,at=0,on=false;const step=()=>{at+=(to-at)*.04;scrollTo(0,at);if(Math.abs(to-at)>1)requestAnimationFrame(step);else on=false};
+addEventListener('wheel',(e)=>{e.preventDefault();if(!on)at=to=scrollY;to=Math.min(document.body.scrollHeight-innerHeight,to+e.deltaY);if(!on){on=true;requestAnimationFrame(step)}},{passive:false})</script></body></html>""", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "glide"), "--wait", "200", "--viewports", "1024x768", "--scroll-shots", "2", "--plan-tiles", "3", "--focus-steps", "0", "--no-reduced", "--json")
+        view = self.json(out)[0]["viewports"][0]
+        self.assertGreater(view["scrollYAfter"], 300, "the wheel moved it")
+        self.assertEqual(view["design"]["pacing"]["groundChanges"], 1, "dark first, light from there on: the first picture is the top, not where the glide had got to")
+
+    def test_the_sheets_a_juror_gets_do_not_say_where_the_page_is(self):
+        sheets = []
+        for name in ("one", "the-second-round"):
+            page = Path(self.tmp, name, "index.html")
+            page.parent.mkdir()
+            page.write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Same</title><style>body{margin:0}section{height:100vh;background:#ddd}</style></head><body><main><h1>One</h1><section></section><section></section></main></body></html>', encoding="utf-8")
+            out = tool("audit_page.mjs", page, "--out", Path(self.tmp, name, "look"), "--wait", "100", "--viewports", "390x844", "--scroll-shots", "0", "--plan-tiles", "2", "--focus-steps", "0", "--no-reduced", "--json")
+            self.json(out)
+            sheets.append([Path(self.tmp, name, "look", f) for f in ("first.jpg", "flatplan.jpg")])
+        for one, two in zip(*sheets):
+            self.assertEqual(self.seen_apart(one, two), 0, f"one page at two addresses gives two different pictures: {one.name}")
+
+    def test_a_caption_whose_turn_never_comes_and_a_line_that_stays_cut_are_named(self):
+        view = self.seen("stuck", "hidden", "i===1", "h.style.transform='translateY(40%)'")
+        self.assertEqual(view["unrevealed"]["count"], 1)
+        self.assertIn("The second caption", view["unrevealed"]["samples"][0])
+        self.assertEqual([c["text"] for c in view["clippedText"]], ["A line that rises"])
 
 
 @needs_browser
@@ -484,6 +576,13 @@ class PagesThatAreNotThere(Rendered):
 
 
 class WithoutABrowser(unittest.TestCase):
+    def test_a_film_may_be_drawn_on_the_graphics_chip_and_only_when_asked(self):
+        code = f"import {{ glArgs }} from {json.dumps((Path(ROOT) / 'skills/form-and-force/scripts/browser.mjs').as_uri())}; console.log(JSON.stringify([['gpu', 'darwin'], ['gpu', 'linux'], ['gpu', 'win32'], ['', 'darwin'], ['gpu', 'sunos']].map((a) => glArgs(...a)[0])));"
+        out = subprocess.run([NODE, "--input-type=module", "-e", code], capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        soft = "--use-angle=swiftshader"
+        self.assertEqual(json.loads(out.stdout), ["--use-angle=metal", "--use-angle=gl-egl", "--use-angle=d3d11", soft, soft], "without a word, and where no chip is known, every machine draws the same")
+
     """What the rendered tools do when Playwright is absent: say so, install nothing, exit 2."""
 
     @unittest.skipUnless(NODE, "node not installed")

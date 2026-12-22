@@ -47,6 +47,21 @@ The maintainer's plan for finishing, in order. One commit or more for each, and 
 
 The folder that held the VisionPilot build was cleared by a restart on 2026-12-19, before it was committed. It was rebuilt by replaying the commands recorded in that session's transcript: every scripted edit applied, the critic's scores came out the same, and the interaction check passes 11 of 12 with one not applicable, as before. The run's random seed and the rendered evidence are lost; the evidence is made again in step 3.
 
+## Taste and flow, the second half
+
+Built on `release/0.5.1-taste-and-flow`, a branch of `release/0.5.1` that lands in pull request 14 through a pull request of its own. The plan, what was rejected and why, is in [taste-and-flow-plan.md](taste-and-flow-plan.md); the evidence is in [TASTE_RESEARCH.md](../../research/TASTE_RESEARCH.md) and [FLOW_RESEARCH.md](../../research/FLOW_RESEARCH.md).
+
+| | Step | Status |
+|---|---|---|
+| 1 | Study Taste Skill at its source, how studios decide and compose, and what the first flow run got wrong | DONE |
+| 2 | The taste brief, the reference with tests, the studied relationships, the measures, remembered decisions | DONE: `taste.mjs`, `taste_facts.mjs`, `references/taste.md`; tests in `test_taste.py` |
+| 3 | Jurors whose eye is checked, and rounds that only go up | DONE: `review.mjs`, `jurors.mjs`, `assets/pairs/`; tests in `test_review.py` |
+| 4 | The score, three of them and a cold choice; the signature filmed, picked and proven alone; the storyboard | DONE: `flow.mjs`, `score.mjs`, `storyboard.mjs`, `references/flow.md`; tests in `test_flow.py` |
+| 5 | Scans, light and models with their record | DONE: `assets.mjs material`, `materials.mjs`; tests in `test_material.py` |
+| 6 | The hand-off to builders, joining their acts, the seams and one finishing hand | DONE: `flow.mjs handoff`, `assemble.mjs`, `seams.mjs`, `assets/stage/`; tests in `test_assembly.py` |
+| 7 | The gate and the jury ask for all of it | DONE: `gate.mjs`, `jury_score.mjs` |
+| 8 | One trial, on the VisionPilot brief, through every stage | DONE, and **the page did not pass**: 16, 18 and 19 of 25 in its third and last round, and 79 of 100 from the final juror (REWORK). One reading. [The record](taste-and-flow-plan.md#the-trial) |
+
 ## Validation so far
 
 The full suite passes on the final code, with a browser: see [tests](#tests).
@@ -155,6 +170,16 @@ On the code of the pull request, 2026-12-19.
 | `package_skill.py` | Builds, verifies and reproduces byte for byte |
 | `claude plugin validate --strict .`, and an install from this clone in a clean configuration | Passed with Claude Code 2.1.325 |
 | `release_check.py --online` | One FAIL, which only `main` can clear: CI runs on pushes to `main`, and this is a branch. Not run: the install commands against the current Claude Code documentation, private vulnerability reporting, the paid model evaluations |
+
+On the code of [taste and flow](#taste-and-flow-the-second-half), 2026-12-22, before its pull request:
+
+| Check | Result |
+|---|---|
+| The full suite, with a browser | 651 run, none skipped; 484 before this half. One process for each test class, four at a time. One failed, `test_the_scenes_play_and_clean_up`, while a second suite ran beside it: its class passes on a quiet machine ([known issues](known-issues.md)). The run before it found a fault in a test: two pictures were compared by their bytes, and the browser puts a colour profile into some files |
+| The same suite without a browser, as CI runs it | None failed; 79 skipped |
+| `validate_repository`, `sync_docs --check`, `site/build.py --check`, `package_skill.py` | Passed |
+| `claude plugin validate --strict .` | Passed |
+| Paid model evaluations | Not run |
 
 To run the suite again: `python3 -m unittest discover -s tests -v`, with `export FF_PLAYWRIGHT_DIR="$HOME/.cache/form-and-force/playwright"` in the same shell. Without it the browser tests are skipped, unless the skill's cache holds a browser driver. CI has none: to see what it sees, point `HOME` and `XDG_CACHE_HOME` at an empty folder. The first CI run of the pull request failed on five tests that had lost their "needs a browser" marker, which a machine with a browser does not show. With many browsers open at once, a filmstrip can miss an entrance ([known issues](known-issues.md)); run that test alone before you change anything.
 

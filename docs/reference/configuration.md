@@ -14,6 +14,7 @@ Form & Force has no configuration file. Its behaviour is set by the request you 
 | `FF_GATE=off` | `gate.mjs` (the stop hook) | Disables the finish gate in every project. `node gate.mjs --done "<the user's words>"` disarms it in one |
 | `FF_EVIDENCE` | Every tool that records evidence | Writes the evidence log to this file, even outside a build. Without it, evidence is written only where `.ff/` exists |
 | `FF_CHROMIUM_PATH` | The rendered tools | A Chromium or Chrome for Testing executable to use instead of Playwright's own. `audit_page.mjs --chromium` does the same for one run |
+| `FF_GL=gpu` | The rendered tools | Draws WebGL on this computer's graphics chip instead of in software. Films of a heavy scene take a fraction of the time (13 s against 40 in one case, on an Apple M5). Without it, every machine draws the same picture |
 | `FF_HISTORY` | `deal.mjs`, `direction_check.mjs`, `uniqueness.mjs`, `start.mjs`, `force.mjs` | Where the dealer's history is kept, instead of `~/.form-and-force/history.json`. `--history <file>` does the same for one run. F.O.R.C.E.'s log of retrieved ids and verdicts (`force-log.json`) is kept beside it |
 | `FF_LESSONS` | `feedback.mjs` | Where the lessons store is kept, instead of `~/.form-and-force/lessons.json`. `--lessons <file>` does the same for one run |
 
@@ -37,7 +38,7 @@ Form & Force has no configuration file. Its behaviour is set by the request you 
 | Filmstrips | `.ff/evidence/motion/…` inside a build, else `<tmp>/ff-motion/<slug>-<time>/`, unless `--out` | `strip.jpg`, `motion.json` |
 | Interaction checks | `.ff/evidence/interactions/…` inside a build, else `<tmp>/ff-interactions/<slug>-<time>/`, unless `--out` | `interactions.json` |
 
-`<tmp>` is your system's temporary directory. Nothing about you or your project is sent anywhere. The only network requests are the ones a tool names: `assets.mjs` sends its search words to Openverse and Wikimedia Commons and downloads the images you choose; `browser.mjs setup` runs npm once; and the pages the kit runs in load GSAP and, when asked, Lenis from jsDelivr in the browser. The rendered tools load only the pages you name.
+`<tmp>` is your system's temporary directory. Nothing about you or your project is sent anywhere. The only network requests are the ones a tool names: `assets.mjs` sends its search words to Openverse and Wikimedia Commons, or for a material to Poly Haven and ambientCG, and downloads what you choose; `browser.mjs setup` runs npm once; and the pages the kit runs in load GSAP and, when asked, Lenis from jsDelivr in the browser. The rendered tools load only the pages you name.
 
 ### The dealer's history
 

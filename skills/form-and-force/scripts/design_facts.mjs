@@ -476,10 +476,18 @@ export const TEXT_OVER_PICTURE = () => {
   const pics = [...document.querySelectorAll('img,video,canvas,picture,svg:not(svg svg)'), ...[...document.querySelectorAll('section,div,header,figure,a')].slice(0, 2500).filter((e) => /url\(/.test(getComputedStyle(e).backgroundImage))]
     .map((e) => e.getBoundingClientRect()).filter((q) => q.width * q.height >= vw * vh * 0.03 && q.bottom > 0 && q.top < vh);
   if (!pics.length) return out;
+  // What a clip-path leaves of an element, as a box: words that are cut away stand on nothing. A shape other than an inset or a polygon counts as whole.
+  const left = (e) => {
+    const cut = getComputedStyle(e).clipPath, q = e.getBoundingClientRect(), at = (v, of) => (/%$/.test(v) ? (parseFloat(v) / 100) * of : parseFloat(v)); let m;
+    if ((m = /^inset\(([^)]*?)(?:\s+round\b[^)]*)?\)/.exec(cut))) { const [t, r = t, b = t, l = r] = m[1].trim().split(/\s+/); return [q.left + at(l, q.width), q.top + at(t, q.height), q.right - at(r, q.width), q.bottom - at(b, q.height)]; }
+    if ((m = /^polygon\((?:\w+\s*,\s*)?([^)]*)\)/.exec(cut))) { const p = m[1].split(',').map((s) => s.trim().split(/\s+/)), x = p.map((s) => q.left + at(s[0], q.width)), y = p.map((s) => q.top + at(s[1], q.height)); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }
+    return null;
+  };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let node;
   while ((node = walker.nextNode()) && out.length < 60) {
     const text = node.textContent.replace(/\s+/g, ' ').trim(), el = node.parentElement;
     if (text.length < 2 || !el || el.closest('svg,script,style,noscript,template,select,option,[aria-hidden="true"]')) continue;
+    const cuts = []; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const c = left(e); if (c && c.every(Number.isFinite)) cuts.push(c); }
     let ok = true; for (let e = el; e && e.nodeType === 1 && ok; e = e.parentElement) { const c = getComputedStyle(e); if (c.visibility === 'hidden' || c.display === 'none' || Number(c.opacity) < 0.85 || c.mixBlendMode !== 'normal' || /text/.test(c.webkitBackgroundClip || '')) ok = false; }
     if (!ok) continue;
     const cs = getComputedStyle(el), m = cs.color.match(/rgba?\(([^)]+)\)/); if (!m) continue;
@@ -487,7 +495,7 @@ export const TEXT_OVER_PICTURE = () => {
     const size = parseFloat(cs.fontSize), large = size >= 24 || (Number(cs.fontWeight) >= 700 && size >= 18.66);
     const range = document.createRange(); range.selectNodeContents(node);
     for (const q of range.getClientRects()) {
-      const l = Math.max(0, q.left), t = Math.max(0, q.top + q.height * 0.15), r = Math.min(vw, q.right), b = Math.min(vh, q.bottom - q.height * 0.15);
+      const l = Math.max(0, q.left, ...cuts.map((c) => c[0])), t = Math.max(0, q.top + q.height * 0.15, ...cuts.map((c) => c[1])), r = Math.min(vw, q.right, ...cuts.map((c) => c[2])), b = Math.min(vh, q.bottom - q.height * 0.15, ...cuts.map((c) => c[3]));
       if (r - l < 12 || b - t < 5) continue;
       if (!pics.some((p) => (Math.min(p.right, r) - Math.max(p.left, l)) * (Math.min(p.bottom, b) - Math.max(p.top, t)) > (r - l) * (b - t) * 0.25 && p.right > l && p.bottom > t)) continue;
       out.push({ x: l / vw, y: t / vh, w: (r - l) / vw, h: (b - t) / vh, rgb: c.slice(0, 3), need: large ? 3 : 4.5, say: `${tag(el)} "${text.slice(0, 28)}"` });

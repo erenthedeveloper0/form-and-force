@@ -1,0 +1,268 @@
+{
+ "version": 2,
+ "register": "radical",
+ "scope": "L",
+ "sharedCanvas": true,
+ "arc": {
+  "id": "countdown",
+  "why": "A firing is over when the number has fallen far enough, and until then nobody may open the door.",
+  "peak": "A3"
+ },
+ "verb": {
+  "id": "reveal",
+  "fact": "F2",
+  "states": [
+   "an even glow with no edges in it",
+   "a shelf of eleven pots"
+  ]
+ },
+ "thread": {
+  "what": "the temperature in the corner",
+  "fact": "F1",
+  "opens": "It stands at 1,222 degrees, in the glow's own colour.",
+  "changes": {
+   "A3": "At 500 degrees it stops glowing and turns to ink.",
+   "A4": "It is the size of a price tag beside the cup."
+  },
+  "closes": "It reads 20 degrees, and it is the temperature of the visitor's room."
+ },
+ "signature": {
+  "act": "A1",
+  "technique": "fluid-reveal",
+  "input": [
+   "scroll"
+  ],
+  "keyboard": "A button, Cool it, goes to the four temperatures one after the other.",
+  "phone": "The shelf is cut to four pots, and the thumb cools them.",
+  "reduced": "Four stills stand under one another, at 1,222, 900, 600 and 20 degrees.",
+  "returns": {
+   "act": "A6",
+   "change": "The hole is dark now, and what shows in it is the empty shelf for the next firing."
+  },
+  "candidates": [
+   {
+    "id": "S1",
+    "fact": "F2",
+    "technique": "fluid-reveal",
+    "does": "a full screen of even glow cools as the page scrolls, and eleven pots come out of it, edges first",
+    "input": [
+     "scroll"
+    ]
+   },
+   {
+    "id": "S2",
+    "fact": "F5",
+    "technique": "zoom-through",
+    "does": "a dark door with one burning hole the width of an eye, which opens until the visitor is inside",
+    "input": [
+     "scroll"
+    ]
+   },
+   {
+    "id": "S3",
+    "fact": "F10",
+    "technique": "morph",
+    "does": "one curve stands alone, then turns once round its axis and is a jar",
+    "input": [
+     "press"
+    ]
+   }
+  ]
+ },
+ "atmosphere": {
+  "grain": "fine grain in the glow only, gone in daylight",
+  "grade": "orange-white falling to iron brown, then plain day",
+  "light": "the pots give off the light until 500 degrees, then one window from the left",
+  "depth": "the back wall of the kiln is never sharp",
+  "texture": "",
+  "sound": ""
+ },
+ "acts": [
+  {
+   "id": "A1",
+   "row": "open",
+   "title": "Nothing to see yet",
+   "beat": "O1 SIG",
+   "role": "open",
+   "loud": "loud",
+   "screens": 3,
+   "held": 2,
+   "step": 1222,
+   "task": "Look into the kiln, find nothing, and wait for the first edge.",
+   "technique": "fluid-reveal",
+   "fact": "F2",
+   "earned": "At full heat the pots glow the same colour as the wall, so the page can only show them by cooling.",
+   "owner": "signature",
+   "details": [
+    "the first edge to appear is under the pointer, wherever the pointer is",
+    "scrolling back up heats the shelf again, a little slower than it cooled"
+   ],
+   "reduced": "Four stills with their temperatures.",
+   "phone": "Four pots in a column, cooled by the thumb.",
+   "material": {
+    "kind": "code",
+    "what": "one glow, brightest low on the left, with the grain of fired brick where it is coolest",
+    "origin": "made for this page",
+    "licence": "own work",
+    "lit": "a scan of fired brick from Poly Haven"
+   },
+   "shows": "The screen is one glow. As the page scrolls the number falls, and a rim, then a neck, then eleven pots come out of it."
+  },
+  {
+   "id": "A2",
+   "row": "J1",
+   "title": "Why the door stays shut",
+   "beat": "J1",
+   "role": "explain",
+   "loud": "quiet",
+   "screens": 1.5,
+   "held": 0,
+   "step": 700,
+   "task": "Learn that waiting is part of the work.",
+   "technique": "true-scale",
+   "fact": "F3",
+   "earned": "A kiln stays shut for a day and a half, so the empty stretch before the next line is that long, at one screen a day.",
+   "enter": {
+    "handoff": "ground-flood",
+    "crosses": "the last of the glow",
+    "how": "The orange sinks to the bottom of the screen as embers do, and leaves iron brown."
+   },
+   "owner": "builder-2",
+   "details": [
+    "the sentence brightens word by word at the pace of the scroll"
+   ],
+   "reduced": "The sentence, and a bar of a day and a half.",
+   "phone": "The same, upright.",
+   "shows": "The scroll passes a day and a half of empty kiln, with one sentence standing in it."
+  },
+  {
+   "id": "A3",
+   "row": "J2",
+   "title": "Eleven pots in daylight",
+   "beat": "J2",
+   "role": "prove",
+   "loud": "loud",
+   "screens": 2,
+   "held": 0,
+   "step": 400,
+   "task": "Find the pot you came for, and see what it holds.",
+   "technique": "hover-carry",
+   "fact": "F8",
+   "earned": "A cup is thrown from 350 g and holds 280 ml, so the list says the weight and the pointer brings the cup.",
+   "enter": {
+    "handoff": "light-change",
+    "crosses": "the shelf itself",
+    "how": "The shelf stays where it is, and the window's light comes on from the left at 20 degrees outside the glow."
+   },
+   "owner": "builder-3",
+   "details": [
+    "pointing at a name lifts its pot by 6 px and lowers the others' light",
+    "the list sorts by what a pot holds when its heading is pressed"
+   ],
+   "reduced": "Every pot beside its name, with nothing moving.",
+   "phone": "Pots and names in one column.",
+   "material": {
+    "kind": "photo",
+    "what": "eleven thrown pots on one worn shelf, in soft light from a window on the left",
+    "origin": "the owner",
+    "licence": "the owner's"
+   },
+   "shows": "The names of eleven pots stand in a list, and the pot under the pointer is lit on the shelf behind."
+  },
+  {
+   "id": "A4",
+   "row": "J3",
+   "title": "One cup, its true size",
+   "beat": "J3",
+   "role": "prove",
+   "loud": "mid",
+   "screens": 1.5,
+   "held": 0,
+   "step": 90,
+   "task": "Hold a hand against the screen and compare.",
+   "technique": "grid-rule",
+   "fact": "F4",
+   "earned": "The pot was thrown twelve per cent larger, so two rules mark the size it was and the size that the fire left.",
+   "enter": {
+    "handoff": "match-cut",
+    "crosses": "the outline of the cup",
+    "how": "One cup on the shelf is replaced by the same outline, ruled, at the size of a real cup."
+   },
+   "owner": "builder-4",
+   "details": [
+    "a drag on the rule shows the size before the fire",
+    "the size is given in the unit the visitor's language uses"
+   ],
+   "reduced": "Both outlines, one inside the other.",
+   "phone": "The outline at true size, cut by the edge if it must be.",
+   "shows": "Two rules slide in, one at the size it was thrown and one at the size it is, and the cup stands between them."
+  },
+  {
+   "id": "A5",
+   "row": "J4",
+   "title": "Ask for the next firing",
+   "beat": "J4",
+   "role": "act",
+   "loud": "quiet",
+   "screens": 1,
+   "held": 0,
+   "step": 30,
+   "task": "Ask for a piece before the kiln is packed.",
+   "technique": null,
+   "enter": {
+    "handoff": "settle",
+    "crosses": "",
+    "how": "The rules slide away, the ground is plain day, and the form is simply there."
+   },
+   "owner": "builder-5",
+   "details": [
+    "the field for a message says how many of the forty places are left only if the studio gives the number"
+   ]
+  },
+  {
+   "id": "A6",
+   "title": "The kiln is empty",
+   "beat": "",
+   "role": "close",
+   "loud": "quiet",
+   "screens": 1,
+   "held": 0,
+   "step": 20,
+   "task": "See that the kiln is packed again.",
+   "technique": "fluid-reveal",
+   "fact": "F2",
+   "earned": "The same hole, and nothing glows in it, because the pots are gone.",
+   "enter": {
+    "handoff": "camera-move",
+    "crosses": "the view",
+    "how": "The view steps back from the form, through the wall, to the outside of the door."
+   },
+   "owner": "signature",
+   "details": [
+    "the hole darkens when the pointer covers it"
+   ],
+   "reduced": "The door, still.",
+   "phone": "The same.",
+   "shows": "The hole in the door is dark, and the empty shelf can just be seen in it."
+  }
+ ],
+ "details": [
+  "text links are underlined in the glow's colour, which cools to ink on hover",
+  "focus is a 2 px ring in the ink, 3 px away from the thing",
+  "the temperature in the corner is a button: it opens the four stops as a list",
+  "pressing any control moves it 2 px down and back within 120 ms",
+  "numbers are set in figures of one width, so that nothing shifts as they fall",
+  "the pointer over a pot shows its clay in grams beside its name",
+  "the arrow keys move from pot to pot in the order of the shelf",
+  "a field that is wrong says what is missing under its own line",
+  "the menu is one word until the page has cooled, then three",
+  "selected text takes the colour of the glow at that place",
+  "after a minute without a movement the glow drifts by a few degrees and back",
+  "the page's title in the tab counts the temperature down"
+ ],
+ "performance": {
+  "first": "the line and the colour of the ground, both plain HTML and CSS, before any script",
+  "heavy": "the surface that draws the glow, started after the line has painted",
+  "phone": "four pots in place of eleven, and half the steps in the shader"
+ }
+}

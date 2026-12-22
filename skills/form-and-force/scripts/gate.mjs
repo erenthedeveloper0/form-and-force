@@ -2,13 +2,15 @@
 // SPDX-License-Identifier: MIT
 // The finish gate. A build that start.mjs began is not finished because the
 // agent says so; it is finished when the evidence says so. The gate reads the
-// plan, runs the static checks itself (concept_check, direction_check, slop_scan,
-// the anti-clone check, what the brief ruled out) and reads .ff/evidence.json for
-// the rendered ones (sketch board, kit check, audit, uniqueness, interactions,
-// jury), each of which must have looked at the source as it is now, with its
-// report still there as it was written, and .ff/force.json for a verdict on each
-// reference F.O.R.C.E. handed a dealt frame. It prints what is missing, in the
-// order to do it, with the command for each.
+// plan, runs the static checks itself (concept_check, direction_check, the taste
+// brief, the score, slop_scan, the anti-clone check, what the brief ruled out) and
+// reads .ff/evidence.json for the judged and rendered ones (sketch board, score
+// choice, signature, spike, storyboard, kit check, audit, what it measured of taste,
+// uniqueness, interactions, seams, one hand, taste review, jury), each of which
+// must have looked at the source as it is now, with its report still there as it
+// was written, and .ff/force.json for a verdict on each reference F.O.R.C.E. handed
+// a dealt frame. It prints what is missing, in the order to do it, with the command
+// for each.
 //
 // Without a browser (browser.mjs setup was tried and failed) the rendered checks
 // are "not run": they do not hold the build, and the report has to say that
@@ -35,10 +37,12 @@
 // Zero dependencies; Node 18+.
 
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findPlaywright, systemBrowsers } from './browser.mjs';
+import { shapeDigest, signatureDigest } from './score.mjs';
 import { fileDigest, findBuild, loadEvidence, record, sourceFiles, sourceState } from './evidence.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
 import { staticClone } from './layout_signature.mjs';
@@ -133,6 +137,30 @@ export function evaluate(cwd = process.cwd()) {
     }
   }
 
+  // A plan made before 0.5.1, or one that was dealt, has no taste brief and no score, and is not held to them. That is said, never passed over.
+  if (big && plan && plan.chosen && !(plan.taste && plan.flow)) checks.push({ id: 'taste, flow', ok: true, skipped: true, fix: null, text: `not asked for: ${plan.source === 'dealt' ? 'the frames were dealt (--deal)' : 'the plan was made before 0.5.1'}, so there is no taste brief, no score, no storyboard and no review by jurors. Say so in the report` });
+  // The taste brief, for the frame that was chosen.
+  if (plan && plan.taste) {
+    const c = node('taste.mjs', ['check', '--json', '--no-history'], cwd);
+    let out = null; try { out = JSON.parse(c.stdout); } catch { /* reported below */ }
+    add('taste', out && out.status === 'PASS', out ? (out.status === 'PASS' ? `the taste brief holds (${out.treatment})` : `taste brief: ${out.issues.filter((i) => i.level === 'fail').slice(0, 3).map((i) => `${i.where}: ${i.text}`).join(' | ')}`) : `no taste brief to hold the page to (${(c.stderr || '').trim().split('\n')[0]})`, 'answer again in .ff/taste.json (references/taste.md §1), then node taste.mjs check');
+  }
+
+  // The flow of the page: a score chosen cold, a signature that works alone, a storyboard, and what was handed out.
+  if (plan && plan.flow && plan.chosen) {
+    let flow = null; try { flow = JSON.parse(fs.readFileSync(path.join(ff, 'flow.json'), 'utf8')); } catch { /* said below */ }
+    if (!flow) add('score', false, 'no score for the page: the build began without a shape', 'node flow.mjs init, check, score-brief, one fresh critic, choose (references/flow.md)');
+    else {
+      const c = node('flow.mjs', ['check', path.join(ff, 'flow.json'), '--json', '--no-history'], cwd); let out = null; try { out = JSON.parse(c.stdout); } catch { /* said below */ }
+      const pick = last('score choice'), wrong = out ? out.issues.filter((i) => i.level === 'fail') : [];
+      add('score', out && out.status === 'PASS' && pick && pick.pass, !out ? `the score cannot be read (${(c.stderr || '').trim().split('\n')[0]})` : wrong.length ? `score: ${wrong.slice(0, 3).map((i) => `${i.where}: ${i.text}`).join(' | ')}` : !pick ? 'the score was never chosen from three by a fresh critic' : !pick.pass ? `no score was good enough (best ${pick.total} of 30)` : `the score holds: ${out.arc}, ${out.acts} acts, ${out.screens} screens (${pick.total} of 30${pick.cold ? ', chosen by the builder looking cold: say so' : ''})`, wrong.length ? 'node flow.mjs check, then the change, in the score or in the page' : 'node flow.mjs score-brief, one fresh critic, node flow.mjs choose');
+      const seen = last('taste pick', (r) => r.name === 'signature'), took = last('signature'), sig = flow.signature || {}, same = took && (took.picked || null) === (sig.picked || null) && took.technique === sig.technique, sp = last('spike review'), sameSig = sp && sp.signature === signatureDigest(flow), sb = last('storyboard review'), sameShape = (r) => r && r.shape === shapeDigest(flow);
+      rendered('signature', seen && same, !seen ? 'the signature was not chosen from films: the first idea was built' : !same ? `the signature in the score is not the one that was chosen (${took ? `${took.picked}, ${took.technique}` : seen.winner})` : `the signature was chosen blind from ${seen.of} films by ${took.cold ? 'the builder looking cold: say so' : `${seen.jurors} juror(s)`}`, 'node flow.mjs signature, and after the blind choice node flow.mjs signature --take');
+      rendered('spike', sp && sameSig && (sp.pass || sp.accepted), !sp ? 'the signature was never proven alone' : !sameSig ? 'the signature changed after its spike was reviewed' : sp.pass ? `the signature passed alone, ${sp.total} of 25 in round ${sp.round}${sp.cold ? ' (the builder looked cold: say so)' : ''}` : sp.accepted ? `the signature DID NOT PASS (${sp.total} of 25); the user accepted it: say so` : `the signature did not pass alone: ${sp.total} of 25 in round ${sp.round}`, 'node flow.mjs spike-brief, one fresh juror, node flow.mjs spike');
+      rendered('storyboard', sameShape(sb) && (sb.pass || sb.accepted), !sb ? 'no storyboard was reviewed before the build' : !sameShape(sb) ? 'the acts or seams changed after the storyboard was reviewed' : sb.accepted ? `the storyboard DID NOT PASS (${sb.total} of 25); the user accepted it: say so` : sb.pass ? `the storyboard passed, ${sb.total} of 25` : `the storyboard did not pass: ${sb.total} of 25`, 'node storyboard.mjs render, brief, one fresh juror, check');
+    }
+  }
+
   // 3. Sketches compared by looking (L, XL), none of them a layout of the kit's.
   if (big) {
     const b = last('sketch board', (r) => Date.parse(r.at) >= since);
@@ -182,6 +210,13 @@ export function evaluate(cwd = process.cwd()) {
   const gaps = a && a.pass ? [...(unseen.length ? [`not audited at ${unseen.join(', ')}`] : []), ...(a.reduced ? [] : ['not audited with reduced motion']), ...(a.reducedHidden ? [`${a.reducedHidden} element(s) stay hidden under reduced motion`] : [])] : [];
   rendered('audit', good(a) && a.pass && !gaps.length, a ? (!a.pass ? `audit_page blockers: ${a.blockers.slice(0, 4).join('; ')}${age(a)}` : gaps.length ? `audit_page: ${gaps.join('; ')}${age(a)}` : `audit_page: no hard blockers at ${a.widths.join(', ')}, reduced motion included${age(a)}`) : 'the page was never rendered and audited', `node audit_page.mjs <page or URL>${big ? ' --viewports jury' : ''}   (then look at first.jpg, flatplan.jpg and sheet.jpg)`);
 
+  // What the audit measured of taste: each trigger is fixed, or answered with a fact.
+  if (plan && plan.taste && a && a.report) {
+    const m = node('taste.mjs', ['measure', path.resolve(cwd, a.report), '--json'], cwd);
+    let out = null; try { out = JSON.parse(m.stdout); } catch { /* reported below */ }
+    rendered('measures', good(a) && out && out.status === 'PASS', out ? (out.status === 'PASS' ? `taste, measured: nothing open${out.triggers.length ? ` (${out.triggers.length} answered with a reason)` : ''}${age(a)}` : `taste, measured: ${out.open.join(', ')}`) : `taste.mjs measure could not run: ${(m.stderr || '').trim().split('\n')[0]}`, 'node taste.mjs measure, then fix each, or answer it in .ff/taste.json, "justified"');
+  }
+
   // 9. The pictures the chosen frame planned: a page of type where pictures were promised was the measured failure of 0.4.0.
   const owed = chosen && chosen.pictures;
   if (owed && owed.pictures) {
@@ -206,13 +241,26 @@ export function evaluate(cwd = process.cwd()) {
       const open = refs.filter((id) => !judged.has(id));
       add('refs', open.length === 0, open.length ? `no verdict on ${open.length} of ${refs.length} reference(s): ${open.join(', ')}` : `a verdict on each of the ${refs.length} reference(s)`, `node force.mjs feedback ${open.join(' ') || '<id>'} --verdict used|adapted|unused|redundant|failed|generic [--note "why"]`);
     }
+    // The built page against its score, and the one hand that finished it.
+    if (plan && plan.flow && plan.chosen) {
+      const s = last('seams'), i = last('integration');
+      rendered('seams', good(s) && s.pass, !s ? 'nobody looked at the seams of the built page' : s.pass ? `every act keeps its length, and every seam was laid out${age(s)}` : `seams: ${s.faults.slice(0, 3).join('; ')}${age(s)}`, 'node seams.mjs <url>, then put right what it names');
+      rendered('integration', good(i) && i.pass, !i ? 'no record of one hand finishing the page' : i.pass ? `one finish, one motion, one type; ${i.removed} thing(s) taken out${age(i)}` : `the finishing pass is not done${age(i)}`, 'fill in .ff/integration.json, then node seams.mjs finish');
+    }
+    // Rounds judged by fresh jurors: passed, or stopped after the last one with the best round in place and the user told.
+    if (plan && plan.taste) {
+      const v = last('taste review'), there = v && v.bestSource === src.digest && !proof(v), passed = v && (v.verdict === 'PASS' || v.bestVerdict === 'PASS'), marks = v && Object.entries(v.bestMarks || v.marks || {}).map(([k, n]) => `${k} ${n}/25`).join(', ');
+      const text = !v ? 'no taste review: nobody but the builder has judged the taste of this page' : proof(v) ? `taste review: ${proof(v)}` : v.verdict === 'AGAIN' && !(there && passed) ? `taste review: round ${v.round} did not pass (${marks})` : !there ? `taste review: the page is not the round that was judged best (round ${v.best})`
+        : passed ? `taste review: PASS in round ${v.best} (${marks})` : v.cold ? `taste review: the builder marked its own page (${marks}), which is NOT A PASS; show the user the page and say so` : `taste review: stopped after round ${v.round} WITHOUT A PASS (${marks}); show the user the best round and say so`;
+      rendered('review', there && (passed || v.verdict === 'STOP'), text, !v || (v.verdict === 'AGAIN' && !passed) ? 'node review.mjs predict, open, three fresh jurors, close (references/taste.md §14)' : 'node review.mjs restore brings the best round back; a page that changed since is judged in a new round');
+    }
     const j = last('jury score');
     const shipped = good(j) && j.verdict === 'SHIP';
     const spent = good(j) && j.verdict === 'REFINE' && j.round >= j.limit;
     rendered('jury', shipped || spent, j ? (shipped ? `jury: SHIP (${j.total}/100)` : spent ? `jury: REFINE at the last round (${j.round}/${j.limit}); report what is still open` : `jury: ${j.verdict || 'invalid record'}${j.total != null ? ` (${j.total}/100)` : ''}, round ${j.round}/${j.limit}${age(j)}`) : 'no jury on the build', 'a separate juror fills .ff/jury.json from the rendered evidence (references/jury.md), then node jury_score.mjs .ff/jury.json');
   }
-  const failing = checks.filter((c) => !c.ok), notRun = checks.filter((c) => c.notRun).map((c) => c.id);
-  return { status: failing.length ? 'OPEN' : 'PASS', scope, limits: limitsFor(cwd), seen: !notRun.length, checks, failing: failing.map((c) => c.id), notRun, newest: src.file, source: src.digest };
+  const failing = checks.filter((c) => !c.ok), notRun = checks.filter((c) => c.notRun).map((c) => c.id), skipped = checks.filter((c) => c.skipped).map((c) => c.id);
+  return { status: failing.length ? 'OPEN' : 'PASS', scope, limits: limitsFor(cwd), seen: !notRun.length, checks, failing: failing.map((c) => c.id), notRun, skipped, newest: src.file, source: src.digest };
 }
 
 // The widths an audit must have covered: at L and XL the five the jury reads (audit_page.mjs --viewports jury),
@@ -234,8 +282,8 @@ function readJson(f) {
 function writeJson(f, d) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(d, null, 2) + '\n'); }
 
 function report(r) {
-  const L = [`GATE: ${r.status === 'PASS' ? (r.notRun.length ? 'PASS WITHOUT A BROWSER: nobody has seen this page, and the report has to say so' : 'PASS') : `not yet (${r.failing.length} open)`} · scope ${r.scope}`];
-  for (const c of r.checks) L.push(`  ${c.notRun ? 'none' : c.ok ? 'ok  ' : 'OPEN'} ${c.id.padEnd(12)} ${c.text}${!c.ok && c.fix ? `\n       → ${c.fix}` : ''}`);
+  const L = [`GATE: ${r.status === 'PASS' ? (r.notRun.length ? 'PASS WITHOUT A BROWSER: nobody has seen this page, and the report has to say so' : r.skipped.length ? 'PASS WITHOUT TASTE AND FLOW, and the report has to say so' : 'PASS') : `not yet (${r.failing.length} open)`} · scope ${r.scope}`];
+  for (const c of r.checks) L.push(`  ${c.notRun ? 'none' : c.skipped ? 'skip' : c.ok ? 'ok  ' : 'OPEN'} ${c.id.padEnd(12)} ${c.text}${!c.ok && c.fix ? `\n       → ${c.fix}` : ''}`);
   if (sayLimits(r.limits)) L.push(`  Limits set for this job, so name them in the report: ${sayLimits(r.limits)}`);
   return L.join('\n');
 }
@@ -253,10 +301,10 @@ function hookReason(r) {
 // The build's own working files: the proposal, the plan and the sketches. Not its evidence, which every check rewrites.
 function buildDigest(cwd) {
   const ff = path.join(cwd, '.ff'); let t = 0; const parts = [];
-  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
-  try { for (const f of fs.readdirSync(path.join(ff, 'sketches'))) files.push(path.join(ff, 'sketches', f)); } catch { /* no sketches */ }
+  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'taste.json', 'flow.json', 'integration.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
+  for (const d of ['sketches', 'scores', 'storyboard', 'review']) try { for (const f of fs.readdirSync(path.join(ff, d))) if (/\.(?:html|json)$/.test(f)) files.push(path.join(ff, d, f)); } catch { /* none yet */ }
   for (const f of files) { const d = fileDigest(f); if (d) { parts.push(d); t = Math.max(t, fs.statSync(f).mtimeMs); } }
-  return { digest: parts.join('').slice(0, 400), t };
+  return { digest: createHash('sha256').update(parts.join('')).digest('hex'), t };
 }
 
 async function hook() {

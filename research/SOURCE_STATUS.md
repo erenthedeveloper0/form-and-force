@@ -99,6 +99,19 @@ This is a snapshot. Re-run the audit rather than relying on it.
 | [Osmo](https://www.osmo.supply/): home, collection, 13 resource pages, licence, terms | **Verified live and inspected** (public pages only) | Categories, resource descriptions, licence terms. Member-only pages and code were not read (ledger J5) |
 | Twelve sites of the whole-site study ([SITE_STUDY.md](SITE_STUDY.md)) | **Verified live and inspected** for eleven; **Inaccessible** for one (HTTP 403) | Rendered with `audit_page.mjs`; screenshots kept locally and not redistributed |
 
+## Sources checked for taste and flow, 2026-12-21
+
+About seventy pages and papers were read for [TASTE_RESEARCH.md](TASTE_RESEARCH.md) and [FLOW_RESEARCH.md](FLOW_RESEARCH.md), which say beside each how much of it was read. These could not be read, or only in part:
+
+| Source | Status | What was inspected |
+|---|---|---|
+| Fast Company, "Having good taste won't save designers" | **Inaccessible** (HTTP 403) | Nothing. Not used |
+| Two articles on Medium, one on the 60-30-10 rule | **Inaccessible** (HTTP 403) | Nothing. Not used, so the share of an accent has no source here |
+| Material 2 and Apple's Human Interface Guidelines, type pages | **Inaccessible** (no body text came back) | Titles only. Not used |
+| three.js documentation: physical materials, colour management | **Partly accessible** (index only; HTTP 404) | Not used. Three.js Journey's free lesson is cited in their place |
+| glTF-Transform documentation page | **Inaccessible** (HTTP 404) | Nothing. Not used |
+| Three papers on model judges, one on designers' preferences | **Partly accessible** | The abstract and the main results, or the abstract alone, as marked in the table |
+
 ## Open items
 
 | Item | Status | Next step |

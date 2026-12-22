@@ -41,7 +41,8 @@ import { SHEET_CSS, dataUri, esc, launch, renderHtml, sleep, slug, stamp, openTa
 import { makeSheet } from './contact_sheet.mjs';
 import { LAYOUT_FACTS, rasterOf } from './layout_signature.mjs';
 import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
-import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary } from './page_probes.mjs';
+import { TASTE_FACTS } from './taste_facts.mjs';
+import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, holdAt, revealPass, revealVocabulary, waitStill } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
 import { NORMAL, limitsFor } from './limits.mjs';
@@ -430,6 +431,7 @@ async function auditViewport(browser, url, vp, dir, label) {
   }
   result.scrollYAfter = await page.evaluate(() => Math.round(window.scrollY)).catch(() => null);
   try { Object.assign(result, await page.evaluate(COLLECT, { isMobile, deviceWidth: vp.width })); } catch (e) { result.collectError = String(e.message || e).split('\n')[0]; }
+  await holdAt(page, 0).catch(() => {});   // the wheel above may still be gliding, and would take the first jump back
   if (opts.planTiles > 0 && !result.collectError) {
     try {
       result.plan = await capturePlan(page, vp, dir, label);
@@ -448,6 +450,7 @@ async function auditViewport(browser, url, vp, dir, label) {
     try { result.unrevealed = await revealPass(page, vp.height); } catch (e) { result.unrevealedError = String(e.message || e).split('\n')[0]; missed('content never revealed', e); }
     try { result.imagePresentation = await page.evaluate(IMAGE_FACTS); } catch (e) { missed('how the images are shown', e); }
     try { result.clippedText = await page.evaluate(CLIPPED_TEXT); } catch (e) { missed('letters cut off', e); }
+    try { await page.evaluate(() => window.scrollTo(0, 0)); result.taste = await page.evaluate(TASTE_FACTS); } catch (e) { missed('taste measures', e); }
     try { Object.assign(result, await page.evaluate(PICTURES_AND_WEIGHT)); } catch (e) { missed('pictures and weight', e); }
   }
   result.consoleErrors = log.consoleErrors; result.pageErrors = log.pageErrors;
@@ -461,11 +464,13 @@ async function capturePlan(page, vp, dir, label) {
   const height = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
   const screens = Math.max(1, Math.ceil(height / vp.height));
   const n = Math.min(opts.planTiles, screens);
-  const files = []; const collisions = new Set(); const over = [];
+  const files = []; const collisions = new Set(); const over = []; let restless = 0;
   for (let i = 0; i < n; i++) {
     const y = n === 1 ? 0 : Math.round(((height - vp.height) * i) / (n - 1));
     await page.evaluate((to) => window.scrollTo(0, to), y);
-    await sleep(i === 0 ? 200 : 340);
+    await sleep(200);
+    // Photographed at rest. A page that never rests (a band that runs, a film) is not waited for on every screen.
+    if (restless < 2 && !(await waitStill(page)).rest) restless++; else if (restless >= 2) await sleep(700);
     const f = path.join(dir, `${label}-plan-${String(i + 1).padStart(2, '0')}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 60 });
     files.push(f);
@@ -502,11 +507,11 @@ async function addPixelFacts(browser, report) {
 
 // first.jpg: the first screen at every viewport, plus a blurred greyscale copy
 // (the squint test). Read this before anything else.
-async function makeFirst(browser, report, dir, url) {
+async function makeFirst(browser, report, dir) {
   const tops = report.viewports.filter((v) => !v.navigationError && v.shots && v.shots[0]).map((v) => ({ label: v.viewport, file: v.shots[0] }));
   if (!tops.length) return null;
   const fig = (t, h) => `<figure><img style="height:${h}px" src="${dataUri(t.file)}"><figcaption>${esc(t.label)}</figcaption></figure>`;
-  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS}</style><h1>first screen · ${esc(url)}</h1>
+  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS}</style><h1>first screen</h1>
     <div class="row">${tops.map((t) => fig(t, 560)).join('')}</div>
     <h2>squint: masses and hierarchy only</h2><div class="row squint">${tops.map((t) => fig(t, 240)).join('')}</div>`;
   return renderHtml(browser, html, path.join(dir, 'first.jpg'));
@@ -514,10 +519,10 @@ async function makeFirst(browser, report, dir, url) {
 
 // flatplan.jpg: every sampled screen in reading order, small, so the page's
 // pacing can be judged as a sequence.
-async function makeFlatplan(browser, report, dir, url) {
+async function makeFlatplan(browser, report, dir) {
   const rows = report.viewports.filter((v) => v.plan && v.plan.files.length > 1);
   if (!rows.length) return null;
-  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .plan{display:flex;flex-wrap:wrap;gap:6px;max-width:1900px}</style><h1>flatplan · ${esc(url)}</h1>${rows.map((v) => {
+  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .plan{display:flex;flex-wrap:wrap;gap:6px;max-width:1900px}</style><h1>flatplan</h1>${rows.map((v) => {
     const w = parseInt(v.viewport, 10) < 900 ? 120 : 250;
     return `<h2>${esc(v.viewport)} · ${v.plan.screens} screen(s)${v.plan.sampled ? `, ${v.plan.files.length} sampled` : ''}</h2><div class="plan">${v.plan.files.map((f, i) => `<figure><img style="width:${w}px" src="${dataUri(f)}"><figcaption>${i + 1}</figcaption></figure>`).join('')}</div>`;
   }).join('')}`;
@@ -760,8 +765,8 @@ for (const raw of opts.urls) {
     if (shots.length && !report.sheet) report.sheet = await step('contact sheet', () => makeSheet(browser, shots, path.join(dir, 'sheet.jpg'), url));
     if (!report.unreachable && opts.planTiles > 0) {
       await step('pixel facts', () => addPixelFacts(browser, report));
-      if (!report.first) report.first = await step('first screen', () => makeFirst(browser, report, dir, url));
-      if (!report.flatplan) report.flatplan = await step('flatplan', () => makeFlatplan(browser, report, dir, url));
+      if (!report.first) report.first = await step('first screen', () => makeFirst(browser, report, dir));
+      if (!report.flatplan) report.flatplan = await step('flatplan', () => makeFlatplan(browser, report, dir));
     }
     return failed;
   };

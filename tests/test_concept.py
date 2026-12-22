@@ -180,8 +180,12 @@ class Concepts(Job):
         self.today()
         self.assertEqual(node("concept_check.mjs", "critic-brief", cwd=self.dir, env=self.env).returncode, 0)
         brief = (self.ff / "critic-brief.md").read_text(encoding="utf-8")
-        self.assertLess(brief.index("write down the six ideas"), brief.index("## T1"))
-        self.assertNotIn(self.FIRST["the-visitors-hand"][0], brief, "the critic does not read the author's own list")
+        self.assertIn("Write down the six ideas", brief)
+        second = (self.ff / "critic-treatments.md").read_text(encoding="utf-8")
+        for t in load(self.ff / "concepts.json")["treatments"]:
+            self.assertNotIn(t["idea"], brief, "what you would expect is written before the ideas can be seen")
+            self.assertIn(t["idea"], second)
+        self.assertNotIn(self.FIRST["the-visitors-hand"][0], brief + second, "the critic does not read the author's own list")
 
     def test_bespoke_motion_has_looked_at_the_kit(self):
         def unread(ts):
@@ -322,7 +326,7 @@ class Concepts(Job):
         self.answered()
         out = node("concept_check.mjs", "critic-brief", cwd=self.dir, env=self.env)
         self.assertEqual(out.returncode, 0, out.stderr)
-        brief = (self.ff / "critic-brief.md").read_text(encoding="utf-8")
+        brief = "".join((self.ff / f).read_text(encoding="utf-8") for f in ("critic-brief.md", "critic-treatments.md"))
         doc = load(self.ff / "concepts.json")
         self.assertIn(doc["treatments"][0]["idea"], brief)
         for s in doc["seeds"]:
@@ -508,6 +512,20 @@ const [scripts, dir] = process.argv.slice(1), load = (f) => JSON.parse(require('
             self.assertEqual(code, 1)
             self.assertTrue(any(i["step"] == "subject" and "facts" in i["text"] for i in got["issues"]))
         self.assertFalse((self.ff / "plan.json").exists(), "four tries at an idea do not deal around a subject nobody read")
+
+    def test_a_critic_who_is_still_reading_is_not_a_failed_idea(self):
+        self.answered()
+        (self.ff / "critic.json").unlink()
+        for n in range(4):
+            if n == 2:
+                (self.ff / "critic.json").write_text(json.dumps({"expected": ["one idea"] * 6}), encoding="utf-8")
+            code, got = self.check()
+            self.assertEqual((code, got["tries"].get("concept")), (1, None))
+        self.assertFalse((self.ff / "plan.json").exists(), "four checks without a critic do not throw the ideas away")
+        doc = load(self.ff / "concepts.json")
+        doc["treatments"][0]["fact"] = "F99"
+        (self.ff / "concepts.json").write_text(json.dumps(doc), encoding="utf-8")
+        self.assertEqual(self.check()[1]["tries"]["concept"], 1, "a fault in the idea itself still counts")
 
     def test_choose_takes_a_folder_for_the_tokens_and_brings_the_typefaces_home(self):
         self.answered()

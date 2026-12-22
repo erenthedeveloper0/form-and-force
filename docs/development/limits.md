@@ -65,6 +65,39 @@ Every hard limit in the skill and its tools, with a decision on each from the 0.
 | Similarity to a kit layout, a stock page or an earlier project | Calibrated thresholds | `layout_signature.mjs`, `design_facts.mjs` | Measured on real pages ([calibration](../../research/INSTRUMENT_CALIBRATION.md)). Change them with a new measurement only |
 | Contrast, keyboard use, target size | WCAG 2.2 AA | `audit_page.mjs`, [floor.md](../../skills/form-and-force/references/floor.md) | Not a matter of taste |
 
+## Taste: new in 0.5.1
+
+Numbers marked *default* are choices of this skill. No study was found for them ([taste research](../../research/TASTE_RESEARCH.md)).
+
+| Limit | Value | Where | Why |
+|---|---|---|---|
+| What a site always does, and never does | 3 and 3 | `taste.mjs` | *Default.* Few enough to hold in mind, and each is tied to a fact |
+| Loud sections | Quiet 1, composed 2, expressive and radical 3; never three sections in a row at one level | `taste.mjs` | *Default.* A page where everything is loud has no peak |
+| Words in a section | 35 where it is loud, 80 in the middle, 120 where it is quiet | `taste.mjs`, `measures.json` | *Default.* A reason in the ledger buys more |
+| A run that repeats a recent one | More than half of the decisions compared, against the last 6 projects | `taste.mjs` | *Default.* It is sent back, and a reason with a fact answers it |
+| A juror's eye | 5 of 6 pairs right | `jurors.mjs` | By guessing, about one in sixty would get there with three answers to choose from |
+| To pass a taste review | 18 of 25 from each of three jurors, nothing under 3 | `jurors.mjs` | *Default*, kept from the first scored build |
+| Taste rounds | 3, then the user decides | `review.mjs` | The first scored build went to four and did not pass. More rounds were not what it lacked |
+
+## Flow: new in 0.5.1
+
+Numbers marked *default* are choices of this skill ([flow research](../../research/FLOW_RESEARCH.md)). A length can be passed with a reason in the score.
+
+| Limit | Value | Where | Why |
+|---|---|---|---|
+| Screens an act may run | Open 2.5, explain and prove 2, decide, act and close 1.5, the signature and its return 4 | `techniques.json` | *Default.* An act of the first scored build ran 6.8 screens with empty stretches |
+| Screens in which the scroll is held | 3 | `techniques.json` | *Default.* People recover from a short takeover and lose their place in a long one |
+| Screens of a page | Quiet 10, composed 13, expressive 16, radical 18 | `techniques.json` | *Default* |
+| A stretch in which nothing changes | 1.5 screens | `seams.mjs` | *Default.* It is a question at 1440 and at 390 |
+| Supporting moments, heavy techniques, WebGL surfaces, small responses, quiet acts | By register | `techniques.json` | *Default.* One moment is loud because the others are not |
+| Fades and hard cuts | 1 and 2 on a page | `score.mjs` | *Default.* A fade says that something ended |
+| Scores to choose from | 3, of different shape, verb and fact; 20 of 30 to be chosen | `flow.mjs` | *Default* |
+| Films to choose the signature from | 3, by three jurors | `flow.mjs` | *Default.* One idea that reads well is not a choice |
+| To pass the spike or the storyboard | 18 of 25, nothing marked 1 | `flow.mjs`, `storyboard.mjs` | *Default*, kept from the first scored build |
+| Rounds for each | 3, then the user decides; each follows a change | `jurors.mjs` | The first scored build went to four |
+| Material marked low from one source | 2 rounds, then another source | `flow.mjs` | Four rounds of other shaders left it at 2 |
+| An act's files | 60 KB of script, 700 KB a picture, 4 ms a frame | `builder-rules.md` | *Default.* Told to builders. The audit measures the page |
+
 ## Hooks: kept
 
 | Limit | Value | Where | Why it stays |

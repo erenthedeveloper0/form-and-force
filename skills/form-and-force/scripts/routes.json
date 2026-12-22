@@ -94,6 +94,16 @@
   },
   {
    "stage": "direct",
+   "ref": "references/taste.md",
+   "sections": "§1–2, §15",
+   "why": "The taste brief, written before the first sketch: the one idea, always and never, the spending, the second cliché, the voice and the ledger. A sketch is not handed out before it holds.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "direct",
    "ref": "references/concept.md",
    "why": "How a page or site gets its one idea: the brand material, twelve seeds, what kills the obvious, three treatments, the cold critic, the execution map and the proposal. The core of the method.",
    "scopes": [
@@ -124,6 +134,27 @@
    "stage": "direct",
    "ref": "assets/direction-brief.md",
    "why": "The one-screen brief written at commitment, read by the jury last.",
+   "scopes": [
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "direct",
+   "ref": "references/flow.md",
+   "sections": "§1–6",
+   "why": "After a frame is chosen: three scores from three arcs and one cold choice, the signature chosen by eye and proven alone, and the storyboard. No section is built before these hold.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "derive",
+   "ref": "references/taste.md",
+   "sections": "§3–13",
+   "why": "What good means for type, colour, composition, pacing, motion, material, imagery, words, detail and fluency, each with tests, its usual fault and what to do instead.",
    "scopes": [
     "M",
     "L",
@@ -216,6 +247,25 @@
    ]
   },
   {
+   "stage": "build",
+   "ref": "references/flow.md",
+   "sections": "§7–10",
+   "why": "What each builder is handed, how the acts are joined, and the one hand that finishes: every seam and every length looked at, one finish, one motion, one type, and something taken out.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "build",
+   "ref": "assets/builder-rules.md",
+   "why": "Files, tests at every width, reduced motion and limits for whoever builds an act.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
    "stage": "floor",
    "ref": "references/floor.md",
    "why": "The ten hard gates, the failures fixed without exception, the registry of defaults and how to justify a trigger.",
@@ -287,6 +337,16 @@
     "L",
     "XL",
     "review"
+   ]
+  },
+  {
+   "stage": "jury",
+   "ref": "references/taste.md",
+   "sections": "§13–14, §16",
+   "why": "When a page is finished, how a round is judged against the best so far by jurors whose eye was checked, and how a measured trigger is answered.",
+   "scopes": [
+    "L",
+    "XL"
    ]
   },
   {
