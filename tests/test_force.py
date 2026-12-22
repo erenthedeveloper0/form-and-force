@@ -372,7 +372,7 @@ class Feedback(Temp):
 
     def test_the_gate_asks_for_a_verdict_on_each_reference_it_handed_over(self):
         env = {**os.environ, **self.env}
-        out = run([NODE, str(SCRIPTS / "start.mjs"), "Make me a portfolio website.", "--seed", "refs", "--history", self.history], cwd=self.dir, env=env)
+        out = run([NODE, str(SCRIPTS / "start.mjs"), "Make me a portfolio website.", "--deal", "--seed", "refs", "--history", self.history], cwd=self.dir, env=env)
         self.assertEqual(out.returncode, 0, out.stderr)
         run([NODE, str(SCRIPTS / "start.mjs"), "choose", "A", "--history", self.history], cwd=self.dir, env=env)
         refs = load(Path(self.dir, ".ff", "plan.json"))["chosen"]["refs"]
@@ -509,6 +509,19 @@ class Rendered(Temp):
     def test_the_scenes_play_and_clean_up(self):
         self.play("gallery-scenes.html")
 
+    def test_a_seam_that_is_closed_is_not_a_surface_that_failed(self):
+        """A seam opens as its picture leaves the screen. On a page that does not scroll it stays closed, and draws nothing.
+        Longer pages failed now and then for the same reason, when the check happened to find a seam closed."""
+        kit = SKILL / "assets" / "kit"
+        page = Path(self.dir, "seam.html")
+        shutil.copytree(kit, Path(self.dir, "kit"))
+        page.write_text(f'''<!doctype html><html lang="en"><head><title>x</title><link rel="stylesheet" href="kit/ff-kit.css"><script type="module" src="kit/ff-kit.js"></script>
+<style>body{{margin:0}}main{{height:100vh;overflow:clip}}header{{height:100vh}}img{{width:100%;height:100%;object-fit:cover;display:block}}</style></head>
+<body><main><h1 style="position:absolute">Words</h1><header data-ff="material-seam" data-ff-opts=\'{{"as":"thread"}}\'><img src="kit/placeholders/material.svg" alt="A placeholder" width="1400" height="1050"></header></main></body></html>''', encoding="utf-8")
+        out = run([NODE, str(SCRIPTS / "kit.mjs"), "check", str(page), "--no-plan", "--widths", "1440"], cwd=self.dir, env=self.env_pw())
+        self.assertIn("material-seam yes", out.stdout, out.stdout[-600:] + out.stderr[-600:])
+        self.assertEqual(out.returncode, 0, out.stdout[-600:])
+
     def test_the_surfaces_play_and_clean_up(self):
         self.play("gallery-surfaces.html")
 
@@ -545,15 +558,17 @@ r.scrambleText = await page.evaluate(() => document.querySelector('[data-ff="scr
 y = await top('[data-ff="observer-slides"]');
 await page.evaluate((y) => scrollTo(0, y + 5), y); await sleep(700);
 const cur = () => page.evaluate(() => [...document.querySelectorAll('[data-ff="observer-slides"] [data-ff-slide]')].findIndex((s) => s.getAttribute('aria-current') === 'true'));
+// Wait for that much played animation, not for the clock: without a GPU the first paint of a new drawing can hold the frames for over a second, and GSAP counts such a gap as one frame.
+const played = (ms) => page.evaluate((ms) => new Promise((done) => { let left = ms, last = 0; const step = (t) => { if (last) left -= Math.min(t - last, 34); last = t; left > 0 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); }), ms);
 r.slides = [await cur()];
 await page.mouse.move(700, 450);
-await page.mouse.wheel(0, 120); await sleep(1600); r.slides.push(await cur());
-await page.keyboard.press('ArrowDown'); await sleep(1600); r.slides.push(await cur());
+await page.mouse.wheel(0, 120); await played(1600); r.slides.push(await cur());
+await page.keyboard.press('ArrowDown'); await played(1600); r.slides.push(await cur());
 y = await top('[data-ff="shared-detail"]');
 await page.evaluate((y) => scrollTo(0, y - 100), y); await sleep(600);
-await page.click('[data-ff="shared-detail"] [data-ff-detail-item]'); await sleep(1200);
+await page.click('[data-ff="shared-detail"] [data-ff-detail-item]'); await played(1200);
 r.detailOpen = await page.evaluate(() => ({ open: document.querySelector('.ff-detail').open, focus: document.activeElement.className }));
-await page.keyboard.press('Escape'); await sleep(1200);
+await page.keyboard.press('Escape'); await played(1200);
 r.detailClosed = await page.evaluate(() => ({ open: document.querySelector('.ff-detail').open, focus: document.activeElement.tagName + ' ' + (document.activeElement.getAttribute('href') || '') }));
 y = await top('[data-ff="compare"]');
 await page.evaluate((y) => scrollTo(0, y - 150), y); await sleep(2200);
@@ -597,9 +612,10 @@ await page.waitForFunction(() => {
   const ks = [...document.querySelectorAll('[data-ff="telegram-type"] [data-ff-key]')];
   if (!ks.every((k) => Number(getComputedStyle(k).opacity) === 1)) return false;
   gsap.globalTimeline.pause(); return true;
-}, null, { timeout: 8000, polling: 'raf' });
+}, null, { timeout: 30000, polling: 'raf' });
 r.gist = await shown();
-await page.evaluate(() => { gsap.globalTimeline.resume(); });   // braces: a returned timeline would be serialised whole
+// GSAP counts a frame of more than half a second as 33 ms, so on a busy machine the rest would take minutes. From here on it keeps real time.
+await page.evaluate(() => { gsap.ticker.lagSmoothing(0); gsap.globalTimeline.resume(); });   // braces: a returned timeline would be serialised whole
 await page.waitForFunction(() => !document.querySelector('[data-ff="telegram-type"] .ff-rest'), null, { timeout: 8000 });
 r.text = await page.evaluate(() => document.querySelector('[data-ff="telegram-type"]').textContent);
 console.log(JSON.stringify(r));

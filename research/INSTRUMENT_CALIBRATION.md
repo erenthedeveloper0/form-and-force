@@ -95,6 +95,20 @@ Hover, drag and consent dialogs are still not exercised on live sites; the probe
 
 `uniform-reveal`, `common-type`, `default-palette`, `heading-over-grid`, `one-mould`, `split-run`, `no-second-scene`, `text-heavy`, `icon-row`, `boxed-in`, `stat-row`, `stock-actions`, `glow` and `empty-box` were tuned on fixture pages and the kit's own pages only. They have not been run on the 19 reference sites and 11 templates, so how well they separate strong work from stock work is unknown, and [jury.md](../skills/form-and-force/references/jury.md) §8 says so beside each. `text-over-picture` estimates contrast from the pixels under the words and is an engineering question.
 
+## The layout signature, 0.5.1
+
+`layout_signature.mjs` measures whether a sketch is one of the kit's own layouts in other clothes. It was calibrated on the 18 layouts the kit ships (15 compositions and 3 experiences), each compared with three things: itself re-dressed (new words, colours and faces), itself edited (sections moved, resized or removed), and the other 17.
+
+| Signature | Fails at | Re-dressed | Edited | Other layouts | Caught |
+|---|---|---|---|---|---|
+| Rendered (browser) | 0.72, warns at 0.64 | lowest 0.83 | lowest 0.62, median 0.76 | 95th percentile 0.45, highest 0.91 | 18 of 18 re-dressed, 12 of 18 edited |
+| Source (no browser) | 0.55, warns at 0.35 | lowest 1.0 | lowest 0.74 | 95th percentile 0.11, highest 0.96 | 18 of 18 re-dressed, 18 of 18 edited |
+
+- **What it misses.** The rendered signature passes six edited layouts: broadsheet, index-table, overlap-pair, specimen-sheet, strata-bands and swiss-axis. The source signature catches all six, so both are run when a browser is there.
+- **The highest scores between two different layouts are true.** Three experiences are built on compositions: index-table and studio-index (0.91), margin-column and margin-longread (0.90), monolith-open and aperture-chronicle (0.75). The next highest pair is 0.61, under the warning.
+- **One false alarm was found in a real build, and corrected.** A sketch drawn from nothing for VisionPilot scored 0.76 against aperture-chronicle, because a picture filled the screen in both. A picture that fills both screens stands nowhere in particular, so it now counts for a fifth of its weight and the words on it decide. The sketch scores 0.68, a warning; the other two sketches of that build score 0.39 and 0.19. Re-dressed copies of the two kit layouts that open on a full picture still score 0.98, and the table above did not change.
+- **Not measured.** The thresholds come from the kit's own pages and edits made by a script. How often a sketch written from scratch comes near a kit layout by chance is known only from the sites built for this release: so far three sketches of one build.
+
 ## Reproducing it
 
 Run the command above for each URL into its own `--out` directory, then count the question ids in each `report.json` (`viewports[].design.read.questions`). Screenshots of third-party sites are not kept in this repository (see [README.md](README.md#third-party-material)). The fixture pages and their recorded facts are in `tests/fixtures/`, and `tests/test_rendered_tools.py` re-measures them when a browser is available.

@@ -28,13 +28,15 @@
 //
 // Actions: click:<sel> (a tap at a touch width) · hover:<sel> · unhover · focus:<sel> · blur ·
 //   key:<Key> · type:<sel>=<text> · scroll:<px|sel|bottom> · drag:<sel>:<dx>,<dy> · goto:<path|url> ·
-//   back · forward · reload · resize:<WxH> · wait:<ms> (a last resort, at most 3000)
+//   back · forward · reload · resize:<WxH> · wait:<ms> (a last resort, at most 10000)
 // Checks: visible:<sel> · hidden:<sel> · attr:<sel>[name=value] (or [name], [!name]) · focus:<sel> ·
 //   focus-in:<sel> · text:<sel>~=<words> · count:<sel>=<n> · url~=<part> · in-view:<sel> ·
 //   revealed (nothing on screen left invisible) · settled (nothing finite still animating)
 //
 // Motion driven by a hand-written requestAnimationFrame loop is invisible to the
-// settle check: give those steps a wait. Exit: 0 every check passed · 1 an
+// settle check: give those steps a wait. An interaction that has nothing to
+// operate under reduced motion says so with "reduced": "<what is shown instead>"
+// and is reported as not run there. Exit: 0 every check passed · 1 an
 // interaction or a probe failed · 2 usage, an unreadable inventory or a missing
 // browser. Playwright is resolved as in audit_page.mjs. Zero dependencies; Node 18+.
 
@@ -44,6 +46,7 @@ import { fileURLToPath } from 'node:url';
 import { launch, parseViewports, sleep, slug, stamp, openTarget, toUrl } from './browser.mjs';
 import { ASSERT, LIFECYCLE, LIFECYCLE_READ, SETTLED, UNREVEALED, revealPass, waitSettled } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
+import { optionError } from './input.mjs';
 
 const argv = process.argv.slice(2);
 const die = (msg) => { console.error('interaction_check: ' + msg); process.exit(2); };
@@ -82,7 +85,7 @@ if (argv.includes('--help') || argv.includes('-h') || !argv.length) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(argv.length ? 0 : 2);
 }
-for (const a of argv) if (a.startsWith('--') && !VALUED.includes(a) && !['--no-reduced', '--no-probes', '--json'].includes(a)) die(`unknown option ${a}. See --help.`);
+{ const wrong = optionError(argv, { values: VALUED.map((v) => v.slice(2)), flags: ['no-reduced', 'no-probes', 'json'] }); if (wrong) die(wrong); }
 const target = argv.find((a, i) => !a.startsWith('--') && !VALUED.includes(argv[i - 1]));
 if (!target) die('pass a URL or an HTML file. See --help.');
 if (!/^[a-z]+:\/\//i.test(target) && !fs.existsSync(target)) die(`no such file: ${target}`);
@@ -97,7 +100,7 @@ function parseAction(text, where) {
   if (a.kind === 'type' && !a.arg.includes('=')) die(`${where}: type takes <selector>=<text>`);
   if (a.kind === 'drag' && !/^(.+):(-?\d+),(-?\d+)$/.test(a.arg)) die(`${where}: drag takes <selector>:<dx>,<dy>`);
   if (a.kind === 'resize') { try { parseViewports(a.arg); } catch (e) { die(`${where}: ${e.message}`); } }
-  if (a.kind === 'wait' && !(Number(a.arg) >= 0 && Number(a.arg) <= 3000)) die(`${where}: wait takes 0 to 3000 ms; prefer a check that waits for the state`);
+  if (a.kind === 'wait' && !(Number(a.arg) >= 0 && Number(a.arg) <= 10000)) die(`${where}: wait takes 0 to 10000 ms; prefer a check that waits for the state`);
   return a;
 }
 function parseCheck(text, where) {
@@ -113,7 +116,7 @@ function parseCheck(text, where) {
   return null;
 }
 let plan = { interactions: [] };
-const planFile = opt('plan');
+const planFile = opt('plan') || (fs.existsSync('.ff/interactions.json') ? '.ff/interactions.json' : null);   // a build's own inventory is played by default: without it, only the probes run
 if (planFile) {
   try { plan = JSON.parse(fs.readFileSync(planFile, 'utf8')); } catch (e) { die(`cannot read ${planFile} (${e.code || e.message}). Start from: interaction_check.mjs template > ${planFile}`); }
   if (!plan || typeof plan !== 'object' || Array.isArray(plan) || !Array.isArray(plan.interactions)) die(`${planFile} is not an inventory: it needs an "interactions" list. Start from: interaction_check.mjs template`);
@@ -127,9 +130,10 @@ const inventory = plan.interactions.map((x, i) => {
   const list = (k, fn) => (x[k] === undefined ? null : Array.isArray(x[k]) ? x[k].map((v) => fn(v, `${where} ${k}`)) : die(`${where}: ${k} is a list`));
   const it = { id: x.id, why: x.why || '', kind: x.kind || '', before: list('before', parseAction) || [], do: list('do', parseAction), expect: list('expect', parseCheck) || [],
     undo: list('undo', parseAction), expectUndone: list('expectUndone', parseCheck) || [], touch: list('touch', parseAction), touchUndo: list('touchUndo', parseAction),
-    repeat: x.repeat === undefined ? null : Number(x.repeat), interrupt: x.interrupt, viewports: x.viewports || null };
+    repeat: x.repeat === undefined ? null : Number(x.repeat), interrupt: x.interrupt, viewports: x.viewports || null, reduced: x.reduced === undefined ? null : x.reduced };
   if (!it.do || !it.do.length) die(`${where} has nothing to do ("do": the actions that trigger it)`);
   if (!it.expect.length) die(`${where} checks nothing ("expect": the state it must reach)`);
+  if (it.reduced !== null && !(typeof it.reduced === 'string' && it.reduced.trim().split(/\s+/).length >= 5)) die(`${where}: reduced is a sentence saying what the page shows instead when there is nothing to operate under reduced motion (leave it out to run the interaction there too)`);
   if (it.repeat !== null && !(Number.isInteger(it.repeat) && it.repeat >= 1 && it.repeat <= 10)) die(`${where}: repeat takes 1 to 10`);
   return it;
 });
@@ -355,7 +359,10 @@ async function runProbes(browser, vp, reduced) {
   const tap = (sel) => (touch ? page.tap(sel, { timeout: 3000 }) : page.click(sel, { timeout: 3000 }));
   const at = await life(page);
   if (at && at.duplicates.length) add('handlers', 'FAIL', `the same code is attached more than once to one element for one event: ${at.duplicates.slice(0, 4).join(', ')}. Usually a second initialisation: make the setup idempotent, or clean up before running it again`);
-  const rest = await page.evaluate(LIFECYCLE_READ, { idleMs: 1000 }).catch(() => null);
+  const atRest = () => page.evaluate(LIFECYCLE_READ, { idleMs: 1000 }).catch(() => null);
+  let rest = await atRest();
+  // An opening drawn by a hand-written loop is invisible to the settle check: look again once it has had time to end.
+  if (rest && rest.rafPerSecond > 20) { await sleep(4000); rest = await atRest(); }
   if (rest && rest.rafPerSecond > 20) add('idle', 'NOTE', `${rest.rafPerSecond} animation frames a second are requested with nothing happening. A loop that runs at rest costs battery: is something moving that should, or should it stop when idle or off screen?`);
   if (!reduced) {
     const rev = await revealPass(page, vp.height).catch(() => null);
@@ -454,7 +461,7 @@ try {
   if (withReduced) {
     if (probes) report.probes.push(...(await runProbes(browser, viewports[0], true)).filter((p) => p.id === 'reveal' || p.status === 'FAIL'));
     // Each interaction once more with reduced motion, at the widest width it is meant for.
-    for (const it of inventory) { const vp = viewports.find((v) => appliesAt(it, v)); if (vp) report.interactions.push(await runInteraction(browser, it, vp, true)); }
+    for (const it of inventory) { const vp = viewports.find((v) => appliesAt(it, v)); if (vp) report.interactions.push(it.reduced ? { id: it.id, viewport: label(vp), motion: 'reduced', status: 'NOT RUN', failures: [], notes: [`the inventory says there is nothing to operate under reduced motion: ${it.reduced.trim()}`] } : await runInteraction(browser, it, vp, true)); }
   }
 } finally { await browser.close(); await opened.close(); }
 // An interaction planned only for widths that were not checked has not passed: it was not run.

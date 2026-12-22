@@ -5,7 +5,7 @@
 // carry type. Lines are drawn with a measured width, so they stay crisp.
 //   <section data-ff="contour" style="--ff-c1:<ground>;--ff-c2:<line>;--ff-c4:<index line>"> … </section>
 // opts: lines (14), scale (1.6), speed (0.02), width (px, 1), index (every n lines, 5), seed.
-import { createSurface, HEAD, NOISE } from './gl.js';
+import { createSurface, HEAD, NOISE, pixelRatio } from './gl.js';
 export const meta = { runsStill: true };
 
 const FRAG = HEAD + NOISE + `
@@ -33,6 +33,6 @@ void main(){
 }`;
 
 export default function mount(el, o, { still }) {
-  const s = createSurface(el, { frag: FRAG, still: !!still, uniforms: { uLines: o.lines ?? 14, uScale: o.scale ?? 1.6, uSpeed: o.speed ?? 0.02, uWidth: o.width ?? 1, uIndex: o.index ?? 5, uDpr: Math.min(devicePixelRatio || 1, 1.5), ...(o.seed != null ? { uSeed: o.seed } : {}) } });
+  const s = createSurface(el, { frag: FRAG, still: !!still, uniforms: { uLines: o.lines ?? 14, uScale: o.scale ?? 1.6, uSpeed: o.speed ?? 0.02, uWidth: o.width ?? 1, uIndex: o.index ?? 5, uDpr: pixelRatio(), ...(o.seed != null ? { uSeed: o.seed } : {}) } });
   return { destroy: s.destroy, surface: s };
 }

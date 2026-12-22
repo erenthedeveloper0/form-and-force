@@ -49,14 +49,15 @@ Twin test: structural / first screen only / finish only / worse
 Uniqueness:
 Interactions:
 
-  /16  art-direction
-  /14  composition
-  /16  motion
-  /12  imagery
-  /12  components
-  /10  specificity
-   /7  typography
-   /5  originality
+  /14  concept
+  /12  art-direction
+  /12  composition
+  /14  motion
+  /11  imagery
+  /11  components
+   /8  specificity
+   /6  typography
+   /4  originality
    /8  finish
   /100 · disqualifiers open:     · findings:   concept ·   system ·   execution
 

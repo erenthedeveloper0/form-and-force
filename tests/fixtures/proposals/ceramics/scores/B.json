@@ -1,0 +1,264 @@
+{
+ "version": 2,
+ "register": "radical",
+ "scope": "L",
+ "sharedCanvas": true,
+ "arc": {
+  "id": "zoom-in",
+  "why": "Everything a potter looks at is small, and each step nearer shows something the last could not.",
+  "peak": "A3"
+ },
+ "verb": {
+  "id": "travel",
+  "fact": "F5",
+  "states": []
+ },
+ "thread": {
+  "what": "a round hole",
+  "fact": "F5",
+  "opens": "It is one bright dot in a dark door.",
+  "changes": {
+   "A2": "It is the full stop at the end of the sentence.",
+   "A4": "It is the mouth of the cup, seen from above."
+  },
+  "closes": "It is the maker's mark, pressed into bare clay."
+ },
+ "signature": {
+  "act": "A1",
+  "technique": "zoom-through",
+  "input": [
+   "scroll"
+  ],
+  "keyboard": "Enter on the dot goes through it.",
+  "phone": "The dot opens under the thumb, taller than it is wide.",
+  "reduced": "The door, and beside it the inside of the kiln.",
+  "returns": {
+   "act": "A5",
+   "change": "The view comes out of the mark on a foot, and the door is behind the visitor."
+  },
+  "candidates": [
+   {
+    "id": "S1",
+    "fact": "F2",
+    "technique": "fluid-reveal",
+    "does": "a full screen of even glow cools as the page scrolls, and eleven pots come out of it, edges first",
+    "input": [
+     "scroll"
+    ]
+   },
+   {
+    "id": "S2",
+    "fact": "F5",
+    "technique": "zoom-through",
+    "does": "a dark door with one burning hole the width of an eye, which opens until the visitor is inside",
+    "input": [
+     "scroll"
+    ]
+   },
+   {
+    "id": "S3",
+    "fact": "F10",
+    "technique": "morph",
+    "does": "one curve stands alone, then turns once round its axis and is a jar",
+    "input": [
+     "press"
+    ]
+   }
+  ]
+ },
+ "atmosphere": {
+  "grain": "fine grain in the glow only, gone in daylight",
+  "grade": "orange-white falling to iron brown, then plain day",
+  "light": "the pots give off the light until 500 degrees, then one window from the left",
+  "depth": "the back wall of the kiln is never sharp",
+  "texture": "",
+  "sound": ""
+ },
+ "acts": [
+  {
+   "id": "A1",
+   "row": "open",
+   "title": "A hole the width of an eye",
+   "beat": "O1 SIG",
+   "role": "open",
+   "loud": "loud",
+   "screens": 2.5,
+   "held": 2,
+   "step": "4 m",
+   "task": "Come up to the door and look in.",
+   "technique": "zoom-through",
+   "fact": "F5",
+   "earned": "The spyhole is the only view into a firing, and it is as wide as an eye, so the visitor has to come that close.",
+   "owner": "signature",
+   "details": [
+    "the dot grows by a little when the pointer comes near",
+    "the door's iron is warm to the pointer: it glows where the pointer rests"
+   ],
+   "reduced": "The door, then the inside, one under the other.",
+   "phone": "The same path, half as long.",
+   "material": {
+    "kind": "scan",
+    "what": "a sheet of old iron with rust at its edge, lit only by the hole in it",
+    "origin": "polyhaven:rusty_metal_02",
+    "licence": "CC0"
+   },
+   "shows": "A bright dot in a dark door grows until its edge has left the screen on every side."
+  },
+  {
+   "id": "A2",
+   "row": "J1",
+   "title": "Behind the brick",
+   "beat": "J1",
+   "role": "explain",
+   "loud": "quiet",
+   "screens": 1,
+   "held": 0,
+   "step": "1.6 m",
+   "task": "Learn why nobody opens it yet.",
+   "technique": null,
+   "enter": {
+    "handoff": "zoom-through",
+    "crosses": "the bright dot",
+    "how": "The dot is the whole screen, and then only a warm ground with one sentence on it."
+   },
+   "owner": "builder-2",
+   "details": [
+    "the sentence can be selected and copied without the full stop that is a hole"
+   ]
+  },
+  {
+   "id": "A3",
+   "row": "J2",
+   "title": "The shelf",
+   "beat": "J2",
+   "role": "prove",
+   "loud": "loud",
+   "screens": 2,
+   "held": 0,
+   "step": "0.7 m",
+   "task": "Walk along eleven pots.",
+   "technique": "count-the-units",
+   "fact": "F15",
+   "earned": "One firing holds about forty pieces, and eleven of them are here, so the shelf runs off both ends.",
+   "enter": {
+    "handoff": "light-change",
+    "crosses": "the warm ground",
+    "how": "The ground cools until there is a shelf in it."
+   },
+   "owner": "builder-3",
+   "details": [
+    "the shelf follows a drag and stops at a pot, never between two",
+    "each pot casts the same shadow, to the right"
+   ],
+   "reduced": "Eleven pots in two rows.",
+   "phone": "A drag along the shelf.",
+   "material": {
+    "kind": "photo",
+    "what": "eleven thrown pots on one worn shelf, in soft light from a window on the left",
+    "origin": "the owner",
+    "licence": "the owner's"
+   },
+   "shows": "The shelf slides past at the speed of a walk, and stops wherever a pot is in the middle."
+  },
+  {
+   "id": "A4",
+   "row": "J3",
+   "title": "The cup",
+   "beat": "J3",
+   "role": "prove",
+   "loud": "mid",
+   "screens": 1.5,
+   "held": 0,
+   "step": "0.12 m",
+   "task": "See the line where the glaze stops.",
+   "technique": "lens",
+   "fact": "F9",
+   "earned": "The glaze stops at the foot, and the bare clay shows there, so the lens is put where a buyer turns the cup over.",
+   "enter": {
+    "handoff": "carry",
+    "crosses": "one cup",
+    "how": "One cup leaves the shelf and comes forward, and the others leave it alone."
+   },
+   "owner": "builder-4",
+   "details": [
+    "the lens keeps to the cup and shows no empty ground",
+    "arrow keys move the lens by a centimetre"
+   ],
+   "reduced": "The foot at twice its size beside the cup.",
+   "phone": "The lens follows one finger.",
+   "shows": "A round glass lies on the foot of the cup and shows the line where the glaze ran and stopped."
+  },
+  {
+   "id": "A5",
+   "row": "J4",
+   "title": "The mark on the foot",
+   "beat": "J4",
+   "role": "act",
+   "loud": "quiet",
+   "screens": 1.5,
+   "held": 0,
+   "step": "0.02 m",
+   "task": "Ask for a piece with this mark.",
+   "technique": "zoom-through",
+   "fact": "F9",
+   "earned": "The mark is pressed where the bare clay shows, and it is the last thing before the hand lets go.",
+   "enter": {
+    "handoff": "turn-round",
+    "crosses": "the cup",
+    "how": "The cup turns over, and the form stands under its foot."
+   },
+   "owner": "signature",
+   "details": [
+    "the mark presses in when the form is sent"
+   ],
+   "reduced": "The mark, then the form.",
+   "phone": "The same.",
+   "shows": "The view goes into the pressed mark and comes out in front of the closed door."
+  },
+  {
+   "id": "A6",
+   "title": "The name",
+   "beat": "",
+   "role": "close",
+   "loud": "quiet",
+   "screens": 0.5,
+   "held": 0,
+   "step": "0.004 m",
+   "task": "Leave with the name and what is assumed.",
+   "technique": "signature-draw",
+   "fact": "F9",
+   "earned": "The maker marks the foot by hand, so the name is drawn once, as a hand draws it.",
+   "enter": {
+    "handoff": "settle",
+    "crosses": "",
+    "how": "The clay of the foot becomes the plain ground."
+   },
+   "owner": "builder-6",
+   "details": [
+    "the drawn name is a link to the top"
+   ],
+   "reduced": "The name, drawn.",
+   "phone": "The same.",
+   "shows": "The name is scratched into the clay in one go, as a potter does it."
+  }
+ ],
+ "details": [
+  "text links are underlined in the glow's colour, which cools to ink on hover",
+  "focus is a 2 px ring in the ink, 3 px away from the thing",
+  "the temperature in the corner is a button: it opens the four stops as a list",
+  "pressing any control moves it 2 px down and back within 120 ms",
+  "numbers are set in figures of one width, so that nothing shifts as they fall",
+  "the pointer over a pot shows its clay in grams beside its name",
+  "the arrow keys move from pot to pot in the order of the shelf",
+  "a field that is wrong says what is missing under its own line",
+  "the menu is one word until the page has cooled, then three",
+  "selected text takes the colour of the glow at that place",
+  "after a minute without a movement the glow drifts by a few degrees and back",
+  "the page's title in the tab counts the temperature down"
+ ],
+ "performance": {
+  "first": "the line and the colour of the ground, both plain HTML and CSS, before any script",
+  "heavy": "the surface that draws the glow, started after the line has painted",
+  "phone": "four pots in place of eleven, and half the steps in the shader"
+ }
+}

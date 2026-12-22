@@ -19,6 +19,7 @@ secrets.yaml
 
 # Personal Claude Code settings
 .claude/settings.local.json
+.claude/worktrees/
 CLAUDE.local.md
 
 # Python
@@ -60,3 +61,8 @@ research/captures/*/*.jpg
 research/captures/*/*.jpeg
 research/captures/*/*.png
 research/captures/*/*.webp
+
+# Rendered evidence of the examples. The pictures worth keeping are copied to examples/*/evidence/.
+examples/*/.ff/evidence/
+examples/*/.ff/evidence.json
+examples/*/.ff/kit/

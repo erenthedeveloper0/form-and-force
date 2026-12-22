@@ -287,7 +287,8 @@ export const DOM_FACTS = () => {
     const boxed = edge('Top') && edge('Right') && edge('Bottom') && edge('Left');
     if (boxed && area <= vw * vh * 0.6 && !el.closest('a,button,input,select,textarea,label,table,form,figure')) { boxes++; const i = blockEls.findIndex((b) => b.contains(el)); if (i >= 0) boxedBlocks.add(i); }
     // A box somebody drew and nobody filled: painted or bordered, with nothing in it and nothing standing on it.
-    if (area >= vw * vh * 0.04 && area <= vw * vh * 1.5 && !words && !el.querySelector(mediaSel) && !/url\(/.test(cs.backgroundImage) && cs.position !== 'fixed') {
+    // A form field is empty until somebody types in it.
+    if (area >= vw * vh * 0.04 && area <= vw * vh * 1.5 && !words && !el.matches('input,select,textarea,button,meter,progress') && !el.querySelector(mediaSel) && !/url\(/.test(cs.backgroundImage) && cs.position !== 'fixed') {
       const painted = boxed || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && ground(el) !== ground(el.parentElement || document.body)) || /gradient/.test(cs.backgroundImage);
       const on = (q) => Math.min(q.right, r.right) - Math.max(q.left, r.left) > 4 && Math.min(q.bottom, r.bottom) - Math.max(q.top, r.top) > 4;
       if (painted && !empties.some((e) => e.el.contains(el)) && !runs.some((x) => on(x.el.getBoundingClientRect())) && ![...document.querySelectorAll(mediaSel)].some((m) => on(m.getBoundingClientRect()))) empties.push({ el, size: `${Math.round(r.width)}x${Math.round(r.height)}` });
@@ -304,7 +305,11 @@ export const DOM_FACTS = () => {
   };
   let hero = null;
   if (foldDisplay) {
-    const range = document.createRange(); range.selectNodeContents(foldDisplay.el);
+    // Where the words stand is read from the page's headline. The largest text can be a price or a figure in a corner of it.
+    // Four lines of words at the largest size are a list that is set larger than the headline: then the list is the opening.
+    const listed = foldRuns.filter((x) => lettered(x) && !x.el.closest('h1') && x.size >= foldDisplay.size * 0.95).length >= 4;
+    const headline = listed ? foldDisplay : foldRuns.filter((x) => lettered(x) && x.el.closest('h1') && x.size >= foldDisplay.size * 0.6).sort((a, b) => b.size - a.size)[0] || foldDisplay;
+    const range = document.createRange(); range.selectNodeContents(headline.el);
     const tb = range.getBoundingClientRect();
     const foldBox = { left: 0, right: vw, top: -sy, bottom: vh - sy };
     const fm = mediaBoxes(document.body).filter((m) => !chromeOf(m.e) && getComputedStyle(m.e).position !== 'fixed')
@@ -324,7 +329,7 @@ export const DOM_FACTS = () => {
     }
     const inFoldBody = (sel) => [...document.querySelectorAll(sel)].filter((el) => { const q = el.getBoundingClientRect(); return q.width > 0 && q.top + sy < vh && q.bottom + sy > 0 && !chromeOf(el); }).length;
     hero = {
-      headingPx: round(foldDisplay.size, 1), headingVw: round((foldDisplay.size / vw) * 100, 1), headingAlign: foldDisplay.align,
+      headingPx: round(foldDisplay.size, 1), headingVw: round((foldDisplay.size / vw) * 100, 1), headingAlign: headline.align,
       headingWidthShare: round(tb.width / vw), centreOffset: round(((tb.left + tb.right) / 2 - vw / 2) / vw),
       ctas: ctas.length, ctaPair: pair,
       mediaShare: lead ? round(Math.min(1, lead.seen / (vw * vh))) : 0, mediaKind: lead ? lead.kind : null, mediaRelation: relation,
@@ -467,13 +472,22 @@ export const TEXT_COLLISIONS = () => {
 export const TEXT_OVER_PICTURE = () => {
   const vw = innerWidth, vh = innerHeight, out = [];
   const tag = (el) => { let s = el.tagName.toLowerCase(); if (el.id) return s + '#' + el.id; const c = (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).filter(Boolean)[0]; return c ? s + '.' + c : s; };
-  const pics = [...document.querySelectorAll('img,video,canvas,picture'), ...[...document.querySelectorAll('section,div,header,figure,a')].slice(0, 2500).filter((e) => /url\(/.test(getComputedStyle(e).backgroundImage))]
+  // A drawing counts as well: a field, a band or a thick stroke of an inline SVG can stand behind a word or over it.
+  const pics = [...document.querySelectorAll('img,video,canvas,picture,svg:not(svg svg)'), ...[...document.querySelectorAll('section,div,header,figure,a')].slice(0, 2500).filter((e) => /url\(/.test(getComputedStyle(e).backgroundImage))]
     .map((e) => e.getBoundingClientRect()).filter((q) => q.width * q.height >= vw * vh * 0.03 && q.bottom > 0 && q.top < vh);
   if (!pics.length) return out;
+  // What a clip-path leaves of an element, as a box: words that are cut away stand on nothing. A shape other than an inset or a polygon counts as whole.
+  const left = (e) => {
+    const cut = getComputedStyle(e).clipPath, q = e.getBoundingClientRect(), at = (v, of) => (/%$/.test(v) ? (parseFloat(v) / 100) * of : parseFloat(v)); let m;
+    if ((m = /^inset\(([^)]*?)(?:\s+round\b[^)]*)?\)/.exec(cut))) { const [t, r = t, b = t, l = r] = m[1].trim().split(/\s+/); return [q.left + at(l, q.width), q.top + at(t, q.height), q.right - at(r, q.width), q.bottom - at(b, q.height)]; }
+    if ((m = /^polygon\((?:\w+\s*,\s*)?([^)]*)\)/.exec(cut))) { const p = m[1].split(',').map((s) => s.trim().split(/\s+/)), x = p.map((s) => q.left + at(s[0], q.width)), y = p.map((s) => q.top + at(s[1], q.height)); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; }
+    return null;
+  };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let node;
   while ((node = walker.nextNode()) && out.length < 60) {
     const text = node.textContent.replace(/\s+/g, ' ').trim(), el = node.parentElement;
     if (text.length < 2 || !el || el.closest('svg,script,style,noscript,template,select,option,[aria-hidden="true"]')) continue;
+    const cuts = []; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const c = left(e); if (c && c.every(Number.isFinite)) cuts.push(c); }
     let ok = true; for (let e = el; e && e.nodeType === 1 && ok; e = e.parentElement) { const c = getComputedStyle(e); if (c.visibility === 'hidden' || c.display === 'none' || Number(c.opacity) < 0.85 || c.mixBlendMode !== 'normal' || /text/.test(c.webkitBackgroundClip || '')) ok = false; }
     if (!ok) continue;
     const cs = getComputedStyle(el), m = cs.color.match(/rgba?\(([^)]+)\)/); if (!m) continue;
@@ -481,7 +495,7 @@ export const TEXT_OVER_PICTURE = () => {
     const size = parseFloat(cs.fontSize), large = size >= 24 || (Number(cs.fontWeight) >= 700 && size >= 18.66);
     const range = document.createRange(); range.selectNodeContents(node);
     for (const q of range.getClientRects()) {
-      const l = Math.max(0, q.left), t = Math.max(0, q.top + q.height * 0.15), r = Math.min(vw, q.right), b = Math.min(vh, q.bottom - q.height * 0.15);
+      const l = Math.max(0, q.left, ...cuts.map((c) => c[0])), t = Math.max(0, q.top + q.height * 0.15, ...cuts.map((c) => c[1])), r = Math.min(vw, q.right, ...cuts.map((c) => c[2])), b = Math.min(vh, q.bottom - q.height * 0.15, ...cuts.map((c) => c[3]));
       if (r - l < 12 || b - t < 5) continue;
       if (!pics.some((p) => (Math.min(p.right, r) - Math.max(p.left, l)) * (Math.min(p.bottom, b) - Math.max(p.top, t)) > (r - l) * (b - t) * 0.25 && p.right > l && p.bottom > t)) continue;
       out.push({ x: l / vw, y: t / vh, w: (r - l) / vw, h: (b - t) / vh, rgb: c.slice(0, 3), need: large ? 3 : 4.5, say: `${tag(el)} "${text.slice(0, 28)}"` });
@@ -491,7 +505,11 @@ export const TEXT_OVER_PICTURE = () => {
 };
 export const TEXT_OFF = (off) => {
   const id = 'ff-text-off'; document.getElementById(id)?.remove();
-  if (off) { const st = document.createElement('style'); st.id = id; st.textContent = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;transition:none!important}'; document.head.append(st); }
+  // Only the words go. A drawing that takes its colour from the text around it (currentColor) keeps the one it had.
+  const drawings = [...document.querySelectorAll('svg:not(svg svg)')];
+  for (const e of drawings) if (!off && e.dataset.ffColour !== undefined) { e.style.removeProperty('color'); if (e.dataset.ffColour) e.style.setProperty('color', e.dataset.ffColour); delete e.dataset.ffColour; }
+  if (off) for (const c of drawings.map((e) => [e, getComputedStyle(e).color])) { c[0].dataset.ffColour = c[0].style.getPropertyValue('color'); c[0].style.setProperty('color', c[1], 'important'); }
+  if (off) { const st = document.createElement('style'); st.id = id; st.textContent = ':not(svg *),:not(svg *)::before,:not(svg *)::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;transition:none!important}'; document.head.append(st); }
 };
 // Each item is one screen: with and without its text. A line fails when the text was really there (the two
 // pictures differ) and a third or more of the pixels behind it are too close to its colour.

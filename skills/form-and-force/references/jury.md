@@ -8,7 +8,7 @@ A critique system that looks at what was actually built, measures it against the
 3. Who judges
 4. The cold read
 5. The twin test and the uniqueness gate
-6. Nine dimensions, out of 100
+6. Ten dimensions, out of 100
 7. What each register demands
 8. Reading the design facts
 9. Writing a finding
@@ -58,7 +58,7 @@ The states are looked at, not assumed: the navigation open at 390, the keyboard 
 | `sheet.jpg` | audit | Scroll detail per width and the reduced-motion frame |
 | Design facts, signature and questions | audit summary, `report.json` | Scale, type economy, alignment, pacing, repetition, balance, colour, layering, media, declared motion; the page's structure as a signature |
 | Rendered defects | audit flags | Overflow with the element and the pixels past the edge, broken images, fonts that failed or fell back, console and page errors |
-| The uniqueness report | `uniqueness.mjs` | The page's structure against the category's stock pages, the chosen frame and earlier projects; measured answers to the ten questions |
+| The uniqueness report | `uniqueness.mjs` | The page's structure against the category's stock pages, the chosen frame and earlier projects; measured answers to the ten questions. A build that left its frame on purpose says so on the frame in `direction.json`: `"built": { "hero": "…", "why": "…" }` |
 | `strip.jpg` and its inventory | motion strip | What moves, in what order, on what curve, and what happens when interrupted |
 | `interactions.json` | interaction check | Whether each planned trigger fired and returned, at each width and under reduced motion, repeated and interrupted; content left hidden; handlers or observers that piled up ([motion-craft.md](motion-craft.md) §15) |
 | Floor results | `slop_scan`, audit flags, build and tests | Gates passed or not |
@@ -70,7 +70,7 @@ For an existing site, the same pack captured before the work is the baseline.
 
 The agent that built the page will find it convincing. Reduce that as far as the environment allows, and record in `juror.context` which of these it was.
 
-- **`fresh`: a fresh context** (a subagent, a second session). Give it only the evidence pack and the jury brief ([assets/jury-brief.md](../assets/jury-brief.md)). Do not give it the rationale until its cold read is written. Required for XL work, and for L work when the direction is new.
+- **`fresh`: a fresh context** (a subagent, a second session). Give it only the evidence pack and the jury brief ([assets/jury-brief.md](../assets/jury-brief.md)). Do not give it the rationale until its cold read is written. Required for XL work, and for L work when the direction is new. **Never the critic of the concepts** ([concept.md](concept.md) §6): it has read the idea, so it cannot read the page cold. With one subagent to spend, keep it for the jury and mark the concepts `self-cold`.
 - **`user`: the user** is the best juror. Show `first.jpg` and `flatplan.jpg`, ask what they see first, and write their answers into the record.
 - **`cold-self`: a cold review by the builder**, when neither is available. It is a procedure, not a promise:
   1. Close the brief, the direction file and the code. Open only the evidence pack.
@@ -115,13 +115,19 @@ List what the built page does that the twin does not. Count only differences tha
 | `finish`: differences of finish only (spacing, palette, nicer type) | This is the twin, well made. In Composed and above that is a failure of direction |
 | `worse`: the twin would serve the visitor better | The device is costing more than it gives. Overwrought |
 
-Swap in a competitor's name and logo as a second check. If the page still fits, the differences are not about this subject.
+Swap in a competitor's name and logo as a second check, and answer it in `twinTest.fitsCompetitor`. If the page still fits, the concept is swappable: that is a disqualifier, however well it is made.
+
+**The concept read** comes between the cold read and the brief. From the images alone, write the idea in one sentence, the moment you would describe to a friend, where else the page carries it, and where it steps back (`conceptRead`). If you cannot write the sentence, there is no idea to see, and that is the finding. Then read what it was meant to be and note the gap.
+
+**Every image answers one question**: why is this picture on this brand's site? List them in `images` with `belongs`. A beautiful picture of something else does not belong; a drawn or sample picture belongs when it stands for the real one and says so.
 
 **The uniqueness gate** measures what the twin test judges by eye. `uniqueness.mjs` builds the page's structural signature from the audit (the kind of opening, where the picture sits, paired calls to action, alignment, the lead medium, the order of section kinds, surface, ground, motion habit) and compares it with:
 
 | Against | FAIL when | Becomes |
 |---|---|---|
 | The category's stock pages for the mode (centred landing, split-hero landing, banner over a card grid, metric-card dashboard) | 85% of a stock page's features match, in Composed, Expressive or Radical, with no justification in the direction file | `critical.generic-template` |
+| The kit's 15 compositions and 3 experiences, and your earlier projects, by where things stand | The similarity is 0.72 or more: the page wears a layout it should only have studied, and the layout is named | `critical.generic-template` |
+| The chosen sketch (`--sketch board.json`) | Less than a quarter of the first screen stands where the sketch had it | `critical.direction-mismatch` |
 | The chosen frame's declared structure | The opening is a different kind from the one the frame declared | `critical.direction-mismatch` |
 | The sections after the opening | 75% or more are stock kinds, in Expressive or Radical | A finding at system level: the idea stops at the first screen |
 | Earlier projects in the local history | Never: similarity of 0.8 or more is a warning to answer | Question 10 below |
@@ -141,23 +147,24 @@ A match is a fact about structure, not a verdict about quality: a Quiet page can
 9. Does it closely resemble the standard AI-generated category template?
 10. Does it repeat this system's own previous output without a reason?
 
-## 6. Nine dimensions, out of 100
+## 6. Ten dimensions, out of 100
 
 Mark each dimension first in words, with a **band**, then with the points inside that band, then with evidence that points at something a reader can open: an image and a place on it, a width, a screen of the flatplan, a strip, a measured fact. The words are the judgement. The number encodes it, so marks can be added up and a threshold applied the same way every time.
 
 | Dimension | Points | Ship needs | The question | Look at |
 |---|---|---|---|---|
-| **Art direction** and visual impact | 16 | 12 | Does one concept hold across image, type, colour, space and story, with the force to be remembered: a first screen and a peak that land? | Screens side by side in `flatplan.jpg`; cold read 3–4; one rule or several |
-| **Composition** and layout quality | 14 | 10 | Hierarchy, balance, rhythm, grid, space; sections composed for their content and varied within one system; the whole page as considered as its first screen? | `first.jpg`, `flatplan.jpg`; facts on scale, alignment, pacing, repetition |
-| **Motion** and transitions | 16 | 12 | Is there a motion system with a character: entrances, scroll, feedback and transitions choreographed by role, every trigger firing, interruptible, reduced motion designed, smooth? | `strip.jpg` and its questions; `interactions.json`; the reduced-motion frame; the list of things that do not move |
-| **Imagery** and media direction | 12 | | Are the media chosen and directed for this subject: what each image says, its crop and focal point, its relation to the type, its sequence; real, lawful, sharp and in proportion? | The media plan against the page; image facts (out of proportion, shown larger than the file); crops at 390 |
-| **Component** and interaction craftsmanship | 12 | 9 | Do the components work completely (every state, keyboard, touch, focus, interruption, clean-up) and look built for this project rather than pasted from a library? | `interactions.json`; the focus walk; the states looked at; hover and touch |
-| **Subject specificity** and site coherence | 10 | 8 | Is the subject communicated with real content and accurate claims, do decisions connect to its facts, are the conventions the visitor needs kept, and could it not be another company's site? | Cold read 1–2 and 9; the competitor swap; the truth inventory; the conventions kept in the brief |
-| **Typography** and hierarchy | 7 | | Suitable faces, clear roles, display and text contrast, proportion, readability, precise setting? | Type facts; display tracking and leading; line breaks; the system's size |
-| **Originality** and distinctiveness | 5 | | Is the composition its own, structurally different from the category template and from earlier work, distinctive where the subject earns it? | The twin test; the uniqueness report |
+| **Concept** | 14 | 10 | Is there one big idea that comes from this brand and could not run for a competitor: seen on the first screen, paid off in a signature moment, carried through the page, quiet where it should be? | Cold read 3; the concept read; the competitor swap; `flatplan.jpg` for where it is carried |
+| **Art direction** and visual impact | 12 | 9 | Does one concept hold across image, type, colour, space and story, with the force to be remembered: a first screen and a peak that land? | Screens side by side in `flatplan.jpg`; cold read 3–4; one rule or several |
+| **Composition** and layout quality | 12 | 9 | Hierarchy, balance, rhythm, grid, space; sections composed for their content and varied within one system; the whole page as considered as its first screen? | `first.jpg`, `flatplan.jpg`; facts on scale, alignment, pacing, repetition |
+| **Motion** and transitions | 14 | 10 | Is there a motion system with a character: entrances, scroll, feedback and transitions choreographed by role, every trigger firing, interruptible, reduced motion designed, smooth? | `strip.jpg` and its questions; `interactions.json`; the reduced-motion frame; the list of things that do not move |
+| **Imagery** and media direction | 11 | | Are the media chosen and directed for this subject: what each image says, its crop and focal point, its relation to the type, its sequence; real, lawful, sharp and in proportion? | The media plan against the page; image facts (out of proportion, shown larger than the file); crops at 390 |
+| **Component** and interaction craftsmanship | 11 | 8 | Do the components work completely (every state, keyboard, touch, focus, interruption, clean-up) and look built for this project rather than pasted from a library? | `interactions.json`; the focus walk; the states looked at; hover and touch |
+| **Subject specificity** and site coherence | 8 | 6 | Is the subject communicated with real content and accurate claims, do decisions connect to its facts, are the conventions the visitor needs kept, and could it not be another company's site? | Cold read 1–2 and 9; the competitor swap; the truth inventory; the conventions kept in the brief |
+| **Typography** and hierarchy | 6 | | Suitable faces, clear roles, display and text contrast, proportion, readability, precise setting? | Type facts; display tracking and leading; line breaks; the system's size |
+| **Originality** and distinctiveness | 4 | | Is the composition its own, structurally different from the category template and from earlier work, distinctive where the subject earns it? | The twin test; the uniqueness report |
 | **Responsive**, accessible and technical finish | 8 | | Precision at every width and state, accessible beyond the floor, fast, no rendered defects, nothing unfinished? | `sheet.jpg`; the rendered defects; edges, states, focus, empty and error states, the narrow screen |
 
-The weights say where excellence shows: art direction, motion and composition carry 46 points, imagery and components 24. Originality is 5 because distinctiveness is not a goal of its own: it is how art direction, composition and specificity look when they come from this subject, and those dimensions already mark it. Distinctiveness bought at the visitor's expense (a metaphor worn over every section, conventions bent for no reason) loses points in specificity and coherence rather than gaining them in originality.
+The weights say where excellence shows. The concept carries 14 points and has a minimum, because a page can be well made in every other way and still be nobody's: that was 0.5.0's measured failure. Art direction, composition and motion carry 38, imagery and components 22. Originality is 4 because distinctiveness is not a goal of its own: it is how the concept, the art direction and the composition look when they come from this subject. Distinctiveness bought at the visitor's expense (a metaphor worn over every section, conventions bent for no gain) is marked down under specificity.
 
 Ship needs **86 or more**, every minimum met, and no disqualifier open. The thresholds were set before calibration on real projects, are recorded in the research, and are never lowered to end a loop.
 
@@ -170,11 +177,11 @@ Ship needs **86 or more**, every minimum met, and no disqualifier open. The thre
 | **exceptional** | 95% and over | Rare |
 
 Rules the script enforces:
-- **The points sit inside the band named.** 12 of 16 is strong; calling it distinguished is refused.
+- **The points sit inside the band named.** 9 of 12 is strong; calling it distinguished is refused.
 - **Every mark cites evidence**; distinguished and exceptional cite two pieces; motion marked strong or above cites a strip or the reduced-motion frame; components marked strong or above cite what was operated (the interaction check, the keyboard, touch, focus, a state). "Looks clean" or "feels premium" is a feeling, and is refused.
 - **Nothing may be weak.** A weak mark blocks ship in every register, and weak originality sends the work back to the hand.
 - **Exceptional is rare.** More than two exceptional dimensions are refused: mark them again more slowly.
-- **Marks cannot contradict the evidence.** Originality marked strong is refused when the twin test found finish only, or when the uniqueness gate measured a template. Components marked strong are refused when the interaction check failed, and a failed check must be recorded as a disqualifier (or its plan corrected and the check run again).
+- **Marks cannot contradict the evidence.** Originality marked strong is refused when the twin test found finish only, or when the uniqueness gate measured a template. Concept marked strong is refused when the page would fit a competitor (`twinTest.fitsCompetitor`), when the twin test found finish only, or when nothing past the first screen carries it. Imagery marked strong is refused when an image does not belong. Components marked strong are refused when the interaction check failed, and a failed check must be recorded as a disqualifier (or its plan corrected and the check run again).
 - **The whole site is judged.** A record for L or XL work is refused without the flatplan read, and a strong first screen does not lift the marks of the sections below it.
 
 **Disqualifiers.** Answer each in `critical`: `false`, or where it is and what is seen. Any one open prevents ship, whatever the total, and its level decides where the work goes back to.
@@ -182,12 +189,21 @@ Rules the script enforces:
 | Level | Disqualifiers |
 |---|---|
 | Execution | Broken core functionality · a major responsive failure · navigation that cannot be used · a serious accessibility defect · fabricated product claims · fake testimonials, logos, people or statistics · advertised interactions that do nothing · animation that leaves content hidden, stuck or broken (broken animation states) · severe layout defects |
-| System | Major visual inconsistency · unfinished or empty sections · essential product content missing · a major mismatch between the chosen direction and the build |
-| Concept | Generic template output with no project-specific reason |
+| System | Major visual inconsistency · unfinished or empty sections · essential product content missing · a major mismatch between the chosen direction and the build · imagery that does not belong to this brand |
+| Concept | Generic template output with no project-specific reason · a swappable concept: it would work as well with a competitor's name on it |
 
 `jury_score.mjs rubric` prints this section's numbers; a test keeps them and this table in step.
 
-This is the second version of the rubric. The first had eight dimensions led by originality at 20 points; in practice that rewarded novelty for its own sake and under-weighted what a visitor feels most: motion, imagery and the components they operate. Content authenticity is now part of subject specificity (and its failures are disqualifiers); craft is the finish dimension. `jury_score.mjs` refuses a record marked on the first version and says so.
+This is the third version of the rubric. The first had eight dimensions led by originality at 20 points, which rewarded novelty for its own sake. The second had nine and none for the idea, so a polished page without one could ship. `jury_score.mjs` refuses a record marked on either, with a pointer to this one.
+
+### Taste and production, beside the ten
+
+The ten dimensions are the jury's. Two more readings stand beside them, and both come from the taste review ([taste.md](taste.md) §14), whose three jurors saw the page without its reasons:
+
+- **Taste**, three lenses out of 25.
+- **Production**, five of those marks read together, out of 25: **material** (it looks made of something), **response** (what answers the hand), **hand-offs** (one act becomes the next), **signature** (the one moment, on every input), **finish** (the small things are as good as the first screen).
+
+`jury_score.mjs` prints both and adds neither to the hundred. A page whose taste review has not passed cannot ship, whatever its total. The verdict is then REFINE, and the reason is on the line. A clever page of flat type on one colour can reach the total. It is held here.
 
 ## 7. What each register demands
 
@@ -247,6 +263,8 @@ What the instrument cannot see matters more than what it can:
 
 - **It was blind to the twin when the twin had a picture in it.** A stock template with a photograph in its hero raised no question at all. The signature and `stock-sequence` now see the structure (a split hero over logos, cards, a quote, pricing and questions measures as the split-hero landing page), but a stock photograph still measures as an image: whether a picture belongs to this subject is the cold read's to say.
 - Type set in images, canvases or SVG is invisible to the type facts. Block detection can miss unusual page structures. Pixel facts and collisions see only the screens that were sampled.
+- **A thin line through a word is not caught.** `text-over-picture` measures words that stand on or under a picture, an inline SVG drawing included, and asks about a line of text when a third or more of what lies behind it is too close to its colour. A stroke thinner than that can cross a word without a question. Look for it by eye at every width.
+- **Words covered by another block are not caught.** A painted box that overlaps the end of a phone number hides it, and no measurement says so. Look at the tablet widths in particular.
 - Two numbers are reported and no longer asked about, because they flagged strong work and missed weak work: the count of type sizes, and the similarity between screens.
 - When a fact contradicts what the image plainly shows, trust the image and say so.
 
@@ -279,7 +297,7 @@ Rank findings by level first (concept, then system, then execution), and inside 
 | **Ship** | 86 or more, every minimum met, nothing weak, no disqualifier open, the floor passes | Report |
 | **Refine** | Direction and system hold; the total is under 86, or components are under their minimum, or a dimension without a minimum is weak, or execution findings or disqualifiers remain (a failed interaction check among them), or the floor has not passed | Fix them, regather the affected evidence, judge those dimensions again |
 | **Rework** | The device is right, and the system built from it does not carry it: first-screen only, art direction, composition or motion under its minimum, a system disqualifier, or a build that does not match the chosen frame | Return to the chosen frame and re-derive composition, type or motion ([direction.md](direction.md) §10) |
-| **Redirect** | No idea of its own: a twin test of finish only or worse, weak originality, specificity under its minimum, generic template output, or a concept finding | Return to the hand: the runner-up frame, or a new deal |
+| **Redirect** | No idea of its own: a twin test of finish only or worse, weak originality, the concept or specificity under its minimum, generic template output, a swappable concept, or a concept finding | Return to the ideas: the runner-up treatment, or new seeds ([concept.md](concept.md)) |
 
 `jury_score.mjs` applies this table in order from the bottom up, so the most serious condition wins, and exits 0 only on ship. It refuses a record whose stated verdict is more lenient than the one computed; a stricter verdict needs one sentence of reason. Without rendered evidence the verdict is provisional and the visual jury is BLOCKED (exit 3), never a pass. With `--previous`, it names the findings that survived a round of changes and the marks that fell.
 
@@ -288,11 +306,11 @@ floor  →  evidence pack  →  cold read  →  twin test  →  marks  →  find
    ↑                                                                                  │
    └──────────── refine: fix, regather ───────────────────────────────────────────────┤
                  rework: back to the frame ───────────────────────────────────────────┤
-                 redirect: back to the hand ──────────────────────────────────────────┘
+                 redirect: back to the ideas ─────────────────────────────────────────┘
 ```
 
 Limits:
-- **Rounds:** three for XL, two for L, one for M. A round is a verdict followed by changes.
+- **Rounds:** three for XL, two for L, one for M, unless the user asked for more (`start.mjs --limits rounds=3`). A round is a verdict followed by changes.
 - **One redirect** per engagement. A second means the facts or the register are wrong: stop and tell the user.
 - **No improvement on the same finding after two attempts:** change the approach, or report it open. Do not try a third time with more effort.
 - **When rounds run out,** stop. Report the verdict as it stands, the open findings, and what would be needed to close them.

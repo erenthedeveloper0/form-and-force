@@ -1,0 +1,265 @@
+{
+ "version": 2,
+ "register": "radical",
+ "scope": "L",
+ "sharedCanvas": true,
+ "arc": {
+  "id": "investigation",
+  "why": "Every buyer wonders what the fire takes, and nobody in the trade says it.",
+  "peak": "A3"
+ },
+ "verb": {
+  "id": "measure",
+  "fact": "F15",
+  "states": []
+ },
+ "thread": {
+  "what": "a row of forty small marks",
+  "fact": "F15",
+  "opens": "Forty marks stand under the first line, all alike.",
+  "changes": {
+   "A2": "Some of them are drawn with a gap.",
+   "A3": "Eleven of them stand up and become pots."
+  },
+  "closes": "The eleven are gone from the row, and the row waits for the next firing."
+ },
+ "signature": {
+  "act": "A1",
+  "technique": "count-the-units",
+  "input": [
+   "scroll"
+  ],
+  "keyboard": "The arrow keys go from place to place on the shelves.",
+  "phone": "Four shelves of ten, one above the other.",
+  "reduced": "Forty places in a drawing, eleven of them filled.",
+  "returns": {
+   "act": "A5",
+   "change": "The same forty places, and now each says what happened to it."
+  },
+  "candidates": [
+   {
+    "id": "S1",
+    "fact": "F2",
+    "technique": "fluid-reveal",
+    "does": "a full screen of even glow cools as the page scrolls, and eleven pots come out of it, edges first",
+    "input": [
+     "scroll"
+    ]
+   },
+   {
+    "id": "S2",
+    "fact": "F5",
+    "technique": "zoom-through",
+    "does": "a dark door with one burning hole the width of an eye, which opens until the visitor is inside",
+    "input": [
+     "scroll"
+    ]
+   },
+   {
+    "id": "S3",
+    "fact": "F10",
+    "technique": "morph",
+    "does": "one curve stands alone, then turns once round its axis and is a jar",
+    "input": [
+     "press"
+    ]
+   }
+  ]
+ },
+ "atmosphere": {
+  "grain": "fine grain in the glow only, gone in daylight",
+  "grade": "orange-white falling to iron brown, then plain day",
+  "light": "the pots give off the light until 500 degrees, then one window from the left",
+  "depth": "the back wall of the kiln is never sharp",
+  "texture": "",
+  "sound": ""
+ },
+ "acts": [
+  {
+   "id": "A1",
+   "row": "open",
+   "title": "Forty went in",
+   "beat": "O1 SIG",
+   "role": "open",
+   "loud": "loud",
+   "screens": 2,
+   "held": 0,
+   "step": "question",
+   "task": "Count what goes into the fire.",
+   "technique": "count-the-units",
+   "fact": "F15",
+   "earned": "One firing holds about forty pieces, so forty places fill the screen and the visitor starts at one of them.",
+   "owner": "signature",
+   "details": [
+    "pointing at a place names the form that stands in it",
+    "the count speaks once to a screen reader, not forty times"
+   ],
+   "reduced": "Forty places, drawn.",
+   "phone": "Four shelves, one above the other.",
+   "material": {
+    "kind": "model",
+    "what": "forty turned forms in raw clay, matt and pale, in the light of one bulb",
+    "origin": "made for this page",
+    "licence": "own work"
+   },
+   "shows": "One raw pot fills the screen, and the view steps back until forty of them stand on four shelves."
+  },
+  {
+   "id": "A2",
+   "row": "J1",
+   "title": "Is it the heat?",
+   "beat": "J1",
+   "role": "explain",
+   "loud": "quiet",
+   "screens": 1,
+   "held": 0,
+   "step": "false",
+   "task": "Think that heat is what breaks them, and find that it is not.",
+   "technique": null,
+   "enter": {
+    "handoff": "mask-wipe",
+    "crosses": "the shape of one place",
+    "how": "The next ground comes through the outline of a single pot."
+   },
+   "owner": "builder-2",
+   "details": [
+    "the wrong answer is struck out when the visitor reads on"
+   ]
+  },
+  {
+   "id": "A3",
+   "row": "J2",
+   "title": "Eleven came out",
+   "beat": "J2",
+   "role": "prove",
+   "loud": "loud",
+   "screens": 2,
+   "held": 0,
+   "step": "lead",
+   "task": "Find the pot you came for among those that came out.",
+   "technique": "develop",
+   "fact": "F6",
+   "earned": "From biscuit to glazed, each pot is shown in the states that potters have names for, and stays in the last.",
+   "enter": {
+    "handoff": "scroll-morph",
+    "crosses": "the shelf",
+    "how": "The small picture of a shelf grows until its eleven pots are life size."
+   },
+   "owner": "builder-3",
+   "details": [
+    "pressing a state's name shows all eleven in that state",
+    "a pot's name is set in the state it is in"
+   ],
+   "reduced": "Eleven pots, glazed, with their names.",
+   "phone": "One pot a screen.",
+   "material": {
+    "kind": "photo",
+    "what": "eleven thrown pots on one worn shelf, in soft light from a window on the left",
+    "origin": "the owner",
+    "licence": "the owner's"
+   },
+   "shows": "Eleven pots go from grey to brown to glazed as they are reached, and each stays in its last state."
+  },
+  {
+   "id": "A4",
+   "row": "J3",
+   "title": "One that did not",
+   "beat": "J3",
+   "role": "explain",
+   "loud": "mid",
+   "screens": 1,
+   "held": 0,
+   "step": "lead",
+   "task": "See a crack for what it is: clay that shrank unevenly.",
+   "technique": "split-reveal",
+   "fact": "F11",
+   "earned": "Some pots crack or warp in every firing, and nobody says so, so the lines rise from behind the crack itself.",
+   "enter": {
+    "handoff": "match-cut",
+    "crosses": "the outline of the cup",
+    "how": "A whole cup is replaced by the same outline with a crack in it."
+   },
+   "owner": "builder-4",
+   "details": [
+    "the crack is a real path: the pointer can follow it",
+    "pressing the crack shows where the clay was thicker"
+   ],
+   "reduced": "The cracked cup with its lines.",
+   "phone": "The cup above, the lines below it.",
+   "shows": "A crack runs down the cup, and the lines about it rise out of the crack."
+  },
+  {
+   "id": "A5",
+   "row": "J3",
+   "title": "The door was opened too soon",
+   "beat": "J3",
+   "role": "prove",
+   "loud": "mid",
+   "screens": 2,
+   "held": 0,
+   "step": "answer",
+   "task": "Learn that cold air is what does it.",
+   "technique": "count-the-units",
+   "fact": "F3",
+   "earned": "Cold air cracks the pots when the kiln is opened early, so the places empty in the order that the draught reaches them.",
+   "enter": {
+    "handoff": "shader-wipe",
+    "crosses": "the draught",
+    "how": "A front of cold air passes over the shelves from the door."
+   },
+   "owner": "signature",
+   "details": [
+    "a slider for the hour of opening empties more or fewer places",
+    "letting go of the slider lets the last pot fall, and no more"
+   ],
+   "reduced": "Two drawings: opened at once, and after a day and a half.",
+   "phone": "The slider under the thumb.",
+   "shows": "The shelves empty from the door side, one place after another, as the slider goes toward the first hour."
+  },
+  {
+   "id": "A6",
+   "row": "J4",
+   "title": "Ask for the next firing",
+   "beat": "J4",
+   "role": "act",
+   "loud": "quiet",
+   "screens": 1,
+   "held": 0,
+   "task": "Ask for one of the next forty.",
+   "technique": "magnetic-press",
+   "fact": "F13",
+   "earned": "Work leaves in batches, one firing at a time, so the page has one button, and it has weight.",
+   "enter": {
+    "handoff": "settle",
+    "crosses": "",
+    "how": "The shelves come to rest, and the form is under them."
+   },
+   "owner": "builder-6",
+   "details": [
+    "the form says plainly that some pots will not survive"
+   ],
+   "reduced": "A button that presses in.",
+   "phone": "A button that presses in.",
+   "shows": "The one button of the page leans to the hand and goes in with a dull knock."
+  }
+ ],
+ "details": [
+  "text links are underlined in the glow's colour, which cools to ink on hover",
+  "focus is a 2 px ring in the ink, 3 px away from the thing",
+  "the temperature in the corner is a button: it opens the four stops as a list",
+  "pressing any control moves it 2 px down and back within 120 ms",
+  "numbers are set in figures of one width, so that nothing shifts as they fall",
+  "the pointer over a pot shows its clay in grams beside its name",
+  "the arrow keys move from pot to pot in the order of the shelf",
+  "a field that is wrong says what is missing under its own line",
+  "the menu is one word until the page has cooled, then three",
+  "selected text takes the colour of the glow at that place",
+  "after a minute without a movement the glow drifts by a few degrees and back",
+  "the page's title in the tab counts the temperature down"
+ ],
+ "performance": {
+  "first": "the line and the colour of the ground, both plain HTML and CSS, before any script",
+  "heavy": "the surface that draws the glow, started after the line has painted",
+  "phone": "four pots in place of eleven, and half the steps in the shader"
+ }
+}

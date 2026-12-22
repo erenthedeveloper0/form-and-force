@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import time
 import unittest
@@ -268,9 +269,11 @@ class Kit(Temp):
 @require(NODE, "node")
 class Assets(unittest.TestCase):
     def test_what_assets_writes_passes_what_the_audit_checks(self):
-        writes = int(re.search(r"MAX_IMAGE_KB = (\d+)", (SCRIPTS / "assets.mjs").read_text(encoding="utf-8")).group(1))
-        allows = int(re.search(r"BUDGET = \{ imageKb: (\d+)", (SCRIPTS / "audit_page.mjs").read_text(encoding="utf-8")).group(1))
-        self.assertLess(writes, allows)
+        # Both read the one limit in limits.mjs, so a job that changes it changes it for the two of them.
+        writes, allows = ((SCRIPTS / f).read_text(encoding="utf-8") for f in ("assets.mjs", "audit_page.mjs"))
+        self.assertRegex(writes, r"MAX_IMAGE_KB = \{ \.\.\.NORMAL, \.\.\.limitsFor\(\) \}\['image-kb'\] - \d+;")
+        self.assertIn("imageKb: LIMIT['image-kb']", allows)
+        self.assertIn("LIMIT = { ...NORMAL, ...SET }", allows)
 
     def test_a_source_that_refuses_is_not_blamed_on_the_words(self):
         with tempfile.TemporaryDirectory() as d:
@@ -282,6 +285,20 @@ class Assets(unittest.TestCase):
                 self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
                 self.assertIn(says, out.stdout)
                 self.assertNotIn(not_says, out.stdout)
+
+
+# ---------------------------------------------------------------- evidence written by several tools at once
+
+@require(NODE, "node")
+class Together(Temp):
+    def test_tools_that_finish_together_all_leave_their_line(self):
+        Path(self.dir, ".ff").mkdir(exist_ok=True)
+        code = f"import {{ record }} from '{(SCRIPTS / 'evidence.mjs').as_uri()}'; record('film', {{ n: process.argv[1] }});"
+        runs = [subprocess.Popen([NODE, "--input-type=module", "-e", code, str(i)], cwd=self.dir) for i in range(10)]
+        for r in runs:
+            r.wait()
+        self.assertEqual(sorted(int(r["n"]) for r in load(Path(self.dir, ".ff", "evidence.json"))["runs"] if r["tool"] == "film"), list(range(10)))
+        self.assertEqual([p.name for p in Path(self.dir, ".ff").glob("evidence.json.*")], [], "no lock and no half-written file is left")
 
 
 # ---------------------------------------------------------------- start.mjs
@@ -298,7 +315,8 @@ class Start(Temp):
     ]
 
     def start(self, brief, *extra, cwd=None):
-        return node("start.mjs", brief, "--seed", "test-seed", "--history", self.history, *extra, cwd=cwd or self.dir, env=self.env)
+        """A dealt job: the path of a section, and the fallback of a site whose ideas did not hold (test_concept.py has the other)."""
+        return node("start.mjs", brief, "--deal", "--seed", "test-seed", "--history", self.history, *extra, cwd=cwd or self.dir, env=self.env)
 
     def test_the_brief_sets_site_type_and_register(self):
         for brief, site, register in self.PROMPTS:
@@ -307,6 +325,63 @@ class Start(Temp):
             self.assertEqual(out.returncode, 0, out.stderr)
             plan = json.loads(out.stdout)
             self.assertEqual((plan["site"], plan["register"]), (site, register), brief)
+
+    def test_a_place_that_treats_people_is_a_service_and_a_design_practice_is_a_studio(self):
+        """"Practice", "surgery" and "studio" each name two trades. One process reads them all."""
+        want = {
+            "service": ["A website for our dental practice", "Design a website for our dental practice with a calm, modern design",
+                        "Orthodontist in Leeds needs a new site", "A site for an orthodontic practice", "Elm Road Surgery, a GP surgery",
+                        "Landing page for a veterinary surgery in Leith", "Website for a skin clinic", "We run two clinics for children",
+                        "Smile Dental Studio needs a website", "Design a site for our practice", "Our practice has four doctors",
+                        "A physiotherapist's website", "A website for our local vet", "An architect designed our dental practice"],
+            "studio": ["Build a website for my architecture practice", "Website for a multidisciplinary design practice",
+                       "Our practice makes furniture and interiors", "A design studio for dental brands", "An agency for private clinics",
+                       "A two-person practice for graphic design", "A yoga studio"],
+            "portfolio": ["Portfolio for a medical illustrator", "Make me a portfolio website"],
+            "saas": ["A booking platform for dental clinics", "Software for orthodontists"],
+            "commerce": ["An online store for dental supplies"],
+            "editorial": ["A blog about heart surgery", "A magazine about good practice in teaching"],
+        }
+        not_service = ["A page about best practices for passwords", "An AI website builder", "A practice app for pianists",
+                       "A watch brand whose clients book an appointment"]
+        code = """
+import { siteFor } from %s;
+let s = ''; for await (const c of process.stdin) s += c;
+console.log(JSON.stringify(JSON.parse(s).map((b) => siteFor(b).site)));""" % json.dumps((SCRIPTS / "force.mjs").as_uri())
+        flat = [(b, site) for site, briefs in want.items() for b in briefs] + [(b, None) for b in not_service]
+        out = run([NODE, "--input-type=module", "-e", code], input=json.dumps([b for b, _ in flat]))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        for (brief, site), got in zip(flat, json.loads(out.stdout), strict=True):
+            with self.subTest(brief=brief):
+                self.assertEqual(got, site) if site else self.assertNotEqual(got, "service")
+
+    def test_a_bar_on_a_screen_is_not_a_bar_with_stools(self):
+        briefs = {"A site for a cocktail bar": True, "Website for our wine bar and kitchen": True, "The Salt Bar, Leith": True, "A bar in Porto": True,
+                  "A search bar component": False, "A progress bar for our checkout": False, "An app page with a bar chart": False,
+                  "A sticky navigation bar for a developer tool": False, "A page that explains bar-code scanning": False}
+        code = """
+import { siteFor } from %s;
+let s = ''; for await (const c of process.stdin) s += c;
+console.log(JSON.stringify(JSON.parse(s).map((b) => siteFor(b).site)));""" % json.dumps((SCRIPTS / "force.mjs").as_uri())
+        out = run([NODE, "--input-type=module", "-e", code], input=json.dumps(list(briefs)))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        for (brief, place), got in zip(briefs.items(), json.loads(out.stdout), strict=True):
+            with self.subTest(brief=brief):
+                self.assertEqual(got == "place", place, got)
+
+    def test_a_small_service_that_asks_for_nothing_fancy_is_quiet(self):
+        briefs = {
+            "Harbour Road Physiotherapy is two treatment rooms above the chemist. People come to our site to book an appointment, check what it costs, and find us. Please keep it simple and clear, nothing fancy.": ("service", "quiet"),
+            "A website for our dental practice": ("service", "composed"),
+            "Landing page for a veterinary surgery in Leith": ("service", "composed"),
+            "A site for a brand of hand cream": ("brand", "expressive"),
+        }
+        for brief, want in briefs.items():
+            with self.subTest(brief=brief):
+                out = self.start(brief, "--json", cwd=tempfile.mkdtemp(dir=self.dir))
+                self.assertEqual(out.returncode, 0, out.stderr)
+                plan = json.loads(out.stdout)
+                self.assertEqual((plan["site"], plan["register"]), want)
 
     def test_a_casual_brief_gets_three_different_concrete_frames(self):
         out = self.start("Make me a portfolio website.")
@@ -369,8 +444,9 @@ class Start(Temp):
         out = node("start.mjs", "choose", "B", "--css", "css/ff-tokens.css", "--history", self.history, cwd=self.dir, env=self.env)
         self.assertEqual(out.returncode, 0, out.stderr)
         css = Path(self.dir, "css", "ff-tokens.css").read_text(encoding="utf-8")
-        for token in ("@import url(", "--ff-ground:", "--ff-accent:", "--font-display:", "--dur-move:", "prefers-reduced-motion"):
+        for token in ('<link rel="stylesheet" href="https://', "--ff-ground:", "--ff-accent:", "--font-display:", "--dur-move:", "prefers-reduced-motion"):
             self.assertIn(token, css)
+        self.assertNotIn("@import", css, "an imported font is found late and delays the first text")
         plan = load(Path(self.dir, ".ff", "plan.json"))
         self.assertEqual(plan["chosen"]["label"], "B")
         self.assertTrue(plan["chosen"]["kit"])
@@ -398,7 +474,7 @@ class Gate(Temp):
         return json.loads(out.stdout) if out.stdout.strip() else None
 
     def started(self):
-        out = node("start.mjs", "Make me a portfolio website.", "--seed", "g", "--history", self.history, cwd=self.dir, env=self.env)
+        out = node("start.mjs", "Make me a portfolio website.", "--deal", "--seed", "g", "--history", self.history, cwd=self.dir, env=self.env)
         self.assertEqual(out.returncode, 0, out.stderr)
 
     def test_no_build_no_gate(self):
@@ -469,7 +545,7 @@ class Gate(Temp):
         r = json.loads(node("gate.mjs", "--json", cwd=self.dir).stdout)
         audit = next(c for c in r["checks"] if c["id"] == "audit")
         self.assertFalse(audit["ok"])
-        self.assertIn("before the last change", audit["text"])
+        self.assertIn("earlier version", audit["text"])
 
     def test_evidence_is_written_only_inside_a_build(self):
         out = node("slop_scan.mjs", ".", cwd=self.dir)

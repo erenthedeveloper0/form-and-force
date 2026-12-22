@@ -8,6 +8,12 @@
 // design signature: opening kind, media placement, alignment, lead medium,
 // section order; see design_facts.mjs). uniqueness.mjs reads board.json.
 //
+// A sketch marks its key frames: <section data-keyframe="opening">, "signature",
+// "journey". Each is shot where it stands, so a direction is chosen on its whole
+// idea and not on its first screen. Each sketch is also compared with the kit's
+// own layouts and your earlier projects (layout_signature.mjs): a sketch that
+// wears one of them is named, and the gate does not pass a board that holds one.
+//
 // Usage:
 //   node sketch_board.mjs <a.html> <b.html> [c.html ...] [options]
 // Options:
@@ -17,6 +23,7 @@
 //   --wait <ms>          Settle time after load (default 900)
 //   --scroll             Also shoot the second screen of each sketch
 //   --json               Print measurements as JSON
+//   --history <file> | --no-history   earlier projects to compare with (default ~/.form-and-force)
 //
 // Also useful for before/after: pass the current page's URL first, then the sketches.
 // Playwright is resolved as in audit_page.mjs (project first, then FF_PLAYWRIGHT_DIR).
@@ -26,6 +33,9 @@ import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, stamp, toUrl } from './browser.mjs';
 import { DOM_FACTS, PIXEL_FACTS, TEXT_COLLISIONS, compareSignatures, describeDesign, describeSignature } from './design_facts.mjs';
 import { outDir, record } from './evidence.mjs';
+import { optionError } from './input.mjs';
+import { historyFile, loadHistory, otherLayouts, projectId } from './history.mjs';
+import { LAYOUT_FACTS, rasterOf, renderedClone, staticClone } from './layout_signature.mjs';
 
 const args = process.argv.slice(2);
 const opts = { targets: [], out: null, viewports: '1440x900,390x844', labels: null, wait: 900, scroll: false, json: false };
@@ -37,12 +47,19 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--wait') opts.wait = Number(args[++i]);
   else if (a === '--scroll') opts.scroll = true;
   else if (a === '--json') opts.json = true;
+  else if (a === '--history') i++;   // read by history.mjs
+  else if (a === '--no-history') { /* read by history.mjs */ }
   else if (a === '-h' || a === '--help') {
     const header = fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(2);
     console.log(header.slice(0, header.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     process.exit(0);
   } else if (a.startsWith('--')) { console.error(`sketch_board: unknown option ${a}. See --help.`); process.exit(2); }
   else opts.targets.push(a);
+}
+{
+  const wrong = optionError(args, { values: ['out', 'viewports', 'labels', 'wait', 'history'], flags: ['scroll', 'json', 'no-history'] });
+  if (wrong) { console.error('sketch_board: ' + wrong); process.exit(2); }
+  if (!(opts.wait >= 0)) { console.error('sketch_board: --wait takes a time in ms'); process.exit(2); }
 }
 if (!opts.targets.length) { console.error('sketch_board: pass one or more HTML files or URLs. See --help.'); process.exit(2); }
 if (opts.targets.length > 6) { console.error('sketch_board: at most 6 frames on one board.'); process.exit(2); }
@@ -77,7 +94,17 @@ for (let i = 0; i < opts.targets.length; i++) {
       const file = path.join(dir, `${frame.label}-${vp.width}.jpg`);
       await page.screenshot({ path: file, type: 'jpeg', quality: 74 });
       frame.shots[key] = [file];
-      if (vp === vps[0]) frame.dom = await page.evaluate(DOM_FACTS);
+      if (vp === vps[0]) { frame.dom = await page.evaluate(DOM_FACTS); frame.layout = rasterOf(await page.evaluate(LAYOUT_FACTS).catch(() => null)); }
+      // The other key frames, where they stand.
+      const keys = await page.evaluate(() => [...document.querySelectorAll('[data-keyframe]')].map((e) => e.getAttribute('data-keyframe')));
+      frame.keyframes = [...new Set([...(frame.keyframes || []), ...keys])];
+      for (const k of keys.filter((x, n) => n > 0 && keys.indexOf(x) === n).slice(0, 3)) {
+        await page.evaluate((name) => document.querySelector(`[data-keyframe="${name}"]`).scrollIntoView({ block: 'start', behavior: 'instant' }), k);
+        await sleep(600);
+        const shot = path.join(dir, `${frame.label}-${vp.width}-${k.replace(/[^a-z0-9]+/gi, '-')}.jpg`);
+        await page.screenshot({ path: shot, type: 'jpeg', quality: 74 });
+        frame.shots[key].push(shot);
+      }
       const hits = await page.evaluate(TEXT_COLLISIONS).catch(() => []);
       if (hits.length) frame.collisions[key] = hits.slice(0, 3);
       if (opts.scroll) {
@@ -117,6 +144,12 @@ for (let i = 0; i < measured.length; i++) for (let j = i + 1; j < measured.lengt
     sameStructure: !!structure && structure.similarity >= 0.8 });
 }
 
+// Is a sketch one of the kit's layouts, or an earlier project's? By where things stand, and by its source.
+const earlier = otherLayouts(loadHistory(historyFile(args)), projectId());
+for (const f of frames) {
+  const seen = renderedClone(f.layout, earlier), source = fs.existsSync(f.source) ? staticClone(f.source) : null;
+  f.clone = source && source.status === 'CLONE' ? source : seen;
+}
 const column = (f) => {
   const img = (file, style) => (file ? `<img style="${style}" src="${dataUri(file)}">` : '<div style="color:#a66">not rendered</div>');
   const wide = f.shots[wideKey] || [];
@@ -142,9 +175,9 @@ await browser.close();
 
 // The facts kept are the ones the signature is computed from, so uniqueness.mjs can recompute it rather than trust it.
 const keep = (d, fold) => ({ viewport: d.viewport, type: d.type, structure: d.structure, hero: d.hero, repetition: d.repetition, surfaces: d.surfaces, layering: d.layering, media: d.media, motion: d.motion, firstScreen: fold });
-const report = { board, dir, frames: frames.map((f) => ({ label: f.label, source: f.source, shots: f.shots, errors: f.errors, collisions: f.collisions, facts: f.dom ? keep(f.dom, f.fold) : null, signature: f.signature || null, questions: f.read ? f.read.questions : [] })), pairs };
+const report = { board, dir, frames: frames.map((f) => ({ label: f.label, source: f.source, shots: f.shots, errors: f.errors, collisions: f.collisions, facts: f.dom ? keep(f.dom, f.fold) : null, signature: f.signature || null, questions: f.read ? f.read.questions : [], keyframes: f.keyframes || [], layout: f.layout || null, clone: f.clone })), pairs };
 fs.writeFileSync(path.join(dir, 'board.json'), JSON.stringify(report, null, 2));
-record('sketch board', { targets: opts.targets, frames: frames.length, board, file: path.join(dir, 'board.json'), sameStructure: pairs.filter((p) => p.tooClose || p.sameStructure).map((p) => p.pair) });
+record('sketch board', { targets: opts.targets, frames: frames.length, board, file: path.join(dir, 'board.json'), clones: frames.filter((f) => f.clone.status === 'CLONE').map((f) => `${f.label}: ${f.clone.best.id}`), open: frames.filter((f) => (f.keyframes || []).length && !f.keyframes.includes('signature')).map((f) => f.label), sameStructure: pairs.filter((p) => p.tooClose || p.sameStructure).map((p) => p.pair) });
 
 if (opts.json) console.log(JSON.stringify(report, null, 2));
 else {
@@ -154,6 +187,9 @@ else {
     if (f.read) for (const line of f.read.lines.filter((x) => /^(type|scale|alignment|layering|media|first screen)/.test(x))) console.log('   ' + line);
     if (f.signature) console.log('   ' + describeSignature(f.signature));
     for (const [width, hits] of Object.entries(f.collisions)) console.log(`  ? text sits on text at ${width}: ${hits[0]}${hits.length > 1 ? ` (+${hits.length - 1} more)` : ''}. Composed, or a collision?`);
+    if (f.clone.status === 'CLONE') console.log(`  ! A CLONE: ${f.clone.text}`);
+    else if (f.clone.status === 'CLOSE') console.log(`  ? ${f.clone.text}`);
+    if ((f.keyframes || []).length && !f.keyframes.includes('signature')) console.log('  ? no signature key frame (<section data-keyframe="signature">): the idea is judged on its moment, not on its first screen');
     for (const e of f.errors.slice(0, 2)) console.log('  ! ' + e);
   }
   if (pairs.length) {

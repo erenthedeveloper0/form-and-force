@@ -22,6 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { record } from './evidence.mjs';
+import { optionError } from './input.mjs';
 
 const argv = process.argv.slice(2);
 if (argv.includes('--help') || argv.includes('-h')) {
@@ -29,6 +30,8 @@ if (argv.includes('--help') || argv.includes('-h')) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(0);
 }
+const wrong = optionError(argv, { values: ['max', 'direction'], flags: ['json', 'strict'] });
+if (wrong) { console.error('slop_scan: ' + wrong); process.exit(2); }
 const valueOf = new Set(['--max', '--direction'].map((f) => argv.indexOf(f) + 1).filter((i) => i > 0));
 const root = path.resolve(argv.find((a, i) => !a.startsWith('--') && !valueOf.has(i)) || '.');
 if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {

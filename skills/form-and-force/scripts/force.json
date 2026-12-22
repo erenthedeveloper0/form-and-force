@@ -615,13 +615,24 @@
     },
     {
       "id": "no-gsap",
-      "rx": "\\b(?:no|without|avoid|don'?t\\s+use)\\s+gsap\\b",
+      "rx": "\\b(?:no|without|avoid|don'?t\\s+(?:use|want|need))\\s+(?:any\\s+)?gsap\\b",
       "forbid": {
         "tech": [
           "gsap"
         ]
       },
       "say": "GSAP ruled out by the brief"
+    },
+    {
+      "id": "no-libraries",
+      "rx": "\\b(?:no|without|zero|avoid)\\s+(?:any\\s+)?(?:external\\s+|extra\\s+|third[-\\s]party\\s+|js\\s+|javascript\\s+|animation\\s+)*(?:librar(?:y|ies)|dependenc(?:y|ies)|frameworks?|packages)\\b|\\bvanilla\\s+(?:js|javascript|css|html)\\b|\\b(?:library|dependency|framework)[-\\s]free\\b",
+      "forbid": {
+        "tech": [
+          "gsap",
+          "three"
+        ]
+      },
+      "say": "no libraries: nothing that loads GSAP, Lenis or three.js"
     },
     {
       "id": "no-js",
@@ -641,7 +652,7 @@
     },
     {
       "id": "no-motion",
-      "rx": "\\b(?:no|without|zero)\\s+(?:animations?|motion|effects)\\b|\\bstatic\\s+(?:page|design)\\s+only\\b",
+      "rx": "\\b(?:no|without|zero|don'?t\\s+(?:use|want))\\s+(?:any\\s+)?(?:fancy\\s+)?(?:animations?|motion|moving\\s+(?:parts|things)|effects)\\b|\\bstatic\\s+(?:page|design)\\s+only\\b|\\bnothing\\s+(?:that\\s+)?moves\\b",
       "forbid": {
         "kind": [
           "moment",
@@ -1215,6 +1226,69 @@
             "motion",
             "shader"
           ]
+        }
+      }
+    },
+    "propose": {
+      "fingerprint": {
+        "type": "object",
+        "required": [
+          "site",
+          "register",
+          "scope",
+          "audience",
+          "language",
+          "constraints"
+        ],
+        "properties": {
+          "site": {
+            "enum": "taxonomy.sites"
+          },
+          "register": {
+            "enum": [
+              "quiet",
+              "composed",
+              "expressive",
+              "radical"
+            ]
+          },
+          "scope": {
+            "enum": [
+              "L",
+              "XL"
+            ]
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 8
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "no-webgl",
+                "no-canvas",
+                "no-gsap",
+                "no-libraries",
+                "no-js",
+                "no-motion",
+                "no-images",
+                "reduced-motion",
+                "performance",
+                "mobile-first"
+              ]
+            }
+          },
+          "why": {
+            "type": "object"
+          },
+          "dropped": {
+            "type": "object"
+          }
         }
       }
     }

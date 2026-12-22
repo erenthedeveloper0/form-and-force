@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-side="finished">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="pair.css">
+<title>Pair: grouping</title>
+<style>
+body { --ground: #fbfaf6; --ink: #23201b; padding: 60px 72px; }
+h1 { font: 400 34px/1.15 Georgia, serif; }
+h2 { font-size: 17px; line-height: 1.4; }
+p, li { font-size: 17px; line-height: 1.4; }
+.cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 48px; }
+[data-side="crude"] h1 { margin-bottom: 24px; }
+[data-side="crude"] h2, [data-side="crude"] li, [data-side="crude"] p { margin-bottom: 24px; }
+[data-side="finished"] h1 { margin-bottom: 56px; }
+[data-side="finished"] h2 { margin-bottom: 6px; }
+[data-side="finished"] li { margin-bottom: 2px; }
+[data-side="finished"] ul + h2 { margin-top: 44px; }
+</style>
+</head>
+<body>
+<h1>Swimming, this winter</h1>
+<div class="cols">
+  <div><h2>Lanes</h2><ul><li>Monday to Friday, 6 to 9</li><li>Saturday, 7 to 10</li></ul><h2>Slow lane</h2><ul><li>Every day, 11 to 1</li></ul></div>
+  <div><h2>Lessons</h2><ul><li>Tuesday, from age 4</li><li>Thursday, adults</li></ul><h2>Water polo</h2><ul><li>Friday, 8 to 10</li></ul></div>
+  <div><h2>Family hour</h2><ul><li>Sunday, 9 to 11</li><li>Children swim free</li></ul><h2>Closed</h2><ul><li>24 to 26 December</li></ul></div>
+</div>
+</body>
+</html>

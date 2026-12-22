@@ -30,6 +30,8 @@ node assets.mjs search "raw concrete stair" --count 12 [--orientation landscape|
 
 It searches Openverse and Wikimedia Commons together and keeps only images at least 1200 px wide under the licences in §3. Search for **what is in the picture**, in two to four plain words, never for a mood: "letterpress type case", "loom warp threads", "salt flats aerial", not "creative energy". Search several times with different words for one page; the subject model's facts (direction.md §2) are the best source of words. Only the search words leave the machine.
 
+A surface that is looked at closely, the light on it, or an object that turns is not a photograph's job: `node assets.mjs material search` finds scans, HDRIs and models, all CC0 ([flow.md](flow.md) §5).
+
 ## 3. Licences that may be used
 
 CC0 and the Public Domain Mark (no conditions), CC BY (credit the creator) and CC BY-SA (credit, and share changes to the image under the same licence). Non-commercial (NC) and no-derivatives (ND) licences are excluded by the search, because cropping, toning and resizing are changes and most sites are commercial. A licence applies to the photograph, not to what is in it: a photograph of a building, a product or an artwork can carry other rights (trademarks, the artwork's own copyright, a person's likeness).

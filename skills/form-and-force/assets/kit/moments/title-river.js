@@ -27,6 +27,7 @@ export default function mount(el, o, { gsap, narrow }) {
     const [small, large] = (o.size || (narrow() ? [7, 46] : [3, 22])).map((v) => v / 100);
     const state = { open: 0, part: 0 };
     let W = 0, H = 0, gap = { x0: 0, x1: 1, y: 0.5 }, shift = [];
+    const grown = (i) => large * (0.72 + 0.56 * ((i * 37) % 11) / 10);      // the width picture i ends at, in screens
     const measure = () => {
       gsap.set(banks, { x: 0, y: 0 });
       W = el.clientWidth; H = el.clientHeight;
@@ -35,6 +36,7 @@ export default function mount(el, o, { gsap, narrow }) {
       const y = stacked ? (a.bottom + b.top) / 2 - h.top : (a.top + a.bottom) / 2 - h.top;
       gap = stacked ? { x0: (Math.min(a.left, b.left) - h.left) / W, x1: (Math.max(a.right, b.right) - h.left) / W, y: y / H } : { x0: (a.right - h.left) / W, x1: (b.left - h.left) / W + 0.0001, y: y / H };
       shift = stacked ? [[0, -(a.bottom - h.top) - a.height * 0.1], [0, H - (b.top - h.top) + b.height * 0.1]] : [[-(a.right - h.left) - 20, 0], [W - (b.left - h.left) + 20, 0]];
+      items.forEach((n, i) => { n.style.width = `${(grown(i) * W).toFixed(1)}px`; });      // laid out once at full size; the stream scales it down
       put();
     };
     const mix = (a, b, t) => a + (b - a) * t;
@@ -44,9 +46,8 @@ export default function mount(el, o, { gsap, narrow }) {
       items.forEach((n, i) => {
         const u = (i / items.length + flow) % 1, f = u * N, a = wide[Math.floor(f)], b = wide[Math.min(N, Math.floor(f) + 1)], q = f - Math.floor(f);
         const x = mix(mix(gap.x0, gap.x1, u), mix(a[0], b[0], q), e), y = mix(gap.y, mix(a[1], b[1], q), e);
-        const w = mix(small, large * (0.72 + 0.56 * ((i * 37) % 11) / 10), e) * W, edge = Math.min(1, Math.min(u, 1 - u) * 14);
-        n.style.width = `${w.toFixed(1)}px`;
-        n.style.transform = `translate(-50%, -50%) translate3d(${(x * W).toFixed(1)}px, ${(y * H).toFixed(1)}px, 0)`;
+        const size = mix(small, grown(i), e) / grown(i), edge = Math.min(1, Math.min(u, 1 - u) * 14);
+        n.style.transform = `translate(-50%, -50%) translate3d(${(x * W).toFixed(1)}px, ${(y * H).toFixed(1)}px, 0) scale(${size.toFixed(4)})`;
         n.style.opacity = (edge * Math.min(1, state.part * 2)).toFixed(3);
         n.style.zIndex = String(i % 7);
       });

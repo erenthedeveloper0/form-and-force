@@ -1,6 +1,6 @@
 # Templates
 
-Six documents the agent fills in, in [`skills/form-and-force/assets/`](../../skills/form-and-force/assets/). Each is short on purpose: a template that takes an hour to fill becomes a ritual, and its content stops being checked.
+<span data-count="templates">7</span> documents in [`skills/form-and-force/assets/`](../../skills/form-and-force/assets/): six the agent fills in, and one it hands to every builder. Each is short on purpose: a template that takes an hour to fill becomes a ritual, and its content stops being checked.
 
 | Template | Written | Read by |
 |---|---|---|
@@ -8,6 +8,7 @@ Six documents the agent fills in, in [`skills/form-and-force/assets/`](../../ski
 | [Page plan](#page-plan) | After committing, before building, at L and XL | The build, section by section, and the jury |
 | [Motion score](#motion-score) | Before coding any sequence of two or more movers | The build, and the jury |
 | [Component spec](#component-spec) | Before building a custom component | The build and its tests |
+| [Builder rules](#builder-rules) | Handed out as it is, with each builder's folder | Everyone who builds an act |
 | [Jury brief](#jury-brief) | Given to a juror in a fresh context | The juror |
 | [Handoff report](#handoff-report) | At the end | You |
 
@@ -27,9 +28,13 @@ Six documents the agent fills in, in [`skills/form-and-force/assets/`](../../ski
 
 [`component-spec.md`](../../skills/form-and-force/assets/component-spec.md). For a custom component: its purpose, how it carries the project's device (or which convention it keeps and why), its anatomy, content schema, props, states and transitions, interaction model for pointer, touch, keyboard and assistive technology, motion per state with its reduced version, responsive variants, accessibility semantics, error and empty states, integrations and testing strategy; then a state inventory (designed, built, tested), a typed contract, and a finish list: the visual problem it solves, its media, how it is cleaned up when the route changes, and what was operated to test it.
 
+## Builder rules
+
+[`builder-rules.md`](../../skills/form-and-force/assets/builder-rules.md). What several builders have to agree on for their parts to become one page: the four files of an act and what each may hold, the order of work (the still page first, then the key moment in two versions, then the seams, then the small responses, then take one thing out), the tests at five widths, by touch, by keyboard and with reduced motion, and the limits. `flow.mjs handoff` copies it into every folder, and `assemble.mjs check` enforces the part a script can read.
+
 ## Jury brief
 
-[`jury-brief.md`](../../skills/form-and-force/assets/jury-brief.md). What a juror in a fresh context receives with the evidence, and nothing else until the cold read is written: the cold read from the images only (and the visitor's task, from the flatplan), the facts, filmstrips and interaction report, then the direction brief and the uniqueness report, the nine dimensions out of 100, findings in five parts, and the verdict computed by `jury_score.mjs`. It keeps the person who wrote the rationale out of the judgement.
+[`jury-brief.md`](../../skills/form-and-force/assets/jury-brief.md). What a juror in a fresh context receives with the evidence, and nothing else until the cold read is written: the cold read from the images only (and the visitor's task, from the flatplan), the facts, filmstrips and interaction report, then the direction brief and the uniqueness report, the ten dimensions out of 100, findings in five parts, and the verdict computed by `jury_score.mjs`. It keeps the person who wrote the rationale out of the judgement.
 
 ## Handoff report
 

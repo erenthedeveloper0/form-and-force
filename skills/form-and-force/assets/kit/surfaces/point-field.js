@@ -6,7 +6,7 @@
 //   <h1 data-ff="point-field" data-ff-opts='{"gap":5}'>Lumen</h1>
 // opts: gap (px between points; from the type size, 3–8), size (dot px, 0.42 of the gap),
 //       radius (pointer, 110), max (points, 6000; past it the grid widens, never truncates).
-import { drawText } from './gl.js';
+import { drawText, pixelRatio } from './gl.js';
 export const meta = { runsStill: true };
 
 export default async function mount(el, o, { still }) {
@@ -22,7 +22,7 @@ export default async function mount(el, o, { still }) {
   let pts = [], raf = 0, w = 0, h = 0, k = 1, dot = 1, mx = -1e4, my = -1e4, visible = true, settled = false;
   const build = () => {
     const r = el.getBoundingClientRect();
-    k = Math.min(devicePixelRatio || 1, 2);
+    k = pixelRatio();
     w = canvas.width = Math.max(1, Math.round(r.width * k)); h = canvas.height = Math.max(1, Math.round(r.height * k));
     if (!w || !h) return;
     // The lines as the browser set them (wrapping, case, spacing and alignment), read before the text goes transparent.

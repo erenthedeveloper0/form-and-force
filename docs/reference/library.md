@@ -1,6 +1,6 @@
 # Reference library
 
-The skill's knowledge lives in twenty-three references and six templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
+The skill's knowledge lives in <span data-count="references">26</span> references and <span data-count="templates">7</span> templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
 
 ## How it is organised
 
@@ -14,9 +14,12 @@ How the work is decided, gated and judged. These shape every engagement.
 |---|---|---|
 | [project-modes.md](../../skills/form-and-force/references/project-modes.md) | Fifteen modes, each with its usual register, key frame, budgets and the page a competent agent would make by default | At the start: one section, for the project's mode |
 | [repository-workflow.md](../../skills/form-and-force/references/repository-workflow.md) | Inspecting a project, protecting existing work, the dependency policy, running checks, greenfield setup, feedback between stages and the lessons kept | At the start of any build |
+| [taste.md](../../skills/form-and-force/references/taste.md) | The taste brief, twelve parts of a page each with a principle, tests, the usual fault and its repair, judging in rounds, borrowed relationships, and what is measured | L and XL: before the first sketch, while deriving, and before every review |
+| [concept.md](../../skills/form-and-force/references/concept.md) | From facts to ideas: reading the brand, twelve seeds, three treatments, the cold critic, the proposal, drawing a sketch from nothing | L and XL, before anything is drawn |
+| [flow.md](../../skills/form-and-force/references/flow.md) | The page as one piece: shapes, the score, the signature proven alone, material, the storyboard, the hand-off to builders, joining, and the one hand that finishes | L and XL: after a frame is chosen, and while building |
 | [direction.md](../../skills/form-and-force/references/direction.md) | The creative method: facts, register, the conventions to keep and where the device is spent, twin, hand, devices, sketches, the board, committing, being sent back | Required for M, L and XL work |
 | [floor.md](../../skills/form-and-force/references/floor.md) | The ten hard gates, failures fixed without exception, the registry of defaults including the skill's own, running the scan | Before hand-over, and for audits |
-| [jury.md](../../skills/form-and-force/references/jury.md) | Judging the rendered work: evidence by scope, who judges, cold read, twin test and the uniqueness gate, nine dimensions out of 100 and the disqualifiers, reading the design facts, findings, computed verdicts | After the floor, and for critiques |
+| [jury.md](../../skills/form-and-force/references/jury.md) | Judging the rendered work: evidence by scope, who judges, cold read, twin test and the uniqueness gate, ten dimensions out of 100 and the disqualifiers, reading the design facts, findings, computed verdicts | After the floor, and for critiques |
 | [craft-curriculum.md](../../skills/form-and-force/references/craft-curriculum.md) | How award juries judge and how this skill differs; twelve disciplines of a finished site (art direction, composition, typography, imagery, colour, motion, transitions, interaction, components, responsive, performance, content), each as a principle, why it works, when it applies, how to build it and how it fails; what not to learn from winners | When deriving the language for L and XL work |
 
 ### Design craft
@@ -69,7 +72,7 @@ What turns a decision into a build: the site's playbook, the kit and its retriev
 
 ### Templates
 
-The documents the agent fills in, in [`assets/`](../../skills/form-and-force/assets/). See [templates](templates.md).
+The documents the agent fills in or hands out, in [`assets/`](../../skills/form-and-force/assets/). See [templates](templates.md).
 
 ## What loads for which task
 

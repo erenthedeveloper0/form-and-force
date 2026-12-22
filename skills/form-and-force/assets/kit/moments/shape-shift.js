@@ -12,7 +12,7 @@
 //       the stages as buttons), hold (s, for time, 1.6).
 export const meta = { gsap: ['ScrollTrigger', 'MorphSVGPlugin'] };
 
-export default function mount(el, o, { gsap, ScrollTrigger, tokens }) {
+export default function mount(el, o, { gsap, ScrollTrigger, tokens, whileSeen }) {
   const shapes = [...el.querySelectorAll('[data-ff-shape]')], stages = [...el.querySelectorAll('[data-ff-stage]')];
   if (shapes.length < 2) throw new Error('needs 2+ [data-ff-shape] paths');
   const mm = gsap.matchMedia();
@@ -33,9 +33,14 @@ export default function mount(el, o, { gsap, ScrollTrigger, tokens }) {
     tl.to({}, { duration: rest });
     tl.eventCallback('onUpdate', () => mark(Math.min(shapes.length - 1, Math.floor((tl.time() + one / 2) / (one + rest)))));
     mark(0);
-    let st = null;
-    if (!scroll) st = ScrollTrigger.create({ trigger: el, start: 'top 80%', end: 'bottom 20%', onToggle: (s) => (s.isActive ? tl.play() : tl.pause()) });
-    return () => { st && st.kill(); shapes.forEach((s) => { s.style.visibility = ''; }); line.setAttribute('d', d0); stages.forEach((s) => { s.classList.remove('is-here'); s.removeAttribute('aria-current'); }); el.classList.remove('is-live'); };
+    let st = null, unwatch = null;
+    if (!scroll) {
+      let here = false, may = false;
+      const turn = () => tl.paused(!(here && may));
+      st = ScrollTrigger.create({ trigger: el, start: 'top 80%', end: 'bottom 20%', onToggle: (s) => { here = s.isActive; turn(); } });
+      unwatch = whileSeen(el, (v) => { may = v; turn(); });
+    }
+    return () => { unwatch && unwatch(); st && st.kill(); shapes.forEach((s) => { s.style.visibility = ''; }); line.setAttribute('d', d0); stages.forEach((s) => { s.classList.remove('is-here'); s.removeAttribute('aria-current'); }); el.classList.remove('is-live'); };
   });
   return { destroy() { mm.revert(); } };
 }

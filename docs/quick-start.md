@@ -32,12 +32,12 @@ The skill scales the method to the job. A fix gets a short pass. A full site get
 
 | Stage | What Claude does | What you might be asked |
 |---|---|---|
-| **Start** | Runs `start.mjs` on your words: the kind of site, the register, the scope, and three frames, each with its typefaces, palette, motion, imagery plan and the references that fit it | Nothing: every default is written in the plan, and your words or the repository override it |
+| **Start** | Runs `start.mjs` on your words: a first reading of the kind of site, the register and the scope, the page any agent would make, and eight questions for this run | Nothing: your words and the repository decide, and what is assumed is marked as an assumption |
 | **Read** | Inventories the repository (stack, tokens, routes, motion code, uncommitted work), runs a baseline scan, and collects facts about the subject | Only for facts it cannot discover: real proof assets, legal constraints, brand rules |
-| **Direct** | Sets a register and says why, writes down "the twin" (the page any competent agent would make), deals a hand of cards and sketches each frame | For large work: which frame on the sketch board to build. Claude recommends one |
-| **Derive and build** | Extracts composition, type, colour and motion from the chosen frame, then builds in your stack | Nothing, usually |
+| **Direct** | Invents twelve or more ideas from facts about you, kills the obvious ones, works out three beat by beat, has them marked by a fresh reader, and sketches all three from nothing | For a whole site: which sketch on the board to build. Claude recommends one |
+| **Derive and build** | Extracts composition, type, colour and motion from the chosen sketch, then builds in your stack | Nothing, usually |
 | **Floor** | Runs your build, typecheck, lint and tests, the static scan and the rendered audit, and checks the ten gates | Nothing |
-| **Jury** | Judges the rendered page from screenshots and filmstrips: a cold read, a test against the twin, nine dimensions out of 100 with evidence, and a verdict computed from them | Nothing; a "rework" or "redirect" verdict sends it back to work |
+| **Jury** | Judges the rendered page from screenshots and filmstrips: a cold read, a test against the twin, ten dimensions out of 100 with evidence, and a verdict computed from them | Nothing; a "rework" or "redirect" verdict sends it back to work |
 | **Gate** | Keeps working until every check has run since the last change and the jury ships the page. If you are happy with the work as it is, say so: the gate records your words and lets the session end | Nothing |
 | **Report** | Hands over the direction, what changed, every command with its actual result, the jury's marks, open findings and anything unverified | Decisions only you can make |
 
@@ -62,7 +62,7 @@ The tools also run without Claude. They are free, offline and print their usage 
 ```bash
 node skills/form-and-force/scripts/inspect_repo.mjs path/to/project            # what the project is made of
 node skills/form-and-force/scripts/slop_scan.mjs path/to/project --strict      # failures and default patterns
-node skills/form-and-force/scripts/deal.mjs hand --register composed --has ui --no-history
+node skills/form-and-force/scripts/concept_check.mjs moves
 node skills/form-and-force/scripts/motion_tokens.mjs --action glide --flow bound
 ```
 

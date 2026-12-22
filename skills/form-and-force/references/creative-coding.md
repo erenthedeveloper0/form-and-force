@@ -31,7 +31,7 @@ A coded visual belongs when it does one of these jobs better than any still imag
 | **Is driven by something real** | Data, time, place or the content itself sets its parameters |
 | **Is the world** | In the Radical register, the scene is the site |
 
-It does not belong when the honest reason is "to look advanced". Test it: replace the canvas with a well-chosen still frame of itself. If nothing of meaning is lost, ship the still. WebGL is a medium. It is not a measure of creativity, and a page with none can outrank a page full of it.
+It does not belong when the honest reason is "to look advanced". Test it: replace the canvas with a well-chosen still frame of itself. If nothing is lost that the visitor would feel, ship the still. How a surface answers the hand (its weight, its give, the second state under it) is part of the meaning, and [flow.md](flow.md) §4 has it judged from film. WebGL is a medium. It is not a measure of creativity, and a page with none can outrank a page full of it.
 
 Register sets the default expectation, not a limit: Quiet almost never needs it; Composed may use one purposeful piece; Expressive and Radical may be built on it. In every register it needs a job from the table.
 
@@ -86,7 +86,7 @@ export function mountCanvas(canvas, draw) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let raf = 0, visible = true;
   const resize = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);        // 2 only for fine text or hairlines
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);                  // draw in CSS pixels
@@ -106,7 +106,7 @@ export function mountCanvas(canvas, draw) {
 }
 ```
 
-- The canvas is sized by CSS; the backing store follows it, capped at a device pixel ratio of 2.
+- The canvas is sized by CSS; the backing store follows it, capped at a device pixel ratio of 1.5; 2 only where fine text or hairlines need it (the one such surface in the kit is `set-in-words`, [kit.md](kit.md) §7).
 - The loop stops when the canvas is off screen, when the tab is hidden, and under reduced motion (one still frame is drawn).
 - Keep allocations out of `draw`. Batch by style: one `beginPath`, many segments, one `stroke`.
 - For a static result (a generated poster, a dithered image), draw once and stop. Most "generative" work does not need to move.
@@ -118,7 +118,7 @@ export function mountCanvas(canvas, draw) {
 One triangle covers the screen and a fragment shader colours every pixel. This is enough for fields, materials, gradients with life, and image effects.
 
 ```js
-export function mountShader(canvas, fragment, { maxDpr = 2 } = {}) {
+export function mountShader(canvas, fragment, { maxDpr = 1.5 } = {}) {
   const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
   if (!gl) return null;                                        // the caller keeps its CSS fallback
   const compile = (type, source) => {
@@ -192,7 +192,7 @@ Notes:
 - **Fallback first.** Give the canvas a CSS background that approximates the settled frame (a gradient or a poster image). It shows while the script loads, when WebGL is unavailable, when the context is lost and when the code throws.
 - **Images in shaders:** upload as a texture, sample with `texture2D`, and distort the lookup coordinates (displacement on hover, a wipe between two images driven by a noise threshold). Wait for `img.decode()`; set `UNPACK_FLIP_Y_WEBGL`; keep the real `<img>` in the DOM for accessibility, LCP and no-WebGL.
 - **Colour:** pass the system's colours in as uniforms so the shader follows theme changes.
-- **Cost** is per pixel. Lower the device pixel ratio cap before simplifying the shader; full-screen surfaces on phones often want a cap of 1 or 1.5.
+- **Cost** is per pixel. Cap the device pixel ratio at 1.5, and lower the cap before simplifying the shader; full-screen surfaces on phones often want 1.
 - **Precision:** `mediump` is enough for most fields; request `highp` only when banding or stepping is visible, and check support.
 
 ## 7. three.js and React Three Fiber
@@ -203,7 +203,7 @@ three.js never frees GPU memory for you. Everything created is disposed in clean
 useEffect(() => {
   const canvas = ref.current!;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
   /* ...build the scene... */
@@ -232,7 +232,7 @@ useEffect(() => {
 
 - `scene.remove()` frees nothing. Dispose geometries, materials, textures, render targets, post-processing passes and controls. Close `ImageBitmap`s yourself.
 - Check `renderer.info.memory` and `renderer.info.programs` across a mount, unmount and remount. They must not grow.
-- **React Three Fiber:** `<Canvas dpr={[1, 2]} frameloop="demand">` for scenes that are mostly still, with `invalidate()` on change. Objects declared in JSX are disposed on unmount; anything created by hand (render targets, textures held in refs) is yours to dispose. Keep allocations out of `useFrame`.
+- **React Three Fiber:** `<Canvas dpr={[1, 1.5]} frameloop="demand">` for scenes that are mostly still, with `invalidate()` on change. Objects declared in JSX are disposed on unmount; anything created by hand (render targets, textures held in refs) is yours to dispose. Keep allocations out of `useFrame`.
 - Load the library and the scene lazily, after a poster is on screen, and only near the viewport.
 - Verify API details against the installed version.
 
@@ -271,7 +271,7 @@ A custom cursor or pointer-reactive visual is justified when the pointer is a to
 | Concern | Rule |
 |---|---|
 | **Contexts** | As few as possible; browsers cap live WebGL contexts. One shared canvas beats many. |
-| **Pixel ratio** | Cap at 2; lower on full-screen surfaces and on phones |
+| **Pixel ratio** | Cap at 1.5, lower on phones; 2 only for fine text or hairlines |
 | **Frame time** | Hold 60 fps on a mid-range phone, or reduce: resolution first, then effects, then frame rate |
 | **Off screen and hidden tabs** | Stop the loop |
 | **Loading** | Poster or CSS fallback first; the script after first paint; lazy-load near the viewport |

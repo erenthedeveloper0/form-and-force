@@ -23,7 +23,7 @@ How to find a direction for one particular project, prove it in a rendered frame
 
 Three things make an agent's design work competent and predictable. Each stage below answers one of them.
 
-- **The mode.** Asked to choose, a model chooses what is most typical, including the most typical "original" idea. Telling it to be original moves it to the next most typical thing. So the choices that decide distinctiveness are not left to preference: a script deals them at random, away from what recent projects used (§5).
+- **The mode.** Asked to choose, a model chooses what is most typical, including the most typical "original" idea. Telling it to be original moves it to the next most typical thing. So a page or a site starts from twelve ideas, each answering a different dealt question, with the obvious ones killed by name ([concept.md](concept.md)). For a section or a component, a script deals the frames (§5).
 - **Words.** Three directions described in prose can sound different and render as the same page. So a direction is not chosen until it has been drawn: rough frames, rendered, side by side (§8).
 - **Self-defence.** The agent that wrote the rationale will find the result convincing. So the work is judged cold, from pictures, against the page anyone would have made (§4, and [jury.md](jury.md)).
 
@@ -112,6 +112,8 @@ The twin is not banned. It is the benchmark. Later the jury asks what the built 
 
 ## 5. Deal the hand and answer it
 
+This is the path for a section or a component (M), for `start.mjs --deal`, and for a job whose ideas failed three checks. A page or a site goes through [concept.md](concept.md) instead, where the lenses are questions for seeds and the rest of the hand is yours to decide.
+
 ```bash
 node "${CLAUDE_SKILL_DIR}/scripts/deal.mjs" hand --register <register> --has <photo,ui,data,object,video|none> [--frames 3]
 ```
@@ -180,9 +182,9 @@ It fails a frame whose device cites no fact or only assumptions, reads as a mood
 A key frame is the single screen that has to prove the device. It is usually the first screen. Sometimes it is the moment the product is first used, or an index.
 
 **Sketching rules**
-- One standalone HTML file per frame, in a scratch folder outside the project's source (for example `.ff/frames/a.html`; add it to the ignore file if the project has one). No framework, no build, no libraries. The project's stack comes later.
+- One standalone HTML file per frame. `start.mjs` writes an empty one with the frame's typefaces, tokens, motion curves and kit loader in `.ff/sketches/` (add `.ff/` to the ignore file if the project has one). The page in it is written from nothing: no kit layout, no template, no earlier project. The project's stack comes later.
 - Real words from the project. Real typefaces, loaded the way the page would load them. The actual numbers.
-- Obey the dealt structure and lead medium. Decide every item on the structure card's "Decide" line and write the decisions as a comment at the top of the file.
+- For a treatment, draw its opening, its signature moment and the start of its journey, each in its own `data-keyframe` section. For a dealt frame, obey the structure and the lead medium, and write what you decided on the structure card's "Decide" line as a comment at the top.
 - Rough is correct. Spend the effort on proportion, scale, position and the one idea. No hover states, no polish, no second section unless the device only shows across two screens.
 - Design the narrow screen as its own composition in the same file. A device that dies at 390 px is not a device.
 - Time-box: a frame is a sketch, not a build. If one is taking long, it is being polished.
@@ -190,10 +192,10 @@ A key frame is the single screen that has to prove the device. It is usually the
 **Board them**
 
 ```bash
-node "${CLAUDE_SKILL_DIR}/scripts/sketch_board.mjs" .ff/frames/a.html .ff/frames/b.html .ff/frames/c.html
+node "${CLAUDE_SKILL_DIR}/scripts/sketch_board.mjs" .ff/sketches/frame-*.html
 ```
 
-This writes `board.jpg` (each frame at wide and narrow widths, plus a blurred thumbnail) and `board.json`, and reports measured differences between frames twice: by pixels (the layout of the first screen) and by structure (each frame's measured signature, compared field by field). If two frames measure as the same composition, or as the same organisation in new clothes, one of them did not obey its cards. Resketch it. `uniqueness.mjs .ff/board/board.json --mode <id>` adds whether a frame measures as the category's stock page.
+This writes `board.jpg` (each frame at wide and narrow widths, plus a blurred thumbnail) and `board.json`, and reports measured differences between frames twice: by pixels (the layout of the first screen) and by structure (each frame's measured signature, compared field by field). If two frames measure as the same composition, or as the same organisation in new clothes, one of them did not obey its cards. Resketch it. A sketch that stands like one of the kit's fifteen layouts, three experiences or your earlier projects fails with the layout's name: draw it again from the idea. `uniqueness.mjs .ff/board/board.json --mode <id>` adds whether a frame measures as the category's stock page.
 
 **View the board and choose by looking.** Answer from the image, before re-reading any rationale:
 
@@ -245,7 +247,7 @@ A well-executed weak idea is still a weak idea. Polishing it is the most expensi
 | **Existing brand or redesign** | Equity from §2 is binding: owned marks, colours and typefaces stay. The hand still applies; lenses work on structure, scale, order and behaviour, which a brand guide rarely fixes. Put the current page on the board as the first column for a true before and after. |
 | **Applications and dashboards** | Quiet or Composed. The key frame is the main working screen with real or labelled sample data, at real density. The device usually lives in the interaction model, the data's own shape, and the typography of numbers. |
 | **Design systems** | The key frame is a specimen page that uses the system to document itself. |
-| **The user supplied a direction** | Do not deal against it. Extract its position and device, run §7, sketch one frame of it and one alternative from a single dealt card, and board both. |
+| **The user supplied a direction** | It is one of the three treatments ([concept.md](concept.md) §5), tested like the others. For M, extract its position and device, run §7, and board it beside one alternative from a single dealt card. |
 
 ## 12. References without fixation
 

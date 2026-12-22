@@ -102,6 +102,8 @@ export const DEFAULT_BANDS = [
 // A pale ground with visible colour in it at these hues is cream, the ground those portfolios stand on.
 export const CREAM = { from: 55, to: 105 };
 const inDefault = (h, C = 0.1) => DEFAULT_BANDS.find((b) => h >= b.from && h <= b.to && C >= b.minC && C <= b.maxC);
+export const defaultBand = (h, C) => inDefault(h, C) || null;
+export const isCream = ({ L, C, h }) => L >= 0.88 && C >= 0.015 && h >= CREAM.from && h <= CREAM.to;
 // Turn a colour out of a default band, keeping its lightness and chroma.
 const clear = (c) => { const b = inDefault(Math.round(c.h), c.C); return b ? fit(c.L, c.C, (b.to + 14) % 360) : c; };
 
@@ -111,21 +113,32 @@ export const STRATEGIES = {
   'paper-and-signal': {
     say: 'An almost colourless ground and ink; one saturated signal colour, used for one job only (the action, the index number, the live state).',
     ground: { L: [0.965, 0.985], C: [0.004, 0.01] }, ink: { L: [0.16, 0.22], C: [0.008, 0.02] }, accent: { L: [0.6, 0.72], C: [0.18, 0.25], shift: [-180, 180] },
-    registers: ['quiet', 'composed', 'expressive'],
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
   },
   'tinted-paper': {
     say: 'The ground itself is the colour: a pale, clearly tinted paper. Ink is a deep shade of a related hue; no separate accent.',
     ground: { L: [0.9, 0.94], C: [0.022, 0.04] }, ink: { L: [0.2, 0.27], C: [0.04, 0.08], shift: [0, 30] }, accent: { L: [0.42, 0.5], C: [0.1, 0.15], shift: [-30, 30] },
-    registers: ['composed', 'expressive'],
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
   },
   'deep-ground': {
     say: 'A dark ground with a hue in it (not neutral grey, not black), light ink and one bright accent.',
     ground: { L: [0.15, 0.21], C: [0.02, 0.045] }, ink: { L: [0.92, 0.96], C: [0.008, 0.02] }, accent: { L: [0.8, 0.88], C: [0.1, 0.17], shift: [-50, 50] },
-    registers: ['composed', 'expressive', 'radical'],
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
+  },
+  'painted-room': {
+    say: 'A dark ground that is plainly a colour, like a painted wall (bottle green, oxblood, ultramarine): never near black. Pale ink of the same hue, and an accent that is a lighter relative of the wall.',
+    ground: { L: [0.31, 0.39], C: [0.07, 0.11] }, ink: { L: [0.94, 0.97], C: [0.01, 0.025] }, accent: { L: [0.8, 0.87], C: [0.08, 0.13], shift: [-35, 35] },
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
+  },
+  'ink-alone': {
+    say: 'No accent at all: a clean ground and one ink. Every colour on the page belongs to the pictures or the material shown; links and states are said by rule, weight and reversal.',
+    ground: { L: [0.955, 0.985], C: [0.002, 0.007] }, ink: { L: [0.13, 0.19], C: [0.004, 0.014] }, accent: { L: [0.24, 0.32], C: [0.004, 0.014] },
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
   },
   'colour-field': {
     say: 'Whole screens of one saturated colour, with ink at the end of the scale that reads on it. Colour is the composition.',
     ground: { L: [0.72, 0.83], C: [0.09, 0.15] }, ink: { L: [0.12, 0.17], C: [0.01, 0.03] }, accent: { L: [0.95, 0.98], C: [0.005, 0.02] },
+    yellow: { L: [0.84, 0.88], C: [0.16, 0.18] },      // yellow is only yellow when it is light: at the depth of the other hues it is mud
     registers: ['expressive', 'radical'],
   },
   'duotone': {
@@ -136,7 +149,7 @@ export const STRATEGIES = {
   'ink-on-stone': {
     say: 'A mid-light grey with a hue in it (stone, concrete, fog), near-black ink and a muted accent from the same family. Material, not colour.',
     ground: { L: [0.84, 0.89], C: [0.01, 0.025] }, ink: { L: [0.14, 0.19], C: [0.01, 0.02] }, accent: { L: [0.45, 0.55], C: [0.06, 0.1], shift: [-20, 20] },
-    registers: ['quiet', 'composed', 'expressive'],
+    registers: ['quiet', 'composed', 'expressive', 'radical'],
   },
 };
 
@@ -162,18 +175,26 @@ export function drawHue(rand, avoid = [], spread = 40, pale = false) {
   return Math.floor(rand() * 360);
 }
 
-export function makePalette({ strategy = 'paper-and-signal', hue, seed = 'palette', avoid = [] } = {}) {
+// ground, accent and ink given as hex are kept as they are: they are the subject's or the brand's. Everything
+// around them is derived, and what has to be read on them is moved until it can be. `keep` leaves a hue that
+// was chosen on purpose inside a default band.
+export function makePalette({ strategy = 'paper-and-signal', hue, seed = 'palette', avoid = [], ground: givenGround = null, accent: givenAccent = null, ink: givenInk = null, keep = false } = {}) {
   const st = STRATEGIES[strategy];
   if (!st) throw new Error(`unknown strategy ${strategy}`);
   const rand = rng(`${seed}:${strategy}`);
-  const h = Number.isFinite(hue) ? hue : drawHue(rand, avoid, 40, st.ground.L[0] >= 0.9 && st.ground.C[1] >= 0.02);
-  const shift = (part) => (part.shift ? within(part.shift, rand) : 0);
+  const own = (hx, what) => { if (!hx) return null; const c = hexToOklch(hx); if (!c) throw new Error(`${what} "${hx}" is not a hex colour`); return c; };
+  const myGround = own(givenGround, 'ground'), myAccent = own(givenAccent, 'accent'), myInk = own(givenInk, 'ink');
+  const turn = keep ? (c) => c : clear;
+  const led = [myGround, myAccent].filter((c) => c && c.C > 0.03).map((c) => Math.round(c.h))[0];
+  const h = Number.isFinite(hue) ? hue : led !== undefined ? led : drawHue(rand, avoid, 40, st.ground.L[0] >= 0.9 && st.ground.C[1] >= 0.02);
+  const shift = (part) => (part.shift && !Number.isFinite(hue) ? within(part.shift, rand) : part.shift && Math.min(...part.shift) >= 90 ? within(part.shift, rand) : 0);
   const at = (part, dh = 0) => fit(within(part.L, rand), within(part.C, rand), (h + dh + 360) % 360);
-  const ground = clear(at(st.ground));
-  const g = hex(ground);
+  const ground = myGround || turn(at(st.yellow && h >= 84 && h <= 115 ? st.yellow : st.ground));
+  const g = myGround ? givenGround.toLowerCase() : hex(ground);
   // Any role with colour in it (a duotone ink, the accent) is turned out of a default band.
-  const ink = ensure(clear(at(st.ink, shift(st.ink))), g, 7);
-  let accent = clear(at(st.accent, shift(st.accent)));
+  const drawn = at(st.ink, shift(st.ink));
+  const ink = myInk && contrast(givenInk, g) >= 4.5 ? myInk : ensure(myInk || turn(drawn), g, 7);
+  let accent = myAccent || turn(at(st.accent, shift(st.accent)));
   const inkHex = hex(ink);
   // Text on the accent (a button's label) is text: 4.5:1. Whichever of ink and ground reads
   // better on it; failing that, a tint or shade of the accent's own hue; failing that (a
@@ -187,12 +208,12 @@ export function makePalette({ strategy = 'paper-and-signal', hue, seed = 'palett
     return contrast(dark, ah) >= contrast(light, ah) ? dark : light;
   };
   let onAccent = label(accent);
-  for (let i = 0; i < 30 && contrast(onAccent, hex(accent)) < 4.5; i++) {
+  for (let i = 0; !myAccent && i < 30 && contrast(onAccent, hex(accent)) < 4.5; i++) {
     const L = accent.L + (hexToOklch(onAccent).L > accent.L ? -0.01 : 0.01);
     accent = fit(L, accent.C, accent.h);
     onAccent = label(accent);
   }
-  const accentHex = hex(accent);
+  const accentHex = myAccent ? givenAccent.toLowerCase() : hex(accent);
   // The accent as text on the ground (links, numbers): the same hue moved until it passes.
   const accentText = hex(ensure(accent, g, 4.5));
   const muted = hex(ensure(fit(ground.L + (ink.L - ground.L) * 0.62, (ground.C + ink.C) / 2, ink.h), g, 4.5));
@@ -219,26 +240,40 @@ export function css(p, prefix = '--ff-') {
 // ---- CLI ---------------------------------------------------------------------
 if (process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })()) {
   const argv = process.argv.slice(2);
-  const opt = (n) => { const i = argv.indexOf('--' + n); return i >= 0 ? argv[i + 1] : null; };
+  const die = (m) => { console.error('palette: ' + m); process.exit(2); };
   if (argv.includes('--help') || argv.includes('-h')) {
     const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);
     console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     process.exit(0);
   }
+  const extra = argv[0] === 'check' ? argv.slice(3) : argv[0] === 'strategies' ? argv.slice(1) : [];
+  if (extra.length) die(`${argv[0]} takes no ${extra[0]}`);
   if (argv[0] === 'strategies') {
     for (const [id, s] of Object.entries(STRATEGIES)) console.log(`${id.padEnd(17)} ${s.registers.join('/').padEnd(26)} ${s.say}`);
     process.exit(0);
   }
   if (argv[0] === 'check') {
     const [a, b] = argv.slice(1);
-    if (!hexToOklch(a || '') || !hexToOklch(b || '')) { console.error('palette: check <hex> <hex>'); process.exit(2); }
+    if (!hexToOklch(a || '') || !hexToOklch(b || '')) die('check <hex> <hex>');
     const c = contrast(a, b);
     console.log(`${a} on ${b}: ${c.toFixed(2)}:1  ${c >= 7 ? 'AAA' : c >= 4.5 ? 'AA' : c >= 3 ? 'AA large / UI only' : 'FAIL'}`);
     process.exit(c >= 4.5 ? 0 : 1);
   }
-  const avoid = (opt('avoid') || '').split(',').filter(Boolean).map(Number);
-  const p = makePalette({ strategy: opt('strategy') || 'paper-and-signal', hue: opt('hue') != null ? Number(opt('hue')) : undefined, seed: opt('seed') || String(Date.now()), avoid });
-  if (argv.includes('--json')) console.log(JSON.stringify(p, null, 2));
+  const given = {}, takes = ['strategy', 'hue', 'seed', 'avoid'];
+  for (let i = 0; i < argv.length; i++) {
+    const name = argv[i].replace(/^--/, '');
+    if (argv[i] === '--json') given.json = true;
+    else if (!argv[i].startsWith('--') || !takes.includes(name)) die(`unknown ${argv[i].startsWith('-') ? 'option' : 'command'} ${argv[i]} (options: ${takes.map((n) => '--' + n).join(', ')}, --json; commands: strategies, check)`);
+    else if (argv[i + 1] === undefined || argv[i + 1].startsWith('--')) die(`--${name} needs a value`);
+    else given[name] = argv[++i];
+  }
+  const degrees = (v, n) => (/^\d+(\.\d+)?$/.test(v.trim()) && Number(v) <= 360 ? Number(v) : die(`--${n} takes degrees from 0 to 360, not "${v}"`));
+  const strategy = given.strategy ?? 'paper-and-signal';
+  if (!Object.hasOwn(STRATEGIES, strategy)) die(`unknown strategy "${strategy}": one of ${Object.keys(STRATEGIES).join(', ')}`);
+  const hue = given.hue === undefined ? undefined : degrees(given.hue, 'hue');
+  const avoid = given.avoid === undefined ? [] : given.avoid.split(',').map((v) => degrees(v, 'avoid'));
+  const p = makePalette({ strategy, hue, seed: given.seed ?? String(Date.now()), avoid });
+  if (given.json) console.log(JSON.stringify(p, null, 2));
   else {
     console.log(`${p.strategy} · hue ${p.hue}\n${p.say}\n`);
     for (const [k, v] of Object.entries(p.tokens)) console.log(`  ${k.padEnd(12)} ${v}`);

@@ -1,6 +1,6 @@
 ---
 type: tool_used
 tool: Bash
-input_match: 'deal\.mjs"?\s+record'
+input_match: 'start\.mjs"?\s+choose'
 arm: with-only
 ---

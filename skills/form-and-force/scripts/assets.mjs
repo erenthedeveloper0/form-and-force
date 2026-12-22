@@ -10,6 +10,9 @@
 //   get     Downloads the chosen ones at page sizes (webp at 800 and 1600 px wide
 //           when a browser is available, never upscaled) and writes credits.json:
 //           the credit line each image must carry, near it or on a credits page.
+//   material  Scanned surfaces, measured light (HDRI) and models from Poly Haven and
+//           ambientCG, everything CC0: for a surface that has to look made and not
+//           drawn (references/flow.md §5). Same way round: search, look, get.
 //   art     Renders generated stills from the kit's surfaces in the page's own
 //           palette: honest covers for sample entries. They are labelled as
 //           generated and sample; they never stand in for someone's real work.
@@ -18,6 +21,9 @@
 //   node assets.mjs search "<2-4 words: the subject's material, place or process>" [--count 12]
 //                   [--source openverse|commons|all] [--orientation landscape|portrait] [--json]
 //   node assets.mjs get <id> [<id> ...] --to <image folder> [--widths 800,1600]
+//   node assets.mjs material search "<what it is made of>" [--kind surface|light|model] [--count 8]
+//                   [--source polyhaven|ambientcg|all] [--json]
+//   node assets.mjs material get <id> [<id> ...] --to <folder> [--size 1k|2k]
 //   node assets.mjs art [--surface noise-field|contour|dither] [--count 4] [--size 1600x1000]
 //                   [--tokens .ff/tokens.css | --colours "#hex,#hex,#hex,#hex"] --to <image folder> [--seed n]
 //   node assets.mjs credits [--to <image folder>]      print the credit lines for the page
@@ -25,9 +31,10 @@
 // Search terms: describe what is in the picture, not the mood ("raw concrete
 // stair", "letterpress type case", "loom warp threads"), and avoid people: an
 // identifiable person in a sample is a person who did not agree to it.
-// Data: .ff/assets/ (candidates.json, sheets). Network: api.openverse.org and
-// commons.wikimedia.org, with a generic User-Agent; nothing about the project is
-// sent but the search words. Browser (optional): Playwright, as browser.mjs finds it.
+// Data: .ff/assets/ (candidates.json, sheets). Network: api.openverse.org,
+// commons.wikimedia.org, api.polyhaven.com and ambientcg.com (and the hosts they keep
+// their files on), with a generic User-Agent; nothing about the project is sent but
+// the search words. Browser (optional): Playwright, as browser.mjs finds it.
 // Zero dependencies; Node 18+.
 
 import fs from 'node:fs';
@@ -36,7 +43,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, renderHtml, tryLaunch } from './browser.mjs';
 import { record } from './evidence.mjs';
+import { optionError } from './input.mjs';
+import { NORMAL, limitsFor } from './limits.mjs';
 import { bundle } from './kit.mjs';
+import { creditFor, findMaterials, KINDS, takeMaterial } from './materials.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const UA = 'form-and-force-assets/0.5 (open-source web design tool; Node.js)';
@@ -48,7 +58,7 @@ const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 &
 const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json'].includes(all[i - 1])));
 const die = (m, code = 2) => { console.error('assets: ' + m); process.exit(code); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const MAX_IMAGE_KB = 690;   // audit_page.mjs BUDGET.imageKb is 700: what this tool writes must pass what that one checks
+const MAX_IMAGE_KB = { ...NORMAL, ...limitsFor() }['image-kb'] - 10;   // the audit's limit, less a little: what this tool writes must pass there
 
 async function get(url, { json = true, tries = 3 } = {}) {
   let last;
@@ -77,12 +87,16 @@ const licenceName = (code, version) => {
 const stripHtml = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/\s+/g, ' ').trim();
 
 // ---- search -------------------------------------------------------------------
+// Without an account Openverse gives 20 results to a page and answers 401 to a larger one, so more results are more pages.
+const OV_PAGE = 20;
 async function openverse(q, n, orientation) {
-  const base = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&mature=false&page_size=${Math.min(40, n * 2)}`;
+  const base = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license_type=commercial,modification&mature=false&page_size=${Math.min(OV_PAGE, n * 2)}`;
   const want = orientation === 'portrait' ? '&aspect_ratio=tall' : orientation === 'landscape' ? '&aspect_ratio=wide' : '';
-  let d = await get(base + '&size=large' + want);
-  if ((d.results || []).length < n / 2) d = await get(base + want);
-  return (d.results || []).filter((r) => r.width >= 1200 && OK_LICENCE.test(r.license)).map((r) => ({
+  let u = base + '&size=large' + want, d = await get(u);
+  if ((d.results || []).length < n / 2) d = await get(u = base + want);
+  const found = d.results || [];
+  if (n * 2 > OV_PAGE && found.length === OV_PAGE) found.push(...((await get(u + '&page=2').catch(() => ({}))).results || []));
+  return found.filter((r) => r.width >= 1200 && OK_LICENCE.test(r.license)).map((r) => ({
     id: 'ov-' + r.id.slice(0, 8), source: 'openverse', via: r.source || r.provider, title: stripHtml(r.title) || 'Untitled', creator: stripHtml(r.creator) || 'Unknown',
     licence: licenceName(r.license, r.license_version), licenceUrl: r.license_url, landing: r.foreign_landing_url, width: r.width, height: r.height,
     thumb: r.thumbnail, full: r.url, fullWidth: r.width,
@@ -161,6 +175,23 @@ async function search() {
 }
 
 // ---- get ----------------------------------------------------------------------
+// Resize in the browser: decode, draw at each width (never wider than the original), encode webp.
+const toWebp = (page, buf, widths) => page.evaluate(async ({ b64, widths, maxBytes }) => {
+    const blob = await (await fetch('data:application/octet-stream;base64,' + b64)).blob();
+    const bmp = await createImageBitmap(blob);
+    const res = [];
+    for (const w of widths) {
+      if (w > bmp.width && res.length) continue;
+      const W = Math.min(w, bmp.width), H = Math.round((bmp.height * W) / bmp.width);
+      const cv = new OffscreenCanvas(W, H); cv.getContext('2d').drawImage(bmp, 0, 0, W, H);
+      // Fine texture (grain, gravel, foliage) encodes heavy: step the quality down until the file is under the audit's limit.
+      let ob; for (const quality of [0.82, 0.72, 0.6, 0.48, 0.36]) { ob = await cv.convertToBlob({ type: 'image/webp', quality }); if (ob.size <= maxBytes) break; }
+      const bytes = new Uint8Array(await ob.arrayBuffer());
+      let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      res.push({ w: W, h: H, b64: btoa(s) });
+    }
+    return res;
+  }, { b64: buf.toString('base64'), widths, maxBytes: MAX_IMAGE_KB * 1024 });
 async function fetchChosen() {
   const ids = positional();
   const to = opt('to');
@@ -184,23 +215,7 @@ async function fetchChosen() {
     const name = `${c.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'image'}-${id}`;
     const files = [];
     if (page) {
-      // Resize in the browser: decode, draw at each width (never wider than the original), encode webp.
-      const out = await page.evaluate(async ({ b64, widths, maxBytes }) => {
-        const blob = await (await fetch('data:application/octet-stream;base64,' + b64)).blob();
-        const bmp = await createImageBitmap(blob);
-        const res = [];
-        for (const w of widths) {
-          if (w > bmp.width && res.length) continue;
-          const W = Math.min(w, bmp.width), H = Math.round((bmp.height * W) / bmp.width);
-          const cv = new OffscreenCanvas(W, H); cv.getContext('2d').drawImage(bmp, 0, 0, W, H);
-          // Fine texture (grain, gravel, foliage) encodes heavy: step the quality down until the file is under the audit's limit.
-          let ob; for (const quality of [0.82, 0.72, 0.6, 0.48, 0.36]) { ob = await cv.convertToBlob({ type: 'image/webp', quality }); if (ob.size <= maxBytes) break; }
-          const bytes = new Uint8Array(await ob.arrayBuffer());
-          let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-          res.push({ w: W, h: H, b64: btoa(s) });
-        }
-        return res;
-      }, { b64: buf.toString('base64'), widths, maxBytes: MAX_IMAGE_KB * 1024 }).catch((e) => { console.log(`  ${id}: could not resize (${e.message.split('\n')[0]}); kept the original`); return []; });
+      const out = await toWebp(page, buf, widths).catch((e) => { console.log(`  ${id}: could not resize (${e.message.split('\n')[0]}); kept the original`); return []; });
       for (const r of out) { const f = path.join(to, `${name}-${r.w}.webp`); fs.writeFileSync(f, Buffer.from(r.b64, 'base64')); files.push({ file: path.basename(f), width: r.w, height: r.h }); }
     }
     if (!files.length) { const ext = /\.png($|\?)/i.test(url) ? '.png' : '.jpg'; const f = path.join(to, name + ext); fs.writeFileSync(f, buf); files.push({ file: path.basename(f), width: c.width, height: c.height }); }
@@ -276,6 +291,44 @@ async function art() {
   return 0;
 }
 
+// ---- material -------------------------------------------------------------------
+const MATERIALS = path.join(DIR, 'materials.json');
+async function material() {
+  const words = positional(), what = words.shift();
+  if (what === 'search') {
+    const q = words.join(' ').trim(), kind = opt('kind', 'surface'), source = opt('source', 'all'); if (!q) die('say what it is made of: node assets.mjs material search "wet slate"');
+    if (!KINDS[kind]) die(`--kind is ${Object.keys(KINDS).join(', ')}`); if (!['all', 'polyhaven', 'ambientcg'].includes(source)) die('--source is polyhaven, ambientcg or all');
+    const { found, notes } = await findMaterials(q, { kind, count: Math.max(1, Math.min(24, Number(opt('count', 8)) || 8)), source, get });
+    fs.mkdirSync(DIR, { recursive: true }); const all = fs.existsSync(MATERIALS) ? JSON.parse(fs.readFileSync(MATERIALS, 'utf8')) : {}; for (const c of found) all[c.id] = { ...c, query: q }; fs.writeFileSync(MATERIALS, JSON.stringify(all, null, 2) + '\n');
+    if (flag('json')) { console.log(JSON.stringify({ query: q, candidates: found, notes }, null, 2)); return found.length ? 0 : 1; }
+    if (!found.length) { console.log(`Nothing for "${q}"${notes.length ? ` (${notes.join('; ')})` : ''}. ${notes.length ? 'A library did not answer: wait a minute and ask again.' : 'Name the stuff itself: slate, brushed steel, wet asphalt, raw linen.'}`); return 1; }
+    let sheet = null; const { browser, why } = await tryLaunch();
+    if (browser) {
+      const thumbs = await Promise.all(found.map(async (c) => { try { return 'data:image/*;base64,' + (await get(c.thumb, { json: false, tries: 2 })).toString('base64'); } catch { return ''; } }));
+      sheet = path.join(DIR, `materials-${kind}-${q.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}.jpg`);
+      await renderHtml(browser, `<!doctype html><style>body{margin:0;padding:16px;background:#6d6d6d;color:#fff;font:12px/1.35 system-ui;display:grid;grid-template-columns:repeat(4,300px);gap:14px;width:max-content}figure{margin:0}.im{width:300px;height:220px;display:grid;place-items:center;overflow:hidden}.im img{width:100%;height:100%;object-fit:contain}</style>${found.map((c, i) => `<figure><div class="im">${thumbs[i] ? `<img src="${thumbs[i]}">` : '<i>no preview</i>'}</div><figcaption><b>${esc(c.id)}</b><br>${esc(c.title.slice(0, 50))}</figcaption></figure>`).join('')}`, sheet); await browser.close();
+    }
+    console.log(`${found.length} for "${q}", from Poly Haven and ambientCG, all CC0:`); for (const c of found) console.log(`  ${c.id.padEnd(38)} ${c.title.slice(0, 40)}${c.size ? ` · ${c.size}` : ''}${c.triangles ? ` · ${c.triangles} triangles` : ''} · ${c.creator}`);
+    if (notes.length) console.log('notes: ' + notes.join('; ')); console.log(sheet ? `\nLook at ${path.relative(process.cwd(), sheet)} (Read the image) and choose by eye.` : `\nNo sheet (${why}). Open the landing pages: ${found[0].landing}`); console.log('Then: node assets.mjs material get <id> --to <folder>'); return 0;
+  }
+  if (what !== 'get') die('node assets.mjs material search "<what it is made of>", or material get <id> --to <folder>');
+  const to = opt('to'), size = String(opt('size', '1k')).toLowerCase(); if (!words.length || !to) die('node assets.mjs material get <id> [<id> …] --to <folder>'); if (!['1k', '2k'].includes(size)) die('--size is 1k or 2k: a page does not carry more');
+  if (!fs.existsSync(MATERIALS)) die('nothing found yet: node assets.mjs material search "<what it is made of>" first', 1);
+  const all = JSON.parse(fs.readFileSync(MATERIALS, 'utf8')), creditsFile = path.join(to, 'credits.json'), kept = fs.existsSync(creditsFile) ? JSON.parse(fs.readFileSync(creditsFile, 'utf8')) : [], { browser, why } = await tryLaunch(), page = browser ? await browser.newPage() : null; let done = 0;
+  for (const id of words) {
+    const c = all[id]; if (!c) { console.log(`  ${id}: not among what was found (search again)`); continue; }
+    let files; try { files = await takeMaterial(c, { size, get }); } catch (e) { console.log(`  ${id}: not taken: ${e.message}`); continue; }
+    // Loose maps are made light enough to ship. A model keeps its files as they are, because it names them.
+    if (page && c.kind === 'surface') for (const f of files) { const [w] = await toWebp(page, f.data, [size === '2k' ? 2048 : 1024]).catch(() => []); if (w) { f.data = Buffer.from(w.b64, 'base64'); f.to = f.to.replace(/\.jpg$/, '.webp'); } }
+    const folder = id.split(':')[1].toLowerCase().replace(/[^a-z0-9]+/g, '-'); for (const f of files) { const at = path.join(to, folder, f.to); fs.mkdirSync(path.dirname(at), { recursive: true }); fs.writeFileSync(at, f.data); }
+    const entry = { id, files: files.map((f) => ({ file: path.posix.join(folder, f.to), bytes: f.data.length })), title: c.title, creator: c.creator, licence: c.licence, licenceUrl: c.licenceUrl, source: c.landing, credit: creditFor(c), generated: false, query: c.query }, i = kept.findIndex((x) => x.id === id); if (i >= 0) kept[i] = entry; else kept.push(entry); done++;
+    console.log(`  ${id}: ${files.map((f) => `${path.posix.join(folder, f.to)} ${Math.round(f.data.length / 1024)} KB`).join(', ')}`);
+  }
+  if (browser) await browser.close(); if (!done) return 1;
+  fs.writeFileSync(creditsFile, JSON.stringify(kept, null, 2) + '\n'); record('material get', { sets: done, to: path.relative(process.cwd(), path.resolve(to)), licences: ['CC0 1.0'] });
+  console.log(`\n${done} saved to ${to}, with where it is from in ${path.relative(process.cwd(), creditsFile)}. color is sRGB, everything else is data; arm is occlusion, roughness and metal in red, green and blue.${page ? '' : ` Not made smaller (${why}).`}\nWrite the id into the act's material.origin in .ff/flow.json. A page carries one large map well, and four badly.`); return 0;
+}
+
 function credits() {
   const to = opt('to', '.');
   const f = path.join(to, 'credits.json');
@@ -285,14 +338,16 @@ function credits() {
 }
 
 async function main() {
-  const cmd = argv[0];
+  const cmd = argv[0], wrong = optionError(argv, { values: ['count', 'source', 'orientation', 'to', 'widths', 'surface', 'size', 'tokens', 'colours', 'seed', 'kind'], flags: ['json'] });
+  if (wrong) { console.error('assets: ' + wrong); return 2; }
   if (cmd === 'search') return search();
   if (cmd === 'get') return fetchChosen();
+  if (cmd === 'material') return material();
   if (cmd === 'art') return art();
   if (cmd === 'credits') return credits();
   const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
-  return cmd ? 0 : 2;
+  return ['help', '--help', '-h'].includes(cmd) ? 0 : 2;
 }
 
 if (process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })()) process.exit(await main());

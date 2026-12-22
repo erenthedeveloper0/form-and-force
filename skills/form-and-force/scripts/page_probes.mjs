@@ -67,13 +67,28 @@ export const UNREVEALED = ({ action = 'scan', id = null, limit = 12 } = {}) => {
     const text = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
     return `${sel(el)}${text ? ` "${text.slice(0, 32)}"` : ''}: ${h.how}${h.by !== el ? ` (on ${sel(h.by)})` : ''}`;
   };
+  const shownElsewhere = (el) => {
+    const own = /^(IMG|VIDEO)$/.test(el.tagName) ? el : el.querySelector('img, video'), file = own && (own.currentSrc || own.src);
+    return !!file && [...document.querySelectorAll('img, video')].some((m) => {
+      if (m === own || (m.currentSrc || m.src) !== file) return false;
+      const b = m.getBoundingClientRect();
+      return b.width > 40 && b.height > 40 && b.bottom > 0 && b.top < innerHeight && !hiddenBy(m);
+    });
+  };
   if (action === 'focus') { const el = st.els[id]; if (el) el.scrollIntoView({ block: 'center' }); return !!el; }
-  if (action === 'check') { const el = st.els[id]; if (!el || !el.isConnected) return false; const h = hiddenBy(el); return h ? describe(el, h) : false; }
+  if (action === 'check') { const el = st.els[id]; if (!el || !el.isConnected) return false; const h = hiddenBy(el); return h && !(/^(IMG|PICTURE|VIDEO|FIGURE)$/.test(el.tagName) && shownElsewhere(el)) ? describe(el, h) : false; }
   // Where in the scroll a pinned scene holds this element: scrolling to the element itself only reaches the scene's start.
   if (action === 'pins') {
-    const el = st.els[id], T = window.ScrollTrigger;
-    if (!el || !T || !T.getAll) return [];
-    return T.getAll().filter((t) => t.pin && t.pin.contains(el) && t.end > t.start).map((t) => [t.start, t.end]).slice(0, 2);
+    const el = st.els[id], T = window.ScrollTrigger, held = [];
+    if (!el) return held;
+    if (T && T.getAll) held.push(...T.getAll().filter((t) => t.pin && t.pin.contains(el) && t.end > t.start).map((t) => [t.start, t.end]));
+    // A scene may also be held by position: sticky, for as long as the box around it is taller than it is.
+    for (let a = el; a.parentElement && a !== document.body; a = a.parentElement) {
+      const cs = getComputedStyle(a); if (cs.position !== 'sticky' || cs.top === 'auto') continue;
+      const box = a.parentElement.getBoundingClientRect(), from = box.top + scrollY - (parseFloat(cs.top) || 0), to = from + box.height - a.offsetHeight;
+      if (to > from + 1) held.push([from, to]);
+    }
+    return held.slice(0, 2);
   }
   if (action === 'report') {
     const byRoot = new Map();   // one entry per hiding ancestor: twenty words under one hidden block are one defect
@@ -98,10 +113,7 @@ export const UNREVEALED = ({ action = 'scan', id = null, limit = 12 } = {}) => {
       if (placed) continue;
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       // A picture that another element is showing right now (the travelling copy of a staged scene) is seen.
-      if (isMedia) {
-        const own = /^(IMG|VIDEO)$/.test(el.tagName) ? el : el.querySelector('img, video'), file = own && (own.currentSrc || own.src);
-        if (file && [...document.querySelectorAll('img, video')].some((m) => { if (m === own || (m.currentSrc || m.src) !== file) return false; const b = m.getBoundingClientRect(); return b.width > 40 && b.height > 40 && b.bottom > 0 && b.top < innerHeight && !hiddenBy(m); })) { st.visible.add(idOf(el)); continue; }
-      }
+      if (isMedia && shownElsewhere(el)) { st.visible.add(idOf(el)); continue; }
       if ([...document.querySelectorAll('canvas')].some((c) => { const b = c.getBoundingClientRect(); return b.width > 40 && cx >= b.left && cx <= b.right && cy >= b.top && cy <= b.bottom; })) continue;
     }
     const i = idOf(el);
@@ -167,32 +179,42 @@ export const CLIPPED_TEXT = async () => {
   const out = [], was = scrollY;
   for (const el of [...document.querySelectorAll('h1, h2, h3, [data-ff="lines-mask"]')].slice(0, 40)) {
     if (el.closest('[data-ff="marquee"], [data-ff-track], [aria-hidden="true"], [inert], dialog:not([open])')) continue;
+    // Bringing a line into view also scrolls the mask around it, which no visitor can do: put the masks back.
+    const masks = [];
+    for (let m = el.parentElement; m && m !== document.body && m !== document.documentElement; m = m.parentElement) if (/hidden/.test(getComputedStyle(m).overflow)) masks.push([m, m.scrollTop, m.scrollLeft]);
     el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    for (const [m, top, left] of masks) m.scrollTo({ top, left, behavior: 'instant' });
     await frames(8);
     const cs = getComputedStyle(el), size = parseFloat(cs.fontSize);
     if (!(size >= 20) || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
-    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange(), lines = [];
-    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-      if (!n.data.trim()) continue;
-      let host = n.parentElement, hidden = false;
-      for (let a = host; a; a = a.parentElement) { const c = getComputedStyle(a); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05 || (a.getBoundingClientRect().width <= 2 && a.getBoundingClientRect().height <= 2)) { hidden = true; break; } if (a === el) break; }
-      if (hidden) continue;
-      range.selectNodeContents(n);
-      for (const r of range.getClientRects()) if (r.width > 2) lines.push({ r, host, text: n.data });
-    }
-    let worst = null;
-    for (const { r, host, text } of lines) {
-      const c = getComputedStyle(host), fs = parseFloat(c.fontSize);
-      pen.font = `${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
-      const m = pen.measureText(c.textTransform === 'uppercase' ? text.toUpperCase() : text), k = r.height / ((m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || r.height);
-      const base = r.top + m.fontBoundingBoxAscent * k, ink = { left: r.left, right: r.right, top: base - m.actualBoundingBoxAscent * k, bottom: base + m.actualBoundingBoxDescent * k };
-      for (let a = host; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
-        const b = clipBox(a);
-        if (b.right - b.left <= 2 || b.bottom - b.top <= 2) break;   // kept for a screen reader only
-        const side = Math.max(b.left - ink.left, ink.right - b.right), end = Math.max(b.top - ink.top, ink.bottom - b.bottom);
-        if (side > Math.max(3, fs * 0.08) || end > Math.max(2, fs * 0.05)) { const cut = Math.round(Math.max(side, end)); if (!worst || cut > worst.cut) worst = { el: name(el), by: name(a), cut, text: text.trim().slice(0, 40), way: side > end ? 'at the side' : 'above or below' }; }
+    const measure = () => {
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange(), lines = [];
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.data.trim()) continue;
+        let host = n.parentElement, hidden = false;
+        for (let a = host; a; a = a.parentElement) { const c = getComputedStyle(a); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05 || (a.getBoundingClientRect().width <= 2 && a.getBoundingClientRect().height <= 2)) { hidden = true; break; } if (a === el) break; }
+        if (hidden) continue;
+        range.selectNodeContents(n);
+        for (const r of range.getClientRects()) if (r.width > 2) lines.push({ r, host, text: n.data });
       }
-    }
+      let worst = null;
+      for (const { r, host, text } of lines) {
+        const c = getComputedStyle(host), fs = parseFloat(c.fontSize);
+        pen.font = `${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+        const m = pen.measureText(c.textTransform === 'uppercase' ? text.toUpperCase() : text), k = r.height / ((m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || r.height);
+        const base = r.top + m.fontBoundingBoxAscent * k, ink = { left: r.left, right: r.right, top: base - m.actualBoundingBoxAscent * k, bottom: base + m.actualBoundingBoxDescent * k };
+        for (let a = host; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+          const b = clipBox(a);
+          if (b.right - b.left <= 2 || b.bottom - b.top <= 2) break;   // kept for a screen reader only
+          const side = Math.max(b.left - ink.left, ink.right - b.right), end = Math.max(b.top - ink.top, ink.bottom - b.bottom);
+          if (side > Math.max(3, fs * 0.08) || end > Math.max(2, fs * 0.05)) { const cut = Math.round(Math.max(side, end)); if (!worst || cut > worst.cut) worst = { el: name(el), by: name(a), cut, text: text.trim().slice(0, 40), way: side > end ? 'at the side' : 'above or below' }; }
+        }
+      }
+      return worst;
+    };
+    // A line that is still coming in is not cut off: it gets the time of an entrance to arrive.
+    let worst = measure();
+    for (let k = 0; worst && k < 7; k++) { await new Promise((r) => setTimeout(r, 200)); worst = measure(); }
     if (worst) out.push(worst);
   }
   scrollTo({ top: was, behavior: 'instant' });
@@ -346,6 +368,37 @@ export async function waitSettled(page, max = 2000) {
     if (await page.evaluate(SETTLED).catch(() => true)) return true;
     await new Promise((r) => setTimeout(r, 60));
   }
+  return false;
+}
+
+// From Node: wait until the screen has looked the same for `still` ms, up to `max` ms. A scene may start by itself a moment
+// after one has arrived, and take a second to end: a fixed wait photographs it half way, and whoever judges the picture
+// judges a ghost. Returns whether anything moved meanwhile, and whether it came to rest.
+export async function waitStill(page, { still = 700, max = 3500 } = {}) {
+  const look = () => page.screenshot({ type: 'jpeg', quality: 30, scale: 'css' }).catch(() => null);
+  const end = Date.now() + max; let last = await look(), since = Date.now(), moved = false;
+  while (Date.now() - since < still) {
+    if (Date.now() > end) return { moved, rest: false };
+    await new Promise((r) => setTimeout(r, 160));
+    const now = await look();
+    if (!last || !now || !now.equals(last)) { moved = true; since = Date.now(); last = now; }
+  }
+  return { moved, rest: true };
+}
+
+// Put the page at y and see that it stays there. A smooth-scroll library that still glides from the last wheel takes a jump
+// back in the next frame, and whatever is photographed then is another screen. True when it stayed. A page that holds a place
+// of its own (scroll-snap, a locked body) is left where it is once it has stood there for a second: the last pixels of a glide
+// look the same for a moment.
+export async function holdAt(page, y, { max = 6000, own = 1100, wait = 140 } = {}) {
+  const end = Date.now() + max; let was = null, since = Date.now();
+  do {
+    await page.evaluate((to) => window.scrollTo({ top: to, behavior: 'instant' }), y);
+    await new Promise((r) => setTimeout(r, wait));
+    const { at, want } = await page.evaluate((to) => ({ at: window.scrollY, want: Math.min(to, Math.max(0, document.documentElement.scrollHeight - window.innerHeight)) }), y);
+    if (Math.abs(at - want) <= 2) return true;
+    if (was === null || Math.abs(at - was) >= 1) { was = at; since = Date.now(); } else if (Date.now() - since > own) return false;
+  } while (Date.now() < end);
   return false;
 }
 

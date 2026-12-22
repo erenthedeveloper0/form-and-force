@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "about": "Fixture: a jury record that jury_score.mjs scores as SHIP at 86.5/100. The judgement is invented, for the berth-planner fixture direction. Used by tests/test_design_intelligence.py, which derives each failing case from this file.",
   "scope": "L",
   "register": "composed",
@@ -7,18 +7,44 @@
   "round": 1,
   "redirects": 0,
   "newDirection": true,
-  "juror": { "context": "fresh", "sawRationaleBeforeColdRead": false },
+  "juror": {
+    "context": "fresh",
+    "sawRationaleBeforeColdRead": false
+  },
   "evidence": {
     "browser": true,
-    "viewports": ["1440x900", "1280x800", "1024x768", "768x1024", "390x844"],
+    "viewports": [
+      "1440x900",
+      "1280x800",
+      "1024x768",
+      "768x1024",
+      "390x844"
+    ],
     "fullPage": true,
-    "files": ["first.jpg", "flatplan.jpg", "sheet.jpg", "report.json"],
-    "states": ["navigation open at 390", "focus walk at 1440, 30 stops", "the arrivals form with an invalid draught"],
-    "motion": ["strip.jpg for the plan re-solving after a drag"],
+    "files": [
+      "first.jpg",
+      "flatplan.jpg",
+      "sheet.jpg",
+      "report.json"
+    ],
+    "states": [
+      "navigation open at 390",
+      "focus walk at 1440, 30 stops",
+      "the arrivals form with an invalid draught"
+    ],
+    "motion": [
+      "strip.jpg for the plan re-solving after a drag"
+    ],
     "reducedMotion": true,
-    "floor": { "status": "PASS" },
-    "uniqueness": { "status": "PASS" },
-    "interactions": { "status": "PASS" }
+    "floor": {
+      "status": "PASS"
+    },
+    "uniqueness": {
+      "status": "PASS"
+    },
+    "interactions": {
+      "status": "PASS"
+    }
   },
   "coldRead": {
     "what": "Software for planning where ships tie up in a small harbour",
@@ -31,10 +57,30 @@
     "phone": "composed: the plan turns to a single berth at a time",
     "task": "yes: pricing, sign-in and the arrivals form are where a software site keeps them"
   },
+  "conceptRead": {
+    "idea": "The page is one week of this harbour's berth plan, and scrolling is the week passing",
+    "signature": "flatplan screen 3: a walk-in is dropped on a full berth and the plan re-solves around it",
+    "carried": [
+      "flatplan screen 2: the plan one day later",
+      "flatplan screen 5: the arrivals form writes into the plan"
+    ],
+    "quiet": "flatplan screen 4: pricing is a plain table"
+  },
+  "images": [
+    {
+      "where": "flatplan screen 5, the bollards",
+      "shows": "the harbour's numbered bollards",
+      "belongs": true
+    }
+  ],
   "twinTest": {
     "outcome": "structural",
-    "differences": ["flatplan: the page is organised as one week of the plan, not hero, features, proof, pricing", "first.jpg at 1440: no headline over the plan; the plan is the opening"],
-    "competitorSwap": "fails: the berths and the tide column are this harbour's"
+    "differences": [
+      "flatplan: the page is organised as one week of the plan, not hero, features, proof, pricing",
+      "first.jpg at 1440: no headline over the plan; the plan is the opening"
+    ],
+    "competitorSwap": "fails: the berths and the tide column are this harbour's",
+    "fitsCompetitor": false
   },
   "uniqueness": {
     "identity": "first.jpg: a harbour's berth plan, read in five seconds",
@@ -43,15 +89,86 @@
     "mistakenFor": "nothing in the category shows the plan itself; a generic logistics dashboard would not"
   },
   "scores": {
-    "art-direction": { "band": "distinguished", "points": 14.5, "evidence": ["flatplan: one line weight and one ground on every screen", "first.jpg at 1440: the whole week's plan is the opening, read at thumbnail size"] },
-    "composition": { "band": "strong", "points": 11.5, "evidence": ["design facts at 1440: fold scale 7.1×, no layout run above 2", "flatplan screen 3 is the peak"] },
-    "motion": { "band": "strong", "points": 13.5, "evidence": ["strip.jpg: the plan re-solves in 240 ms, interruptible at frame 3", "reduced-motion frame: the plan updates without travel"] },
-    "imagery": { "band": "strong", "points": 10, "evidence": ["first.jpg: the plan is drawn from the client's arrival log, bars at true length", "report.json media facts: no stock photograph; the one photograph of the bollards is the client's"] },
-    "components": { "band": "strong", "points": 10, "evidence": ["interaction check: the menu, the day tabs and the arrivals form pass at 1440 and 390, with reduced motion", "keyboard: a walk-in can be placed with the arrow keys"] },
-    "specificity": { "band": "distinguished", "points": 9, "evidence": ["flatplan screens 1 to 5: every screen is a day of this harbour's plan", "first.jpg: berth numbers match the bollards in the brief's photographs"] },
-    "typography": { "band": "distinguished", "points": 6, "evidence": ["report.json type facts: two families, four working sizes", "first.jpg: labels set at the size of the bars they name"] },
-    "originality": { "band": "distinguished", "points": 4.5, "evidence": ["first.jpg at 1440: the plan is the first screen, no headline stack", "uniqueness report: closest stock page at 22%, opening measured as artefact"] },
-    "finish": { "band": "distinguished", "points": 7.5, "evidence": ["sheet.jpg at 390 and 1024: no collisions or overflow", "focus walk: every stop visible"] }
+    "concept": {
+      "band": "distinguished",
+      "points": 12.5,
+      "evidence": [
+        "first.jpg at 1440: the page is this harbour's week, at the vessels' true lengths",
+        "flatplan screens 2, 3 and 5: the same plan a day later, plain at pricing"
+      ]
+    },
+    "art-direction": {
+      "band": "distinguished",
+      "points": 11,
+      "evidence": [
+        "flatplan: one line weight and one ground on every screen",
+        "first.jpg at 1440: the whole week's plan is the opening, read at thumbnail size"
+      ]
+    },
+    "composition": {
+      "band": "strong",
+      "points": 10,
+      "evidence": [
+        "design facts at 1440: fold scale 7.1×, no layout run above 2",
+        "flatplan screen 3 is the peak"
+      ]
+    },
+    "motion": {
+      "band": "strong",
+      "points": 11.5,
+      "evidence": [
+        "strip.jpg: the plan re-solves in 240 ms, interruptible at frame 3",
+        "reduced-motion frame: the plan updates without travel"
+      ]
+    },
+    "imagery": {
+      "band": "strong",
+      "points": 9,
+      "evidence": [
+        "first.jpg: the plan is drawn from the client's arrival log, bars at true length",
+        "report.json media facts: no stock photograph; the one photograph of the bollards is the client's"
+      ]
+    },
+    "components": {
+      "band": "strong",
+      "points": 9,
+      "evidence": [
+        "interaction check: the menu, the day tabs and the arrivals form pass at 1440 and 390, with reduced motion",
+        "keyboard: a walk-in can be placed with the arrow keys"
+      ]
+    },
+    "specificity": {
+      "band": "distinguished",
+      "points": 7,
+      "evidence": [
+        "flatplan screens 1 to 5: every screen is a day of this harbour's plan",
+        "first.jpg: berth numbers match the bollards in the brief's photographs"
+      ]
+    },
+    "typography": {
+      "band": "distinguished",
+      "points": 5.5,
+      "evidence": [
+        "report.json type facts: two families, four working sizes",
+        "first.jpg: labels set at the size of the bars they name"
+      ]
+    },
+    "originality": {
+      "band": "distinguished",
+      "points": 3.5,
+      "evidence": [
+        "first.jpg at 1440: the plan is the first screen, no headline stack",
+        "uniqueness report: closest stock page at 22%, opening measured as artefact"
+      ]
+    },
+    "finish": {
+      "band": "distinguished",
+      "points": 7.5,
+      "evidence": [
+        "sheet.jpg at 390 and 1024: no collisions or overflow",
+        "focus walk: every stop visible"
+      ]
+    }
   },
   "critical": {
     "broken-functionality": false,
@@ -67,10 +184,21 @@
     "unfinished-sections": false,
     "missing-content": false,
     "direction-mismatch": false,
-    "generic-template": false
+    "generic-template": false,
+    "unrelated-imagery": false,
+    "swappable-concept": false
   },
   "findings": [
-    { "category": "typography", "severity": "minor", "level": "execution", "viewport": "1440x900", "where": "first.jpg at 1440, the tide column", "seen": "tide heights set at 11 px, below the 12 px the labels use", "why": "the tide is the second thing read and is set smaller than the third", "change": "set tide heights at the label size, 12 px, tabular figures" }
+    {
+      "category": "typography",
+      "severity": "minor",
+      "level": "execution",
+      "viewport": "1440x900",
+      "where": "first.jpg at 1440, the tide column",
+      "seen": "tide heights set at 11 px, below the 12 px the labels use",
+      "why": "the tide is the second thing read and is set smaller than the third",
+      "change": "set tide heights at the label size, 12 px, tabular figures"
+    }
   ],
   "verdict": "SHIP",
   "reason": ""

@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "created": "2026-12-20T05:03:39.554Z",
+  "brief": "Make me a website for VisionPilot.",
+  "seed": "lost",
+  "given": {},
+  "brand": null,
+  "reading": {
+    "site": "brand",
+    "siteGuessed": true,
+    "register": "expressive",
+    "scope": "L",
+    "kind": "site",
+    "constraints": [],
+    "hasWhy": "licensed photographs of the subject can be acquired (assets.mjs search) and labelled",
+    "webgl": false,
+    "note": "What keywords say about the brief, in English only. A second opinion: read the brief yourself and answer in proposal.json."
+  },
+  "twin": {
+    "lines": [
+      "Structure: full-screen video hero with a centred slogan, alternating image-text rows, a quote, a CTA.",
+      "Type: a light serif or a geometric sans.",
+      "Palette: beige and black.",
+      "Imagery: lifestyle stock.",
+      "Motion: parallax on every image."
+    ],
+    "signature": {
+      "hero": "full-bleed-media",
+      "lead": "film",
+      "alignment": "centred",
+      "sequence": [
+        "hero",
+        "split",
+        "split",
+        "quote",
+        "cta"
+      ]
+    }
+  },
+  "playbook": {
+    "expect": [
+      "What the brand is for, felt before it is read.",
+      "The products or services, findable.",
+      "A next step."
+    ],
+    "proof": "History, founders, numbers and press. None invented.",
+    "sections": [
+      "opening",
+      "the belief",
+      "the things",
+      "the people or place",
+      "next step"
+    ]
+  },
+  "material": {
+    "has": [
+      "photo"
+    ],
+    "own": [],
+    "sample": true
+  },
+  "budget": {
+    "moments": 3,
+    "surfaces": 1,
+    "by": {
+      "quiet": {
+        "moments": 1,
+        "surfaces": 0
+      },
+      "composed": {
+        "moments": 2,
+        "surfaces": 1
+      },
+      "expressive": {
+        "moments": 3,
+        "surfaces": 1
+      },
+      "radical": {
+        "moments": 4,
+        "surfaces": 2
+      }
+    }
+  },
+  "prompts": [
+    {
+      "id": "the-many",
+      "kind": "move",
+      "name": "The many",
+      "ask": "What does this business have many of: pieces, visits, readings, hands, hours? Show the real number as individuals, then let them do together what one cannot.",
+      "trap": "Particles. Each one is a real unit of this business and can be looked at.",
+      "must": true
+    },
+    {
+      "id": "best-seat",
+      "kind": "move",
+      "name": "The best seat",
+      "ask": "Where would someone have to be, at what hour, to see this business at its most extraordinary? Open from exactly there, and let the page be what that position can see.",
+      "trap": "A pretty view with the headline on top. What can be seen from there has to be the argument.",
+      "must": true
+    },
+    {
+      "id": "follow-its-journey",
+      "kind": "move",
+      "name": "Follow its journey",
+      "ask": "What is carried, sent, poured, passed on or worn down here? Take one such thing. Where has it been by the end of the page, and what happened to it at each stop?",
+      "trap": "An object floating beside every section for no reason.",
+      "must": true
+    },
+    {
+      "id": "name-at-its-word",
+      "kind": "move",
+      "name": "The name at its word",
+      "ask": "Read the name as if it were a plain description, or turn it into a verb. What thing, place or act does it describe, and what would happen on this page if it were simply true?",
+      "trap": "A pun shown once in the hero beside a normal page. The name has to be what the page is, not its decoration.",
+      "must": true
+    },
+    {
+      "id": "the-mark-works",
+      "kind": "move",
+      "name": "The mark goes to work",
+      "ask": "The mark or the wordmark is a physical thing with one ability taken from the business. What is this shape already doing, what job does it do here, and what is left changed behind it?",
+      "trap": "A logo that fades in, draws itself or spins. It has to do the work of this business.",
+      "must": true
+    },
+    {
+      "id": "tool-marks",
+      "kind": "lens",
+      "name": "tool-marks",
+      "ask": "What marks do the subject's tools and processes leave behind: registration marks, guide lines, seams, stamps, tolerances, margins of error? Let those marks build the layout system.",
+      "trap": "Crop marks as garnish. A mark has to do structural work.",
+      "must": true
+    },
+    {
+      "id": "subtraction",
+      "kind": "lens",
+      "name": "subtraction",
+      "ask": "Which fixture does this kind of page always have: the hero image, the navigation bar, the card grid, the section headings, the buttons? Remove it completely. What does its job now, and is the page better?",
+      "trap": "Hiding the fixture behind a menu. Design it out; its job still has to get done.",
+      "must": true
+    },
+    {
+      "id": "not-a-website",
+      "kind": "lens",
+      "name": "not-a-website",
+      "ask": "Treat the experience as a noticeboard. What does that form make easy that a page of sections makes hard, and what does it refuse to contain?",
+      "trap": "A normal landing page with the form's name on it.",
+      "must": true
+    }
+  ],
+  "recent": {
+    "faces": [],
+    "hues": [],
+    "strategies": [],
+    "characters": [],
+    "moves": [],
+    "parts": []
+  },
+  "faces": {
+    "serif": [
+      "Hedvig Letters Serif (editorial, soft)",
+      "Bespoke Serif (editorial, luxurious)",
+      "Boska (luxurious, severe)",
+      "Castoro (literary, warm)",
+      "Zilla Slab (industrial, civic)",
+      "Young Serif (warm, playful)",
+      "Literata (literary, warm)",
+      "Gloock (severe, editorial)",
+      "Source Serif 4 (civic, technical, editorial)",
+      "Bodoni Moda (luxurious, severe)",
+      "Newsreader (editorial, literary, civic)",
+      "Petrona (warm, editorial)",
+      "EB Garamond (literary)",
+      "Spectral (literary, severe)"
+    ],
+    "sans": [
+      "Red Hat Text (technical, warm)",
+      "Epilogue (editorial, severe)",
+      "Archivo (industrial, severe)",
+      "Golos Text (civic, neutral)",
+      "Schibsted Grotesk (editorial, civic)",
+      "Familjen Grotesk (warm, editorial)",
+      "Public Sans (civic)",
+      "Commissioner (soft, warm)",
+      "Recursive (technical, playful)",
+      "Rethink Sans (soft, neutral)",
+      "Switzer (neutral, civic)",
+      "Hanken Grotesk (neutral, soft)",
+      "Red Hat Display (technical, warm)",
+      "Supreme (technical, severe)"
+    ],
+    "display": [
+      "Anton (brutal, industrial)",
+      "Michroma (technical, severe)",
+      "Technor (technical, brutal)",
+      "Melodrama (luxurious, playful)",
+      "Climate Crisis (brutal, civic)",
+      "Italiana (luxurious, soft)",
+      "Tanker (brutal, industrial)",
+      "Chillax (playful, soft)"
+    ],
+    "mono": [
+      "Red Hat Mono (technical, warm)",
+      "Martian Mono (technical, industrial)",
+      "Chivo Mono (industrial, editorial)",
+      "Sometype Mono (technical, warm)"
+    ],
+    "resting": [
+      "IBM Plex Serif",
+      "Gambetta",
+      "Libre Caslon Text",
+      "Erode",
+      "Sentient",
+      "Zodiak",
+      "Imbue",
+      "Libre Caslon Display",
+      "Roboto Flex",
+      "Tenor Sans",
+      "Chivo",
+      "Atkinson Hyperlegible Next",
+      "Onest",
+      "Ranade",
+      "Hedvig Letters Sans",
+      "Author",
+      "Panchang",
+      "Big Shoulders Display",
+      "Anybody",
+      "Dela Gothic One",
+      "Azeret Mono",
+      "Spline Sans Mono"
+    ],
+    "common": [
+      "Fraunces",
+      "Instrument Serif",
+      "Playfair Display",
+      "Cormorant Garamond",
+      "Inter",
+      "Inter Tight",
+      "Space Grotesk",
+      "Poppins",
+      "Manrope",
+      "DM Sans",
+      "Outfit",
+      "Syne",
+      "Bricolage Grotesque",
+      "Geist",
+      "IBM Plex Sans",
+      "IBM Plex Mono",
+      "JetBrains Mono",
+      "Space Mono",
+      "DM Mono",
+      "Geist Mono",
+      "Satoshi",
+      "General Sans",
+      "Clash Display",
+      "Cabinet Grotesk"
+    ]
+  },
+  "strategies": {
+    "paper-and-signal": {
+      "registers": [
+        "quiet",
+        "composed",
+        "expressive"
+      ],
+      "say": "An almost colourless ground and ink; one saturated signal colour, used for one job only (the action, the index number, the live state)."
+    },
+    "tinted-paper": {
+      "registers": [
+        "composed",
+        "expressive"
+      ],
+      "say": "The ground itself is the colour: a pale, clearly tinted paper. Ink is a deep shade of a related hue; no separate accent."
+    },
+    "deep-ground": {
+      "registers": [
+        "composed",
+        "expressive",
+        "radical"
+      ],
+      "say": "A dark ground with a hue in it (not neutral grey, not black), light ink and one bright accent."
+    },
+    "colour-field": {
+      "registers": [
+        "expressive",
+        "radical"
+      ],
+      "say": "Whole screens of one saturated colour, with ink at the end of the scale that reads on it. Colour is the composition."
+    },
+    "duotone": {
+      "registers": [
+        "expressive",
+        "radical"
+      ],
+      "say": "Two hues only, far apart on the wheel: one is the light ground, the other is the ink and the accent at two lightnesses. Images are toned into the pair."
+    },
+    "ink-on-stone": {
+      "registers": [
+        "quiet",
+        "composed",
+        "expressive"
+      ],
+      "say": "A mid-light grey with a hue in it (stone, concrete, fog), near-black ink and a muted accent from the same family. Material, not colour."
+    }
+  },
+  "characters": {
+    "dab": "light, quick and exact: a tap that lands precisely; -bound is contained and never overshoots, -free settles with follow-through",
+    "flick": "light and quick with a loose path: a flick of the wrist; -bound is contained and never overshoots, -free settles with follow-through",
+    "glide": "light and unhurried on a straight path: sliding on ice; -bound is contained and never overshoots, -free settles with follow-through",
+    "float": "light, slow and drifting: something carried by air or water; -bound is contained and never overshoots, -free settles with follow-through",
+    "punch": "forceful, fast and straight: a stamp, a cut, a slammed door; -bound is contained and never overshoots, -free settles with follow-through",
+    "slash": "forceful and fast along a sweeping path: a brush stroke, a whip; -bound is contained and never overshoots, -free settles with follow-through",
+    "press": "heavy, slow and direct: a vault door, a hydraulic press; -bound is contained and never overshoots, -free settles with follow-through",
+    "wring": "heavy and slow with torsion: something twisted under load; -bound is contained and never overshoots, -free settles with follow-through"
+  },
+  "answers": {
+    ".ff/direction.json": "subject",
+    ".ff/concepts.json": "seeds, treatments",
+    ".ff/critic.json": "the critic's marks",
+    ".ff/proposal.json": "fingerprint, then type, palette, motion and imagery for each treatment"
+  },
+  "schemas": {
+    "fingerprint": {
+      "type": "object",
+      "required": [
+        "site",
+        "register",
+        "scope",
+        "audience",
+        "language",
+        "constraints"
+      ],
+      "properties": {
+        "site": {
+          "enum": "taxonomy.sites"
+        },
+        "register": {
+          "enum": [
+            "quiet",
+            "composed",
+            "expressive",
+            "radical"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "L",
+            "XL"
+          ]
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 8
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "no-webgl",
+              "no-canvas",
+              "no-gsap",
+              "no-libraries",
+              "no-js",
+              "no-motion",
+              "no-images",
+              "reduced-motion",
+              "performance",
+              "mobile-first"
+            ]
+          }
+        },
+        "why": {
+          "type": "object"
+        },
+        "dropped": {
+          "type": "object"
+        }
+      }
+    },
+    "seed": {
+      "type": "object",
+      "required": [
+        "id",
+        "from",
+        "hero",
+        "idea",
+        "tests",
+        "verdict"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hero": {
+          "enum": [
+            "brand",
+            "product",
+            "image",
+            "type",
+            "world"
+          ]
+        },
+        "idea": {
+          "type": "string",
+          "minLength": 12
+        },
+        "tests": {
+          "type": "object",
+          "required": [
+            "swap",
+            "twin",
+            "agents"
+          ],
+          "properties": {
+            "swap": {
+              "type": "object"
+            },
+            "twin": {
+              "type": "object"
+            },
+            "agents": {
+              "type": "object"
+            }
+          }
+        },
+        "verdict": {
+          "enum": [
+            "keep",
+            "kill",
+            "push"
+          ]
+        }
+      }
+    },
+    "treatment": {
+      "type": "object",
+      "required": [
+        "id",
+        "seed",
+        "title",
+        "idea",
+        "fact",
+        "rule",
+        "position",
+        "hero",
+        "opening",
+        "signature",
+        "journey",
+        "copy",
+        "opens",
+        "execution",
+        "cost"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "idea": {
+          "type": "string",
+          "minLength": 12
+        },
+        "fact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 12
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hero": {
+          "type": "object",
+          "required": [
+            "kind",
+            "why"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "brand",
+                "product",
+                "image",
+                "type",
+                "world"
+              ]
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "opening": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "at",
+              "beat"
+            ],
+            "properties": {
+              "at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "beat": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "signature": {
+          "type": "object",
+          "required": [
+            "moment",
+            "trigger",
+            "mobile",
+            "reduced",
+            "keyboard"
+          ],
+          "properties": {
+            "moment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "trigger": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mobile": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reduced": {
+              "type": "string",
+              "minLength": 1
+            },
+            "keyboard": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "journey": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "section",
+              "carries",
+              "strength"
+            ],
+            "properties": {
+              "section": {
+                "type": "string",
+                "minLength": 1
+              },
+              "carries": {
+                "type": "string",
+                "minLength": 1
+              },
+              "strength": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "copy": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "line"
+            ],
+            "properties": {
+              "line": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "opens": {
+          "type": "object",
+          "required": [
+            "hero",
+            "lead",
+            "alignment"
+          ],
+          "properties": {
+            "hero": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lead": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alignment": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "execution": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "beats",
+              "with",
+              "job"
+            ],
+            "properties": {
+              "beats": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "with": {
+                "enum": [
+                  "kit",
+                  "composed",
+                  "bespoke"
+                ]
+              },
+              "job": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "cost": {
+          "type": "object"
+        }
+      }
+    },
+    "critic": {
+      "type": "object",
+      "required": [
+        "judge",
+        "scores"
+      ],
+      "properties": {
+        "judge": {
+          "type": "object",
+          "required": [
+            "who",
+            "saw"
+          ],
+          "properties": {
+            "who": {
+              "enum": [
+                "fresh-context",
+                "user",
+                "self-cold"
+              ]
+            },
+            "saw": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "scores": {
+          "type": "object"
+        }
+      }
+    },
+    "mark": {
+      "type": "object",
+      "required": [
+        "mark",
+        "why"
+      ],
+      "properties": {
+        "mark": {
+          "type": "number"
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "type": {
+      "type": "object",
+      "required": [
+        "options",
+        "pick"
+      ],
+      "properties": {
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "display",
+              "text",
+              "why"
+            ],
+            "properties": {
+              "display": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "pick": {
+          "type": "number"
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": [
+        "from",
+        "strategy",
+        "hue",
+        "materials",
+        "why"
+      ],
+      "properties": {
+        "from": {
+          "enum": [
+            "subject",
+            "brand"
+          ]
+        },
+        "strategy": {
+          "enum": [
+            "paper-and-signal",
+            "tinted-paper",
+            "deep-ground",
+            "colour-field",
+            "duotone",
+            "ink-on-stone"
+          ]
+        },
+        "hue": {
+          "type": "number"
+        },
+        "materials": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "required": [
+        "character",
+        "why",
+        "scores"
+      ],
+      "properties": {
+        "character": {
+          "enum": [
+            "dab-bound",
+            "dab-free",
+            "flick-bound",
+            "flick-free",
+            "glide-bound",
+            "glide-free",
+            "float-bound",
+            "float-free",
+            "punch-bound",
+            "punch-free",
+            "slash-bound",
+            "slash-free",
+            "press-bound",
+            "press-free",
+            "wring-bound",
+            "wring-free"
+          ]
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scores": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "beats",
+              "cues"
+            ],
+            "properties": {
+              "beats": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "cues": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "mover",
+                    "at",
+                    "for",
+                    "does"
+                  ],
+                  "properties": {
+                    "mover": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "at": {
+                      "type": "number"
+                    },
+                    "for": {
+                      "type": "number"
+                    },
+                    "does": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "imagery": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "source",
+          "where",
+          "why"
+        ],
+        "properties": {
+          "what": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "enum": [
+              "project",
+              "licensed",
+              "generated",
+              "drawn",
+              "scene",
+              "video"
+            ]
+          },
+          "where": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "tries": {},
+  "restored": "Rebuilt on 2026-12-19 from the session transcript. The random seed was never printed, so it is lost; the dealt questions and the faces are the recorded ones."
+}

@@ -3,7 +3,7 @@
 The kit (`assets/kit/`) is the library of implementations the method builds with, catalogued in `scripts/catalog.json`:
 
 - **Parts** that each do one designed job: a heading revealed line by line inside its mask, a section that holds while steps change, an index that re-sorts with a continuous move, a field drawn by a shader in the page's palette. Each handles reduced motion, touch, narrow screens, resize, late fonts and its own clean-up, and `kit.mjs check` proves it on the rendered page.
-- **Layouts**: first screens composed as code, which seed the sketches.
+- **Layouts**: first screens composed as code, to study. No sketch or page starts from one.
 - **Treatments**: CSS classes for pictures and grounds.
 - **Experiences**: complete pages that put a layout and its parts in the order a visitor meets them.
 
@@ -70,25 +70,26 @@ The loader marks `<html class="ff-js">` at once, `ff-ready` when every part is m
 
 ## 4. Choosing parts for a frame
 
-`start.mjs` asks F.O.R.C.E. (§9) for each frame's references and deals its parts from their scores, filtered by the site type, the register and the budget. Adjust them by the frame's device, not by taste:
+For a page or a site the idea comes first: each beat of a treatment is given a part only when the part does that beat's job, and none is a valid answer ([concept.md](concept.md) §7). For a dealt frame, `start.mjs` deals parts from F.O.R.C.E. scores (§9), inside the brief's constraints, the register and the budget. Either way:
 
 - **One owner per moment.** A screen has one thing moving at a time; two pinned parts never share a screen, and Composed work has at most one pinned part per page.
 - **The narrative names the part.** *Procedure* holds and steps (`pinned-steps`); *chronicle* travels sideways or chapter by chapter (`horizontal-track`, `observer-slides`); *catalogue* re-sorts or opens in place (`flip-index`, `shared-detail`); *reveal* withholds (`zoom-through`, `clip-reveal`); *scale-shift* zooms (`zoom-through`, `aperture-pass`, `type-weight`); *before-after* compares (`compare`, `liquid-reveal`, `to-drawing`).
 - **Name the cause.** The spectacular parts (`liquid-reveal`, `disperse`, `material-seam`, `assemble`, `plate-register`) earn their place when the effect is something the subject really does: ink wicks, plates register, a hall is rebuilt. If no sentence about the subject explains it, cut it.
 - **The kit has more than one grammar.** Wipes and rises (`clip-reveal`, `lines-mask`, `pinned-steps`) are one; spatial moves (`observer-slides`, `shared-detail`, `aperture-pass`), reading-paced fills (`scrub-type`) and physical ones (`drag-strip`) are others. A page made only of wipes reads as the kit's default, not the frame's.
 - **The medium limits the surface.** A surface needs a reason in the subject: contour lines for terrain, plans or measurement; dither for print, screens or reproduction; a noise field for weather, material or time. A field behind a SaaS headline because it looks "techy" is a costume.
-- **Budget:** Quiet one part and no surface; Composed two parts and at most one surface; Expressive three and one; Radical four and two. A part the frame does not need is a cost.
+- **Budget:** Quiet one part and no surface; Composed two parts and at most one surface; Expressive three and one; Radical four and two. `start.mjs --limits` changes it for one job when the user asks. A part the frame does not need is a cost.
 - **Conflicts:** `catalog.json` lists parts that fight (`avoidWith`: `hover-preview` with `image-trail`, `pinned-steps` with `zoom-through`, `observer-slides` with `pinned-steps`, `aperture-pass` with `zoom-through`, `scrub-type` with `lines-mask` on one statement). At most one thing follows the pointer (`cursor`, `image-trail`, `ink-trail`, `hover-preview`).
 
 ## 5. GSAP architecture
 
 For hand-written moments, and for reading the parts:
 
-- **Timelines own sequences.** One timeline per moment, positions by label (`'step2'`, `'<0.1'`), durations and eases from the tokens. Never chain `delay`s across tweens.
+- **Timelines own sequences.** One timeline per moment, positions by label (`'step2'`, `'<0.1'`), durations and eases from the tokens: `enter` to arrive, `moveOut` with `exit` to fade in place or `leave` to go for good, `spring` with `springDur` for what a hand let go of, `stagger: tokens.delays` for a set whose gaps shrink (`--stagger-decay`). Never chain `delay`s across tweens.
 - **ScrollTrigger:** `start`/`end` in words the layout guarantees (`'top top'`, `end: () => '+=' + innerHeight * 1.6` with `invalidateOnRefresh`); `scrub: 0.6` for a weighted follow, `true` for exact; `pin: true` on a full-height wrapper, never on an element with transforms of its own; snap rarely: a snap that fires when the scroll stops pulls a slow reader back to the step they were leaving (measured in the kit's own gallery), so steps switch on progress and `snap` is opt-in, with a `delay`; `containerAnimation` for triggers inside a horizontal track; `ScrollTrigger.batch` for many similar items.
 - **Order and refresh.** ScrollTriggers measure the page when they are made, so pinned triggers are made top to bottom (the loader mounts in document order) and refreshed once fonts and images have loaded (`ScrollTrigger.refresh()`; the loader does it).
 - **Responsive and reduced motion in one place:** `gsap.matchMedia()` with conditions (`(min-width: 900px) and (prefers-reduced-motion: no-preference)`); everything made inside is reverted when the condition stops matching. The reduced path is the settled base CSS, not a second animation.
 - **Clean-up:** `gsap.context()` (or `@gsap/react`'s `useGSAP`) scopes selectors and reverts everything at unmount; `mm.revert()` for matchMedia; no `ScrollTrigger`, pin-spacer, listener or `repeat: -1` tween survives a route change.
+- **Pausing and switching off:** `pause()` and `resume()` (also `ffKit.pause()`) are for a pause button: they hold what moves by itself (endless tweens, intervals, living surfaces), let an entrance under way finish and leave every ScrollTrigger where it is. `<html data-motion="reduce">`, the page's own motion switch, is reduced motion to every part, and they follow it when it changes. A part that runs by itself asks the loader when it may, `whileSeen(el, (on) => …)`: on screen, and not paused.
 - **Text:** `SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => gsap.from(self.lines, …) })` re-splits after fonts load and on resize, and returns the animation so it is replaced, not doubled. The default `aria: 'auto'` keeps the text readable to screen readers.
 - **Layout moves:** `Flip.getState()` before the DOM change, `Flip.from(state, { absolute: true, nested: true })` after; filters and sorts move instead of jumping.
 - **Pointer-following:** `gsap.quickTo(el, 'x', { duration, ease })` once, called on every move; never a new tween per event.
@@ -99,20 +100,20 @@ For hand-written moments, and for reading the parts:
 
 ## 6. Smooth scrolling with Lenis
 
-Smooth scrolling is opt-in (`<html data-ff-smooth>`) and never under reduced motion. The loader then runs Lenis 1.3.31 on GSAP's ticker (`autoRaf: false`, `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.lagSmoothing(0)`). Use it where the page is a choreographed sequence and the pins and scrubs need an even input; leave it off for long reading, forms, apps, documentation and anything with nested scrollers (mark those `data-lenis-prevent`). Anchors still work (`anchors: true`); test keyboard scrolling (Space, Page Down, Home) after turning it on.
+Smooth scrolling is opt-in (`<html data-ff-smooth>`, or `smooth()` from an app) and never under reduced motion: it ends when that is asked for and comes back when it is not; `destroyAll()` and `smooth(false)` end it. The loader runs Lenis 1.3.31 on GSAP's ticker (`autoRaf: false`, `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.lagSmoothing(0)`) and `ff-kit.css` carries its CSS. It comes from `configure({ Lenis })`, `window.Lenis`, `<meta name="ff-lenis" content="/vendor/lenis/">`, else jsDelivr, which is asked for this file and GSAP's by their `integrity` hashes. Use it where the page is a choreographed sequence and the pins and scrubs need an even input; leave it off for long reading, forms, apps, documentation and anything with nested scrollers (mark those `data-lenis-prevent`). Anchors still work (`anchors: true`); test keyboard scrolling (Space, Page Down, Home) after turning it on.
 
 ## 7. WebGL surfaces: purpose, budget, fallback
 
 Every surface answers three questions before it ships: what it means here (§4), what it costs, and what replaces it.
 
-- **Budget:** device pixel ratio capped at 1.5; rendering stops when the surface is off screen or the tab is hidden; at most two surfaces in view at once and four on a page; the first frame drawn within a second on a mid-range laptop.
+- **Budget:** device pixel ratio capped at 1.5 (`DPR` in `gl.js`), except `set-in-words`, whose 8 to 10 px letters need 2; rendering stops when the surface is off screen, the tab is hidden or the page's motion is paused; at most two surfaces in view at once and four on a page; the first frame drawn within a second on a mid-range laptop.
 - **Fallback:** before the first frame, without WebGL, on context loss and under reduced motion, the host shows a CSS gradient in the same palette (`--ff-c1…c4`) or one still frame, so nothing is blank. The real text stays in the page; a surface behind text keeps the text's contrast.
 - **Clean-up:** each surface's `destroy()` stops its loop, removes its observers and listeners and calls `WEBGL_lose_context`.
 - **Still images** of a surface for sample covers or posters come from `assets.mjs art`, in the page's palette.
 
 ## 8. Layouts, treatments and experiences
 
-**Layouts** (`assets/kit/compositions/*.html`) are first screens composed as code: a grid, the slots it holds and how it re-composes at 390 px, in stand-in tokens with sample content that says it is sample. Each declares the opening kind it renders (its `signature.hero`, measured by `design_facts.mjs`), and `force.mjs check` renders it to prove it. `start.mjs` puts the retrieved layout into each frame's sketch and writes its opening into the frame's signature, so `uniqueness.mjs` holds the build to it: adapt the layout, keep its opening kind.
+**Layouts** (`assets/kit/compositions/*.html`) are first screens composed as code: a grid, the slots it holds and how it re-composes at 390 px, in stand-in tokens with sample content that says it is sample. Each declares the opening kind it renders (its `signature.hero`, measured by `design_facts.mjs`), and `force.mjs check` renders it to prove it. **They are references, never markup to paste.** Read how one holds its proportions, then compose your own from the idea. `sketch_board.mjs` and `uniqueness.mjs` compare every sketch and every build with all fifteen layouts and the three experiences, and one that stands like any of them fails with its name. Their pictures are drawn placeholders that say what belongs there, and `kit.mjs add` never copies one.
 
 | Layout | Opening | For |
 |---|---|---|
@@ -138,26 +139,36 @@ Every surface answers three questions before it ships: what it means here (§4),
 
 ## 9. F.O.R.C.E.: retrieving references
 
-The Fit-Oriented Reference Curation Engine (`scripts/force.mjs`, configured by `scripts/force.json`) gives each frame at most three references that fit it and complement each other, so the build adapts a real implementation instead of composing from defaults, and no one reads the whole library.
+The Fit-Oriented Reference Curation Engine (`scripts/force.mjs`, configured by `scripts/force.json`) gives each dealt frame at most three references that fit it and complement each other, to study for how they solve a problem; no one reads the whole library. A treatment ([concept.md](concept.md)) has its idea already and asks for a reference only where a beat needs one: `force.mjs query "<the beat, in words>"`.
 
 1. **Fingerprint.** The brief and the dealt frame become wants, each marked explicit (said in the brief), dealt (the frame's cards) or inferred (the site type's usual needs); a preference nobody stated is unknown and left out, never scored as a mismatch. `force.mjs fingerprint "<brief>"` prints it.
 2. **Filter only on explicit constraints:** "no WebGL", "no images", "no JavaScript", reduced motion, performance or mobile-first remove or demote what conflicts. Nothing is filtered on a guess.
 3. **Rank** on seven weighted dimensions (purpose 23, composition 18, visual direction 18, motion 18, trigger 8, technique and cost 8, quality 7), each scored only over what the query specifies, with profiles by site type (portfolio, editorial, SaaS, motion, shader).
 4. **Shortlist and triangulate:** at most five candidates, then one structural anchor (a layout or experience), one motion specialist and one visual direction, each chosen against what is already chosen (diversity by MMR, λ = 0.25) and against recent projects. A role is filled only if something clears the floor; when nothing fits well enough, one more pass relaxes the inferred wants, and the packet says so.
-5. **Packet:** for each reference, what it demonstrates, why it matched, the principle to take, how to adapt it, what it needs, its limits, what not to copy and its source (`force.mjs show <id> --source`), in about 800 tokens. `start.mjs` stores one per frame; `force.mjs packet --frame <X>` prints it.
+5. **Packet:** for each reference, what it demonstrates, why it matched, the principle to take, how to adapt it, what it needs, its limits, what not to copy and its source (`force.mjs show <id> --source`), in about 800 tokens. `start.mjs` stores one per dealt frame; `force.mjs packet --frame <X>` prints it.
 6. **Feedback:** after the build, a verdict on each reference: used, adapted, unused, redundant, failed or generic (`force.mjs feedback <id> --verdict …`). The gate asks for it at L and XL. `force.mjs review` reads the verdicts and proposes changes; it never changes a weight by itself.
 
 Quality is computed, never typed in: tier 2 when the entry runs on a page a rendered check plays, tier 3 when an experience also uses it. Indexes and results are cached by the hash of the catalogue and the query. `force.mjs validate` checks the catalogue against its schema and its files; `force.mjs bench --file tests/fixtures/force/bench.json` runs the reviewed retrieval cases.
 
 ## 10. Frameworks and route changes
 
-Mount after the markup exists, destroy before it goes:
+Server rendering is safe because importing the loader or a part touches nothing: the page is first read and marked when something is mounted, so a server sends the settled page. Hand in the libraries and the parts, mount what the component renders, and let the function `scope()` returns be the clean-up:
 
 ```jsx
-useEffect(() => { let off; import('../ff-kit/ff-kit.js').then((k) => k.mountAll(ref.current).then((d) => (off = d))); return () => off && off(); }, []);
+'use client';
+import { gsap } from 'gsap';                 // and ScrollTrigger, SplitText from their own files
+import { configure, scope } from '../ff-kit/ff-kit.js';
+import * as linesMask from '../ff-kit/moments/lines-mask.js';
+configure({ gsap, ScrollTrigger, SplitText, parts: { 'lines-mask': linesMask } });
+
+export function Kit({ children }) {          // children that do not re-render: the parts change their markup
+  const root = useRef(null);
+  useLayoutEffect(() => scope(root.current), []);
+  return <div ref={root}>{children}</div>;
+}
 ```
 
-Set `window.ffKitManual = true` before the loader in apps that mount per route. With client-side routing, call `destroyAll()` on leave and `mountAll(root)` on enter (motion-craft.md §16). Server rendering is safe: the loader touches nothing until it runs in the browser, and the base CSS is the settled page.
+Left before its parts have loaded, a scope mounts nothing; left and entered again (Strict Mode), it mounts each part once. Without components, call `destroyAll()` on leave and `mountAll(root)` on enter (motion-craft.md §16). The new view's parts are held from that call until they mount, 2.5 s at most. The page's own `<script type="module" src="…/ff-kit.js">` and the bundle mount by themselves unless `window.ffKitManual` is set; a bundler that folds the loader into its own script leaves that to `autoStart()`.
 
 ## 11. Writing a new entry
 

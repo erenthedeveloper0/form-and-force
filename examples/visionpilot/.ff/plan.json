@@ -1,0 +1,1299 @@
+{
+  "version": 2,
+  "created": "2026-12-20T05:03:41.307Z",
+  "brief": "Make me a website for VisionPilot.",
+  "source": "proposed",
+  "site": "saas",
+  "siteName": "Software product",
+  "siteGuessed": false,
+  "register": "expressive",
+  "scope": "L",
+  "mode": "saas-marketing",
+  "kind": "site",
+  "webgl": false,
+  "has": [
+    "photo"
+  ],
+  "hasWhy": "licensed photographs of the subject can be acquired (assets.mjs search) and labelled",
+  "ownImages": [],
+  "sample": true,
+  "seed": "lost",
+  "audience": "people who build or run vehicles and must decide whether a camera can be trusted to steer one",
+  "language": "en",
+  "brand": null,
+  "notes": [
+    "site: saas, where the keywords read brand (VisionPilot reads as the name of a technical product, not of a shop or a person; what it does is a working assumption)"
+  ],
+  "fallbacks": [],
+  "constraints": [],
+  "excluded": [],
+  "playbook": {
+    "expect": [
+      "What it does in one sentence, and the product itself on the first screen.",
+      "How to start in under a minute (install, sign up, docs).",
+      "Pricing or a clear next step."
+    ],
+    "proof": "Customer logos, testimonials, usage numbers and benchmarks. None may be invented: show the product working instead (real UI built in HTML, a real code sample, a real diagram).",
+    "imagery": "The interface, built in HTML and CSS at real size, not a screenshot of nothing; code samples that run; diagrams drawn in SVG.",
+    "sections": [
+      "opening with the product",
+      "how it works",
+      "proof in use",
+      "pricing or start",
+      "docs and footer"
+    ],
+    "twin": [
+      "Structure: centred headline and subhead, two buttons, a floating dashboard screenshot, a logo row, a three-card feature grid, testimonials, pricing in three tiers, a CTA band.",
+      "Type: Inter or Geist.",
+      "Palette: near-black ground with a violet-to-blue glow, or white with indigo.",
+      "Imagery: a dashboard mockup with fake charts.",
+      "Motion: fade-up cards, a gradient blob."
+    ]
+  },
+  "fingerprint": {
+    "version": 1,
+    "goal": "Software product: a site or page from scratch",
+    "site": {
+      "value": "saas",
+      "source": "explicit",
+      "matched": []
+    },
+    "subjects": [],
+    "named": [],
+    "kind": "site",
+    "scope": "L",
+    "register": {
+      "value": "expressive",
+      "source": "explicit"
+    },
+    "wants": {
+      "sections": {
+        "opening": "inferred",
+        "product-tour": "inferred",
+        "process": "inferred",
+        "pricing": "inferred",
+        "footer": "inferred"
+      },
+      "composition": {},
+      "direction": {},
+      "motion": {},
+      "triggers": {},
+      "tech": {}
+    },
+    "unknown": [
+      "composition",
+      "direction",
+      "motion",
+      "triggers",
+      "tech"
+    ],
+    "constraints": [],
+    "material": [
+      "photo"
+    ],
+    "profile": "saas"
+  },
+  "ranking": [
+    {
+      "id": "T1",
+      "total": 80,
+      "passes": true,
+      "low": [],
+      "specificity": 5,
+      "surprise": 4
+    },
+    {
+      "id": "T2",
+      "total": 51,
+      "passes": false,
+      "low": [
+        "specificity 2/5 (needs 4)",
+        "surprise 2/5 (needs 3)",
+        "access 2/5 (needs 3)"
+      ],
+      "specificity": 2,
+      "surprise": 2
+    },
+    {
+      "id": "T3",
+      "total": 47,
+      "passes": false,
+      "low": [
+        "specificity 1/5 (needs 4)",
+        "feasibility 2/5 (needs 3)"
+      ],
+      "specificity": 1,
+      "surprise": 3
+    }
+  ],
+  "round": 1,
+  "belowBar": false,
+  "frames": [
+    {
+      "label": "A",
+      "treatment": {
+        "id": "T1",
+        "seed": "S1",
+        "title": "One V opens, the other closes",
+        "fact": "F2",
+        "idea": "From above, what VisionPilot's camera sees is a V, the first letter of its name, and the road is straight; the view comes down into the driver's seat, the V opens until it is the whole screen, and the straight road closes into a V of its own, upside down.",
+        "rule": "Everything the camera can see is yellow and everything else is blank, and on every screen exactly one pair of lines meets in a point: the edges of sight from above, the edges of the lane from the seat.",
+        "position": "We can show you how it works with the first letter of our name. And we show you when it stops working.",
+        "hero": {
+          "kind": "brand",
+          "why": "There is no supplied picture, and none is needed: the first letter of the name is a true drawing of what a camera sees from above."
+        },
+        "opening": [
+          {
+            "at": "0.0-0.5 s",
+            "beat": "The name VisionPilot stands at the foot of a blank screen, its V the size of the other letters."
+          },
+          {
+            "at": "0.5-1.7 s",
+            "beat": "The V's two strokes grow up from their point until they reach the top of the screen, and the space between them fills with yellow: a field of view, seen from above. The rest of the name stays beside the point, so it still reads VisionPilot."
+          },
+          {
+            "at": "1.7-2.6 s",
+            "beat": "Inside the V a straight lane is drawn, with words painted on it, stretched absurdly tall. One line of text: From above, sight is a V."
+          }
+        ],
+        "signature": {
+          "moment": "The view comes down from above into the driver's seat: the two strokes of the V swing open until they are the pillars at the sides of the windscreen, yellow fills the screen, the straight lane closes to a point, and the stretched words on the road fall into proportion and can be read for the first time.",
+          "trigger": "scroll",
+          "mobile": "The V stands in the upper two thirds of the tall screen and comes down the same way; the road carries the same three short lines.",
+          "reduced": "Both views stand side by side, the V from above and the road from the seat, with the same words stretched in one and right in the other.",
+          "keyboard": "Space and the arrow keys scroll through it, and a button, Take the seat, goes to the end of the turn and back to the view from above."
+        },
+        "journey": [
+          {
+            "section": "media",
+            "carries": "Where it looks: you push the point where the two edges of the lane meet, by hand or with the arrow keys, and VisionPilot steers it back; the angle shown is the true one.",
+            "strength": "full"
+          },
+          {
+            "section": "text",
+            "carries": "What a tenth of a second is worth, in four true lengths of road, each line narrower the further up it stands.",
+            "strength": "trace"
+          },
+          {
+            "section": "media",
+            "carries": "When it cannot see: low sun takes the yellow and the two edges away, and the wheel goes back to the person. Said in plain words.",
+            "strength": "full"
+          },
+          {
+            "section": "form",
+            "carries": "Book a test drive: an ordinary form on the blank ground.",
+            "strength": "quiet"
+          }
+        ],
+        "copy": [
+          {
+            "line": "From above, sight is a V. From the seat, the road is.",
+            "sample": true
+          }
+        ],
+        "opens": {
+          "hero": "type-mass",
+          "lead": "drawing",
+          "alignment": "multi-axis"
+        },
+        "reads": [
+          "the giant V",
+          "the name it grows from",
+          "the stretched words on the road inside it"
+        ],
+        "thumbnail": "A black V filled with yellow on a blank page, with the rest of the name beside its point.",
+        "firstOrder": "A film of a car driving itself at dusk with a bounding box round every object.",
+        "forbids": [
+          "bounding boxes and scanning lines",
+          "any film or render of a car",
+          "a dark screen with a blue glow",
+          "yellow on anything the camera cannot see"
+        ],
+        "keeps": [
+          "the name and one link to the test drive in the corner",
+          "scrolling that works as usual",
+          "an ordinary form"
+        ],
+        "execution": [
+          {
+            "beats": [
+              "O1",
+              "O2",
+              "O3",
+              "SIG"
+            ],
+            "with": "bespoke",
+            "parts": [],
+            "job": "one ground plan with real text on it, projected through one camera that comes down from above to the seat, so both V's are true at every moment",
+            "tech": [
+              "css",
+              "svg",
+              "js"
+            ],
+            "moves": true,
+            "contract": {
+              "reduced": "both views drawn side by side, still",
+              "tiers": "one matrix and a few polygons per frame, every tier; tier 0 gets the two stills",
+              "pause": "reads the scroll only while the scene is on screen; the opening ends by itself",
+              "cleanup": "one ScrollTrigger, one resize observer and the strokes' inline styles are removed",
+              "keyboard": "scroll keys drive it and one button plays the turn both ways"
+            }
+          },
+          {
+            "beats": [
+              "J1"
+            ],
+            "with": "bespoke",
+            "parts": [],
+            "job": "the meeting point is pushed and steered back, and the angle is worked out from where it is",
+            "tech": [
+              "svg",
+              "js"
+            ],
+            "moves": true,
+            "contract": {
+              "reduced": "the point jumps instead of easing back, and the numbers still answer",
+              "tiers": "SVG only, every tier",
+              "pause": "nothing runs unless the point is being moved",
+              "cleanup": "pointer and key listeners removed with the section",
+              "keyboard": "the point is a slider: left and right arrows move it by one degree"
+            }
+          },
+          {
+            "beats": [
+              "J2",
+              "J4"
+            ],
+            "with": "bespoke",
+            "parts": [],
+            "job": "text and a form, set at the widths the lane gives them",
+            "tech": [
+              "css"
+            ],
+            "moves": false
+          },
+          {
+            "beats": [
+              "J3"
+            ],
+            "with": "bespoke",
+            "parts": [],
+            "job": "the yellow and the two edges fade out in the glare, then the words take over",
+            "tech": [
+              "css",
+              "svg",
+              "js"
+            ],
+            "moves": true,
+            "contract": {
+              "reduced": "the edges are shown half gone, still, beside the words",
+              "tiers": "opacity and one gradient, every tier",
+              "pause": "tied to the scroll, idle off screen",
+              "cleanup": "one ScrollTrigger removed",
+              "keyboard": "nothing to operate; the text is complete without it"
+            }
+          }
+        ],
+        "cost": {
+          "kb": 95,
+          "tier": 0,
+          "fallback": "The V from above and the road from the seat as two still drawings, one above the other."
+        }
+      },
+      "concept": {
+        "id": "T1",
+        "from": "the-mark-works",
+        "hero": "brand",
+        "idea": "From above, what VisionPilot's camera sees is a V, the first letter of its name, and the road is straight; the view comes down into the driver's seat, the V opens until it is the whole screen, and the straight road closes into a V of its own, upside down."
+      },
+      "type": {
+        "pair": "Anton+Public Sans",
+        "display": "Anton",
+        "text": "Public Sans",
+        "mono": null,
+        "voice": [
+          "brutal",
+          "industrial"
+        ],
+        "use": "display in capitals from 4.5rem to the height of the screen, line height 0.92; text 1.125rem/1.55, weight 420",
+        "why": "Anton is as tall and narrow as lettering painted on a road, so it can be stretched for the view from above and come right again from the seat; Public Sans is as plain as a sign",
+        "links": [
+          "https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        ],
+        "files": [],
+        "stacks": {
+          "display": "'Anton', system-ui, sans-serif",
+          "text": "'Public Sans', system-ui, sans-serif",
+          "mono": "ui-monospace, monospace"
+        }
+      },
+      "palette": {
+        "strategy": "colour-field",
+        "say": "Whole screens of one saturated colour, with ink at the end of the scale that reads on it. Colour is the composition.",
+        "hue": 92,
+        "tokens": {
+          "ground": "#f3c720",
+          "surface": "#e7bc00",
+          "ink": "#100c01",
+          "muted": "#5d4a00",
+          "line": "#cba500",
+          "accent": "#faf8f1",
+          "on-accent": "#100c01",
+          "accent-text": "#57554f"
+        },
+        "contrast": {
+          "ink/ground": 12.45,
+          "muted/ground": 5.73,
+          "accent-text/ground": 4.57,
+          "on-accent/accent": 18.06,
+          "ink/surface": 11.05
+        },
+        "fails": [],
+        "oklch": {
+          "ground": {
+            "L": 0.8421768545173108,
+            "C": 0.1723146836495842,
+            "h": 92
+          },
+          "ink": {
+            "L": 0.12393714505480602,
+            "C": 0.021383738811127838,
+            "h": 92
+          },
+          "accent": {
+            "L": 0.9609373827907256,
+            "C": 0.005774006061255932,
+            "h": 92
+          }
+        },
+        "materials": [
+          "yellow road-marking paint",
+          "fresh asphalt"
+        ],
+        "why": "yellow is what the camera can see, the colour a road uses when you must not miss it; the blank ground is what nobody has looked at yet, and the black is the asphalt's",
+        "from": "subject"
+      },
+      "motion": {
+        "action": "press",
+        "flow": "bound",
+        "character": "press-bound",
+        "feel": "heavy, slow and direct: a vault door, a hydraulic press",
+        "command": "node motion_tokens.mjs --action press --flow bound",
+        "css": "/* Motion character: press (heavy, slow and direct: a vault door, a hydraulic press), bound flow\n   weight 0.86 · time 0.82 · space 0.1 · flow 0.15\n   Generated by motion_tokens.mjs. Tune by changing the character, not single values. */\n:root {\n  --dur-press: 140ms; --dur-quick: 220ms; --dur-move: 320ms; --dur-move-out: 220ms; --dur-scene: 970ms;\n  --ease-enter: cubic-bezier(0.237, 1, 0.439, 1);\n  --ease-exit: cubic-bezier(0.295, 1, 0.602, 1);\n  --ease-move: cubic-bezier(0.791, 0, 0.209, 1);\n  --ease-leave: cubic-bezier(0.561, 0, 0.763, 0);   /* only for elements leaving the frame for good */\n  --spring: linear(0, 0.019 2.5%, 0.048 4.2%, 0.085 5.8%, 0.153 8.3%, 0.449 18.3%, 0.557 22.5%, 0.632 25.8%, 0.696 29.2%, 0.751 32.5%, 0.797 35.8%, 0.844 40%, 0.887 45%, 0.919 50%, 0.945 55.8%, 0.963 61.7%, 0.987 75.8%, 1);\n  --spring-dur: 470ms;   /* damping 1, overshoot 0% */\n  --travel: 42px; --travel-lg: 105px; --scale-from: 0.929; --press-scale: 0.959;\n  --turn: 0deg; --blur: 0px; --drift: 0px;\n  --stagger-step: 79ms; --stagger-decay: 0.887;\n  /* delay for item i: calc(var(--stagger-step) * (1 - pow(var(--stagger-decay), var(--i))) / (1 - var(--stagger-decay))) */\n}\n@media (prefers-reduced-motion: reduce) {\n  :root { --travel: 0px; --travel-lg: 0px; --drift: 0px; --turn: 0deg; --blur: 0px; --scale-from: 1; --spring: ease; --spring-dur: 220ms; --dur-move: 220ms; --dur-scene: 220ms; --stagger-step: 0ms; }\n}",
+        "why": "a view that comes down from a height is heavy: it moves slowly, under its own weight, and stops where it should",
+        "scores": [
+          {
+            "beats": [
+              "O1",
+              "O2",
+              "O3"
+            ],
+            "cues": [
+              {
+                "mover": "the V",
+                "at": 0.5,
+                "for": 1.2,
+                "does": "its strokes grow to the top corners from the fixed point"
+              },
+              {
+                "mover": "the rest of the name",
+                "at": 0.6,
+                "for": 0.8,
+                "does": "gives way to the side the V needs"
+              },
+              {
+                "mover": "the lane seen from above",
+                "at": 1.5,
+                "for": 0.7,
+                "does": "is drawn between the strokes"
+              },
+              {
+                "mover": "the line of text",
+                "at": 1.9,
+                "for": 0.6,
+                "does": "arrives last, under the point"
+              }
+            ]
+          },
+          {
+            "beats": [
+              "SIG"
+            ],
+            "cues": [
+              {
+                "mover": "the camera",
+                "at": 0,
+                "for": 1,
+                "does": "comes down from above to the seat"
+              },
+              {
+                "mover": "the strokes of the V",
+                "at": 0,
+                "for": 1,
+                "does": "swing open to the sides of the screen"
+              },
+              {
+                "mover": "the words on the road",
+                "at": 0.35,
+                "for": 0.65,
+                "does": "fall into proportion"
+              },
+              {
+                "mover": "the second line of text",
+                "at": 0.8,
+                "for": 0.2,
+                "does": "takes the place of the first"
+              }
+            ]
+          }
+        ]
+      },
+      "imagery": {
+        "items": [
+          {
+            "what": "the lane from above and from the seat",
+            "source": "drawn",
+            "where": "HTML, CSS and SVG in the page",
+            "why": "the drawing is the argument: one road seen two ways, and exact about the geometry",
+            "licence": null,
+            "label": null,
+            "sizes": null
+          }
+        ],
+        "owed": {
+          "pictures": 0,
+          "lead": false
+        },
+        "how": "the lane from above and from the seat (drawn)"
+      },
+      "kit": {
+        "moments": [],
+        "surfaces": [],
+        "add": null
+      },
+      "rank": 1
+    },
+    {
+      "label": "B",
+      "treatment": {
+        "id": "T2",
+        "seed": "S2",
+        "title": "The still point",
+        "fact": "F4",
+        "idea": "Every line on the screen streams outward from one point that never moves, because the point that stands still is where you are going; the visitor steers by moving it.",
+        "rule": "Every line of type lies on a ray from one marked point, larger the further out it is; only the point stands still.",
+        "position": "We do not measure the world. We look for the one place in it that is not moving.",
+        "hero": {
+          "kind": "type",
+          "why": "The text itself is the road, so the reader feels the fact before it is explained."
+        },
+        "opening": [
+          {
+            "at": "0.0-0.6 s",
+            "beat": "One small point on a grey field, and nothing else."
+          },
+          {
+            "at": "0.6-1.8 s",
+            "beat": "Lines of text leave the point along their rays and grow as they come; the first one to reach reading size says: Look at the point."
+          },
+          {
+            "at": "1.8-2.8 s",
+            "beat": "The flow slows almost to a stop with the sentence round the point: Everything moves except where you are going."
+          }
+        ],
+        "signature": {
+          "moment": "The visitor moves the point, and every sentence on the screen swings round to stream from its new place: they have steered a page.",
+          "trigger": "pointer",
+          "mobile": "A thumb drags the point along the lower third, and the lines above it swing round.",
+          "reduced": "Three still settings of the same sentence, with the point left, middle and right, change when chosen.",
+          "keyboard": "The point is a slider in two directions, moved with the arrow keys."
+        },
+        "journey": [
+          {
+            "section": "text",
+            "carries": "What it does, in four sentences on four rays that reach reading size one after another.",
+            "strength": "full"
+          },
+          {
+            "section": "media",
+            "carries": "The same point in a drawing of a street: what is near streams fast, what is far hardly moves.",
+            "strength": "trace"
+          },
+          {
+            "section": "text",
+            "carries": "When it stops, in plain lines with no flow.",
+            "strength": "quiet"
+          },
+          {
+            "section": "form",
+            "carries": "The form stands around the point, which is now the button.",
+            "strength": "quiet"
+          }
+        ],
+        "copy": [
+          {
+            "line": "Everything moves except where you are going.",
+            "sample": true
+          }
+        ],
+        "opens": {
+          "hero": "type-mass",
+          "lead": "type",
+          "alignment": "multi-axis"
+        },
+        "reads": [
+          "the still point",
+          "the sentence on the largest ray",
+          "the smaller sentences nearer the point"
+        ],
+        "thumbnail": "Black lines of type fanning out of one orange point on grey.",
+        "firstOrder": "Stars or grid lines rushing past with the headline in the middle.",
+        "forbids": [
+          "anything that moves without coming from the point",
+          "pictures",
+          "a second point"
+        ],
+        "keeps": [
+          "text that can be selected and read in order",
+          "an ordinary form",
+          "the name top left"
+        ],
+        "execution": [
+          {
+            "beats": [
+              "O1",
+              "O2",
+              "O3",
+              "SIG",
+              "J1"
+            ],
+            "with": "bespoke",
+            "parts": [],
+            "job": "lines of real text placed on rays, their distance and size worked out from one point",
+            "tech": [
+              "css",
+              "js"
+            ],
+            "moves": true,
+            "contract": {
+              "reduced": "the sentences stand still at three chosen settings",
+              "tiers": "transforms only; tier 0 gets the still setting",
+              "pause": "stops when the hand stops, off screen and in a hidden tab",
+              "cleanup": "one ticker, pointer and key listeners and inline transforms removed",
+              "keyboard": "arrow keys move the point in both directions"
+            }
+          },
+          {
+            "beats": [
+              "J2"
+            ],
+            "with": "kit",
+            "parts": [
+              "frame-drift"
+            ],
+            "opts": {},
+            "job": "the drawn layers of the street pass at the speeds their distance gives them"
+          },
+          {
+            "beats": [
+              "J3",
+              "J4"
+            ],
+            "with": "bespoke",
+            "parts": [],
+            "job": "plain text and a form",
+            "tech": [
+              "css"
+            ],
+            "moves": false
+          }
+        ],
+        "cost": {
+          "kb": 60,
+          "tier": 1,
+          "fallback": "The opening sentence set on its rays, still."
+        }
+      },
+      "concept": {
+        "id": "T2",
+        "from": "name-at-its-word",
+        "hero": "type",
+        "idea": "Every line on the screen streams outward from one point that never moves, because the point that stands still is where you are going; the visitor steers by moving it."
+      },
+      "type": {
+        "pair": "Epilogue+Epilogue",
+        "display": "Epilogue",
+        "text": "Epilogue",
+        "mono": null,
+        "voice": [
+          "editorial",
+          "severe"
+        ],
+        "use": "weight 300 near the point to 800 at the edge; text 1.0625rem/1.6",
+        "why": "one family from thin to black, so that size and weight can both grow with the distance from the point",
+        "links": [
+          "https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap"
+        ],
+        "files": [],
+        "stacks": {
+          "display": "'Epilogue', system-ui, sans-serif",
+          "text": "'Epilogue', system-ui, sans-serif",
+          "mono": "ui-monospace, monospace"
+        }
+      },
+      "palette": {
+        "strategy": "ink-on-stone",
+        "say": "A mid-light grey with a hue in it (stone, concrete, fog), near-black ink and a muted accent from the same family. Material, not colour.",
+        "hue": 230,
+        "tokens": {
+          "ground": "#c8d4da",
+          "surface": "#bfd1db",
+          "ink": "#0c1419",
+          "muted": "#465055",
+          "line": "#a6b6bf",
+          "accent": "#34718c",
+          "on-accent": "#f1faff",
+          "accent-text": "#296580"
+        },
+        "contrast": {
+          "ink/ground": 14.13,
+          "muted/ground": 5.88,
+          "accent-text/ground": 4.57,
+          "on-accent/accent": 4.68,
+          "ink/surface": 12.64
+        },
+        "fails": [],
+        "oklch": {
+          "ground": {
+            "L": 0.8859387493901886,
+            "C": 0.021643705458845947,
+            "h": 230
+          },
+          "ink": {
+            "L": 0.14146051034098492,
+            "C": 0.01053107971791178,
+            "h": 230
+          },
+          "accent": {
+            "L": 0.540319451619871,
+            "C": 0.0748997519351542,
+            "h": 230
+          }
+        },
+        "materials": [
+          "dry asphalt at noon",
+          "an orange road cone"
+        ],
+        "why": "the road's own grey, so that the one orange point is the only colour",
+        "from": "subject"
+      },
+      "motion": {
+        "action": "glide",
+        "flow": "free",
+        "character": "glide-free",
+        "feel": "light and unhurried on a straight path: sliding on ice",
+        "command": "node motion_tokens.mjs --action glide --flow free",
+        "css": "/* Motion character: glide (light and unhurried on a straight path: sliding on ice), free flow\n   weight 0.18 · time 0.82 · space 0.1 · flow 0.8\n   Generated by motion_tokens.mjs. Tune by changing the character, not single values. */\n:root {\n  --dur-press: 140ms; --dur-quick: 220ms; --dur-move: 300ms; --dur-move-out: 210ms; --dur-scene: 910ms;\n  --ease-enter: cubic-bezier(0.313, 1, 0.642, 1);\n  --ease-exit: cubic-bezier(0.464, 1, 0.845, 1);\n  --ease-move: cubic-bezier(0.673, 0, 0.327, 1);\n  --ease-leave: cubic-bezier(0.358, 0, 0.687, 0);   /* only for elements leaving the frame for good */\n  --spring: linear(0, 0.003 0.8%, 0.022 2.5%, 0.057 4.2%, 0.105 5.8%, 0.224 9.2%, 0.592 18.3%, 0.708 21.7%, 0.784 24.2%, 0.849 26.7%, 0.919 30%, 0.961 32.5%, 1.002 35.8%, 1.024 38.3%, 1.042 41.7%, 1.055 48.3%, 1.049 54.2%, 1.005 77.5%, 0.998 90%, 1);\n  --spring-dur: 470ms;   /* damping 0.679, overshoot 6% */\n  --travel: 14px; --travel-lg: 35px; --scale-from: 0.973; --press-scale: 0.98;\n  --turn: 0deg; --blur: 0px; --drift: 0px;\n  --stagger-step: 79ms; --stagger-decay: 0.744;\n  /* delay for item i: calc(var(--stagger-step) * (1 - pow(var(--stagger-decay), var(--i))) / (1 - var(--stagger-decay))) */\n}\n@media (prefers-reduced-motion: reduce) {\n  :root { --travel: 0px; --travel-lg: 0px; --drift: 0px; --turn: 0deg; --blur: 0px; --scale-from: 1; --spring: ease; --spring-dur: 220ms; --dur-move: 220ms; --dur-scene: 220ms; --stagger-step: 0ms; }\n}",
+        "why": "the lines have the steady speed of a road going by",
+        "scores": [
+          {
+            "beats": [
+              "O1",
+              "O2",
+              "O3"
+            ],
+            "cues": [
+              {
+                "mover": "the point",
+                "at": 0,
+                "for": 0.4,
+                "does": "appears and never moves"
+              },
+              {
+                "mover": "the far lines",
+                "at": 0.6,
+                "for": 1.2,
+                "does": "leave the point along their rays"
+              },
+              {
+                "mover": "the sentence",
+                "at": 1.2,
+                "for": 1.4,
+                "does": "reaches reading size and slows"
+              }
+            ]
+          },
+          {
+            "beats": [
+              "SIG"
+            ],
+            "cues": [
+              {
+                "mover": "the point",
+                "at": 0,
+                "for": 0.1,
+                "does": "follows the hand"
+              },
+              {
+                "mover": "the nearest rays",
+                "at": 0,
+                "for": 0.5,
+                "does": "swing first"
+              },
+              {
+                "mover": "the outer lines",
+                "at": 0.08,
+                "for": 0.9,
+                "does": "follow, and settle last"
+              }
+            ]
+          }
+        ]
+      },
+      "imagery": {
+        "items": [
+          {
+            "what": "the layers of a street in J2",
+            "source": "drawn",
+            "where": "SVG in the page",
+            "why": "it shows why near things stream fast and far ones hardly move",
+            "licence": null,
+            "label": null,
+            "sizes": null
+          }
+        ],
+        "owed": {
+          "pictures": 0,
+          "lead": false
+        },
+        "how": "the layers of a street in J2 (drawn)"
+      },
+      "kit": {
+        "moments": [
+          {
+            "id": "frame-drift",
+            "job": "the drawn layers of the street pass at the speeds their distance gives them",
+            "cost": "low",
+            "webgl": false,
+            "opts": {}
+          }
+        ],
+        "surfaces": [],
+        "add": "node kit.mjs add frame-drift"
+      },
+      "rank": 2
+    },
+    {
+      "label": "C",
+      "treatment": {
+        "id": "T3",
+        "seed": "S3",
+        "title": "A tenth of a second",
+        "fact": "F6",
+        "idea": "The whole page takes place inside one tenth of a second: a ball has rolled off the kerb, and scrolling carries one picture from the lens to the wheel while the ball falls five centimetres.",
+        "rule": "Every screen shows the same street at a slightly later instant, with the time in thousandths beside it; nothing else on the page is allowed to take longer.",
+        "position": "We sell a tenth of a second. Here is everything that happens in ours.",
+        "hero": {
+          "kind": "world",
+          "why": "The product's work is too fast to see, so the page has to hold the moment still and let the visitor walk round in it."
+        },
+        "opening": [
+          {
+            "at": "0.0-0.6 s",
+            "beat": "A street at walking height, drawn in flat planes, with everything in motion."
+          },
+          {
+            "at": "0.6-1.4 s",
+            "beat": "It stops dead: a ball in the air over the kerb, a wheel lifted from a puddle with the drops round it, a curtain half out of a window."
+          },
+          {
+            "at": "1.4-2.2 s",
+            "beat": "The time appears, 0.000 s, with one line: You have a tenth of a second. Take your time."
+          }
+        ],
+        "signature": {
+          "moment": "The visitor scrolls through several screens of reading and looks back at the ball: it has fallen by five centimetres, and the wheel has already turned.",
+          "trigger": "scroll",
+          "mobile": "The ball hangs at the right edge of the tall screen all the way down, beside the text.",
+          "reduced": "Four still drawings of the street at 0, 33, 66 and 100 thousandths, one per chapter.",
+          "keyboard": "Scrolling by key moves the time; four links go to the four instants."
+        },
+        "journey": [
+          {
+            "section": "media",
+            "carries": "0.000 to 0.033: the light of the scene arrives, and the picture is complete.",
+            "strength": "full"
+          },
+          {
+            "section": "text",
+            "carries": "0.033 to 0.066: the two edges and what is between them are read, in three sentences.",
+            "strength": "trace"
+          },
+          {
+            "section": "media",
+            "carries": "0.066 to 0.100: the wheel turns; the ball is five centimetres lower.",
+            "strength": "full"
+          },
+          {
+            "section": "form",
+            "carries": "Time runs at its normal speed again: an ordinary form.",
+            "strength": "quiet"
+          }
+        ],
+        "copy": [
+          {
+            "line": "You have a tenth of a second. Take your time.",
+            "sample": true
+          }
+        ],
+        "opens": {
+          "hero": "full-bleed-media",
+          "lead": "drawing",
+          "alignment": "single-axis"
+        },
+        "reads": [
+          "the ball in the air",
+          "the line of text under it",
+          "the time in thousandths"
+        ],
+        "thumbnail": "A red ball hanging over a pale street drawn in flat planes.",
+        "firstOrder": "A slow-motion film of an emergency stop.",
+        "forbids": [
+          "a crash, a child or fear",
+          "speed lines",
+          "a running clock"
+        ],
+        "keeps": [
+          "normal scrolling",
+          "the name and the test drive in the corner",
+          "an ordinary form"
+        ],
+        "execution": [
+          {
+            "beats": [
+              "O1",
+              "O2",
+              "O3",
+              "SIG",
+              "J1",
+              "J3"
+            ],
+            "with": "bespoke",
+            "parts": [],
+            "job": "one drawn street in layers whose every position is worked out from the time, and the time from the scroll",
+            "tech": [
+              "svg",
+              "js"
+            ],
+            "moves": true,
+            "contract": {
+              "reduced": "four still drawings, one per chapter",
+              "tiers": "SVG transforms; tier 0 gets the stills",
+              "pause": "draws only when the scroll changes",
+              "cleanup": "one ScrollTrigger and the inline transforms removed",
+              "keyboard": "scroll keys and four links to the instants"
+            }
+          },
+          {
+            "beats": [
+              "J2"
+            ],
+            "with": "kit",
+            "parts": [
+              "scrub-type"
+            ],
+            "opts": {},
+            "job": "the three sentences are read out in step with the time"
+          },
+          {
+            "beats": [
+              "J4"
+            ],
+            "with": "bespoke",
+            "parts": [],
+            "job": "a plain form at reading size, on the same ground",
+            "tech": [
+              "css"
+            ],
+            "moves": false
+          }
+        ],
+        "cost": {
+          "kb": 80,
+          "tier": 0,
+          "fallback": "The street at 0.000 s as one still drawing."
+        }
+      },
+      "concept": {
+        "id": "T3",
+        "from": "follow-its-journey",
+        "hero": "world",
+        "idea": "The whole page takes place inside one tenth of a second: a ball has rolled off the kerb, and scrolling carries one picture from the lens to the wheel while the ball falls five centimetres."
+      },
+      "type": {
+        "pair": "Literata+Literata",
+        "display": "Literata",
+        "text": "Literata",
+        "mono": null,
+        "voice": [
+          "literary",
+          "warm"
+        ],
+        "use": "display 4rem to 7rem, weight 400, optical size large; text 1.1875rem/1.6",
+        "why": "a calm book face: the words have all the time in the world while the picture has none",
+        "links": [
+          "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap"
+        ],
+        "files": [],
+        "stacks": {
+          "display": "'Literata', Georgia, serif",
+          "text": "'Literata', Georgia, serif",
+          "mono": "ui-monospace, monospace"
+        }
+      },
+      "palette": {
+        "strategy": "tinted-paper",
+        "say": "The ground itself is the colour: a pale, clearly tinted paper. Ink is a deep shade of a related hue; no separate accent.",
+        "hue": 205,
+        "tokens": {
+          "ground": "#c5e6ea",
+          "surface": "#c7e0e2",
+          "ink": "#001b1e",
+          "muted": "#4a6466",
+          "line": "#b0c6c8",
+          "accent": "#005f67",
+          "on-accent": "#c5e6ea",
+          "accent-text": "#005f67"
+        },
+        "contrast": {
+          "ink/ground": 14.02,
+          "muted/ground": 5.12,
+          "accent-text/ground": 5.41,
+          "on-accent/accent": 5.41,
+          "ink/surface": 12.58
+        },
+        "fails": [],
+        "oklch": {
+          "ground": {
+            "L": 0.923496612990275,
+            "C": 0.02366753131011501,
+            "h": 205
+          },
+          "ink": {
+            "L": 0.2125338435266167,
+            "C": 0.03670129699161696,
+            "h": 205
+          },
+          "accent": {
+            "L": 0.4663301409967244,
+            "C": 0.07971735490389076,
+            "h": 205
+          }
+        },
+        "materials": [
+          "a wet street under a white winter sky"
+        ],
+        "why": "flat light with no shadows, so nothing in the street says what will happen next",
+        "from": "subject"
+      },
+      "motion": {
+        "action": "float",
+        "flow": "bound",
+        "character": "float-bound",
+        "feel": "light, slow and drifting: something carried by air or water",
+        "command": "node motion_tokens.mjs --action float --flow bound",
+        "css": "/* Motion character: float (light, slow and drifting: something carried by air or water), bound flow\n   weight 0.18 · time 0.82 · space 0.82 · flow 0.15\n   Generated by motion_tokens.mjs. Tune by changing the character, not single values. */\n:root {\n  --dur-press: 140ms; --dur-quick: 220ms; --dur-move: 300ms; --dur-move-out: 210ms; --dur-scene: 910ms;\n  --ease-enter: cubic-bezier(0.313, 1, 0.642, 1);\n  --ease-exit: cubic-bezier(0.464, 1, 0.845, 1);\n  --ease-move: cubic-bezier(0.673, 0, 0.327, 1);\n  --ease-leave: cubic-bezier(0.358, 0, 0.687, 0);   /* only for elements leaving the frame for good */\n  --spring: linear(0, 0.019 2.5%, 0.047 4.2%, 0.085 5.8%, 0.152 8.3%, 0.448 18.3%, 0.556 22.5%, 0.63 25.8%, 0.695 29.2%, 0.75 32.5%, 0.796 35.8%, 0.843 40%, 0.886 45%, 0.918 50%, 0.945 55.8%, 0.963 61.7%, 0.986 75.8%, 1);\n  --spring-dur: 440ms;   /* damping 1, overshoot 0% */\n  --travel: 14px; --travel-lg: 35px; --scale-from: 0.973; --press-scale: 0.98;\n  --turn: 2.46deg; --blur: 2.624px; --drift: 7px;\n  --stagger-step: 79ms; --stagger-decay: 0.887;\n  /* delay for item i: calc(var(--stagger-step) * (1 - pow(var(--stagger-decay), var(--i))) / (1 - var(--stagger-decay))) */\n}\n@media (prefers-reduced-motion: reduce) {\n  :root { --travel: 0px; --travel-lg: 0px; --drift: 0px; --turn: 0deg; --blur: 0px; --scale-from: 1; --spring: ease; --spring-dur: 220ms; --dur-move: 220ms; --dur-scene: 220ms; --stagger-step: 0ms; }\n}",
+        "why": "everything hangs in the air and moves by centimetres",
+        "scores": [
+          {
+            "beats": [
+              "O1",
+              "O2",
+              "O3"
+            ],
+            "cues": [
+              {
+                "mover": "the street",
+                "at": 0,
+                "for": 0.6,
+                "does": "runs at its true speed"
+              },
+              {
+                "mover": "everything in it",
+                "at": 0.6,
+                "for": 0.1,
+                "does": "stops"
+              },
+              {
+                "mover": "the time",
+                "at": 1.4,
+                "for": 0.3,
+                "does": "appears at 0.000"
+              },
+              {
+                "mover": "the line",
+                "at": 1.5,
+                "for": 0.7,
+                "does": "arrives under the ball"
+              }
+            ]
+          },
+          {
+            "beats": [
+              "SIG"
+            ],
+            "cues": [
+              {
+                "mover": "the ball",
+                "at": 0,
+                "for": 1,
+                "does": "falls five centimetres"
+              },
+              {
+                "mover": "the drops round the wheel",
+                "at": 0,
+                "for": 1,
+                "does": "open by a hand's width"
+              },
+              {
+                "mover": "the steering wheel",
+                "at": 0.66,
+                "for": 0.34,
+                "does": "turns"
+              }
+            ]
+          }
+        ]
+      },
+      "imagery": {
+        "items": [
+          {
+            "what": "the street in flat planes",
+            "source": "drawn",
+            "where": "SVG in the page, positions worked out from the time",
+            "why": "every object has to be somewhere exact at every thousandth, which no photograph can do",
+            "licence": null,
+            "label": null,
+            "sizes": null
+          }
+        ],
+        "owed": {
+          "pictures": 0,
+          "lead": false
+        },
+        "how": "the street in flat planes (drawn)"
+      },
+      "kit": {
+        "moments": [
+          {
+            "id": "scrub-type",
+            "job": "the three sentences are read out in step with the time",
+            "cost": "low",
+            "webgl": false,
+            "opts": {}
+          }
+        ],
+        "surfaces": [],
+        "add": "node kit.mjs add scrub-type"
+      },
+      "rank": 3
+    }
+  ],
+  "chosen": {
+    "label": "A",
+    "at": "2026-12-20T05:04:14.162Z",
+    "treatment": "T1",
+    "idea": "From above, what VisionPilot's camera sees is a V, the first letter of its name, and the road is straight; the view comes down into the driver's seat, the V opens until it is the whole screen, and the straight road closes into a V of its own, upside down.",
+    "moments": [],
+    "surfaces": [],
+    "kit": [],
+    "type": {
+      "pair": "Anton+Public Sans",
+      "display": "Anton",
+      "text": "Public Sans",
+      "mono": null,
+      "voice": [
+        "brutal",
+        "industrial"
+      ],
+      "use": "display in capitals from 4.5rem to the height of the screen, line height 0.92; text 1.125rem/1.55, weight 420",
+      "why": "Anton is as tall and narrow as lettering painted on a road, so it can be stretched for the view from above and come right again from the seat; Public Sans is as plain as a sign",
+      "links": [
+        "https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      ],
+      "files": [],
+      "stacks": {
+        "display": "'Anton', system-ui, sans-serif",
+        "text": "'Public Sans', system-ui, sans-serif",
+        "mono": "ui-monospace, monospace"
+      }
+    },
+    "palette": {
+      "ground": "#f3c720",
+      "surface": "#e7bc00",
+      "ink": "#100c01",
+      "muted": "#5d4a00",
+      "line": "#cba500",
+      "accent": "#faf8f1",
+      "on-accent": "#100c01",
+      "accent-text": "#57554f"
+    },
+    "motion": "press",
+    "character": "press-bound",
+    "pictures": {
+      "pictures": 0,
+      "lead": false
+    },
+    "refs": [],
+    "fonts": "site/fonts",
+    "css": "site/ff-tokens.css"
+  },
+  "reading": [
+    {
+      "stage": "size",
+      "ref": "references/project-modes.md",
+      "sections": "§1, §7"
+    },
+    {
+      "stage": "size",
+      "ref": "references/site-types.md",
+      "sections": null
+    },
+    {
+      "stage": "read",
+      "ref": "references/repository-workflow.md",
+      "sections": null
+    },
+    {
+      "stage": "read",
+      "ref": "references/direction.md",
+      "sections": "§2"
+    },
+    {
+      "stage": "direct",
+      "ref": "references/concept.md",
+      "sections": null
+    },
+    {
+      "stage": "direct",
+      "ref": "references/direction.md",
+      "sections": "§3–4, §8–9"
+    },
+    {
+      "stage": "direct",
+      "ref": "assets/direction-brief.md",
+      "sections": null
+    },
+    {
+      "stage": "derive",
+      "ref": "references/composition.md",
+      "sections": null
+    },
+    {
+      "stage": "derive",
+      "ref": "references/typography.md",
+      "sections": null
+    },
+    {
+      "stage": "derive",
+      "ref": "references/colour-and-imagery.md",
+      "sections": null
+    },
+    {
+      "stage": "derive",
+      "ref": "references/motion-direction.md",
+      "sections": null
+    },
+    {
+      "stage": "derive",
+      "ref": "references/experience-flow.md",
+      "sections": null
+    },
+    {
+      "stage": "derive",
+      "ref": "references/craft-curriculum.md",
+      "sections": null
+    },
+    {
+      "stage": "derive",
+      "ref": "assets/page-plan.md",
+      "sections": null
+    },
+    {
+      "stage": "derive",
+      "ref": "references/imagery-sourcing.md",
+      "sections": null
+    },
+    {
+      "stage": "build",
+      "ref": "references/component-atlas.md",
+      "sections": null
+    },
+    {
+      "stage": "build",
+      "ref": "references/component-craft.md",
+      "sections": "§1–4, §10"
+    },
+    {
+      "stage": "build",
+      "ref": "references/motion-craft.md",
+      "sections": null
+    },
+    {
+      "stage": "build",
+      "ref": "assets/motion-score.md",
+      "sections": null
+    },
+    {
+      "stage": "build",
+      "ref": "references/kit.md",
+      "sections": "§1-5"
+    },
+    {
+      "stage": "floor",
+      "ref": "references/floor.md",
+      "sections": null
+    },
+    {
+      "stage": "floor",
+      "ref": "references/motion-craft.md",
+      "sections": "§15"
+    },
+    {
+      "stage": "floor",
+      "ref": "references/accessibility.md",
+      "sections": "§12"
+    },
+    {
+      "stage": "floor",
+      "ref": "references/security-and-integrity.md",
+      "sections": "§8–10"
+    },
+    {
+      "stage": "floor",
+      "ref": "references/responsive-engineering.md",
+      "sections": "§1, §8"
+    },
+    {
+      "stage": "floor",
+      "ref": "references/performance-engineering.md",
+      "sections": "§1, §11"
+    },
+    {
+      "stage": "jury",
+      "ref": "references/jury.md",
+      "sections": null
+    },
+    {
+      "stage": "jury",
+      "ref": "assets/jury-brief.md",
+      "sections": null
+    },
+    {
+      "stage": "report",
+      "ref": "assets/report-template.md",
+      "sections": null
+    }
+  ]
+}

@@ -48,7 +48,7 @@ Explorations fail when they are recolourings of one layout. Three things prevent
 
 ## From the chosen frame to a system
 
-The chosen frame becomes the source of truth. The grid, type, colour and motion are extracted from it, not written beside it. That is the next stage: [design language](design-language.md).
+The chosen frame becomes the source of truth. The grid, type, colour and motion are extracted from it, not written beside it. That is the next stage: [design language](design-language.md). For a page or a site the chosen frame is also composed into a score first: [taste and flow](taste-and-flow.md).
 
 ## Without a browser
 

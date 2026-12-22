@@ -122,9 +122,11 @@ class Dealer(unittest.TestCase):
                 hand = self.hand("--register", "expressive", "--has", "photo", "--seed", f"h{i}", history=hist)
                 for part in used:
                     ids = {f[part]["id"] for f in hand["frames"]}
-                    if i < 2:   # the dealer avoids the two most recent hands
+                    if i < 2:   # the dealer avoids the two most recent hands that led to a choice
                         self.assertFalse(ids & used[part], f"hand {i + 1} repeats a recent {part}")
                     used[part] |= ids
+                done = node("deal.mjs", "record", "--frame", "1", "--device", "a rule seen in a screenshot", "--history", hist)
+                self.assertEqual(done.returncode, 0, done.stderr)
 
     def test_swap_needs_a_reason_and_is_once_per_frame(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -386,9 +388,9 @@ class Documents(unittest.TestCase):
         self.assertEqual(sum(d["weight"] for d in rubric["rubric"]), 100)
         self.assertEqual(rubric["passTotal"], 86)
         self.assertEqual({d["id"]: d["min"] for d in rubric["rubric"] if d["min"] is not None},
-                         {"art-direction": 12, "composition": 10, "motion": 12, "components": 9, "specificity": 8})
-        self.assertEqual(rubric["version"], 2)
-        self.assertEqual(len(rubric["disqualifiers"]), 14)
+                         {"concept": 10, "art-direction": 9, "composition": 9, "motion": 10, "components": 8, "specificity": 6})
+        self.assertEqual(rubric["version"], 3)
+        self.assertEqual(len(rubric["disqualifiers"]), 16)
         jury, brief = self.md["references/jury.md"], self.md["assets/jury-brief.md"]
         table = jury.split("## 6. ", 1)[1].split("## 7. ", 1)[0]
         for d in rubric["rubric"]:

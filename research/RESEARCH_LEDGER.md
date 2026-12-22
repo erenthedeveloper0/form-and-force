@@ -20,6 +20,8 @@ Working document behind the `form-and-force` skill. Every row records what was r
 - H. The creative method (0.2.0)
 - I. Design intelligence (0.3)
 - J. Visual excellence and motion engineering (0.4)
+- K. Execution (0.5)
+- L. Taste and flow (0.5.1)
 
 ---
 
@@ -184,6 +186,21 @@ Sources and measurements behind the activation hook, the start command, the kit,
 | K7 | Does retrieval choose what a person would? | `tests/fixtures/force/bench.json`, 32 briefs with hand-written acceptable sets | measured | 2026-12-18 | 32 of 32 as reviewed; precision 0.90; diversity 0.91; packet 793 tokens against 37,095 for the catalogue; 2.2 ms a query | Verified (measured) | `force.mjs`, `force.json`, `catalog.json` | The sets were written by the ranker's author while reading its output |
 | K8 | Do the layouts render the openings they declare? | `force.mjs check`: fifteen layouts and three experiences at 1440 and 390 | measured | 2026-12-18 | 18 of 18 measure as declared at 1440, with no overflow or text collision at either width | Verified (measured) | The layouts' `signature`, the sketch's declared structure | One experience measures as an offset opening at 390; only the wide width is compared |
 | K9 | Which mechanisms did the kit lack? | Eighteen public sites and demos, linked in the [execution study](EXECUTION_STUDY.md) §4 | primary (rendered headless, or source read) | 2026-12-18 | The effect is the subject's own process in the best of them; nine ideas were reimplemented and eight kept as leads | Verified (seen or read, as marked there) | The kit's later parts, [kit.md](../skills/form-and-force/references/kit.md) §3, §4 and §8 | Touch, reduced motion and frame rates of the sources were not tested |
+
+## L. Taste and flow (0.5.1)
+
+What taste and flow are made of, and which parts can be checked. The sources, each with what it does and does not show, are in [TASTE_RESEARCH.md](TASTE_RESEARCH.md) and [FLOW_RESEARCH.md](FLOW_RESEARCH.md).
+
+| # | Question | Source | Type | Date | Finding | Status | Informs | Caveats |
+|---|---|---|---|---|---|---|---|---|
+| L1 | What do practitioners mean by taste? | Nine essays and interviews (T1 to T9), thirteen studio pages (S1 to S13) | opinion, studio case study | read 2026-12-21 | A filter against one idea; more removing than adding | Inferred | `references/taste.md` §1–2, `taste.mjs` | Studios describing themselves. No measurement |
+| L2 | Which craft numbers have a source? | Fifteen groups of pages (C1 to C15) | technical docs, opinion | read 2026-12-21 | Type, contrast, timing and targets have. Accent share, dominance and words a section do not | Verified as read | `measures.json`, each value marked sourced or default | Most sources are expert advice, not studies |
+| L3 | How steady is a model as a judge of pages? | UI-Bench, "MLLM as a UI judge", DesignPref and three on model judges (J2 to J6) | papers | read 2026-12-21; three in part, one abstract only | Pairwise is steadier than a number, close pairs are hard, order and authorship bias the answer, and designers disagree with each other | Verified as read | `jurors.mjs`, `review.mjs` | Two are preprints. Most tested text or other interfaces |
+| L4 | Do several first versions beat one refined version? | Dow et al. 2010 (J1) | paper, full text | read 2026-12-21 | 33 people: versions made side by side before critique did better and varied more | Verified as read | Three scores, several films of a signature, variants of a key moment | Novices and one banner |
+| L5 | Does banning a cliché help? | Anthropic's frontend skill article, yage.ai (A1, A2) | technical docs, opinion | read 2026-12-21 | The model moves to the next most likely choice | Inferred | `cliche.next` in the brief, `repeats` | Anecdote. One page says a model wrote it |
+| L6 | How do studios compose a page over time? | Seventeen studio pages, craft texts on pacing, previs and transitions ([FLOW_RESEARCH.md](FLOW_RESEARCH.md)) | studio case study, technical docs | read 2026-12-21 | A shape decided first, one peak, hand-offs that carry something, previs before final fidelity | Inferred | `references/flow.md`, `arcs.json`, `techniques.json` | Nobody measured it |
+| L7 | What did the first scored build show? | Own session: VisionPilot, five builders, the signature reviewed cold | measured | 2026-12 | 13, 14, 13 and 15 of 25 over four rounds. Material stayed at 2: drawn terrain and glows read as a prototype | Verified (one run) | The rule that material marked low twice changes its source | One build, one brief, jurors of the same model |
+| L8 | Which free sources of material can be fetched without an account? | [Poly Haven](https://api.polyhaven.com/) and [ambientCG](https://docs.ambientcg.com/) APIs, asked live | official, measured | 2026-12-21 | Both answer without a key. Both publish under CC0 | Verified (measured) | `assets.mjs material` | Services change; each file is checked against its published digest where there is one |
 
 ## Open disputes recorded
 

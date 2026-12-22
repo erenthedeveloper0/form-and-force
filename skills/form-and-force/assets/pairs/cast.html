@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-side="finished">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="pair.css">
+<title>Pair: cast</title>
+<style>
+body { --ground: #202427; --ink: #dfe3e4; padding: 34px; }
+ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+li { position: relative; height: 262px; background: #f2f0ea; overflow: hidden; }
+time { position: absolute; left: 9px; bottom: 6px; font: 13px ui-monospace, Menlo, monospace; color: #6b6b66; z-index: 3; }
+li i { position: absolute; display: block; }
+.r { left: 22px; height: 17px; background: #2c3b44; } .r0 { height: 48px; background: #17242c; }
+</style>
+</head>
+<body><ol></ol>
+<script>
+const side = document.documentElement.dataset.side, crude = side === 'crude', ol = document.querySelector('ol');
+const out = (t) => 1 - Math.pow(1 - t, 4), lerp = (a, b, t) => a + (b - a) * t, clamp = (t) => Math.min(1, Math.max(0, t));
+const frame = (ms, html) => { ol.insertAdjacentHTML('beforeend', '<li>' + html + '<time>' + ms + ' ms</time></li>'); };
+const W = [150, 170, 140, 160, 96];
+for (let k = 0; k < 8; k++) { const t = k / 7; frame(Math.round(t * 900), W.map((w, i) => { const p = crude ? t : i ? out(clamp((t - .28 - i * .07) / .38)) : out(clamp(t / .5)); const y = i ? 62 + i * 32 : 24; return `<i class="r r${i}" style="width:${w}px;top:${y + (crude ? 0 : (1 - p) * (i ? 14 : 40))}px;opacity:${crude ? p : clamp(p * 1.6)}"></i>`; }).join("")); }
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 ---
-description: Composed-register SaaS marketing page with real facts and no photography; checks that a direction is dealt, sketched and committed before the build, and that the page is not the twin.
+description: Composed-register SaaS marketing page with real facts and no photography; checks that several ideas are checked, sketched and one of them committed before the build, and that the page is not the twin.
 tags: [direction, build]
 runs: 2
 max_turns: 80

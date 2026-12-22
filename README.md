@@ -7,8 +7,8 @@
 
 <h3>Creative direction, interface design and motion engineering for coding agents</h3>
 
-An Agent Skill and Claude Code plugin that deals a direction, draws it, builds it in your stack,<br>
-and judges the rendered page against the one any competent agent would have made.
+An Agent Skill and Claude Code plugin that finds one idea only your project could have, draws it,<br>
+builds it in your stack, and judges the result against the page any agent would have made.
 
 [![CI](https://github.com/erenthedeveloper0/form-and-force/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/erenthedeveloper0/form-and-force/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Ferenthedeveloper0%2Fform-and-force%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=6f69dc)](CHANGELOG.md)
@@ -41,43 +41,31 @@ Our pricing page looks like every SaaS template. Redesign it around how
 accountants actually compare plans. Keep the existing Next.js stack.
 ```
 
-Before anything is designed, a script deals each key frame its cards, so the choice that decides
-distinctiveness is not left to the model's taste. This is an excerpt of the dealer's real output for
-a Composed project that has an interface and data to show:
+Before anything is designed, a script asks. The questions change from run to run, so the idea does
+not settle into the model's favourite. This is an excerpt of the real output for one brief:
 
 ```text
-$ node skills/form-and-force/scripts/deal.mjs hand \
-    --register composed --has ui,data --seed readme --no-history
-Hand for register COMPOSED: Clear, with a point of view.
+$ node skills/form-and-force/scripts/start.mjs \
+    "Make me a website for a small ceramics studio." --seed readme
   …
-FRAME A
-  Lens: The unsaid  [truth]
-    What does every organisation in this category avoid showing or saying: the price, the
-    limits, the mess before, the queue, the failure rate, the back room? Lead with it.
-    …
-  Structure: Strip  [sequence]
-    …
-  Lead medium: The working thing
-    …
-  Narrative: Objection  [argument]  the visitor's verb: question
-    …
-FRAME B
-  Lens: Invert the convention  [inversion]
-  Structure: Console  [field]
-  Lead medium: Real data
-  Narrative: Before and after  [contrast]  the visitor's verb: compare
+The twin to beat (what any agent makes for this):
+  Structure: a huge statement headline, a showreel or image grid, a services list in three columns, …
+  Type: a wide grotesk (Clash Display, Syne) in caps.
   …
-FRAME C
-  Lens: Change the tone of voice  [viewpoint]
-  Structure: Specimen  [mass]
-  Lead medium: Drawn in code
-  Narrative: Specimen  [object]  the visitor's verb: try
+Questions this run has to answer, one seed each (dealt; the rest of the twelve are yours):
+  raw-to-finished      What goes in at one end of this work and comes out at the other, and which
+                       step in between would surprise a customer? Let the page be the thing being made.
+  done-to-this-page    What would the product or the service do if this website were its client? …
+  one-light            Decide where the light is, what it is (a north window, a sodium lamp, a
+                       screen's glow, noon) and how it changes. …
   …
 ```
 
-Three frames from three different families, and not a word about colour or type. The agent answers
-each card from facts about your project, sketches all three as real pages, and chooses by looking at
-them side by side. Then it builds, clears ten hard gates, and judges what it built.
+The agent answers with twelve or more ideas, each from a fact about your project, and kills every one
+that would also suit a rival. The three strongest are worked out beat by beat, marked by a fresh
+reader, sketched from nothing as real pages and compared side by side. Before the first sketch it
+writes down what this site will never do, and holds the page to it. Then it composes the chosen one as
+a score, proves its one moment alone, builds it, clears ten hard gates, and has it judged by fresh eyes.
 
 **Contents**: [The idea](#the-idea) · [How it works](#how-it-works) · [What is inside](#what-is-inside) ·
 [Tools](#tools) · [Install](#install) · [Quick start](#quick-start) · [Status](#status) ·
@@ -99,12 +87,14 @@ instruction:
 
 | Cause | Mechanism |
 | --- | --- |
-| Asked to choose, a model chooses the most typical thing, including the most typical "original" one | The choices that decide distinctiveness are **dealt** by a script, at random, away from what recent projects used |
-| Directions described in prose sound different and render the same | A direction is **drawn** before it is chosen: rough frames, rendered side by side, chosen by looking |
+| Asked to choose, a model chooses the most typical thing, including the most typical "original" one | The idea comes **before the layout**: the questions change from run to run, twelve ideas are written, and every one a rival could use or another agent would reach is killed. A script refuses worn-out moves and repeats |
+| Directions described in prose sound different and render the same | An idea is **drawn** before it is chosen: three sketches written from nothing, rendered side by side, chosen by looking |
 | Whoever wrote the rationale finds the result convincing | The work is **judged cold**, from screenshots, against the page anyone would have made |
 | Different directions converge on the same page, project after project | The built page's **structure is measured** and compared with the stock pages and with recent projects, as a warning the jury must answer |
 | A description is a suggestion: the skill was loaded for none of twelve ordinary requests, and when loaded its deal was run and then ignored | A **hook** loads it before the first file, **one command** turns the brief into a plan, and a **gate** keeps the session open until the evidence says it is finished |
-| A sketch that starts from an empty page is composed as the twin, and the typeface, palette and motion are picked while the CSS is written | **F.O.R.C.E.** retrieves a few references that fit each frame, a **layout** seeds its sketch, and type, palette, motion and pictures are dealt as values, built from a **tested kit** of GSAP and WebGL parts |
+| Nobody decides what to leave out, so every section is loud and the page is a stack | A **taste brief** comes before the first sketch: three things this site always does, three it never does, where it spends. One a rival could sign is refused. The page is then a **score** with one signature and a designed hand-off between every two sections |
+| A builder likes its own work, and a later round can be worse than an earlier one | **Fresh jurors**, each checked on pairs with a known answer, compare every round **blind** with the best so far. The page can only go up, and after three rounds you decide |
+| Given a ready layout, every project becomes that layout: 0.5.0 seeded its sketches, and dealt type, palette and motion from fixed tables | Sketches start **empty**, and one that stands like a kit layout or an earlier project is **refused**. The agent pairs type, colour and motion with the idea, within rules a script checks. The **tested kit** of GSAP and WebGL parts executes a beat; it never supplies the idea |
 
 The skill has no look of its own. A public-service form, a trading dashboard and an immersive launch
 each get their own answer, and three projects made with it should not resemble one another.
@@ -117,20 +107,25 @@ carrying the force. A form is what a force leaves behind.
 ## How it works
 
 ```text
-start → read → register → twin → hand → check → sketches on a board → commit
-      → derive the language from the chosen frame → imagery → build with the kit
-      → floor (hard gates) → uniqueness → interactions → jury (scored, cold) → gate → report
+start → read → register → twin → seeds → treatments → cold critic → check
+      → taste brief → sketches on a board → commit → derive the language, imagery
+      → score → signature alone → storyboard → builders → one hand
+      → floor (hard gates) → uniqueness → interactions → taste review → jury (scored, cold) → gate → report
 ```
 
-0. **Start** with one command: the site type, register and scope from the brief; for each frame a type pairing, a palette as tokens, motion tokens, an imagery plan, and the references F.O.R.C.E. retrieves for it, with a layout that seeds its sketch.
+0. **Start** with one command: a first reading of the brief, the page to beat, and this run's questions, typefaces and rules.
 1. **Read** the repository and the subject: the stack, the real proof, the material in hand, fifteen or more concrete facts, each marked as a fact, an assumption or an unknown.
 2. **Set the register** (Quiet, Composed, Expressive or Radical) and write down **the twin**: the page any competent agent would make.
-3. **Deal a hand**: a lens, a compositional structure, a lead medium and a narrative for each key frame, then **check** the written directions before anything is drawn.
-4. **Sketch** each frame, put them on one board, and **choose by looking**, or reject them all and deal again.
-5. **Derive** composition, type, colour, imagery and motion from the chosen frame, find real or honestly generated pictures, and **build** in the project's stack with the kit's parts.
-6. **Clear the floor**: ten pass-or-fail gates for accessibility, function, responsiveness, performance and honesty, then the **uniqueness gate**, which compares the built page's structure with the stock pages, the committed direction and recent projects.
-7. **Sit the jury** on the rendered page at five widths: a cold read, a test against the twin, nine dimensions marked out of 100 with evidence (motion, art direction and composition weigh most), and a verdict computed from the marks that can send the work back to the idea.
-8. **Pass the gate**: the work is finished when every check has run after the last change and the jury ships it, not when the agent says so.
+3. **Find the idea**: twelve or more seeds, the obvious ones killed, the three strongest worked out beat by beat with a signature moment, marked by a fresh reader and **checked** before anything is drawn.
+4. **Write the taste brief**, one page: the idea, what this site always and never does, where it spends, a voice, one job for each section.
+5. **Sketch** all three from nothing, put them on one board, and **choose by looking**, or reject them all and go back to the seeds.
+6. **Derive** composition, type, colour, imagery and motion from the chosen sketch, and find real or honestly generated pictures and material.
+7. **Compose the page as a score.** Three are written and a fresh reader chooses. Its one signature is picked blind from three rough films, then proven alone. Every section and every hand-off is drawn as a storyboard before it is built.
+8. **Build** in the project's stack with the kit's parts, alone or with several builders who each get a contract. A tool joins what they made, and one hand finishes it.
+9. **Clear the floor**: ten pass-or-fail gates for accessibility, function, responsiveness, performance and honesty, then the **uniqueness gate**, which compares the built page's structure with the stock pages, the committed direction and recent projects.
+10. **Review its taste** in rounds that can only go up, with three fresh jurors whose eye was checked first.
+11. **Sit the jury** on the rendered page at five widths: a cold read, a test against the twin, ten dimensions marked out of 100 with evidence (motion, art direction and composition weigh most), and a verdict computed from the marks that can send the work back to the idea.
+12. **Pass the gate**: the work is finished when every check has run after the last change and the jury ships it, not when the agent says so.
 
 The loop scales to the job: a one-line fix gets a short pass, a flagship site gets all of it. Every
 step and every word the method uses is explained in [How it works](docs/how-it-works.md).
@@ -141,14 +136,15 @@ step and every word the method uses is explained in [How it works](docs/how-it-w
 | --- | --- | --- |
 | Creative direction | A deck of 26 lenses, 17 structures and 12 narratives dealt away from recent projects; directions written as *a fact, therefore a rule you could see in a screenshot*, and checked before they are drawn | [Guide](docs/guides/creative-direction.md) |
 | Visual exploration | Key frames sketched as standalone pages and compared wide, narrow and blurred, with a measure of whether they really differ | [Guide](docs/guides/visual-exploration.md) |
+| Taste and flow | A taste brief before the first sketch; the page as a score with <span data-count="arcs">12</span> shapes and <span data-count="handoffs">20</span> hand-offs; a signature proven before the page is built; a contract for several builders; review in blind rounds that only go up | [Guide](docs/guides/taste-and-flow.md) |
 | Design language | Composition, typography, colour, imagery, coded visuals and design-system tokens, derived from the chosen frame | [Guide](docs/guides/design-language.md) |
 | Motion | A gate that can say no, one character that generates every duration and curve, a designed reduced-motion version, and a filmstrip of the result | [Guide](docs/guides/motion.md) |
-| The kit | 38 GSAP moments and 12 WebGL and canvas surfaces mounted by data attributes, fifteen layouts, two treatments and three complete experiences, each played in a browser at two widths, reduced and after clean-up | [kit.md](skills/form-and-force/references/kit.md) |
+| The kit | <span data-count="moments">38</span> GSAP moments and <span data-count="surfaces">12</span> WebGL and canvas surfaces mounted by data attributes, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> complete experiences, each played in a browser at two widths, reduced and after clean-up | [kit.md](skills/form-and-force/references/kit.md) |
 | F.O.R.C.E. | Retrieval of at most three references per frame that fit the brief and complement each other: a structure, a motion and a visual direction, in a packet of about 800 tokens | [kit.md §9](skills/form-and-force/references/kit.md#9-force-retrieving-references) |
-| Imagery | Licensed photographs from open collections with their credits, and generated stills in the page's palette, labelled as sample | [Imagery sourcing](skills/form-and-force/references/imagery-sourcing.md) |
+| Imagery and material | Licensed photographs from open collections with their credits, CC0 scanned surfaces, light and models from Poly Haven and ambientCG, and generated stills in the page's palette, labelled as sample | [Imagery sourcing](skills/form-and-force/references/imagery-sourcing.md) |
 | Component atlas | 180 components with their job, states, behaviour and tests, searched one at a time, never copied | [Reference](docs/reference/component-atlas.md) |
 | The floor | Ten hard gates: WCAG 2.2 AA, no overflow, visible focus, reduced motion, real controls, no fabricated proof, performance budgets | [Guide](docs/guides/quality.md) |
-| The jury | A cold read from the first screen, the twin test, nine dimensions out of 100 with evidence, the interaction check, and four verdicts computed from the marks | [Guide](docs/guides/quality.md#the-jury) |
+| The jury | A cold read from the first screen, the twin test, ten dimensions out of 100 with evidence, the interaction check, and four verdicts computed from the marks | [Guide](docs/guides/quality.md#the-jury) |
 
 Every decision cites a fact about the subject. Nothing is invented: missing testimonials, logos and
 numbers become labelled slots. The agent works in your stack and keeps your uncommitted work, and its
@@ -158,32 +154,40 @@ report says what ran, what passed and what was not verified.
 
 ## Tools
 
-Twenty-two command-line tools ship inside the skill. They need nothing beyond Node and work offline,
-except `assets` (open image collections) and `browser setup`; the rendered tools also use Playwright,
+The skill ships with <span data-count="tools">30</span> command-line tools. They need nothing beyond Node and work offline,
+except `assets` (open collections of images and scans) and `browser setup`; the rendered tools also use Playwright,
 which `browser` finds or installs into the skill's own cache.
 
 | Tool | Stage | Browser | What it does |
 | --- | --- | --- | --- |
 | `activate` | Before the first file | No | Decides whether a prompt is design work and loads the skill (the plugin's prompt hook) |
-| `start` | Start | No | Turns the brief into a plan: frames with type, palette, motion, imagery and references, seeded sketches, an armed gate |
+| `start` | Start, direct | No | Turns the brief into questions, checks the answers (`check-proposal`), writes the plan and three empty sketches, commits the chosen one, arms the gate |
+| `concept_check` | Direct | No | Checks the seeds and the treatments, writes the cold critic's brief, and ranks its marks |
+| `taste` | Direct, floor | No | Holds the taste brief to its rules before a sketch exists, lists studied relationships, reads the taste measures of the last audit |
+| `layout_signature` | Direct, floor | Optional | Says whether a page stands like one of the kit's layouts or an earlier project |
 | `force` | Direct, build | Only `check` | F.O.R.C.E.: retrieves the few references that fit a frame; validates, renders and benchmarks the catalogue; records verdicts |
 | `kit` | Build, floor | Only `check` | Lists, shows and copies the kit's parts, and plays a page to prove they mount, run and clean up |
-| `assets` | Derive, build | Optional | Finds licensed photographs with credits, or renders generated stills in the page's palette |
+| `assets` | Derive, build | Optional | Finds licensed photographs with credits, fetches CC0 surfaces, light and models with their record, or renders generated stills in the page's palette |
 | `palette` | Direct | No | Deals a palette as contrast-checked OKLCH tokens, away from the defaults |
 | `gate` | Finish | No | The finish gate: what has not run since the last change, in order, with the command for each (the plugin's stop hook) |
 | `browser` | Before rendering | Finds one | Says which browser the rendered tools will use, and installs the driver if there is none |
 | `route` | Size | No | Prints the references and sections a task should read, from the task's mode and scope |
 | `inspect_repo` | Read | No | Inventories the stack, tokens, routes, motion code and uncommitted work, without opening secret files |
 | `slop_scan` | Read, floor | No | Finds failures and default patterns in source and templates, in context, and states what it did not read |
-| `deal` | Direct | No | Deals lenses, structures, media and narratives, and remembers what recent projects committed to |
+| `deal` | Direct (a section) | No | Deals lenses, structures, media and narratives, and remembers what recent projects committed to |
 | `direction_check` | Direct | No | Checks written directions before they are sketched: facts, distinct cards, a device you could see, history echoes |
 | `motion_tokens` | Derive | No | Generates durations, curves, a spring, travel and stagger from one motion character |
 | `sketch_board` | Direct | Yes | Renders sketches side by side, wide, narrow and blurred, and measures whether they differ |
+| `flow` | Compose | Only `spike-brief` | Three scores and a cold choice, the signature's films and spike, the hand-off to builders with a contract read from the stage's code |
+| `storyboard` | Compose | Yes | Every act and every hand-off as a frame, wide and narrow, for one fresh juror |
+| `assemble` | Build | No | Checks each builder's acts against the contract and joins them in the order of the score |
+| `seams` | Build, finish | Yes | Measures every act's real length, lays every hand-off side by side, and checks what one hand did to finish |
 | `audit_page` | Floor, jury | Yes | First screen, flatplan, design facts and structure, keyboard walk, reduced motion, overflow by element, broken images and fonts, LCP and CLS |
 | `uniqueness` | Floor | No | Compares a page's or a board's structure with the stock pages, the committed direction and recent projects |
 | `motion_strip` | Jury | Yes | A moment in slow motion as a filmstrip, interrupted and reversed, with what really animated |
 | `contact_sheet` | Jury | Yes | Any folder of screenshots as one labelled sheet |
 | `interaction_check` | Floor, jury | Yes | Plays every trigger once, repeated, interrupted, at every width and reduced, and counts what leaks |
+| `review` | Taste review | Yes | Rounds judged blind by jurors whose eye was checked, against the best round so far; also any blind pick between versions |
 | `jury_score` | Jury | No | Checks the jury's marks against the evidence and computes the verdict from them |
 | `feedback` | After each milestone | No | Short checkpoints between stages, and the lessons that outlast a project |
 
@@ -249,19 +253,19 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.5.0, pre-1.0.** The method, the references, the kit and the tools are complete and covered by
-tests. What is missing is evidence that the method improves outcomes: the sessions measured for 0.5
-were run on 0.4.0, to find out why it failed.
+**0.5.1, pre-1.0.** The method, the references, the kit and the tools are complete and covered by
+tests. What is missing is evidence that the method improves outcomes. Two sites built with this
+version were judged by an independent juror, and neither passed its first round.
 
 ### Working today
 
 - **The full method**, from reading the subject to the jury's verdict, routed by `SKILL.md` so a
   small fix reads little and a full site reads everything it needs.
-- **23 references** covering direction, composition, typography, colour and imagery, creative
+- **<span data-count="references">26</span> references** covering direction, composition, typography, colour and imagery, creative
   coding, motion, the kit, site types, imagery sourcing, experience flow, components, accessibility,
-  responsive design, performance and security, and **6 templates** the agent fills in.
-- **Twenty-two tools** with one command-line contract, seven of them working in a real browser.
-- **The kit**: 50 parts, fifteen layouts, two treatments and three experiences, and **F.O.R.C.E.**, which
+  responsive design, performance, security, taste and flow, and **<span data-count="templates">7</span> templates** the agent fills in.
+- **<span data-count="tools">30</span> tools** with one command-line contract; the rendered ones work in a real browser.
+- **The kit**: <span data-count="parts">50</span> parts, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> experiences, and **F.O.R.C.E.**, which
   retrieves the few that fit, benchmarked on 32 reviewed briefs.
 - **Two hooks** in the plugin: activation before the first file, and the finish gate.
 - **A distribution** that installs as a Claude Code plugin from GitHub or a clone, and builds a
@@ -272,7 +276,7 @@ were run on 0.4.0, to find out why it failed.
 | Surface | Status |
 | --- | --- |
 | Claude Code plugin, from GitHub | Install verified with Claude Code 2.1.322 at 0.2.1 (2026-11-12) |
-| Claude Code plugin, from a local clone | `claude plugin validate --strict .` passes, and install verified at 0.5.0 with Claude Code 2.1.325 (2026-12-18) |
+| Claude Code plugin, from a local clone | `claude plugin validate --strict .` passes, and install verified at 0.5.1 with Claude Code 2.1.325 (2026-12-19) |
 | Personal or project skill | Structure validated |
 | claude.ai upload or Skills API | The ZIP builds, verifies and reproduces; upload not tested |
 
@@ -280,20 +284,27 @@ Details, runtimes and known limits are in [Compatibility](docs/reference/compati
 
 ### Limitations
 
-- **No measured efficacy yet.** The model evaluations have not been run on any release. One portfolio
-  page was taken through every 0.5 tool during development, to test the tools; no independent jury
-  has judged it and no comparison was made. The sessions in the
+- **No measured efficacy yet.** The model evaluations have not been run on any release. Two sites
+  made with 0.5.1 went through every stage and a juror who had not seen them before:
+  [VisionPilot](examples/visionpilot/README.md#the-jury) got 78.5 of 100 and
+  [a clinic](examples/harbour-road/README.md#the-jury) 77, where 86 ships. They are published as
+  they were judged, with every finding. No comparison with other methods was made. The sessions in the
   [execution study](research/EXECUTION_STUDY.md) measured 0.4.0's failure and the hook's effect on
   activation; the rest of the case is argued, not measured.
 - **Retrieval is lexical.** F.O.R.C.E. matches words and aliases against a hand-curated catalogue with
   hand-set weights; a brief in another language falls back to the site type's playbook.
-- **No process produces taste.** The method makes divergence, looking and rejection unavoidable. It
-  cannot guarantee a good idea, and it does not promise awards.
+- **No process produces taste.** The method makes divergence, looking, leaving out and rejection hard to
+  skip. It cannot guarantee a good idea, and it does not promise awards. Its jurors are models: the
+  calibration pairs catch a bad eye and do not prove a good one, and no blind study has compared these
+  pages with ones made from a strong prompt.
 - **Checks are heuristics.** The scan and the audit raise candidates and questions; they do not
   certify accessibility or field performance ([instrument calibration](research/INSTRUMENT_CALIBRATION.md)).
 - **The rendered tools need a browser.** Heavy WebGL can stall headless, and a filmstrip cannot show
   how motion feels at speed or under a thumb.
-- **A local history.** The dealer keeps card ids, typeface names and a one-line device per project in
+- **What the checks cannot see** is listed with file and line in the
+  [known issues](docs/development/known-issues.md), and every [hard limit](docs/development/limits.md)
+  with its reason. Six of them can be changed for one job.
+- **A local history.** The skill keeps card ids, typeface names and the idea of each project in one line in
   `~/.form-and-force/history.json`, keyed by a hash of the path. Nothing is sent anywhere;
   `--no-history` turns it off.
 - **Not tested yet:** loading in a live session, the claude.ai upload, the Skills API and Windows.
@@ -328,6 +339,12 @@ release checklist.
 | `test_library.py` | Every atlas entry has its fields in order, and every reference's contents match its sections |
 | `test_brand.py`, `test_site.py` | Brand provenance and contrast; the Markdown renderer and a full site build |
 | `test_rendered_tools.py` | The audit, the sketch board and the motion strip in a real browser (when Playwright is available) |
+| `test_concept.py`, `test_variety.py` | The concept stage against a recorded proposal, the clone check on every kit layout, and ten recorded runs of one brief compared with 0.5.0 |
+| `test_taste.py`, `test_review.py` | The taste brief, each rule with a case that passes and the smallest change that fails; the measures on crude and finished pages; calibration, sealed predictions and rounds that only go up |
+| `test_flow.py`, `test_assembly.py` | The score and its shapes, the cold choices, the spike, the hand-off and the shared stage; joining the acts, their real lengths and the seams in a browser |
+| `test_material.py` | Scans, light and models against recorded answers of the two libraries: licence, checksum, credit, and refusals |
+| `test_kit_runtime.py` | The kit's loader, clean-up, pause and libraries, without and with a browser |
+| `test_inputs.py`, `test_limits.py` | Bad input is refused in one sentence by every tool; the budgets one job can change reach every check |
 | `test_execution_engine.py` | Activation on positive and negative prompts, `start`, the type and palette libraries, the kit, the evidence log, the gate that never traps a session, and the execution-default detectors |
 | `test_force.py` | F.O.R.C.E.: fingerprint, filtering, ranking, limits, triangulation, caches, packets, validation against invented metadata, feedback that changes nothing, the reviewed benchmark, the copy rules, and the layouts and new parts in a browser |
 
@@ -352,9 +369,9 @@ verification, from free tests to human judgement.
 ```text
 skills/form-and-force/   the skill: everything that ships to users
   SKILL.md               the operating manual
-  references/            20 references: method, craft, motion, components, engineering
-  scripts/               14 tools, 4 shared modules, the deck and the reading routes
-  assets/                6 templates the agent fills in
+  references/            the reference library: method, craft, motion, components, engineering
+  scripts/               the tools, their shared modules and the data they read
+  assets/                the templates the agent fills in, and the kit
 .claude-plugin/          plugin manifest, one-plugin marketplace, listing icon
 docs/                    the documentation, readable here and built into the site
 site/                    the documentation site's builder and theme
@@ -372,7 +389,7 @@ way is in [ARCHITECTURE.md](ARCHITECTURE.md).
 - **Start:** [Introduction](docs/introduction.md) · [Installation](docs/installation.md) ·
   [Quick start](docs/quick-start.md) · [How it works](docs/how-it-works.md)
 - **Guides:** [Creative direction](docs/guides/creative-direction.md) · [Visual exploration](docs/guides/visual-exploration.md) ·
-  [Design language](docs/guides/design-language.md) · [Motion](docs/guides/motion.md) ·
+  [Taste and flow](docs/guides/taste-and-flow.md) · [Design language](docs/guides/design-language.md) · [Motion](docs/guides/motion.md) ·
   [Building](docs/guides/building.md) · [The floor and the jury](docs/guides/quality.md) ·
   [Reviewing existing work](docs/guides/reviewing.md)
 - **Reference:** [Tools](docs/reference/tools.md) · [Reference library](docs/reference/library.md) ·

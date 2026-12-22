@@ -57,7 +57,7 @@ export default function mount(el, o, { gsap, tokens, still }) {
         tl = gsap.timeline();
         tl.fromTo(panel, { clipPath: shape(false) }, { clipPath: shape(true), duration: tokens.scene, ease: tokens.enter });
         // opacity, not autoAlpha: a link under visibility:hidden cannot take the focus moved to it below.
-        if (items.length) tl.fromTo(items, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: tokens.move, ease: tokens.enter, stagger: tokens.stagger }, tokens.scene * 0.35);
+        if (items.length) tl.fromTo(items, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: tokens.move, ease: tokens.enter, stagger: tokens.delays }, tokens.scene * 0.35);
       }
       if (focus) { const first = panel.querySelector(FOCUSABLE); (first || panel).focus({ preventScroll: true }); }
     } else {
@@ -68,7 +68,7 @@ export default function mount(el, o, { gsap, tokens, still }) {
         tl && tl.kill();
         tl = gsap.timeline({ onComplete: done });
         if (items.length) tl.to(items, { opacity: 0, duration: tokens.quick, ease: tokens.exit });
-        tl.to(panel, { clipPath: shape(false), duration: tokens.move, ease: tokens.exit }, 0);
+        tl.to(panel, { clipPath: shape(false), duration: tokens.moveOut, ease: tokens.leave }, 0);
       } else done();
       if (focus) toggle.focus({ preventScroll: true });
     }

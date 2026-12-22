@@ -47,6 +47,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify } from './activate.mjs';
 import { historyFile, loadHistory, projectId, saveHistory } from './history.mjs';
+import { SHAPES, optionError, shapeError } from './input.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.join(HERE, '..');
@@ -125,15 +126,33 @@ export function similarity(a, b) {
 // ---- 1. the fingerprint ---------------------------------------------------------
 const SITE_ORDER = ['docs', 'dashboard', 'commerce', 'saas', 'editorial', 'studio', 'portfolio', 'place', 'service', 'product', 'campaign', 'brand', 'experimental'];
 const WEBGL_WORDS = /\b(?:webgl|three\.?js|shaders?|glsl|generative|creative\s+(?:coding|developer|technologist)|3d|particles?)\b/i;
-export function siteFor(brief) {
-  const hits = SITE_ORDER.filter((id) => new RegExp(SITES[id].words, 'i').test(brief));
+// What a brief rules out names nothing it wants: "no WebGL" is not an experimental site.
+const ruledIn = (brief) => CONFIG.constraints.filter((c) => c.forbid).reduce((t, c) => t.replace(new RegExp(c.rx, 'gi'), ' '), String(brief || ''));
+// Places where people are treated are a service, whatever they call the room: a surgery, a practice, a dental studio.
+const CARE = '(?:dent(?:al|ists?|istry)|orthodont(?:ic|ics|ists?)|periodont\\w*|endodont\\w*|physio(?:therap(?:y|ists?))?|osteopath(?:s|y|ic)?|chiropract(?:ors?|ic)|optician\\w*|optometr\\w*|podiatr\\w*|midwi(?:fe|ves|fery)|therapists?|psychotherap\\w*|psycholog(?:ist|ists|y)|dermatolog\\w*|p(?:a)?ediatric(?:s|ian|ians)?|veterinary|veterinarians?|medical|doctors?|gp|nhs|health(?:care)?)';
+const care = new RegExp([`\\b(?:${CARE})\\s+(?:practice|surgery|studio|clinic|cent(?:re|er)|rooms?|office)\\b`, '\\bclinics?\\b', '(?<!\\b(?:about|heart|brain|robotic)\\s)\\bsurger(?:y|ies)\\b', '\\b(?:dent(?:al|ists?)|orthodontists?|physio(?:therap(?:y|ists?))?|osteopaths?|chiropractors?|opticians?|podiatrists?|midwi(?:fe|ves)|therapists?|veterinary|veterinarians?)\\b', '\\b(?:our|my|the|a|local|village)\\s+vets?\\b', '\\btreatment\\s+rooms?\\b'].join('|'), 'i');
+const careStudio = new RegExp(`\\b${CARE}\\s+studio\\b`, 'i');
+// "Practice" names two trades. A design practice makes things; any other practice sees people. The words around it say which, and "design a site for our practice" says nothing.
+const PRACTICE = /\b(?<!\b(?:best|good|common|to|you|we|i|and|daily)\s)practice\b(?!\s+(?:app|tests?|exams?|questions?|platform|your|the|makes\s+perfect|mode))/i;
+const MAKERS = /\b(?:architect\w*|interiors?|furniture|landscape|exhibitions?|typograph\w*|curatorial|sculpt\w*|artists?|art|creative|spatial|(?:inter|multi)disciplinary|designers?|(?:graphic|product|industrial|fashion|lighting|garden|urban|sound|service|type|textile)\s+design|design\s+(?:practice|and|research))\b/i;
+export function siteFor(text) {
+  const brief = ruledIn(text);
+  const named = SITE_ORDER.filter((id) => new RegExp(SITES[id].words, 'i').test(brief));
+  const cares = care.test(brief), makes = MAKERS.test(brief);
+  if (cares || (PRACTICE.test(brief) && !makes)) named.push('service');
+  else if (PRACTICE.test(brief)) named.push('studio');
+  // Booking an appointment says "service" only when nothing else in the brief says what the site is.
+  if (!named.length && /\b(?:book|make)\s+an\s+appointment\b/i.test(brief)) named.push('service');
+  const treats = careStudio.test(brief) && !/\bagency\b/i.test(brief) && !makes;
+  const hits = SITE_ORDER.filter((id) => named.includes(id) && !(id === 'studio' && treats));
   const primary = hits.find((id) => id !== 'experimental') || hits[0] || null;
-  const negWebgl = CONFIG.constraints.find((c) => c.id === 'no-webgl');
-  const webgl = WEBGL_WORDS.test(brief) && !new RegExp(negWebgl.rx, 'i').test(brief);
+  const webgl = WEBGL_WORDS.test(brief);
   return { site: primary || 'brand', matched: hits, webgl, guessed: !primary };
 }
-export function registerFor(site, brief, webgl) {
+const MODEST = /\b(?:nothing\s+(?:too\s+|very\s+)?(?:fancy|flashy|crazy|loud|showy|wild)|no[-\s]frills|no[-\s]nonsense|not\s+(?:too\s+|very\s+|so\s+)?(?:bold|loud|wild|flashy|fancy|showy)|keep\s+it\s+(?:simple|plain|calm|quiet|basic))\b/gi;
+export function registerFor(site, text, webgl) {
   let i = REGISTERS.indexOf(SITES[site].register);
+  const brief = String(text || '').replace(MODEST, ' plain ');   // "nothing fancy" asks for less, and "not too bold" does not ask for bold
   if (/\b(?:minimal(?:ist)?|calm|quiet|understated|simple|restrained|clean|sober|plain)\b/i.test(brief)) i -= 1;
   if (/\b(?:bold|loud|wild|experimental|immersive|awwwards|award[-\s]?(?:level|winning)|striking|unforgettable|daring|cinematic|maximal|exceptional|stunning|distinctive|standout|memorable|ambitious|agency[-\s]grade)\b/i.test(brief)) i += 1;
   if (webgl) i = Math.max(i, 2);
@@ -777,6 +796,8 @@ function main() {
     console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     return cmd ? 0 : 2;
   }
+  const wrong = optionError(argv, { values: ['site', 'register', 'scope', 'frame', 'structure', 'narrative', 'medium', 'avoid', 'candidates', 'select', 'kind', 'category', 'file', 'verdict', 'note', 'with', 'gap', 'history'], flags: ['json', 'explain', 'source', 'no-cache', 'no-history'] });
+  if (wrong) die(wrong);
   if (cmd === 'fingerprint') {
     const brief = positional().join(' ');
     if (!brief) die('give the brief in quotes');
@@ -814,8 +835,11 @@ function main() {
     return r.selected.length ? 0 : 1;
   }
   if (cmd === 'packet') {
-    const plan = readJson(path.join(process.cwd(), '.ff', 'plan.json'), null);
-    if (!plan) die('no .ff/plan.json here', 1);
+    const planFile = path.join(process.cwd(), '.ff', 'plan.json');
+    if (!fs.existsSync(planFile)) die('no .ff/plan.json here', 1);
+    const plan = readJson(planFile, null);
+    const bent = !plan || typeof plan !== 'object' || !Array.isArray(plan.frames) ? 'it holds no plan' : shapeError(plan, SHAPES.plan);
+    if (bent) die(`cannot read .ff/plan.json (${bent}): node start.mjs check-proposal writes it again`);
     const label = (opt('frame') || plan.chosen?.label || '').toUpperCase();
     const f = plan.frames.find((x) => x.label === label);
     if (!f) die(label ? `no frame ${label}` : 'no frame chosen yet: name one with --frame', 1);

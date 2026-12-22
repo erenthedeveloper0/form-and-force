@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT
 // The local history that deal.mjs, direction_check.mjs and uniqueness.mjs share:
 // hands dealt, directions committed, and the structure each committed project
-// was built with. It is how consecutive projects stop resembling each other.
+// was built with, and the taste it decided on. It is how consecutive projects stop resembling each other.
 //
 // File: ~/.form-and-force/history.json, or --history <file>, or FF_HISTORY;
 // --no-history disables it. It stores card ids, typeface names, the one-line
 // device a person recorded and structural signatures (kinds of opening, section
-// kinds, lead medium), keyed by a hash of the project path. It never stores the
+// kinds, lead medium) and what the taste brief decided (hue, ground, pacing, arc,
+// signature verb), keyed by a hash of the project path. It never stores the
 // path, page text or screenshots, and nothing is sent anywhere.
 //
 // A history is a memory, not a rule: a repeated structure is reported so it can
@@ -50,6 +51,31 @@ export function saveHistory(file, h) {
     fs.writeFileSync(file, JSON.stringify(h, null, 1) + '\n');
     return null;
   } catch (e) { return `history not saved (${e.code || e.message})`; }
+}
+
+// A choice is what is remembered: the frame a project committed to, and the hand it was chosen from if one was
+// dealt. Starting a job, or dealing again, leaves no trace. Returns null, or why it was not saved.
+export function commitChoice(file, entry, hand = null) {
+  if (!file) return null;
+  const h = loadHistory(file);
+  if (hand) h.hands.push(hand);
+  h.committed = [...h.committed.filter((c) => !(c.project === entry.project && !c.rendered)), entry];   // choosing again replaces the first choice, unless that one was built
+  return saveHistory(file, h);
+}
+
+// What a run decided about its look and its flow (taste.mjs decisionsOf), kept beside its choice: words and names of kinds, so that
+// the next run can see that it is about to decide the same again.
+export function rememberTaste(file, project, taste) {
+  if (!file) return null;
+  const h = loadHistory(file), entry = [...h.committed].reverse().find((c) => c.project === project);
+  if (!entry) return null;
+  entry.taste = { ...(entry.taste || {}), ...taste };
+  return saveHistory(file, h);
+}
+
+// Where things stood on the pages of other projects (uniqueness.mjs --remember): layouts a new page may not wear.
+export function otherLayouts(history, project) {
+  return history.committed.filter((c) => c.project !== project && c.layout && c.layout.d).slice(-12).map((c) => ({ id: `project ${c.at}`, kind: 'project', at: c.at, raster: c.layout }));
 }
 
 // Structural signatures recorded for other projects: what to compare a new direction or build against.

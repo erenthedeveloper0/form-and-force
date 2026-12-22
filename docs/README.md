@@ -21,6 +21,7 @@ The method in the order an agent applies it. Each guide explains a stage for peo
 |---|---|
 | [Creative direction](guides/creative-direction.md) | Reading the subject, the register, the twin, dealing a hand, turning answers into devices |
 | [Visual exploration](guides/visual-exploration.md) | Sketching key frames, the sketch board, choosing by looking |
+| [Taste and flow](guides/taste-and-flow.md) | The taste brief, the page as a score, the signature and storyboard before code, several builders and one finishing hand, review in rounds |
 | [Design language](guides/design-language.md) | Deriving composition, typography, colour, imagery, coded visuals and a design system from the chosen frame |
 | [Motion](guides/motion.md) | Whether something should move, motion character and tokens, choreography, scroll, reduced motion, the motion strip |
 | [Building](guides/building.md) | Working in your stack, components and the atlas, accessibility, responsive design, performance, security |
@@ -32,7 +33,7 @@ The method in the order an agent applies it. Each guide explains a stage for peo
 | Page | What it lists |
 |---|---|
 | [Tools](reference/tools.md) | Every command-line tool: arguments, output, exit codes |
-| [Reference library](reference/library.md) | The skill's 23 references: what each is for and when it is loaded |
+| [Reference library](reference/library.md) | The skill's <span data-count="references">26</span> references: what each is for and when it is loaded |
 | [Component atlas](reference/component-atlas.md) | How the atlas of 180 components is organised and searched, with its index |
 | [The deck](reference/deck.md) | Registers, lenses, structures and lead media |
 | [Templates](reference/templates.md) | The direction brief, motion score, component spec, jury brief and report |
@@ -46,6 +47,8 @@ The method in the order an agent applies it. Each guide explains a stage for peo
 |---|---|
 | [Contributing](../CONTRIBUTING.md) | Setting up, the checks, pull requests |
 | [Architecture](../ARCHITECTURE.md) | How the repository is organised and why |
+| [Known issues](development/known-issues.md) | What the checks cannot see, and what is left to fix, with file and line |
+| [Limits](development/limits.md) | Every hard limit, why it is there, and the ones a job can change |
 | [Testing and evaluation](development/testing.md) | The four ways the project is checked, from free tests to human judgement |
 | [Extending](development/extending.md) | Adding references, atlas entries, deck cards, tools and eval cases |
 | [Brand and site](development/brand-and-site.md) | Rebuilding the brand assets and this documentation site |

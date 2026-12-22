@@ -30,7 +30,7 @@ export default function mount(el, o, { gsap, tokens }) {
     gsap.set(img, { x, y, xPercent: -50, yPercent: -50, zIndex: n, opacity: 1, scale: 0.6, rotate: gsap.utils.clamp(-8, 8, dx * 0.06) });
     gsap.timeline()
       .to(img, { scale: 1, x: x + dx * 0.3, y: y + dy * 0.3, duration: tokens.move, ease: tokens.enter })
-      .to(img, { opacity: 0, scale: 0.9, duration: tokens.move, ease: tokens.exit }, life);
+      .to(img, { opacity: 0, scale: 0.9, duration: tokens.moveOut, ease: tokens.exit }, life);
   };
   const onLeave = () => { last = null; };
   el.addEventListener('pointermove', onMove, { passive: true });

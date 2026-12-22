@@ -52,7 +52,7 @@ export default async function mount(el, o, { narrow }) {
   handle.setAttribute('aria-label', o.label || 'Magnifier. Move it with the arrow keys.');
   const place = () => { handle.style.left = `${at[0] * 100}%`; handle.style.top = `${(1 - at[1]) * 100}%`; };
   const surface = createSurface(el, {
-    frag: FRAG, animate: false, dpr: 2,
+    frag: FRAG, animate: false,
     textures: under ? { uTop: top, uUnder: under } : { uTop: top },
     uniforms: { uTwo: under ? 1 : 0, uZoom: o.zoom ?? (under ? 1 : 2.2), uR: size, uAt: at, uLift: 0 },
     onFrame({ dt, set }) {

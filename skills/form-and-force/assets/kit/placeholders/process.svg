@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<title>Placeholder: the work being made, 4:3</title>
+<!-- SPDX-License-Identifier: MIT. A drawn study of light and mass that holds a picture's place. Replace it with the picture. -->
+<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="1200"><stop offset="0" stop-color="#c9cbbb"/><stop offset="1" stop-color="#75806f"/></linearGradient><linearGradient id="s" gradientUnits="userSpaceOnUse" x1="470" y1="330" x2="1130" y2="860"><stop offset="0" stop-color="#fbf7e8"/><stop offset="1" stop-color="#d9d3b6"/></linearGradient><linearGradient id="x" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="660" y2="0"><stop offset="0" stop-color="#000000" stop-opacity="0.42"/><stop offset="0.5" stop-color="#000000" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 0H1600V1200H0Z" fill="url(#w)"/>
+<path d="M0 972H1600V1200H0Z" fill="#3b4a3f" fill-opacity=".55"/>
+<g transform="translate(0 72)">
+<g transform="rotate(-72 470 860)"><path d="M470 330H1190V860H470Z" fill="#0f1d1a"/><path d="M470 330H1190" stroke="#f6f0d6" stroke-opacity=".5" stroke-width="3"/><path d="M470 842H1190V860H470Z" fill="#04100c" fill-opacity=".5"/></g>
+<g transform="rotate(-63 470 860)"><path d="M470 330H1190V860H470Z" fill="#17302a"/><path d="M470 330H1190" stroke="#f6f0d6" stroke-opacity=".5" stroke-width="3"/><path d="M470 842H1190V860H470Z" fill="#04100c" fill-opacity=".5"/></g>
+<g transform="rotate(-54 470 860)"><path d="M470 330H1190V860H470Z" fill="#1f453b"/><path d="M470 330H1190" stroke="#f6f0d6" stroke-opacity=".5" stroke-width="3"/><path d="M470 842H1190V860H470Z" fill="#04100c" fill-opacity=".5"/></g>
+<g transform="rotate(-45 470 860)"><path d="M470 330H1190V860H470Z" fill="#2d5d4d"/><path d="M470 330H1190" stroke="#f6f0d6" stroke-opacity=".5" stroke-width="3"/><path d="M470 842H1190V860H470Z" fill="#04100c" fill-opacity=".5"/></g>
+<g transform="rotate(-36 470 860)"><path d="M470 330H1190V860H470Z" fill="#4a7a62"/><path d="M470 330H1190" stroke="#f6f0d6" stroke-opacity=".5" stroke-width="3"/><path d="M470 842H1190V860H470Z" fill="#04100c" fill-opacity=".5"/></g>
+<g transform="rotate(-27 470 860)"><path d="M470 330H1190V860H470Z" fill="#719a7c"/><path d="M470 330H1190" stroke="#f6f0d6" stroke-opacity=".5" stroke-width="3"/><path d="M470 842H1190V860H470Z" fill="#04100c" fill-opacity=".5"/></g>
+<g transform="rotate(-18 470 860)"><path d="M470 330H1190V860H470Z" fill="#a1bb97"/><path d="M470 330H1190" stroke="#f6f0d6" stroke-opacity=".5" stroke-width="3"/><path d="M470 842H1190V860H470Z" fill="#04100c" fill-opacity=".5"/></g>
+<g transform="rotate(-9 470 860)"><path d="M470 330H1190V860H470Z" fill="#cfd8b4"/><path d="M470 330H1190" stroke="#f6f0d6" stroke-opacity=".5" stroke-width="3"/><path d="M470 842H1190V860H470Z" fill="#04100c" fill-opacity=".5"/></g>
+<path d="M470 330H1130V860H470Z" fill="#07120e" fill-opacity=".4" transform="translate(20 26)"/>
+<path d="M470 330H1130V860H470Z" fill="url(#s)"/>
+<path d="M470 380H1130M520 330V860" fill="none" stroke="#55664f" stroke-opacity=".45" stroke-width="2"/>
+<circle cx="470" cy="860" r="26" fill="#b8472a"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#1b2a22"><text x="566" y="540" font-size="27" letter-spacing="3.1">PLACEHOLDER</text><text x="566" y="591" font-size="44">Your picture here:</text><text x="566" y="643" font-size="44">the work</text><text x="566" y="694.9" font-size="44">being made, 4:3</text></g>
+</g>
+</svg>

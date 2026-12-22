@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+<title>Placeholder: the maker’s hands, 4:5</title>
+<!-- SPDX-License-Identifier: MIT. A drawn study of light and mass that holds a picture's place. Replace it with the picture. -->
+<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="1500"><stop offset="0" stop-color="#2b3a38"/><stop offset="1" stop-color="#0c1312"/></linearGradient><linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="760" y2="700"><stop offset="0" stop-color="#f0b48a"/><stop offset="0.45" stop-color="#b7623f"/><stop offset="1" stop-color="#3d1a14"/></linearGradient><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="320" y1="560" x2="1200" y2="1300"><stop offset="0" stop-color="#f3ede0"/><stop offset="0.5" stop-color="#cfc8b7"/><stop offset="1" stop-color="#6e726a"/></linearGradient><linearGradient id="c" gradientUnits="userSpaceOnUse" x1="0" y1="1100" x2="700" y2="1500"><stop offset="0" stop-color="#3f5a55"/><stop offset="1" stop-color="#14201f"/></linearGradient></defs>
+<path d="M0 0H1200V1500H0Z" fill="url(#w)"/>
+<path d="M0 0H540C760 120 800 360 660 520S330 660 210 820S90 1020 0 1060Z" fill="#050808" fill-opacity=".45" transform="translate(26 44)"/>
+<path d="M0 0H540C760 120 800 360 660 520S330 660 210 820S90 1020 0 1060Z" fill="url(#a)"/>
+<path d="M478 0C690 126 724 346 594 486S296 614 184 762S78 942 0 968M416 0C620 132 648 332 528 452S262 568 158 704S66 864 0 876M354 0C550 138 572 318 462 418S228 522 132 646S54 786 0 784M292 0C480 144 496 304 396 384S194 476 106 588S42 708 0 692M230 0C410 150 420 290 330 350S160 430 80 530S30 630 0 600M168 0C340 156 344 276 264 316S126 384 54 472S18 552 0 508M106 0C270 162 268 262 198 282S92 338 28 414S6 474 0 416" fill="none" stroke="#ffdcbf" stroke-opacity=".34" stroke-width="3"/>
+<path d="M0 1500V1180C210 1120 330 1230 520 1330S860 1430 1200 1400V1500Z" fill="url(#c)"/>
+<path d="M1200 330C930 380 720 500 590 640S340 900 380 1080S640 1330 1200 1290Z" fill="#050808" fill-opacity=".5" transform="translate(-30 40)"/>
+<path d="M1200 330C930 380 720 500 590 640S340 900 380 1080S640 1330 1200 1290Z" fill="url(#b)"/>
+<path d="M1200 382C992 418 824 494 740 574M1200 434C1004 468 848 538 780 608M1200 486C1016 518 872 582 820 642" fill="none" stroke="#5c6058" stroke-opacity=".45" stroke-width="3"/>
+<path d="M1200 1290C640 1330 420 1260 380 1080C520 1200 820 1220 1200 1130Z" fill="#3a3f3a" fill-opacity=".4"/>
+<g font-family="system-ui, sans-serif" font-weight="600" fill="#20231f"><text x="560" y="752" font-size="28" letter-spacing="3.2">PLACEHOLDER</text><text x="560" y="804.2" font-size="45">Your picture here:</text><text x="560" y="857.3" font-size="45">the maker’s</text><text x="560" y="910.4" font-size="45">hands, 4:5</text></g>
+</svg>

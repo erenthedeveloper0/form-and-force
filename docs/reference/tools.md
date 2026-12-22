@@ -1,6 +1,6 @@
 # Tools
 
-The skill ships twenty-two command-line tools, four shared modules and six data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
+The skill ships <span data-count="tools">30</span> command-line tools, <span data-count="shared-modules">12</span> shared modules and <span data-count="data-tables">12</span> data tables in [`skills/form-and-force/scripts/`](../../skills/form-and-force/scripts/). They are Node ES modules with no dependencies beyond Node's built-ins, plus Playwright for the rendered tools, which is resolved at run time and installed only by `browser.mjs setup`, into the skill's own cache, when you run it.
 
 Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scripts/<tool>.mjs"`. From a clone of this repository, use `node skills/form-and-force/scripts/<tool>.mjs`. The examples below use `scripts/` for short.
 
@@ -10,8 +10,9 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 |---|---|
 | **Runtime** | Node 18 or newer |
 | **Help** | Every tool prints its usage with `--help` or `-h` and exits 0, without opening a browser or writing anything |
+| **Options** | An option a tool does not know, or one without its value, is refused by name (exit 2). It is never ignored |
 | **Exit codes** | 0 success; 1 a failure the tool exists to report (a C finding under `--strict`, a trigger that could not be reached, a direction or a page that fails its check, an interaction that did not fire, a verdict other than ship, a feedback checkpoint refused); 2 a usage error, a missing input, a missing browser, incomplete coverage under `--strict`, or an invalid jury record; 3 blocked (`uniqueness` and `jury_score`, when there is no rendered evidence to judge) |
-| **Network** | None of their own. The rendered tools load only the URLs and files you pass |
+| **Network** | None of their own, except `assets`, which names the libraries it asks, and `browser setup`. The rendered tools load only the URLs and files you pass |
 | **Secrets** | No tool opens `.env` or credential files. `inspect_repo` lists that they exist; `slop_scan` reports a secret by file and line, never its value |
 | **Output** | Text for people by default; `--json` for machines where noted. Rendered output goes to the system's temporary directory unless `--out` is given |
 | **Playwright** | Resolved from the current project first, then from `FF_PLAYWRIGHT_DIR`. `FF_CHROMIUM_PATH` can point at an existing browser. See [configuration](configuration.md) |
@@ -25,6 +26,7 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 | [`slop_scan`](#slop_scan) | No | Read, floor |
 | [`deal`](#deal) | No | Direct |
 | [`palette`](#palette) | No | Direct (start deals one per frame) |
+| [`taste`](#taste) | No (reads the audit's report) | Direct, before the first sketch; floor |
 | [`direction_check`](#direction_check) | No | Direct |
 | [`force`](#force) | Only `check` | Direct, build, after the build |
 | [`kit`](#kit) | Only `check` | Build, floor |
@@ -35,6 +37,11 @@ Inside an agent session the skill calls them as `node "${CLAUDE_SKILL_DIR}/scrip
 | [`uniqueness`](#uniqueness) | No (reads the audit's or the board's output) | Floor, jury |
 | [`motion_strip`](#motion_strip) | Yes | Jury |
 | [`interaction_check`](#interaction_check) | Yes | Floor, jury |
+| [`flow`](#flow) | Only `spike-brief` | After a frame is chosen, before any section |
+| [`storyboard`](#storyboard) | Yes | The same, before the builders start |
+| [`assemble`](#assemble) | No | Build |
+| [`seams`](#seams) | Yes (not for `finish`) | Build, and after each change to the page |
+| [`review`](#review) | Yes | Jury, in rounds; any blind choice |
 | [`jury_score`](#jury_score) | No | Jury |
 | [`feedback`](#feedback) | No | After each milestone |
 | [`gate`](#gate) | No (reads the evidence) | Finish (a hook) |
@@ -59,6 +66,7 @@ One command from a brief to frames concrete enough to build. It works out the si
 ```bash
 node scripts/start.mjs "<the brief, in the user's words>" [--site <type>] [--register quiet|composed|expressive|radical]
      [--scope S|M|L|XL] [--has photo,ui,data,object,video|none] [--frames 3] [--seed <text>]
+     [--limits "surfaces=1,images-kb=6000"]
      [--json] [--force] [--no-gate] [--history <file> | --no-history]
 node scripts/start.mjs choose <A|B|C|n> [--css <path>]   # commit a frame: plan.chosen, a tokens file, the history
 node scripts/start.mjs show [--json]
@@ -79,7 +87,7 @@ node scripts/palette.mjs check <ground hex> <ink hex>   # exit 0 at 4.5:1 or mor
 
 ## force
 
-F.O.R.C.E. retrieves, for a brief or a dealt frame, at most three references from the catalogue (`catalog.json`: the kit's parts, fifteen layouts, two treatments and three complete experiences) that fit it and complement each other, and prints a packet of what to take from each. How it ranks is in [kit.md §9](../../skills/form-and-force/references/kit.md#9-force-retrieving-references).
+F.O.R.C.E. retrieves, for a brief or a dealt frame, at most three references from the catalogue (`catalog.json`: the kit's parts, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments and <span data-count="experiences">3</span> complete experiences) that fit it and complement each other, and prints a packet of what to take from each. How it ranks is in [kit.md §9](../../skills/form-and-force/references/kit.md#9-force-retrieving-references).
 
 ```bash
 node scripts/force.mjs fingerprint "<brief>" [--json]
@@ -130,13 +138,18 @@ node scripts/assets.mjs get <id> [<id> …] --to <image folder> [--widths 800,16
 node scripts/assets.mjs art [--surface noise-field|contour|dither] [--count 4] [--size 1600x1000]
      [--tokens .ff/tokens.css | --colours "#hex,#hex,#hex,#hex"] --to <image folder> [--seed n]
 node scripts/assets.mjs credits [--to <image folder>]
+node scripts/assets.mjs material search "<what it is made of>" [--kind surface|light|model] [--count 8]
+     [--source polyhaven|ambientcg|all] [--json]
+node scripts/assets.mjs material get <id> [<id> …] --to <folder> [--size 1k|2k]
 ```
 
 `search` asks Openverse and Wikimedia Commons for photographs under licences that allow commercial use and changes (CC0, public domain, CC BY, CC BY-SA) and writes a numbered contact sheet to look at before choosing. `get` downloads the chosen ones at page sizes, never upscaled, and writes `credits.json` with the credit line each must carry. `art` renders generated stills from the kit's surfaces in the page's palette, labelled as generated and sample: honest covers for sample entries, never a stand-in for someone's real work. Only the search words leave the machine, with a generic User-Agent ([imagery sourcing](../../skills/form-and-force/references/imagery-sourcing.md)).
 
+`material` finds what a surface has to be made of when it is looked at closely ([flow.md](../../skills/form-and-force/references/flow.md) §5): scanned surfaces, measured light and models from Poly Haven and ambientCG, all CC0. `get` accepts files only from those libraries' own hosts, checks each against the sum or the size the library publishes, writes nothing when one of a set fails, and keeps the origin in `credits.json`. Loose maps are made light enough for the audit's picture limit when a browser is there.
+
 ## gate
 
-The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, `slop_scan`), and reads `.ff/evidence.json` for the rendered ones, each of which must have run after the last change to the page's sources: the sketch board, the kit check, the audit and, for L and XL, uniqueness, the interaction check, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each.
+The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, the taste brief, the score, `slop_scan`), and reads `.ff/evidence.json` for the others. The cold choice of the score, the blind choice of the signature, its spike and the storyboard have to be about the score as it is now. The rendered ones must have run after the last change to the page's sources: the sketch board, the kit check, the audit, what it measured of taste and, for L and XL, uniqueness, the interaction check, the seams, the finishing pass, the taste review of the page as it is now, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each. Frames that were dealt (`--deal`) come without a taste brief and a score; the gate lists taste and flow as skipped, and the report has to say so.
 
 ```bash
 node scripts/gate.mjs [--json]                       # 0 PASS, 1 not yet, 2 no build started
@@ -145,18 +158,18 @@ node scripts/gate.mjs arm [--scope M|L|XL] | disarm | status
 node scripts/gate.mjs --hook                         # the plugin's Stop hook
 ```
 
-As a Stop hook it keeps the session working until the gate passes, and never traps it: it acts only where `.ff/gate.json` is armed and only in the session that first stopped there; a stop that changes nothing is let through, as is every stop after eight blocks, and the user is told the gate did not pass; a stop that ends on a question to the user is let through; an idle gate disarms itself. `FF_GATE=off` disables it.
+As a Stop hook it keeps the session working until the gate passes, and never traps it: it acts only where `.ff/gate.json` is armed and only in the session that first stopped there; a stop that changes nothing is let through, as is every stop after eight blocks, and the user is told the gate did not pass; a stop that ends on a question to the user is let through; an idle gate disarms itself. `FF_GATE=off` disables it. A review that stopped after three rounds without a pass lets the build end, and the gate says WITHOUT A PASS so that the report does too. A spike or a storyboard that failed and was accepted in the user's words is shown as DID NOT PASS.
 
 ## browser
 
-Finds a browser for the rendered tools, in order: the project's Playwright, `FF_PLAYWRIGHT_DIR`, then the skill's own cache (`~/.cache/form-and-force/playwright`, or under `$XDG_CACHE_HOME`). The browser is Playwright's Chromium when downloaded, else the Chrome, Edge, Chromium or Brave already installed, else `FF_CHROMIUM_PATH`.
+Finds a browser for the rendered tools, in order: the project's Playwright, `FF_PLAYWRIGHT_DIR`, then the skill's own cache (`~/.cache/form-and-force/playwright`, or under `$XDG_CACHE_HOME`). The browser is the one `FF_CHROMIUM_PATH` names, else Playwright's Chromium when downloaded, else a Chrome, Edge, Chromium or Brave already installed: in its usual place (for you or for everyone, beta and flatpak included) or on `PATH`.
 
 ```bash
 node scripts/browser.mjs doctor   # what is found, and what to run if nothing is
-node scripts/browser.mjs setup    # playwright-core into the cache (never globally, never into the project); Chromium only when no browser exists
+node scripts/browser.mjs setup    # playwright-core into the cache (never globally, never into the project); Chromium only when no browser here starts
 ```
 
-`setup` needs npm and the network once and changes nothing else. Exit 0, or 2 on an unknown command.
+`setup` installs one exact version of the driver, the one the tools are tested with. It needs npm and the network once and changes nothing else, and it says it is done only after a browser has started. Exit 0, or 2 with the reason when no browser starts, or on an unknown command.
 
 ## route
 
@@ -232,6 +245,31 @@ Narratives are drawn last from the same random stream, so a seed from before nar
 Every command accepts `--history <file>` and `--no-history`. The history is `~/.form-and-force/history.json` unless `FF_HISTORY` or `--history` says otherwise ([configuration](configuration.md#the-dealers-history)). In `deck.json`, the history and `--json` output a structure is stored under the key `archetype`; `--part archetype` and `deck archetypes` are accepted as older spellings.
 
 The register is read without regard to case (`--register Quiet` is `quiet`). A history or direction file that is not a JSON object is refused rather than read as empty. Exit 0, or 2 on a usage error (a missing or unknown register, a weak reason, a second swap on one frame, an unreadable file).
+
+## taste
+
+The taste brief, `.ff/taste.json`: what the site is for, written down before anything is drawn, so that every later choice has something to be judged against ([taste.md](../../skills/form-and-force/references/taste.md) §1). The model decides and this tool only refuses. It never suggests a look.
+
+```bash
+node scripts/taste.mjs init [--treatment T2]           # an empty brief, with a row for each section of the treatment
+node scripts/taste.mjs check [--json]                  # hold it to its rules; start.mjs check-proposal does this too
+node scripts/taste.mjs moves [--fact F3] [--json]      # the studied relationships, or those one fact can earn
+node scripts/taste.mjs measure [report.json] [--json]  # what the last audit measured of taste
+node scripts/taste.mjs recent [--json]                 # what recent projects decided
+node scripts/taste.mjs show                            # the brief on one page
+```
+
+| It refuses | Why |
+|---|---|
+| A line that shares nothing with the fact it names, once the brand's own name is crossed out | A rival could sign it |
+| Praise in place of a decision ("clean", "premium") | It cannot be checked or broken |
+| A decision that turned nothing down | It was the first answer |
+| A cliché without the one that comes after it | A model that is told to avoid one goes to the next |
+| A section with two jobs or two leading things, more loud sections than the register allows, a page that never rests | Dominance and pacing are decided here, not found later |
+| A move whose kind of fact the site does not have | It would be decoration |
+| More than half of its decisions the same as one of the last six projects | A house style in the making. A reason with a fact answers it |
+
+`measure` reads the facts `audit_page` recorded (`viewports[].taste`) against <span data-count="measures">25</span> measures in `measures.json`. Each value there says what it rests on: a source, or a default of this skill. What fires is a question. Fix it, or answer it under `justified` with a reason and a fact. Exit 0 when it holds, 1 when it does not, 2 when there is nothing to read.
 
 ## direction_check
 
@@ -314,9 +352,9 @@ node scripts/audit_page.mjs <url|file> [more urls or /routes] [options]
 | `--chromium <path>` | Browser executable (or `FF_CHROMIUM_PATH`) |
 | `--json` | Print the full report as JSON |
 
-A path starting with `/` after an `http(s)` URL is a route on the same origin. Writes `first.jpg` (the first screen at each width, with a blurred copy), `flatplan.jpg` (every screen in order), `sheet.jpg` (the scroll and responsive contact sheet) and `report.json`: console errors, overflow (the outermost offending elements, each with how far it runs past the edge, leaving out anything inside a container that clips or scrolls sideways), broken images, font faces that failed to load and the roles left on a fallback face, focus visibility, target size, landmarks, headings, the reduced-motion response, LCP and CLS from one lab run, libraries detected, design facts with the page's structural signature, and the questions they raise. It waits for fonts before measuring.
+A path starting with `/` after an `http(s)` URL is a route on the same origin. Writes `first.jpg` (the first screen at each width, with a blurred copy), `flatplan.jpg` (every screen in order), `sheet.jpg` (the scroll and responsive contact sheet) and `report.json`: console errors, overflow (the outermost offending elements, each with how far it runs past the edge, leaving out anything inside a container that clips or scrolls sideways), broken images, font faces that failed to load and the roles left on a fallback face, focus visibility, target size, landmarks, headings, the reduced-motion response, LCP and CLS from one lab run, libraries detected, design facts with the page's structural signature, the questions they raise, and taste facts for each section (what leads, words, type, accent, shadows, curves) that [`taste measure`](#taste) reads. It waits for fonts before measuring. Each screen is photographed when it has come to rest, and waited for up to 3.5 seconds, so that a scene that starts by itself is judged by its end.
 
-Three checks look for defects a still image can hide. Content that never becomes visible: each screen is scrolled into view, given time to settle, and anything still transparent, clipped or pushed off its place is listed (`unrevealed`), with full motion and again under reduced motion, where a reveal that was switched off but left hidden is the usual cause. Images out of proportion (`object-fit: fill` on a picture of a different shape) and images shown more than about 1.3 times larger than their files on the device's pixel ratio (`imagePresentation`). And a page whose document does not scroll because an element scrolls inside it (`nestedScroller`): the flatplan and the scroll shots then saw one screen, and the summary says so instead of treating the page as one screen long. Exit 0, or 2 on a usage error (including an unknown option or viewport preset) or a missing browser.
+Three checks look for defects a still image can hide. Content that never becomes visible: each screen is scrolled into view, given time to settle, and anything still transparent, clipped or pushed off its place is listed (`unrevealed`), with full motion and again under reduced motion, where a reveal that was switched off but left hidden is the usual cause. Images out of proportion (`object-fit: fill` on a picture of a different shape) and images shown more than about 1.3 times larger than their files on the device's pixel ratio (`imagePresentation`). And a page whose document does not scroll because an element scrolls inside it (`nestedScroller`): the flatplan and the scroll shots then saw one screen, and the summary says so instead of treating the page as one screen long. A check that breaks on the page is listed as not measured (`notMeasured`), so that it is not read as clean. Exit 0 when the pages were opened and measured, whatever was found; 1 when a page could not be opened or answered with an error; 2 on a usage error (including an unknown option or viewport preset), a file that does not exist, or a missing browser.
 
 ## uniqueness
 
@@ -355,7 +393,8 @@ node scripts/motion_strip.mjs <url|file> --trigger <what> [options]
 
 | Option | |
 |---|---|
-| `--before <trigger>` | One action first, at normal speed (open a menu, then capture its hover) |
+| `--before <trigger>` | One action first, at normal speed (open a menu, then capture its hover). `scroll:<px>` goes to a place on the page |
+| `--until <selector>` | Then wait, up to 30 seconds, until this is on the page. For a moment that the page brings by itself |
 | `--span <ms>` | Animation time covered. Default 900; 1800 for `load` |
 | `--frames <n>` | Frames across the span. Default 10 |
 | `--rate <n>` | Slow-motion factor. Default 0.1 (ten times slower) |
@@ -368,7 +407,7 @@ node scripts/motion_strip.mjs <url|file> --trigger <what> [options]
 | `--out <dir>` | Default: `<tmp>/ff-motion/<slug>-<time>` |
 | `--json` | Print the inventory as JSON |
 
-Writes `strip.jpg` and `motion.json`, including layout shift during the moment and each animation's declared delay. `--clip` is honoured for `load` and `scroll` as well as for element triggers. A malformed trigger (`scroll:` without a range, `hover:` without a selector), an unknown `--exit`, and numbers out of range for `--span`, `--frames`, `--rate` or `--interrupt` are refused as usage errors before a browser opens. CSS animations, transitions and the Web Animations API are slowed through the DevTools playback rate, and JavaScript clocks are scaled by the same factor; video and network time are not. Exit 0; 1 when the trigger's element cannot be reached within 8 seconds; 2 on a usage error or a missing browser.
+Writes `strip.jpg` and `motion.json`, including layout shift during the moment and each animation's declared delay. `--clip` is honoured for `load` and `scroll` as well as for element triggers. A malformed trigger (`scroll:` without a range, `hover:` without a selector), an unknown `--exit`, and numbers out of range for `--span`, `--frames`, `--rate` or `--interrupt` are refused as usage errors before a browser opens. CSS animations, transitions and the Web Animations API are slowed through the DevTools playback rate, and JavaScript clocks are scaled by the same factor; video and network time are not. Exit 0; 1 when the trigger's element cannot be reached within 8 seconds, or the address answers with an error; 2 on a usage error or a missing browser. Inside a build the strip is recorded as evidence, which `review` asks for.
 
 ## interaction_check
 
@@ -396,9 +435,91 @@ node scripts/interaction_check.mjs template      # a blank inventory, with every
 | Reveal | Content never becomes visible on screen |
 | Disclosures | The page's own disclosure buttons, tabs and dialog triggers do not open, or do not close again, slowly or quickly |
 
-Actions: `click:<sel>` (a tap at a touch width), `hover:<sel>`, `unhover`, `focus:<sel>`, `blur`, `key:<Key>`, `type:<sel>=<text>`, `scroll:<px|sel|bottom>`, `drag:<sel>:<dx>,<dy>`, `goto:<path|url>`, `back`, `forward`, `reload`, `resize:<WxH>`, and `wait:<ms>` as a last resort (at most 3000). Checks: `visible:`, `hidden:`, `attr:<sel>[name=value]` (or `[name]`, `[!name]`), `focus:`, `focus-in:`, `text:<sel>~=<words>`, `count:<sel>=<n>`, `url~=<part>`, `in-view:`, `revealed` and `settled`.
+Actions: `click:<sel>` (a tap at a touch width), `hover:<sel>`, `unhover`, `focus:<sel>`, `blur`, `key:<Key>`, `type:<sel>=<text>`, `scroll:<px|sel|bottom>`, `drag:<sel>:<dx>,<dy>`, `goto:<path|url>`, `back`, `forward`, `reload`, `resize:<WxH>`, and `wait:<ms>` as a last resort (at most 10000). Checks: `visible:`, `hidden:`, `attr:<sel>[name=value]` (or `[name]`, `[!name]`), `focus:`, `focus-in:`, `text:<sel>~=<words>`, `count:<sel>=<n>`, `url~=<part>`, `in-view:`, `revealed` and `settled`.
 
-After each action it waits until nothing finite is animating (CSS, Web Animations, GSAP), up to `--settle`, instead of sleeping a fixed time. Motion driven by a hand-written `requestAnimationFrame` loop is invisible to that wait: give those steps a `wait:`. The inventory's grammar is in [motion-craft.md §15](../../skills/form-and-force/references/motion-craft.md#15-proving-that-every-trigger-fires). An interaction with a `viewports` list is run only at those widths; one whose widths were all left out of the run is reported NOT RUN, never passed. A hover at a touch width without a `touch` path is NOT RUN too, with a note. Writes `interactions.json` (its path is what the jury record cites). Exit 0 every check passed, 1 an interaction or a probe failed, 2 a usage error, an unreadable inventory or a missing browser.
+After each action it waits until nothing finite is animating (CSS, Web Animations, GSAP), up to `--settle`, instead of sleeping a fixed time. Motion driven by a hand-written `requestAnimationFrame` loop is invisible to that wait: give those steps a `wait:`. The inventory's grammar is in [motion-craft.md §15](../../skills/form-and-force/references/motion-craft.md#15-proving-that-every-trigger-fires). Without `--plan`, the inventory in `.ff/interactions.json` is played when there is one. An interaction with a `viewports` list is run only at those widths; one whose widths were all left out of the run is reported NOT RUN, never passed. A hover at a touch width without a `touch` path is NOT RUN too, with a note. Writes `interactions.json` (its path is what the jury record cites). Exit 0 every check passed, 1 an interaction or a probe failed, 2 a usage error, an unreadable inventory or a missing browser.
+
+## flow
+
+The page composed as one piece before any of it is built ([flow.md](../../skills/form-and-force/references/flow.md)). It starts from the chosen frame and the taste brief, and the brief sets what it may spend.
+
+```bash
+node scripts/flow.mjs init                      # three empty scores, each with a shape dealt away from recent runs
+node scripts/flow.mjs check [file] [--json]     # hold the scores, or the chosen one, to the rules
+node scripts/flow.mjs score-brief | choose      # three scores without names for one fresh critic; its choice
+node scripts/flow.mjs signature [--take]        # a page for each rough film; the winner of the blind pick
+node scripts/flow.mjs spike-brief | spike       # the signature alone, on film, for one fresh juror; its marks
+node scripts/flow.mjs spike --accept|--more "<the user's words>"
+node scripts/flow.mjs handoff                   # a folder for each builder, and the lead's order of work
+node scripts/flow.mjs arcs [--deal] | vocab [--verb reveal]
+```
+
+| It refuses | Why |
+|---|---|
+| A shape in name only: a countdown that rises, a peak in the wrong place, a refrain heard once | Sections that could change places have no shape |
+| A technique without its fact, or a reason that shares nothing with that fact | It would be decoration |
+| An act longer than its role allows, or more than three screens in which the scroll is held, without a reason | One act of the first scored build ran 6.8 screens with empty stretches |
+| A page of fades, the same hand-off twice in a row, a seam that nothing crosses | The seams are where several hands show |
+| A signature that does not come back changed, a thread that ends as it began | The end answers the beginning |
+| A loud act that does not say what it is made of, where that comes from and under which licence | Material stayed at 2 of 5 through four rounds of that build |
+| Acts louder or quieter than the taste brief says | Taste decides what flow may spend |
+| Three scores with the same shape, verb or fact | They would be one idea three times |
+| A signature taken from a choice that left a candidate out, a spike without a film of the page as it is now, a new round without a change, a third round on material marked low twice from the same source | A still shows no weight, another juror is not an improvement, and another shader did not help |
+
+Exit 0 when it holds, 1 when it does not yet, 2 when there is nothing to read.
+
+## storyboard
+
+One rough frame for each act and each seam of the score, laid in a row at 1440 and at 390 before any builder starts ([flow.md](../../skills/form-and-force/references/flow.md) §6).
+
+```bash
+node scripts/storyboard.mjs init | render [--json] | brief | check [--json]
+node scripts/storyboard.mjs check --accept|--more "<the user's words>"
+```
+
+`render` names frames in which nothing is drawn, frames that cannot be told apart from the one before or from the act before, and frames wider than their screen. `brief` packs the two boards for one fresh juror, and `check` counts the marks: 18 of 25, with nothing marked 1.
+
+## assemble
+
+Joins the acts that several builders made, in the order of the score ([flow.md](../../skills/form-and-force/references/flow.md) §8).
+
+```bash
+node scripts/assemble.mjs check [--json]
+node scripts/assemble.mjs build --out <page.html> [--shell <page.html>] [--force]
+```
+
+`check` reads `.ff/acts/<id>/` and sends back what would break the page for the others: markup round the section, styles that reach outside it, a colour or a typeface the tokens do not have, `!important`, a second animation loop, WebGL context or scroller, an id in two acts, a call to something `ff-stage.js` does not have. It also asks for the blind choice between two versions of each loud act's key moment. `build` writes the page at `<!-- ff:acts -->` in the shell, with `acts.css`, `acts.js` and `ff-stage.js` beside it. A file that was worked on by hand since, or that was there before and did not come from the acts, is named and left alone unless `--force` is given. The shell and the page may be one file: joined again, only the acts in it are replaced.
+
+## seams
+
+The built page held to its score, and the pass in which one hand finishes it ([flow.md](../../skills/form-and-force/references/flow.md) §9).
+
+```bash
+node scripts/seams.mjs <url|file> [--out <dir>] [--json]   # seams.jpg, seams-phone.jpg, seams.json
+node scripts/seams.mjs finish [--json]                     # .ff/integration.json against the source
+```
+
+At 1440 and at 390 it measures how long each act really runs, with the room a pin takes, and names acts that pass their cap or run half as long again as planned, acts out of order, a screen and a half in which there is nothing or nothing changes, a script that failed, a page wider than the screen, and any count of `[data-finish]` other than one. It lays the end, the middle and the start of every seam side by side. `finish` holds the lead's notes: one finish, one motion, one type, a line for every seam, and something removed that was on the joined page and is gone now.
+
+## review
+
+Taste judged in rounds that can only go up ([taste.md](../../skills/form-and-force/references/taste.md) §14). The builder never marks its own page.
+
+```bash
+node scripts/review.mjs predict --marks art=18,type=17,motion=16 --why "<where it is weakest>" [--removed "…" --gone "<selector or text>"]
+node scripts/review.mjs open | close [--json] | recall <lens> | status [--json] | restore
+node scripts/review.mjs more "<the user's words>"
+node scripts/review.mjs pick open <name> --files a.jpg,b.jpg[,…] [--jurors 1-3] [--task "…"]
+node scripts/review.mjs pick close <name> [--json]
+```
+
+1. **`predict`** seals what the builder expects of each juror. From the second round on it also says what was taken away, and the check looks for it in the source.
+2. **`open`** needs a current audit at five widths with its measures answered, and a current film strip. It writes one folder for each lens: art direction, type and colour, motion and interaction. Each goes to one fresh context, with nothing else.
+3. **Each juror is checked first**: six pairs of crude and finished work whose answers are known, one of them the same picture twice. Under five right, its marks are not used and `recall` draws new pairs for a new juror. A juror who saw the pairs cannot be recalled, however low the marks.
+4. **Then it compares** this round with the best one so far, without being told which is which, and only then marks five things out of five, for both: a page marked alone would be the new one.
+5. **`close`** lifts the seals. A round is kept when two of three would keep it. It passes with 18 of 25 or more from each juror and nothing under 3. After three rounds without a pass it stops, and only the user can ask for `more`. High marks from the builder looking cold (`self-cold`) also stop it, and are not a pass. `predict` refuses another round on material marked under 3 twice while every act is still made of the same things. `restore` brings back the source of the best round and sets aside what is there.
+
+`pick` is the same blind choice between versions of one thing, with the letters dealt again for each juror. One that ends in a tie, in a juror who did not see the pairs or in a changed file can be opened again. Exit 0 when done or passed; 1 for not yet, AGAIN or STOP; 2 when it cannot run.
 
 ## jury_score
 
@@ -410,7 +531,7 @@ node scripts/jury_score.mjs template [--scope M|L|XL|review]   # a blank record
 node scripts/jury_score.mjs rubric [--json]                    # the rubric, thresholds, bands and disqualifiers
 ```
 
-The record holds who judged, what evidence they saw, the cold read (including what the visitor was trying to do), the twin test, the jury's answers to the uniqueness questions, a band, points and evidence for each of nine dimensions, the fourteen disqualifiers and the findings ([jury.md §6](../../skills/form-and-force/references/jury.md#6-nine-dimensions-out-of-100)).
+The record holds who judged, what evidence they saw, the cold read (including what the visitor was trying to do), the twin test, the jury's answers to the uniqueness questions, a band, points and evidence for each of ten dimensions, the sixteen disqualifiers and the findings ([jury.md §6](../../skills/form-and-force/references/jury.md#6-ten-dimensions-out-of-100)).
 
 | Dimension | Weight | Minimum to ship |
 |---|---|---|
@@ -429,6 +550,8 @@ The ship threshold is 86. The record is refused (INVALID) when the juror is the 
 The interaction check binds the record. `evidence.interactions` gives its status, or the path of its JSON report. When it failed, the failure must be recorded as one of the disqualifiers it can prove (dead interactions, broken animation states, broken functionality, unusable navigation, an accessibility defect) and components and interaction cannot be marked strong. A components mark of strong or above must cite what was operated: keyboard, focus, touch, states or the check itself.
 
 The verdict follows the cause. REDIRECT for a concept finding or disqualifier, a twin test that found differences of finish only (or found the twin better), weak originality, or specificity under its minimum. REWORK for a system finding or disqualifier, a twin test that fails only on the first screen, or art direction, composition or motion under its minimum. REFINE for a total under 86, components under its minimum, any weak dimension, an execution disqualifier, or a failed floor. A record written for the first rubric (eight dimensions, with craft and authenticity) is refused with a pointer to `template`, because its weights cannot be converted honestly. With `--previous`, it names the findings that survived a round and the marks that fell. Exit 0 SHIP, 1 REFINE, REWORK or REDIRECT, 2 INVALID, 3 BLOCKED (no rendered evidence: the verdict is provisional).
+
+Beside the ten dimensions it shows what the taste review marked, and from the same marks how the page was made: material, response, hand-offs, signature and finish, out of 25. They add nothing to the hundred. A page whose plan has a taste brief cannot SHIP until its review has passed; the verdict is then REFINE at best.
 
 ## contact_sheet
 
@@ -472,11 +595,21 @@ A lesson enters the shared store as a candidate. It becomes a principle when a s
 | `browser.mjs` | The rendered tools, and the brand renderer (`brand/build.mjs`) | Resolves Playwright, launches Chromium, parses viewports, renders boards and sheets |
 | `design_facts.mjs` | `audit_page`, `sketch_board`, `uniqueness`, `direction_check` | Measures the rendered page and phrases what it finds as questions. Calibrated on 19 reference sites and 11 templates ([instrument calibration](../../research/INSTRUMENT_CALIBRATION.md)). Also builds the structural signature, compares two signatures, and holds the category's stock pages; those were calibrated on fixture pages only ([design intelligence](../../research/DESIGN_INTELLIGENCE.md)) |
 | `evidence.mjs` | The rendered tools, `kit`, `force check`, `gate` | Records what ran, when, on what and what it found in `.ff/evidence.json`, only inside a build; holds tool names, times, paths and counts, never page text or screenshots |
+| `input.mjs` | Every tool with options; `start`, `concept_check`, `direction_check`, `gate` and `force` for their files | Refuses an unknown option, an option without its value, and an answer file of the wrong shape, in one sentence that names the place |
+| `limits.mjs` | `start`, `concept_check`, `audit_page`, `assets`, `jury_score`, `gate` | The six budgets one job can change, and what this job changed ([limits](../development/limits.md#adjustable-for-one-job)) |
+| `taste_facts.mjs` | `audit_page`, `taste` | The probe that measures taste inside the page, and the reading of its facts against `measures.json` |
+| `jurors.mjs` | `review`, `flow`, `storyboard` | The three lenses and what each marks, the pairs that check a juror's eye, the seals, the pack one juror gets, and the rules that decide a round and open the next |
+| `score.mjs` | `flow`, `storyboard`, `assemble`, `seams`, `gate` | The rules of a score, the twelve shapes as checks, the drawing of a page as bars, and the contract read from the code of `ff-stage.js` |
+| `materials.mjs` | `assets` | Finds surfaces, light and models in two CC0 libraries, checks what arrives, and unpacks it |
 | `history.mjs` | `deal`, `direction_check`, `uniqueness`, `feedback`, `start`, `force` | Reads and writes the local history and the lessons store, and keeps the store within its budget ([configuration](configuration.md#the-dealers-history)) |
-| `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, and the wait until nothing finite is animating |
+| `page_probes.mjs` | `audit_page`, `interaction_check` | The probes that run inside the page: content never revealed, image presentation, listeners attached twice, animation frames at rest, the wait until nothing finite is animating, and a jump that is checked to hold |
 | `deck.json` | `deal`, `direction_check` | The deck: registers, lenses, structures, narratives and media ([the deck](deck.md)) |
+| `moves.json` | `taste` | <span data-count="moves">24</span> studied relationships in words, each with the kind of fact that can earn it and what it costs |
+| `arcs.json` | `flow` | Twelve shapes a page can take, in five families, each with the rule that a score is checked against, what it needs and how it goes wrong |
+| `techniques.json` | `flow` | Nine verbs, 37 techniques by verb with what earns each, 20 hand-offs by what crosses, the budgets of each register and the longest an act may run |
+| `measures.json` | `taste`, `audit_page` | What is measured of taste, the values, what each rests on, its usual fault and the repair |
 | `routes.json` | `route` | The reading routes: what every job of a scope reads, and what each mode and need adds or skips |
-| `catalog.json` | `force`, `kit`, `start` | Every reference F.O.R.C.E. can hand over: 38 moments, 12 surfaces, 15 layouts, 2 treatments, 3 experiences, each with its job, principle, adaptation, limits, source and the pages that run it |
+| `catalog.json` | `force`, `kit`, `start` | Every reference F.O.R.C.E. can hand over: <span data-count="moments">38</span> moments, <span data-count="surfaces">12</span> surfaces, <span data-count="compositions">15</span> layouts, <span data-count="treatments">2</span> treatments, <span data-count="experiences">3</span> experiences, each with its job, principle, adaptation, limits, source and the pages that run it |
 | `force.json` | `force` | The retrieval's taxonomy, aliases, constraints, profiles and weights, role rules and limits |
 | `sites.json` | `start`, `force` | Site-type playbooks: how a brief is recognised, the register a casual request means, the expected sections, the layouts and parts it opens with, and its twin |
 | `type.json` | `start` | Typefaces with their sources, licences and pairings; the common defaults are marked so they are dealt only when nothing else fits |

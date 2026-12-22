@@ -63,6 +63,11 @@ class Routing(Temp):
         big, _ = refs("--scope", "L", "--mode", "saas-marketing")
         for ref in ("references/direction.md", "references/jury.md", "references/floor.md", "assets/jury-brief.md"):
             self.assertIn(ref, big)
+        # Taste is read before the first sketch, while the language is derived and before the jury; flow before and during the build.
+        _, route = refs("--scope", "L", "--mode", "saas-marketing")
+        read = {name: [s["id"] for s in route["stages"] if any(r["ref"] == f"references/{name}.md" for r in s["read"])] for name in ("taste", "flow")}
+        self.assertEqual(read, {"taste": ["direct", "derive", "jury"], "flow": ["direct", "build"]})
+        self.assertNotIn("references/flow.md", refs("--scope", "M", "--mode", "saas-marketing")[0], "a section is not composed as a page")
         fix, _ = refs("--scope", "S", "--mode", "saas-app", "--needs", "motion")
         self.assertNotIn("references/direction.md", fix, "a fix is not directed")
         self.assertIn("references/motion-craft.md", fix)
@@ -105,7 +110,7 @@ class Routing(Temp):
         classes = {c for _, c in rules}
         self.assertLessEqual(classes, {"Runtime", "Conditional", "Workflow", "Maintainer", "Research", "User docs",
                                        "Archival", "Evaluation"})
-        skip = {".git", "dist", "node_modules", "__pycache__"}
+        skip = {".git", ".claude", "dist", "node_modules", "__pycache__"}
         always = {e["ref"] for e in load(SCRIPTS / "routes.json")["always"]}
         for path in Path(ROOT).rglob("*.md"):
             rel = path.relative_to(ROOT).as_posix()
@@ -209,7 +214,7 @@ class DirectionCheck(Temp):
     def test_thin_facts_fail(self):
         doc = copy.deepcopy(self.good)
         doc["subject"]["facts"] = doc["subject"]["facts"][:6]
-        self.fails_with(doc, r"subject: \d+ facts with status")
+        self.fails_with(doc, r"subject: \d+ facts and assumptions; L work needs 15")
 
     def test_frames_that_share_a_family_or_a_structure_fail(self):
         doc = copy.deepcopy(self.good)
@@ -323,6 +328,18 @@ class Signature(Temp):
                 else:
                     self.assertNotEqual(self.status(result, "template"), "FAIL", json.dumps(result["checks"], indent=1))
 
+    def test_a_change_of_direction_passes_only_when_it_is_recorded_with_its_reason(self):
+        frame = {"label": "A", "signature": {"hero": "artefact"}}
+        for built, status in ((None, "FAIL"), ({"hero": "type-mass"}, "FAIL"), ({"hero": "type-mass", "why": "better"}, "FAIL"),
+                              ({"hero": "type-mass", "why": "The object became the name itself once the sketch was drawn at full size."}, "PASS"),
+                              ({"hero": "split", "why": "The object became the name itself once the sketch was drawn at full size."}, "FAIL")):
+            with self.subTest(built=built):
+                direction = self.dump("direction.json", {"chosen": "A", "frames": [{**frame, **({"built": built} if built else {})}]})
+                _, result = self.gate(report_from("directed"), "--direction", direction, "--mode", "saas-marketing", "--register", "expressive")
+                self.assertEqual(self.status(result, "direction"), status)
+                if status == "PASS":   # a juror reads this report, and the builder's reason would argue for the page
+                    self.assertNotIn("the name itself", json.dumps(result))
+
     def test_the_twin_with_a_picture_is_no_longer_invisible(self):
         _, result = self.gate(report_from("split-saas"), "--mode", "saas-marketing", "--register", "composed")
         self.assertGreaterEqual(result["signature"]["stockShare"], 0.75)
@@ -413,26 +430,28 @@ class JuryScore(Temp):
         self.assertTrue(any("independence reduced" in w for w in result["warnings"]))
 
     def test_thresholds_decide_the_verdict(self):
-        r = self.mark(copy.deepcopy(self.ship), "specificity", 7.5, "strong")
+        r = self.mark(copy.deepcopy(self.ship), "specificity", 5.5, "competent")
         self.assertEqual(self.computed(dict(r, verdict="REDIRECT")), "REDIRECT")
-        r = self.mark(copy.deepcopy(self.ship), "originality", 2, "weak")
+        r = self.mark(copy.deepcopy(self.ship), "concept", 9.5, "competent")
+        self.assertEqual(self.computed(dict(r, verdict="REDIRECT")), "REDIRECT", "a page without an idea goes back to the idea")
+        r = self.mark(copy.deepcopy(self.ship), "originality", 1.5, "weak")
         self.assertEqual(self.computed(dict(r, verdict="REDIRECT")), "REDIRECT", "weak originality is a concept failure")
-        for dim, points in (("composition", 9.5), ("art-direction", 11.5), ("motion", 11.5)):
-            band = "competent" if points / {"composition": 14, "art-direction": 16, "motion": 16}[dim] < 0.7 else "strong"
+        for dim, points in (("composition", 8.5), ("art-direction", 8.5), ("motion", 9.5)):
+            band = "competent" if points / {"composition": 12, "art-direction": 12, "motion": 14}[dim] < 0.7 else "strong"
             r = self.mark(copy.deepcopy(self.ship), dim, points, band)
             with self.subTest(dimension=dim):
                 self.assertEqual(self.computed(dict(r, verdict="REWORK")), "REWORK")
-        r = self.mark(copy.deepcopy(self.ship), "components", 8.5, "strong")
+        r = self.mark(copy.deepcopy(self.ship), "components", 7.5, "competent")
         r = self.mark(r, "finish", 8, "exceptional")
-        r = self.mark(r, "imagery", 11.5, "exceptional")
+        r = self.mark(r, "imagery", 10.5, "exceptional")
         r["scores"]["imagery"]["evidence"].append("first.jpg at 390: the plan crops to one berth, its focal bar kept")
         _, result = self.score(dict(r, verdict="REFINE"))
         self.assertEqual((result["computed"], result["total"]), ("REFINE", 87), "a component floor holds whatever the total")
-        r = self.mark(copy.deepcopy(self.ship), "typography", 5, "strong")   # 85.5 in all
+        r = self.mark(copy.deepcopy(self.ship), "typography", 4.5, "strong")   # 85.5 in all
         self.assertEqual(self.computed(dict(r, verdict="REFINE")), "REFINE")
         r = self.mark(copy.deepcopy(self.ship), "finish", 3.5, "weak")
-        r = self.mark(r, "art-direction", 16, "exceptional")
-        r = self.mark(r, "composition", 14, "exceptional")
+        r = self.mark(r, "art-direction", 12, "exceptional")
+        r = self.mark(r, "composition", 12, "exceptional")
         _, result = self.score(dict(r, verdict="REFINE"))
         self.assertEqual(result["computed"], "REFINE", "nothing may be weak, whatever the total")
         self.assertIn("finish", result["weak"])
@@ -443,6 +462,10 @@ class JuryScore(Temp):
         r["scores"].pop("imagery")
         self.invalid(r, r"eight-dimension rubric \(version 1\)")
         self.assertEqual(len(self.score(r)[1]["errors"]), 1, "the pointer stands alone, not under errors that only follow from it")
+        r = copy.deepcopy(self.ship)
+        r["version"] = 2
+        r["scores"].pop("concept")
+        self.invalid(r, r"nine-dimension rubric \(version 2\)")
 
     def test_the_interaction_check_binds_the_component_mark(self):
         report = {"status": "FAIL", "interactions": [{"id": "menu", "status": "FAIL"}], "probes": [{"id": "reveal", "status": "FAIL"}]}
@@ -451,7 +474,7 @@ class JuryScore(Temp):
         self.invalid(r, r"the interaction check failed \(menu, reveal\): record critical.dead-interactions")
         r["critical"]["broken-animation-states"] = {"where": "flatplan screen 4", "seen": "the second section stays at opacity 0"}
         self.invalid(r, r"components is marked strong or above while the interaction check failed")
-        r = self.mark(r, "components", 8, "competent")
+        r = self.mark(r, "components", 7.5, "competent")
         r["verdict"] = "REFINE"
         code, result = self.score(r)
         self.assertEqual((code, result["computed"], result["interactions"]), (1, "REFINE", "FAIL"))
@@ -466,7 +489,8 @@ class JuryScore(Temp):
 
     def test_disqualifiers_send_the_work_back_to_their_level(self):
         for key, level in (("dead-interactions", "REFINE"), ("broken-animation-states", "REFINE"), ("unfinished-sections", "REWORK"),
-                           ("generic-template", "REDIRECT"), ("direction-mismatch", "REWORK")):
+                           ("generic-template", "REDIRECT"), ("direction-mismatch", "REWORK"),
+                           ("unrelated-imagery", "REWORK"), ("swappable-concept", "REDIRECT")):
             r = copy.deepcopy(self.ship)
             r["critical"][key] = {"where": "flatplan screen 4", "seen": "described plainly"}
             r["verdict"] = level
@@ -477,13 +501,33 @@ class JuryScore(Temp):
         r = copy.deepcopy(self.ship)
         r["twinTest"]["outcome"] = "finish"
         self.invalid(r, r"originality is marked strong or above. Both cannot be true")
-        r = self.mark(r, "originality", 3, "competent")
+        r = self.mark(r, "originality", 2.5, "competent")
+        self.invalid(r, r"concept is marked strong or above while the page would fit a competitor, or differs")
+        r = self.mark(r, "concept", 9.5, "competent")
         r["verdict"] = "REDIRECT"
         self.assertEqual(self.score(r)[1]["computed"], "REDIRECT")
 
+    def test_a_page_that_would_fit_a_competitor_has_no_concept(self):
+        r = copy.deepcopy(self.ship)
+        r["twinTest"]["fitsCompetitor"] = True
+        self.invalid(r, r"still works with a competitor's name on it \(twinTest.fitsCompetitor\): record critical.swappable-concept")
+        r = copy.deepcopy(self.ship)
+        del r["twinTest"]["fitsCompetitor"]
+        self.invalid(r, r"fitsCompetitor must be true or false")
+        r = copy.deepcopy(self.ship)
+        r["conceptRead"]["carried"] = []
+        self.invalid(r, r"conceptRead.carried names no place past")
+
+    def test_a_picture_that_does_not_belong_is_a_defect(self):
+        r = copy.deepcopy(self.ship)
+        r["images"].append({"where": "first.jpg, behind the title", "shows": "a wind tunnel", "belongs": False})
+        self.invalid(r, r"do not belong to this brand \(first.jpg, behind the title\)")
+        r["critical"]["unrelated-imagery"] = {"where": "first.jpg, behind the title", "seen": "a wind tunnel on a harbour's site"}
+        self.invalid(r, r"imagery is marked strong or above while an image does not belong")
+
     def test_a_verdict_more_lenient_than_the_marks_is_refused(self):
-        r = self.mark(copy.deepcopy(self.ship), "composition", 9.5, "competent")
-        self.invalid(r, r"more lenient than the marks allow \(REWORK: composition 9.5/14 below 10")
+        r = self.mark(copy.deepcopy(self.ship), "composition", 8, "competent")
+        self.invalid(r, r"more lenient than the marks allow \(REWORK: composition 8/12 below 9")
         r["verdict"] = "REDIRECT"
         self.invalid(r, r"stricter than the marks")
         r["reason"] = "The device fails at 390, which the marks undercount."
@@ -492,7 +536,7 @@ class JuryScore(Temp):
     def test_marks_must_sit_in_their_band_and_point_at_evidence(self):
         r = copy.deepcopy(self.ship)
         r["scores"]["composition"]["band"] = "distinguished"
-        self.invalid(r, r"composition: 11.5/14 is strong, not distinguished")
+        self.invalid(r, r"composition: 10/12 is strong, not distinguished")
         r = copy.deepcopy(self.ship)
         r["scores"]["typography"]["evidence"] = ["looks clean and feels premium", "nice"]
         self.invalid(r, r"is a feeling, not evidence")

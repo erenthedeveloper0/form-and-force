@@ -10,10 +10,13 @@ run; otherwise every test here is reported as skipped, never as passed.
 FF_UPDATE_FACTS=1 also rewrites tests/fixtures/facts/*.json from this run, for
 the browser-free threshold tests in test_creative_method.py.
 """
+import http.server
 import json
 import os
 import shutil
+import subprocess
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -58,6 +61,14 @@ class Rendered(unittest.TestCase):
     def json(self, out):
         self.assertEqual(out.returncode, 0, out.stderr[-600:])
         return json.loads(out.stdout)
+
+    def seen_apart(self, one, two):
+        """How many pixels of two pictures an eye could tell apart. The bytes can differ alone: a browser writes a colour profile into one file and not into the next."""
+        code = ("const { launch, dataUri } = await import(process.argv[1]); const b = await launch('test'), p = await b.newPage();"
+                "const n = await p.evaluate(async (uris) => { const [a, z] = await Promise.all(uris.map(async (u) => { const i = new Image(); i.src = u; await i.decode(); const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, c.width, c.height); }));"
+                "if (a.width !== z.width || a.height !== z.height) return Infinity; let n = 0; for (let k = 0; k < a.data.length; k += 4) if (Math.abs(a.data[k] - z.data[k]) + Math.abs(a.data[k + 1] - z.data[k + 1]) + Math.abs(a.data[k + 2] - z.data[k + 2]) > 90) n++; return n; }, process.argv.slice(2).map(dataUri));"
+                "await b.close(); console.log(n === Infinity ? 1e9 : n)")
+        return self.json(run([NODE, "--input-type=module", "-e", code, (SCRIPTS / "browser.mjs").as_uri(), str(one), str(two)], env={**os.environ, "FF_PLAYWRIGHT_DIR": PW or ""}))
 
 
 @needs_browser
@@ -126,6 +137,33 @@ class AuditPage(Rendered):
         self.assertIn("stock-sequence", self.questions("split-saas"), "the twin with a picture in it is seen")
         for name in ("directed", "editorial", "dashboard", "portfolio-type", "product-artefact"):
             self.assertNotIn("stock-sequence", self.questions(name), name)
+
+    def test_a_figure_larger_than_the_headline_does_not_stand_in_for_it(self):
+        # A £62 in the middle of the screen was read as the headline, and the page as a centred stack.
+        out = tool("audit_page.mjs", PAGES / "price-first.html", "--out", Path(self.tmp, "price-first"), "--wait", "200",
+                   "--viewports", "1440x900", "--scroll-shots", "1", "--focus-steps", "1", "--json")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        hero = json.loads(out.stdout)[0]["viewports"][0]["design"]["hero"]
+        self.assertEqual(hero["headingPx"], 90, "the largest text is still a fact about scale")
+        self.assertGreater(hero["headingWidthShare"], 0.8, "the place is the headline's")
+
+    def test_words_under_a_drawing_are_read_and_a_form_is_not_a_row_of_empty_boxes(self):
+        out = tool("audit_page.mjs", PAGES / "drawn-over.html", "--out", Path(self.tmp, "drawn-over"), "--wait", "200",
+                   "--viewports", "1440x900", "--scroll-shots", "1", "--focus-steps", "1", "--json")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        design = json.loads(out.stdout)[0]["viewports"][0]["design"]
+        over = design["layering"]["unreadableOverPicture"]
+        self.assertEqual(len(over), 1, over)
+        self.assertIn("These words stand under", over[0])
+        self.assertNotIn("empty-box", json.dumps(design), "a field is empty because it waits for an answer")
+
+    def test_a_check_that_breaks_on_a_page_is_named_and_not_counted_as_clean(self):
+        page = Path(self.tmp, "no-canvas.html")
+        page.write_text("<!doctype html><html lang=en><title>No canvas</title><h1>Words</h1><script>HTMLCanvasElement.prototype.getContext = () => null</script>", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "no-canvas"), "--wait", "100", "--viewports", "1440x900",
+                   "--scroll-shots", "1", "--focus-steps", "1", "--no-reduced")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        self.assertIn("not measured on this page, so check by hand: letters cut off", out.stdout)
 
     def test_habits_of_generated_pages_are_questioned_on_the_drawn_page(self):
         asked = self.questions("habits")
@@ -244,6 +282,12 @@ class MotionStrip(Rendered):
         self.assertEqual(crafted[1]["animations"], [], "nothing travels under reduced motion")
         self.assertNotIn("reduced-still-moves", self.ids(crafted[1]))
 
+    def test_a_movement_between_two_pictures_is_still_listed(self):
+        page = Path(self.tmp, "brief.html")
+        page.write_text('<!doctype html><html lang="en"><title>x</title><style>@keyframes hop{from{transform:translateY(40px)}}h1{animation:hop 80ms 600ms ease-out}</style><h1>Words</h1>', encoding="utf-8")
+        out = tool("motion_strip.mjs", page, "--trigger", "load", "--frames", "2", "--span", "2000", "--rate", "0.5", "--out", Path(self.tmp, "brief"), "--json")
+        self.assertEqual([a["name"] for a in self.json(out)["runs"][0]["animations"]], ["hop"])
+
     def test_engineered_interaction_raises_nothing_and_exits_faster(self):
         run_report = self.strip("motion-crafted.html", "--trigger", "click:#open", "--exit", "key:Escape", "--span", "400")["runs"][0]
         self.assertFalse(self.ids(run_report) & self.FAULTS, self.ids(run_report))
@@ -257,6 +301,24 @@ class MotionStrip(Rendered):
         report = self.strip("motion-crafted.html", "--trigger", "hover:#go", "--viewport", "390x844", "--span", "300")
         self.assertTrue(report["touch"])
         self.assertEqual(report["runs"][0]["animations"], [])
+
+    def test_a_moment_that_comes_after_a_while_is_waited_for(self):
+        page = Path(self.tmp, "late.html")
+        page.write_text("""<!doctype html><html lang="en"><title>x</title><style>body{margin:0;height:3000px}#go{position:absolute;top:1300px;left:40px;transition:transform 300ms ease-out}#go.gone{transform:translateX(200px)}</style><button id="go">Brake</button><script>
+let at=0;addEventListener('scroll',()=>{if(!at&&scrollY>800)at=setTimeout(()=>go.classList.add('here'),1500)});go.onclick=()=>go.classList.contains('here')&&go.classList.add('gone')</script>""", encoding="utf-8")
+        film = lambda *more: self.strip(page, "--trigger", "click:#go", "--before", "scroll:1000", "--span", "400", *more)["runs"][0]["animations"]
+        self.assertEqual([a["props"] for a in film("--until", "#go.here")], [["transform"]])
+        self.assertEqual(film(), [], "without the wait the press comes before there is anything to press")
+        early = tool("motion_strip.mjs", page, "--trigger", "load", "--until", "#go.here")
+        self.assertEqual((early.returncode, "nothing before it" in early.stderr), (2, True), early.stderr)
+
+    def test_a_strip_does_not_say_whose_page_it_shows(self):
+        pictures = []
+        for name in ("version-a", "the-one-i-would-pick"):
+            page = Path(self.tmp, f"{name}.html")
+            page.write_text('<!doctype html><html lang="en"><title>x</title><body style="margin:0;height:2000px;background:linear-gradient(#fff,#345)">', encoding="utf-8")
+            pictures.append(self.strip(page, "--trigger", "scroll:0-400")["strip"])
+        self.assertEqual(self.seen_apart(*pictures), 0, "one page at two addresses gives two different strips: a juror could tell the versions apart")
 
     def test_clip_frames_one_element_for_load_and_scroll(self):
         report = self.strip("motion-crafted.html", "--trigger", "load", "--clip", "h1", "--span", "300")
@@ -320,6 +382,90 @@ class AuditKeyboard(Rendered):
 
 
 @needs_browser
+class WideSheet(Rendered):
+    def test_a_row_wider_than_the_window_wraps_instead_of_repeating(self):
+        folder = Path(self.tmp, "wide")
+        folder.mkdir(exist_ok=True)
+        page = Path(self.tmp, "white.html")
+        page.write_text("<!doctype html><title>w</title><body style='margin:0;background:#fff'>")
+        code = f"""
+import {{ launch }} from '{(Path(ROOT) / "skills/form-and-force/scripts/browser.mjs").as_uri()}';
+const b = await launch('t'), p = await b.newPage({{ viewport: {{ width: 1440, height: 900 }} }});
+await p.goto('{page.as_uri()}'); for (let i = 0; i < 14; i++) await p.screenshot({{ path: '{folder}/w-' + String(i).padStart(2, '0') + '.png' }}); await b.close();"""
+        made = subprocess.run([NODE, "--input-type=module", "-e", code], capture_output=True, text=True)
+        self.assertEqual(made.returncode, 0, made.stderr)
+        sheet = Path(self.tmp, "wide.jpg")
+        self.assertEqual(tool("contact_sheet.mjs", folder, "--out", sheet).returncode, 0)
+        self.assertLessEqual(jpeg_size(sheet)[0], 4000)
+
+
+HELD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Held</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0;font:18px/1.5 Georgia,serif}.scene{height:340vh}.stage{position:sticky;top:0;height:100vh;overflow:clip;display:grid;place-content:center}.stage p{grid-area:1/1;visibility:hidden}.stage p.on{visibility:visible}
+.mask{overflow:%s;margin:60px 20px;height:52px}.mask h2{margin:0;font-size:40px;line-height:52px;transform:translateY(110%%)}.mask h2.in{transform:none;transition:transform 1s cubic-bezier(.8,0,.2,1)}section{min-height:90vh}
+</style></head><body><main><h1>One scene, three captions</h1><div class="scene"><div class="stage"><p>The first caption</p><p>The second caption</p><p>The third caption</p></div></div>
+<section><div class="mask"><h2>A line that rises</h2></div></section></main><script>
+const s=document.querySelector('.scene'),ps=[...document.querySelectorAll('.stage p')],h=document.querySelector('h2');
+const f=()=>{const p=Math.min(1,Math.max(0,-s.getBoundingClientRect().top/(s.offsetHeight-innerHeight))),k=p<.58?0:p<.67?1:2;ps.forEach((n,i)=>n.classList.toggle('on',i===k&&!(%s)))};addEventListener('scroll',f);f();
+new IntersectionObserver((e)=>{const seen=e.at(-1).isIntersecting;%s}).observe(h.parentElement);
+</script></body></html>"""
+
+
+@needs_browser
+class HeldScenes(Rendered):
+    """A caption with a short turn in a scene held by position: sticky, and a line still rising, are not defects. What stays hidden or cut is."""
+
+    def seen(self, name, mask, never, rise):
+        page = Path(self.tmp, f"{name}.html")
+        page.write_text(HELD % (mask, never, rise))
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, name), "--wait", "200", "--viewports", "390x844", "--scroll-shots", "1", "--focus-steps", "1", "--plan-tiles", "2", "--no-reduced", "--json")
+        return self.json(out)[0]["viewports"][0]
+
+    def test_captions_that_take_turns_and_a_line_that_rises_are_whole(self):
+        view = self.seen("held", "clip", "false", "h.classList.toggle('in',seen)")
+        self.assertEqual((view["unrevealed"]["count"], view["unrevealed"]["samples"]), (0, []))
+        self.assertEqual(view["clippedText"], [])
+
+    def test_a_screen_is_photographed_when_it_has_come_to_rest(self):
+        page = Path(self.tmp, "late.html")
+        page.write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Late</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0}section{height:100vh}#late{transition:background-color .4s .5s linear}#late.in{background:#101010}</style></head><body><main><h1>One</h1><section></section><section></section><section id="late"></section></main><script>
+new IntersectionObserver((e)=>late.classList.toggle('in',e.at(-1).intersectionRatio>.8),{threshold:[0,.8,.95]}).observe(late)</script></body></html>""", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "late"), "--wait", "200", "--viewports", "390x844", "--scroll-shots", "0", "--focus-steps", "0", "--no-reduced", "--json")
+        self.assertEqual(self.json(out)[0]["viewports"][0]["design"]["pacing"]["groundChanges"], 1, "the last screen goes dark half a second after one arrives")
+        film = tool("motion_strip.mjs", page, "--trigger", "scroll:0-2500", "--frames", "3", "--wait", "200", "--viewport", "390x844", "--out", Path(self.tmp, "late-film"), "--json")
+        self.assertEqual(self.json(film)["runs"][0]["frames"][-1][-9:], ", at rest")
+
+    def test_the_first_screen_is_the_top_of_a_page_that_still_glides(self):
+        page = Path(self.tmp, "glide.html")
+        page.write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Glide</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0;background:#fff}section{height:100vh}#top{background:#101010}h1{margin:0;color:#fff}</style></head><body><main><section id="top"><h1>One</h1></section><section></section><section></section><section></section><section></section></main><script>
+let to=0,at=0,on=false;const step=()=>{at+=(to-at)*.04;scrollTo(0,at);if(Math.abs(to-at)>1)requestAnimationFrame(step);else on=false};
+addEventListener('wheel',(e)=>{e.preventDefault();if(!on)at=to=scrollY;to=Math.min(document.body.scrollHeight-innerHeight,to+e.deltaY);if(!on){on=true;requestAnimationFrame(step)}},{passive:false})</script></body></html>""", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "glide"), "--wait", "200", "--viewports", "1024x768", "--scroll-shots", "2", "--plan-tiles", "3", "--focus-steps", "0", "--no-reduced", "--json")
+        view = self.json(out)[0]["viewports"][0]
+        self.assertGreater(view["scrollYAfter"], 300, "the wheel moved it")
+        self.assertEqual(view["design"]["pacing"]["groundChanges"], 1, "dark first, light from there on: the first picture is the top, not where the glide had got to")
+
+    def test_the_sheets_a_juror_gets_do_not_say_where_the_page_is(self):
+        sheets = []
+        for name in ("one", "the-second-round"):
+            page = Path(self.tmp, name, "index.html")
+            page.parent.mkdir()
+            page.write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Same</title><style>body{margin:0}section{height:100vh;background:#ddd}</style></head><body><main><h1>One</h1><section></section><section></section></main></body></html>', encoding="utf-8")
+            out = tool("audit_page.mjs", page, "--out", Path(self.tmp, name, "look"), "--wait", "100", "--viewports", "390x844", "--scroll-shots", "0", "--plan-tiles", "2", "--focus-steps", "0", "--no-reduced", "--json")
+            self.json(out)
+            sheets.append([Path(self.tmp, name, "look", f) for f in ("first.jpg", "flatplan.jpg")])
+        for one, two in zip(*sheets):
+            self.assertEqual(self.seen_apart(one, two), 0, f"one page at two addresses gives two different pictures: {one.name}")
+
+    def test_a_caption_whose_turn_never_comes_and_a_line_that_stays_cut_are_named(self):
+        view = self.seen("stuck", "hidden", "i===1", "h.style.transform='translateY(40%)'")
+        self.assertEqual(view["unrevealed"]["count"], 1)
+        self.assertIn("The second caption", view["unrevealed"]["samples"][0])
+        self.assertEqual([c["text"] for c in view["clippedText"]], ["A line that rises"])
+
+
+@needs_browser
 class InteractionCheck(Rendered):
     """The inventory played on a sound page and on one with planted defects."""
 
@@ -366,6 +512,23 @@ class InteractionCheck(Rendered):
         shots = [r["shot"] for r in report["interactions"] if r.get("shot")]
         self.assertTrue(shots and all(Path(s).is_file() for s in shots))
 
+    def test_an_opening_is_not_called_a_loop_at_rest_and_a_still_version_can_be_stated(self):
+        page = Path(self.tmp, "opening.html")
+        loop = "<!doctype html><html lang=en><title>t</title><main><button id=b onclick=\"this.dataset.on=1\">Go</button></main><script>const a=performance.now();(function f(t){if(%s)requestAnimationFrame(f)})(a)</script>"
+        plan = Path(self.tmp, "opening.json")
+        step = {"id": "go", "do": ["click:#b"], "expect": ["attr:#b[data-on=1]"], "repeat": 1, "interrupt": False}
+        plan.write_text(json.dumps({"interactions": [{**step, "reduced": "Both states are shown as two still pictures."}]}))
+        for until, noted in (("t-a<4200", False), ("true", True)):
+            page.write_text(loop % until)
+            out = tool("interaction_check.mjs", page, "--plan", plan, "--viewports", "1280x800", "--out", Path(self.tmp, f"opening-{noted}"), "--json")
+            report = json.loads(out.stdout)
+            self.assertEqual(any(p["id"] == "idle" for p in report["probes"]), noted, until)
+            still = [r for r in report["interactions"] if r["motion"] == "reduced"]
+            self.assertEqual([r["status"] for r in still], ["NOT RUN"])
+            self.assertIn("two still pictures", still[0]["notes"][0])
+        plan.write_text(json.dumps({"interactions": [{**step, "reduced": False}]}))
+        self.assertEqual(tool("interaction_check.mjs", page, "--plan", plan).returncode, 2, "the exception has to say why")
+
     def test_an_interaction_for_one_width_is_run_there_or_reported_as_not_run(self):
         plan = json.loads(Path(ROOT, "tests", "fixtures", "interactions", "harbour.json").read_text())
         plan["interactions"][0]["viewports"] = ["390x844"]
@@ -389,14 +552,46 @@ class InteractionCheck(Rendered):
         self.assertTrue(template["interactions"])
 
 
+@needs_browser
+class PagesThatAreNotThere(Rendered):
+    """The browser draws an error page for a missing one. That picture is evidence of nothing."""
+
+    def test_an_error_page_is_neither_audited_nor_filmed(self):
+        class Nothing(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_error(404)
+
+            def log_message(self, *a):
+                pass
+        with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Nothing) as server:
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            url = f"http://127.0.0.1:{server.server_address[1]}/gone"
+            audit = tool("audit_page.mjs", url, "--viewports", "1440x900", "--wait", "100", "--no-reduced", "--out", Path(self.tmp, "gone"))
+            film = tool("motion_strip.mjs", url, "--trigger", "load", "--wait", "100", "--out", Path(self.tmp, "film"))
+            server.shutdown()
+        self.assertEqual(audit.returncode, 1, audit.stdout[-400:] + audit.stderr[-400:])
+        self.assertNotEqual(film.returncode, 0, film.stdout[-400:])
+        self.assertIn("answered 404", film.stdout + film.stderr)
+        self.assertNotIn("    at ", film.stderr)
+
+
 class WithoutABrowser(unittest.TestCase):
+    def test_a_film_may_be_drawn_on_the_graphics_chip_and_only_when_asked(self):
+        code = f"import {{ glArgs }} from {json.dumps((Path(ROOT) / 'skills/form-and-force/scripts/browser.mjs').as_uri())}; console.log(JSON.stringify([['gpu', 'darwin'], ['gpu', 'linux'], ['gpu', 'win32'], ['', 'darwin'], ['gpu', 'sunos']].map((a) => glArgs(...a)[0])));"
+        out = subprocess.run([NODE, "--input-type=module", "-e", code], capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        soft = "--use-angle=swiftshader"
+        self.assertEqual(json.loads(out.stdout), ["--use-angle=metal", "--use-angle=gl-egl", "--use-angle=d3d11", soft, soft], "without a word, and where no chip is known, every machine draws the same")
+
     """What the rendered tools do when Playwright is absent: say so, install nothing, exit 2."""
 
     @unittest.skipUnless(NODE, "node not installed")
     def test_missing_playwright_is_an_instruction_not_a_crash(self):
         with tempfile.TemporaryDirectory() as empty, tempfile.TemporaryDirectory() as cache:
             # A machine that ran `browser.mjs setup` has Playwright in the user cache: point the cache elsewhere.
-            env = {**{k: v for k, v in os.environ.items() if k != "FF_PLAYWRIGHT_DIR"}, "XDG_CACHE_HOME": cache}
+            # One with a global install has it on NODE_PATH, or in the ~/.node_modules Node also searches.
+            env = {**{k: v for k, v in os.environ.items() if k not in ("FF_PLAYWRIGHT_DIR", "NODE_PATH")},
+                   "XDG_CACHE_HOME": cache, "HOME": cache, "USERPROFILE": cache}
             for script, args in (("audit_page.mjs", [PAGES / "directed.html"]), ("sketch_board.mjs", [PAGES / "directed.html"]),
                                  ("motion_strip.mjs", [PAGES / "directed.html", "--trigger", "load"]), ("contact_sheet.mjs", [empty]),
                                  ("interaction_check.mjs", [PAGES / "directed.html"])):

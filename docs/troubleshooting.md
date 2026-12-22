@@ -33,10 +33,10 @@ Run `node skills/form-and-force/scripts/browser.mjs setup` once: it installs the
 Run `npx playwright install chromium` in the directory where Playwright is installed, or set `FF_CHROMIUM_PATH` to an existing Chromium or Chrome for Testing binary. On Linux, `npx playwright install --with-deps chromium` also installs the system libraries.
 
 **The audit hangs or shows only a loader.**
-Heavy WebGL can stall in headless Chromium. Raise `--wait`, audit a lighter route, and check the experience in a headed browser or on a device. Say in the report what was not observed.
+Heavy WebGL can stall in headless Chromium, which draws it in software. Set `FF_GL=gpu` to draw it on your graphics chip, raise `--wait`, audit a lighter route, and check the experience in a headed browser or on a device. Say in the report what was not observed.
 
 **`motion_strip` says it could not reach the trigger's element.**
-The selector did not match a visible element within 8 seconds. Check the selector, and use `--before` when something has to be opened first (a menu before its item).
+The selector did not match a visible element within 8 seconds. Check the selector, and use `--before` when something has to be opened first (a menu before its item). When the moment comes only after a while, `--until <selector>` waits for it.
 
 **`interaction_check` fails a step that looks right in the browser.**
 After each action it waits until nothing finite is animating, up to `--settle` (2500 ms by default). Motion driven by a hand-written `requestAnimationFrame` loop is invisible to that wait, so the check can run before the state arrives: give that step a `wait:<ms>` in the inventory. If the selector in the plan no longer exists, correct the plan. Never mark around a failure: the failure screenshot (`fail-<id>-<width>-<motion>.jpg`) shows what the page looked like when the check ran.
@@ -63,6 +63,20 @@ That is the history at work: the dealer steers away from the last two hands and 
 **A swap is refused.**
 A swap needs a reason of at least twelve characters that says why the card cannot apply to this project, and each frame may be swapped once.
 
+## Upgrading from 0.5.0
+
+**`start.mjs` asks questions where it used to print three frames.**
+For a page or a site the idea now comes first: the request lists the questions, and `.ff/` holds the files to answer them in ([concept.md](../skills/form-and-force/references/concept.md)). `start.mjs "<brief>" --deal` still deals frames at once, and a section or a component always gets them that way. A dealt page has no treatment to write a taste brief or a score for, so those stages are skipped, and the gate says that it passed without them.
+
+**A job that 0.5.0 opened is stopped by the `clone` check.**
+Its frame can still be chosen. Its sketches began as a copy of a kit layout, though, and a page that stands like one is refused since 0.5.1. Draw the opening from the idea, or start again with `--force`.
+
+**`jury_score` refuses the record of a finished round.**
+The concept has a mark of its own now. Mark the page again from the same evidence, starting from `jury_score.mjs template`.
+
+**A script of yours fails on a tool it used to run.**
+An option the tool does not know is an error (exit 2) instead of being ignored, and `audit_page.mjs` exits 1 when a page cannot be opened.
+
 ## Upgrading from 0.4.0
 
 **The session keeps going after Claude says it is done.**
@@ -82,8 +96,8 @@ Both are defects: text a tool left in the page (an assistant's aside, a brackete
 **A direction that passed in 0.3.0 fails `direction_check`.**
 0.4.0 bounds how far a direction is pushed. Add to the direction file the conventions a visitor relies on, each kept or bent with a reason (`subject.expectations`: two at M, three at L and XL), and to each frame the sections where its device is spent (`spend`) and what it leaves plain (`restraint`). The mode's "Keep convention" line in `project-modes.md` is the place to start, and `direction_check.mjs template` shows the shape ([direction.md §3](../skills/form-and-force/references/direction.md#conventions-to-keep-and-where-the-device-is-spent)).
 
-**`jury_score` refuses a record "marked on the eight-dimension rubric".**
-The jury now marks nine dimensions with different weights, and a 0.3.0 record cannot be converted honestly. Mark it again from the same evidence, starting from `jury_score.mjs template`. Run `interaction_check.mjs` first: the new record asks for its result.
+**`jury_score` refuses a record "marked on the eight-dimension rubric" or "the nine-dimension rubric".**
+The jury marks ten dimensions since 0.5.1, with one for the concept, and an older record cannot be converted honestly. Mark it again from the same evidence, starting from `jury_score.mjs template`. Run `interaction_check.mjs` first: the new record asks for its result.
 
 **`feedback` refuses a checkpoint.**
 A checkpoint names its stage and the evidence it came from (`--source`), holds at most five observations in about 600 characters, and names what is seen rather than a feeling ("make it pop" is refused). A general lesson that holds a URL, an email address or a file path is refused too: write the principle, and keep the case in the project with `--class project`.

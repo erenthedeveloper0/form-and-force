@@ -1,24 +1,32 @@
 // SPDX-License-Identifier: MIT
 // magnetic: a control leans toward the pointer as it comes near and settles
-// back when it leaves; its label leans further, so the control feels held.
+// back, on the project's spring, when it leaves; its label leans further, so
+// the control feels held.
 // Fine pointers with motion only. Put it on the one or two controls that matter.
 //   <a data-ff="magnetic" href="/contact"><span data-ff-label>Write to me</span></a>
 // opts: strength (0.35), radius (px beyond the box, 60).
 export const meta = { gsap: [], pointer: true };
 
-export default function mount(el, o, { gsap }) {
+export default function mount(el, o, { gsap, tokens }) {
   const label = el.querySelector('[data-ff-label]');
   const s = o.strength ?? 0.35, pad = o.radius ?? 60;
-  const ex = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.5)' }), ey = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.5)' });
-  const lx = label && gsap.quickTo(label, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.5)' }), ly = label && gsap.quickTo(label, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.5)' });
+  const held = [[el, s], ...(label ? [[label, s * 0.5]] : [])];
+  let lean = null;      // while the pointer is near: what moves each piece after it
+  // Following is a short ease-out, not the spring: a spring starts from rest, and one started again at every move of the
+  // pointer would never get going.
+  const follow = () => held.map(([n, k]) => {
+    gsap.killTweensOf(n, 'x,y');
+    const at = { duration: tokens.move, ease: 'power3.out' };
+    return { x: gsap.quickTo(n, 'x', at), y: gsap.quickTo(n, 'y', at), k };
+  });
+  const settle = () => { lean = null; for (const [n] of held) { gsap.killTweensOf(n, 'x,y'); gsap.to(n, { x: 0, y: 0, duration: tokens.springDur, ease: tokens.spring }); } };
   const onMove = (e) => {
     const r = el.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const dx = e.clientX - cx, dy = e.clientY - cy;
-    const near = Math.abs(dx) < r.width / 2 + pad && Math.abs(dy) < r.height / 2 + pad;
-    ex(near ? dx * s : 0); ey(near ? dy * s : 0);
-    if (label) { lx(near ? dx * s * 0.5 : 0); ly(near ? dy * s * 0.5 : 0); }
+    const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+    if (Math.abs(dx) >= r.width / 2 + pad || Math.abs(dy) >= r.height / 2 + pad) { if (lean) settle(); return; }
+    lean ||= follow();
+    for (const t of lean) { t.x(dx * t.k); t.y(dy * t.k); }
   };
   addEventListener('pointermove', onMove, { passive: true });
-  return { destroy() { removeEventListener('pointermove', onMove); gsap.set([el, label].filter(Boolean), { clearProps: 'transform' }); } };
+  return { destroy() { removeEventListener('pointermove', onMove); const all = held.map(([n]) => n); gsap.killTweensOf(all); gsap.set(all, { clearProps: 'transform' }); } };
 }

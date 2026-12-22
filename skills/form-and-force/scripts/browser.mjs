@@ -11,22 +11,26 @@
 // project, FF_PLAYWRIGHT_DIR, and this skill's own cache
 // (~/.cache/form-and-force/playwright, or $XDG_CACHE_HOME). The browser is
 // Playwright's Chromium when it is downloaded, else the Chrome, Edge, Chromium
-// or Brave already on the machine, else FF_CHROMIUM_PATH.
+// or Brave already on the machine (in the usual places or on PATH), unless
+// FF_CHROMIUM_PATH names one.
 //
 // Usage:
 //   node browser.mjs doctor     what is found, and what to run if nothing is
 //   node browser.mjs setup      install playwright-core into the cache (never
 //                               globally, never into the project) and, only when
-//                               no browser is on the machine, download Chromium
+//                               no browser here starts, download Chromium; done
+//                               means a browser was started
 //
-// setup needs npm and the network once; it changes nothing else.
+// setup needs npm and the network once; it changes nothing else. Both exit 2
+// when no browser starts.
 
 import { createRequire } from 'node:module';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { optionError } from './input.mjs';
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -34,7 +38,7 @@ export const slug = (u) => u.replace(/^[a-z]+:\/\//i, '').replace(/[^a-z0-9]+/gi
 export const stamp = () => new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 
 export const CACHE = path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache'), 'form-and-force', 'playwright');
-const DRIVER = 'playwright-core@1';
+const DRIVER = 'playwright-core@1.66.1';   // exact: the version the rendered tools are tested with
 
 // Where Playwright may come from, most specific first.
 export function playwrightBases() {
@@ -54,19 +58,37 @@ export function findPlaywright() {
   return null;
 }
 
-// A browser already on this machine, for when Playwright's own was never downloaded.
-export function systemBrowsers() {
-  const home = os.homedir();
-  const c = process.platform === 'darwin'
-    ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
-      '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
-      path.join(home, 'Applications/Google Chrome.app/Contents/MacOS/Google Chrome')]
-    : process.platform === 'win32'
-      ? [`${process.env.PROGRAMFILES}\\Google\\Chrome\\Application\\chrome.exe`, `${process.env['PROGRAMFILES(X86)']}\\Google\\Chrome\\Application\\chrome.exe`,
-        `${process.env.LOCALAPPDATA}\\Google\\Chrome\\Application\\chrome.exe`, `${process.env['PROGRAMFILES(X86)']}\\Microsoft\\Edge\\Application\\msedge.exe`]
-      : ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium', '/usr/bin/microsoft-edge', '/usr/bin/brave-browser'];
-  return c.filter((p) => p && !p.includes('undefined') && fs.existsSync(p));
+// Where a Chromium browser is usually installed, then any on PATH: the ones that exist, in the order to try them.
+// Everything it reads is an argument, so every platform's list can be tested on one. Arc and Vivaldi are Chromium
+// too, but nobody has tried them headless with Playwright's flags, so they are not listed.
+export function browserPaths({ platform = process.platform, env = process.env, home = os.homedir(), exists = fs.existsSync } = {}) {
+  const win = platform === 'win32', p = win ? path.win32 : path.posix;
+  const found = [];
+  if (platform === 'darwin') {
+    for (const name of ['Google Chrome', 'Chromium', 'Microsoft Edge', 'Brave Browser', 'Google Chrome Beta', 'Google Chrome Canary']) {
+      for (const dir of ['/Applications', p.join(home, 'Applications')]) found.push(p.join(dir, `${name}.app`, 'Contents', 'MacOS', name));
+    }
+  } else if (win) {
+    for (const app of ['Google\\Chrome\\Application\\chrome.exe', 'Microsoft\\Edge\\Application\\msedge.exe', 'BraveSoftware\\Brave-Browser\\Application\\brave.exe', 'Chromium\\Application\\chrome.exe']) {
+      for (const dir of [env.PROGRAMFILES, env['PROGRAMFILES(X86)'], env.LOCALAPPDATA]) if (dir) found.push(p.join(dir, app));
+    }
+  } else {
+    found.push('/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/opt/google/chrome/chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium',
+      '/usr/bin/microsoft-edge', '/usr/bin/microsoft-edge-stable', '/usr/bin/brave-browser', '/usr/bin/brave', '/usr/bin/google-chrome-beta');
+  }
+  const names = win ? ['chrome.exe', 'msedge.exe', 'brave.exe', 'chromium.exe']
+    : ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'microsoft-edge', 'microsoft-edge-stable', 'brave-browser', 'brave', 'google-chrome-beta'];
+  for (const dir of (env.PATH || '').split(p.delimiter)) if (p.isAbsolute(dir)) found.push(...names.map((n) => p.join(dir, n)));
+  if (platform === 'linux') {   // last: a flatpak runs in a sandbox of its own, which may refuse Playwright's pipe
+    for (const dir of ['/var/lib/flatpak/exports/bin', p.join(home, '.local/share/flatpak/exports/bin')]) {
+      found.push(...['com.google.Chrome', 'org.chromium.Chromium', 'com.brave.Browser'].map((n) => p.join(dir, n)));
+    }
+  }
+  return [...new Set(found)].filter((f) => exists(f));
 }
+
+// A browser already on this machine, for when Playwright's own was never downloaded.
+export const systemBrowsers = () => browserPaths();
 
 const HELP = (tool) => [
   `${tool}: Playwright not found (no browser driver in the project, FF_PLAYWRIGHT_DIR or the skill's cache).`,
@@ -83,8 +105,14 @@ export function loadPlaywright(tool) {
   process.exit(2);
 }
 
-// WebGL in headless Chromium runs on SwiftShader; these flags keep it on instead of blocklisted.
-export const GL_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+// WebGL in headless Chromium runs on SwiftShader, which draws the same on every machine and slowly; these flags keep it on
+// instead of blocklisted. FF_GL=gpu draws on this computer's own graphics chip instead: a film of a heavy scene takes a
+// fraction of the time.
+const ANGLE = { darwin: 'metal', win32: 'd3d11', linux: 'gl-egl' };
+export const glArgs = (gl = process.env.FF_GL, platform = process.platform) => (gl === 'gpu' && ANGLE[platform]
+  ? [`--use-angle=${ANGLE[platform]}`, '--enable-gpu', '--ignore-gpu-blocklist']
+  : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']);
+export const GL_ARGS = glArgs();
 
 export async function launch(tool, executablePath = process.env.FF_CHROMIUM_PATH || null, { args = GL_ARGS } = {}) {
   const pw = loadPlaywright(tool);
@@ -212,30 +240,41 @@ async function doctor() {
   } catch { process.exit(2); }
 }
 
-function setup() {
-  const found = findPlaywright();
+async function setup() {
+  let found = findPlaywright();
   if (!found) {
     fs.mkdirSync(CACHE, { recursive: true });
     if (!fs.existsSync(path.join(CACHE, 'package.json'))) fs.writeFileSync(path.join(CACHE, 'package.json'), JSON.stringify({ name: 'ff-browser-cache', private: true }, null, 1));
     console.log(`installing ${DRIVER} into ${CACHE}`);
-    const r = spawnSync('npm', ['install', '--no-audit', '--no-fund', '--silent', DRIVER], { cwd: CACHE, stdio: 'inherit', shell: process.platform === 'win32' });
+    const r = spawnSync('npm', ['install', '--no-audit', '--no-fund', '--silent', '--save-exact', DRIVER], { cwd: CACHE, stdio: 'inherit', shell: process.platform === 'win32' });
     if (r.status !== 0) { console.error('setup: npm install failed; install Playwright in the project instead (npm i -D playwright)'); process.exit(2); }
+    found = findPlaywright();
+    if (!found) { console.error(`setup: npm reported success, but Playwright cannot be loaded from ${CACHE}. Delete that folder and run setup again.`); process.exit(2); }
   } else console.log(`driver already present: ${found.name} from ${found.from}`);
-  if (!systemBrowsers().length && !process.env.FF_CHROMIUM_PATH) {
-    const cli = path.join(CACHE, 'node_modules', 'playwright-core', 'cli.js');
-    if (fs.existsSync(cli)) {
-      console.log('no Chrome on this machine: downloading Chromium for Playwright');
-      execFileSync(process.execPath, [cli, 'install', 'chromium'], { stdio: 'inherit' });
-    }
+  // A path on a list proves nothing: setup is done when a browser has started.
+  let { browser, why } = await tryLaunch();
+  if (!browser && !process.env.FF_CHROMIUM_PATH) {
+    console.log('no browser here starts: downloading Chromium for Playwright');
+    const cli = path.join(path.dirname(createRequire(path.join(found.from, 'noop.js')).resolve(`${found.name}/package.json`)), 'cli.js');
+    const r = spawnSync(process.execPath, [cli, 'install', 'chromium'], { stdio: 'inherit' });
+    if (r.status === 0) ({ browser, why } = await tryLaunch());
+    else why = 'the Chromium download failed';
   }
-  console.log('setup done. Check with: node browser.mjs doctor');
+  if (!browser) {
+    console.error(`setup: the driver is there, but no browser starts: ${why}\n`
+      + (process.env.FF_CHROMIUM_PATH ? `FF_CHROMIUM_PATH is ${process.env.FF_CHROMIUM_PATH}: point it at Chrome or Chromium, or unset it.` : 'Install Chrome or Chromium, or set FF_CHROMIUM_PATH to one, then run setup again.'));
+    process.exit(2);
+  }
+  console.log(`setup done: a browser started (${browser.version()}). Check again with: node browser.mjs doctor`);
+  await browser.close();
 }
 
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
 const isMain = !!process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 if (isMain) {
-  const cmd = process.argv[2];
-  if (cmd === 'setup') setup();
+  const cmd = process.argv[2], wrong = optionError(process.argv.slice(2));
+  if (wrong) { console.error('browser: ' + wrong); process.exit(2); }
+  if (cmd === 'setup') await setup();
   else if (cmd === 'doctor') await doctor();
   else {
     const head = fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(2);

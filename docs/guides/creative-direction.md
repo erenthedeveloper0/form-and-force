@@ -93,6 +93,8 @@ It rejects a device with no fact behind it, a device that is a mood ("premium, c
 
 ## 6. Sketch, board, commit
 
+For a page or a site, the [taste brief](taste-and-flow.md#the-taste-brief) is written between the ideas and the sketches: what the site will always do, what it will never do, and where it spends.
+
 Each device is drawn as a rough key frame and compared with the others on one board. That stage has its own guide: [visual exploration](visual-exploration.md).
 
 If no frame clears the register's floor, all of them are rejected and the hand is dealt again. Once a frame is chosen, the agent sets it in the direction file, records it so future hands avoid it, and writes a one-screen direction brief ([template](../reference/templates.md#direction-brief)):

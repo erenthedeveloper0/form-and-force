@@ -29,6 +29,9 @@
 //   --chromium <path>      Browser executable (or env FF_CHROMIUM_PATH)
 //   --json                 Print the full JSON report to stdout instead of a summary
 //
+// Exit: 0 the pages were opened and measured (read what was found: the exit code does not judge it) ·
+// 1 a page could not be opened · 2 usage, or a file that is not there
+//
 // Playwright is resolved from the current project, then FF_PLAYWRIGHT_DIR, then
 // the skill's own cache. If none has it: node browser.mjs setup (once).
 
@@ -36,9 +39,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, renderHtml, sleep, slug, stamp, openTarget, toUrl as resolveUrl } from './browser.mjs';
 import { makeSheet } from './contact_sheet.mjs';
+import { LAYOUT_FACTS, rasterOf } from './layout_signature.mjs';
 import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
-import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, revealPass, revealVocabulary } from './page_probes.mjs';
+import { TASTE_FACTS } from './taste_facts.mjs';
+import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, holdAt, revealPass, revealVocabulary, waitStill } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
+import { optionError } from './input.mjs';
+import { NORMAL, limitsFor } from './limits.mjs';
 
 const args = process.argv.slice(2);
 const opts = {
@@ -77,6 +84,11 @@ for (let i = 0; i < args.length; i++) {
     process.exit(2);
   } else opts.urls.push(a);
 }
+{
+  const wrong = optionError(args, { values: ['out', 'viewports', 'scroll-shots', 'plan-tiles', 'wait', 'focus-steps', 'chromium'], flags: ['full-page', 'no-reduced', 'reduced', 'json'] });
+  if (wrong) { console.error('audit_page: ' + wrong); process.exit(2); }
+  for (const [k, v] of Object.entries({ '--scroll-shots': opts.scrollShots, '--plan-tiles': opts.planTiles, '--wait': opts.wait, '--focus-steps': opts.focusSteps })) if (!(v >= 0)) { console.error(`audit_page: ${k} takes a number`); process.exit(2); }
+}
 if (!opts.urls.length) {
   console.error('audit_page: pass at least one URL or HTML file path. See --help.');
   process.exit(2);
@@ -93,6 +105,8 @@ if (!/^\d+x\d+(,\d+x\d+)*$/i.test(opts.viewports)) {
 
 const firstHttp = opts.urls.find((u) => /^https?:\/\//i.test(u));
 const toUrl = (u) => resolveUrl(u, firstHttp);
+// A file that is not there is refused at once. It used to be "audited": the browser's own error page, and an exit code of 0.
+for (const u of opts.urls) if (!/^[a-z]+:\/\//i.test(u) && !(firstHttp && u.startsWith('/')) && !fs.existsSync(u)) { console.error(`audit_page: no such file: ${u}`); process.exit(2); }
 
 // Instrumentation injected before any page script runs.
 const INIT_SCRIPT = () => {
@@ -417,21 +431,27 @@ async function auditViewport(browser, url, vp, dir, label) {
   }
   result.scrollYAfter = await page.evaluate(() => Math.round(window.scrollY)).catch(() => null);
   try { Object.assign(result, await page.evaluate(COLLECT, { isMobile, deviceWidth: vp.width })); } catch (e) { result.collectError = String(e.message || e).split('\n')[0]; }
+  await holdAt(page, 0).catch(() => {});   // the wheel above may still be gliding, and would take the first jump back
   if (opts.planTiles > 0 && !result.collectError) {
     try {
       result.plan = await capturePlan(page, vp, dir, label);
       await page.evaluate(() => window.scrollTo(0, 0));
       await sleep(250);
       result.design = await page.evaluate(DOM_FACTS);
+      result.layout = rasterOf(await page.evaluate(LAYOUT_FACTS).catch(() => null));   // where things stand, for the anti-clone check (uniqueness.mjs)
       const distinct = new Set(result.plan.collisions.map((c) => c.replace(/^screen \d+: /, '')));   // the same pair can show on two overlapping samples
       result.design.layering.textCollisions = distinct.size;
       result.design.layering.collisionSamples = result.plan.collisions.slice(0, 4);
     } catch (e) { result.designError = String(e.message || e).split('\n')[0]; }
     // Defects a still can hide: content that stays invisible on screen, and pictures shown badly.
-    try { result.unrevealed = await revealPass(page, vp.height); } catch (e) { result.unrevealedError = String(e.message || e).split('\n')[0]; }
-    try { result.imagePresentation = await page.evaluate(IMAGE_FACTS); } catch { /* reported as not measured */ }
-    try { result.clippedText = await page.evaluate(CLIPPED_TEXT); } catch { /* reported as not measured */ }
-    try { Object.assign(result, await page.evaluate(PICTURES_AND_WEIGHT)); } catch { /* reported as not measured */ }
+    // A check that breaks on this page has found nothing out, which is not the same as finding nothing: it is named in the summary.
+    const missed = (what, e) => (result.notMeasured ||= []).push(`${what} (${String(e.message || e).split('\n')[0].slice(0, 90)})`);
+    if (result.designError) missed('design facts', result.designError);
+    try { result.unrevealed = await revealPass(page, vp.height); } catch (e) { result.unrevealedError = String(e.message || e).split('\n')[0]; missed('content never revealed', e); }
+    try { result.imagePresentation = await page.evaluate(IMAGE_FACTS); } catch (e) { missed('how the images are shown', e); }
+    try { result.clippedText = await page.evaluate(CLIPPED_TEXT); } catch (e) { missed('letters cut off', e); }
+    try { await page.evaluate(() => window.scrollTo(0, 0)); result.taste = await page.evaluate(TASTE_FACTS); } catch (e) { missed('taste measures', e); }
+    try { Object.assign(result, await page.evaluate(PICTURES_AND_WEIGHT)); } catch (e) { missed('pictures and weight', e); }
   }
   result.consoleErrors = log.consoleErrors; result.pageErrors = log.pageErrors;
   await ctx.close();
@@ -444,11 +464,13 @@ async function capturePlan(page, vp, dir, label) {
   const height = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
   const screens = Math.max(1, Math.ceil(height / vp.height));
   const n = Math.min(opts.planTiles, screens);
-  const files = []; const collisions = new Set(); const over = [];
+  const files = []; const collisions = new Set(); const over = []; let restless = 0;
   for (let i = 0; i < n; i++) {
     const y = n === 1 ? 0 : Math.round(((height - vp.height) * i) / (n - 1));
     await page.evaluate((to) => window.scrollTo(0, to), y);
-    await sleep(i === 0 ? 200 : 340);
+    await sleep(200);
+    // Photographed at rest. A page that never rests (a band that runs, a film) is not waited for on every screen.
+    if (restless < 2 && !(await waitStill(page)).rest) restless++; else if (restless >= 2) await sleep(700);
     const f = path.join(dir, `${label}-plan-${String(i + 1).padStart(2, '0')}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 60 });
     files.push(f);
@@ -485,11 +507,11 @@ async function addPixelFacts(browser, report) {
 
 // first.jpg: the first screen at every viewport, plus a blurred greyscale copy
 // (the squint test). Read this before anything else.
-async function makeFirst(browser, report, dir, url) {
+async function makeFirst(browser, report, dir) {
   const tops = report.viewports.filter((v) => !v.navigationError && v.shots && v.shots[0]).map((v) => ({ label: v.viewport, file: v.shots[0] }));
   if (!tops.length) return null;
   const fig = (t, h) => `<figure><img style="height:${h}px" src="${dataUri(t.file)}"><figcaption>${esc(t.label)}</figcaption></figure>`;
-  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS}</style><h1>first screen · ${esc(url)}</h1>
+  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS}</style><h1>first screen</h1>
     <div class="row">${tops.map((t) => fig(t, 560)).join('')}</div>
     <h2>squint: masses and hierarchy only</h2><div class="row squint">${tops.map((t) => fig(t, 240)).join('')}</div>`;
   return renderHtml(browser, html, path.join(dir, 'first.jpg'));
@@ -497,10 +519,10 @@ async function makeFirst(browser, report, dir, url) {
 
 // flatplan.jpg: every sampled screen in reading order, small, so the page's
 // pacing can be judged as a sequence.
-async function makeFlatplan(browser, report, dir, url) {
+async function makeFlatplan(browser, report, dir) {
   const rows = report.viewports.filter((v) => v.plan && v.plan.files.length > 1);
   if (!rows.length) return null;
-  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .plan{display:flex;flex-wrap:wrap;gap:6px;max-width:1900px}</style><h1>flatplan · ${esc(url)}</h1>${rows.map((v) => {
+  const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .plan{display:flex;flex-wrap:wrap;gap:6px;max-width:1900px}</style><h1>flatplan</h1>${rows.map((v) => {
     const w = parseInt(v.viewport, 10) < 900 ? 120 : 250;
     return `<h2>${esc(v.viewport)} · ${v.plan.screens} screen(s)${v.plan.sampled ? `, ${v.plan.files.length} sampled` : ''}</h2><div class="plan">${v.plan.files.map((f, i) => `<figure><img style="width:${w}px" src="${dataUri(f)}"><figcaption>${i + 1}</figcaption></figure>`).join('')}</div>`;
   }).join('')}`;
@@ -584,13 +606,16 @@ async function auditReveals(browser, url, vp) {
 
 // The budget every register shares (floor.md G10). Only bytes and layout shift block, because they are the
 // same on every machine; frame times under a software-rendered WebGL are not, so they stay findings.
-export const BUDGET = { imageKb: 700, imagesKb: 3500, scriptKb: 900, cls: 0.25 };
+// A job may carry more weight when its user asked for it (start.mjs --limits); the summary then says so.
+const SET = limitsFor(), LIMIT = { ...NORMAL, ...SET };
+export const BUDGET = { imageKb: LIMIT['image-kb'], imagesKb: LIMIT['images-kb'], scriptKb: LIMIT['script-kb'], cls: 0.25 };
+const own = (k) => (SET[k] === undefined ? '' : ', set for this job');
 function overBudget(v) {
   const w = v.weight, b = [];
   if (w) {
-    if (w.heaviest && w.heaviest.kb > BUDGET.imageKb) b.push(`${w.heaviest.file} weighs ${w.heaviest.kb} KB (limit ${BUDGET.imageKb})`);
-    if (w.kb.image > BUDGET.imagesKb) b.push(`images weigh ${w.kb.image} KB (limit ${BUDGET.imagesKb})`);
-    if (w.kb.script > BUDGET.scriptKb) b.push(`scripts weigh ${w.kb.script} KB compressed (limit ${BUDGET.scriptKb})`);
+    if (w.heaviest && w.heaviest.kb > BUDGET.imageKb) b.push(`${w.heaviest.file} weighs ${w.heaviest.kb} KB (limit ${BUDGET.imageKb}${own('image-kb')})`);
+    if (w.kb.image > BUDGET.imagesKb) b.push(`images weigh ${w.kb.image} KB (limit ${BUDGET.imagesKb}${own('images-kb')})`);
+    if (w.kb.script > BUDGET.scriptKb) b.push(`scripts weigh ${w.kb.script} KB compressed (limit ${BUDGET.scriptKb}${own('script-kb')})`);
   }
   if (v.perf?.cls > BUDGET.cls) b.push(`layout shift ${v.perf.cls} (limit ${BUDGET.cls})`);
   return b;
@@ -652,6 +677,7 @@ function summarize(r) {
     flag(v.httpErrors?.length, `HTTP errors: ${v.httpErrors.slice(0, 3).join(' | ')}`);
     flag(v.horizontalOverflowPx > 1, `horizontal overflow ${v.horizontalOverflowPx}px${v.layoutViewportWidth > parseInt(v.viewport) ? ' (mobile browser zoomed out to ' + v.layoutViewportWidth + 'px)' : ''}: ${(v.overflowOffenders || []).slice(0, 3).join('; ')}`);
     flag(v.nestedScroller, `the document does not scroll: ${v.nestedScroller?.el} scrolls ${v.nestedScroller?.scrollHeight}px inside it, so the flatplan, scroll shots and reveal check saw one screen. Judge the rest by hand, and say so`);
+    flag(v.notMeasured?.length, `not measured on this page, so check by hand: ${(v.notMeasured || []).join('; ')}`);
     flag(v.h1Count !== 1, `h1 count = ${v.h1Count}`);
     flag(v.unnamedControls?.length, `controls without accessible name: ${v.unnamedControls.slice(0, 5).join(', ')}`);
     flag(v.images?.missingAlt?.length, `images missing alt: ${v.images.missingAlt.length}`);
@@ -709,6 +735,8 @@ function summarize(r) {
 }
 
 let browser = await launch('audit_page', opts.chromium);
+// The first page a browser draws also pays for starting its compositor, a second or more. Draw one first, so the first width is not charged for it.
+await (async () => { const p = await browser.newPage({ viewport: { width: 800, height: 600 } }); await p.setContent('<body style="perspective:600px;background:linear-gradient(#fff,#999)"><h1 style="font-size:200px;transform:rotateX(40deg);will-change:transform">Warm</h1><svg width="400" height="200"><circle cx="90" cy="90" r="80"/></svg>'); await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.screenshot(); await p.close(); })().catch(() => {});
 const vps = opts.viewports.split(',').map((s) => { const [w, h] = s.toLowerCase().split('x').map(Number); return { width: w, height: h }; }).sort((a, b) => a.width - b.width);
 const reports = [];
 for (const raw of opts.urls) {
@@ -737,8 +765,8 @@ for (const raw of opts.urls) {
     if (shots.length && !report.sheet) report.sheet = await step('contact sheet', () => makeSheet(browser, shots, path.join(dir, 'sheet.jpg'), url));
     if (!report.unreachable && opts.planTiles > 0) {
       await step('pixel facts', () => addPixelFacts(browser, report));
-      if (!report.first) report.first = await step('first screen', () => makeFirst(browser, report, dir, url));
-      if (!report.flatplan) report.flatplan = await step('flatplan', () => makeFlatplan(browser, report, dir, url));
+      if (!report.first) report.first = await step('first screen', () => makeFirst(browser, report, dir));
+      if (!report.flatplan) report.flatplan = await step('flatplan', () => makeFlatplan(browser, report, dir));
     }
     return failed;
   };
@@ -758,3 +786,4 @@ for (const raw of opts.urls) {
 }
 await browser.close();
 if (opts.json) console.log(JSON.stringify(reports, null, 2));
+if (reports.some((r) => r.unreachable)) process.exitCode = 1;   // nothing was seen of that page, so nothing about it has passed

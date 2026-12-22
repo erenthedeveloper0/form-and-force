@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 // Score a jury and decide the verdict from it. Reads the jury's record
 // (.ff/jury.json: who judged, what evidence they saw, the cold read, the twin
-// test, a band and points for each of nine dimensions with evidence, the
+// test, a band and points for each of ten dimensions with evidence, the
 // disqualifiers and the findings) and checks it before it adds anything up:
 //   - the judge is not the builder defending its own rationale;
 //   - the evidence covers the page: the required widths, the whole page, its
@@ -12,6 +12,8 @@
 //     in words (the words are the judgement; the number only encodes it);
 //   - the marks do not contradict the measured evidence or the twin test;
 //   - no vague finding ("make it more premium") is accepted.
+// Beside the ten dimensions it shows what the taste review's three jurors marked (review.mjs), and from the same marks
+// how the page was made: material, response, hand-offs, signature and finish. A page whose taste did not pass cannot SHIP.
 // Then it computes the total, applies the thresholds and the disqualifiers, and
 // derives the verdict: SHIP, REFINE, REWORK or REDIRECT. A juror may be stricter
 // than the computed verdict, never more lenient.
@@ -27,21 +29,26 @@
 // references/jury.md §6. Zero dependencies; Node 18+.
 
 import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { latest, loadEvidence, record } from './evidence.mjs';
+import { optionError } from './input.mjs';
+import { limitsFor } from './limits.mjs';
 
-// Version 2 of the rubric (references/jury.md §6). Version 1 had eight dimensions led by
-// originality at 20 points; records marked on it are refused with a pointer to this one.
-const RUBRIC_VERSION = 2;
+// Version 3 of the rubric (references/jury.md §6). Version 1 had eight dimensions led by originality at 20
+// points. Version 2 had nine and no mark for the idea, so a well-made page without one could ship. Records
+// marked on either are refused with a pointer to this one.
+const RUBRIC_VERSION = 3;
 const RUBRIC = [
-  { id: 'art-direction', name: 'Art direction and visual impact', weight: 16, min: 12, asks: 'One concept held across image, type, colour, space and story, with the force to be remembered: a first screen and a peak that land' },
-  { id: 'composition', name: 'Composition and layout quality', weight: 14, min: 10, asks: 'Hierarchy, balance, rhythm, grid and space; sections composed for their content and varied within one system; the whole page as considered as its first screen' },
-  { id: 'motion', name: 'Motion and transitions', weight: 16, min: 12, asks: 'A motion system with a character: entrances, scroll, feedback and transitions choreographed by role, every trigger firing, interruptible, reduced motion designed, smooth' },
-  { id: 'imagery', name: 'Imagery and media direction', weight: 12, min: null, asks: 'Media chosen and directed for this subject: what each image says, its crop and focal point, its relation to the type, its sequence; real, lawful, sharp and in proportion' },
-  { id: 'components', name: 'Component and interaction craftsmanship', weight: 12, min: 9, asks: 'Components that work completely (every state, keyboard, touch, focus, interruption, clean-up) and are built visually for this project, not pasted from a library' },
-  { id: 'specificity', name: 'Subject specificity and site coherence', weight: 10, min: 8, asks: 'The subject communicated with real content and accurate claims; decisions connect to its facts; the conventions the visitor needs are kept; it could not be another company\'s site' },
-  { id: 'typography', name: 'Typography and hierarchy', weight: 7, min: null, asks: 'Suitable faces, clear roles, display and text contrast, proportion, readability, precise setting' },
-  { id: 'originality', name: 'Originality and distinctiveness', weight: 5, min: null, asks: 'A composition of its own, structurally different from the category template and from earlier work, distinctive where the subject earns it' },
+  { id: 'concept', name: 'Concept', weight: 14, min: 10, asks: 'One big idea that comes from this brand and could not run for a competitor; seen on the first screen, paid off in a signature moment, carried through the page, and quiet where it should be' },
+  { id: 'art-direction', name: 'Art direction and visual impact', weight: 12, min: 9, asks: 'One concept held across image, type, colour, space and story, with the force to be remembered: a first screen and a peak that land' },
+  { id: 'composition', name: 'Composition and layout quality', weight: 12, min: 9, asks: 'Hierarchy, balance, rhythm, grid and space; sections composed for their content and varied within one system; the whole page as considered as its first screen' },
+  { id: 'motion', name: 'Motion and transitions', weight: 14, min: 10, asks: 'A motion system with a character: entrances, scroll, feedback and transitions choreographed by role, every trigger firing, interruptible, reduced motion designed, smooth' },
+  { id: 'imagery', name: 'Imagery and media direction', weight: 11, min: null, asks: 'Media chosen and directed for this subject: what each image says, its crop and focal point, its relation to the type, its sequence; real, lawful, sharp and in proportion' },
+  { id: 'components', name: 'Component and interaction craftsmanship', weight: 11, min: 8, asks: 'Components that work completely (every state, keyboard, touch, focus, interruption, clean-up) and are built visually for this project, not pasted from a library' },
+  { id: 'specificity', name: 'Subject specificity and site coherence', weight: 8, min: 6, asks: 'The subject communicated with real content and accurate claims; decisions connect to its facts; the conventions the visitor needs are kept; it could not be another company\'s site' },
+  { id: 'typography', name: 'Typography and hierarchy', weight: 6, min: null, asks: 'Suitable faces, clear roles, display and text contrast, proportion, readability, precise setting' },
+  { id: 'originality', name: 'Originality and distinctiveness', weight: 4, min: null, asks: 'A composition of its own, structurally different from the category template and from earlier work, distinctive where the subject earns it' },
   { id: 'finish', name: 'Responsive, accessible and technical finish', weight: 8, min: null, asks: 'Precision at every width and state, accessible beyond the floor, fast, no rendered defects, nothing unfinished' },
 ];
 const PASS_TOTAL = 86;
@@ -68,7 +75,9 @@ const DISQUALIFIERS = [
   ['unfinished-sections', 'system', 'Unfinished or empty sections'],
   ['missing-content', 'system', 'Essential product content missing'],
   ['direction-mismatch', 'system', 'A major mismatch between the chosen direction and the build'],
+  ['unrelated-imagery', 'system', 'Imagery that does not belong to this brand'],
   ['generic-template', 'concept', 'Generic template output with no project-specific reason'],
+  ['swappable-concept', 'concept', 'A swappable concept: it would work as well with a competitor\'s name on it'],
 ];
 const VERDICTS = ['SHIP', 'REFINE', 'REWORK', 'REDIRECT'];
 const ROUNDS = { M: 1, L: 2, XL: 3, REVIEW: 1 };
@@ -88,6 +97,7 @@ const opt = (name) => { const i = argv.indexOf('--' + name); return i >= 0 && ar
 const die = (msg) => { console.error('jury_score: ' + msg); process.exit(2); };
 const bandOf = (share) => BANDS.find((b) => share < b.below).id;
 
+{ const wrong = optionError(argv, argv[0] === 'template' ? { values: ['scope'], flags: [] } : { values: ['previous'], flags: ['json'] }); if (wrong) die(wrong); }
 if (argv[0] === 'rubric') {
   if (argv.includes('--json')) console.log(JSON.stringify({ version: RUBRIC_VERSION, rubric: RUBRIC, passTotal: PASS_TOTAL, bands: BANDS, disqualifiers: DISQUALIFIERS.map(([id, level, name]) => ({ id, level, name })) }, null, 2));
   else {
@@ -109,7 +119,9 @@ if (argv[0] === 'template') {
       reducedMotion: true, floor: { status: 'PASS | FAIL | NOT RUN' }, uniqueness: { status: 'PASS | PARTIAL | FAIL | NOT RUN', file: '<uniqueness.mjs --json output saved to a file>' },
       interactions: { status: 'PASS | FAIL | NOT RUN', file: '<interactions.json written by interaction_check.mjs>' } },
     coldRead: { what: '', attitude: '', remember: '', blur: '', next: '', peak: '', swappable: '', phone: '', task: '' },
-    twinTest: { outcome: 'structural | first-screen | finish | worse', differences: [''], competitorSwap: '' },
+    conceptRead: { idea: '<the idea in one sentence, as you saw it, before reading the brief>', signature: '<the moment you would describe to a friend, and where it is>', carried: ['<where else on the page the idea is at work>'], quiet: '<where it steps back>' },
+    twinTest: { outcome: 'structural | first-screen | finish | worse', differences: [''], competitorSwap: '<what breaks when a competitor\'s name is put on it>', fitsCompetitor: 'true | false' },
+    images: [{ where: '<the image, and the screen it is on>', shows: '<what is in it>', belongs: 'true | false: does it have a reason to be on this brand\'s site' }],
     uniqueness: { identity: '', memorable: '', interaction: '', mistakenFor: '' },
     scores: Object.fromEntries(RUBRIC.map((d) => [d.id, { band: BANDS.map((b) => b.id).join(' | '), points: 0, evidence: ['<what is seen, and where: first.jpg at 1440, screen 4 of the flatplan, the strip, a measured fact>'] }])),
     critical: Object.fromEntries(DISQUALIFIERS.map(([id]) => [id, false])),
@@ -123,7 +135,6 @@ if (argv.includes('--help') || argv.includes('-h')) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(0);
 }
-for (const a of argv) if (a.startsWith('--') && !['--previous', '--json'].includes(a)) die(`unknown option ${a}. See --help.`);
 const file = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--previous') || '.ff/jury.json';
 const read = (f) => {
   let doc;
@@ -140,8 +151,10 @@ const scope = String(j.scope || '').toUpperCase();
 if (!ROUNDS[scope]) errors.push('scope must be M, L, XL or review (S work has no jury: the floor and a look are enough)');
 // A record on the first rubric cannot be read against this one: say so alone, rather than under a dozen errors
 // that only follow from it.
-if (j.scores && (j.scores.craft || j.scores.authenticity) && !j.scores.imagery) {
-  const why = `this record was marked on the eight-dimension rubric (version 1). Mark it again on the current one (version ${RUBRIC_VERSION}: jury_score.mjs rubric, or a blank record from jury_score.mjs template), from the same evidence`;
+const older = j.scores && (j.scores.craft || j.scores.authenticity) && !j.scores.imagery ? 'the eight-dimension rubric (version 1)'
+  : j.scores && !j.scores.concept && (Number(j.version) || 2) < RUBRIC_VERSION ? 'the nine-dimension rubric (version 2)' : null;
+if (older) {
+  const why = `this record was marked on ${older}. Mark it again on the current one (version ${RUBRIC_VERSION}: jury_score.mjs rubric, or a blank record from jury_score.mjs template), from the same evidence`;
   if (argv.includes('--json')) console.log(JSON.stringify({ status: 'INVALID', rubric: RUBRIC_VERSION, verdict: null, errors: [why], warnings: [], notes: [] }, null, 2));
   else console.log(`jury_score: ${file}\n  x ${why}\nJURY: INVALID. The record cannot be scored on this rubric.`);
   process.exit(2);
@@ -204,6 +217,9 @@ if (scope !== 'M' && ['peak', 'swappable', 'phone', 'task'].some((k) => !filled(
 const twin = j.twinTest || {};
 if (!['structural', 'first-screen', 'finish', 'worse'].includes(twin.outcome)) errors.push('twinTest.outcome must be structural, first-screen, finish or worse');
 if (twin.outcome === 'structural' && !(twin.differences || []).some(filled)) errors.push('a structural twin test lists the differences it saw');
+if (typeof twin.fitsCompetitor !== 'boolean') errors.push('twinTest.fitsCompetitor must be true or false: put a competitor\'s name and logo on the page. Does it still work?');
+const read1 = j.conceptRead || {};
+if (scope !== 'M' && ['idea', 'signature', 'quiet'].some((k) => !filled(read1[k]))) errors.push('the concept read is incomplete (conceptRead: idea, signature, quiet): say the idea as you saw it, before you read what it was meant to be');
 const u = j.uniqueness || {};
 for (const k of ['identity', 'memorable', 'interaction', 'mistakenFor']) if (!filled(u[k])) errors.push(`uniqueness.${k} is not answered (the jury's half of the ten questions: references/jury.md §5)`);
 
@@ -259,6 +275,13 @@ const weightOf = (id) => RUBRIC.find((d) => d.id === id).weight;
 // Originality has no minimum of its own (it is 5 points): strong or above is what the evidence can contradict.
 const strongAt = (id) => mark(id) >= weightOf(id) * 0.7;
 if (['finish', 'worse'].includes(twin.outcome) && strongAt('originality')) errors.push(`the twin test found differences of ${twin.outcome === 'worse' ? 'no benefit' : 'finish only'}, and originality is marked strong or above. Both cannot be true`);
+// The idea: what the swap, the twin and the reads say has to agree with its mark.
+if (twin.fitsCompetitor === true && !open.some((o) => o.id === 'swappable-concept')) errors.push('the page still works with a competitor\'s name on it (twinTest.fitsCompetitor): record critical.swappable-concept, with what could be anybody\'s');
+if ((twin.fitsCompetitor === true || ['finish', 'worse'].includes(twin.outcome)) && strongAt('concept')) errors.push('concept is marked strong or above while the page would fit a competitor, or differs from the twin in finish only. Both cannot be true');
+if (scope !== 'M' && strongAt('concept') && !(Array.isArray(read1.carried) ? read1.carried : []).some(filled)) errors.push('concept is marked strong or above and conceptRead.carried names no place past the first screen: an idea that stops there is an opening');
+const strangers = (Array.isArray(j.images) ? j.images : []).filter((x) => x && x.belongs === false);
+if (strangers.length && !open.some((o) => o.id === 'unrelated-imagery')) errors.push(`${strangers.length} image(s) do not belong to this brand (${strangers.map((x) => x.where || x.shows).slice(0, 2).join('; ')}): record critical.unrelated-imagery, with where they are`);
+if (strangers.length && strongAt('imagery')) errors.push('imagery is marked strong or above while an image does not belong. Both cannot be true');
 if (interStatus === 'FAIL' && !open.some((o) => INTERACTION_DQ.includes(o.id))) {
   const failedRuns = interReport ? [...(interReport.interactions || []), ...(interReport.probes || [])].filter((r) => r.status === 'FAIL').map((r) => r.id) : [];
   errors.push(`the interaction check failed${failedRuns.length ? ` (${[...new Set(failedRuns)].slice(0, 4).join(', ')})` : ''}: record critical.dead-interactions or critical.broken-animation-states with where it is, or, if the check's plan was wrong, fix the plan and run it again`);
@@ -267,6 +290,7 @@ if (interStatus === 'FAIL' && strongAt('components')) errors.push('components is
 if (uniqReport) {
   const failed = new Set((uniqReport.checks || []).filter((c) => c.status === 'FAIL').map((c) => c.id));
   if (failed.has('template') && !open.some((o) => o.id === 'generic-template')) errors.push('the uniqueness gate measured the page as a category template; record critical.generic-template, or justify the structure in the direction file and run the gate again');
+  if (failed.has('clone') && !open.some((o) => o.id === 'generic-template')) errors.push('the uniqueness gate measured the page as one of the kit\'s own layouts or an earlier project; record critical.generic-template with its name, or draw the page\'s own structure and run the gate again');
   if (failed.has('direction') && !open.some((o) => o.id === 'direction-mismatch')) errors.push('the uniqueness gate measured a mismatch between the chosen frame and the build; record critical.direction-mismatch, or record why the change was a decision');
   if (failed.has('template') && strongAt('originality')) errors.push('originality is marked strong or above while the page measures as a category template');
   if (failed.has('motion') && !findings.some((f) => /motion|reveal|fade|choreograph|moment/i.test(`${f.seen || ''} ${f.where || ''} ${f.change || ''} ${f.why || ''} ${f.category || ''}`))) errors.push('the uniqueness gate measured one fade-up as the page\'s whole entrance vocabulary; record a finding about the motion (which sections get their own moment, and how), or justify it in the direction');
@@ -274,6 +298,8 @@ if (uniqReport) {
 }
 
 // ---- the verdict ----
+const PRODUCTION = ['material', 'response', 'handoffs', 'signature', 'finish'];
+const readPlan = () => { try { const p = JSON.parse(fs.readFileSync(path.join('.ff', 'plan.json'), 'utf8')); return p && typeof p === 'object' ? p : null; } catch { return null; } };
 const below = marks.filter((m) => m.belowMin).map((m) => m.id);
 // Nothing may be weak, in any register: a weak mark on a dimension without a minimum still blocks SHIP.
 const weak = marks.filter((m) => m.band === 'weak' && m.min === null).map((m) => m.id);
@@ -286,10 +312,12 @@ const mismatchOnly = openAt('system') && open.some((o) => o.id === 'direction-mi
 const belowText = (id) => `${id.replace('-', ' ')} ${mark(id)}/${weightOf(id)} below ${minOf(id)}`;
 // Under its minimum, each of these sends the work back to the system it was derived from.
 const SYSTEM_MINS = ['art-direction', 'composition', 'motion'];
-if ((serious('concept') || openAt('concept') || ['finish', 'worse'].includes(twin.outcome) || unoriginal || below.includes('specificity')) && !mismatchOnly) {
+// Under its minimum, each of these sends it back to the idea.
+const IDEA_MINS = ['concept', 'specificity'];
+if ((serious('concept') || openAt('concept') || ['finish', 'worse'].includes(twin.outcome) || unoriginal || IDEA_MINS.some((id) => below.includes(id))) && !mismatchOnly) {
   computed = 'REDIRECT';
-  because = [serious('concept') && 'a concept-level finding', openAt('concept') && 'generic template output', ['finish', 'worse'].includes(twin.outcome) && `the twin test found ${twin.outcome === 'worse' ? 'the twin would serve better' : 'differences of finish only'}`,
-    unoriginal && `originality ${mark('originality')}/${weightOf('originality')} is weak`, below.includes('specificity') && belowText('specificity')].filter(Boolean).join('; ');
+  because = [serious('concept') && 'a concept-level finding', ...open.filter((o) => o.level === 'concept').map((o) => o.name.toLowerCase()), ['finish', 'worse'].includes(twin.outcome) && `the twin test found ${twin.outcome === 'worse' ? 'the twin would serve better' : 'differences of finish only'}`,
+    unoriginal && `originality ${mark('originality')}/${weightOf('originality')} is weak`, ...IDEA_MINS.filter((id) => below.includes(id)).map(belowText)].filter(Boolean).join('; ');
 } else if (serious('system') || openAt('system') || twin.outcome === 'first-screen' || SYSTEM_MINS.some((id) => below.includes(id)) || mismatchOnly) {
   computed = 'REWORK';
   because = [serious('system') && 'a system-level finding', ...open.filter((o) => o.level === 'system').map((o) => o.name.toLowerCase()), twin.outcome === 'first-screen' && 'the device shapes the first screen only',
@@ -300,14 +328,26 @@ if ((serious('concept') || openAt('concept') || ['finish', 'worse'].includes(twi
   because = [total < PASS_TOTAL && `${total}/100 is below ${PASS_TOTAL}`, ...below.map(belowText), weak.length && `${weak.join(', ')} marked weak`, ...open.filter((o) => o.level === 'execution').map((o) => o.name.toLowerCase()), serious('execution') && 'execution findings remain', floorStatus !== 'PASS' && `the floor is ${floorStatus}`].filter(Boolean).join('; ');
 } else { computed = 'SHIP'; because = `${total}/100, every minimum met, nothing disqualifying open`; }
 
+// Taste and production, from the three jurors of the best round. They add nothing to the hundred; they can hold a SHIP back.
+const plan = readPlan(), review = latest(loadEvidence(), 'taste review');
+let taste = null;
+if (review) {
+  let round = null; try { round = JSON.parse(fs.readFileSync(path.join('.ff', 'review', `round-${review.best}`, 'result.json'), 'utf8')); } catch { /* the marks are in the evidence too */ }
+  const all = Object.assign({}, ...((round && round.jurors) || []).map((x) => Object.fromEntries(Object.entries(x.marks).map(([k, m]) => [k, m.mark])))), made = PRODUCTION.filter((k) => all[k]).map((k) => [k, all[k]]);
+  taste = { verdict: review.bestVerdict === 'PASS' ? 'PASS' : review.verdict, round: review.best, marks: review.bestMarks || review.marks, production: made.length === PRODUCTION.length ? { total: made.reduce((n, [, m]) => n + m, 0), of: PRODUCTION.length * 5, marks: Object.fromEntries(made) } : null };
+}
+const heldBy = plan && plan.taste && (!taste || taste.verdict !== 'PASS') ? (taste ? `the taste review ${taste.verdict === 'STOP' ? 'stopped without a pass' : 'has not passed'} (${Object.entries(taste.marks).map(([k, n]) => `${k} ${n}/25`).join(', ')})` : 'no taste review has judged this page') : null;
+
 const stated = String(j.verdict || '').toUpperCase();
 if (!VERDICTS.includes(stated)) errors.push('verdict must be SHIP, REFINE, REWORK or REDIRECT');
 else if (VERDICTS.indexOf(stated) < VERDICTS.indexOf(computed)) errors.push(`the stated verdict ${stated} is more lenient than the marks allow (${computed}: ${because})`);
 else if (stated !== computed && !filled(j.reason)) errors.push(`the stated verdict ${stated} is stricter than the marks (${computed}); give the reason in one sentence`);
-const verdict = VERDICTS.includes(stated) && VERDICTS.indexOf(stated) >= VERDICTS.indexOf(computed) ? stated : computed;
+const byMarks = VERDICTS.includes(stated) && VERDICTS.indexOf(stated) >= VERDICTS.indexOf(computed) ? stated : computed;
+const verdict = byMarks === 'SHIP' && heldBy ? 'REFINE' : byMarks;
+if (verdict !== byMarks) because = `${because}, but ${heldBy}`;
 
 // ---- rounds ----
-const round = Number(j.round) || 1, limit = ROUNDS[scope] || 1;
+const round = Number(j.round) || 1, limit = limitsFor().rounds ?? (ROUNDS[scope] || 1);
 const notes = [];
 if (round > limit) errors.push(`round ${round} is past the limit of ${limit} for ${scope} work: stop, and report the verdict and what is open`);
 else if (round === limit && verdict !== 'SHIP') notes.push(`this was the last round (${round} of ${limit}): stop and report what is open, with what closing it would take`);
@@ -323,12 +363,13 @@ if (prev) {
 
 const status = errors.length ? 'INVALID' : blocked ? 'BLOCKED' : verdict;
 const out = { status, rubric: RUBRIC_VERSION, verdict: errors.length ? null : verdict, computed, because, total, passTotal: PASS_TOTAL, marks, belowMinimum: below, weak, open, findings: findings.length,
-  floor: floorStatus, uniqueness: uniqStatus, interactions: interStatus, juror: juror.context || null, round, limit, persisting, errors, warnings, notes };
+  floor: floorStatus, uniqueness: uniqStatus, interactions: interStatus, taste, juror: juror.context || null, round, limit, persisting, errors, warnings, notes };
 if (argv.includes('--json')) console.log(JSON.stringify(out, null, 2));
 else {
   console.log(`jury_score: ${file} · ${scope} · round ${round} of ${limit} · judged by ${juror.context || '?'}`);
   for (const m of marks) console.log(`  ${String(m.points).padStart(4)}/${String(m.weight).padEnd(2)} ${m.band.padEnd(13)} ${m.id}${m.belowMin ? `   below the minimum of ${m.min}` : ''}`);
   console.log(`  ${String(total).padStart(4)}/100 (pass at ${PASS_TOTAL}) · floor ${floorStatus} · uniqueness ${uniqStatus} · interactions ${interStatus} · ${open.length} disqualifier(s) open · ${findings.length} finding(s)`);
+  if (taste) console.log(`  Taste ${Object.values(taste.marks).reduce((a, b) => a + b, 0)}/75 (${Object.entries(taste.marks).map(([k, n]) => `${k} ${n}`).join(' · ')}), ${taste.verdict === 'PASS' ? 'passed' : taste.verdict === 'STOP' ? 'stopped without a pass' : 'not passed'} in round ${taste.round}${taste.production ? ` · production ${taste.production.total}/${taste.production.of} (${Object.entries(taste.production.marks).map(([k, n]) => `${k} ${n}`).join(' · ')})` : ''}`);
   for (const o of open) console.log(`  ! ${o.name}: ${o.where}`);
   for (const e of errors) console.log(`  x ${e}`);
   for (const w of warnings) console.log(`  ? ${w}`);
