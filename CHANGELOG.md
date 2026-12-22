@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.5.1] - 2026-12-19
+## [0.5.1] - 2026-12-22
 
 The concept engine. 0.5.0 made choices concrete by dealing them from fixed tables, and its sites were polished and alike: one brief over 40 seeds gave 4 type pairs, 3 palettes and the same signature part in 120 of 120 frames, on layouts pasted from the kit. Now the model invents an idea from the brand's own facts, scripts refuse the ones that would fit anybody, and the kit carries out the one that is chosen.
 
