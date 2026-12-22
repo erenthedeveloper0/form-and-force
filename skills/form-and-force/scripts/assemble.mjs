@@ -130,15 +130,16 @@ function build() {
     files[path.basename(out)] = page;
   } else files['acts.html'] = sections + '\n';
   // From here on one hand finishes the page. What that hand changed is not written over.
-  const seal = path.join(b.dir, '.ff', 'assembled.json'); let was = {}; try { was = JSON.parse(fs.readFileSync(seal, 'utf8')).files || {}; } catch { /* the first time */ }
+  const seal = path.join(b.dir, '.ff', 'assembled.json'); let last = {}; try { last = JSON.parse(fs.readFileSync(seal, 'utf8')); } catch { /* the first time */ } const was = last.files || {}, shape = shapeDigest(b.flow);
   const at = (f) => path.join(to, f), key = (f) => path.relative(b.dir, at(f)), touched = Object.keys(files).filter((f) => fs.existsSync(at(f)) && was[key(f)] !== fileDigest(at(f)) && !(shell && path.resolve(shell) === at(f)) && fs.readFileSync(at(f), 'utf8') !== files[f]);
   if (touched.length && !flag('force')) throw new Stop(`${touched.join(', ')} ${touched.length > 1 ? 'were' : 'was'} changed by hand since ${touched.length > 1 ? 'they were' : 'it was'} joined, and nothing was written. Work on in the page, or --force to join again from the acts`);
   for (const [f, text] of Object.entries(files)) { fs.mkdirSync(path.dirname(at(f)), { recursive: true }); fs.writeFileSync(at(f), text); }
   const shared = path.join(src, 'shared'); if (fs.existsSync(shared)) fs.cpSync(shared, path.join(to, 'shared'), { recursive: true });
-  // The page as it was joined, to see later that what the finishing hand says it took out was really there.
-  const kept = path.join(b.dir, '.ff', 'assembled'); fs.rmSync(kept, { recursive: true, force: true }); for (const f of Object.keys(files)) if (f !== 'ff-stage.js') { fs.mkdirSync(path.dirname(path.join(kept, f)), { recursive: true }); fs.writeFileSync(path.join(kept, f), files[f]); }
-  fs.writeFileSync(seal, JSON.stringify({ at: new Date().toISOString(), files: Object.fromEntries(Object.keys(files).map((f) => [key(f), fileDigest(at(f))])) }, null, 2) + '\n');
-  record('assemble', { pass: true, acts: acts.map((a) => a.id), shape: shapeDigest(b.flow) }, b.dir);
+  // The page as it was first joined, to see later that what the finishing hand says it took out was really there. That hand
+  // may work in the acts and join again, so the first one stays for as long as the score is the same.
+  const kept = path.join(b.dir, '.ff', 'assembled'); if (!fs.existsSync(kept) || last.shape !== shape) { fs.rmSync(kept, { recursive: true, force: true }); for (const f of Object.keys(files)) if (f !== 'ff-stage.js') { fs.mkdirSync(path.dirname(path.join(kept, f)), { recursive: true }); fs.writeFileSync(path.join(kept, f), files[f]); } }
+  fs.writeFileSync(seal, JSON.stringify({ at: new Date().toISOString(), shape, files: Object.fromEntries(Object.keys(files).map((f) => [key(f), fileDigest(at(f))])) }, null, 2) + '\n');
+  record('assemble', { pass: true, acts: acts.map((a) => a.id), shape }, b.dir);
   console.log(`ASSEMBLED: ${acts.length} acts in the order of the score, in ${path.relative(process.cwd(), to) || '.'}: ${Object.keys(files).join(', ')}\n${shell && !/\bplay\s*\(/.test(files[path.basename(out)]) ? 'The page has to start it: import { play } from \'./acts.js\'; play({ gsap, ScrollTrigger, Lenis, THREE })\n' : ''}You are the only hand now. Look at it whole, then: node seams.mjs <url>`);
   return 0;
 }

@@ -393,7 +393,8 @@ node scripts/motion_strip.mjs <url|file> --trigger <what> [options]
 
 | Option | |
 |---|---|
-| `--before <trigger>` | One action first, at normal speed (open a menu, then capture its hover) |
+| `--before <trigger>` | One action first, at normal speed (open a menu, then capture its hover). `scroll:<px>` goes to a place on the page |
+| `--until <selector>` | Then wait, up to 30 seconds, until this is on the page. For a moment that the page brings by itself |
 | `--span <ms>` | Animation time covered. Default 900; 1800 for `load` |
 | `--frames <n>` | Frames across the span. Default 10 |
 | `--rate <n>` | Slow-motion factor. Default 0.1 (ten times slower) |

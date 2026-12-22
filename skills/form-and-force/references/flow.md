@@ -170,7 +170,7 @@ The signature is brought in first, because the others share what it shares. Each
 
 ## 9. One hand finishes the page
 
-From here there is one hand, yours. Parts made well by several people do not make one page.
+From here there is one hand, yours. Parts made well by several people do not make one page. Work in the joined page, or in the acts and join them again with `--force`: one of the two, because joining writes over the page.
 
 1. **One finish.** One element with `data-finish` holds the grain, the grade and the light of the page. Take out whatever the acts brought.
 2. **One motion.** Two or three curves and the durations they go with. Give every tween one of them.

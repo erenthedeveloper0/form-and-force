@@ -36,7 +36,7 @@ Run `npx playwright install chromium` in the directory where Playwright is insta
 Heavy WebGL can stall in headless Chromium, which draws it in software. Set `FF_GL=gpu` to draw it on your graphics chip, raise `--wait`, audit a lighter route, and check the experience in a headed browser or on a device. Say in the report what was not observed.
 
 **`motion_strip` says it could not reach the trigger's element.**
-The selector did not match a visible element within 8 seconds. Check the selector, and use `--before` when something has to be opened first (a menu before its item).
+The selector did not match a visible element within 8 seconds. Check the selector, and use `--before` when something has to be opened first (a menu before its item). When the moment comes only after a while, `--until <selector>` waits for it.
 
 **`interaction_check` fails a step that looks right in the browser.**
 After each action it waits until nothing finite is animating, up to `--settle` (2500 ms by default). Motion driven by a hand-written `requestAnimationFrame` loop is invisible to that wait, so the check can run before the state arrives: give that step a `wait:<ms>` in the inventory. If the selector in the plan no longer exists, correct the plan. Never mark around a failure: the failure screenshot (`fail-<id>-<width>-<motion>.jpg`) shows what the page looked like when the check ran.

@@ -22,6 +22,7 @@ Then taste and flow. The two sites built with the concept engine had an idea and
 - **One stage for the whole page** (`assets/stage/ff-stage.js`): one clock, one WebGL canvas, one scroller, values handed from act to act, reduced motion and clean-up. A scene that has not changed is not drawn again.
 - **Scanned surfaces, light and models** (`assets.mjs material`) from Poly Haven and ambientCG, both CC0, with the checksum where the library gives one and a credit line for each file. Material that jurors mark low twice has to change its source; another shader does not count.
 - **Taste and production in the jury's report**, beside the ten dimensions. A page whose taste review has not passed cannot ship, whatever its total.
+- **A film can wait for its moment.** `motion_strip.mjs --before scroll:<px> --until <selector>` goes to a place on the page and films from when something has come. The strongest moment of a page is often one that takes a while, and it could not be filmed before.
 - **The films can use the graphics chip.** `FF_GL=gpu` draws WebGL pages with it. One film of a heavy scene took 40 seconds without and 13 with it.
 - **[Taste and flow](docs/guides/taste-and-flow.md)**, a guide, and two studies of the sources behind it: [taste](research/TASTE_RESEARCH.md) and [flow](research/FLOW_RESEARCH.md). Taste Skill was read from its source. Its mechanisms are credited in the [notices](THIRD_PARTY_NOTICES.md), and nothing was copied.
 - **The concept stage** ([concept.md](skills/form-and-force/references/concept.md), `concept.mjs`, `concept.json`, `concept_check.mjs`). For a page or a site, `start.mjs` no longer deals three frames: it asks for at least a dozen ideas, each grown from a named fact of the subject by one of the recorded moves, keeps the ones that survive, and pushes three into full treatments with an opening, a signature moment and the places where the idea works again. A script refuses an idea that stands on no fact or still works with a rival's name on it, a worn-out move without a reason, two treatments that are one idea, and whatever the brief ruled out.
@@ -53,6 +54,8 @@ Then taste and flow. The two sites built with the concept engine had an idea and
 ### Fixed
 - **Evidence written by two tools at once** is kept. One of the lines used to be lost.
 - **The audit waits for a scene to have its turn.** A caption in a scene held by `position: sticky` was called never revealed when its turn fell between two scroll steps, and a line still rising out of its mask was called cut off. A line that stays cut inside a mask used to be missed, because the audit scrolled the mask itself; now it is named.
+- **A film strip no longer prints the address of its page.** In a blind choice it told the juror which version was which.
+- **What the finishing hand takes out in an act counts** after the acts are joined again. The page as it was first joined stays as the reference for as long as the score is the same.
 - **A picture search** asks Openverse for no more than it gives without an account, and reads a second page when it needs one. It used to be refused.
 - **Checking a proposal while the critic is still reading** does not count as one of the three tries.
 - **The guide to the jury** listed the marks of 0.5.0. It lists the ten that the tool uses.

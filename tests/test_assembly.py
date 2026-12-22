@@ -222,6 +222,24 @@ class OneHand(Joined):
                 self.assertEqual(out.returncode, 1, out.stdout)
                 self.assertRegex(out.stdout, want)
 
+    def test_what_was_taken_out_in_an_act_still_counts_when_the_page_is_joined_again(self):
+        self.acts()
+        self.join()
+        first = self.ff / "acts" / "A4" / "act.css"
+        first.write_text(re.sub(r'\[data-act="A4"\] \.A4-extra[^}]*\}', "", first.read_text(encoding="utf-8")), encoding="utf-8")
+        for _ in range(2):   # joined again more than once: it is the first page that counts
+            self.assertEqual(self.join("--force").returncode, 0)
+        self.note()
+        self.record("seams", **{"pass": True, "faults": []})
+        out = self.finish()
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        # Another score is another page, and what the old one had is not what was taken out of it.
+        flow = load(self.ff / "flow.json")
+        flow["acts"][1]["technique"] = "another way of making it"
+        (self.ff / "flow.json").write_text(json.dumps(flow), encoding="utf-8")
+        self.join("--force")
+        self.assertNotIn("A4-extra", (self.ff / "assembled" / "acts.css").read_text(encoding="utf-8"))
+
     @needs_browser
     def test_the_built_page_is_measured_and_every_seam_laid_out(self):
         self.acts()

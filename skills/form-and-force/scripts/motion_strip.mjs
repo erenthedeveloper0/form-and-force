@@ -16,7 +16,10 @@
 //   key:<Key>                 a key press, e.g. key:Escape
 //   scroll:<from>-<to>        scroll positions in px, sampled evenly (scrubbed and scroll-triggered motion)
 // Options:
-//   --before <trigger>        Run one action first, at normal speed (e.g. open the menu, then capture its hover)
+//   --before <trigger>        Run one action first, at normal speed (e.g. open the menu, then capture its hover);
+//                             scroll:<px> goes to a place on the page
+//   --until <selector>        Then wait, up to 30 s, until this is on the page: for a moment that the page brings
+//                             by itself, some time after one has arrived
 //   --span <ms>               Animation time to cover (default 900; 1800 for load)
 //   --frames <n>              Frames across the span (default 10)
 //   --rate <n>                Slow-motion factor (default 0.1 = ten times slower)
@@ -48,12 +51,13 @@ import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
 
 const args = process.argv.slice(2);
-const opts = { target: null, trigger: null, before: null, span: null, frames: 10, rate: 0.1, interrupt: null, exit: null, clip: null, viewport: '1440x900', reduced: false, wait: 1200, out: null, json: false };
+const opts = { target: null, trigger: null, before: null, until: null, span: null, frames: 10, rate: 0.1, interrupt: null, exit: null, clip: null, viewport: '1440x900', reduced: false, wait: 1200, out: null, json: false };
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   const next = () => args[++i];
   if (a === '--trigger') opts.trigger = next();
   else if (a === '--before') opts.before = next();
+  else if (a === '--until') opts.until = next();
   else if (a === '--span') opts.span = Number(next());
   else if (a === '--frames') opts.frames = Number(next());
   else if (a === '--rate') opts.rate = Number(next());
@@ -73,7 +77,7 @@ for (let i = 0; i < args.length; i++) {
   else opts.target = a;
 }
 const fail = (m) => { console.error('motion_strip: ' + m); process.exit(2); };
-{ const wrong = optionError(args, { values: ['trigger', 'before', 'span', 'frames', 'rate', 'interrupt', 'exit', 'clip', 'viewport', 'wait', 'out'], flags: ['reduced', 'json'] }); if (wrong) fail(wrong); }
+{ const wrong = optionError(args, { values: ['trigger', 'before', 'until', 'span', 'frames', 'rate', 'interrupt', 'exit', 'clip', 'viewport', 'wait', 'out'], flags: ['reduced', 'json'] }); if (wrong) fail(wrong); }
 if (!opts.target) fail('pass a URL or an HTML file. See --help.');
 if (!/^[a-z]+:\/\//i.test(opts.target) && !fs.existsSync(opts.target)) fail(`no such file: ${opts.target}`);
 const parseTrigger = (text) => {
@@ -83,8 +87,9 @@ const parseTrigger = (text) => {
 };
 const trigger = parseTrigger(opts.trigger);
 if (!trigger) fail('--trigger takes load, hover:<selector>, click:<selector>, focus:<selector>, key:<Key> or scroll:<from>-<to>');
-const before = opts.before ? parseTrigger(opts.before) : null;
-if (opts.before && (!before || before.kind === 'load' || before.kind === 'scroll')) fail('--before takes hover:, click:, focus: or key:');
+const before = /^scroll:\d+$/.test(opts.before || '') ? { kind: 'place', arg: Number(opts.before.slice(7)) } : opts.before ? parseTrigger(opts.before) : null;
+if (opts.before && (!before || before.kind === 'load' || before.kind === 'scroll')) fail('--before takes hover:, click:, focus:, key: or scroll:<px>');
+if (opts.until && trigger.kind === 'load') fail('--until waits before a trigger, and load has nothing before it');
 const interactive = ['hover', 'click', 'focus', 'key'].includes(trigger.kind);
 const exitWith = opts.exit && opts.exit !== 'undo' ? parseTrigger(opts.exit) : null;
 if (opts.exit && !interactive) fail('--exit needs a hover:, click:, focus: or key: trigger to come back from');
@@ -176,6 +181,7 @@ async function act(page, t, inverse = false) {
   if (t.kind === 'click') return narrow ? page.tap(t.arg, { timeout: 8000 }) : page.click(t.arg, { timeout: 8000 });
   if (t.kind === 'focus') return page.locator(t.arg).first().evaluate((el, off) => (off ? el.blur() : el.focus()), inverse);
   if (t.kind === 'key') return page.keyboard.press(t.arg);
+  if (t.kind === 'place') return page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), t.arg);
   return null;
 }
 
@@ -255,6 +261,10 @@ async function capture(browser, reduced) {
       await visit(page, { waitUntil: 'load', timeout: 45000 });
       await sleep(opts.wait);
       if (before) { await act(page, before); await sleep(700); }
+      if (opts.until) {                                               // reduced motion may have no such moment: its strip shows what stands there instead
+        const came = await page.waitForSelector(opts.until, { state: 'attached', timeout: reduced ? 3000 : 30000 }).then(() => true, () => false);
+        if (!came && !reduced) throw new Error(`"${opts.until}" never came: nothing on the page matched it in 30 s after ${opts.before || 'loading'}`);
+      }
       clip = await clipFor(page);
       await setRate(opts.rate);
       await shoot('before', clip);
@@ -370,7 +380,8 @@ const hint = spanHint(runs[0]);
 
 const strip = (r) => `<h2>${r.tag === 'reduced' ? 'prefers-reduced-motion: reduce' : 'full motion'} · ${esc(opts.trigger)}${trigger.kind === 'scroll' ? '' : ` · slowed ×${opts.rate}`}</h2><div class="strip">${r.frames.map((f) => `<figure><img src="${dataUri(f.file)}"><figcaption>${esc(f.label)}</figcaption></figure>`).join('')}</div>`;
 const perRow = runs[0].frames.length <= 8 ? runs[0].frames.length : Math.ceil(runs[0].frames.length / Math.ceil(runs[0].frames.length / 8));
-const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .strip{display:grid;grid-template-columns:repeat(${perRow},max-content);gap:6px} .strip img{height:${perRow > 6 ? 200 : 260}px}</style><h1>motion strip · ${esc(url)}</h1>${runs.map(strip).join('')}`;
+// The picture does not say whose page it is: strips are what jurors choose between without being told. The report says it.
+const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .strip{display:grid;grid-template-columns:repeat(${perRow},max-content);gap:6px} .strip img{height:${perRow > 6 ? 200 : 260}px}</style><h1>motion strip</h1>${runs.map(strip).join('')}`;
 const sheet = await renderHtml(browser, html, path.join(dir, 'strip.jpg'), { quality: 74 });
 await browser.close();
 await opened.close();

@@ -294,6 +294,24 @@ class MotionStrip(Rendered):
         self.assertTrue(report["touch"])
         self.assertEqual(report["runs"][0]["animations"], [])
 
+    def test_a_moment_that_comes_after_a_while_is_waited_for(self):
+        page = Path(self.tmp, "late.html")
+        page.write_text("""<!doctype html><html lang="en"><title>x</title><style>body{margin:0;height:3000px}#go{position:absolute;top:1300px;left:40px;transition:transform 300ms ease-out}#go.gone{transform:translateX(200px)}</style><button id="go">Brake</button><script>
+let at=0;addEventListener('scroll',()=>{if(!at&&scrollY>800)at=setTimeout(()=>go.classList.add('here'),1500)});go.onclick=()=>go.classList.contains('here')&&go.classList.add('gone')</script>""", encoding="utf-8")
+        film = lambda *more: self.strip(page, "--trigger", "click:#go", "--before", "scroll:1000", "--span", "400", *more)["runs"][0]["animations"]
+        self.assertEqual([a["props"] for a in film("--until", "#go.here")], [["transform"]])
+        self.assertEqual(film(), [], "without the wait the press comes before there is anything to press")
+        early = tool("motion_strip.mjs", page, "--trigger", "load", "--until", "#go.here")
+        self.assertEqual((early.returncode, "nothing before it" in early.stderr), (2, True), early.stderr)
+
+    def test_a_strip_does_not_say_whose_page_it_shows(self):
+        pictures = []
+        for name in ("version-a", "the-one-i-would-pick"):
+            page = Path(self.tmp, f"{name}.html")
+            page.write_text('<!doctype html><html lang="en"><title>x</title><body style="margin:0;height:2000px;background:linear-gradient(#fff,#345)">', encoding="utf-8")
+            pictures.append(Path(self.strip(page, "--trigger", "scroll:0-400")["strip"]).read_bytes())
+        self.assertEqual(*pictures, "one page at two addresses gives two different strips: a juror could tell the versions apart")
+
     def test_clip_frames_one_element_for_load_and_scroll(self):
         report = self.strip("motion-crafted.html", "--trigger", "load", "--clip", "h1", "--span", "300")
         width, height = jpeg_size(Path(report["dir"], "full-00.jpg"))
