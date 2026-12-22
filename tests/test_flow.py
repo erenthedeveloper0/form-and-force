@@ -7,9 +7,12 @@ failing case is one of them with one thing changed.
 """
 import copy
 import json
+import os
 import re
 import shutil
+import time
 import unittest
+from pathlib import Path
 
 from support import NODE, require, run
 from test_review import PIXEL
@@ -323,6 +326,12 @@ class Choosing(Flow):
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
         self.assertEqual(load(self.ff / "flow.json")["arc"]["id"], "zoom-in")
         self.assertIn("make the second part half as long", out.stdout)
+        # Work on the score since then is laid aside, not written over.
+        d = load(self.ff / "flow.json")
+        d["acts"][0]["copy"] = "The words somebody wrote by hand"
+        (self.ff / "flow.json").write_text(json.dumps(d), encoding="utf-8")
+        self.assertIn("set-aside-1.json", self.flow("choose").stdout)
+        self.assertIn("wrote by hand", (self.ff / "scores" / "set-aside-1.json").read_text(encoding="utf-8"))
 
     def test_the_author_is_not_the_critic(self):
         self.flow("score-brief")
@@ -358,6 +367,11 @@ class Choosing(Flow):
         self.flow("choose")
         kept = json.dumps(load(self.env["FF_HISTORY"]))
         self.assertIn('"arc": "countdown"', kept)
+        # From a folder inside it, a project is still itself, and not one that came before.
+        inside = Path(self.dir, "src")
+        inside.mkdir()
+        out = run([NODE, str(SCRIPTS / "flow.mjs"), "check"], cwd=inside, env=self.env)
+        self.assertNotIn("one of the last runs", out.stdout + out.stderr)
         self.assertIn("reveal", kept)
 
 
@@ -373,6 +387,8 @@ class Chosen(Flow):
         shape, sig = self.digests()
         self.record("score choice", **{"pass": True, "pick": "A", "total": 24})
         self.record("taste pick", name="signature", of=3, jurors=3)
+        s = load(self.ff / "flow.json")["signature"]
+        self.record("signature", **{"pass": True, "picked": s.get("picked"), "technique": s["technique"], "jurors": 3, "signature": sig})
         self.record("spike review", **{"pass": True, "total": 20, "round": 1, "signature": sig, "shape": shape, **(spike or {})})
         self.record("storyboard review", **{"pass": True, "total": 20, "round": 1, "shape": shape, **(board or {})})
         shots = self.ff / "storyboard" / "shots"
@@ -402,11 +418,27 @@ class Signature(Chosen):
         out = self.flow("signature", "--take")
         self.assertNotEqual(out.returncode, 0)
 
+    def test_every_film_is_in_the_choice_and_three_choose(self):
+        films = [f".ff/signature/{s}/strip.jpg" for s in ("S1", "S2", "S3")]
+        def take(**pick):
+            self.record("taste pick", **{"name": "signature", "winner": films[1], "of": 3, "jurors": 3, "order": films, "who": ["fresh-context"] * 3, **pick})
+            return self.flow("signature", "--take")
+        self.assertIn("the choice was made without S3", take(order=films[:2], of=2).stderr)
+        self.assertIn("1 juror(s) chose. Three do", take(jurors=1, who=["fresh-context"]).stderr)
+        for who in (["user"], ["self-cold"]):
+            self.assertIn("SIGNATURE: S2", take(jurors=1, who=who).stdout)
+        self.assertTrue(load(self.ff / "evidence.json")["runs"][-1]["cold"], "a choice by the builder says so")
+        self.assertIn("SIGNATURE: S2", take().stdout)
+
     def test_two_low_marks_for_material_change_its_source(self):
         """Four rounds of better shaders left the first scored build at 2. The next round waits for another source."""
         got = module("import { sourceSpent, madeOf } from '@/flow.mjs'; import fs from 'node:fs'; const f = JSON.parse(fs.readFileSync(process.argv[1])), m = madeOf(f), r = (material, madeOf) => ({ marks: { material }, madeOf });"
                      "console.log(JSON.stringify([sourceSpent([r(2, m)], m), sourceSpent([r(2, m), r(2, m)], m), sourceSpent([r(2, m), r(3, m)], m), sourceSpent([r(2, m), r(2, m)], m + ' other')].map(Boolean)))", self.ff / "flow.json")
         self.assertEqual(got, [False, True, False, False])
+        made = module("import { madeOfAct } from '@/score.mjs'; console.log(JSON.stringify(JSON.parse(process.argv[1]).map((lit) => madeOfAct({ material: { kind: 'code', origin: 'made here', lit } }))))",
+                      json.dumps(["a soft light", "a light that is softer", "a light map, polyhaven:snowy_field", "wall/slate_normal.jpg, raked"]))
+        self.assertEqual(made[0], made[1], "the same thing in other words is the same thing")
+        self.assertEqual(len(set(made)), 3)
 
     def test_a_still_cannot_show_weight(self):
         spike = self.ff / "spike"
@@ -562,6 +594,10 @@ class SpikeRounds(Chosen):
         out = self.flow("spike-brief")
         self.assertNotEqual(out.returncode, 0)
         self.assertIn("nothing has changed since round 1", out.stderr)
+        # Another film of the same page is the same page.
+        (self.ff / "spike" / "full-00.jpg").write_bytes(PIXEL)
+        self.record("motion strip", target=".ff/spike/index.html", width=1440, strip=".ff/spike/strip.jpg", spike=1, frames=9)
+        self.assertIn("nothing has changed since round 1", self.flow("spike-brief").stderr)
         self.round(2, all=4, material=2, physicality=3)
         self.film(3)
         out = self.flow("spike-brief")
@@ -571,6 +607,19 @@ class SpikeRounds(Chosen):
         act(d, "A1")["material"].update(kind="scan", origin="polyhaven:brick_kiln", licence="CC0")
         (self.ff / "flow.json").write_text(json.dumps(d), encoding="utf-8")
         self.assertEqual(self.flow("spike-brief").returncode, 0)
+
+    def test_a_film_older_than_a_script_in_a_folder_does_not_count_and_one_of_a_server_does(self):
+        self.film(1)
+        part = self.ff / "spike" / "js" / "app.js"
+        part.parent.mkdir()
+        part.write_text("// changed after it was filmed", encoding="utf-8")
+        later = time.time() + 30
+        os.utime(part, (later, later))
+        self.assertIn("no film of the spike as it is now", self.flow("spike-brief").stderr)
+        os.utime(part, (later - 60, later - 60))
+        (self.ff / "evidence.json").unlink()
+        self.record("motion strip", target="http://localhost:4173/", width=1440, strip=".ff/spike/strip.jpg")
+        self.assertEqual(self.flow("spike-brief").returncode, 0, "a spike that runs on its own server is filmed there")
 
     def test_three_rounds_and_then_the_user_decides(self):
         for n in (1, 2, 3):
@@ -626,6 +675,14 @@ class Storyboard(Chosen):
         out = self.run_in("storyboard.mjs", "brief")
         self.assertIn("nothing has changed since round 1", out.stderr)
         self.assertNotEqual(self.flow("handoff").returncode, 0)
+        # The tokens are part of every frame: a colour changed there is a change, and the boards are drawn again first.
+        tokens = self.ff / "tokens.css"
+        tokens.write_text(tokens.read_text(encoding="utf-8") + "\n:root { --ff-extra: 1; }\n", encoding="utf-8")
+        later = time.time() + 30
+        os.utime(tokens, (later, later))
+        self.assertIn("tokens.css changed since the boards were drawn", self.run_in("storyboard.mjs", "brief").stderr)
+        os.utime(tokens, (1, 1))
+        self.assertEqual(self.run_in("storyboard.mjs", "brief").returncode, 0)
 
     @needs_browser
     def test_empty_alike_and_wide_frames_are_named(self):

@@ -334,7 +334,7 @@ let taste = null;
 if (review) {
   let round = null; try { round = JSON.parse(fs.readFileSync(path.join('.ff', 'review', `round-${review.best}`, 'result.json'), 'utf8')); } catch { /* the marks are in the evidence too */ }
   const all = Object.assign({}, ...((round && round.jurors) || []).map((x) => Object.fromEntries(Object.entries(x.marks).map(([k, m]) => [k, m.mark])))), made = PRODUCTION.filter((k) => all[k]).map((k) => [k, all[k]]);
-  taste = { verdict: review.verdict, round: review.best, marks: review.bestMarks || review.marks, production: made.length === PRODUCTION.length ? { total: made.reduce((n, [, m]) => n + m, 0), of: PRODUCTION.length * 5, marks: Object.fromEntries(made) } : null };
+  taste = { verdict: review.bestVerdict === 'PASS' ? 'PASS' : review.verdict, round: review.best, marks: review.bestMarks || review.marks, production: made.length === PRODUCTION.length ? { total: made.reduce((n, [, m]) => n + m, 0), of: PRODUCTION.length * 5, marks: Object.fromEntries(made) } : null };
 }
 const heldBy = plan && plan.taste && (!taste || taste.verdict !== 'PASS') ? (taste ? `the taste review ${taste.verdict === 'STOP' ? 'stopped without a pass' : 'has not passed'} (${Object.entries(taste.marks).map(([k, n]) => `${k} ${n}/25`).join(', ')})` : 'no taste review has judged this page') : null;
 

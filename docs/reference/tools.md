@@ -149,7 +149,7 @@ node scripts/assets.mjs material get <id> [<id> …] --to <folder> [--size 1k|2k
 
 ## gate
 
-The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, the taste brief, the score, `slop_scan`), and reads `.ff/evidence.json` for the others. The cold choice of the score, the blind choice of the signature, its spike and the storyboard have to be about the score as it is now. The rendered ones must have run after the last change to the page's sources: the sketch board, the kit check, the audit, what it measured of taste and, for L and XL, uniqueness, the interaction check, the seams, the finishing pass, the taste review of the page as it is now, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each.
+The finish gate. A build that `start` began is finished when the evidence says so: it reads the plan, runs the static checks itself (`direction_check`, the taste brief, the score, `slop_scan`), and reads `.ff/evidence.json` for the others. The cold choice of the score, the blind choice of the signature, its spike and the storyboard have to be about the score as it is now. The rendered ones must have run after the last change to the page's sources: the sketch board, the kit check, the audit, what it measured of taste and, for L and XL, uniqueness, the interaction check, the seams, the finishing pass, the taste review of the page as it is now, a verdict on each reference F.O.R.C.E. handed the chosen frame, and a jury that ships it. It prints what is missing, in order, with the command for each. Frames that were dealt (`--deal`) come without a taste brief and a score; the gate lists taste and flow as skipped, and the report has to say so.
 
 ```bash
 node scripts/gate.mjs [--json]                       # 0 PASS, 1 not yet, 2 no build started
@@ -464,7 +464,7 @@ node scripts/flow.mjs arcs [--deal] | vocab [--verb reveal]
 | A loud act that does not say what it is made of, where that comes from and under which licence | Material stayed at 2 of 5 through four rounds of that build |
 | Acts louder or quieter than the taste brief says | Taste decides what flow may spend |
 | Three scores with the same shape, verb or fact | They would be one idea three times |
-| A spike without a film of the page as it is now, a new round without a change, a third round on material marked low twice from the same source | A still shows no weight, another juror is not an improvement, and another shader did not help |
+| A signature taken from a choice that left a candidate out, a spike without a film of the page as it is now, a new round without a change, a third round on material marked low twice from the same source | A still shows no weight, another juror is not an improvement, and another shader did not help |
 
 Exit 0 when it holds, 1 when it does not yet, 2 when there is nothing to read.
 
@@ -515,11 +515,11 @@ node scripts/review.mjs pick close <name> [--json]
 
 1. **`predict`** seals what the builder expects of each juror. From the second round on it also says what was taken away, and the check looks for it in the source.
 2. **`open`** needs a current audit at five widths with its measures answered, and a current film strip. It writes one folder for each lens: art direction, type and colour, motion and interaction. Each goes to one fresh context, with nothing else.
-3. **Each juror is checked first**: six pairs of crude and finished work whose answers are known, one of them the same picture twice. Under five right, its marks are not used and `recall` draws new pairs for a new juror.
+3. **Each juror is checked first**: six pairs of crude and finished work whose answers are known, one of them the same picture twice. Under five right, its marks are not used and `recall` draws new pairs for a new juror. A juror who saw the pairs cannot be recalled, however low the marks.
 4. **Then it compares** this round with the best one so far, without being told which is which, and only then marks five things out of five, for both: a page marked alone would be the new one.
-5. **`close`** lifts the seals. A round is kept when two of three would keep it. It passes with 18 of 25 or more from each juror and nothing under 3. After three rounds without a pass it stops, and only the user can ask for `more`. `restore` brings back the source of the best round and sets aside what is there.
+5. **`close`** lifts the seals. A round is kept when two of three would keep it. It passes with 18 of 25 or more from each juror and nothing under 3. After three rounds without a pass it stops, and only the user can ask for `more`. High marks from the builder looking cold (`self-cold`) also stop it, and are not a pass. `predict` refuses another round on material marked under 3 twice while every act is still made of the same things. `restore` brings back the source of the best round and sets aside what is there.
 
-`pick` is the same blind choice between versions of one thing, with the letters dealt again for each juror. Exit 0 when done or passed; 1 for not yet, AGAIN or STOP; 2 when it cannot run.
+`pick` is the same blind choice between versions of one thing, with the letters dealt again for each juror. One that ends in a tie, in a juror who did not see the pairs or in a changed file can be opened again. Exit 0 when done or passed; 1 for not yet, AGAIN or STOP; 2 when it cannot run.
 
 ## jury_score
 

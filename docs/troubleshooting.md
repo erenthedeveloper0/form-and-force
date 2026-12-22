@@ -66,7 +66,7 @@ A swap needs a reason of at least twelve characters that says why the card canno
 ## Upgrading from 0.5.0
 
 **`start.mjs` asks questions where it used to print three frames.**
-For a page or a site the idea now comes first: the request lists the questions, and `.ff/` holds the files to answer them in ([concept.md](../skills/form-and-force/references/concept.md)). `start.mjs "<brief>" --deal` still deals frames at once, and a section or a component always gets them that way.
+For a page or a site the idea now comes first: the request lists the questions, and `.ff/` holds the files to answer them in ([concept.md](../skills/form-and-force/references/concept.md)). `start.mjs "<brief>" --deal` still deals frames at once, and a section or a component always gets them that way. A dealt page has no treatment to write a taste brief or a score for, so those stages are skipped, and the gate says that it passed without them.
 
 **A job that 0.5.0 opened is stopped by the `clone` check.**
 Its frame can still be chosen. Its sketches began as a copy of a kit layout, though, and a page that stands like one is refused since 0.5.1. Draw the opening from the idea, or start again with `--force`.

@@ -283,7 +283,7 @@ function main() {
   }
   if (cmd === 'init') {
     const id = opt('treatment') || (b.plan && b.plan.chosen && b.plan.chosen.treatment) || (b.taste && b.taste.treatment) || 'T1', t = ctx.treatments.find((x) => x.id === id);
-    if (!t) return die(`no treatment ${id} in .ff/concepts.json`);
+    if (!t) return die(b.plan && b.plan.source === 'dealt' ? 'this plan was dealt (start.mjs --deal), so there is no treatment to write a taste brief for. The gate does not ask for one, and says so. For taste and flow, begin again without --deal' : `no treatment ${id} in .ff/concepts.json`);
     if (fs.existsSync(file) && !b.taste) return die('.ff/taste.json is there and cannot be read: mend it, or move it away, first', 1);
     fs.writeFileSync(file, JSON.stringify(skeleton(t, b.taste), null, 2) + '\n');
     console.log(`.ff/taste.json ${b.taste ? `now stands for ${id}; answer again what no longer holds` : `written, empty, for ${id}`} (references/taste.md §1). Then node taste.mjs check`);

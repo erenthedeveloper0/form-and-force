@@ -416,6 +416,8 @@ function startJob() {
   const history = flag('no-history') ? {} : loadHistory(resolveHistory(argv));
   const job = { brief, site, guessed: s.guessed && !opt('site'), register, scope, kind: c.kind, webgl: s.webgl, has: h.has, hasWhy: h.why, own: h.own, sample: !h.own.length,
     seed: opt('seed') || crypto.randomBytes(6).toString('hex'), brand, limits: set.limits, history, recent: recentChoices(history, projectId()), frames: frames === null ? null : Number(frames) };
+  // What was judged in the last job says nothing about this one. It is kept beside the new log, not in it.
+  if (flag('force')) { const log = path.join(FF, 'evidence.json'); if (fs.existsSync(log)) { let k = 1; while (fs.existsSync(path.join(FF, `evidence-before-${k}.json`))) k++; fs.renameSync(log, path.join(FF, `evidence-before-${k}.json`)); } }
   if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'critic-treatments.md', 'proposal.json', 'taste.json', 'sketches', 'flow.json', 'scores', 'signature', 'spike', 'storyboard', 'handoff', 'acts', 'assembled', 'assembled.json', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
   return (scope === 'L' || scope === 'XL') && !flag('deal') ? request(job) : deal(job);
 }

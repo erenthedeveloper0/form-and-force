@@ -35,6 +35,7 @@ import { fileDigest, latest, loadEvidence, record, sourceFiles, sourceState } fr
 import { optionError } from './input.mjs';
 import { LENSES, LEAST, PASS, RIGHT, ROUNDS, VAGUE, answerSheet, calibration, checkSheet, dealPairs, decide, drawChoice, drawPairs, jurorBrief, shuffle, tally, total } from './jurors.mjs';
 import { rng } from './propose.mjs';
+import { madeOfPage } from './score.mjs';
 import { checkTaste, contextOf, openTriggers, readTaste, sheet } from './taste.mjs';
 
 const ROOT = process.cwd(), FF = path.join(ROOT, '.ff'), DIR = path.join(FF, 'review'), STATE = path.join(DIR, 'state.json');
@@ -52,6 +53,7 @@ const seed = () => crypto.randomBytes(8).toString('hex');
 function keepSource(to) {
   for (const f of sourceFiles(ROOT)) { const p = path.join(to, path.relative(ROOT, f)); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.copyFileSync(f, p); }
 }
+const materialOf = (dir) => madeOfPage(get(path.join(dir, '.ff', 'flow.json')));
 const textOf = (dir) => sourceFiles(dir).map((f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } }).join('\n');
 // A removal is real when it was in the source it was taken from, and is not there now. A selector is looked for by its name.
 const inSource = (text, what) => { const w = what.trim(); return /^[.#[][\w-]/.test(w) ? new RegExp(`(?<![\\w-])${w.replace(/^[.#[]/, '').replace(/\]$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(text) : text.replace(/\s+/g, ' ').includes(w.replace(/\s+/g, ' ')); };
@@ -60,7 +62,7 @@ const inSource = (text, what) => { const w = what.trim(); return /^[.#[][\w-]/.t
 function predict() {
   const s = state(), last = s.rounds[s.rounds.length - 1], n = last && !last.verdict ? last.n : (last ? last.n + 1 : 1);
   if (last && !last.verdict) throw new Stop(`round ${n} is open and its guess is sealed: node review.mjs close`);
-  if (last && last.verdict === 'STOP') throw new Stop(`three rounds did not pass. Show the user the best one (round ${s.best}), its marks and its open findings; another round is their decision: node review.mjs more "<their words>"`);
+  if (last && last.verdict === 'STOP') throw new Stop(`${last.own ? 'the builder marked its own page, which is not a pass' : 'three rounds did not pass'}. Show the user the best one (round ${s.best}), its marks and its open findings; another round is their decision: node review.mjs more "<their words>"`);
   const marks = Object.fromEntries(String(opt('marks') || '').split(',').map((p) => p.trim().split('=')).filter((p) => p.length === 2).map(([k, v]) => [k, Number(v)]));
   const off = lenses.filter((l) => !Number.isInteger(marks[l]) || marks[l] < 5 || marks[l] > 25);
   if (off.length) throw new Stop(`--marks ${lenses.map((l) => `${l}=18`).join(',')}: a guess from 5 to 25 for ${off.join(', ')}`, 2);
@@ -69,6 +71,8 @@ function predict() {
   if (n > 1) {
     if (!said(removed, 2) || !gone.length) throw new Stop('every round after the first takes something away: --removed "<what>" --gone "<its selector, or a piece of its text>"', 2);
     const before = [...new Set([last.n, s.best])].filter(Boolean).map((r) => textOf(path.join(roundDir(r), 'source'))), now = textOf(ROOT);
+    const from = materialOf(ROOT), low = s.rounds.filter((r) => from && r.madeOf === from && (r.low || []).some((l) => /: material /.test(l)));
+    if (low.length >= 2) throw new Stop(`material was marked under ${LEAST} in rounds ${low.map((r) => r.n).join(' and ')}, and every act is still made of the same things. Change where one comes from, not how it is drawn: a scan, a photograph, a model or a light map (node assets.mjs material search "<the thing>"), and write it in that act's "material" in .ff/flow.json`);
     const never = gone.filter((g) => !before.some((t) => inSource(t, g))), still = gone.filter((g) => inSource(now, g));
     if (never.length) throw new Stop(`"${never[0]}" was not in round ${last.n}: name something that was really taken away`);
     if (still.length) throw new Stop(`"${still[0]}" is still in the source`);
@@ -118,6 +122,8 @@ async function openRound() {
   if (out.length) throw new Stop(`not ready to be judged:\n  ${out.join('\n  ')}`);
   const browser = await launch('review'), best = s.best ? s.rounds.find((r) => r.n === s.best) : null, sd = seed(), rand = rng(`${sd}:sides`);
   try {
+    // An opening that was stopped halfway leaves files that belong to no round.
+    for (const f of ['source', 'pictures', ...lenses]) fs.rmSync(path.join(dir, f), { recursive: true, force: true });
     keepSource(path.join(dir, 'source'));
     const pics = keepPictures(path.join(dir, 'pictures'), audit, strips), at = (r, f) => path.join(roundDir(r), 'pictures', f);
     // Where the new round stands, X or Y: never on the same side for all three.
@@ -144,7 +150,7 @@ async function openRound() {
       fs.writeFileSync(path.join(to, 'brief.md'), jurorBrief(lens, { compare: !!best, pictures: mine, sheet: text + (answered ? `\n\nMeasured, and kept for a reason. You may disagree:\n${answered}` : '') }));
       put(path.join(to, 'answers.json'), answerSheet(lens, { compare: !!best }));
     }
-    s.rounds.push({ n, at: new Date().toISOString(), source: src.digest, prediction: fileDigest(path.join(dir, 'prediction.json')), audit: audit.report, pictures: pics, seals, sides: best ? sides : null, against: best ? best.n : null });
+    s.rounds.push({ n, at: new Date().toISOString(), source: src.digest, madeOf: materialOf(ROOT), prediction: fileDigest(path.join(dir, 'prediction.json')), audit: audit.report, pictures: pics, seals, sides: best ? sides : null, against: best ? best.n : null });
     put(STATE, s);
   } finally { await browser.close(); }
   console.log([`Round ${n} is open${best ? `, beside round ${best.n}` : ' (the first: marks only)'}. Three fresh contexts, one folder each, at the same time. Each reads brief.md and writes answers.json there:`, ...lenses.map((l) => `  ${rel(path.join(dir, l))}/   ${LENSES[l].name}`), 'Say nothing to them about the page, the round, or what you hope for. Then node review.mjs close'].join('\n'));
@@ -169,12 +175,12 @@ function closeRound() {
   if (open.length) throw new Stop(`round ${r.n} cannot be counted yet:\n  ${open.join('\n  ')}`);
   const lastPass = s.rounds.map((x) => x.verdict).lastIndexOf('PASS'), v = decide({ jurors, since: s.rounds.length - 1 - lastPass, limit: s.limit, first });
   const again = first ? null : Object.fromEntries(jurors.map((j) => [j.lens, j.again])); // what the same eyes gave the round it was laid beside
-  Object.assign(r, { verdict: v.verdict, marks: v.marks, again, low: v.low, wins: v.wins, oneSided: v.oneSided, kept: v.better, expected: guess.marks, gap: Object.fromEntries(lenses.map((l) => [l, guess.marks[l] - v.marks[l]])), removed: guess.removed, cold: jurors.some((j) => j.who === 'self-cold') });
+  Object.assign(r, { verdict: v.verdict, marks: v.marks, again, low: v.low, wins: v.wins, oneSided: v.oneSided, kept: v.better, expected: guess.marks, gap: Object.fromEntries(lenses.map((l) => [l, guess.marks[l] - v.marks[l]])), removed: guess.removed, cold: v.own, own: v.own && v.clears });
   if (v.better) s.best = r.n;
   const best = s.rounds.find((x) => x.n === s.best), file = path.join(dir, 'result.json');
   put(file, { round: r.n, ...v, expected: r.expected, gap: r.gap, against: r.against, again, best: s.best, jurors });
   put(STATE, s);
-  record('taste review', { round: r.n, verdict: v.verdict, pass: v.verdict === 'PASS', marks: v.marks, low: v.low, wins: v.wins, again, gap: r.gap, best: s.best, bestSource: best.source, bestMarks: best.marks, cold: r.cold, report: rel(file) }, ROOT);
+  record('taste review', { round: r.n, verdict: v.verdict, pass: v.verdict === 'PASS', marks: v.marks, low: v.low, wins: v.wins, again, gap: r.gap, best: s.best, bestSource: best.source, bestMarks: best.marks, bestVerdict: best.verdict, cold: r.cold, report: rel(file) }, ROOT);
   if (flag('json')) { console.log(JSON.stringify({ round: r.n, ...v, expected: r.expected, gap: r.gap, again, best: s.best, jurors }, null, 2)); return v.verdict === 'PASS' ? 0 : 1; }
   const L = [`TASTE REVIEW, round ${r.n}: ${v.verdict}`, ...jurors.map((j) => `  ${j.lens.padEnd(7)} ${v.marks[j.lens]}/25  (you guessed ${guess.marks[j.lens]})  ${Object.entries(j.marks).map(([k, m]) => `${k} ${m.mark}`).join(' · ')}${j.better ? `   would keep ${j.better === 'round' ? 'this round' : `round ${r.against}`}: ${j.why}` : ''}`)];
   if (!first) L.push(v.oneSided ? '  All three chose the same side of the sheet, so nothing was chosen. The best round stays.' : v.better ? `  ${v.wins} of 3 would keep this round: it is the best so far.` : `  ${v.wins} of 3 would keep this round, so round ${s.best} stays the best. node review.mjs restore brings it back.`, `  The same eyes marked round ${r.against} again, without knowing it: ${lenses.map((l) => `${l} ${again[l]}`).join(', ')}. Compare with those, not with what other jurors gave it.`);
@@ -182,7 +188,7 @@ function closeRound() {
   const far = lenses.filter((l) => Math.abs(r.gap[l]) >= 4); if (far.length) L.push(`  Your guess was off by ${far.map((l) => `${r.gap[l] > 0 ? '+' : ''}${r.gap[l]} for ${l}`).join(', ')}: look again at what that juror saw before you change anything.`);
   if (jurors.some((j) => j.marks.material && j.marks.material.mark <= 2) && s.rounds.filter((x) => (x.low || []).some((l) => /material/.test(l))).length >= 2) L.push('  Material was low twice. Stop adjusting it: change where it comes from (a scan, a photograph, a model). node assets.mjs material search "<what it is made of>"');
   L.push('  Biggest first:', ...jurors.map((j) => `    ${j.lens}: ${[j.biggest.where, j.biggest.seen, j.biggest.why].map((x) => x.trim().replace(/[.;]$/, '')).join('; ')} → ${j.biggest.change}`), `  They would take out next: ${jurors.map((j) => j.remove).join(' · ')}`);
-  L.push(v.verdict === 'PASS' ? `Passed: every lens ${PASS} or more of 25, nothing under ${LEAST}${r.cold ? '. A juror was the builder, looking cold: say so in the report' : ''}.` : v.verdict === 'STOP' ? `Stopped after ${s.limit} rounds without a pass. Restore round ${s.best}, then show the user its pictures, these marks and the open findings. Say plainly that it did not pass.` : 'Again: the biggest thing first, one thing removed, then predict and open.');
+  L.push(v.verdict === 'PASS' ? `Passed: every lens ${PASS} or more of 25, nothing under ${LEAST}.` : r.own ? `The marks are high enough, and ${jurors.filter((j) => j.who === 'self-cold').length} of 3 came from the builder, looking cold. Nobody passes their own page. Show the user its pictures and these marks, and let them decide: another round, with other jurors, is node review.mjs more "<their words>".` : v.verdict === 'STOP' ? `Stopped after ${s.limit} rounds without a pass. Restore round ${s.best}, then show the user its pictures, these marks and the open findings. Say plainly that it did not pass.` : 'Again: the biggest thing first, one thing removed, then predict and open.');
   console.log(L.join('\n'));
   return v.verdict === 'PASS' ? 0 : 1;
 }
@@ -191,7 +197,9 @@ async function recall() {
   const s = state(), r = s.rounds[s.rounds.length - 1], lens = argv[1];
   if (!LENSES[lens]) throw new Stop(`recall takes a lens: ${lenses.join(', ')}`, 2);
   if (!r || r.verdict) throw new Stop('no round is open');
-  const dir = path.join(roundDir(r.n), lens), deal = dealPairs(lens, seed()), browser = await launch('review');
+  const dir = path.join(roundDir(r.n), lens), given = get(path.join(dir, 'answers.json'));
+  if (given && !checkSheet(given, lens, { compare: !!r.against }).length && calibration(given.pairs, r.seals[lens]).eye) throw new Stop(`this juror answered everything and saw the pairs, so the answers count. A low mark is no reason to ask somebody else: node review.mjs close`);
+  const deal = dealPairs(lens, seed()), browser = await launch('review');
   try { await drawPairs(browser, deal.pairs, dir); } finally { await browser.close(); }
   const old = path.join(dir, 'answers.json'); let k = 1; while (fs.existsSync(path.join(dir, `set-aside-${k}.json`))) k++;
   fs.renameSync(old, path.join(dir, `set-aside-${k}.json`)); put(old, answerSheet(lens, { compare: !!r.against }));
@@ -240,7 +248,7 @@ async function pick() {
     if (gone.length) throw new Stop(`${gone.join(', ')}: not there`, 2);
     if (new Set(files.map(fileDigest)).size < files.length) throw new Stop('two of the pictures are the same file: there is nothing to choose between them', 2);
     if (![1, 2, 3].includes(count)) throw new Stop('--jurors takes 1, 2 or 3', 2);
-    if (fs.existsSync(file) && !get(file).winner) throw new Stop(`${name} is open already: node review.mjs pick close ${name}`);
+    if (fs.existsSync(file) && !get(file).winner && !get(file).void) throw new Stop(`${name} is open already: node review.mjs pick close ${name}`);
     fs.rmSync(dir, { recursive: true, force: true });
     const sd = seed(), browser = await launch('review'), ids = files.map((_, i) => String(i)), jurors = [];
     try {
@@ -258,21 +266,23 @@ async function pick() {
     return 0;
   }
   const p = get(file); if (!p) throw new Stop(`no choice called "${name}" is open`);
-  const ids = p.files.map((_, i) => String(i)), ranks = [], open = [], said1 = [];
+  const ids = p.files.map((_, i) => String(i)), ranks = [], open = [], said1 = [], who1 = [];
+  // A choice that can never be counted is let go, so that it can be opened again.
+  const spoilt = (why) => { p.void = why; put(file, p); };
   p.jurors.forEach((j, i) => {
     const d = get(path.join(dir, `juror-${i + 1}`, 'answers.json')) || {}, who = `juror-${i + 1}`, rank = (Array.isArray(d.rank) ? d.rank : []).map((l) => j.letters[l]);
     if (!d.juror || d.juror.built !== false || !['fresh-context', 'user', 'self-cold'].includes(d.juror.who)) return open.push(`${who}: juror.who and juror.built (false)`);
     if (rank.length !== ids.length || new Set(rank).size !== ids.length || rank.some((x) => x === undefined)) return open.push(`${who}: rank holds every letter once, best first`);
     if (!said(d.why, 6) || VAGUE.test(d.why)) return open.push(`${who}: why says what is seen, and where`);
-    const c = calibration(d.pairs, j.sealed); if (!c.eye) return open.push(`${who}: saw ${c.right} of ${c.of} pairs; the ranking is set aside. Open the choice again for new jurors`);
-    ranks.push(rank); said1.push({ why: d.why, biggest: d.biggest || null, first: rank[0] });
+    const c = calibration(d.pairs, j.sealed); if (!c.eye) return open.push(`${who}: saw ${c.right} of ${c.of} pairs; the ranking is set aside. Open the choice again for new jurors`), spoilt('eye');
+    ranks.push(rank); said1.push({ why: d.why, biggest: d.biggest || null, first: rank[0] }); who1.push(d.juror.who);
   });
-  const changed = p.files.filter((f) => fileDigest(path.resolve(ROOT, f.file)) !== f.sha).map((f) => f.file); if (changed.length) open.push(`${changed.join(', ')} changed since the choice was opened`);
+  const changed = p.files.filter((f) => fileDigest(path.resolve(ROOT, f.file)) !== f.sha).map((f) => f.file); if (changed.length) { open.push(`${changed.join(', ')} changed since the choice was opened: open it again`); spoilt('changed'); }
   if (open.length) throw new Stop(`${name} cannot be counted yet:\n  ${open.join('\n  ')}`);
   const t = tally(ranks, ids), win = p.files[Number(t.order[0])];
-  if (t.tie) throw new Stop(`${name}: a tie between ${t.order.slice(0, 2).map((id) => p.files[Number(id)].file).join(' and ')}. Ask one more juror, or make the difference larger`);
+  if (t.tie) { spoilt('tie'); throw new Stop(`${name}: a tie between ${t.order.slice(0, 2).map((id) => p.files[Number(id)].file).join(' and ')}. Make the difference larger, or open it again with three jurors`); }
   Object.assign(p, { winner: win.file, order: t.order.map((id) => p.files[Number(id)].file), points: t.points, said: said1 }); put(file, p);
-  record('taste pick', { name, winner: win.file, of: p.files.length, jurors: p.jurors.length, order: p.order, report: rel(file) }, ROOT);
+  record('taste pick', { name, winner: win.file, of: p.files.length, jurors: p.jurors.length, order: p.order, who: who1, report: rel(file) }, ROOT);
   if (flag('json')) console.log(JSON.stringify(p, null, 2));
   else console.log([`${name}: ${win.file}`, ...t.order.map((id, i) => `  ${i + 1}. ${p.files[Number(id)].file} (${t.points[id]} points)`), ...said1.map((x) => `  · ${x.why}${x.biggest ? ` Still wrong: ${x.biggest}` : ''}`)].join('\n'));
   return 0;

@@ -34,7 +34,7 @@ import { historyFile, loadHistory, projectId, rememberTaste } from './history.mj
 import { optionError, shapeError, SHAPES } from './input.mjs';
 import { countReview, outOfRounds, packReview, PASS, reopen, roundsIn, ROUNDS, seal, shuffle, VAGUE, WHO } from './jurors.mjs';
 import { rng } from './propose.mjs';
-import { ARCS, arcOf, BENCH, boardShot, checkFlow, checkSet, dealArcs, describe, drawArc, handoffOf, loadBuild, readJson, scoreDigest, seamsOf, shapeDigest, signatureDigest, STAGE, stageKeys, techOf, VOCAB } from './score.mjs';
+import { ARCS, arcOf, BENCH, boardShot, checkFlow, checkSet, dealArcs, describe, drawArc, handoffOf, loadBuild, madeOfAct, readJson, scoreDigest, seamsOf, shapeDigest, signatureDigest, STAGE, stageKeys, techOf, VOCAB } from './score.mjs';
 import { checkTaste, contextOf, decisionsOf, readTaste, recentTaste, sheet } from './taste.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), argv = process.argv.slice(2);
@@ -61,8 +61,8 @@ export const SPIKE_MARKS = {
   replay: 'You would do it again, or show it to somebody',
 };
 
-const recentArcs = () => { const f = historyFile(argv); return f ? recentTaste(loadHistory(f), projectId()).map((c) => c.taste.arc).filter(Boolean).slice(-3) : []; };
-const context = (b, flow) => ({ register: b.register || flow.register, scope: b.scope, subject: b.subject, taste: b.taste, treatment: b.treatment, recentArcs: recentArcs() });
+const recentArcs = (dir) => { const f = historyFile(argv); return f ? recentTaste(loadHistory(f), projectId(dir)).map((c) => c.taste.arc).filter(Boolean).slice(-3) : []; };
+const context = (b, flow) => ({ register: b.register || flow.register, scope: b.scope, subject: b.subject, taste: b.taste, treatment: b.treatment, recentArcs: recentArcs(b.dir) });
 const scoresDir = (b) => path.join(b.dir, '.ff', 'scores');
 const needPlan = (b) => { if (!b.plan || !b.plan.chosen) throw new Stop('no frame is chosen yet: the score is written for the chosen one (node start.mjs choose <A|B|C>)', 2); };
 const readFlow = (f) => { let d; try { d = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { throw new Stop(`${path.relative(process.cwd(), f)} ${e.code === 'ENOENT' ? 'is not there' : 'is not JSON'}`, 2); } const wrong = shapeError(d, SHAPES.flow); if (wrong) throw new Stop(`${path.relative(process.cwd(), f)}: ${wrong}`, 2); return d; };
@@ -91,8 +91,9 @@ export function draft(b, arc) {
 }
 function init() {
   const b = loadBuild(); needPlan(b);
+  if (b.plan.source === 'dealt') throw new Stop('this plan was dealt (start.mjs --deal), so there is no treatment to write a taste brief or a score for. Build from the frame that was chosen; the gate says that taste and flow were not asked for. For both, begin again without --deal');
   if (!b.taste) throw new Stop('there is no taste brief to compose to: node taste.mjs init');
-  const kept = drafts(b), arcs = dealArcs(`${b.plan.seed || b.plan.created}:${b.plan.chosen.label}`, recentArcs()), made = [];
+  const kept = drafts(b), arcs = dealArcs(`${b.plan.seed || b.plan.created}:${b.plan.chosen.label}`, recentArcs(b.dir)), made = [];
   DRAFTS.forEach((k, i) => { if (!kept[k]) { put(path.join(scoresDir(b), `${k}.json`), draft(b, arcs[i])); made.push(`${k}: ${arcs[i].name}. ${arcs[i].does}. Needs ${arcs[i].needs}.`); } });
   console.log(made.length ? `Three scores to write in .ff/scores/, each a different shape, verb and fact:\n  ${made.join('\n  ')}\nAn arc no fact of this subject can carry may be swapped for another (node flow.mjs arcs). Then: node flow.mjs check` : 'The three scores are there already: node flow.mjs check');
   return 0;
@@ -119,7 +120,7 @@ function check() {
 function scoreBrief() {
   const b = loadBuild(), all = drafts(b), set = checkSet(all), bad = Object.entries(all).filter(([, f]) => checkFlow(f, context(b, f)).status !== 'PASS').map(([k]) => k);
   if (set.length || bad.length) throw new Stop(`the scores do not hold yet${bad.length ? ` (${bad.join(', ')})` : `: ${set.join('; ')}`}: node flow.mjs check`);
-  const salt = crypto.randomBytes(8).toString('hex'), order = shuffle(DRAFTS, rng(salt)), f = historyFile(argv), recent = f ? recentTaste(loadHistory(f), projectId()) : [];
+  const salt = crypto.randomBytes(8).toString('hex'), order = shuffle(DRAFTS, rng(salt)), f = historyFile(argv), recent = f ? recentTaste(loadHistory(f), projectId(b.dir)) : [];
   put(path.join(scoresDir(b), 'deal.json'), { at: new Date().toISOString(), salt, letters: Object.fromEntries(order.map((k, i) => [LETTERS[i], seal(salt, LETTERS[i], k)])), digests: Object.fromEntries(DRAFTS.map((k) => [k, fileDigest(path.join(scoresDir(b), `${k}.json`))])) });
   const pb = b.plan.playbook || {}, stock = list(pb.sections || pb.expects).map((s) => (typeof s === 'string' ? s : s.section || s.name || s.id)).filter(Boolean), twin = [].concat(pb.twin || []).join(' ').replace(/[.\s]+$/, '');
   put(path.join(scoresDir(b), 'brief.md'), `# Choose the shape of a page
@@ -178,9 +179,14 @@ function choose() {
   record('score choice', { pass: r.pass, from: r.from, total: r.total, of: 30, round, cold: c.critic.who === 'self-cold' }, b.dir);
   if (!r.pass) { console.log(`SCORES: none is good enough (${r.from ? `${r.from}: ${r.total} of 30${r.ones.length ? `, ${r.ones.join(' and ')} marked 1` : ''}` : `best ${r.total} of 30`}; ${SCORE_PASS} and no mark of 1 pass).\n  What to change: ${c.fix}\n  ${round >= ROUNDS ? 'That was the third time. Show the user the three scores and what the critic said, and ask which way to go.' : 'Write them again where the critic says, or take other arcs, then: node flow.mjs check'}`); return 1; }
   const flow = { ...readFlow(path.join(scoresDir(b), `${r.from}.json`)), chosen: { from: r.from, total: r.total, of: 30, why: c.why, fix: c.fix } };
-  put(path.join(b.dir, '.ff', 'flow.json'), flow);
+  // The score somebody has worked on since the last choice is not lost: it is laid beside the drafts.
+  const at = path.join(b.dir, '.ff', 'flow.json'), had1 = fs.existsSync(at) ? fs.readFileSync(at, 'utf8') : null; let aside = null;
+  if (had1 !== null && had1 !== JSON.stringify(flow, null, 2) + '\n') { let k = 1; while (fs.existsSync(path.join(scoresDir(b), `set-aside-${k}.json`))) k++; aside = path.join(scoresDir(b), `set-aside-${k}.json`); fs.renameSync(at, aside); }
+  put(at, flow);
   const { taste } = readTaste(b.dir), h = historyFile(argv); if (h) rememberTaste(h, projectId(b.dir), decisionsOf({ taste, frame: b.frame, flow }));
-  console.log(`SCORES: ${r.from}, ${arcOf(flow.arc.id).name}, ${r.total} of 30. It is .ff/flow.json now.\n  ${drawArc(flow)}\n  Why: ${c.why}\n  Change first: ${c.fix}\nMake that change, then node flow.mjs check, then node flow.mjs signature`);
+  console.log(`SCORES: ${r.from}, ${arcOf(flow.arc.id).name}, ${r.total} of 30. It is .ff/flow.json now.\n  ${drawArc(flow)}\n  Why: ${c.why}\n  Change first: ${c.fix}${aside ? `\n  The score that was in .ff/flow.json is in ${path.relative(b.dir, aside)} now.` : ''}\nMake that change, then node flow.mjs check, then node flow.mjs signature`);
+  const h1 = h ? loadHistory(h) : null, again = h1 && taste ? checkTaste(taste, contextOf(readTaste(b.dir), { history: h1, project: projectId(b.dir) })).find((i) => i.where === 'repeats') : null;
+  if (again) console.log(`  ! ${again.text}`);
   return 0;
 }
 
@@ -216,6 +222,9 @@ function signature() {
     return 0;
   }
   const pick = latest(loadEvidence(b.dir), 'taste pick', (r) => r.name === 'signature'); if (!pick) throw new Stop('no blind pick called "signature" has been closed: node flow.mjs signature says how');
+  // Every film was in the choice, and it was not the builder's own eye alone that made it, unless it says so.
+  const inPick = list(pick.order).flatMap((f) => String(f).split(/[\\/]/)), left = c.filter((x) => !inPick.includes(x.id)).map((x) => x.id); if (left.length) throw new Stop(`the choice was made without ${left.join(', ')}: every candidate is filmed and laid before the jurors (node flow.mjs signature)`);
+  if (pick.jurors < 3 && !list(pick.who).some((w) => w === 'user' || w === 'self-cold')) throw new Stop(`${pick.jurors} juror(s) chose. Three do, or the user, or you alone where no fresh context can be started, and then it says so: node review.mjs pick open signature --files …`);
   const won = c.find((x) => String(pick.winner).split(/[\\/]/).includes(x.id)); if (!won) throw new Stop(`the pick chose ${pick.winner}, which is none of ${c.map((x) => x.id).join(', ')}`);
   const t = techOf(won.technique), act = list(flow.acts).find((a) => a.id === flow.signature.act), before = flow.signature.technique;
   flow.signature = { ...flow.signature, picked: won.id, technique: won.technique, input: won.input };
@@ -224,7 +233,7 @@ function signature() {
   const back = list(flow.acts).find((a) => a.id === (flow.signature.returns || {}).act); if (back && back.technique === before) back.technique = won.technique;
   put(file, flow);
   const r = checkFlow(flow, context(b, flow));
-  record('signature', { pass: true, picked: won.id, technique: won.technique, jurors: pick.jurors, signature: signatureDigest(flow) }, b.dir);
+  record('signature', { pass: true, picked: won.id, technique: won.technique, jurors: pick.jurors, cold: list(pick.who).includes('self-cold'), signature: signatureDigest(flow) }, b.dir);
   console.log(`SIGNATURE: ${won.id}, ${t.name}: ${won.does}`);
   if (r.status !== 'PASS') { console.log('The score has to follow it:'); show('SCORE', r); return 1; }
   console.log('Now build it alone at full finish in .ff/spike/index.html, with its real material, phone and reduced versions, and film it:\n  node motion_strip.mjs .ff/spike/index.html --trigger <its input> --clip viewport --reduced --out .ff/spike\n  node flow.mjs spike-brief');
@@ -234,18 +243,20 @@ function signature() {
 // ---- the spike --------------------------------------------------------------------------------------------------
 const spikeDir = (b) => path.join(b.dir, '.ff', 'spike');
 const spikeState = (b) => roundsIn(path.join(spikeDir(b), 'rounds.json'));
-export const madeOf = (flow) => { const a = list(flow.acts).find((x) => x.id === (flow.signature || {}).act), m = (a && a.material) || {}; return [m.kind, m.origin, m.lit].map((x) => (filled(x) ? x.trim().toLowerCase() : '')).join(' · '); };
+export const madeOf = (flow) => madeOfAct(list(flow.acts).find((x) => x.id === (flow.signature || {}).act));
 // Twice low on material with the same source: another shader will not help, another source might.
 export const sourceSpent = (rounds, now) => { const low = rounds.filter((r) => r.madeOf === now && r.marks && r.marks.material <= 2); return low.length >= 2 ? low.length : 0; };
-const newest = (dir) => { let t = 0; for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) if (/\.(?:html|css|m?js|glsl|json)$/.test(f) && !['rounds.json', 'motion.json'].includes(f)) t = Math.max(t, fs.statSync(path.join(dir, f)).mtimeMs); return t; };
-// What the page is made of, without its films and reviews.
-const pageOf = (dir) => { const h = crypto.createHash('sha256'), walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) { const p = path.join(d, e.name); if (e.isDirectory()) { if (!/^(?:review-\d+|shots|frames)$/.test(e.name)) walk(p); } else if (!['rounds.json', 'motion.json', 'strip.jpg'].includes(e.name)) { h.update(path.relative(dir, p)); h.update(fs.readFileSync(p)); } } }; walk(dir); return h.digest('hex').slice(0, 16); };
+// The files the page is made of, in every folder of it, without its films and reviews.
+const FILMED = /^(?:rounds\.json|motion\.json|strip\.jpg|(?:full|reduced)-\d+\.jpg)$/;
+const partsOf = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1)).flatMap((e) => { const p = path.join(dir, e.name); return e.isDirectory() ? (/^(?:review-\d+|shots|frames)$/.test(e.name) ? [] : partsOf(p)) : FILMED.test(e.name) || e.name.startsWith('.') ? [] : [p]; }) : []);
+const newest = (dir) => Math.max(0, ...partsOf(dir).map((p) => fs.statSync(p).mtimeMs));
+const pageOf = (dir) => { const h = crypto.createHash('sha256'); for (const p of partsOf(dir)) h.update(path.relative(dir, p)).update(fs.readFileSync(p)); return h.digest('hex').slice(0, 16); };
 async function spikeBrief() {
   const b = loadBuild(), flow = readFlow(path.join(b.dir, '.ff', 'flow.json')), dir = spikeDir(b), st = spikeState(b), page = path.join(dir, 'index.html');
   if (!fs.existsSync(page)) throw new Stop('no spike yet: the signature alone, at full finish, in .ff/spike/index.html');
   if (outOfRounds(st)) throw new Stop(`${st.rounds.length} rounds without a pass. Show the user the film and the marks, then: node flow.mjs spike --more "<their words>", or --accept "<their words>"`);
   const spent = sourceSpent(st.rounds, madeOf(flow)); if (spent) throw new Stop(`material was marked 2 or less ${spent} times with the same source (${madeOf(flow)}). Change what it is made of, not the shader: a scan, a photograph, a model or a light map (node assets.mjs material search "<the thing>"), and write it in the act's "material"`);
-  const films = loadEvidence(b.dir).runs.filter((r) => r.tool === 'motion strip' && /(?:^|[\\/])\.ff[\\/]spike[\\/]/.test(String(r.target)) && Date.parse(r.at) >= newest(dir) - 1000 && fs.existsSync(path.resolve(b.dir, r.strip || '')));
+  const films = loadEvidence(b.dir).runs.filter((r) => r.tool === 'motion strip' && [r.target, r.strip].some((f) => /(?:^|[\\/])\.ff[\\/]spike[\\/]/.test(String(f))) && Date.parse(r.at) >= newest(dir) - 1000 && fs.existsSync(path.resolve(b.dir, r.strip || '')));
   if (!films.length) throw new Stop('no film of the spike as it is now. A still cannot show weight or settling:\n  node motion_strip.mjs .ff/spike/index.html --trigger <its input> --clip viewport --reduced --out .ff/spike');
   const now = pageOf(dir), again = reopen(st, dir, now); if (again) throw new Stop(`${again}: node flow.mjs spike counts one, and a change to .ff/spike/ opens the next`);
   const n = st.rounds.length + 1, to = path.join(dir, `review-${n}`), shown = [...new Map(films.slice(-3).map((r) => [r.strip, r])).values()], browser = await launch('flow');

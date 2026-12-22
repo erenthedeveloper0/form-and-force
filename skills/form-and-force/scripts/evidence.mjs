@@ -20,6 +20,8 @@ import path from 'node:path';
 
 export const evidenceFile = (dir = process.cwd()) => process.env.FF_EVIDENCE || path.join(dir, '.ff', 'evidence.json');
 const KEEP = 300;
+// A judgement was made once, by somebody who cannot be asked again. The oldest runs of the other tools go first.
+const JUDGED = new Set(['score choice', 'taste pick', 'signature', 'spike review', 'storyboard review', 'taste review', 'jury score']);
 
 export function loadEvidence(dir = process.cwd()) {
   try { const d = JSON.parse(fs.readFileSync(evidenceFile(dir), 'utf8')); return Array.isArray(d.runs) ? d : { version: 1, runs: [] }; } catch { return { version: 1, runs: [] }; }
@@ -36,7 +38,7 @@ export function record(tool, facts = {}, dir = process.cwd()) {
     const report = facts.report || facts.file;
     const sha = report ? fileDigest(path.resolve(dir, report)) : null;
     d.runs.push({ tool, at: new Date().toISOString(), source: sourceState(process.env.FF_EVIDENCE ? path.dirname(path.dirname(file)) : dir).digest, ...facts, ...(sha ? { sha } : {}) });
-    d.runs = d.runs.slice(-KEEP);
+    let over = d.runs.length - KEEP; if (over > 0) d.runs = d.runs.filter((r) => JUDGED.has(r.tool) || over-- <= 0);
     const next = `${file}.${process.pid}`;
     fs.writeFileSync(next, JSON.stringify(d, null, 1)); fs.renameSync(next, file);
     return true;

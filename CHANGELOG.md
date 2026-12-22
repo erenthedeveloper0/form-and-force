@@ -52,7 +52,7 @@ Then taste and flow. The two sites built with the concept engine had an idea and
 - **The kit's 14 photographs.** They were public-domain pictures of space, deserts and ice, and they turned up on sites they had nothing to do with. Drawn placeholders say what belongs in each place, and a photograph or a film in the kit is now a validation error.
 
 ### Fixed
-- **Evidence written by two tools at once** is kept. One of the lines used to be lost.
+- **Evidence written by two tools at once** is kept. One of the lines used to be lost. Judgements stay in the log however many checks follow them, and `start.mjs --force` lays the log of the last job aside, so that a new job does not begin with its marks.
 - **Words that are cut away by a `clip-path`** are no longer reported as words nobody can read over a picture.
 - **The audit waits for a scene to have its turn.** A caption in a scene held by `position: sticky` was called never revealed when its turn fell between two scroll steps, and a line still rising out of its mask was called cut off. A line that stays cut inside a mask used to be missed, because the audit scrolled the mask itself; now it is named.
 - **Film strips, the first screens and the page plan no longer print the address of their page.** In a blind choice it could tell the juror which version was which.

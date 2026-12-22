@@ -179,6 +179,25 @@ class RoundsWithoutABrowser(Rounds):
         self.assertEqual(self.review("more", "one more try please").returncode, 0)
         self.assertEqual(load(self.ff / "review" / "state.json")["limit"], 4)
 
+    def test_material_that_stayed_low_twice_changes_where_it_comes_from(self):
+        (self.ff / "review").mkdir()
+        act_ = {"id": "A1", "material": {"kind": "code", "origin": "made for this page", "lit": "a soft light from the left"}}
+        def flow(**more):
+            (self.ff / "flow.json").write_text(json.dumps({"acts": [{**act_, "material": {**act_["material"], **more}}]}), encoding="utf-8")
+            return module("import { madeOfPage } from '@/score.mjs'; import fs from 'node:fs'; console.log(JSON.stringify(madeOfPage(JSON.parse(fs.readFileSync(process.argv[1])))))", str(self.ff / "flow.json"))
+        made = flow()
+        rounds = [{"n": n, "verdict": "AGAIN", "madeOf": made, "low": ["art: material 2"]} for n in (1, 2)]
+        for n in (1, 2):
+            (self.ff / "review" / f"round-{n}" / "source").mkdir(parents=True)
+            (self.ff / "review" / f"round-{n}" / "source" / "index.html").write_text('<p class="old">x</p>', encoding="utf-8")
+        (self.ff / "review" / "state.json").write_text(json.dumps({"version": 1, "limit": 3, "best": 1, "rounds": rounds}), encoding="utf-8")
+        gone = ("--removed", "the old line", "--gone", ".old")
+        for words in ({}, {"lit": "a light that is softer now, from the left"}):
+            flow(**words)
+            self.assertIn("Change where one comes from", self.predict(*gone).stderr, "other words are not another material")
+        flow(lit="a light map, polyhaven:snowy_field, turned to the left")
+        self.assertEqual(self.predict(*gone).returncode, 0)
+
     def test_wrong_options_are_refused(self):
         for args in (["predct"], ["open", "--jason"], ["pick", "open"], ["pick", "open", "x", "--files", "a.jpg"]):
             out = self.review(*args)
@@ -209,6 +228,9 @@ class RoundsInABrowser(Rounds):
         self.assertRegex(self.review("close").stderr, r"type: this juror saw \d of 6 pairs, and 5 are needed")
         self.assertEqual(self.review("recall", "type").returncode, 0)
         self.assertTrue((one / "type" / "set-aside-1.json").exists())
+        # A juror who saw the pairs counts, however low the marks: nobody is swapped for a kinder one.
+        self.answer(1)
+        self.assertIn("A low mark is no reason to ask somebody else", self.review("recall", "art").stderr)
         # A guess cannot be changed afterwards.
         guess = (one / "prediction.json").read_text(encoding="utf-8")
         self.answer(3)
@@ -263,6 +285,17 @@ class RoundsInABrowser(Rounds):
                "const of = Object.fromEntries(Object.entries(j.letters).map(([l, id]) => [id, l])); d.rank = (i ? ['1', '0', '2'] : ['0', '1', '2']).map((id) => of[id]); d.why = 'the weight comes to rest on the line, and stays there'; fs.writeFileSync(f, JSON.stringify(d)); }); console.log('0')", base)
         got = json.loads(self.review("pick", "close", "signature", "--json").stdout)
         self.assertEqual((got["winner"], len(pick["jurors"])), ("b.svg.jpg", 3))
+
+    def test_a_choice_that_cannot_be_counted_can_be_opened_again(self):
+        for i, name in enumerate(("a", "b")):
+            Path(self.dir, f"{name}.svg.jpg").write_bytes(PIXEL + bytes([i]))
+        again = ("pick", "open", "moment", "--files", "a.svg.jpg,b.svg.jpg", "--jurors", "1")
+        self.assertEqual(self.review(*again).returncode, 0)
+        self.assertIn("is open already", self.review(*again).stderr, "a choice that waits for its juror stays")
+        Path(self.dir, "a.svg.jpg").write_bytes(PIXEL + b"other")
+        self.assertIn("changed since the choice was opened", self.review("pick", "close", "moment").stderr)
+        out = self.review(*again)
+        self.assertEqual(out.returncode, 0, out.stderr)
 
 
 
@@ -326,6 +359,51 @@ class Finish(Build):
         got = self.gate("review")
         self.assertTrue(got["ok"], "after the last round the work is shown, not sent round again")
         self.assertIn("WITHOUT A PASS", got["text"])
+
+    def test_the_builder_cannot_pass_its_own_page(self):
+        juror = "Object.keys(LENSES).map((lens, i) => ({ lens, who: WHO[i], better: 'round', side: 'XYX'[i], marks: Object.fromEntries(Object.keys(LENSES[lens].things).map((k) => [k, { mark: 4 }])) }))"
+        got = module("import { decide, LENSES } from '@/jurors.mjs'; const of = (WHO) => decide({ jurors: " + juror + " }).verdict; console.log(JSON.stringify([of(['fresh-context', 'user', 'fresh-context']), of(['fresh-context', 'fresh-context', 'self-cold'])]))")
+        self.assertEqual(got, ["PASS", "STOP"])
+        self.built()
+        self.review("STOP", cold=True)
+        got = self.gate("review")
+        self.assertTrue(got["ok"], "the user is shown the page and decides")
+        self.assertIn("NOT A PASS", got["text"])
+
+    def test_a_round_that_passed_and_came_back_is_a_pass(self):
+        """Round 1 passed, round 2 was worse, and restore brought round 1 back."""
+        self.built()
+        self.review("AGAIN", n=2, mark=15, best=1, bestMarks={"art": 20, "type": 20, "motion": 20}, bestVerdict="PASS")
+        got = self.gate("review")
+        self.assertTrue(got["ok"], got["text"])
+        self.assertIn("PASS in round 1 (art 20/25", got["text"])
+
+    def test_every_judgement_stays_in_the_log(self):
+        self.built()
+        self.record("score choice", **{"pass": True, "total": 25})
+        module("import { record } from '@/evidence.mjs'; import fs from 'node:fs'; const f = '.ff/evidence.json', d = JSON.parse(fs.readFileSync(f)); d.runs.push(...Array.from({ length: 400 }, () => ({ tool: 'slop scan', at: '2026-01-01' }))); fs.writeFileSync(f, JSON.stringify(d)); record('slop scan', {}); console.log('1')", cwd=self.dir)
+        runs = load(self.ff / "evidence.json")["runs"]
+        self.assertEqual(len(runs), 300)
+        self.assertIn("score choice", {r["tool"] for r in runs})
+
+    def test_a_new_job_does_not_inherit_what_was_judged(self):
+        self.built()
+        self.record("score choice", **{"pass": True, "total": 25})
+        out = self.run_in("start.mjs", "A landing page for a bakery", "--force")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        log = self.ff / "evidence.json"
+        self.assertNotIn("score choice", log.read_text(encoding="utf-8") if log.exists() else "")
+        self.assertIn("score choice", (self.ff / "evidence-before-1.json").read_text(encoding="utf-8"), "it is kept beside the new one")
+
+    def test_a_dealt_plan_says_that_taste_and_flow_were_not_asked_for(self):
+        out = self.run_in("start.mjs", "A landing page for a bakery", "--deal", "--scope", "L", "--force")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        for tool in ("taste.mjs", "flow.mjs"):
+            self.assertRegex(self.run_in(tool, "init").stderr, "this plan was dealt|no frame is chosen yet")
+        self.assertEqual(self.run_in("start.mjs", "choose", "A").returncode, 0)
+        got = self.gate("taste, flow")
+        self.assertIn("the frames were dealt", got["text"])
+        self.assertIn("this plan was dealt", self.run_in("flow.mjs", "init").stderr)
 
     def test_what_was_measured_is_fixed_or_answered(self):
         self.built()

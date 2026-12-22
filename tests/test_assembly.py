@@ -370,6 +370,11 @@ class Gate(Joined):
         got = self.gate()
         for k in ("score", "signature", "spike", "storyboard", "seams", "integration"):
             self.assertTrue(got[k]["ok"], (k, got[k]["text"]))
+        # The films chose one, and the score names another now.
+        flow = load(self.ff / "flow.json")
+        self.record("signature", **{"pass": True, "picked": "S9", "technique": flow["signature"]["technique"], "jurors": 3})
+        self.assertIn("is not the one that was chosen", self.gate()["signature"]["text"])
+        self.assertFalse(self.gate()["signature"]["ok"])
         _, sig = self.digests()
         self.record("spike review", **{"pass": False, "total": 14, "round": 3, "signature": sig})
         self.assertFalse(self.gate()["spike"]["ok"])

@@ -36,7 +36,7 @@ Taste comes first ([taste.md](taste.md)). The taste brief says what the page may
 
 Then the floor, the taste review in rounds ([taste.md](taste.md) §14) and the jury. The gate reads every one of these and says which was skipped.
 
-A fresh critic or juror is a new context that is given one folder and nothing else. Where the host cannot start one, look cold yourself and set `"who": "same-context"`: it counts, and the gate and the report say so.
+A fresh critic or juror is a new context that is given one folder and nothing else. Where the host cannot start one, look cold yourself and set `"who": "self-cold"`: for the score, the signature, the spike and the storyboard it counts, and the gate and the report say so. The finished page is another matter ([taste.md](taste.md) §14).
 
 ## 2. The shape
 
@@ -58,7 +58,7 @@ Another shape than the one dealt is welcome when a fact asks for it. Three diffe
 
 One file for each candidate. Write all three as if each were the one that will be built. A decoy costs the critic nothing to refuse, and you a choice.
 
-**The verb.** What the strongest fact lets the page *do*: reveal, transform, assemble, measure, travel, touch, inhabit, perform or answer (`flow.mjs vocab --verb <verb>`). Reveal and transform name their two states, and both are true of the subject. The three scores use at least two verbs in their signatures.
+**The verb.** What the strongest fact lets the page *do*: reveal, transform, assemble, measure, travel, touch, inhabit, perform or answer (`flow.mjs vocab --verb <verb>`). Reveal and transform name their two states, and both are true of the subject. Each of the three scores uses another verb.
 
 **The acts**, in the order they are met. Each has:
 
@@ -98,12 +98,12 @@ The one moment a visitor would tell somebody about. It is chosen by looking, bec
 
 1. **Three candidates**, each on another fact and with another technique. `flow.mjs signature` opens a page for each.
 2. **A rough film of each.** Grey shapes, the real timing, the real input, a few seconds. No colour, no polish: a finished one wins for its finish. Film all three the same way.
-3. **Three jurors pick blind.** `--take` writes the winner into the score. If it changes the acts, fix the score and check it again.
+3. **Three jurors pick blind,** from the films of all the candidates. `--take` writes the winner into the score. If it changes the acts, fix the score and check it again.
 4. **Build it alone**, in `.ff/spike/index.html`, at full finish: the real material (§5), light, type, input, phone version and reduced version. No other section and no navigation.
 5. **Film it** with `motion_strip.mjs … --reduced`. A still cannot show weight or settling, and `spike-brief` refuses to go on without a film of the page as it is now.
 6. **One fresh juror** marks weight, material, surprise, meaning and replay, after the eye check. 18 of 25 passes, with nothing marked 1.
 
-**What the marks ask for.** Meaning at 2 or less: the fact or the verb is wrong, go back to §3. Weight or replay low: the timing, the settling and the response to the hand. Surprise low: the first frame gives the second away. **Material at 2 or less twice: change where it comes from.** The tool holds the next round until the source is another one. In the first scored build, four rounds of better shaders left material at 2 every time.
+**What the marks ask for.** Meaning at 2 or less: the fact or the verb is wrong, go back to §3. Weight or replay low: the timing, the settling and the response to the hand. Surprise low: the first frame gives the second away. **Material at 2 or less twice: change where it comes from.** The tool holds the next round until the kind, the origin or what `lit` names is another one. Other words for the same thing do not count. The review of the finished page holds to the same rule. In the first scored build, four rounds of better shaders left material at 2 every time.
 
 ## 5. Material that looks made
 
@@ -113,10 +113,11 @@ Every loud act says what it is made of before it is built: `material.kind`, `wha
 |---|---|---|
 | `photo` | The thing exists and can be photographed | The owner first. Then `assets.mjs search` ([imagery-sourcing.md](imagery-sourcing.md)) |
 | `scan` | A surface fills the screen, or the light rakes over it | `assets.mjs material search "<what it is made of>"` |
-| `hdri` | Something shiny, wet or metal has to reflect a place | `assets.mjs material search "…" --kind light` |
 | `model` | The visitor turns it, or the camera goes round it | `--kind model`, or made here from the subject's own drawing |
 | `film` | It has to move as only the real thing does | The owner, or filmed for this page |
 | `code` | The thing **is** light, data, ink, or a field: nothing you could pick up | Made here. Say what in the world it is measured against |
+
+`lit` says what lights it. Where something shiny, wet or metal has to reflect a place, that is a light map: `assets.mjs material search "…" --kind light`, and its id (`polyhaven:<id>`) goes in `lit`.
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/scripts/assets.mjs" material search "wet slate"

@@ -244,6 +244,8 @@ The builder never marks its own taste. `review.mjs` runs the round, with three f
 5. *The largest thing first.* One finding is named the biggest. The next round starts there, not with the easy ones.
 6. `review.mjs close` checks the answers, lifts the seal, and says PASS, AGAIN or STOP.
 
+**Where no fresh context can be started,** the user is the best juror. If you look cold yourself, write `"who": "self-cold"`. High marks then say STOP and not PASS, because nobody passes their own page: the user sees it and decides. A juror who answered everything and saw the pairs is never replaced for marking low.
+
 **Taste only goes up.** A round replaces the best one only when two of three jurors chose it without knowing which it was. Otherwise the best one stays, and `review.mjs restore` brings its source back. **Each round removes something,** by name, and the check looks for it in the source. **After three rounds without a pass it stops** and the user sees the best round, the marks and the open findings. Another round on the same idea is then the user's decision.
 
 **A juror that writes "feels premium"** has said nothing. A finding points at a file and a place, says what is seen there, why it is wrong on this page, and the smallest change that would show whether the juror is right.
@@ -276,9 +278,9 @@ Fix it, or answer it in the taste brief:
 
 The reason has to stand on a fact. "It looks better" is not an answer, and neither is "the user will like it". A trigger that was answered is shown to the jurors, who may disagree.
 
-**What a clear list means:** that these faults are absent. It does not mean that the page is good. That is what §14 is for.
-
 Curves are read from the stylesheets. One that a script sets (GSAP, the Web Animations API) is not counted here: the motion juror sees it on film.
+
+**What a clear list means:** that these faults are absent. It does not mean that the page is good. That is what §14 is for.
 
 ## 17. Sources
 

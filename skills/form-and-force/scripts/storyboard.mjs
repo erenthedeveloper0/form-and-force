@@ -96,9 +96,9 @@ async function render() {
 async function brief() {
   const { b, dir, frames } = open(), file = path.join(dir, 'rounds.json'), st = roundsIn(file), boards = ['board.jpg', 'board-phone.jpg'].map((f) => path.join(dir, f));
   if (outOfRounds(st)) throw new Stop(`${st.rounds.length} rounds without a pass. Show the user the board and the marks, then: node storyboard.mjs check --more "<their words>", or --accept "<their words>"`);
-  const drawn = Math.min(...boards.map((f) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0))), late = frames.filter((f) => { const p = path.join(dir, `${f.id}.html`); return !fs.existsSync(p) || fs.statSync(p).mtimeMs > drawn; });
-  if (late.length) throw new Stop(`${late.map((f) => f.id).join(', ')} changed since the boards were drawn: node storyboard.mjs render`);
-  const now = frames.map((f) => fileDigest(path.join(dir, `${f.id}.html`)).slice(0, 8)).join(''), again = reopen(st, dir, now); if (again) throw new Stop(`${again}: node storyboard.mjs check counts one, and a change to the frames opens the next`);
+  const drawn = Math.min(...boards.map((f) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0))), tokens = path.join(b.dir, '.ff', 'tokens.css'), late = [...frames.filter((f) => { const p = path.join(dir, `${f.id}.html`); return !fs.existsSync(p) || fs.statSync(p).mtimeMs > drawn; }).map((f) => f.id), ...(fs.existsSync(tokens) && fs.statSync(tokens).mtimeMs > drawn ? ['tokens.css'] : [])];
+  if (late.length) throw new Stop(`${late.join(', ')} changed since the boards were drawn: node storyboard.mjs render`);
+  const now = [...frames.map((f) => path.join(dir, `${f.id}.html`)), tokens].map((f) => (fileDigest(f) || '').slice(0, 8)).join(''), again = reopen(st, dir, now); if (again) throw new Stop(`${again}: node storyboard.mjs check counts one, and a change to the frames opens the next`);
   const n = st.rounds.length + 1, browser = await launch('storyboard'); let sealed;
   try {
     sealed = await packReview(browser, path.join(dir, `review-${n}`), { lens: 'art', title: 'A page, before it is built', things: BOARD_MARKS, read: 'say in one sentence what this page is for, and which frame you would remember tomorrow',

@@ -103,6 +103,7 @@ export function checkSheet(doc, lens, { compare = false } = {}) {
 
 export const total = (marks) => Object.values(marks).reduce((n, m) => n + m.mark, 0);
 // One round, decided. jurors: [{ lens, marks, better: 'round' | 'best' | null, side }]; side is where the new round stood.
+// A builder who looked cold in place of a juror has marked its own page: good marks end the rounds, and they are not a pass.
 export function decide({ jurors, since = 1, limit = ROUNDS, first = false }) {
   const marks = Object.fromEntries(jurors.map((j) => [j.lens, total(j.marks)])), low = jurors.flatMap((j) => Object.entries(j.marks).filter(([, m]) => m.mark < LEAST).map(([k, m]) => `${j.lens}: ${k} ${m.mark}`));
   const clears = jurors.length === Object.keys(LENSES).length && Object.values(marks).every((n) => n >= PASS) && !low.length;
@@ -110,7 +111,8 @@ export function decide({ jurors, since = 1, limit = ROUNDS, first = false }) {
   // Everybody chose the same side of the sheet, whatever stood there: that is a habit of the eye, not a choice.
   const oneSided = !first && jurors.length > 1 && new Set(jurors.map((j) => (j.better === 'round' ? j.side : j.side === 'X' ? 'Y' : 'X'))).size === 1 && new Set(jurors.map((j) => j.side)).size > 1;
   const better = first || (wins * 2 > jurors.length && !oneSided);
-  return { marks, low, wins: first ? null : wins, of: jurors.length, oneSided, better, clears, verdict: clears && better ? 'PASS' : since >= limit ? 'STOP' : 'AGAIN' };
+  const own = jurors.some((j) => j.who === 'self-cold');
+  return { marks, low, wins: first ? null : wins, of: jurors.length, oneSided, better, clears, own, verdict: clears && better ? (own ? 'STOP' : 'PASS') : since >= limit ? 'STOP' : 'AGAIN' };
 }
 // A ranking from several: places are points (Borda), then first places. { order, points, tie }
 export function tally(rankings, ids) {

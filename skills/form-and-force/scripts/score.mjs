@@ -286,6 +286,10 @@ export const scoreDigest = (dir) => fileDigest(path.join(dir, '.ff', 'flow.json'
 const digest = (v) => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
 // What a review of the score, the spike or the storyboard was about. Words can change afterwards; these cannot, or it is looked at again.
 export const shapeDigest = (flow) => digest([(flow.arc || {}).id, (flow.arc || {}).peak, (flow.signature || {}).act, list(flow.acts).map((a) => [a.id, a.loud, a.technique || null, (a.enter || {}).handoff || null])]);
+// What an act is made of: its kind, where that came from, and any scan, light map, picture or model named in "lit". Saying the same thing in other words changes nothing.
+const NAMED = /\b(?:polyhaven|ambientcg):[\w-]+|https?:\/\/\S+|[\w./-]+\.(?:hdr|exr|jpe?g|png|webp|avif|glb|gltf|ktx2|mp4|webm)\b/gi;
+export const madeOfAct = (a) => { const m = (a && a.material) || {}, s = (x) => (typeof x === 'string' ? x.trim().toLowerCase() : ''); return [s(m.kind), s(m.origin), ...(s(m.lit).match(NAMED) || []).sort()].filter(Boolean).join(' · '); };
+export const madeOfPage = (flow) => list(flow && flow.acts).map((a) => `${a.id} ${madeOfAct(a)}`).join(' | ');
 export const signatureDigest = (flow) => { const s = flow.signature || {}; return digest([s.technique, (flow.verb || {}).id, (flow.verb || {}).fact, s.input]); };
 // The seams of a page, in order: [{ id: 'A1--A2', from, to, by, how }].
 export const seamsOf = (flow) => list(flow.acts).slice(1).map((a, i) => ({ id: `${flow.acts[i].id}--${a.id}`, from: flow.acts[i].id, to: a.id, by: (a.enter || {}).handoff, how: (a.enter || {}).how || '', crosses: (a.enter || {}).crosses || '' }));
