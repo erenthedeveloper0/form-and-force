@@ -488,7 +488,7 @@ node scripts/assemble.mjs check [--json]
 node scripts/assemble.mjs build --out <page.html> [--shell <page.html>] [--force]
 ```
 
-`check` reads `.ff/acts/<id>/` and sends back what would break the page for the others: markup round the section, styles that reach outside it, a colour or a typeface the tokens do not have, `!important`, a second animation loop, WebGL context or scroller, an id in two acts, a call to something `ff-stage.js` does not have. It also asks for the blind choice between two versions of each loud act's key moment. `build` writes the page at `<!-- ff:acts -->` in the shell, with `acts.css`, `acts.js` and `ff-stage.js` beside it. A file that was worked on by hand since is named and left alone unless `--force` is given.
+`check` reads `.ff/acts/<id>/` and sends back what would break the page for the others: markup round the section, styles that reach outside it, a colour or a typeface the tokens do not have, `!important`, a second animation loop, WebGL context or scroller, an id in two acts, a call to something `ff-stage.js` does not have. It also asks for the blind choice between two versions of each loud act's key moment. `build` writes the page at `<!-- ff:acts -->` in the shell, with `acts.css`, `acts.js` and `ff-stage.js` beside it. A file that was worked on by hand since, or that was there before and did not come from the acts, is named and left alone unless `--force` is given. The shell and the page may be one file: joined again, only the acts in it are replaced.
 
 ## seams
 

@@ -17,6 +17,7 @@
 // acts; a loud act whose key moment was not chosen from two versions. Exit: 0 it holds · 1 it does not · 2 cannot run.
 // Zero dependencies; Node 18+.
 
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -99,6 +100,7 @@ export function checkActs(b) {
     if (a.loud === 'loud' && a.id !== sig.act && a.id !== (sig.returns || {}).act && !latest(ev, 'taste pick', (r) => r.name === `act-${a.id}`)) out.push({ act: a.id, where: 'versions', text: `its key moment was not chosen from two versions: node review.mjs pick open act-${a.id} --files <two or more strips> --jurors 1` });
   }
   for (const [id, by] of Object.entries(ids)) if (by.length > 1) out.push({ act: by.join(', '), where: 'act.html', text: `id "${id}" ${new Set(by).size > 1 ? 'in two acts' : 'twice'}` });
+  if (!list(flow.acts).length) return [{ act: 'the score', where: 'acts', text: 'it has no acts to join: node flow.mjs check' }];
   const heads = list(flow.acts).filter((a) => /<h1\b/i.test(readAct(path.join(dir, a.id)).html)); if (list(flow.acts).every((a) => fs.existsSync(path.join(dir, a.id))) && !heads.length) out.push({ act: flow.acts[0].id, where: 'act.html', text: 'the page has no <h1>' });
   return out;
 }
@@ -109,36 +111,47 @@ function check() {
   if (flag('json')) console.log(JSON.stringify({ status: issues.length ? 'FAIL' : 'PASS', acts: b.flow.acts.map((a) => a.id), issues }, null, 2)); else { say(issues); console.log(`ACTS: ${issues.length ? `${issues.length} thing(s) to send back to their builders` : `${b.flow.acts.length} keep the contract. Next: node assemble.mjs build --shell <page> --out <page>`}`); }
   return issues.length ? 1 : 0;
 }
+const OPENS = '<!-- Joined by assemble.mjs in the order of the score: ', CLOSES = '<!-- the last joined act ends here -->';
+// The acts as they stand in a page: '' when they are not in it, null when nobody can say where they end.
+export function joinedIn(page) { const from = page.indexOf(OPENS), to = page.indexOf(CLOSES, from); return from < 0 ? '' : to < 0 ? null : page.slice(from, to + CLOSES.length); }
+const textDigest = (t) => createHash('sha256').update(t).digest('hex').slice(0, 16);
 export const LIVE = "<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ff-live')</script>";
 const need = () => { const b = loadBuild(); if (!b.flow) throw new Stop('no score here: node flow.mjs init', 2); return b; };
 function build() {
   const b = need(), out = opt('out'), shell = opt('shell'); if (!out) throw new Stop('--out <page.html> is where the page goes', 2);
   if (shell && !fs.existsSync(shell)) throw new Stop(`${shell} is not there`, 2);
+  for (const [k, f] of [['shell', shell], ['out', out]]) if (f && fs.existsSync(f) && fs.statSync(f).isDirectory()) throw new Stop(`--${k} ${f} is a folder: name the page in it`, 2);
   const issues = checkActs(b); if (issues.length) { say(issues); throw new Stop(`${issues.length} thing(s) to put right in the acts first`); }
-  const to = path.dirname(path.resolve(out)), src = path.join(b.dir, '.ff', 'acts'), acts = b.flow.acts.map((a) => ({ id: a.id, ...readAct(path.join(src, a.id)) })), head = `Joined by assemble.mjs in the order of the score: ${acts.map((a) => a.id).join(', ')}`;
-  const sections = `<!-- ${head} -->\n${acts.map((a) => a.html.trim()).join('\n\n')}`, files = {}, scripts = acts.filter((a) => a.js.trim());
+  const to = path.dirname(path.resolve(out)), src = path.join(b.dir, '.ff', 'acts'), acts = b.flow.acts.map((a) => ({ id: a.id, ...readAct(path.join(src, a.id)) })), head = `Joined by assemble.mjs in the order of the score: ${acts.map((a) => a.id).join(', ')}`; let block = null;
+  const sections = `${OPENS}${acts.map((a) => a.id).join(', ')} -->\n${acts.map((a) => a.html.trim()).join('\n\n')}\n${CLOSES}`, files = {}, scripts = acts.filter((a) => a.js.trim());
   files['acts.css'] = `/* ${head} */\n${acts.map((a) => `\n/* ---- ${a.id} ---- */\n${a.css.trim()}`).join('\n')}\n`;
   for (const a of scripts) files[path.join('acts', `${a.id}.js`)] = a.js.trim() + '\n';
   files['ff-stage.js'] = fs.readFileSync(STAGE, 'utf8');
   files['acts.js'] = `// ${head}\nimport { FFStage } from './ff-stage.js';\n${scripts.map((a) => `import './acts/${a.id}.js';`).join('\n')}\n\n// Called once by the page, with the libraries it loaded: play({ gsap, ScrollTrigger, Lenis, THREE })\nexport function play(libraries) { FFStage.init(libraries); FFStage.start(); }\n`;
   if (shell) {
-    let page = fs.readFileSync(shell, 'utf8');
-    if (page.includes('<!-- ff:acts -->')) page = page.replace('<!-- ff:acts -->', () => sections); else if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, (m) => `${sections}\n${m}`); else throw new Stop(`${shell} has neither <!-- ff:acts --> nor a <main>`, 2);
+    let page = fs.readFileSync(shell, 'utf8'); const held = joinedIn(page);
+    if (held === null) throw new Stop(`${shell} holds the acts already, and the line that closes them (${CLOSES}) is gone, so nobody can say where they end. Put it back after the last act, or take the acts out of the page`);
+    if (held) { block = held; page = page.replace(held, () => sections); }
+    else if (page.includes('<!-- ff:acts -->')) page = page.replace('<!-- ff:acts -->', () => sections); else if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, (m) => `${sections}\n${m}`); else throw new Stop(`${shell} has neither <!-- ff:acts --> nor a <main>`, 2);
     if (!/acts\.css/.test(page)) page = page.replace(/<\/head>/i, (m) => `<link rel="stylesheet" href="./acts.css">\n${m}`);
     // Before the first paint, so that an act written still first is not seen still for a moment.
     if (!page.includes("classList.add('ff-live')")) page = page.replace(/<head(?:\s[^>]*)?>/i, (m) => `${m}\n${LIVE}`);
     files[path.basename(out)] = page;
   } else files['acts.html'] = sections + '\n';
+  // What several acts share goes with them, and is looked after in the same way.
+  const shared = path.join(src, 'shared'); if (fs.existsSync(shared)) for (const f of fs.readdirSync(shared, { recursive: true }).map(String).sort()) if (!/(?:^|[\\/])\./.test(f) && fs.statSync(path.join(shared, f)).isFile()) files[path.join('shared', f)] = fs.readFileSync(path.join(shared, f));
   // From here on one hand finishes the page. What that hand changed is not written over.
   const seal = path.join(b.dir, '.ff', 'assembled.json'); let last = {}; try { last = JSON.parse(fs.readFileSync(seal, 'utf8')); } catch { /* the first time */ } const was = last.files || {}, shape = shapeDigest(b.flow);
-  const at = (f) => path.join(to, f), key = (f) => path.relative(b.dir, at(f)), touched = Object.keys(files).filter((f) => fs.existsSync(at(f)) && was[key(f)] !== fileDigest(at(f)) && !(shell && path.resolve(shell) === at(f)) && fs.readFileSync(at(f), 'utf8') !== files[f]);
-  if (touched.length && !flag('force')) throw new Stop(`${touched.join(', ')} ${touched.length > 1 ? 'were' : 'was'} changed by hand since ${touched.length > 1 ? 'they were' : 'it was'} joined, and nothing was written. Work on in the page, or --force to join again from the acts`);
+  // A page that is its own shell may change around the acts; the acts in it are what was joined.
+  const at = (f) => path.join(to, f), key = (f) => path.relative(b.dir, at(f)), own = shell && path.resolve(shell) === path.resolve(out), many = (n, one, more) => (n.length > 1 ? more : one);
+  const differs = Object.keys(files).filter((f) => fs.existsSync(at(f)) && (own && f === path.basename(out) ? block && block !== sections && last.block !== textDigest(block) : was[key(f)] !== fileDigest(at(f)) && !fs.readFileSync(at(f)).equals(Buffer.from(files[f]))));
+  const touched = differs.filter((f) => was[key(f)]), strange = differs.filter((f) => !was[key(f)]);
+  if (differs.length && !flag('force')) throw new Stop(`${[touched.length && `${touched.join(', ')} ${many(touched, 'was', 'were')} changed by hand since ${many(touched, 'it was', 'they were')} joined`, strange.length && `${strange.join(', ')} ${many(strange, 'is', 'are')} there already and did not come from the acts`].filter(Boolean).join('; ')}. Nothing was written. Work on in the page, or --force to write over ${many(differs, 'it', 'them')} from the acts`);
   for (const [f, text] of Object.entries(files)) { fs.mkdirSync(path.dirname(at(f)), { recursive: true }); fs.writeFileSync(at(f), text); }
-  const shared = path.join(src, 'shared'); if (fs.existsSync(shared)) fs.cpSync(shared, path.join(to, 'shared'), { recursive: true });
   // The page as it was first joined, to see later that what the finishing hand says it took out was really there. That hand
   // may work in the acts and join again, so the first one stays for as long as the score is the same.
   const kept = path.join(b.dir, '.ff', 'assembled'); if (!fs.existsSync(kept) || last.shape !== shape) { fs.rmSync(kept, { recursive: true, force: true }); for (const f of Object.keys(files)) if (f !== 'ff-stage.js') { fs.mkdirSync(path.dirname(path.join(kept, f)), { recursive: true }); fs.writeFileSync(path.join(kept, f), files[f]); } }
-  fs.writeFileSync(seal, JSON.stringify({ at: new Date().toISOString(), shape, files: Object.fromEntries(Object.keys(files).map((f) => [key(f), fileDigest(at(f))])) }, null, 2) + '\n');
+  fs.writeFileSync(seal, JSON.stringify({ at: new Date().toISOString(), shape, block: textDigest(sections), files: Object.fromEntries(Object.keys(files).map((f) => [key(f), fileDigest(at(f))])) }, null, 2) + '\n');
   record('assemble', { pass: true, acts: acts.map((a) => a.id), shape }, b.dir);
   console.log(`ASSEMBLED: ${acts.length} acts in the order of the score, in ${path.relative(process.cwd(), to) || '.'}: ${Object.keys(files).join(', ')}\n${shell && !/\bplay\s*\(/.test(files[path.basename(out)]) ? 'The page has to start it: import { play } from \'./acts.js\'; play({ gsap, ScrollTrigger, Lenis, THREE })\n' : ''}You are the only hand now. Look at it whole, then: node seams.mjs <url>`);
   return 0;

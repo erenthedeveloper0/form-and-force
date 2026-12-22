@@ -154,6 +154,61 @@ class Assemble(Joined):
         self.assertIn("the lead was here", css.read_text(encoding="utf-8"))
         self.assertEqual(self.join("--force").returncode, 0)
 
+    def test_a_page_that_is_its_own_shell_is_joined_again_and_not_twice(self):
+        self.acts()
+        page = Path(self.dir, "index.html")
+        page.write_text(Path(self.dir, "shell.html").read_text(encoding="utf-8"), encoding="utf-8")
+        again = lambda *a: self.run_in("assemble.mjs", "build", "--shell", "index.html", "--out", "index.html", *a)
+        self.assertEqual(again().returncode, 0)
+        page.write_text(page.read_text(encoding="utf-8").replace("<title>t</title>", "<title>Mine</title>"), encoding="utf-8")
+        act_ = self.ff / "acts" / "A2" / "act.html"
+        act_.write_text(act_.read_text(encoding="utf-8").replace("</section>", "<p>A new line</p></section>"), encoding="utf-8")
+        out = again()
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        text = page.read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'<section data-act="(\w+)"', text), ["A1", "A2", "A3", "A4", "A5", "A6"], "each act stands there once")
+        self.assertIn("A new line", text)
+        self.assertIn("<title>Mine</title>", text, "what stands round the acts belongs to the page")
+        # What a hand changed inside the acts is not written over, and an end nobody can find is not guessed at.
+        page.write_text(text.replace("A new line", "A better line"), encoding="utf-8")
+        out = again()
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("index.html was changed by hand", out.stderr)
+        self.assertIn("A better line", page.read_text(encoding="utf-8"))
+        page.write_text(text.replace("<!-- the last joined act ends here -->", ""), encoding="utf-8")
+        self.assertIn("nobody can say where they end", again("--force").stderr)
+
+    def test_a_file_of_the_project_is_not_taken_for_one_of_the_acts(self):
+        self.acts()
+        (self.ff / "acts" / "shared").mkdir()
+        (self.ff / "acts" / "shared" / "wall.js").write_text("export const wall = 1;\n", encoding="utf-8")
+        mine = Path(self.dir, "shared", "wall.js")
+        mine.parent.mkdir()
+        mine.write_text("export const wall = 'mine';\n", encoding="utf-8")
+        out = self.join()
+        self.assertEqual(out.returncode, 1, out.stdout)
+        self.assertIn("shared/wall.js is there already and did not come from the acts", out.stderr)
+        self.assertIn("mine", mine.read_text(encoding="utf-8"))
+        self.assertEqual(self.join("--force").returncode, 0)
+        mine.write_text("export const wall = 2;\n", encoding="utf-8")
+        self.assertIn("shared/wall.js was changed by hand", self.join().stderr)
+
+    def test_a_folder_and_an_empty_score_get_a_plain_answer(self):
+        self.acts()
+        for args in (["build", "--shell", ".", "--out", "index.html"], ["build", "--shell", "shell.html", "--out", "."]):
+            out = self.run_in("assemble.mjs", *args)
+            self.assertEqual(out.returncode, 2, out.stderr)
+            self.assertIn("is a folder", out.stderr)
+        for args in (["--json"], ["--out", "look"]):
+            out = self.run_in("seams.mjs", *args)
+            self.assertEqual(out.returncode, 2)
+            self.assertIn("which page?", out.stderr)
+        flow = load(self.ff / "flow.json")
+        (self.ff / "flow.json").write_text(json.dumps({**flow, "acts": []}), encoding="utf-8")
+        out = self.run_in("assemble.mjs", "check")
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("no acts to join", out.stdout)
+
 
 # ---------------------------------------------------------------- the page held to its score
 

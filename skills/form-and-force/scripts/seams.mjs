@@ -60,6 +60,7 @@ const sheet = (rows, width) => `<!doctype html><meta charset="utf-8"><style>body
 
 async function measure() {
   const b = loadBuild(), target = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--out'); if (!b.flow) throw new Stop('no score here to hold the page to: node flow.mjs init', 2);
+  if (!target) throw new Stop('which page? node seams.mjs <page.html | URL>', 2);
   const out = opt('out') ? path.resolve(opt('out')) : outDir('seams', 'page', b.dir), seams = seamsOf(b.flow), widths = {}, faults = []; fs.mkdirSync(path.join(out, 'shots'), { recursive: true });
   const site = await openTarget(target), browser = await launch('seams');
   try {
