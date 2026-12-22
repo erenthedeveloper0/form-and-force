@@ -52,6 +52,7 @@ Then taste and flow. The two sites built with the concept engine had an idea and
 
 ### Fixed
 - **Evidence written by two tools at once** is kept. One of the lines used to be lost.
+- **The audit waits for a scene to have its turn.** A caption in a scene held by `position: sticky` was called never revealed when its turn fell between two scroll steps, and a line still rising out of its mask was called cut off. A line that stays cut inside a mask used to be missed, because the audit scrolled the mask itself; now it is named.
 - **A picture search** asks Openverse for no more than it gives without an account, and reads a second page when it needs one. It used to be refused.
 - **Checking a proposal while the critic is still reading** does not count as one of the three tries.
 - **The guide to the jury** listed the marks of 0.5.0. It lists the ten that the tool uses.

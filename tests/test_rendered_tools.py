@@ -373,6 +373,39 @@ await p.goto('{page.as_uri()}'); for (let i = 0; i < 14; i++) await p.screenshot
         self.assertLessEqual(jpeg_size(sheet)[0], 4000)
 
 
+HELD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Held</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0;font:18px/1.5 Georgia,serif}.scene{height:340vh}.stage{position:sticky;top:0;height:100vh;overflow:clip;display:grid;place-content:center}.stage p{grid-area:1/1;visibility:hidden}.stage p.on{visibility:visible}
+.mask{overflow:%s;margin:60px 20px;height:52px}.mask h2{margin:0;font-size:40px;line-height:52px;transform:translateY(110%%)}.mask h2.in{transform:none;transition:transform 1s cubic-bezier(.8,0,.2,1)}section{min-height:90vh}
+</style></head><body><main><h1>One scene, three captions</h1><div class="scene"><div class="stage"><p>The first caption</p><p>The second caption</p><p>The third caption</p></div></div>
+<section><div class="mask"><h2>A line that rises</h2></div></section></main><script>
+const s=document.querySelector('.scene'),ps=[...document.querySelectorAll('.stage p')],h=document.querySelector('h2');
+const f=()=>{const p=Math.min(1,Math.max(0,-s.getBoundingClientRect().top/(s.offsetHeight-innerHeight))),k=p<.58?0:p<.67?1:2;ps.forEach((n,i)=>n.classList.toggle('on',i===k&&!(%s)))};addEventListener('scroll',f);f();
+new IntersectionObserver((e)=>{const seen=e.at(-1).isIntersecting;%s}).observe(h.parentElement);
+</script></body></html>"""
+
+
+@needs_browser
+class HeldScenes(Rendered):
+    """A caption with a short turn in a scene held by position: sticky, and a line still rising, are not defects. What stays hidden or cut is."""
+
+    def seen(self, name, mask, never, rise):
+        page = Path(self.tmp, f"{name}.html")
+        page.write_text(HELD % (mask, never, rise))
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, name), "--wait", "200", "--viewports", "390x844", "--scroll-shots", "1", "--focus-steps", "1", "--plan-tiles", "2", "--no-reduced", "--json")
+        return self.json(out)[0]["viewports"][0]
+
+    def test_captions_that_take_turns_and_a_line_that_rises_are_whole(self):
+        view = self.seen("held", "clip", "false", "h.classList.toggle('in',seen)")
+        self.assertEqual((view["unrevealed"]["count"], view["unrevealed"]["samples"]), (0, []))
+        self.assertEqual(view["clippedText"], [])
+
+    def test_a_caption_whose_turn_never_comes_and_a_line_that_stays_cut_are_named(self):
+        view = self.seen("stuck", "hidden", "i===1", "h.style.transform='translateY(40%)'")
+        self.assertEqual(view["unrevealed"]["count"], 1)
+        self.assertIn("The second caption", view["unrevealed"]["samples"][0])
+        self.assertEqual([c["text"] for c in view["clippedText"]], ["A line that rises"])
+
+
 @needs_browser
 class InteractionCheck(Rendered):
     """The inventory played on a sound page and on one with planted defects."""
