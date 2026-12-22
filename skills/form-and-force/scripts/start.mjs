@@ -47,7 +47,7 @@ import { fileURLToPath } from 'node:url';
 import { classify } from './activate.mjs';
 import { HERO_KINDS, SECTION_KINDS } from './design_facts.mjs';
 import { FACT_KINDS, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, budgetOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, keepFirst, partsOf, promptOf } from './concept.mjs';
-import { filterPool, fingerprint, loadIndex, query, recordRetrieval, registerFor, rememberChoice, scoreEntry, siteFor, withFrame } from './force.mjs';
+import { filterPool, fingerprint, loadIndex, query, recordRetrieval, refsOf, registerFor, rememberChoice, scoreEntry, siteFor, stagePacket, withFrame, withTreatment } from './force.mjs';
 import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, rememberTaste, today } from './history.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
 import { limitsError, parseLimits, sayLimits } from './limits.mjs';
@@ -187,6 +187,12 @@ function forceFrame(frame, ctx, fp, used) {
   const r = query(ffp, { avoid: [...used.refs], history: ctx.history, cacheDir: path.join(FF, 'force-cache') });
   for (const x of r.selected) used.refs.add(x.id);
   return { ffp, result: r };
+}
+// The same for an idea that was found: until 0.5.2 only dealt frames were given references, so the default path had none.
+function forceTreatment(frame, fp, used, history) {
+  const r = query(withTreatment(fp, { label: frame.label, treatment: frame.treatment }), { avoid: [...used], history, cacheDir: path.join(FF, 'force-cache') });
+  for (const x of r.selected) used.add(x.id);
+  return r;
 }
 function dealKit(frame, ctx, ffp, picked, used) {
   const fits = (p) => p.fits.includes(ctx.site) && p.registers.includes(ctx.register);
@@ -418,7 +424,7 @@ function startJob() {
     seed: opt('seed') || crypto.randomBytes(6).toString('hex'), brand, limits: set.limits, history, recent: recentChoices(history, projectId()), frames: frames === null ? null : Number(frames) };
   // What was judged in the last job says nothing about this one. It is kept beside the new log, not in it.
   if (flag('force')) { const log = path.join(FF, 'evidence.json'); if (fs.existsSync(log)) { let k = 1; while (fs.existsSync(path.join(FF, `evidence-before-${k}.json`))) k++; fs.renameSync(log, path.join(FF, `evidence-before-${k}.json`)); } }
-  if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'critic-treatments.md', 'proposal.json', 'taste.json', 'sketches', 'flow.json', 'scores', 'signature', 'spike', 'storyboard', 'handoff', 'acts', 'assembled', 'assembled.json', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
+  if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'critic-treatments.md', 'proposal.json', 'taste.json', 'copy.json', 'sketches', 'flow.json', 'scores', 'signature', 'spike', 'storyboard', 'handoff', 'acts', 'assembled', 'assembled.json', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
   return (scope === 'L' || scope === 'XL') && !flag('deal') ? request(job) : deal(job);
 }
 
@@ -458,6 +464,7 @@ function printRequest(req) {
   L.push('  5. .ff/proposal.json   your reading of the brief, and type, palette, motion and imagery for each treatment (faces and rules in .ff/request.json)');
   L.push('  6. node start.mjs check-proposal   (says what to answer again; once the ideas hold, asks for the taste brief)');
   L.push('  7. .ff/taste.json      what this site always does, never does, spends on and holds back (references/taste.md §1). Then check-proposal again: it writes the plan and three empty sketches');
+  L.push('Lost, or back after a break: node next.mjs prints the one step that comes next.');
   L.push('Do not open the kit before step 3: a part that is looked at first becomes the idea.');
   console.log(L.join('\n'));
 }
@@ -558,7 +565,8 @@ function checkProposal() {
     seed: req.seed, brand: req.brand, limits: req.limits || {}, history: flag('no-history') ? {} : loadHistory(resolveHistory(argv)), recent: req.recent, constraints: values.fingerprint.constraints, notes: values.fingerprint.notes, audience: fp.audience || null, language: fp.language || 'en', fallbacks, subject };
   if (gone.has('concept')) return deal(job);   // the ideas themselves did not hold: three dealt frames, as in 0.5.0
 
-  const rand = rng(`${req.seed}:fallback`), used = { faces: new Set(), strategies: new Set(), hues: [] };
+  const rand = rng(`${req.seed}:fallback`), used = { faces: new Set(), strategies: new Set(), hues: [] }, studied = new Set();
+  const wants = { ...fingerprint(job.brief, { site: job.site, register: job.register, scope: job.scope, has: job.has }), constraints: job.constraints || [] };
   const dealt = (t) => ({ lens: { family: (promptOf(seedOf(t).from) || {}).family }, archetype: {}, narrative: { family: null }, medium: { id: { image: 'photo', product: 'object', world: 'generative' }[t.hero.kind] || 'type' } });
   const frames = order.map(({ t, label }, i) => {
     const p = picked[t.id], d = dealt(t), dctx = { ...job, has: ctx.has };
@@ -571,6 +579,8 @@ function checkProposal() {
       : { items: [], how: 'Imagery was not planned: every picture still needs a reason to belong to this brand.', owed: picturesOwed(d.medium.id, dctx) };
     f.kit = kitOf(t);
     f.rank = cr.ranking.findIndex((x) => x.id === t.id) + 1;
+    f._result = forceTreatment(f, wants, studied, job.history);
+    f.refs = refsOf(f._result);
     return f;
   });
   // Taste before the first line of a sketch: the brief of the strongest treatment, held to its rules. It is never dealt.
@@ -585,7 +595,7 @@ function checkProposal() {
     else { console.log(given ? `TASTE BRIEF: not yet. ${unsaid.length} thing(s) to answer again:` : 'PROPOSAL: the ideas hold. One thing before the sketches:'); for (const i of [...unsaid, ...taste.filter((x) => x.level === 'warn')]) console.log('  ' + say(i)); }
     return 1;
   }
-  return writePlan(job, frames, { ranking: cr.ranking, round: concepts.round || 1, belowBar: !!cr.ranking.length && !cr.ranking[0].passes, warnings: [...warnings, ...taste], taste: true, flow: true });
+  return writePlan(job, frames, { ranking: cr.ranking, round: concepts.round || 1, belowBar: !!cr.ranking.length && !cr.ranking[0].passes, warnings: [...warnings, ...taste], taste: true, flow: true, copy: true });
 }
 // The parts a treatment's execution map calls for, with the job each was given.
 function kitOf(t) {
@@ -616,7 +626,7 @@ function deal(job) {
     f.palette = dealPalette(f, ctx, rand, usedStrategies, usedHues, `${seed}:${i}`);
     f.motion = dealMotion(f, ctx);
     const ref = forceFrame(f, ctx, fp, used);
-    f.refs = { key: ref.result.key, profile: ref.result.profile, passes: ref.result.passes, selected: ref.result.selected.map((x) => ({ id: x.id, kind: x.kind, role: x.role, fit: x.roles[x.role] })), candidates: ref.result.candidates.map((x) => ({ id: x.id, fit: x.fit })), packet: ref.result.packet, tokens: ref.result.tokens };
+    f.refs = refsOf(ref.result);
     f.kit = dealKit(f, ctx, ref.ffp, ref.result.selected.filter((x) => x.kind === 'moment' || x.kind === 'surface').map((x) => x.id), used);
     f.imagery = dealImagery(f, ctx);
     f._result = ref.result;
@@ -626,7 +636,7 @@ function deal(job) {
   return writePlan({ ...job, webgl: ctx.webgl, fp }, frames, { hand });
 }
 
-function writePlan(job, frames, { hand = null, ranking = null, round = null, belowBar = false, warnings = [], taste = false, flow = false } = {}) {
+function writePlan(job, frames, { hand = null, ranking = null, round = null, belowBar = false, warnings = [], taste = false, flow = false, copy = false } = {}) {
   const { site, scope } = job;
   const fp = job.fp || { ...fingerprint(job.brief, { site, register: job.register, scope, has: job.has }), constraints: job.constraints || [] };
   const excluded = filterPool(KIT.parts, fp).excluded;
@@ -640,7 +650,7 @@ function writePlan(job, frames, { hand = null, ranking = null, round = null, bel
     kind: job.kind, webgl: job.webgl, has: job.has, hasWhy: job.hasWhy, ownImages: job.own, sample: job.sample, seed: job.seed, ...(hand ? { dealt: { seed: hand.seed, hand: hand.raw || null } } : {}),
     audience: job.audience || null, language: job.language || 'en', brand: job.brand || null, notes: job.notes || [], fallbacks, constraints: fp.constraints, limits: job.limits || {}, excluded,
     playbook: { expect: SITES[site].expect, proof: SITES[site].proof, imagery: SITES[site].imagery, sections: SITES[site].sections, twin: SITES[site].twin.lines },
-    fingerprint: fp, ...(ranking ? { ranking, round, belowBar } : {}), taste, flow, frames, chosen: null, reading,
+    fingerprint: fp, ...(ranking ? { ranking, round, belowBar } : {}), taste, flow, copy, frames, chosen: null, reading,
   };
   fs.mkdirSync(FF, { recursive: true });
   for (const f of frames) if (f._result) { recordRetrieval(f._result, { frame: f.label, args: ['--no-history'] }); delete f._result; }
@@ -705,9 +715,12 @@ function printPlan(plan, sketches = []) {
   else {
     const big = plan.scope === 'L' || plan.scope === 'XL', steps = [];
     if (plan.source === 'dealt') steps.push(`Fill in .ff/direction.json: the subject's facts (references/direction.md §2), and for each frame its position and device. Then node direction_check.mjs .ff/direction.json --scope ${plan.scope}`);
+    if (plan.copy) steps.push('Write the words first: node copy.mjs init, then .ff/copy.json (references/writing.md), then node copy.mjs check. The sketches are drawn with them');
+    if (plan.copy) steps.push('node force.mjs packet --frame <A|B|C> --stage sketch   (what to learn from the references, without their files)');
     if (big) steps.push(`Draw each sketch from nothing in ${sketches.join(', ') || '.ff/sketches/'}: the opening, the signature moment, the start of the journey. Then node sketch_board.mjs .ff/sketches/frame-*.html and choose by looking.${plan.scope === 'XL' ? ' Show the user the board.' : ''}`);
     steps.push(`node start.mjs choose <${plan.frames.map((f) => f.label).join('|')}> --css <your styles folder>/ff-tokens.css   (add --fonts <folder> to keep the typefaces in the project)`);
-    steps.push('Add the chosen frame\'s parts (its line above), then build: the sketch is what the page is held to. Every picture as its plan says.');
+    steps.push(plan.flow ? 'Then the flow, before any section is built: the score, the signature alone, the storyboard (references/flow.md). node next.mjs prints each step as it comes, with what to read and run'
+      : 'Add the chosen frame\'s parts (its line above), then build: the sketch is what the page is held to. Every picture as its plan says.');
     steps.push('Finish: node gate.mjs   (it runs the checks that remain, and says what is missing)');
     L.push('\nNext:', ...steps.map((s, i) => `  ${i + 1}. ${s}`));
     L.push('Plan: .ff/plan.json. Do not ask the user for what the plan already assumes; state the assumptions in the report.');
@@ -803,13 +816,14 @@ ${f.motion.css}
   if (t) console.log(`The page is held to this frame's sketch and its idea: ${t.idea}`);
   if (f.refs) {
     const remembered = rememberChoice(plan.chosen.refs, historyArgs());
-    console.log(`\n${f.refs.packet}`);
+    console.log(`\n${t ? stagePacket(f, 'motion') : f.refs.packet}`);
     if (remembered) console.log(`(${remembered})`);
   }
   if (saved) console.log(`(${saved})`);
   if (plan.taste) {
     const { taste } = readTaste(ROOT);
     if (taste && t && taste.treatment === t.id) rememberTaste(resolveHistory(argv), projectId(), decisionsOf({ taste, frame: f }));
+    else if (plan.copy) console.log(`The taste brief and the words were written for ${taste ? taste.treatment : 'nothing'}: node taste.mjs init --treatment ${t ? t.id : 'T1'}, answer again what no longer holds, node taste.mjs check, then node copy.mjs init and check`);
     else console.log(`The taste brief was written for ${taste ? taste.treatment : 'nothing'}: node taste.mjs init --treatment ${t ? t.id : 'T1'}, answer again what no longer holds, then node taste.mjs check`);
   }
   if (plan.flow) console.log('Next, before any section is built: node flow.mjs init (references/flow.md). Three shapes for the page, one chosen cold; then the signature, alone.');

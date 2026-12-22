@@ -151,6 +151,16 @@
    ]
   },
   {
+   "stage": "direct",
+   "ref": "references/writing.md",
+   "sections": "§1–8",
+   "why": "The words, before any sketch: what this is, the one action, a point for each section, and no figure without a source.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
    "stage": "derive",
    "ref": "references/taste.md",
    "sections": "§3–13",
@@ -260,6 +270,16 @@
    "stage": "build",
    "ref": "assets/builder-rules.md",
    "why": "Files, tests at every width, reduced motion and limits for whoever builds an act.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "build",
+   "ref": "references/writing.md",
+   "sections": "§6, §9",
+   "why": "What may be written while building, and how the page is held to its draft.",
    "scopes": [
     "L",
     "XL"

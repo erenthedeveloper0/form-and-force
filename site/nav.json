@@ -86,6 +86,7 @@
         { "source": "docs/development/limits.md", "url": "docs/development/limits.html" },
         { "source": "docs/development/testing.md", "url": "docs/development/testing.html" },
         { "source": "docs/development/extending.md", "url": "docs/development/extending.html" },
+        { "source": "docs/development/workflow-decisions.md", "url": "docs/development/workflow-decisions.html" },
         { "source": "docs/development/brand-and-site.md", "url": "docs/development/brand-and-site.html" },
         { "source": "docs/development/releasing.md", "url": "docs/development/releasing.html" }
       ]

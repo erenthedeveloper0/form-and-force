@@ -189,7 +189,7 @@ export function contextFor(c) {
     `Form & Force: this request looks like ${lead} (scope ${c.scope}). If so, before writing or editing any file, load the ${SKILL} skill with the Skill tool and follow its path for this scope:`,
     c.kind === 'review'
       ? 'inspect, gather rendered evidence, judge it, report; redesign nothing uninvited.'
-      : 'start with its scripts/start.mjs, build with its kit and its assets, and finish only when its gate passes.',
+      : 'start with its scripts/start.mjs, take each next step from its scripts/next.mjs, build with its kit and its assets, and finish only when its gate passes.',
     'If it is engineering that only mentions a page, ignore this note. Do not ask the user for information the skill tells you to assume. If the user named another design skill or said not to use this one, do what they said.',
   ].join(' ');
 }

@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { record } from './evidence.mjs';
 import { optionError } from './input.mjs';
+import { CONTRAST_FRAME, COPY_CLICHES, CTA_SOFT, CTA_START, DEFAULT_CAST, GENERIC_HEADINGS, RESIDUE, SLOP_WORDS, TRIPLET, copyOf } from './lexicon.mjs';
 
 const argv = process.argv.slice(2);
 if (argv.includes('--help') || argv.includes('-h')) {
@@ -224,7 +225,6 @@ const isVioletish = (c) => { const hs = hueSat(c); return !!hs && hs.s > 0.35 &&
 
 // ---- rules ----
 // cat: A = review trigger, C = failure. sev: info | review | high
-const COPY_CLICHES = /\b(unlock (?:your|the|new)|unleash|supercharg\w*|revolutioni[sz]\w*|game[- ]chang\w*|cutting[- ]edge|next[- ]gen(?:eration)?\b|seamless(?:ly)?|effortless(?:ly)?|elevate your|empower(?:s|ing)? (?:you|your|teams)|transform (?:your|the way)|take (?:\w+ )?to the next level|redefin\w+ (?:the|how)|harness the power|in today'?s (?:fast[- ]paced|digital)|world[- ]class|best[- ]in[- ]class|all[- ]in[- ]one (?:platform|solution)|everything you need|built for the future|the future of \w+|lightning[- ]fast|blazing(?:ly)?[- ]fast|reimagin\w+|unparalleled|state[- ]of[- ]the[- ]art|one[- ]stop[- ]shop|streamline your|whether you'?re an? |more than just an? |look no further|in a world where|it'?s not just about|your (?:one|go)[- ]stop|the ever[- ]evolving|where \w+ meets \w+|at the intersection of)\b/i;
 
 const LINE_RULES = [
   // C — failures
@@ -282,8 +282,6 @@ const CONTEXT_RULES = {
 
 // Per-file conditions
 // The category's call-to-action pair: a start verb and a soft second action, side by side.
-const CTA_START = /\b(?:Get started(?: (?:for free|free|today|now))?|Start (?:your )?free trial|Start for free|Try (?:it )?(?:for )?free|Sign up(?: free| for free)?|Join (?:the )?waitlist)\b/gi;
-const CTA_SOFT = /\b(?:Learn more|Book a demo|Request a demo|Watch (?:the )?demo|See how it works|Contact sales|Talk to sales|View (?:the )?docs|See pricing)\b/i;
 function ctaPairs(text) {
   const hits = [];
   for (const m of text.matchAll(CTA_START)) {
@@ -309,23 +307,6 @@ const COPY_RULES = {
   headings: { id: 'generic-headings', cat: 'A', sev: 'review', title: 'Section headings any site could use', why: '"Our services", "Why choose us", "Selected work" name the category\'s sections, not this subject\'s. A heading that says what is in the section is information.' },
   cast: { id: 'default-cast', cat: 'A', sev: 'review', title: 'A name from the default cast', why: 'Sarah Chen, Alex Rivera and their colleagues are the people generated testimonials and team pages invent. Every person named must be real and named by the client.' },
 };
-const RESIDUE = /\bAs an AI\b|\bI hope this helps\b|\bas of my (?:last|knowledge) (?:update|cutoff)\b|\bCertainly!? Here(?:'s| is)\b|\[(?:Your|Company|Client|Product|Brand|Insert|Add|Placeholder|Headline|Tagline|Name of)\b[^\]\n]{0,40}\]|\b(?:Insert|Add|Put) (?:your |the |a )?(?:copy|text|headline|tagline|image|logo|content|testimonial|quote) here\b|\((?:sample|samples)\)|\bReplace (?:this|it) (?:sample|with the)\b|\bSample (?:project|picture|caption|paragraph|body text|entries|content)\b/i;
-const SLOP_WORDS = /\b(?:delve[sd]?|delving|tapestry|elevat(?:e|es|ed|ing)|unlock(?:s|ed|ing)?|seamless(?:ly)?|cutting[- ]edge|world[- ]class|bespoke|leverag(?:e|es|ed|ing)|robust|holistic|synerg(?:y|ies)|empower(?:s|ed|ing)?|harness(?:es|ed|ing)?|meticulous(?:ly)?|unparalleled|game[- ]chang(?:er|ing)|revolutioni[sz](?:e|es|ed|ing)|transformative|testament to|realm of|embark(?:s|ed|ing)? on|effortless(?:ly)?|supercharg(?:e|es|ed|ing)|next[- ]level|ever[- ]evolving|pivotal|paramount|nestled|boasts?|vibrant|in the heart of|crafted with (?:care|passion|love))\b/gi;
-const GENERIC_HEADINGS = new Set(['our services', 'services', 'what we do', 'features', 'key features', 'why choose us', 'why us', 'about us', 'who we are', 'our story', 'our mission', 'our team', 'meet the team', 'testimonials', 'what our clients say', 'what people say', 'our work', 'selected work', 'recent work', 'featured work', 'featured projects', 'our projects', 'get in touch', 'contact us', "let's talk", 'lets talk', 'how it works', 'our process', 'our values', 'faq', 'faqs', 'frequently asked questions', 'ready to get started', 'pricing plans']);
-const DEFAULT_CAST = /\b(?:Sarah (?:Chen|Johnson|Mitchell|Kim)|Alex (?:Rivera|Chen|Morgan|Thompson)|Marcus (?:Chen|Johnson|Thompson|Webb)|Emily (?:Rodriguez|Chen|Carter|Watson)|Jordan (?:Lee|Blake|Rivera)|Priya (?:Patel|Sharma)|David (?:Kim|Chen|Park)|Michael (?:Chen|Torres)|Jessica (?:Martinez|Lee)|Maya (?:Patel|Rodriguez|Chen)|Elena (?:Rodriguez|Vasquez|Petrova)|Olivia (?:Bennett|Hart)|James (?:Wilson|Carter)|Lena (?:Fischer|Hart))\b/;
-const CONTRAST_FRAME = /^(?:it'?s |this is |we'?re |we are )?not (?:just |only |about |another )?[^.,;!?]{1,48}[.,;:\u2013\u2014-]\s*(?:(?:it'?s|we'?re|but|it is|we are)\s+)?[^.,;!?]{1,48}[.!]?$/i;
-const TRIPLET = /^[\w'\u2019-]+(?:\s[\w'\u2019-]+)?,\s+[\w'\u2019-]+(?:\s[\w'\u2019-]+)?,?\s+(?:and|&)\s+[\w'\u2019-]+(?:\s[\w'\u2019-]+)?[.!]?$/i;
-const decode = (t) => t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
-function copyOf(raw) {
-  // Scripts, styles and comments are code, not copy; blanked to the same length so line numbers hold.
-  const markup = raw.replace(/<(script|style)\b[\s\S]*?<\/\1\s*>|<!--[\s\S]*?-->/gi, (m) => m.replace(/[^\n]/g, ' '));
-  const texts = [];
-  for (const m of markup.matchAll(/>([^<>{}]{2,600})</g)) { const t = decode(m[1]); if (/[a-z]{2}/i.test(t)) texts.push({ t, at: m.index }); }
-  for (const m of markup.matchAll(/\b(?:alt|aria-label|title|placeholder)\s*=\s*"([^"]{2,300})"/g)) texts.push({ t: decode(m[1]), at: m.index, attr: true });
-  const heads = [];
-  for (const m of markup.matchAll(/<h([1-6])\b[^>]*>([\s\S]{0,400}?)<\/h\1>/gi)) { const t = decode(m[2].replace(/<[^>]*>/g, ' ')); if (t) heads.push({ level: +m[1], t, at: m.index }); }
-  return { texts, heads };
-}
 
 const FILE_RULES = [
   { id: 'gsap-no-cleanup', cat: 'C', sev: 'high', title: 'GSAP in React effect without context/revert', why: 'Leaks tweens/ScrollTriggers on unmount and double-runs under Strict Mode. Use useGSAP() or gsap.context().revert().', test: (t) => /from\s+['"]gsap['"]/.test(t) && /\buse(?:Layout)?Effect\b/.test(t) && !/useGSAP|gsap\.context|\.revert\(\)|\.kill\(\)/.test(t) },

@@ -3,7 +3,7 @@
 // The finish gate. A build that start.mjs began is not finished because the
 // agent says so; it is finished when the evidence says so. The gate reads the
 // plan, runs the static checks itself (concept_check, direction_check, the taste
-// brief, the score, slop_scan, the anti-clone check, what the brief ruled out) and
+// brief, the words, the score, slop_scan, the anti-clone check, what the brief ruled out) and
 // reads .ff/evidence.json for the judged and rendered ones (sketch board, score
 // choice, signature, spike, storyboard, kit check, audit, what it measured of taste,
 // uniqueness, interactions, seams, one hand, taste review, jury), each of which
@@ -144,6 +144,15 @@ export function evaluate(cwd = process.cwd()) {
     const c = node('taste.mjs', ['check', '--json', '--no-history'], cwd);
     let out = null; try { out = JSON.parse(c.stdout); } catch { /* reported below */ }
     add('taste', out && out.status === 'PASS', out ? (out.status === 'PASS' ? `the taste brief holds (${out.treatment})` : `taste brief: ${out.issues.filter((i) => i.level === 'fail').slice(0, 3).map((i) => `${i.where}: ${i.text}`).join(' | ')}`) : `no taste brief to hold the page to (${(c.stderr || '').trim().split('\n')[0]})`, 'answer again in .ff/taste.json (references/taste.md §1), then node taste.mjs check');
+  }
+
+  // The words, written before the markup and held to on the page (a plan made before 0.5.2 has none, and is not asked).
+  if (plan && plan.copy) {
+    const ask = (args) => { const c = node('copy.mjs', [...args, '--json'], cwd); try { return JSON.parse(c.stdout); } catch { return { status: 'FAIL', issues: [{ level: 'fail', where: 'copy.json', text: (c.stderr || 'copy.mjs could not run').trim().split('\n')[0].replace(/^copy: /, '') }] }; } };
+    const wrong = (o) => o.issues.filter((i) => i.level === 'fail'), few = (o) => `${wrong(o).slice(0, 3).map((i) => `${i.where}: ${i.text}`).join(' | ')}${wrong(o).length > 3 ? ` (+${wrong(o).length - 3})` : ''}`;
+    const draft = ask(['check']);
+    add('copy', draft.status === 'PASS', draft.status === 'PASS' ? 'the words were written first, and hold' : `the words: ${few(draft)}`, 'answer again in .ff/copy.json (references/writing.md), then node copy.mjs check');
+    if (src.files && plan.chosen && draft.status === 'PASS') { const page = ask(['page']); add('copy page', page.status === 'PASS', page.status === 'PASS' ? 'the page says what was written, and nothing nobody could have known' : `the page and its words: ${few(page)}`, 'node copy.mjs page, then put the draft\'s words on the page, or take out what has no source'); }
   }
 
   // The flow of the page: a score chosen cold, a signature that works alone, a storyboard, and what was handed out.
@@ -294,6 +303,7 @@ function hookReason(r) {
     `Form & Force finish gate: the build is not finished. ${open.length} check(s) are open, in this order:`,
     ...open.map((c, i) => `${i + 1}. ${c.id}: ${c.text}${c.fix ? `\n   → ${c.fix}` : ''}`),
     `Run them from the project folder; the scripts are in ${HERE}. Look at every image they produce before you judge it.`,
+    'One step at a time: node next.mjs prints the first of these with what to read and run.',
     'If the user asked you to stop, or accepted the page as it is, run: node gate.mjs --done "<their words>" and say in your report which checks were not passed.',
   ].join('\n');
 }
@@ -301,7 +311,7 @@ function hookReason(r) {
 // The build's own working files: the proposal, the plan and the sketches. Not its evidence, which every check rewrites.
 function buildDigest(cwd) {
   const ff = path.join(cwd, '.ff'); let t = 0; const parts = [];
-  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'taste.json', 'flow.json', 'integration.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
+  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'taste.json', 'copy.json', 'flow.json', 'integration.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
   for (const d of ['sketches', 'scores', 'storyboard', 'review']) try { for (const f of fs.readdirSync(path.join(ff, d))) if (/\.(?:html|json)$/.test(f)) files.push(path.join(ff, d, f)); } catch { /* none yet */ }
   for (const f of files) { const d = fileDigest(f); if (d) { parts.push(d); t = Math.max(t, fs.statSync(f).mtimeMs); } }
   return { digest: createHash('sha256').update(parts.join('')).digest('hex'), t };

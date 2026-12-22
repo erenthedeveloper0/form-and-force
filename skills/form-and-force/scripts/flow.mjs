@@ -28,6 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch } from './browser.mjs';
+import { passage } from './copy.mjs';
 import { filled, said } from './concept.mjs';
 import { fileDigest, latest, loadEvidence, record } from './evidence.mjs';
 import { historyFile, loadHistory, projectId, rememberTaste } from './history.mjs';
@@ -68,11 +69,14 @@ const needPlan = (b) => { if (!b.plan || !b.plan.chosen) throw new Stop('no fram
 const readFlow = (f) => { let d; try { d = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { throw new Stop(`${path.relative(process.cwd(), f)} ${e.code === 'ENOENT' ? 'is not there' : 'is not JSON'}`, 2); } const wrong = shapeError(d, SHAPES.flow); if (wrong) throw new Stop(`${path.relative(process.cwd(), f)}: ${wrong}`, 2); return d; };
 const drafts = (b) => Object.fromEntries(DRAFTS.filter((k) => fs.existsSync(path.join(scoresDir(b), `${k}.json`))).map((k) => [k, readFlow(path.join(scoresDir(b), `${k}.json`))]));
 
+// The words were written before the sketches (.ff/copy.json); each act starts with those of its row.
+function wordsOf(b, row) { let d = null; try { d = JSON.parse(fs.readFileSync(path.join(b.dir, '.ff', 'copy.json'), 'utf8')); } catch { /* an older build has none */ } const s = d && list(d.sections).find((x) => x && x.id === row); return s ? passage(s) : ''; }
+
 // ---- three drafts ----------------------------------------------------------------------------------
 export function draft(b, arc) {
   const rows = list(b.taste && b.taste.ledger), t = b.treatment || {}, sigRow = ((b.taste && list(b.taste.spend)[0]) || {}).on || 'open', step = arc && arc.step ? `<${arc.step}>` : undefined;
   const act = (r, i, last) => ({ id: `A${i + 1}`, row: r.id, title: '<a few words, as the visitor would call it>', beat: r.id === 'open' ? 'O1 SIG' : r.id, role: i === 0 ? 'open' : r.section === 'form' ? 'act' : last ? 'close' : 'explain | prove | decide', loud: r.loud, screens: i === 0 ? 2 : 1.5, held: 0, ...(step ? { step } : {}),
-    task: r.job, technique: r.loud === 'quiet' ? null : '<technique id, or null in a quiet act>', fact: '<fact id>', earned: '<why this technique is true here>', shows: '<what is seen to happen, in this act\'s own terms>', copy: '',
+    task: r.job, technique: r.loud === 'quiet' ? null : '<technique id, or null in a quiet act>', fact: '<fact id>', earned: '<why this technique is true here>', shows: '<what is seen to happen, in this act\'s own terms>', copy: wordsOf(b, r.id),
     ...(i ? { enter: { handoff: '<hand-off id>', crosses: '<what goes over the seam>', how: '<what the visitor sees while the last act becomes this one>' } } : {}),
     owner: r.id === sigRow ? 'signature' : `builder-${i}`, details: ['<one input, one change>'], reduced: '<the designed still version>', phone: '<the designed touch version>',
     ...(r.loud === 'loud' ? { material: { kind: 'type | code | interface | model | photo | film | scan', what: '<the surface, the light on it, what is seen up close>', origin: '<for anything brought in: polyhaven:<id>, ambientcg:<id>, a page, the owner>', licence: '<CC0, CC BY, own work, the owner\'s>', lit: '<for code: the light map or scan it is lit or surfaced with>' } } : {}) });
