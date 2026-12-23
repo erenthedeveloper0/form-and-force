@@ -257,8 +257,8 @@ More in the [Quick start](docs/quick-start.md).
 ## Status
 
 **0.5.2, pre-1.0.** The method, the references, the kit and the tools are complete and covered by
-tests. What is missing is evidence that the method improves outcomes. Two sites built with this
-version were judged by an independent juror, and neither passed its first round.
+tests. What is missing is evidence that the method improves outcomes. Two sites built with
+0.5.1 were judged by an independent juror, and neither passed its first round.
 
 ### Working today
 
@@ -349,7 +349,9 @@ release checklist.
 | `test_kit_runtime.py` | The kit's loader, clean-up, pause and libraries, without and with a browser |
 | `test_inputs.py`, `test_limits.py` | Bad input is refused in one sentence by every tool; the budgets one job can change reach every check |
 | `test_execution_engine.py` | Activation on positive and negative prompts, `start`, the type and palette libraries, the kit, the evidence log, the gate that never traps a session, and the execution-default detectors |
+| `test_workflow.py` | The words before the markup and the page against them, references by stage, the one next step, and the measures of one system |
 | `test_compose.py` | The composition grammar: the shape of a content, offers that differ and repeat with their seed, each rule broken by one change, the built page read in a browser, and the sections of the kit |
+| `test_taste_kit.py` | Where each ported part comes from, the openings, the question about habit, the drawings, the icons and the rules of craft |
 | `test_force.py` | F.O.R.C.E.: fingerprint, filtering, ranking, limits, triangulation, caches, packets, validation against invented metadata, feedback that changes nothing, the reviewed benchmark, the copy rules, and the layouts and new parts in a browser |
 
 ## Optional model evaluations

@@ -1,6 +1,6 @@
 # Decisions: the way through a build (0.5.2)
 
-What was compared with Taste Skill, what was taken, what was left, and why. Read at commit `bada7b70` (2.6.0), MIT, from its source. Nothing of it was run for this, and 0.5.2 contains none of its code, words, data or pictures. Parts of its kit were ported later: [the Taste kit, ported](taste-kit.md).
+What was compared with Taste Skill, what was taken, what was left, and why. Read at commit `bada7b70` (2.6.0), MIT, from its source. Nothing of it was run for this, and what this page describes contains none of its code, words, data or pictures. Parts of its kit were ported for the same release: [the Taste kit, ported](taste-kit.md).
 
 ## What was wrong here
 
