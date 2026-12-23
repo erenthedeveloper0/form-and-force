@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: name-as-doors</title>
+<!-- F.O.R.C.E. composition "name-as-doors" (structure: monolith, matrix). The name of the house is its navigation: every letter is the door to one chapter, and the letter under the hand or the focus grows wider while the others give way. One variable width axis, no script. Pairs with name-to-nav, page-transition. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #ff5b2e; --ff-surface: #e8481c; --ff-ink: #1b0a05; --ff-muted: #4a1508; --ff-line: #b9360f; --ff-accent: #1b0a05; --ff-accent-text: #1b0a05; --ff-on-accent: #ff5b2e; --font-display: 'Anybody', Impact, sans-serif; --font-text: 'Hanken Grotesk', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="name-as-doors"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    min-height: 100svh; display: grid; grid-template-rows: auto 1fr; overflow: clip; & .nd-say { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); padding: var(--gut); font: 400 18px/1.45 var(--font-text); } & .nd-say p { margin: 0; max-width: 40ch; } & h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+    & nav { display: flex; align-items: stretch; } & a { flex: 1 1 0; min-width: 0; display: grid; grid-template-rows: 1fr auto; color: inherit; text-decoration: none; border-left: 1px solid var(--ff-line); transition: flex-grow var(--dur-scene, 620ms) var(--ease-enter, cubic-bezier(.2, .8, .2, 1)), background-color var(--dur-quick, 220ms); } & a:first-child { border: 0; }
+    /* the letter is as wide as its column: the width axis goes with the door, never a stretched drawing */
+    & b { align-self: end; justify-self: center; font: 800 min(72svh, 37vw)/0.74 var(--font-display); font-stretch: 58%; transition: font-stretch var(--dur-scene, 620ms) var(--ease-enter, cubic-bezier(.2, .8, .2, 1)); } & a span { padding: 26px 12px var(--gut) var(--gut); min-height: 92px; box-sizing: border-box; font: 600 clamp(19px, 1.5vw, 26px)/1.2 var(--font-text); letter-spacing: -0.01em; } & small { display: block; margin-top: 4px; font: 400 17px/1.35 var(--font-text); opacity: 0; transition: opacity var(--dur-quick, 220ms); white-space: nowrap; }
+    & a:is(:hover, :focus-visible) { flex-grow: 2.1; background: var(--ff-surface); outline: 0; } & a:is(:hover, :focus-visible) b { font-stretch: 128%; } & nav:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) b { font-stretch: 50%; } & a:is(:hover, :focus-visible) small { opacity: 1; } & a:focus-visible span { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
+    @media (prefers-reduced-motion: reduce) { & a, & b, & small { transition: none; } }
+    @media (max-width: 860px) {
+      & .nd-say { grid-template-columns: 1fr; } & .nd-say p + p { display: none; } & nav { flex-direction: column; } & a { border: 0; border-top: 1px solid var(--ff-line); grid-template: 1fr / 42% 1fr; align-items: center; } & b { justify-self: start; align-self: center; margin-left: var(--gut); font-size: min(17svh, 38vw); font-stretch: 100%; line-height: 0.78; } & a span { padding: 0 var(--gut) 0 0; min-height: 0; } & small { opacity: 1; white-space: normal; } & a:is(:hover, :focus-visible), & a:is(:hover, :focus-visible) b { flex-grow: 1; font-stretch: 128%; }
+    }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="name-as-doors">
+  <h1>Nord A, architects in Stockholm</h1>
+  <div class="nd-say"><p>Architects in Stockholm. We draw houses that are repaired and not replaced, and we have been wrong twice.</p><p>Every letter is a way in.</p></div>
+  <nav aria-label="Chapters"><a href="#work"><b aria-hidden="true">N</b><span>Work<small>Eleven houses, one library</small></span></a><a href="#office"><b aria-hidden="true">O</b><span>Office<small>Nine people in an old cinema</small></span></a><a href="#reading"><b aria-hidden="true">R</b><span>Reading<small>What we wrote while waiting for permits</small></span></a><a href="#drawings"><b aria-hidden="true">D</b><span>Drawings<small>To scale, to take home</small></span></a><a href="#address"><b aria-hidden="true">A</b><span>Address<small>Skeppsbron 4, and the telephone</small></span></a></nav>
+</main>
+<p class="ff-credit">A sample office. It wants a name of four to seven letters and as many chapters; a longer name takes its initials.</p>
+</body>
+</html>

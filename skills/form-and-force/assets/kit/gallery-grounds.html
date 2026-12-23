@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form & Force kit: drawn grounds</title>
+<!-- The kit's fourth test page: the grounds on surfaces/ground.js. Each keeps clear of its own words ([data-ff-calm]), so
+     each is shown with words on it, in colours that suit what it is a picture of. The words are samples. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Instrument+Sans:wght@400..600&amp;display=swap">
+<style>
+  :root { --font-display: 'Bricolage Grotesque', system-ui, sans-serif; --font-text: 'Instrument Sans', system-ui, sans-serif; --gut: clamp(16px, 3.4vw, 56px); --dur-move: 420ms; --ease-move: cubic-bezier(0.65, 0, 0.35, 1); --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; } body { margin: 0; background: #e9ebe6; color: #131a17; font: 400 18px/1.5 var(--font-text); } h1, h2, p { margin: 0; } h1, h2 { font: 600 clamp(44px, 7.6vw, 124px)/0.92 var(--font-display); letter-spacing: -0.045em; text-wrap: balance; }
+  section { position: relative; min-height: 100svh; display: grid; padding: var(--gut); background: var(--ff-c1); color: var(--ff-c2); } [data-ff-calm] { position: relative; display: grid; gap: 22px; width: fit-content; max-width: 100%; } [data-ff-calm] :is(h1, h2) { max-width: 7.4em; } section p { max-width: 36ch; }
+  .sw { align-items: end; } .nw { align-items: start; } .e { justify-items: end; } .mid { align-items: center; }
+  small { font-size: 15px; opacity: 0.8; } @media (max-width: 760px) { section { min-height: 88svh; } }
+</style>
+<link rel="stylesheet" href="ff-kit.css">
+</head>
+<body>
+<main>
+<section id="dot-terrain" class="nw" data-ff="dot-terrain" style="--ff-c1:#10242b;--ff-c2:#e6efe8;--ff-c4:#ffb454" data-ff-opts='{"horizon":0.34,"spacing":13}'><div data-ff-calm><h1>Nine hundred square kilometres, walked</h1><p>A survey keeps its points where a foot has been. <small>dot-terrain</small></p></div></section>
+<section id="engraving" class="mid" data-ff="engraving" style="--ff-c1:#dfe8dc;--ff-c2:#143d2e" data-ff-opts='{"source":"sphere","pitch":7}'><div data-ff-calm><h2>Printed from one plate</h2><p>Every tone here is the same ink at another width. <small>engraving</small></p></div></section>
+<section id="halftone" class="sw" data-ff="halftone" style="--ff-c1:#ffd400;--ff-c2:#161616" data-ff-opts='{"cell":15,"source":"slope"}'><div data-ff-calm><h2>Friday, the paper is out</h2><p>Forty pages, one colour, no website. <small>halftone</small></p></div></section>
+<section id="reeded-glass" class="nw e" data-ff="reeded-glass" style="--ff-c1:#dfe6ea;--ff-c2:#16232c;--ff-c3:#9c2f1f;--ff-c4:#e4632d" data-ff-opts='{"rib":38,"clear":0.0}'><div data-ff-calm><h2>The bar behind the glass</h2><p>You see that somebody is there, and not who. <small>reeded-glass</small></p></div></section>
+<section id="reeded-glass-picture" class="sw" data-ff="reeded-glass" style="--ff-c1:#e8e6df;--ff-c2:#1a1a18" data-ff-opts='{"rib":46,"frost":0.06,"clear":0.42}'><img data-ff-behind src="placeholders/wide.svg" alt="Placeholder: the whole place" width="1600" height="1000" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><div data-ff-calm><h2>A room, half seen</h2><p>With a picture of your own behind the pane. <small>reeded-glass, over a picture</small></p></div></section>
+<section id="pool-light" class="sw e" data-ff="pool-light" style="--ff-c1:#0e7f8c;--ff-c2:#f2fbf8;--ff-c4:#f7ffe4"><div data-ff-calm><h2>Open at six, before the wind</h2><p>Fifty metres, salt water, no music. <small>pool-light</small></p></div></section>
+<section id="window-light" class="mid" data-ff="window-light" style="--ff-c1:#d9d6cc;--ff-c2:#2b2a25"><div data-ff-calm><h2>The morning side of the house</h2><p>Light from the east until eleven. <small>window-light</small></p></div></section>
+<section id="window-light-dark" class="mid e" data-ff="window-light" style="--ff-c1:#1c1420;--ff-c2:#f4e9e2;--ff-c4:#ff8a4c" data-ff-opts='{"bars":6,"lean":11,"soft":0.3,"seed":3}'><div data-ff-calm><h2>And the other side, at nine</h2><p>The street lamp comes in through the blind. <small>window-light, on a dark wall</small></p></div></section>
+</main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

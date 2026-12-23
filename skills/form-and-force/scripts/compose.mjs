@@ -14,7 +14,10 @@
 //        [--select "<css>"]                  Works on any page; inside a build it is compared with .ff/layout.json
 //   node compose.mjs offer "<what the section holds>" [--is <shape>] [--loud quiet|mid|loud] [--pictures <n>] [--items <n>]
 //        [--not id,id] [--register <r>] [--seed <n>] [--count <n>]     three layouts for one section, without a build
-//   node compose.mjs list | show <id>        the layouts; one of them, drawn in text
+//   node compose.mjs openings ["<the brief>"] [--site <kind>] [--has photo,film,art,object,ui,data,drawing,place] [--not id,id] [--all]
+//                                            three ways to open the page, each with the reason that earns it, away from what your last
+//                                            projects opened with. The words of the brief and the material decide; a sketch still draws it
+//   node compose.mjs list | show <id>        the layouts; one of them, or an opening, drawn in text
 //   Options: --json, --no-history
 //
 // A fault is a question: "justified": { "<rule>" or "<rule>:<section>": "<a reason from the subject>" } in .ff/layout.json
@@ -26,8 +29,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, openTarget, launch, renderHtml, sleep, tryLaunch } from './browser.mjs';
-import { ALIKE, BOX, GRAMMAR, LAYOUTS, PROPS, SECTION_FACTS, SHAPES, checkLayout, drawn, drift, faultsOf, forcesOf, grammarOf, layoutOf, offersFor, shapesOf } from './composition.mjs';
+import { ALIKE, BOX, GRAMMAR, LAYOUTS, NARROW, OPENINGS, PROPS, WIDE, SECTION_FACTS, SHAPES, checkLayout, drawn, drift, faultsOf, forcesOf, grammarOf, layoutOf, offersFor, openingOf, openingsFor, shapesOf } from './composition.mjs';
 import { filled } from './concept.mjs';
+import { fingerprint } from './force.mjs';
 import { contextFor } from './copy.mjs';
 import { findBuild, outDir, record } from './evidence.mjs';
 import { historyFile, loadHistory, projectId, rememberTaste } from './history.mjs';
@@ -40,8 +44,10 @@ const ASK = { seen: '<with the heading covered, what a stranger can still tell f
 function jobOf(dir, argv) {
   const ctx = contextFor(dir), ff = path.join(dir, '.ff'), plan = read(path.join(ff, 'plan.json')) || {}, copy = read(path.join(ff, 'copy.json')) || {}, file = historyFile(argv), me = projectId(dir);
   return { dir, ff, plan, ledger: list((ctx.taste || {}).ledger), said: new Map(list(copy.sections).filter(Boolean).map((s) => [s.id, s])), register: plan.register || 'expressive', seed: plan.seed ?? 1, history: file, me,
-    recent: loadHistory(file).committed.filter((c) => c.project !== me).slice(-6).flatMap((c) => list(c.taste && c.taste.sections)) };
+    site: plan.site || (read(path.join(ff, 'request.json')) || {}).site || null, past: pastOf(file, me), recent: pastOf(file, me).slice(-6).flatMap((p) => p.sections) };
 }
+// what other projects took: kept by check when a layout holds
+function pastOf(file, me) { return loadHistory(file).committed.filter((c) => c.project !== me && c.taste && (list(c.taste.sections).length || c.taste.opening)).slice(-12).map((c) => ({ at: c.at, site: c.taste.site || null, opening: c.taste.opening || null, sections: list(c.taste.sections) })); }
 const contentOf = (r, s = {}) => ({ section: s.section || r.section, heading: s.heading, lead: s.lead, body: s.body, sees: s.sees, job: r.job, dominant: r.dominant });
 const wordsIn = (s) => [s.heading, s.lead, ...list(s.body), s.action].filter(filled).join(' ').split(/\s+/).filter(Boolean).length;
 export function skeleton(job, old = null, { pictures = null } = {}) {
@@ -50,7 +56,7 @@ export function skeleton(job, old = null, { pictures = null } = {}) {
   for (const [i, r] of job.ledger.entries()) {
     const s = job.said.get(r.id) || {}, n = wordsIn(s), was = have.get(r.id);
     if (was && filled(was.take)) { out.push({ ...was, loud: r.loud, words: n || was.words }); continue; }
-    if (r.id === 'open' || (i === 0 && (s.section || r.section) === 'opening')) { out.push({ id: r.id, section: s.section || r.section || 'opening', loud: r.loud, take: 'sketch', grammar: Object.fromEntries(PROPS.map((p) => [p, `<${Object.keys(GRAMMAR.properties[p].values).join('|')}>`])) }); continue; }
+    if (r.id === 'open' || (i === 0 && (s.section || r.section) === 'opening')) { out.push({ id: r.id, section: s.section || r.section || 'opening', loud: r.loud, take: 'sketch', like: '<the opening it comes from, of node compose.mjs openings, or own>', grammar: Object.fromEntries(PROPS.map((p) => [p, `<${Object.keys(GRAMMAR.properties[p].values).join('|')}>`])) }); continue; }
     const shapes = shapesOf(contentOf(r, s)), offers = offersFor({ shapes: [...new Set(shapes.map((x) => x.shape))].slice(0, 3), register: job.register, loud: r.loud, words: n, items: list(s.body).length || null, pictures, beside: out.slice(-1).map((o) => (filled(o.take) && !/^</.test(o.take) ? grammarOf(o) : null)), used: [...used, ...out.flatMap((o) => list(o.offered))], recent: job.recent, seed: `${job.seed}:${r.id}` });
     out.push({ id: r.id, section: s.section || r.section || null, loud: r.loud, words: n || r.words, is: shapes[0].shape, because: shapes[0].why, offered: offers.map((o) => o.id), take: `<${offers.map((o) => o.id).join(' | ')} | own>`, ...ASK });
   }
@@ -118,6 +124,9 @@ const few = (offers, n = 3) => (offers.length >= n ? '' : `\n${offers.length ? `
 const tell = (l, kit = l.kit) => `  ${l.id}: ${l.name}\n      ${l.how}\n      Not: ${l.trap}${l.phone ? `\n      At 390: ${l.phone}` : ''}${kit ? `\n      To study: node force.mjs show ${kit}` : ''}`;
 function sketchText(boxes, [W, H]) { const g = Array.from({ length: H }, () => Array(W * 2).fill('·')); for (const b of boxes) for (let y = Math.floor(b.y); y < Math.max(Math.floor(b.y) + 1, Math.round(b.y + b.h)) && y < H; y++) for (let x = Math.floor(b.x * 2); x < Math.max(Math.floor(b.x * 2) + 1, Math.round((b.x + b.w) * 2)) && x < W * 2; x++) g[y][x] = b.kind; return g.map((r) => `      ${r.join('')}`).join('\n'); }
 
+const HAS = ['photo', 'film', 'art', 'object', 'ui', 'data', 'drawing', 'place', 'words'];
+const told = (o) => `  ${o.id}: ${o.name}\n      When: ${o.when}\n      ${o.how}\n      Not: ${o.trap}\n      At 390: ${o.phone}${o.kit ? `\n      To study: node force.mjs show ${o.kit}` : `\n      Drawn: node compose.mjs show ${o.id}`}`;
+
 async function main() {
   const argv = process.argv.slice(2), cmd = argv[0], flag = (n) => argv.includes(`--${n}`), opt = (n) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 1] : null; };
   const die = (m, code = 2) => { console.error(`compose: ${m}`); return code; };
@@ -125,13 +134,23 @@ async function main() {
     const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);
     console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); return cmd ? 0 : 2;
   }
-  if (!['init', 'check', 'draw', 'read', 'offer', 'list', 'show'].includes(cmd)) return die(`"${cmd}" is not a command. See --help.`);
-  const wrong = optionError(argv, { values: ['pictures', 'items', 'words', 'is', 'loud', 'not', 'register', 'seed', 'count', 'select', 'history'], flags: ['json', 'offers', 'no-history'] }); if (wrong) return die(wrong);
+  if (!['init', 'check', 'draw', 'read', 'offer', 'openings', 'list', 'show'].includes(cmd)) return die(`"${cmd}" is not a command. See --help.`);
+  const wrong = optionError(argv, { values: ['pictures', 'items', 'words', 'is', 'loud', 'not', 'register', 'seed', 'count', 'select', 'history', 'site', 'has'], flags: ['json', 'offers', 'no-history', 'all'] }); if (wrong) return die(wrong);
   const num = (n) => (opt(n) == null ? null : Number(opt(n))); for (const n of ['pictures', 'items', 'words', 'count']) if (opt(n) != null && !(Number.isInteger(num(n)) && num(n) >= 0)) return die(`--${n} takes a whole number`);
-  const VALUES = ['pictures', 'items', 'words', 'is', 'loud', 'not', 'register', 'seed', 'count', 'select', 'history'], arg = argv.slice(1).find((a, i, all) => !a.startsWith('--') && !(i && VALUES.includes(all[i - 1].replace(/^--/, '')) && all[i - 1].startsWith('--')));
+  const VALUES = ['pictures', 'items', 'words', 'is', 'loud', 'not', 'register', 'seed', 'count', 'select', 'history', 'site', 'has'], arg = argv.slice(1).find((a, i, all) => !a.startsWith('--') && !(i && VALUES.includes(all[i - 1].replace(/^--/, '')) && all[i - 1].startsWith('--')));
   if (opt('register') && !['quiet', 'composed', 'expressive', 'radical'].includes(opt('register'))) return die('--register is quiet, composed, expressive or radical');
 
   if (cmd === 'list') { if (flag('json')) console.log(JSON.stringify(LAYOUTS, null, 2)); else for (const s of SHAPES) console.log(`${s}: ${GRAMMAR.shapes[s].says}\n${LAYOUTS.filter((l) => l.shapes[0] === s).map((l) => `  ${l.id.padEnd(28)} ${l.name}`).join('\n') || '  (forms of other shapes serve it)'}`); return 0; }
+  if (cmd === 'show' && openingOf(arg)) { const o = openingOf(arg), d = drawn({ take: o.id }); console.log(flag('json') ? JSON.stringify(o, null, 2) : `${told(o)}\n\n${sketchText(d.wide, WIDE)}\n\n${sketchText(d.narrow, NARROW)}\n\n      ${PROPS.map((p) => `${p} ${o.grammar[p]}`).join(' · ')}`); return 0; }
+  if (cmd === 'openings') {
+    const kinds = [...new Set(OPENINGS.flatMap((o) => o.sites))], has = opt('has') == null ? null : opt('has').split(',').map((x) => x.trim()).filter(Boolean), odd = list(has).find((h) => !HAS.includes(h));
+    if (odd) return die(`--has takes ${HAS.join(', ')} ("${odd}" is none of them)`); if (opt('site') && !kinds.includes(opt('site'))) return die(`--site takes one of ${kinds.join(', ')}`);
+    if (flag('all')) { console.log(flag('json') ? JSON.stringify(OPENINGS, null, 2) : OPENINGS.map((o) => `  ${o.id.padEnd(26)} ${o.name}${o.stock ? '  [how most open: needs a reason]' : ''}`).join('\n')); return 0; }
+    const at = findBuild(process.cwd()), job = at ? jobOf(at, argv) : { site: null, past: pastOf(historyFile(argv), projectId(process.cwd())), register: null, seed: 1 }, read_ = arg && !opt('site') ? fingerprint(arg, {}) : null, site = opt('site') || (read_ && (read_.site || {}).value) || job.site;
+    const offers = openingsFor({ site, has, register: opt('register') || job.register, used: job.past.map((p) => p.opening).filter(Boolean), not: (opt('not') || '').split(',').filter(Boolean), seed: opt('seed') || `${job.seed}:${arg || ''}` }, num('count') || 3);
+    if (flag('json')) console.log(JSON.stringify({ site, has, offers }, null, 2)); else console.log(`${site ? `For a ${site} site` : 'For any site'}${has ? `, with ${has.join(', ') || 'nothing to show but words'}` : ', whatever there is to show (--has narrows it)'}. Take the one whose reason is true here; if none is, that is the finding, and the page opens in its own way.\n\n${offers.map(told).join('\n\n')}`);
+    return 0;
+  }
   if (cmd === 'show') { const l = layoutOf(arg); if (!l) return die(`no layout "${arg || ''}": node compose.mjs list`); if (flag('json')) console.log(JSON.stringify(l, null, 2)); else console.log(`${tell(l)}\n\n${sketchText(drawn({ take: l.id }).wide, [16, 10])}\n\n${sketchText(drawn({ take: l.id }).narrow, [8, 16])}\n\n      ${PROPS.map((p) => `${p} ${l.grammar[p]}`).join(' · ')}\n      Holds: ${l.shapes.join(', ')}${l.room ? `; about ${l.room} words` : ''}`); return 0; }
   if (cmd === 'offer') {
     if (!arg) return die('say what the section holds: node compose.mjs offer "nine weeks from the first call to the keys"');
@@ -180,8 +199,8 @@ async function main() {
     try { await renderHtml(browser, html, at.replace(/\.html$/, '.jpg'), { quality: 82 }); } finally { await browser.close(); }
     console.log(`Look at ${path.relative(process.cwd(), at.replace(/\.html$/, '.jpg'))}`); return 0;
   }
-  const issues = answered(checkLayout(doc, { ledger: job.ledger, register: job.register, media: doc.pictures !== 0 }), doc.justified || {}), fails = issues.filter((i) => i.level === 'fail');
-  if (!fails.length) rememberTaste(job.history, job.me, { sections: list(doc.sections).map((r) => r.take).filter(layoutOf) });
+  const issues = answered(checkLayout(doc, { ledger: job.ledger, register: job.register, media: doc.pictures !== 0, site: job.site, past: job.past }), doc.justified || {}), fails = issues.filter((i) => i.level === 'fail');
+  if (!fails.length) rememberTaste(job.history, job.me, { sections: list(doc.sections).map((r) => r.take).filter(layoutOf), ...(job.site ? { site: job.site } : {}), ...((id) => (openingOf(id) ? { opening: id } : {}))((list(doc.sections).find((r) => r && r.take === 'sketch') || {}).like) });
   if (flag('json')) console.log(JSON.stringify({ status: fails.length ? 'FAIL' : 'PASS', sections: list(doc.sections).filter((r) => r && !filled(r.plain)).length, issues }, null, 2));
   else { console.log(fails.length ? `THE LAYOUT: not yet. ${fails.length} thing(s) to answer again:` : 'THE LAYOUT: holds. Look at it once as a page: node compose.mjs draw'); say(issues); }
   return fails.length ? 1 : 0;

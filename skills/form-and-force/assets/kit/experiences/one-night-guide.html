@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve cellars, one night (a sample)</title>
+<!-- F.O.R.C.E. experience "one-night-guide": the sheet people carry, as a page. The opening is the name and the top of a folded map that opens as the
+     reader scrolls; the evening is a line as long as the walk; a board says what is true now; the ticket is a sentence.
+     Parts: unfold, split-flap, live-sentence.
+     Take the sequence and the parts, never the subject, the words, the palette or the type: those belong to this page. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;700;900&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  :root { color-scheme: light; --ff-ground: #ffd21f; --ff-surface: #f0be00; --ff-ink: #15110a; --ff-muted: #57450a; --ff-line: #b98f00; --ff-accent: #2f63c9; --ff-accent-text: #1d48a3; --ff-on-accent: #fff8e1; --font-display: 'Darker Grotesque', 'Arial Narrow', sans-serif; --font-text: 'Darker Grotesque', system-ui, sans-serif;
+          --dur-scene: 900ms; --dur-move: 420ms; --dur-quick: 180ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-exit: cubic-bezier(0.4, 0, 1, 1); --ease-move: cubic-bezier(0.65, 0, 0.35, 1); }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  a { color: inherit; text-underline-offset: 0.16em; } :focus-visible { outline: 3px solid var(--ff-ink); outline-offset: 3px; }
+</style>
+<style data-ff-sections>
+  main, footer { --gut: clamp(16px, 2.4vw, 40px); } :is(section, footer, header) { box-sizing: border-box; } main { font: 500 22px/1.25 var(--font-text); }
+  .ng-h { margin: 0; font: 900 clamp(56px, 9.4vw, 190px)/0.72 var(--font-display); letter-spacing: -0.055em; padding-bottom: 0.12em; }
+  /* the name, and the sheet it is printed on, already coming out of the pocket */
+  .ng-open { padding: var(--gut) var(--gut) 0; } .ng-open h1 { margin: 0 0 0 -0.045em; font: 900 clamp(84px, 21.4vw, 440px)/0.66 var(--font-display); letter-spacing: -0.075em; padding: 0.02em 0 0.13em; } .ng-top { display: flex; justify-content: space-between; gap: 30px; margin: 0 0 3vh; font: 700 24px/1.1 var(--font-text); } .ng-top p { margin: 0; } .ng-open h1 span { display: block; } .ng-open h1 span + span { text-align: right; }
+  .ng-open figure { margin: 5vh auto 0; width: min(100%, 1360px); } .ng-open figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; margin-top: 34px; font: 700 24px/1.2 var(--font-text); } .ng-open figcaption a { padding: 8px 0; margin: -8px 0; }
+  /* the walk: a minute is a length, so the long way looks long */
+  .ng-walk { padding: 18vh var(--gut) 14vh; display: grid; grid-template-columns: 5fr 7fr; gap: 0 var(--gut); } .ng-walk .ng-side { position: sticky; top: var(--gut); align-self: start; } .ng-side p { margin: 3vh 0 0; max-width: 26ch; }
+  .ng-walk ol { --m: clamp(9px, 1.5vh, 15px); list-style: none; margin: 0; padding: 0; counter-reset: door; } .ng-walk li { counter-increment: door; position: relative; padding: calc(var(--min) * var(--m)) 0 0 clamp(64px, 7vw, 120px); display: grid; } .ng-walk li b { font: 900 clamp(38px, 4.6vw, 88px)/0.74 var(--font-display); letter-spacing: -0.045em; padding-bottom: 0.14em; } .ng-walk li b::before { content: counter(door); position: absolute; left: 0; width: clamp(44px, 4.6vw, 80px); margin-top: -0.12em; font-size: 0.72em; line-height: clamp(44px, 4.6vw, 80px); text-align: center; letter-spacing: -0.02em; background: var(--ff-ink); color: var(--ff-ground); border-radius: 50%; padding-bottom: 0; }
+  .ng-walk li::before { content: ''; position: absolute; left: calc(clamp(44px, 4.6vw, 80px) / 2 - 3px); top: 0; bottom: 0; border-left: 6px dotted var(--ff-ink); } .ng-walk li:first-child::before { top: 20px; } .ng-walk li:last-child::before { bottom: auto; height: calc(var(--min) * var(--m)); } .ng-walk i { position: absolute; top: calc(var(--min) * var(--m) / 2 + 0.2em); left: clamp(64px, 7vw, 120px); font: 500 17px/1 var(--font-text); transform: translateY(-50%); }
+  /* the board and the ticket stand on the water */
+  .ng-now { background: var(--ff-accent); color: var(--ff-on-accent); --ff-accent-text: #ffd21f; padding: 14vh var(--gut); } .ng-now dl { margin: 7vh 0 0; } .ng-now dl > div { display: grid; grid-template-columns: auto 1fr; gap: 0 clamp(20px, 3vw, 56px); align-items: center; padding: 10px 0; } .ng-now dd { order: -1; margin: 0; font: 900 clamp(64px, 11vw, 220px)/0.9 var(--font-display); } .ng-now dt { font: 700 clamp(24px, 2.6vw, 48px)/1 var(--font-text); }
+  .ng-ask { margin: 0; padding: 16vh var(--gut) 12vh; font: 900 clamp(46px, 8.6vw, 176px)/0.84 var(--font-display); letter-spacing: -0.055em; } .ng-ask p { margin: 0; max-width: 17ch; } .ng-ask a { display: inline-block; margin-top: 7vh; padding: 18px 26px 22px; background: var(--ff-ink); color: var(--ff-ground); font: 700 26px/1 var(--font-text); letter-spacing: 0; text-decoration: none; } .ng-ask a:hover { background: var(--ff-accent); color: var(--ff-on-accent); }
+  .ng-end { background: var(--ff-ink); color: var(--ff-ground); padding: 34px var(--gut) 40px; font: 500 22px/1.3 var(--font-text); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; } .ng-end p { margin: 0; max-width: 52ch; } .ng-end :focus-visible { outline-color: currentColor; } .ng-end a { display: inline-block; padding: 8px 0; margin: -8px 0; }
+  @media (max-width: 760px) { .ng-top { font-size: 20px; } .ng-open h1 { font-size: 33vw; line-height: 0.68; } .ng-open h1 span + span { text-align: left; } .ng-open figure { margin-top: 4vh; } .ng-walk { grid-template-columns: 1fr; padding-top: 12vh; } .ng-walk .ng-side { position: static; margin-bottom: 6vh; } .ng-h { font-size: 21vw; } .ng-now dl > div { grid-template-columns: 1fr; padding: 16px 0; } .ng-now dd { font-size: 66px; } .ng-ask { font-size: 54px; } }
+
+</style>
+</head>
+<body>
+<main>
+<header class="ng-open"><div class="ng-top"><p>Friday 11 June, from six</p><p>Karlshavn</p></div><h1><span>Twelve</span> <span>cellars</span></h1>
+  <figure data-ff="unfold" data-ff-opts='{"cols":6,"rows":3,"paper":"#fff8e1","from":1.05,"to":0.3}'><img src="../placeholders/town.svg" alt="The town and its harbour, with the twelve cellars numbered along the walk" width="1600" height="1100"><figcaption><span>One night a year they are all open at once.</span><a href="#print">Print the sheet</a></figcaption></figure></header>
+<section class="ng-walk" aria-labelledby="ng-w"><div class="ng-side"><h2 class="ng-h" id="ng-w">Seventy-four minutes on foot</h2><p>The gaps are the walk: twice as long on the page is twice as long in the street. Start anywhere, but end at the soup.</p></div>
+  <ol><li style="--min:0"><b>The cooperage</b><span>a barrel is made, start to finish, four times</span></li><li style="--min:6"><i>6 min</i><b>Under the bakery</b><span>the old oven, with somebody in it</span></li><li style="--min:5"><i>5 min</i><b>Hjalmar’s</b><span>he plays if you ask twice</span></li><li style="--min:9"><i>9 min</i><b>The salt store</b><span>dark on purpose</span></li><li style="--min:4"><i>4 min</i><b>Number 14</b><span>the smallest cellar in the town; six at a time</span></li><li style="--min:7"><i>7 min</i><b>The wine merchant</b><span>what is left of 1968</span></li><li style="--min:3"><i>3 min</i><b>The printing works</b><span>you leave with a poster, wet</span></li><li style="--min:8"><i>8 min</i><b>The school</b><span>the boiler, explained by the boiler man</span></li><li style="--min:5"><i>5 min</i><b>Below the church</b><span>quiet, please, and mind your head</span></li><li style="--min:12"><i>12 min</i><b>The smugglers’</b><span>it was a potato cellar, but nobody wants to hear that</span></li><li style="--min:6"><i>6 min</i><b>The ice house</b><span>bring a coat, also in June</span></li><li style="--min:9"><i>9 min</i><b>The harbour office</b><span>soup, and the last boat at one</span></li></ol></section>
+<section class="ng-now" aria-labelledby="ng-n"><h2 class="ng-h" id="ng-n">Right now</h2>
+  <dl data-ff="split-flap"><div><dt>tickets are left, of nine hundred</dt><dd data-ff-flaps>214</dd></div><div><dt>is when the first door opens</dt><dd data-ff-flaps>18:00</dd></div><div><dt>degrees in the ice house</dt><dd data-ff-flaps>3</dd></div></dl></section>
+<section class="ng-ask" aria-labelledby="ng-t"><h2 class="ff-said" id="ng-t">Tickets</h2><div data-ff="live-sentence" data-ff-opts='{"sum":[[12,"adults"],[4,"kids"]],"format":{"style":"currency","currency":"EUR","maximumFractionDigits":0}}'><p>We are <input type="number" name="adults" value="2" min="1" max="9" aria-label="Adults"> and <select name="kids" aria-label="Children"><option value="0">no children</option><option value="1" selected>one child</option><option value="2">two children</option><option value="3">three children</option></select>. That is <output data-ff-sum aria-live="polite">€28</output>.</p></div><a href="#order">Put them aside for us</a></section>
+</main>
+<footer class="ng-end"><p>A sample night in a town that does not exist: the map, the cellars and the minutes are invented.</p><p><a href="mailto:post@example.com">post@example.com</a></p></footer>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

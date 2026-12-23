@@ -106,7 +106,7 @@ function motionText(p) {
 
 // Not the user's words: what the harness or another agent puts in the prompt's place.
 const NOT_THE_USER = /^\s*(?:<(?:task-notification|agent-message|system-reminder|teammate-message|local-command|command-name|bash-)|\[SYSTEM NOTIFICATION|(?:Another|Other) Claude session sent|This session is being continued)/i;
-const NAMED_SECTION = /^\s*(?:(?:please\s+)?(?:design|build|make|create|draw|lay\s*out|we\s+need|i\s+(?:need|want))\s+)?(?:(?:a|an|the|our|my|one)\s+)?(?:[\w-]+\s+)?(?:hero|opening|pricing|contact|process|services|features?|about|team|testimonials?|specs?|specifications?|gallery|archive|work|projects?|case[\s-]stud(?:y|ies)|story|history|statement|faq|booking)\s+section\s+(?:for|of|with|on|about)\s+(?!(?:the\s+)?(?:readme|docs?|documentation|report|contract|paper|thesis|config|spec\s+file)\b)/i;
+const NAMED_SECTION = /^\s*(?:(?:please\s+)?(?:design|build|make|create|draw|lay\s*out|we\s+need|i\s+(?:need|want))\s+)?(?:(?:a|an|the|our|my|one)\s+)?(?:[\w-]+\s+)?(?:hero|opening|pricing|contact|process|services|features?|about|team|testimonials?|specs?|specifications?|gallery|archive|work|projects?|case[\s-]stud(?:y|ies)|story|history|statement|faq|booking|comparison|figures|numbers|programme|program|schedule|map|visit|awards|clients|recognition|docs|footer|menu)\s+section\s+(?:for|of|with|on|about)\s+(?!(?:the\s+)?(?:readme|docs?|documentation|report|contract|paper|thesis|config|spec\s+file)\b)/i;
 const LONG = 1200;   // characters; past this a prompt is a document, and documents mention everything
 
 // Classify one prompt. Returns { kind, scope, why, sure }: sure is false when the words only raise the question.

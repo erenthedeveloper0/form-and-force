@@ -51,7 +51,7 @@ class Loader(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         r = json.loads(out.stdout)
         self.assertEqual(r["page"], [])
-        self.assertEqual(r["parts"], len(files) - 2, "every part, and gl.js beside them")
+        self.assertEqual(r["parts"], len(files) - 4, "every part; the loader, gl.js, ground.js and stage.js beside them")
         for name in ("autoStart", "configure", "scope", "mountAll", "destroyAll", "pause", "resume", "smooth", "tokens", "linear"):
             self.assertIn(name, r["loader"])
         with tempfile.TemporaryDirectory() as tmp:       # a CommonJS server bundle has no import.meta.url

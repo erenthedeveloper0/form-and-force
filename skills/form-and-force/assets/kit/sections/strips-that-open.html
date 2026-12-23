@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: strips-that-open</title>
+<!-- F.O.R.C.E. section "strips-that-open". One row of pictures as narrow strips; the one under the hand or the focus stands open and says its name. No script.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/sections/sec-gallery-expanding-photo-strips.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: the strips travel open instead of switching, stand on the foot of the section at full width, names stay visible on closed strips, written for our tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@300..600&amp;family=Mulish:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #f4efe9; --ff-surface: #e0d6cb; --ff-ink: #2a2320; --ff-muted: #695c55; --ff-line: #b3a59a; --ff-accent: #2a2320; --ff-accent-text: #7d3b1f; --ff-on-accent: #fff; --font-display: 'Bitter', Georgia, serif; --font-text: 'Mulish', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="strips-that-open"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    padding: 8vh 0 0; & .so-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 var(--gut) 5vh; } & h2 { margin: 0; font: 400 clamp(34px, 4.4vw, 84px)/1 var(--font-display); letter-spacing: -0.035em; max-width: 14ch; } & .so-head p { margin: 0; max-width: 32ch; font: 400 17px/1.5 var(--font-text); }
+    & ul { list-style: none; margin: 0; padding: 0; display: flex; height: 66vh; min-height: 440px; gap: 6px; } & li { flex: 1 1 0; min-width: 0; transition: flex-grow var(--dur-scene, 700ms) var(--ease-enter, cubic-bezier(.2, .8, .2, 1)); }
+    /* at rest the first one stands open; the hand or the keyboard opens another instead */
+    & ul:not(:has(li:is(:hover, :focus-within))) li:first-child, & li:is(:hover, :focus-within) { flex-grow: 5.4; }
+    & a { position: relative; display: block; height: 100%; overflow: clip; color: var(--ff-ground); text-decoration: none; } & a:focus-visible { outline: 4px solid var(--ff-ink); outline-offset: -4px; } & img { position: absolute; left: 50%; top: 0; translate: -50% 0; height: 100%; width: max(100%, 62vw); object-fit: cover; }
+    & b { position: absolute; left: 0; bottom: 0; box-sizing: border-box; min-width: 58px; padding: 11px 12px 13px; font: 400 clamp(19px, 1.6vw, 29px)/1.1 var(--font-display); background: var(--ff-ink); white-space: nowrap; } & b small { display: block; font: 400 16px/1.4 var(--font-text); max-width: 0; opacity: 0; height: 0; overflow: clip; } & ul:not(:has(li:is(:hover, :focus-within))) li:first-child b small, & li:is(:hover, :focus-within) b small { max-width: none; opacity: 1; height: auto; transition: opacity var(--dur-quick, 220ms) 260ms; }
+    @media (prefers-reduced-motion: reduce) { & li, & b small { transition: none !important; } }
+    @media (max-width: 980px) { & .so-head { flex-direction: column; align-items: start; } & ul { flex-direction: column; height: auto; min-height: 0; } & li { flex: none; height: 76px; transition: height var(--dur-move, 450ms) var(--ease-enter, ease); } & ul:not(:has(li:is(:hover, :focus-within))) li:first-child, & li:is(:hover, :focus-within) { height: 300px; } & img { width: 100%; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="strips-that-open" aria-labelledby="so-h">
+  <div class="so-head"><h2 id="so-h">Five seasons, if you count November</h2><p>The house is open in all of them. In November there is soup.</p></div>
+  <ul><li><a href="#winter"><img src="../placeholders/night.svg" alt="The house in the dark of January" width="1600" height="1067"><b>Winter<small>Skis stand by the door from December</small></b></a></li><li><a href="#spring"><img src="../placeholders/before.svg" alt="The meadow before it is cut" width="1600" height="1200" loading="lazy"><b>Spring<small>The road is mud until the tenth of April</small></b></a></li><li><a href="#summer"><img src="../placeholders/colour.svg" alt="The five blues of the bay" width="1600" height="900" loading="lazy"><b>Summer<small>Light until eleven, so bring something for your eyes</small></b></a></li><li><a href="#autumn"><img src="../placeholders/above.svg" alt="The larches from the ridge" width="1600" height="1200" loading="lazy"><b>Autumn<small>The larches turn in one week, and nobody knows which</small></b></a></li><li><a href="#november"><img src="../placeholders/process.svg" alt="The kitchen at work" width="1600" height="1200" loading="lazy"><b>November<small>Fire from four o’clock, nothing else</small></b></a></li></ul>
+</section>
+</main>
+<p class="ff-credit">A sample guest house. The pictures are drawings.</p>
+</body>
+</html>

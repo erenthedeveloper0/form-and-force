@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: as-long-as-you-like</title>
+<!-- F.O.R.C.E. section "as-long-as-you-like". One story at three lengths: the reader says how much of it they want, and what is left still reads from the first word to the last. Mounts as-long-as-you-have. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #f1f4e4; --ff-surface: #dbe2c2; --ff-ink: #1f2611; --ff-muted: #59633f; --ff-line: #a4ae84; --ff-accent: #1f2611; --ff-accent-text: #4b6b12; --ff-on-accent: #fff; --font-display: 'Libre Caslon Text', Georgia, serif; --font-text: 'Libre Franklin', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="as-long-as-you-like"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    --ff-mark: #d3ea8d; padding: 11vh var(--gut) 13vh; & [data-ff] { display: grid; grid-template-columns: 1fr minmax(0, 660px) 1fr; } & [data-ff] > * { grid-column: 2; } & [data-ff-ask] { grid-column: 1 / -1; margin: 0 0 8vh; font: 400 clamp(32px, 4.5vw, 86px)/1.16 var(--font-display); letter-spacing: -0.045em; } & .ff-lengths small { font-family: var(--font-text); }
+    & [data-ff] > p:not([data-ff-ask]) { margin: 0 0 1.05em; font: 400 clamp(18px, 1.3vw, 21px)/1.68 var(--font-display); } & h2 { font: inherit; margin: 0; letter-spacing: inherit; }
+    @media (max-width: 760px) { & [data-ff] { grid-template-columns: 1fr; } & [data-ff] > * { grid-column: 1; } & [data-ff-ask] { font-size: 32px; margin-bottom: 5vh; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="as-long-as-you-like"><div data-ff="as-long-as-you-have" data-ff-opts='{"open":2}'>
+  <div data-ff-ask><h2>How the bridge got across.</h2>Tell me <span data-ff-length>all of it</span></div>
+  <p>The river could not be closed, so the bridge was built standing up on the bank, like a ladder against a house, and let down across the water in one afternoon.</p>
+  <p data-ff-from="2">It had taken eleven months to prepare that afternoon. <span data-ff-from="3">Two of them went into a model at one to twenty, which fell over three times in front of the people who were to pay for the real one, and once more after they had gone home. The fourth fall was the useful one: it fell slowly, and somebody was filming.</span></p>
+  <p data-ff-from="3">You can see in the film that it does not tip. It twists. The left foot lets go a third of a second before the right one, and everything that follows is only gravity being tidy. So the real one was given a foot that cannot let go: a steel ball the size of a melon in a cup, which was greased with butter on the day, because the grease had been left in the other van.</p>
+  <p data-ff-from="2">The steel came in four pieces and by night, because the road was needed by day. <span data-ff-from="3">The fourth waited a week outside the town for a festival to end, and there is a photograph of children sitting on it with ice cream.</span></p>
+  <p>At ten past four it touched the other side, eight millimetres from where it had been drawn.</p>
+  <p data-ff-from="2">Nobody clapped. They went and measured again. <span data-ff-from="3">Then the ferryman, who had been against it for six years, walked over first, without asking, and came back, and said that it was all right.</span></p>
+</div></section>
+</main>
+<p class="ff-credit">A sample case; the bridge is invented. The seconds are counted from the words that are left.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

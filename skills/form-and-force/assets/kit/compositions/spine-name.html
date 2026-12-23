@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: spine-name</title>
+<!-- F.O.R.C.E. composition "spine-name" (structure: perimeter, spine). A short name turned a quarter on a column of solid colour down one edge, one picture on the rest of the screen, and what it is in the opposite corner. For a loud page whose name is a word people say. Pairs with clip-reveal, countdown.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/layout/hero-side-spine.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: the spine is a column of the grid instead of a panel over the picture, the name fills it at its real height with writing-mode, the offer stands in the corner without a card, own type, copy and tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@400..900&amp;family=Sofia+Sans:wght@400;600&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #0f1c16; --ff-surface: #1a2c23; --ff-ink: #f6f4ea; --ff-muted: #b6c2b8; --ff-line: #33483d; --ff-accent: #c8ff3d; --ff-accent-text: #c8ff3d; --ff-on-accent: #0f1c16; --font-display: 'Sofia Sans Extra Condensed', Impact, sans-serif; --font-text: 'Sofia Sans', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="spine-name"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    display: grid; grid-template-columns: auto 1fr; height: 100svh; min-height: 600px; & .sn-spine { background: var(--ff-accent); color: var(--ff-on-accent); display: grid; align-items: end; justify-items: center; padding: 0 1.4vw; } & h1 { margin: 0; writing-mode: sideways-lr; font: 900 min(36svh, 26vw)/0.76 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; padding-block: 0.05em 0.02em; }
+    & .sn-rest { position: relative; overflow: clip; } & img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } & .sn-offer { position: absolute; right: 0; bottom: 0; background: var(--ff-ground); color: var(--ff-ink); padding: 26px var(--gut) var(--gut) 28px; max-width: 400px; } & .sn-offer p { margin: 0; font: 400 18px/1.45 var(--font-text); } & .sn-offer p:first-child { font: 600 clamp(26px, 2.2vw, 40px)/1.05 var(--font-text); letter-spacing: -0.03em; margin-bottom: 10px; } & .sn-offer a { display: inline-block; margin-top: 18px; padding: 15px 22px; background: var(--ff-accent); color: var(--ff-on-accent); font: 600 18px/1 var(--font-text); text-decoration: none; } & .sn-offer a:is(:hover, :focus-visible) { background: var(--ff-ink); color: var(--ff-ground); }
+    @supports not (writing-mode: sideways-lr) { & h1 { writing-mode: vertical-rl; rotate: 180deg; } }
+    @media (max-width: 760px) { grid-template: 1fr auto / 1fr; height: auto; min-height: 100svh; & .sn-spine { order: 2; padding: 0 var(--gut); justify-items: start; } & h1 { writing-mode: horizontal-tb; rotate: none; font-size: 35vw; margin: 0.08em 0 0.02em -0.03em; } & .sn-rest { display: flex; flex-direction: column; } & img { position: static; flex: 1; height: 50svh; } & .sn-offer { position: static; max-width: none; padding: 20px var(--gut) 24px; } }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="spine-name">
+  <div class="sn-spine"><h1>Rasten</h1></div>
+  <div class="sn-rest"><img src="../placeholders/above.svg" alt="The ridge from above" width="1600" height="1200"><div class="sn-offer"><p>Twenty-four hours round one lake</p><p>12 June 2027. As many rounds of 6.7 km as you like, and somebody at the fire all night.</p><a href="#enter">Put my name down</a></div></div>
+</main>
+<p class="ff-credit">A sample race. It wants a name of four to eight letters.</p>
+</body>
+</html>

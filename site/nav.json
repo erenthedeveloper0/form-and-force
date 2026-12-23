@@ -88,6 +88,7 @@
         { "source": "docs/development/extending.md", "url": "docs/development/extending.html" },
         { "source": "docs/development/workflow-decisions.md", "url": "docs/development/workflow-decisions.html" },
         { "source": "docs/development/layout-decisions.md", "url": "docs/development/layout-decisions.html" },
+        { "source": "docs/development/taste-kit.md", "url": "docs/development/taste-kit.html" },
         { "source": "docs/development/brand-and-site.md", "url": "docs/development/brand-and-site.html" },
         { "source": "docs/development/releasing.md", "url": "docs/development/releasing.html" }
       ]

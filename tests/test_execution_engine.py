@@ -227,7 +227,7 @@ class Kit(Temp):
         self.assertEqual(len(ids), len(set(ids)))
         surfaces = {p["id"] for p in parts if p["kind"] == "surface"}
         loader = (KIT / "ff-kit.js").read_text(encoding="utf-8")
-        routed = set(re.search(r"const SURFACES = new Set\(\[([^\]]+)\]\)", loader).group(1).replace("'", "").replace(" ", "").split(","))
+        routed = set(re.findall(r"'([^']+)'", re.search(r"const SURFACES = new Set\(\[([^\]]+)\]\)", loader).group(1)))
         self.assertEqual(routed, surfaces, "ff-kit.js routes surfaces by a list that must match catalog.json")
         for p in parts:
             f = KIT / ("surfaces" if p["kind"] == "surface" else "moments") / f"{p['id']}.js"
@@ -235,6 +235,9 @@ class Kit(Temp):
             src = f.read_text(encoding="utf-8")
             self.assertIn("export const meta", src, p["id"])
             self.assertRegex(src, r"export default (?:async )?function mount", p["id"])
+            for helper, made in (("stage", "hold(el, lib"), ("ground", "return ground(el, o, lib")):      # the shared stage and grounds clean up for the parts on them
+                if f"from './{helper}.js'" in src and made in src:
+                    src = (f.parent / f"{helper}.js").read_text(encoding="utf-8")
             self.assertRegex(src, r"destroy(?:\(\)|\s*:)", f"{p['id']} must return a destroy")
             self.assertLessEqual(set(p["fits"]), set(k["sites"]), p["id"])
             self.assertLessEqual(set(p["registers"]), set(k["registers"]), p["id"])

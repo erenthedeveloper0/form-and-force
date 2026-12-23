@@ -190,7 +190,7 @@ Three checks cost nothing: blur it (is there a shape), shrink it to a thumbnail 
 
 The first screen gets the attention and the sections below get the template. The jury judges the whole site, so every section is composed, and composed from what it holds, not from the kind of section it resembles.
 
-Read the shape of the content first, then choose the composition (`compose.mjs`, §13, has 38 layouts by these shapes):
+Read the shape of the content first, then choose the composition (`compose.mjs`, §13, has 58 layouts by these shapes):
 
 | The content is | Compose it as | Not as |
 |---|---|---|
@@ -207,6 +207,8 @@ Read the shape of the content first, then choose the composition (`compose.mjs`,
 **One system, many compositions.** Fix what makes the site one thing: the grid and its margins, type roles, colour roles, the motion character, the treatment of edges and images. Vary what makes each section its own: structure, scale, density, ground, image distance, where the largest element sits. A site where every section shares a structure is a template; a site where sections share nothing is a scrapbook.
 
 **Never invent the content a composition wants.** A statistics band without statistics, a logo strip without permission, a team grid without the team: if the material does not exist, the section is a different section, or a labelled slot ([experience-flow.md](experience-flow.md) §8).
+
+**The opening has reasons too.** `node compose.mjs openings "<the brief>" --has photo,data,object` offers three ways to open, far from each other and from what your last projects opened with. Each begins with *when*: "the profile of the way is the horizon: there is a way, and its effort is the story". Take the one whose reason is true here. If none is, that is the finding, and the page opens in its own way. `--has` names what there is to show: with no photograph, no opening that lives on one is offered. Two of the forty-one, the centred line and the words beside a picture, are how most pages open; they come last, and ask why. An opening is a composition to draw a sketch from, never the idea ([concept.md](concept.md)), and never markup.
 
 ## 13. How each section stands
 
@@ -240,6 +242,7 @@ A layout is offered with a part of the kit where one shows it working (`force.mj
 | `one-density` | No section is full and none is empty (§8) |
 | `stock-order` | Most sections are cards, a picture beside text, or centred words: the order every page of its kind has |
 | `plain-peak`, `busy-rest` | A loud section with nothing large, cut or layered; a quiet one that will not rest |
+| `habit` | This layout, or this opening, was in your recent projects too: in two of the last six, or half of one page again. For the same kind of site it is refused, for another it is asked, and where little else can hold the content it is only said. What in this subject asks for it? |
 | `drift` | The built section is not the one that was drawn. Build it, or change the row and say why |
 
 The conventions the page keeps and the media plan stay in [assets/page-plan.md](../assets/page-plan.md).

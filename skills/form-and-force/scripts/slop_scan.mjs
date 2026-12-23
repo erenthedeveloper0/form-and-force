@@ -19,6 +19,7 @@
 //                longer counts toward combined sameness. A C finding cannot be justified.
 // Zero dependencies. Never prints matched secret values.
 
+import { CRAFT, craftFindings } from './craft_rules.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { record } from './evidence.mjs';
@@ -333,7 +334,7 @@ const COMMON_FACES = (() => {
 })();
 const COMMON_FACE_RE = new RegExp(`(?:font-family\\s*:\\s*['"]?|from\\s+['"]next\\/font\\/google['"][^\\n]*|import\\s*\\{\\s*|family=)(${COMMON_FACES.map((n) => n.replace(/ /g, '[ _+]')).join('|')})(?![\\w-])`, 'g');
 
-const agg = { bigMotion: false, entrance: 0, entranceFiles: new Set(), parallax: 0, cursor: 0, smooth: 0, motion: false, reduced: 0, sections: new Set(), radius: {}, fonts: new Set(), scrollTriggerUse: false, scrollTriggerReg: false, violetCss: 0 };
+const agg = { bigMotion: false, entrance: 0, entranceFiles: new Set(), parallax: 0, cursor: 0, smooth: 0, motion: false, reduced: 0, sections: new Set(), radius: {}, fonts: new Set(), scrollTriggerUse: false, scrollTriggerReg: false, violetCss: 0, strokes: new Set(), drawings: 0 };
 const SECTION_NAMES = ['Hero', 'Features', 'FeatureGrid', 'Testimonials', 'Pricing', 'FAQ', 'Faq', 'CTA', 'Cta', 'LogoCloud', 'Logos', 'Stats', 'HowItWorks', 'Newsletter'];
 
 const scanned = [];
@@ -366,6 +367,10 @@ for (const file of files) {
     }
   }
   for (const r of FILE_RULES) if (!isTest && r.test(text)) add(r, file, 1, '(file-level)');
+  if (!isTest && !/(?:^|[/\\])(?:ff-kit|[\w.-]*\.min)\b/.test(file) && text.length < 800000) {
+    const c = craftFindings(text, { style: /\.(?:css|scss|sass|less|pcss)$/i.test(file) }); for (const w of c.widths) agg.strokes.add(w); agg.drawings += c.drawings;
+    for (const [rule, i, sample] of c.found) add(rule, file, text.slice(0, i).split('\n').length, sample);
+  }
   if (!isTest && isUi) {
     const lineAt = (i) => text.slice(0, i).split('\n').length;
     const pairs = ctaPairs(markup);
@@ -424,6 +429,7 @@ if (agg.bigMotion && agg.reduced === 0) P('no-reduced-motion', 'C', 'high', 'Ani
 else if (agg.motion && agg.reduced === 0) P('no-reduced-motion-minor', 'A', 'review', 'Transitions/animations with no reduced-motion handling', 'Small transitions are usually fine; check any that move, scale or pan large areas.', 'CSS transitions/animations only; 0 reduced-motion references');
 if (agg.scrollTriggerUse && !agg.scrollTriggerReg) P('scrolltrigger-unregistered', 'C', 'high', 'ScrollTrigger used but never registered', 'Tree-shaking drops unregistered plugins in production builds.', 'add gsap.registerPlugin(ScrollTrigger)');
 if (agg.entrance >= 8) P('entrance-everywhere', 'A', 'review', 'Scroll-entrance animation on many elements', 'Fade/slide-up on every section is the generic default; reserve entrances for hierarchy or narrative.', `${agg.entrance} entrance patterns across ${agg.entranceFiles.size} files`);
+if (agg.strokes.size > 4) P(CRAFT.hands.id, 'A', CRAFT.hands.sev, CRAFT.hands.title, CRAFT.hands.why, `${[...agg.strokes].sort((a, b) => a - b).join(', ')} in ${agg.drawings} drawings`);
 const sec = [...agg.sections];
 if (sec.length >= 4) P('template-stack', 'A', 'review', 'Template section stack', 'Hero → features → testimonials → pricing → FAQ → CTA is the default page recipe; derive the sequence from the user journey.', `sections found: ${sec.join(', ')}`);
 const rTotal = Object.values(agg.radius).reduce((a, b) => a + b, 0);

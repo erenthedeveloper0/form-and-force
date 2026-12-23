@@ -52,6 +52,8 @@ The method in the order an agent applies it. Each guide explains a stage for peo
 | [Testing and evaluation](development/testing.md) | The four ways the project is checked, from free tests to human judgement |
 | [Extending](development/extending.md) | Adding references, atlas entries, deck cards, tools and eval cases |
 | [Workflow decisions](development/workflow-decisions.md) | What 0.5.2 took from Taste Skill, what it left, and why |
+| [Layout decisions](development/layout-decisions.md) | How each section came to be decided from what it holds |
+| [The Taste kit, ported](development/taste-kit.md) | What came from Taste Skill's kit, what was made here instead, and what stayed out |
 | [Brand and site](development/brand-and-site.md) | Rebuilding the brand assets and this documentation site |
 | [Releasing](development/releasing.md) | Versions, the release gate, tags and packages |
 

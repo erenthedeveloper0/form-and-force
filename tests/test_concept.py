@@ -664,7 +664,7 @@ class Clones(Job):
         return out.returncode, json.loads(out.stdout)
 
     def test_every_kit_layout_is_recognised_in_other_clothes(self):
-        self.assertEqual(len(LAYOUTS), 18, "15 compositions and 3 experiences")
+        self.assertEqual(len(LAYOUTS), 28, "23 compositions and 5 experiences")
         for p in LAYOUTS:
             code, got = self.static(redress(p.read_text(encoding="utf-8")))
             with self.subTest(layout=p.stem):

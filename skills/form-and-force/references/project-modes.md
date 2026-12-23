@@ -20,6 +20,7 @@ Different kinds of project need different priorities, a different key frame and 
 15. Prototype and exploration
 16. Documentation and developer reference
 17. Budgets at a glance
+18. A design that arrives as a picture
 
 ---
 
@@ -41,6 +42,7 @@ Different kinds of project need different priorities, a different key frame and 
 | An existing site or app to improve | Redesign, plus the underlying mode | The underlying mode's |
 | A local firm, clinic, trade, public body, "simple and clear" | Restrained business | Quiet to Composed |
 | "Explore", "prototype", "concepts" | Prototype | Any |
+| A screenshot, a mock-up or a generated image of a page to build | The mode of what it shows, and §18 | The picture's |
 | Docs, API reference, guides, a changelog, a developer portal | Documentation | Quiet to Composed |
 
 The register in the table is where to start. The brief decides ([direction.md](direction.md) §3). Each mode's id for `route.mjs --mode` and for the uniqueness gate is in `scripts/routes.json`; `route.mjs modes` lists them.
@@ -211,3 +213,16 @@ Starting points. Adjust to the direction and the audience and record the chosen 
 | Restrained business | Quiet–Composed | feedback, continuity | 0 | ≤ 120 KB | ≤ 2.0 s | medium |
 | Design system | Quiet–Composed | tokens only | n/a | per component | n/a | n/a |
 | Documentation | Quiet–Composed | feedback, continuity | 0 | ≤ 120 KB | ≤ 2.0 s | reading first |
+
+## 18. A design that arrives as a picture
+
+A screenshot of the owner's design, a mock-up, or an image somebody generated: "build this". The picture is then the direction, and no frames are dealt against it. If it shows another company's page, take the reason they like it and not the page.
+
+1. **Read it at the size of its details.** One picture for each section, large enough that its smallest words can be read. If one tall image holds the whole page, ask for the sections or for the file; enlarging a crop invents what was never drawn. Where you make reference images yourself, make a new one for each section and do not cut them out of a big one.
+2. **Measure before writing.** On a grid over the picture: the margins as shares of the width, the column lines that words start on, the size of the largest type against the body, line heights, the gaps between sections, radii, line weights, where the mass stands. Write these down as numbers; "airy, bold, warm" builds another page.
+3. **Take the colours from the pixels**, then name their jobs: ground, ink, accent, line. Check the contrast; a picture never did.
+4. **Name the typeface, or its nearest licensed relative**, and say which it is. Compare one word at the same size, laid over the picture.
+5. **Say what the picture cannot tell**, and decide it: the phone, hover and focus, long names, empty and error states, what moves, what is a link. These go into the plan as decisions, not as gaps.
+6. **Question what is only a picture's habit:** invented figures and names, words nobody can read, text on busy ground, six styles of card, a device that shows nothing. Keep the composition and replace these with what is true.
+7. **Build, photograph at the same width, and lay the two side by side** (`contact_sheet.mjs`). Correct the largest difference first: usually the scale of the type, then the gaps, then the crop. Three rounds are normal.
+8. The floor and the jury hold as they do for any page. Where the design itself fails one (contrast, a target too small), change the least that passes, and say so.

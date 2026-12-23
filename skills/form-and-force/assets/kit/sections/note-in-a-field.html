@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: note-in-a-field</title>
+<!-- F.O.R.C.E. section "note-in-a-field". One short paragraph at reading size on a line at three fifths; the rest of the screen stays empty and is held at its edges by the name and the year. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..600;1,400&amp;family=Alegreya+Sans:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #1f3a34; --ff-surface: #2b4a43; --ff-ink: #e9efe4; --ff-muted: #a9bfb2; --ff-line: #4b6b61; --ff-accent: #f0b64a; --ff-accent-text: #f0b64a; --ff-on-accent: #1f3a34; --font-display: 'Alegreya', Georgia, serif; --font-text: 'Alegreya Sans', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="note-in-a-field"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    position: relative; min-height: 100svh; padding: var(--gut); background: var(--ff-ground); color: var(--ff-ink); display: grid; grid-template: auto 1fr auto / 3fr 2fr;
+    & .nf-edge { margin: 0; font: 400 17px/1.35 var(--font-text); color: var(--ff-muted); } & .nf-edge:nth-of-type(2) { justify-self: end; text-align: end; }
+    & .nf-say { grid-column: 2; align-self: center; margin-top: 16vh; max-width: 31ch; font: 400 clamp(21px, 1.55vw, 27px)/1.42 var(--font-display); } & .nf-say p { margin: 0; } & .nf-say p + p { margin-top: 0.8em; }
+    & svg { display: block; width: 168px; margin-top: 26px; fill: none; stroke: var(--ff-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } & .nf-who { grid-column: 2; margin: 0; font: 400 17px/1.35 var(--font-text); color: var(--ff-muted); }
+    @media (max-width: 760px) { grid-template-columns: 1fr 1fr; & .nf-say { grid-column: 1 / -1; margin: 26vh 0 9vh 22%; font-size: 21px; } & .nf-who { grid-column: 1 / -1; margin-left: 22%; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="note-in-a-field" aria-label="A word from the workshop">
+  <p class="nf-edge">Mori &amp; Daughter</p><p class="nf-edge">since 1961</p>
+  <div class="nf-say"><p>We make one chair. We have made it for sixty-four years, and it is better than it was.</p><p>If you need four, write in spring. If you need forty, we are the wrong people, and I will tell you who is the right one.</p>
+    <svg viewBox="0 0 168 58" role="img" aria-label="Signed: Aiko Mori"><path d="M4 46C14 30 22 8 28 8c5 0 2 26 4 38M12 32c8-4 16-5 24-5M44 26c-1 8-2 14 0 19M45 15v1M58 8c-3 14-5 26-5 37 5-10 11-16 15-16-4 2-9 6-11 8 5 2 9 6 14 7M82 28c-7 1-10 12-5 16 6 2 11-9 8-15-1-2-3-2-4 0M100 46c4-16 8-32 11-32 3 0 2 14 3 22 4-10 9-22 13-22 3 0 0 22 4 32M140 28c-6 0-9 12-4 16 6 1 9-10 6-16M150 44c0-6 2-13 3-16 2 3 5-2 8-1M164 28l-1 15M165 18v1"/></svg></div>
+  <p class="nf-who">Aiko Mori, second of the two</p>
+</section>
+</main>
+<p class="ff-credit">A sample workshop; the signature is drawn for it. A real page carries the real hand, scanned.</p>
+</body>
+</html>

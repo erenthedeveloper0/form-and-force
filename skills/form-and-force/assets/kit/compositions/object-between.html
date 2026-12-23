@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: object-between</title>
+<!-- F.O.R.C.E. composition "object-between" (structure: counterweight, specimen). One thing at full height in the middle of an even ground, its name on the left and its price on the right, on one line at mid height. Nothing above, nothing below. Pairs with cursor-frames, staged-subject, relief.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/layout/hero-object-flank.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: name and price at the same size as equal weights, the object cut by nothing and standing on the foot of the screen, a drawn object of our own, own type, copy and tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&amp;family=Inter+Tight:wght@400;500&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #d8d4cf; --ff-surface: #c5bfb8; --ff-ink: #1a1613; --ff-muted: #5a524b; --ff-line: #a49b92; --ff-accent: #1a1613; --ff-accent-text: #1a1613; --ff-on-accent: #f6f3ef; --font-display: 'Syne', system-ui, sans-serif; --font-text: 'Inter Tight', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="object-between"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    position: relative; height: 100svh; min-height: 600px; display: grid; grid-template-columns: 1fr minmax(0, 46vw) 1fr; align-items: center; padding: 0 var(--gut); overflow: clip; & figure { grid-column: 2; margin: 0; height: 100%; display: grid; place-items: end center; } & figure svg { height: 97%; width: auto; max-width: 100%; }
+    & h1 { grid-column: 1; grid-row: 1; margin: 0; font: 500 clamp(36px, 4.2vw, 84px)/0.98 var(--font-display); letter-spacing: -0.05em; } & h1 span { display: block; color: var(--ff-muted); } & .ob-say { margin: 20px 0 0; max-width: 25ch; font: 400 18px/1.5 var(--font-text); } & .ob-name { grid-column: 1; grid-row: 1; position: relative; z-index: 1; } & .ob-buy { grid-column: 3; grid-row: 1; justify-self: end; text-align: end; position: relative; z-index: 1; } & .ob-buy p { margin: 0; font: 400 17px/1.45 var(--font-text); color: var(--ff-muted); } & .ob-buy p:first-child { font: 500 clamp(36px, 4.2vw, 84px)/0.98 var(--font-display); letter-spacing: -0.05em; color: var(--ff-ink); margin-bottom: 12px; font-variant-numeric: tabular-nums; } & .ob-buy a { display: inline-block; margin-top: 18px; padding: 16px 24px; font: 500 18px/1 var(--font-text); background: var(--ff-ink); color: var(--ff-on-accent); text-decoration: none; } & .ob-buy a:is(:hover, :focus-visible) { background: #fff; color: var(--ff-ink); outline: 2px solid var(--ff-ink); }
+    @media (max-width: 860px) { height: auto; grid-template: auto auto auto / 1fr auto; padding: 0 var(--gut) var(--gut); & figure { grid-column: 1 / -1; grid-row: 1; height: 58svh; } & .ob-name { grid-column: 1 / -1; grid-row: 2; margin-top: 22px; } & h1, & .ob-buy p:first-child { font-size: 40px; } & .ob-say { max-width: 34ch; } & .ob-buy { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; text-align: start; margin-top: 22px; } & .ob-buy a { display: block; text-align: center; } }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="object-between">
+  <figure><svg viewBox="0 0 560 860" role="img" aria-label="A stovetop kettle of enamelled steel with a long spout and a beech handle"><defs><linearGradient id="ob-a" x1="0" x2="1"><stop offset="0" stop-color="#7a1f16"/><stop offset=".22" stop-color="#e2553d"/><stop offset=".4" stop-color="#d23d27"/><stop offset=".78" stop-color="#8e2417"/><stop offset="1" stop-color="#5b140c"/></linearGradient><linearGradient id="ob-w" x1="0" x2="1"><stop offset="0" stop-color="#6d4524"/><stop offset=".35" stop-color="#d7a469"/><stop offset="1" stop-color="#6d4524"/></linearGradient><radialGradient id="ob-s"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="282" cy="836" rx="272" ry="24" fill="url(#ob-s)"/><path d="M196 300V130Q196 54 280 54T364 130V300" fill="none" stroke="#2c2724" stroke-width="13"/><rect x="190" y="36" width="180" height="40" rx="20" fill="url(#ob-w)"/><path d="M420 470Q478 452 500 356L528 280L552 288L540 372Q520 520 420 588Z" fill="url(#ob-a)"/><path d="M196 316H364Q404 420 446 640Q474 800 440 836H120Q86 800 114 640Q156 420 196 316Z" fill="url(#ob-a)"/><path d="M184 318Q184 288 280 288T376 318Z" fill="#6e1a10"/><rect x="180" y="312" width="200" height="12" rx="6" fill="#2c2724"/><circle cx="280" cy="272" r="17" fill="url(#ob-w)"/><path d="M206 372Q168 520 156 700" stroke="#fff" stroke-opacity=".5" stroke-width="13" fill="none" stroke-linecap="round"/></svg></figure>
+  <div class="ob-name"><h1>Pip <span>for the stove</span></h1><p class="ob-say">Enamelled steel and beech, from one workshop in Olkusz. It whistles in G.</p></div>
+  <div class="ob-buy"><p>€96</p><p>Sent on Thursdays</p><a href="#bag">Put it in the bag</a></div>
+</main>
+<p class="ff-credit">A sample kettle, drawn. A real one is a cut-out photograph or a render on the ground of the page.</p>
+</body>
+</html>

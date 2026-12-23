@@ -1,6 +1,6 @@
 # Decisions: how each section stands
 
-What was missing under the first screen, how Taste Skill handles it, what was taken and what was left. Taste Skill was read at commit `bada7b70` (just after 2.6.0, still the head of its `main` on 2026-12-22), MIT, from its source. Nothing of it was run, and none of its code, words, data or pictures is here. The earlier comparison is in [workflow decisions](workflow-decisions.md).
+What was missing under the first screen, how Taste Skill handles it, what was taken and what was left. Taste Skill was read at commit `bada7b70` (just after 2.6.0, still the head of its `main` on 2026-12-22), MIT, from its source. Nothing of it was run for this, and what this page describes contains none of its code, words, data or pictures. Parts of its kit were ported afterwards: [the Taste kit, ported](taste-kit.md). The earlier comparison is in [workflow decisions](workflow-decisions.md).
 
 ## What was wrong here
 
@@ -18,7 +18,7 @@ What was missing under the first screen, how Taste Skill handles it, what was ta
 | Says what the content is, as a thing, and takes the form that shape asks for (`references/compose.md`) | The same thought as a table in `composition.md` §12 | It was read or not read; nothing followed from it | **Adapted.** Thirteen shapes in `grammar.json`; `compose.mjs` names the one it reads in the words, gives its reason, and offers layouts for it |
 | The test with the heading covered | The cold read of the finished page | The question came after the build | **Adopted**, as the `seen` line of each section, answered before markup |
 | Three or four orders of sections per kind of site, dealt from a seed and kept off recent ones (`page-rhythm.mjs`) | The score: twelve page shapes, and a fresh critic | Nothing at the level of one section | **Left** for the page, which the score does better. For one section: three offers from a seed, away from the neighbours and from the last six projects |
-| Over a hundred ready fragments picked by name (`assets/sections/`) | None | Working examples below the opening | **Left.** A library that is pasted from becomes the look of everything made with it: 0.5.0 did this and was measured. **Instead** seven sections to study, each for one shape of content. The clone check refuses a page that stands like one |
+| Over a hundred ready fragments picked by name (`assets/sections/`) | None | Working examples below the opening | **Left.** A library that is pasted from becomes the look of everything made with it: 0.5.0 did this and was measured. **Instead** sections to study, each for one shape of content: seven at first, more since ([the Taste kit, ported](taste-kit.md)). The clone check refuses a page that stands like one |
 | At least eight sections on a full site | The ledger decides | Nothing | **Left** |
 | A linter for repeated structures in the source | The rendered facts of `uniqueness` | A reading of the page section by section | **Reimplemented** on the rendered page: `compose.mjs read` measures eight properties of each section, names what repeats, and proposes three other ways for it |
 

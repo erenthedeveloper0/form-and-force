@@ -98,6 +98,8 @@ An interaction has three phases: input delay, processing and presentation.
 
 ## 11. Measuring and reporting
 
+`audit_page.mjs` scrolls the page once at a steady 1500 px a second and names the section where frames came late. It draws without a graphics card, so it says where to look and never fails a page: look at that section on a real machine before changing it.
+
 - **Lab:** Lighthouse, or Chrome DevTools Performance with throttling; `audit_page.mjs` reports single-run LCP, CLS and long tasks (unthrottled, headless). Treat these as indicators.
 - **Field:** CrUX, PageSpeed Insights, or the `web-vitals` library with the project's analytics. Only field data supports claims about real users.
 - Report numbers with their source and conditions, for example: "Lab, headless, unthrottled, single run: LCP 1.2 s, CLS 0.01 on /. No field data available."

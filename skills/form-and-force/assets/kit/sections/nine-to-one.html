@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: nine-to-one</title>
+<!-- F.O.R.C.E. section "nine-to-one". The screen is divided in the proportion the section talks about, and each part holds its own half of the sentence. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,500..900&amp;family=Work+Sans:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #0b5cad; --ff-surface: #0a4d92; --ff-ink: #f7f4ea; --ff-muted: #c9d9ea; --ff-line: #5b93c9; --ff-accent: #ff5a36; --ff-accent-text: #ffb8a6; --ff-on-accent: #1a0d08; --font-display: 'Big Shoulders', Impact, sans-serif; --font-text: 'Work Sans', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="nine-to-one"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    /* --share is the first part, in percent: the only number the drawing knows */
+    --share: 91; min-height: 100svh; display: grid; grid-template-columns: calc(var(--share) * 1%) 1fr;
+    & > div { padding: var(--gut); display: flex; flex-direction: column; justify-content: space-between; min-width: 0; } & .no-few { background: var(--ff-accent); color: var(--ff-on-accent); padding: var(--gut) clamp(8px, 1vw, 18px); overflow: clip; }
+    & p { margin: 0; } & .no-fig { font: 800 clamp(190px, 45vw, 860px)/0.74 var(--font-display); letter-spacing: -0.045em; margin-left: -0.03em; font-variant-numeric: lining-nums; } & .no-fig small { font-size: 0.3em; vertical-align: 1.26em; letter-spacing: 0; } & .no-say { font: 500 clamp(24px, 2.9vw, 54px)/1.06 var(--font-text); letter-spacing: -0.03em; max-width: 21ch; }
+    & .no-few .no-fig { font-size: clamp(56px, 7.4vw, 142px); line-height: 0.8; } & .no-few .no-say { writing-mode: vertical-rl; align-self: end; font-size: clamp(22px, 2.3vw, 44px); max-width: none; white-space: nowrap; }
+    & .no-src { font: 400 16px/1.4 var(--font-text); color: var(--ff-muted); margin-top: 18px; }
+    @media (max-width: 760px) { grid-template-columns: 1fr; grid-template-rows: calc(var(--share) * 1%) 1fr; height: 100svh; min-height: 680px; & .no-fig { font-size: 74vw; } & .no-few { flex-direction: row; align-items: center; padding: 0 var(--gut); } & .no-few .no-fig { font-size: 52px; } & .no-few .no-say { writing-mode: initial; align-self: auto; font-size: 20px; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="nine-to-one" aria-label="How much of the water comes back">
+  <div class="no-many"><div><p class="no-say">of the water that goes into the dye house comes out of it clean enough to drink</p><p class="no-src">Measured at the outlet every hour of 2025.</p></div><p class="no-fig">91<small>%</small></p></div>
+  <div class="no-few"><p class="no-fig">9</p><p class="no-say">does not, and we say where it goes</p></div>
+</section>
+</main>
+<p class="ff-credit">A sample dye house. The figure is invented; the widths are drawn to it.</p>
+</body>
+</html>

@@ -375,7 +375,7 @@ class Counts(Temp):
         data = json.loads(read(root, f"{skill}/scripts/catalog.json"))
         data["entries"] += [{"id": f"new-{kind}", "kind": kind} for kind in ("moment", "surface", "composition", "section", "treatment", "experience")]
         write(root, f"{skill}/scripts/catalog.json", json.dumps(data))
-        for name, file in (("moves", "moves"), ("measures", "measures"), ("arcs", "arcs"), ("handoffs", "techniques"), ("layouts", "grammar")):
+        for name, file in (("moves", "moves"), ("measures", "measures"), ("arcs", "arcs"), ("handoffs", "techniques"), ("layouts", "grammar"), ("openings", "grammar")):
             data = json.loads(read(root, f"{skill}/scripts/{file}.json"))
             data[name].append({"id": "new"})
             write(root, f"{skill}/scripts/{file}.json", json.dumps(data))

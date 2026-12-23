@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: printed-menu</title>
+<!-- F.O.R.C.E. section "printed-menu". Name, what is in it, price: one ink, one baseline grid, the price beside the name and not at the far edge, and one line that says in words what most people take. No script.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/sections/sec-menu-offer-printed-one-ink-menu.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: the price stands beside the name on a baseline grid and not at the edge, one line says what most people take, one list instead of three columns, written for our tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Atkinson+Hyperlegible+Next:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #fbe3e4; --ff-surface: #f3cdd0; --ff-ink: #8c1127; --ff-muted: #8c1127; --ff-line: #cf8a94; --ff-accent: #8c1127; --ff-accent-text: #8c1127; --ff-on-accent: #fff; --font-display: 'Young Serif', Georgia, serif; --font-text: 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="printed-menu"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    padding: 9vh var(--gut) 10vh; color: var(--ff-ink); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut);
+    & h2 { grid-column: 1 / span 4; margin: 0; font: 400 clamp(40px, 5.2vw, 100px)/0.95 var(--font-display); letter-spacing: -0.03em; } & .pm-note { grid-column: 1 / span 3; grid-row: 2; align-self: end; margin: 0; font: 400 17px/1.5 var(--font-text); }
+    & .pm-list { grid-column: 5 / -1; grid-row: 1 / span 2; } & h3 { margin: 44px 0 6px; font: 400 clamp(22px, 1.8vw, 32px)/1.2 var(--font-display); } & h3:first-child { margin-top: 6px; }
+    & dl { margin: 0; } & dl > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--gut); padding: 7px 0; align-items: baseline; font: 400 18px/1.5 var(--font-text); } & dt { font-weight: 600; font-size: 20px; } & dt span { font-weight: 400; margin-left: 0.7em; font-variant-numeric: tabular-nums; } & dd { margin: 0; }
+    & .is-usual dd::after { content: attr(data-says); display: block; font-weight: 600; }
+    @media (max-width: 760px) { & h2, & .pm-list, & .pm-note { grid-column: 1 / -1; grid-row: auto; } & h2 { margin-bottom: 4vh; } & dl > div { grid-template-columns: 1fr; padding: 9px 0; } & dt { display: flex; justify-content: space-between; } & .pm-note { margin-top: 44px; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="printed-menu" aria-labelledby="pm-h">
+  <h2 id="pm-h">On the stove today</h2>
+  <div class="pm-list">
+    <h3>Until it is gone</h3><dl><div><dt>Pea soup<span>85</span></dt><dd>With the ham left out if you say so.</dd></div><div class="is-usual"><dt>Cod, poached<span>145</span></dt><dd data-says="What most people have.">Brown butter, egg, potatoes from Samsø.</dd></div><div><dt>Tongue<span>130</span></dt><dd>Cold, with horseradish. Three people order it, and they are why we make it.</dd></div></dl>
+    <h3>All day</h3><dl><div><dt>Bread and butter<span>30</span></dt><dd>Rye from Tuesday, which is better than rye from today.</dd></div><div><dt>Cheese<span>75</span></dt><dd>One, not five.</dd></div><div><dt>Rhubarb<span>60</span></dt><dd>Stewed, with cold cream.</dd></div></dl>
+    <h3>To drink</h3><dl><div><dt>Coffee<span>32</span></dt><dd>Filter. A second cup belongs to it.</dd></div><div><dt>Beer<span>55</span></dt><dd>Light or dark, half a litre.</dd></div></dl>
+  </div>
+  <p class="pm-note">Kroner, everything included. We have eleven tables and no telephone; come before twelve or after one.</p>
+</section>
+</main>
+<p class="ff-credit">A sample lunch room; dishes and prices are invented.</p>
+</body>
+</html>

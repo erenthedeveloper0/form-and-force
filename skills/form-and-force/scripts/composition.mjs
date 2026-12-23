@@ -13,6 +13,7 @@ import { rng } from './propose.mjs';
 export const GRAMMAR = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'grammar.json'), 'utf8'));
 export const PROPS = Object.keys(GRAMMAR.properties), SHAPES = Object.keys(GRAMMAR.shapes), LAYOUTS = GRAMMAR.layouts;
 export const layoutOf = (id) => LAYOUTS.find((l) => l.id === id) || null;
+export const OPENINGS = GRAMMAR.openings, openingOf = (id) => OPENINGS.find((o) => o.id === id) || null;
 const list = (v) => (Array.isArray(v) ? v : []), words = (t) => (String(t || '').match(/[\p{L}\p{N}]+(?:['’.,-][\p{L}\p{N}]+)*/gu) || []).length;
 
 // ---- the grammar --------------------------------------------------------------------------
@@ -76,6 +77,45 @@ export function offersFor(c, n = 3) {
   return out;
 }
 
+// ---- three openings ---------------------------------------------------------------------------
+// c: { site, has: [what there is to show, or null: not known], register, used: [ids of recent projects, latest last], not: [ids], seed }
+// An opening is a reason first ("when") and a composition second. What needs material there is none of is left out; the two that
+// every page of a category opens with are offered last, and only with their question.
+export function openingsFor(c, n = 3) {
+  const rand = rng(`openings:${c.seed ?? 'ff'}`), out = [], used = list(c.used);
+  const scored = OPENINGS.map((o) => {
+    const jitter = rand(); if (list(c.not).includes(o.id)) return null;
+    if (c.has && !o.has.some((h) => h === 'words' || c.has.includes(h))) return null;
+    const ago = used.length - used.lastIndexOf(o.id);
+    let s = (c.site ? (o.sites.includes(c.site) ? 6 - o.sites.indexOf(c.site) * 0.4 : -3) : 2) + (c.has && o.has.some((h) => h !== 'words' && c.has.includes(h)) ? 1.5 : 0) + (o.kit ? 0.5 : 0);
+    if (o.stock) s -= 6; if (used.includes(o.id)) s -= 6 / ago; if (c.register === 'quiet' && o.grammar.scale === 'huge') s -= 2; if (c.register === 'radical' && o.grammar.scale !== 'huge' && o.grammar.depth === 'flat') s -= 1.5;
+    return { o, s: s + jitter * 2.5 };
+  }).filter(Boolean);
+  const near = (a, b) => likeness(a.grammar, b.grammar) * 5 + (a.hero === b.hero ? 2.5 : 0), away = (x) => Math.max(0, ...out.map((o) => near(o, x.o)));
+  while (out.length < n && scored.length) { scored.sort((a, b) => (b.s - away(b)) - (a.s - away(a))); out.push(scored.shift().o); }
+  return out;
+}
+
+// ---- what keeps coming back ----------------------------------------------------------------------
+// A form that was right once is easy to find again. now: { site, opening, sections: [{ id, take, is }] }; past: other projects, latest last,
+// [{ at, site, opening, sections: [ids] }]. The same form for the same kind of site is habit; for another kind it is a question. Where
+// little else can hold the content there is nothing to ask. Answered, like every fault, with a reason from the subject.
+export function habitsOf(now, past) {
+  const out = [], six = past.slice(-6), say = (level, where, text) => out.push({ level, rule: 'habit', where: [].concat(where), text }), when = (ps) => ps.map((p) => `${p.at || 'earlier'}${p.site ? `, ${p.site}` : ''}`).join('; ');
+  const taken = list(now.sections).filter((r) => layoutOf(r.take));
+  for (const r of taken) {
+    const in_ = six.filter((p) => list(p.sections).includes(r.take)); if (in_.length < 2) continue;
+    const others = LAYOUTS.filter((l) => l.id !== r.take && (r.is ? l.shapes.includes(r.is) : l.shapes.some((s) => layoutOf(r.take).shapes.includes(s)))).length, same = now.site && in_.some((p) => p.site === now.site);
+    say(same && others >= 3 ? 'fail' : 'warn', r.id, `${r.take} again: it was in ${in_.length} of your last ${six.length} projects (${when(in_)}). ${others ? `${others} other layouts can hold ${r.is || 'this content'}` : 'Nothing else holds this content'}. What in this subject asks for it?`);
+  }
+  const ids = [...new Set(taken.map((r) => r.take))], twin = six.map((p) => ({ p, both: ids.filter((id) => list(p.sections).includes(id)) })).filter((x) => x.both.length >= 3 && x.both.length >= ids.length / 2).pop();
+  if (twin) say('fail', taken.filter((r) => twin.both.includes(r.take)).map((r) => r.id), `${twin.both.length} of ${ids.length} layouts are those of one earlier project (${when([twin.p])}): that page is being built again`);
+  const op = openingOf(now.opening), before = op ? six.slice(-4).filter((p) => p.opening === op.id) : [];
+  if (before.length) say(now.site && before.some((p) => p.site === now.site) ? 'fail' : 'warn', 'open', `it opens as ${op.id}, and so did ${when(before)}. The reason for it is "${op.when}" Is that more true here than of another opening?`);
+  else if (op && op.stock) say('warn', 'open', `${op.id} is how most pages of this kind open. ${op.when} Say why that holds here`);
+  return out;
+}
+
 // ---- one screen as boxes -------------------------------------------------------------------------
 export const BOX = { P: 'picture', G: 'drawing', D: 'display words', F: 'figure', T: 'text', N: 'rows', C: 'control', L: 'line' };
 export function boxesOf(text, [w, h]) {
@@ -84,7 +124,7 @@ export function boxesOf(text, [w, h]) {
   return out;
 }
 export const WIDE = [16, 10], NARROW = [8, 16];
-export const drawn = (row) => { const l = layoutOf(row.take) || {}; return { wide: boxesOf(row.wide, WIDE) || boxesOf(l.wide, WIDE), narrow: boxesOf(row.narrow, NARROW) || boxesOf(l.narrow, NARROW) }; };
+export const drawn = (row) => { const l = layoutOf(row.take) || openingOf(row.take) || {}; return { wide: boxesOf(row.wide, WIDE) || boxesOf(l.wide, WIDE), narrow: boxesOf(row.narrow, NARROW) || boxesOf(l.narrow, NARROW) }; };
 
 // ---- what is wrong, as a sequence -------------------------------------------------------------------
 // rows: [{ id, g (grammar, or the part of it that was measured), loud?, series?, cards?, words?, stock? }]. ctx: { register, media }.
@@ -121,7 +161,7 @@ export function faultsOf(rows, { register = 'expressive', media = true } = {}) {
 // ---- a plan ---------------------------------------------------------------------------------------------
 const PLACED = /\d|\b(?:(?:one|two|three|four) (?:halves|thirds|quarters|fifths|sixths|eighths|tenths|twelfths)|a (?:half|third|quarter|fifth|sixth|eighth|tenth)|half|third|quarter|fifth|sixth|eighth|twice|double|true (?:size|spacing|scale)|full width|edge|foot|baseline)\b/i, STACKED = /^\W*(?:it )?(?:stack(?:s|ed)?|same|one column|single column|collapses?|responsive|smaller|scales? down)\b[^.;:]{0,40}\W*$/i;
 export function rowsOf(doc) { return list(doc && doc.sections).filter(Boolean).map((r) => ({ id: r.id, g: grammarOf(r), loud: r.loud, series: r.series, words: r.words, plain: filled(r.plain) })); }
-export function checkLayout(doc, { ledger = [], register = 'expressive', media = true } = {}) {
+export function checkLayout(doc, { ledger = [], register = 'expressive', media = true, site = null, past = [] } = {}) {
   const out = [], fail = (where, rule, text) => out.push({ level: 'fail', where: [].concat(where), rule, text }), warn = (where, rule, text) => out.push({ level: 'warn', where: [].concat(where), rule, text });
   const rows = list(doc && doc.sections).filter(Boolean), have = new Set(rows.map((r) => r.id)), lost = ledger.filter((r) => !have.has(r.id)).map((r) => r.id);
   if (lost.length) fail(lost, 'row', 'in the ledger, and not laid out: node compose.mjs init adds the row');
@@ -146,6 +186,9 @@ export function checkLayout(doc, { ledger = [], register = 'expressive', media =
   }
   const same = {}; for (const r of rows) if (layoutOf(r.take) && !filled(r.series)) (same[r.take] ??= []).push(r.id);
   for (const [id, at] of Object.entries(same)) if (at.length > 1) fail(at, 'twice', `${id} more than once on one page`);
+  const first = rows.find((r) => r.take === 'sketch'), like = first && filled(first.like) && !/^</.test(first.like) ? first.like : null;
+  if (like && like !== 'own' && !openingOf(like)) fail(first.id, 'take', `"${like}" is no opening: node compose.mjs openings --all, or "own"`);
+  out.push(...habitsOf({ site, opening: like, sections: rows }, past));
   if (!out.some((i) => i.rule === 'take' || i.rule === 'grammar')) out.push(...faultsOf(rowsOf(doc), { register, media }));
   return out;
 }
@@ -169,11 +212,15 @@ export const SECTION_FACTS = (select) => {
     return b.r - b.l > 2 && b.b - b.t > 2 ? b : null;
   };
   const area = (b) => Math.max(0, b.r - b.l) * Math.max(0, b.b - b.t), meet = (a, b) => ({ l: Math.max(a.l, b.l), r: Math.min(a.r, b.r), t: Math.max(a.t, b.t), b: Math.min(a.b, b.b) });
+  // several short lists of the same kind under one another (a menu, an index by letters) are one long one
+  const listed = (host, hb) => { const by = {}; for (const e of host.querySelectorAll('ol, ul, dl')) { if (!vis(e) || e.closest('nav')) continue; const k = [...e.children].filter(vis), t = new Set(k.map((x) => Math.round(x.getBoundingClientRect().top))); if (k.length >= 2 && t.size === k.length && e.getBoundingClientRect().width > hb.width * 0.45) (by[e.tagName + e.className] ||= []).push(k.length); } return Math.max(0, ...Object.values(by).filter((v) => v.length >= 2).map((v) => v.reduce((a, b) => a + b, 0))); };
+  const held = (e, host) => { for (let p = e; p && p !== host; p = p.parentElement) if (getComputedStyle(p).position === 'sticky' && p.parentElement.getBoundingClientRect().height > p.getBoundingClientRect().height * 1.4) return true; return false; };
   return hosts.map((host, i) => {
     const hb = host.getBoundingClientRect(), texts = [], media = [], cut = { x: false };
     const walk = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
     for (let nd = walk.nextNode(); nd; nd = walk.nextNode()) {
-      const t = nd.nodeValue.trim(), p = nd.parentElement; if (!t || !p || !vis(p) || p.closest('svg, script, style, template, option, [aria-hidden="true"]')) continue;
+      const t = nd.nodeValue.trim(), p = nd.parentElement; if (!t || !p || !vis(p) || p.closest('svg, script, style, template, option')) continue;
+      if (p.closest('[aria-hidden="true"]') && parseFloat(getComputedStyle(p).fontSize) < 40) continue;   // a figure drawn large beside its spoken twin is what is seen
       const rg = document.createRange(); rg.selectNodeContents(nd); const r = rg.getBoundingClientRect(), c = clip(p, host); if (!c || r.width < 2) continue;
       const b = meet({ l: r.left, r: r.right, t: r.top, b: r.bottom }, { l: c.l - 2, r: c.r + 2, t: c.t - 2, b: c.b + 2 }); if (area(b) < 4) continue;
       const s = getComputedStyle(p); texts.push({ b, size: parseFloat(s.fontSize), n: t.length, t, p, align: s.textAlign });
@@ -183,7 +230,7 @@ export const SECTION_FACTS = (select) => {
       if (e.tagName === 'PICTURE' || !vis(e) || (e.tagName === 'svg' && e.parentElement.closest('svg'))) continue;
       const r = e.getBoundingClientRect(), c = clip(e, host); if (!c || area(c) < 1600) continue;
       const drawing = e.tagName === 'svg' || (e.tagName === 'CANVAS' && !/webgl/.test(e.dataset.context || '')) || (e.tagName === 'IMG' && /\.svg(?:$|\?)/.test(e.currentSrc || e.src) && !e.dataset.sample && !/placeholder/i.test(e.src + e.alt));
-      media.push({ b: c, a: area(c), kind: e.tagName === 'svg' || drawing ? 'drawing' : 'picture', cut: r.right > W + 4 || r.left < -4 || r.width * r.height > area(c) * 1.45 });
+      media.push({ b: c, a: area(c), kind: e.tagName === 'svg' || drawing ? 'drawing' : 'picture', veil: e.tagName === 'svg' && !!e.closest('[aria-hidden="true"]') && getComputedStyle(e).pointerEvents === 'none', ground: area(c) > hb.width * Math.min(hb.height, H) * 0.8, stays: held(e, host), cut: r.right > W + 4 || r.left < -4 || r.width * r.height > area(c) * 1.45 });
       if (r.right > W + 4 || r.left < -4) cut.x = true;
     }
     for (const e of host.querySelectorAll('*')) { const s = getComputedStyle(e); if (/url\(/.test(s.backgroundImage) && vis(e)) { const c = clip(e, host); if (c && area(c) > W * 40) media.push({ b: c, a: area(c), kind: 'picture', cut: false }); } }
@@ -192,33 +239,34 @@ export const SECTION_FACTS = (select) => {
     const ground = (() => { for (let e = host; e; e = e.parentElement) { const f = fill(e); if (f) return f; } return '255,255,255'; })();
     for (const e of host.querySelectorAll('*')) {
       if (e.closest('svg') || e.children.length < 2) continue;
-      const k = [...e.children].filter((x) => vis(x) && !/^(?:IMG|VIDEO|CANVAS|INPUT|BUTTON|A)$/.test(x.tagName) && !x.querySelector('img, video, canvas') && fill(x) && fill(x) !== ground).map((x) => clip(x, host)).filter((c) => c && area(c) > 1600); if (k.length < 2) continue;
+      const own1 = (x) => fill(x) && fill(x) !== ground, k = [...e.children].map((x) => (own1(x) ? x : [...x.children].find((y) => own1(y)) || x)).filter((x) => vis(x) && !/^(?:IMG|VIDEO|CANVAS|INPUT|BUTTON|A)$/.test(x.tagName) && !x.querySelector('img, video, canvas') && fill(x) && fill(x) !== ground).map((x) => clip(x, host)).filter((c) => c && area(c) > 1600); if (k.length < 2) continue;
       const far = (f) => { const v = k.map(f); return Math.max(...v) / Math.max(1, Math.min(...v)); }; if (far((c) => c.r - c.l) < 1.4 && far((c) => c.b - c.t) < 1.4) continue;
       const own = fill(e) && fill(e) !== ground ? clip(e, host) : null, b = own || { l: Math.min(...k.map((c) => c.l)), r: Math.max(...k.map((c) => c.r)), t: Math.min(...k.map((c) => c.t)), b: Math.max(...k.map((c) => c.b)) };
       media.push({ b, a: own ? area(own) : k.reduce((s, c) => s + area(c), 0), kind: 'drawing', cut: false });
     }
+    for (let k = media.length - 1; k >= 0; k--) if (media[k].veil && media.some((x) => !x.veil && area(meet(x.b, media[k].b)) > area(media[k].b) * 0.4)) media.splice(k, 1);   // an outline drawn over a picture is not a second picture
     const sum = (a, f) => a.reduce((s, x) => s + f(x), 0), chars = sum(texts, (t) => t.n), shown = Math.max(1, hb.width) * Math.max(1, hb.height), screens = hb.height / H;
     const inputs = host.querySelectorAll('input:not([type=hidden]), select, textarea, [role=slider], [contenteditable=true]').length, range = !!host.querySelector('input[type=range], [role=slider]');
-    const rows = Math.max(host.querySelectorAll('tbody tr').length, ...[...host.querySelectorAll('ol, ul, dl')].filter((e) => vis(e) && !e.closest('nav')).map((e) => { const k = [...e.children].filter(vis); return k.length >= 5 && k.every((x) => x.getBoundingClientRect().width > hb.width * 0.45) ? k.length : 0; }), 0);
+    const rows = Math.max(host.querySelectorAll('tbody tr').length, ...[...host.querySelectorAll('ol, ul, dl')].filter((e) => vis(e) && !e.closest('nav')).map((e) => { const k = [...e.children].filter(vis); return k.length >= 5 && k.every((x) => x.getBoundingClientRect().width > hb.width * 0.45) ? k.length : 0; }), listed(host, hb), 0);
     const body = (() => { const by = {}; texts.forEach((t) => { by[Math.round(t.size)] = (by[Math.round(t.size)] || 0) + t.n; }); return +(Object.entries(by).sort((a, b) => b[1] - a[1])[0] || [16])[0]; })();
     const big = [...texts].sort((a, b) => b.size - a.size)[0], ratio = big ? big.size / Math.min(body, 22) : 0, m = [...media].sort((a, b) => b.a - a.a), lead = m[0] ? m[0].a / Math.min(shown, W * H * Math.max(1, Math.min(screens, 2))) : 0;
     const wordy = big ? sum(texts.filter((t) => t.size > big.size * 0.8), (t) => area(t.b)) / Math.min(shown, W * H) : 0, all = media.length ? sum(media, (x) => x.a) / shown : 0;
     const g = {};
-    g.lead = range || inputs >= 3 ? 'tool' : lead >= 0.16 && lead >= wordy * 0.8 ? m[0].kind : media.length >= 4 && all >= 0.2 ? m[0].kind : big && /^[^\p{L}]*\d[\d.,:]*[^\p{L}]{0,2}\p{L}{0,4}$/u.test(big.t) && ratio >= 3.5 ? 'figure' : ratio >= 6 && wordy >= 0.1 && wordy >= lead * 0.8 ? 'words' : rows >= 5 ? 'list' : lead >= 0.12 ? m[0].kind : 'words';
+    g.lead = range || inputs >= 3 ? 'tool' : lead >= 0.16 && lead >= wordy * 0.8 ? m[0].kind : media.length >= 4 && all >= 0.2 ? m[0].kind : big && /^[^\p{L}]*\d[\d.,:]*[^\p{L}]{0,2}\p{L}{0,4}$/u.test(big.t) && ratio >= 3.5 ? 'figure' : ratio >= 6 && wordy >= 0.1 && wordy >= lead * 0.8 ? 'words' : rows >= 5 && body < 34 ? 'list' : lead >= 0.12 ? m[0].kind : 'words';
     const ink = [...media.map((x) => [x.b, x.a * 0.9]), ...texts.map((t) => [t.b, area(t.b) * Math.min(1.6, 0.35 + t.size / 70)])], mass = sum(ink, (x) => x[1]) || 1;
     const cx = (sum(ink, ([b, w]) => ((b.l + b.r) / 2) * w) / mass - hb.left) / Math.max(1, hb.width) - 0.5, cy = (sum(ink, ([b, w]) => ((b.t + b.b) / 2) * w) / mass - hb.top) / Math.max(1, hb.height) - 0.5, spread = Math.sqrt(sum(ink, ([b, w]) => (((b.l + b.r) / 2 - hb.left) / hb.width - 0.5 - cx) ** 2 * w) / mass);
     g.weight = Math.abs(cx) >= 0.07 && Math.abs(cx) >= Math.abs(cy) * 0.6 ? (cx < 0 ? 'left' : 'right') : Math.abs(cy) >= 0.12 && screens <= 1.4 ? (cy < 0 ? 'top' : 'foot') : spread < 0.09 && ink.length && ink.every(([b]) => b.r - b.l < hb.width * 0.8) ? 'centre' : 'even';
-    g.scale = ratio >= 6 || (m[0] && lead >= 0.38 && (!m[1] || m[0].a >= m[1].a * 3)) ? 'huge' : ratio <= 1.35 && media.length !== 1 ? 'one-size' : 'gentle';
+    g.scale = ratio >= 6 || (m[0] && lead >= 0.38 && (!m[1] || m[0].a >= m[1].a * 3)) ? 'huge' : (ratio <= 1.35 || (big && sum(texts.filter((t) => t.size >= big.size * 0.85), (t) => t.n) >= chars * 0.8)) && media.length !== 1 ? 'one-size' : 'gentle';
     const read = texts.filter((t) => t.n >= 12), starts = {}; read.forEach((t) => { const k = Math.round((t.b.l - hb.left) / hb.width * 25); starts[k] = (starts[k] || 0) + t.n; });
     const kept = Object.entries(starts).filter(([, v]) => v >= sum(read, (t) => t.n) * 0.15).map(([k]) => +k / 25), mid = read.length && sum(read.filter((t) => t.align === 'center' || (Math.abs((t.b.l + t.b.r) / 2 - hb.left - hb.width / 2) < hb.width * 0.02 && t.b.r - t.b.l < hb.width * 0.75)), (t) => t.n) / sum(read, (t) => t.n);
     g.line = mid >= 0.55 ? 'centre' : kept.length >= 2 ? 'pair' : kept.length && kept[0] >= 0.16 ? 'third' : 'edge';
     const runs = [...host.querySelectorAll('*'), host].some((e) => e.scrollWidth > e.clientWidth * 1.25 && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.clientWidth > W * 0.4), stays = [...host.querySelectorAll('*')].some((e) => getComputedStyle(e).position === 'sticky' && e.getBoundingClientRect().height > H * 0.12 && e.parentElement.getBoundingClientRect().height > e.getBoundingClientRect().height * 1.4);
     g.reads = runs ? 'across' : stays ? 'held' : range || host.querySelectorAll('button[aria-pressed], button[aria-expanded], [role=tab], input[type=radio]').length >= 3 ? 'at-will' : null;
     g.edge = cut.x || media.some((x) => x.cut && x.a > shown * 0.12) ? 'cut' : [...media, ...texts.filter((t) => t.size > 40)].some((x) => x.b.l <= hb.left + 3 || x.b.r >= hb.right - 3 || (x.b.r - x.b.l) >= hb.width * 0.93) ? 'touches' : 'inside';
-    const over = texts.filter((t) => t.n >= 3 && media.some((x) => x.kind === 'picture' && area(meet(t.b, x.b)) > area(t.b) * 0.6)), laid = m.some((a, k) => m.slice(k + 1).some((b) => { const q = area(meet(a.b, b.b)); return q > b.a * 0.06 && q < b.a * 0.97; }));
+    const over = texts.filter((t) => t.n >= 3 && media.some((x) => (x.kind === 'picture' || x.ground) && (x.stays ? Math.min(t.b.r, x.b.r) - Math.max(t.b.l, x.b.l) > (t.b.r - t.b.l) * 0.6 : area(meet(t.b, x.b)) > area(t.b) * 0.6))), laid = m.some((a, k) => m.slice(k + 1).some((b) => { const q = area(meet(a.b, b.b)); return q > b.a * 0.06 && q < b.a * 0.97; }));
     g.depth = laid || sum(over, (t) => t.n) >= Math.max(12, chars * 0.2) ? 'overlap' : 'flat';
-    const near = m[0] && media.length < 4 ? m[0].b : null, by = near ? sum(texts.filter((t) => t.b.b > near.t && t.b.t < near.b && (t.b.r <= near.l + 8 || t.b.l >= near.r - 8)), (t) => t.n) : 0;
-    g.words = ['words', 'list'].includes(g.lead) ? (media.length && lead > 0.05 ? 'beside' : 'alone') : m[0]?.kind === 'drawing' && sum(texts.filter((t) => area(meet(t.b, m[0].b)) > area(t.b) * 0.6), (t) => t.n) >= chars * 0.4 ? 'inside' : sum(over, (t) => t.n) >= chars * 0.45 ? 'over' : near && by >= chars * 0.4 ? 'beside' : media.length ? 'under' : 'inside';
+    const near = g.lead === 'figure' ? big.b : m[0] && media.length < 4 ? m[0].b : null, by = near ? sum(texts.filter((t) => t !== big && t.b.b > near.t && t.b.t < near.b && (t.b.r <= near.l + 8 || t.b.l >= near.r - 8)), (t) => t.n) : 0;
+    g.words = ['words', 'list'].includes(g.lead) ? (media.length && lead > 0.05 ? 'beside' : 'alone') : g.lead === 'figure' && by >= chars * 0.25 ? 'beside' : m[0]?.kind === 'drawing' && !m[0].ground && sum(texts.filter((t) => area(meet(t.b, m[0].b)) > area(t.b) * 0.6), (t) => t.n) >= chars * 0.4 ? 'inside' : sum(over, (t) => t.n) >= chars * 0.45 ? 'over' : near && by >= chars * 0.4 ? 'beside' : media.length ? 'under' : 'inside';
     const per = chars / Math.max(0.6, screens); g.density = per < 170 && media.length < 6 ? 'sparse' : per < 620 && media.length < 9 ? 'medium' : 'dense';
     // equal boxes that hold words and nothing to look at
     let cards = 0; for (const e of host.querySelectorAll('*')) { const k = [...e.children].filter(vis); if (k.length < 3 || k.length > 12) continue; const r = k.map((x) => x.getBoundingClientRect()), one = r.filter((x) => Math.abs(x.top - r[0].top) < 4), eq = one.length >= 3 && one.every((x) => Math.abs(x.width - one[0].width) < 4) && one[0].width > hb.width * 0.14; if (eq && k.every((x) => x.querySelector('h2, h3, h4, strong, b') && x.innerText.trim().length > 30 && ![...x.querySelectorAll('img, video, canvas, svg')].some((v) => v.getBoundingClientRect().height > 72))) cards = Math.max(cards, k.length); }

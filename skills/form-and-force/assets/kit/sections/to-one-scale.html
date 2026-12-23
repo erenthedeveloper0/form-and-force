@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: to-one-scale</title>
+<!-- F.O.R.C.E. section "to-one-scale". The things compared stand on one axis with one unit, so that the difference is a length; the figure stands at the end of its own bar. A real table, no script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #f5f3ee; --ff-surface: #e2ded3; --ff-ink: #1a1a1a; --ff-muted: #57534a; --ff-line: #b5afa1; --ff-accent: #d7263d; --ff-accent-text: #b3172c; --ff-on-accent: #fff; --font-display: 'Archivo', system-ui, sans-serif; --font-text: 'Archivo', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="to-one-scale"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    padding: 9vh 0 10vh; & h2 { margin: 0 0 1.4em var(--gut); max-width: 15ch; font: 600 clamp(32px, 4vw, 76px)/1 var(--font-display); letter-spacing: -0.035em; }
+    /* --k is one kilogram as a share of the page; every bar and every tick is made with it */
+    --k: 9.2%; & table { width: 100%; border-collapse: collapse; display: block; position: relative; background: repeating-linear-gradient(90deg, var(--ff-line) 0 1px, transparent 1px var(--k)); } & :is(tbody, tr, th, td, thead) { display: block; } & caption { display: block; text-align: start; padding: 0 var(--gut) 10px; font: 400 16px/1.4 var(--font-text); color: var(--ff-muted); } & thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & tr { position: relative; padding: 10px 0 0; } & th { text-align: start; padding: 0 var(--gut) 4px; font: 500 18px/1.3 var(--font-text); } & th span { font-weight: 400; color: var(--ff-muted); background: var(--ff-ground); } & td { box-sizing: border-box; width: calc(var(--kg) * var(--k)); height: clamp(48px, 9vh, 92px); display: flex; justify-content: end; align-items: end; padding: 0 12px 4px; background: var(--ff-ink); color: var(--ff-ground); font: 600 clamp(26px, 3.6vw, 66px)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; } & td small { font: 500 16px/1.3 var(--font-text); letter-spacing: 0; margin-left: 5px; }
+    & tr.is-ours td { background: var(--ff-accent); color: var(--ff-on-accent); } & tr.is-ours th { font-weight: 700; }
+    @media (max-width: 760px) { --k: 9%; & h2 { font-size: 40px; } & td { height: 54px; font-size: 27px; padding: 0 8px 4px; } & tr.is-ours td { padding: 0 6px 4px; } & td small { font-size: 14px; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="to-one-scale" aria-labelledby="ts-h">
+  <h2 id="ts-h">What you carry up four floors</h2>
+  <table><caption>A chair, in kilograms. One line across the page is one kilogram.</caption><thead><tr><th scope="col">The chair</th><th scope="col">Weight</th></tr></thead><tbody>
+    <tr style="--kg:10.4"><th scope="row">Steel, folding <span>from the parish hall</span></th><td>10.4<small>kg</small></td></tr><tr style="--kg:7.8"><th scope="row">Beech, bent <span>from a café, 1910</span></th><td>7.8<small>kg</small></td></tr><tr style="--kg:5.1"><th scope="row">Plastic, moulded <span>from every garden</span></th><td>5.1<small>kg</small></td></tr><tr class="is-ours" style="--kg:2.3"><th scope="row">Ours <span>ash, sixteen joints</span></th><td>2.3<small>kg</small></td></tr></tbody></table>
+</section>
+</main>
+<p class="ff-credit">A sample chair. The weights are invented; a real page weighs them, on one scale, on one day.</p>
+</body>
+</html>

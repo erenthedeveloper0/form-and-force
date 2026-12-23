@@ -17,8 +17,8 @@ export default function mount(el, o, { gsap, ScrollTrigger, tokens, narrow }) {
   if (!img) throw new Error('needs an <img>');
   const light = o.on === 'light', inks = light ? ['#f00', '#0f0', '#00f'] : ['#ff0', '#f0f', '#0ff'];
   const spread = (o.spread ?? 46) * (narrow() ? 0.55 : 1), turn = o.turn ?? 3;
-  let layer = null, tl = null, st = null, over = false;
-  const end = () => { if (over) return; over = true; layer && layer.remove(); gsap.set(img, { clearProps: 'opacity' }); el.classList.remove('is-live'); el.dataset.ffPrinted = '1'; };
+  let layer = null, tl = null, st = null, over = false, latest = 0;
+  const end = () => { if (over) return; over = true; clearTimeout(latest); layer && layer.remove(); gsap.set(img, { clearProps: 'opacity' }); el.classList.remove('is-live'); el.dataset.ffPrinted = '1'; };
   gsap.set(img, { opacity: 0 });
   const build = () => {
     if (over) return;
@@ -37,6 +37,8 @@ export default function mount(el, o, { gsap, ScrollTrigger, tokens, narrow }) {
     });
     plates.forEach((p, i) => tl.to(p, { x: 0, y: 0, rotation: 0, duration: tokens.scene * 1.15, ease: tokens.travel }, tokens.scene * (1.25 + 0.14 * i)));
     if (marks.length) tl.from(marks, { opacity: 0, duration: 0.2 }, 0).to(marks, { opacity: 0, duration: 0.25 }, '>-0.1');
+    // GSAP counts a very slow frame as a short one, so on a slow machine this could play for a minute: the photograph does not wait that long
+    latest = setTimeout(() => { if (!over) tl.progress(1); }, tl.duration() * 1500 + 500);
   };
   img.decode().catch(() => null).then(() => { if (!over) st = ScrollTrigger.create({ trigger: el, start: 'top 70%', once: true, onEnter: build }); });
   return { destroy() { st && st.kill(); tl && tl.kill(); end(); } };

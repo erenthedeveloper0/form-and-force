@@ -13,6 +13,9 @@
 //   material  Scanned surfaces, measured light (HDRI) and models from Poly Haven and
 //           ambientCG, everything CC0: for a surface that has to look made and not
 //           drawn (references/flow.md §5). Same way round: search, look, get.
+//   icons   Interface icons from one open family (Lucide, Tabler or Phosphor), at one weight
+//           of line, as symbols in one file that the page serves itself; brand marks from
+//           Simple Icons, for things the product really works with (references/colour-and-imagery.md §9).
 //   art     Renders generated stills from the kit's surfaces in the page's own
 //           palette: honest covers for sample entries. They are labelled as
 //           generated and sample; they never stand in for someone's real work.
@@ -24,6 +27,8 @@
 //   node assets.mjs material search "<what it is made of>" [--kind surface|light|model] [--count 8]
 //                   [--source polyhaven|ambientcg|all] [--json]
 //   node assets.mjs material get <id> [<id> ...] --to <folder> [--size 1k|2k]
+//   node assets.mjs icons search "<what it means>" [--set lucide|tabler|phosphor|marks] [--count 12]
+//   node assets.mjs icons get <name> [<name> ...] --to <folder> [--set …] [--stroke 1.5]
 //   node assets.mjs art [--surface noise-field|contour|dither] [--count 4] [--size 1600x1000]
 //                   [--tokens .ff/tokens.css | --colours "#hex,#hex,#hex,#hex"] --to <image folder> [--seed n]
 //   node assets.mjs credits [--to <image folder>]      print the credit lines for the page
@@ -32,7 +37,7 @@
 // stair", "letterpress type case", "loom warp threads"), and avoid people: an
 // identifiable person in a sample is a person who did not agree to it.
 // Data: .ff/assets/ (candidates.json, sheets). Network: api.openverse.org,
-// commons.wikimedia.org, api.polyhaven.com and ambientcg.com (and the hosts they keep
+// commons.wikimedia.org, api.polyhaven.com, ambientcg.com and cdn.jsdelivr.net (and the hosts they keep
 // their files on), with a generic User-Agent; nothing about the project is sent but
 // the search words. Browser (optional): Playwright, as browser.mjs finds it.
 // Zero dependencies; Node 18+.
@@ -46,6 +51,7 @@ import { record } from './evidence.mjs';
 import { optionError } from './input.mjs';
 import { NORMAL, limitsFor } from './limits.mjs';
 import { bundle } from './kit.mjs';
+import { licenceText, listIcons, matchIcons, readSheet, SETS, takeIcon, writeSheet } from './icons.mjs';
 import { creditFor, findMaterials, KINDS, takeMaterial } from './materials.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -329,6 +335,35 @@ async function material() {
   console.log(`\n${done} saved to ${to}, with where it is from in ${path.relative(process.cwd(), creditsFile)}. color is sRGB, everything else is data; arm is occlusion, roughness and metal in red, green and blue.${page ? '' : ` Not made smaller (${why}).`}\nWrite the id into the act's material.origin in .ff/flow.json. A page carries one large map well, and four badly.`); return 0;
 }
 
+// ---- icons ---------------------------------------------------------------------
+async function icons() {
+  const words = positional(), what = words.shift(), to = opt('to'), cacheFile = path.join(DIR, 'icon-lists.json');
+  const file = to && (opt('set') === 'marks' ? 'marks.svg' : 'icons.svg'), at = to && path.join(to, file), sheet = readSheet(at && fs.existsSync(at) ? fs.readFileSync(at, 'utf8') : ''), set = opt('set') || sheet.set || 'lucide';
+  if (!SETS[set]) die(`--set is ${Object.keys(SETS).join(', ')}`);
+  if (!['search', 'get'].includes(what) || !words.length) die('node assets.mjs icons search "<what it means>", or icons get <name> [<name> …] --to <folder>');
+  const kept = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : {}, cache = Object.fromEntries(Object.entries(kept).filter(([k, v]) => SETS[k] && v.pack === SETS[k].pack).map(([k, v]) => [k, v.names]));
+  const names = await listIcons(set, { get, cache }).catch((e) => die(`the list of ${set} did not come: ${e.message}`, 1));
+  fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(cacheFile, JSON.stringify(Object.fromEntries(Object.entries(cache).map(([k, v]) => [k, { pack: SETS[k].pack, names: v }]))));
+  if (what === 'search') {
+    const found = matchIcons(Object.keys(names), words.join(' '), Math.max(1, Math.min(60, Number(opt('count', 12)) || 12)));
+    if (flag('json')) console.log(JSON.stringify({ set, found }, null, 2)); else console.log(found.length ? `${set} (${SETS[set].about}; ${SETS[set].licence}):\n  ${found.join('\n  ')}\nThen: node assets.mjs icons get ${found[0]} --to <folder>` : `${set} has nothing for "${words.join(' ')}". Say it as a thing: clock, anchor, receipt. Or look in another --set. A word may do it better.`);
+    return found.length ? 0 : 1;
+  }
+  if (!to) die('icons get <name> [<name> …] --to <folder>');
+  if (sheet.set && sheet.set !== set) die(`${at} holds ${sheet.set}. Two families on one page are two hands: take the same name from ${sheet.set}, or start another folder.`);
+  const stroke = SETS[set].line ? Number(opt('stroke')) || sheet.stroke || SETS[set].line : null; if (stroke && !(stroke >= 0.75 && stroke <= 3)) die('--stroke is 0.75 to 3');
+  if (sheet.stroke && stroke !== sheet.stroke) die(`${at} is drawn at ${sheet.stroke}: one page keeps one weight of line`);
+  let done = 0, missed = 0;
+  for (const n of words) { try { sheet.symbols[n] = await takeIcon(set, n, { get, cache, stroke }); done++; } catch (e) { missed++; console.log(`  ${n}: not taken: ${e.message}`); } }
+  if (!done) return 1;
+  const terms = `${file.slice(0, -4)}-licence.txt`; fs.mkdirSync(to, { recursive: true }); if (!fs.existsSync(path.join(to, terms))) { try { fs.writeFileSync(path.join(to, terms), await licenceText(set, { get })); } catch (e) { die(`the licence of ${set} did not come (${e.message}), and it has to stand beside the icons: try again`, 1); } }
+  fs.writeFileSync(at, writeSheet({ set, stroke, symbols: sheet.symbols }));
+  const creditsFile = path.join(to, 'credits.json'), all = fs.existsSync(creditsFile) ? JSON.parse(fs.readFileSync(creditsFile, 'utf8')) : [], id = `icons:${set}`, entry = { id, files: [{ file }, { file: terms }], title: `${Object.keys(sheet.symbols).length} icons`, creator: SETS[set].by, licence: SETS[set].licence, licenceUrl: SETS[set].url, source: `https://www.npmjs.com/package/${SETS[set].pack.replace(/@([^@]*)$/, '/v/$1')}`, credit: `Icons: ${SETS[set].by}, ${SETS[set].licence}`, generated: false };
+  const i = all.findIndex((x) => x.id === id); if (i >= 0) all[i] = entry; else all.push(entry); fs.writeFileSync(creditsFile, JSON.stringify(all, null, 2) + '\n'); record('assets icons', { icons: done, set, to: path.relative(process.cwd(), path.resolve(to)) });
+  console.log(`${at}: ${Object.keys(sheet.symbols).length} from ${set}${stroke ? `, line ${stroke}` : ''}, ${Math.round(fs.statSync(at).size / 102.4) / 10} KB. Use one:\n  <svg class="icon" aria-hidden="true" width="20" height="20"><use href="${file}#${words.find((n) => sheet.symbols[n])}"/></svg>\nIt takes the colour of the text. Beside a word it stays aria-hidden; alone in a button, the button says what it does.${set === 'marks' ? '\nA mark says that the product works with that company. It never says that they are a client.' : ''}`);
+  return missed ? 1 : 0;
+}
+
 function credits() {
   const to = opt('to', '.');
   const f = path.join(to, 'credits.json');
@@ -338,11 +373,12 @@ function credits() {
 }
 
 async function main() {
-  const cmd = argv[0], wrong = optionError(argv, { values: ['count', 'source', 'orientation', 'to', 'widths', 'surface', 'size', 'tokens', 'colours', 'seed', 'kind'], flags: ['json'] });
+  const cmd = argv[0], wrong = optionError(argv, { values: ['count', 'source', 'orientation', 'to', 'widths', 'surface', 'size', 'tokens', 'colours', 'seed', 'kind', 'set', 'stroke'], flags: ['json'] });
   if (wrong) { console.error('assets: ' + wrong); return 2; }
   if (cmd === 'search') return search();
   if (cmd === 'get') return fetchChosen();
   if (cmd === 'material') return material();
+  if (cmd === 'icons') return icons();
   if (cmd === 'art') return art();
   if (cmd === 'credits') return credits();
   const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);

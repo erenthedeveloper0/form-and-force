@@ -28,9 +28,10 @@
 //                                                      the packet start.mjs stored for a frame (default: the chosen one), cut to
 //                                                      what one stage decides: principles, the signature's motion, the files
 //   node force.mjs show <id> [--source]                one entry; --source prints its implementation
-//   node force.mjs list [--kind <k>] [--category <c>] [--json]
+//   node force.mjs list [--kind <k>] [--level layout|section|component|sequence|effect|primitive|experience]
+//        [--section <s>] [--site <type>] [--category <c>] [--json]
 //   node force.mjs validate [--json]                   schema, taxonomy, files, checked pages, kit routing
-//   node force.mjs check [<id…>] [--kind composition|section|experience]
+//   node force.mjs check [<id…>] [--kind composition|section|experience] [--at-once 4]
 //                                                      render layouts and experiences at 1440 and 390: the signature
 //                                                      each declares is the one it measures; no overflow, no collisions
 //   node force.mjs bench --file <bench.json> [--json]  retrieval benchmark against reviewed expectations
@@ -67,7 +68,7 @@ const argv = isMain ? process.argv.slice(2) : [];
 const flag = (n) => argv.includes('--' + n);
 const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const die = (m, code = 2) => { console.error('force: ' + m); process.exit(code); };
-const VALUE_FLAGS = new Set(['--site', '--register', '--scope', '--frame', '--structure', '--narrative', '--medium', '--avoid', '--candidates', '--select', '--file', '--verdict', '--note', '--with', '--kind', '--category', '--history', '--dir', '--gap']);
+const VALUE_FLAGS = new Set(['--at-once', '--site', '--register', '--scope', '--frame', '--structure', '--narrative', '--medium', '--avoid', '--candidates', '--select', '--file', '--verdict', '--note', '--with', '--kind', '--category', '--level', '--section', '--history', '--dir', '--gap']);
 const positional = (from = 1) => argv.slice(from).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && VALUE_FLAGS.has(all[i - 1])));
 
 // ---- the catalogue, indexed ---------------------------------------------------
@@ -179,8 +180,12 @@ export function fingerprint(brief, given = {}) {
   if (!SITES[site]) throw new Error(`unknown site type "${site}"`);
   const siteSource = given.site ? 'explicit' : s.guessed ? 'inferred' : 'explicit';
   const register = given.register || registerFor(site, text, s.webgl);
-  const scope = given.scope || (c.scope && c.scope !== 'review' ? c.scope : 'L');
   const positive = stripNegated(text);
+  // "A footer for a studio" asks for one thing and names whose it is; "a portfolio with a shader hero" asks for a page.
+  const head = positive.split(/\s(?:for|of|with|that|where|which|who|on|to|in|about)\s/i)[0];
+  const oneThing = !/\b(?:web\s*sites?|sites?|home\s*pages?|pages?|portfolios?|landing|apps?|shop|store|blog|redesign|experience)\b/i.test(head) && head.split(' ').length <= 6
+    && (Object.entries(CONFIG.levels).some(([id, p]) => !['about', 'experience'].includes(id) && rx(p).test(head)) || Object.entries(CONFIG.aliases.sections).some(([id, p]) => (CONFIG.parts.ids || []).includes(id) && rx(p).test(head)));
+  const scope = given.scope || (c.scope && c.scope !== 'review' && !(oneThing && ['L', 'XL'].includes(c.scope)) ? c.scope : oneThing ? 'M' : 'L');
   const wants = { sections: {}, composition: {}, direction: {}, motion: {}, triggers: {}, tech: {} };
   for (const [key, table] of Object.entries(CONFIG.aliases)) {
     const dim = ALIAS_DIM[key] || key;
@@ -209,6 +214,7 @@ export function fingerprint(brief, given = {}) {
     wants,
     unknown: [],
     constraints,
+    levels: ['S', 'M'].includes(scope) ? Object.entries(CONFIG.levels).filter(([id, p]) => id !== 'about' && rx(p).test(positive)).map(([id]) => id) : [],   // what size of thing is asked for, when it is one thing
     material: given.has || [],
     profile,
   };
@@ -297,6 +303,8 @@ function purposeMatch(e, fp, relaxed) {
     // The best section it serves, and how much of what it is for was asked: an entry made for the wanted
     // section ranks above one that only touches it.
     secM = hit.length ? (Math.max(...hit.map((s) => SW[secWants[s]])) / strength(secWants)) * (0.8 + 0.2 * hit.length / e.sections.length) : 0;
+    // What a section is for stands first in its list: a comparison that also carries prices is not the first answer to "pricing".
+    if (secM && e.kind === 'section' && secWants[e.sections[0]] !== 'explicit' && Object.values(secWants).includes('explicit')) secM *= 0.88;
   }
   // A section the user named outweighs the site type; sections only the playbook expects weigh half as much.
   const k = 0.6 * (secM === null ? 0 : strength(secWants));
@@ -338,6 +346,8 @@ export function scoreEntry(e, fp, { relaxed = false } = {}) {
     dims[d] = { ...cov, w: weights[d] * strength(wants) };
   }
   const regFit = REGISTER_FIT(e, fp.register.value);
+  // A brief for one component is not answered with a page layout because both are drawn with the same technique.
+  const levelFit = (fp.levels || []).length && !fp.levels.includes(e.level) && !(fp.named || []).includes(e.id) ? CONFIG.limits.offLevel : 1;
   const roles = {};
   for (const r of e.roles) {
     const rd = { ...dims };
@@ -355,7 +365,8 @@ export function scoreEntry(e, fp, { relaxed = false } = {}) {
     // A page that has to be remembered needs a scene, and an entrance is not one (force.json roles.motion.finish).
     const f = CONFIG.roles[r].finish;
     const finish = f && f.ids.includes(e.id) && f.registers.includes(fp.register.value) && !(fp.named || []).includes(e.id) ? f.factor : 1;
-    roles[r] = W ? Number((100 * regFit * kindFit * finish * use.reduce((a, d) => a + rd[d].w * rd[d].m, 0) / W).toFixed(1)) : 0;
+    const h = CONFIG.roles[r].held, ofContent = h && h.ids.includes(e.id) && ['L', 'XL'].includes(fp.scope) && !(fp.named || []).includes(e.id) ? h.factor : 1;
+    roles[r] = W ? Number((100 * regFit * kindFit * finish * ofContent * levelFit * use.reduce((a, d) => a + rd[d].w * rd[d].m, 0) / W).toFixed(1)) : 0;
   }
   const R = Math.max(0, ...Object.values(roles));
   return { id: e.id, R, roles, regFit, dims };
@@ -400,12 +411,16 @@ function rankOnce(fp, index, opts) {
   // The kit's compositions are first screens: they serve a section only when the section is the opening.
   // Where a layout was made for the section that was named, that is what the section stands on, not a behaviour that passes through it.
   const made = lowerSection(fp) && scored.some((x) => x.e.kind === 'section' && asked(x.e) && x.s.roles.structure >= L.roleFloor);
-  const anchors = (e) => (page ? ['composition', 'experience'].includes(e.kind) : made ? e.kind === 'section' && asked(e) : !(lowerSection(fp) && e.kind === 'composition' && !asked(e)));
+  const small = !page && fp.levels.length && !fp.levels.some((l) => ['section', 'layout', 'experience'].includes(l));   // a component or an effect was asked for: nothing larger is offered to stand on
+  const anchors = (e) => (small ? fp.levels.includes(e.level) : page ? ['composition', 'experience'].includes(e.kind) : made ? e.kind === 'section' && asked(e) : !(lowerSection(fp) && e.kind === 'composition' && !asked(e)));
   const can = (x, r) => x.s.roles[r] >= L.roleFloor && (r !== 'structure' || anchors(x.e)) && (known[r] || (r !== 'visual' && (playbook(x.e, fp.site.value, r) || asked(x.e))));
   // An effect the brief asks for by name is an instruction, not a preference: it takes its role before anything is ranked.
   const claims = {};
   for (const id of fp.named || []) {
-    const x = scored.find((y) => y.e.id === id);
+    // Where a section is built on the part that was named, and is the section that was asked for, it answers both.
+    const built = lowerSection(fp) && !index.byId[id]?.kind.match(/section|composition/) && scored.find((y) => y.e.kind === 'section' && (y.e.uses || []).includes(id) && asked(y.e));
+    const x = built || scored.find((y) => y.e.id === id);
+    if (x && page && x.e.kind === 'section') continue;   // a whole page is not stood on one of its sections, whatever the brief mentions
     const r = x && (['composition', 'section', 'experience'].includes(x.e.kind) ? ['structure'] : CONFIG.roles.visual.prefer.slice(0, 2).includes(x.e.kind) ? ['visual', 'motion'] : ['motion', 'visual']).find((q) => x.e.roles.includes(q) && !claims[q]);
     if (r) claims[r] = x;
   }
@@ -523,7 +538,7 @@ export function packetText(result, index = loadIndex()) {
     const e = index.byId[s.id];
     const matched = (s.named ? 'asked for by name · ' : '') + Object.entries(s.why).filter(([d]) => d !== 'quality' && d !== 'register').map(([d, v]) => `${d} ${v.hit.length ? v.hit.join('+') : '—'}${v.miss.length ? ` (not ${v.miss.slice(0, 2).join(', ')})` : ''}`).join(' · ');
     L.push('');
-    L.push(`${ROLE_LABEL[s.role]} · ${e.id}: ${e.name} (${e.kind}) · fit ${s.roles[s.role]}${Object.entries(result.covered).filter(([, id]) => id === e.id).map(([r]) => ` · also ${r}`).join('')}`);
+    L.push(`${ROLE_LABEL[s.role]} · ${e.id}: ${e.name} (${e.kind}${e.kind === e.level ? '' : `, ${e.level}`}) · fit ${s.roles[s.role]}${Object.entries(result.covered).filter(([, id]) => id === e.id).map(([r]) => ` · also ${r}`).join('')}`);
     L.push(`  Demonstrates ${e.job}`);
     L.push(`  Matched      ${matched}`);
     L.push(`  Extract      ${e.principle}`);
@@ -608,6 +623,18 @@ export function validate() {
     for (const k of [...(e.avoidWith || []), ...(e.pairs || [])]) if (!ids.has(k)) errors.push(`${at}: names unknown entry "${k}"`);
     if (e.signature && e.signature.hero && !HERO_KINDS.includes(e.signature.hero)) errors.push(`${at}: signature hero "${e.signature.hero}" is not a kind design_facts.mjs measures`);
   }
+  // What came from another kit says so in three places that have to agree: here, in the file itself, and in the licence beside it.
+  const origins = catalog.origins || {}, claimed = [...index.entries.filter((e) => e.origin).map((e) => ({ at: `catalog ${e.id}`, file: e.source, ...e.origin })), ...Object.entries(origins).flatMap(([kit, o]) => (o.shared || []).map((x) => ({ at: `catalog origins.${kit}`, kit, licence: o.licence, ...x })))];
+  for (const [kit, o] of Object.entries(origins)) { const f = path.join(SKILL, o.text || ''); if (!/^[0-9a-f]{40}$/.test(o.commit || '')) errors.push(`catalog origins.${kit}: commit is not a full SHA`); if (!o.text || !fs.existsSync(f) || !fs.readFileSync(f, 'utf8').includes(o.copyright)) errors.push(`catalog origins.${kit}: ${o.text} does not hold "${o.copyright}"`); }
+  for (const c of claimed) {
+    const o = origins[c.kit]; if (!o) { errors.push(`${c.at}: comes from "${c.kit}", which origins does not describe`); continue; }
+    const head = fs.existsSync(path.join(SKILL, c.file)) ? fs.readFileSync(path.join(SKILL, c.file), 'utf8').slice(0, 5000) : '', name = c.path.split('/').filter((x) => !/^(?:part|demo)\./.test(x)).pop();
+    if (c.licence !== o.licence) errors.push(`${c.at}: licence ${c.licence}, but ${c.kit} is ${o.licence}`);
+    for (const [what, text] of [['the copyright line', o.copyright], ['the commit', o.commit.slice(0, 12)], ['the upstream path', name], ['where the licence is', `licenses/${path.basename(o.text)}`]]) if (!head.includes(text)) errors.push(`${c.at}: ${c.file} does not say ${what} (${text})`);
+  }
+  for (const e of index.entries) if (!e.origin && Object.values(origins).some((o) => fs.existsSync(path.join(SKILL, e.source)) && fs.readFileSync(path.join(SKILL, e.source), 'utf8').slice(0, 5000).includes(o.copyright))) errors.push(`catalog ${e.id}: ${e.source} names another kit's copyright, and the entry has no origin`);
+  for (const e of index.entries) if (!(LEVELS_OF[e.kind] || []).includes(e.level)) errors.push(`catalog ${e.id}: a ${e.kind} is not a ${e.level}`);
+  for (const [id, p] of Object.entries(CONFIG.levels || {})) { if (id === 'about') continue; if (!CONFIG.taxonomy.levels.includes(id)) errors.push(`force.json levels: "${id}" is not in the taxonomy`); try { new RegExp(p, 'i'); } catch (err) { errors.push(`force.json levels.${id}: ${err.message}`); } }
   for (const l of GRAMMAR.layouts) if (l.kit && !ids.has(l.kit)) errors.push(`grammar.json ${l.id}: leads to unknown entry "${l.kit}"`);
   // The loader routes surfaces by a list of its own; it must match the catalogue.
   const loader = fs.readFileSync(path.join(SKILL, 'assets', 'kit', 'ff-kit.js'), 'utf8');
@@ -629,6 +656,7 @@ export function validate() {
   for (const e of index.entries) counts[e.kind] = (counts[e.kind] || 0) + 1;
   return { ok: !errors.length, errors, warnings, counts, entries: index.entries.length, tiers: Object.fromEntries(index.entries.map((e) => [e.id, e.tier])) };
 }
+const LEVELS_OF = { composition: ['layout'], section: ['section'], experience: ['experience'], moment: ['effect', 'sequence', 'component', 'primitive'], surface: ['effect', 'sequence', 'component'], treatment: ['primitive', 'effect'] };
 const HERO_KINDS = ['centred-stack', 'split', 'full-bleed-media', 'type-mass', 'artefact', 'index', 'offset', 'tool'];
 
 // ---- feedback -----------------------------------------------------------------------
@@ -765,47 +793,56 @@ export function bench(cases, { noCache = true } = {}) {
 // ---- rendered check of layouts ---------------------------------------------------------
 // The metadata says what a composition is; this measures what it renders, with the same facts the
 // audit and the uniqueness gate use, so a layout cannot claim a first screen it does not make.
-export async function renderCheck(entries, { widths = [1440, 390], out = null } = {}) {
+export async function renderCheck(entries, { widths = [1440, 390], out = null, atOnce = 4 } = {}) {
   const { launch, serve, sleep } = await import('./browser.mjs');
   const { DOM_FACTS, TEXT_COLLISIONS, designSignature } = await import('./design_facts.mjs');
   const { SECTION_FACTS, drift } = await import('./composition.mjs');
   const browser = await launch('force');
   const server = await serve(SKILL);
   const rows = [];
-  try {
-    for (const e of entries) {
-      const row = { id: e.id, kind: e.kind, declared: e.signature || null, widths: {}, problems: [] };
-      for (const w of widths) {
-        const ctx = await browser.newContext({ viewport: { width: w, height: w >= 900 ? 900 : 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-        const page = await ctx.newPage();
-        const errors = [];
-        page.on('pageerror', (err) => errors.push(String(err.message || err)));
-        await page.goto(`${server.origin}/${e.source}`, { waitUntil: 'load' });
-        if (e.kind === 'section' && (e.uses || []).length) await page.waitForSelector('.ff-ready, [data-ff-failed]', { state: 'attached', timeout: 8000 }).catch(() => {});
-        await sleep(250);
-        const dom = await page.evaluate(DOM_FACTS);
-        const sig = designSignature(dom, null);
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-        const hits = await page.evaluate(TEXT_COLLISIONS).catch(() => []);
-        if (out) { fs.mkdirSync(out, { recursive: true }); await page.screenshot({ path: path.join(out, `${e.id}-${w}.jpg`), type: 'jpeg', quality: 70 }); }
-        row.widths[w] = { hero: sig ? sig.hero : 'unknown', lead: sig ? sig.lead : 'unknown', sequence: sig ? sig.sequence : [], overflow, collisions: hits.length };
-        if (overflow > 1) row.problems.push(`${w}px: the page is ${overflow}px wider than the screen`);
-        if (hits.length) row.problems.push(`${w}px: ${hits.length} text collision(s), e.g. ${JSON.stringify(hits[0]).slice(0, 120)}`);
-        if (e.kind === 'section') { // it has no opening to measure: it stands as grammar.json says it does, nothing is cut off, and its part runs
-          const [stands] = await page.evaluate(SECTION_FACTS, '[data-ff-section]'), l = GRAMMAR.layouts.find((x) => x.kit === e.id), off = w >= 900 && stands && l ? drift(l.grammar, stands.g) : [];
-          if (off.length >= 3) row.problems.push(`${w}px: grammar.json says ${off.map((p) => `${p} ${l.grammar[p]}`).join(', ')}; it renders ${off.map((p) => stands.g[p]).join(', ')}`);
-          const lost = await page.evaluate(() => ({ cut: [...document.querySelectorAll('main :is(p, h1, h2, h3, a, td, th, button)')].filter((x) => { const r = x.getBoundingClientRect(); return r.width > 1 && !x.closest('svg, [aria-hidden]') && (r.right > innerWidth + 1 || r.left < -1); }).map((x) => x.textContent.trim().slice(0, 30)), failed: [...document.querySelectorAll('[data-ff-failed]')].map((x) => `${x.dataset.ff}: ${x.dataset.ffFailed}`), waiting: [...document.querySelectorAll('[data-ff]:not([data-ff-mounted]):not([data-ff-failed])')].map((x) => x.dataset.ff) }));
-          if (lost.cut.length) row.problems.push(`${w}px: runs off the screen: ${lost.cut.slice(0, 3).map((x) => `"${x}"`).join(', ')}`);
-          for (const f of [...lost.failed, ...lost.waiting.map((x) => `${x} did not mount`)]) row.problems.push(`${w}px: ${f}`);
-        }
-        if (errors.length) row.problems.push(`${w}px: script error: ${errors[0]}`);
-        await ctx.close();
+  // Pages are read at rest, each in a context of its own, so a few can be read side by side; the rows keep their order.
+  const surfaces = loadIndex().entries.filter((x) => x.kind === 'surface').map((x) => x.id);
+  const read = async (e, at) => {
+    const row = { id: e.id, kind: e.kind, declared: e.signature || null, widths: {}, problems: [] };
+    for (const w of widths) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: w >= 900 ? 900 : 844 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', (err) => errors.push(String(err.message || err)));
+      await page.goto(`${server.origin}/${e.source}`, { waitUntil: 'load' });
+      // What a part draws belongs to the page: read it when every part stands, or the answer depends on the moment.
+      await page.waitForFunction(() => { const c = document.documentElement.classList; return !c.contains('ff-js') || c.contains('ff-ready') || document.querySelector('[data-ff-failed]'); }, null, { timeout: 8000 }).catch(() => {});
+      // A surface stands before its first picture does: in a cold browser the canvas comes a second later.
+      await page.waitForFunction((ids) => [...document.querySelectorAll('[data-ff]')].filter((x) => { const r = x.getBoundingClientRect(); return ids.includes(x.dataset.ff) && r.top < innerHeight && r.bottom > 0 && !x.dataset.ffFailed; }).every((x) => x.matches('.is-live') || x.querySelector('.is-live')), surfaces, { timeout: 6000 }).catch(() => {});
+      await sleep(250);
+      // and when nothing is still fading in: a canvas at half its strength is not yet what leads the screen
+      await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === 'running' && a.effect && a.effect.getComputedTiming().endTime !== Infinity), null, { timeout: 4000 }).catch(() => {});
+      const dom = await page.evaluate(DOM_FACTS);
+      const sig = designSignature(dom, null);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      const hits = await page.evaluate(TEXT_COLLISIONS).catch(() => []);
+      if (out) { fs.mkdirSync(out, { recursive: true }); await page.screenshot({ path: path.join(out, `${e.id}-${w}.jpg`), type: 'jpeg', quality: 70 }); }
+      row.widths[w] = { hero: sig ? sig.hero : 'unknown', lead: sig ? sig.lead : 'unknown', sequence: sig ? sig.sequence : [], overflow, collisions: hits.length };
+      if (overflow > 1) row.problems.push(`${w}px: the page is ${overflow}px wider than the screen`);
+      if (hits.length) row.problems.push(`${w}px: ${hits.length} text collision(s), e.g. ${JSON.stringify(hits[0]).slice(0, 120)}`);
+      if (e.kind === 'section') { // it has no opening to measure: it stands as grammar.json says it does, nothing is cut off, and its part runs
+        const [stands] = await page.evaluate(SECTION_FACTS, '[data-ff-section]'), l = GRAMMAR.layouts.find((x) => x.kit === e.id), off = w >= 900 && stands && l ? drift(l.grammar, stands.g) : [];
+        if (off.length >= 3) row.problems.push(`${w}px: grammar.json says ${off.map((p) => `${p} ${l.grammar[p]}`).join(', ')}; it renders ${off.map((p) => stands.g[p]).join(', ')}`);
+        const lost = await page.evaluate(() => ({ cut: [...document.querySelectorAll('main :is(p, h1, h2, h3, a, td, th, button)')].filter((x) => { const r = x.getBoundingClientRect(); return r.width > 1 && !x.closest('svg, [aria-hidden]') && (r.right > innerWidth + 1 || r.left < -1); }).map((x) => x.textContent.trim().slice(0, 30)), failed: [...document.querySelectorAll('[data-ff-failed]')].map((x) => `${x.dataset.ff}: ${x.dataset.ffFailed}`), waiting: [...document.querySelectorAll('[data-ff]:not([data-ff-mounted]):not([data-ff-failed])')].map((x) => x.dataset.ff) }));
+        if (lost.cut.length) row.problems.push(`${w}px: runs off the screen: ${lost.cut.slice(0, 3).map((x) => `"${x}"`).join(', ')}`);
+        for (const f of [...lost.failed, ...lost.waiting.map((x) => `${x} did not mount`)]) row.problems.push(`${w}px: ${f}`);
       }
-      const wide = row.widths[Math.max(...widths)];
-      if (e.signature && e.signature.hero && wide.hero !== e.signature.hero) row.problems.push(`declares hero ${e.signature.hero}, renders ${wide.hero}`);
-      if (e.signature && e.signature.lead && e.signature.lead !== 'interface' && wide.lead !== e.signature.lead) row.problems.push(`declares lead ${e.signature.lead}, renders ${wide.lead}`);
-      rows.push(row);
+      if (errors.length) row.problems.push(`${w}px: script error: ${errors[0]}`);
+      await ctx.close();
     }
+    const wide = row.widths[Math.max(...widths)];
+    if (e.signature && e.signature.hero && wide.hero !== e.signature.hero) row.problems.push(`declares hero ${e.signature.hero}, renders ${wide.hero}`);
+    if (e.signature && e.signature.lead && e.signature.lead !== 'interface' && wide.lead !== e.signature.lead) row.problems.push(`declares lead ${e.signature.lead}, renders ${wide.lead}`);
+    rows[at] = row;
+  };
+  try {
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(atOnce, entries.length) }, async () => { while (next < entries.length) { const at = next++; await read(entries[at], at); } }));
   } finally { await server.close(); await browser.close(); }
   return rows;
 }
@@ -817,7 +854,7 @@ async function checkRendered() {
   if (!es.length) die('nothing to check: layouts, sections and experiences are rendered here; moments and surfaces with kit.mjs check');
   const { outDir } = await import('./evidence.mjs');
   const out = outDir('force-check', new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19));
-  const rows = await renderCheck(es, { out });
+  const rows = await renderCheck(es, { out, atOnce: Math.max(1, Math.min(8, parseInt(opt('at-once'), 10) || 4)) });
   const bad = rows.filter((r) => r.problems.length);
   if (flag('json')) console.log(JSON.stringify({ pass: !bad.length, out, rows }, null, 1));
   else {
@@ -873,7 +910,7 @@ function main() {
     console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
     return cmd ? 0 : 2;
   }
-  const wrong = optionError(argv, { values: ['site', 'register', 'scope', 'frame', 'structure', 'narrative', 'medium', 'avoid', 'candidates', 'select', 'kind', 'category', 'file', 'verdict', 'note', 'with', 'gap', 'history', 'stage'], flags: ['json', 'explain', 'source', 'no-cache', 'no-history'] });
+  const wrong = optionError(argv, { values: ['site', 'level', 'section', 'register', 'scope', 'frame', 'structure', 'narrative', 'medium', 'avoid', 'candidates', 'select', 'kind', 'category', 'file', 'verdict', 'note', 'with', 'gap', 'history', 'stage', 'at-once'], flags: ['json', 'explain', 'source', 'no-cache', 'no-history'] });
   if (wrong) die(wrong);
   if (cmd === 'fingerprint') {
     const brief = positional().join(' ');
@@ -944,9 +981,12 @@ function main() {
   if (cmd === 'list') {
     let es = loadIndex().entries;
     if (opt('kind')) es = es.filter((e) => e.kind === opt('kind'));
+    if (opt('level')) es = es.filter((e) => e.level === opt('level'));
+    if (opt('section')) es = es.filter((e) => (e.sections || []).includes(opt('section')));
+    if (opt('site')) es = es.filter((e) => (e.fits || []).includes(opt('site')));
     if (opt('category')) es = es.filter((e) => e.categories.includes(opt('category')));
     if (flag('json')) { console.log(JSON.stringify(es.map(({ features, sets, ...e }) => e), null, 1)); return 0; }
-    for (const e of es) console.log(`${e.id.padEnd(20)} ${e.kind.padEnd(11)} ${e.categories.join(',').padEnd(28)} ${e.job.slice(0, 90)}`);
+    for (const e of es) console.log(`${e.id.padEnd(27)} ${e.kind.padEnd(11)} ${e.level.padEnd(10)} ${e.categories.join(',').padEnd(28)} ${e.job.slice(0, 90)}`);
     console.log(`\n${es.length} entries. node force.mjs show <id>`);
     return 0;
   }

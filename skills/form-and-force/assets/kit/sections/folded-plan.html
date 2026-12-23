@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: folded-plan</title>
+<!-- F.O.R.C.E. section "folded-plan". A plan, a map or a programme that opens as the reader comes to it, folded the way the paper one is, with what it is for beside it. Mounts unfold. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@400;700&amp;family=Saira:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #d8574a; --ff-surface: #c44437; --ff-ink: #fff4e6; --ff-muted: #ffd9cf; --ff-line: #ef9a8d; --ff-accent: #fff4e6; --ff-accent-text: #fff4e6; --ff-on-accent: #3a0c07; --font-display: 'Saira Extra Condensed', Impact, sans-serif; --font-text: 'Saira', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="folded-plan"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    padding: 9vh var(--gut) 12vh; background: var(--ff-ground); color: var(--ff-ink); & .fp-top { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px var(--gut); } & h2 { margin: 0; font: 700 clamp(72px, 13.4vw, 280px)/0.82 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; } & .fp-top p { margin: 0; max-width: 30ch; font: 400 18px/1.5 var(--font-text); }
+    & figure { margin: 8vh auto 0; width: min(100%, 1240px); } & figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; margin-top: 30px; font: 400 18px/1.4 var(--font-text); } & figcaption a { color: inherit; padding: 8px 0; margin: -8px 0; text-underline-offset: 4px; }
+    @media (max-width: 760px) { & .fp-top { grid-template-columns: 1fr; } & figure { margin-top: 6vh; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="folded-plan" aria-labelledby="fp-h">
+  <div class="fp-top"><h2 id="fp-h">Three days,<br>one field</h2><p>The same sheet you get at the gate, folded into eighteen, because it has to go into a back pocket.</p></div>
+  <figure data-ff="unfold" data-ff-opts='{"cols":6,"rows":3,"paper":"#fdf3e2"}'><img src="../placeholders/above.svg" alt="The field from above, with the stages and the water" width="1600" height="1200"><figcaption><span>The water is where the lines meet.</span><a href="#print">Print it on A3</a></figcaption></figure>
+</section>
+</main>
+<p class="ff-credit">A sample festival. The plan is a drawing: put the real sheet here, at the size it is printed.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

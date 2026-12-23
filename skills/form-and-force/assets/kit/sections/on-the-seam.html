@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: on-the-seam</title>
+<!-- F.O.R.C.E. section "on-the-seam". A band a fifth of a screen high that belongs to both neighbours: one line of type lies on the seam between their two grounds and changes colour where it crosses. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..800&amp;family=Hanken+Grotesk:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #ece7f2; --ff-surface: #d9cfe6; --ff-ink: #241335; --ff-muted: #5b4a70; --ff-line: #a893c0; --ff-accent: #5a1fb0; --ff-accent-text: #5a1fb0; --ff-on-accent: #fff; --font-display: 'Anybody', Impact, sans-serif; --font-text: 'Hanken Grotesk', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="on-the-seam"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    /* the grounds and inks of the section above and the one below: set these two pairs from the page */
+    --above: var(--ff-ground); --above-ink: var(--ff-ink); --below: var(--ff-ink); --below-ink: var(--ff-ground); --size: clamp(36px, 10.2vw, 220px);
+    position: relative; padding: calc(var(--size) * 0.36) var(--gut); background: linear-gradient(var(--above) 50%, var(--below) 50%); overflow: clip;
+    & p { margin: 0; font: 700 var(--size)/1 var(--font-display); font-stretch: 66%; letter-spacing: -0.02em; white-space: nowrap; background: linear-gradient(var(--above-ink) 50%, var(--below-ink) 50%); background-clip: text; -webkit-background-clip: text; color: transparent; }
+    & p a { color: inherit; text-decoration: none; } & p a:focus-visible { outline: 3px solid var(--ff-accent); outline-offset: -0.1em; }
+    @media (max-width: 760px) { --size: 10vw; }
+    @media (forced-colors: active) { & p { color: CanvasText; background: none; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="on-the-seam" aria-label="Between the day and the night">
+  <p>Doors at seven, dark at nine</p>
+</section>
+</main>
+<p class="ff-credit">A sample venue. Above the seam the page is the day programme, below it the night.</p>
+</body>
+</html>

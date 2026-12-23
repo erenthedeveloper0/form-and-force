@@ -762,6 +762,24 @@
      ]
     }
    ]
+  },
+  "picture": {
+   "about": "The design arrives as a picture: a screenshot, a mock-up or a generated image of a page to build.",
+   "refs": [
+    {
+     "stage": "direct",
+     "ref": "references/project-modes.md",
+     "sections": "§18",
+     "why": "How to measure a picture of a page, what it cannot tell, and how to compare the build with it.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    }
+   ]
   }
  },
  "modes": [

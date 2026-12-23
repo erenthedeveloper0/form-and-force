@@ -43,6 +43,15 @@ const die = (m, c = 2) => { console.error('kit: ' + m); process.exit(c); };
 const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json'].includes(all[i - 1])));
 
 export const part = (id) => PARTS.find((p) => p.id === id);
+const noPart = (id) => { const e = CATALOG.entries.find((x) => x.id === id); return e ? `${id} is a ${e.kind}: something to read and compose from, not to install. node force.mjs show ${id}${e.uses && e.uses.length ? `; the parts it mounts: node kit.mjs add ${e.uses.join(' ')}` : ''}` : `no part "${id}". node kit.mjs list`; };
+// Files several parts share: copied beside them, and inlined once in the bundle.
+const SHARED = [{ file: 'surfaces/gl.js', name: '__gl' }, { file: 'surfaces/ground.js', name: '__ground' }, { file: 'moments/stage.js', name: '__stage' }];   // one that uses another comes after it
+const relOf = (p) => path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
+const importOf = (file) => new RegExp(`^import \\{([^}]+)\\} from '\\./${path.basename(file).replace('.', '\\.')}';$`, 'm');
+const usedIn = (rel) => { const src = fs.readFileSync(path.join(KIT, rel), 'utf8'); return SHARED.filter((s) => path.dirname(s.file) === path.dirname(rel) && importOf(s.file).test(src)); };
+const sharedBy = (p) => { const own = usedIn(relOf(p)); return SHARED.filter((s) => own.includes(s) || own.some((o) => usedIn(o.file).includes(s))); };
+// Parts that came from another kit carry its notice with them into the project.
+const licencesOf = (ps) => [...new Set(ps.filter((p) => p.origin).map((p) => `licenses/${p.origin.kit}.txt`))];
 const fileOf = (p) => path.join(KIT, p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
 
 function list() {
@@ -58,7 +67,7 @@ function list() {
 function show() {
   const id = positional()[0];
   const p = part(id);
-  if (!p) die(`no part "${id}". node kit.mjs list`);
+  if (!p) die(noPart(id));
   if (flag('json')) return console.log(JSON.stringify(p, null, 1));
   const src = fs.readFileSync(fileOf(p), 'utf8');
   const head = src.split('\n').filter((l) => l.startsWith('//') && !l.includes('SPDX')).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
@@ -71,6 +80,7 @@ function show() {
   if (p.avoid?.length) console.log(`Not for:  ${p.avoid.join('; ')}`);
   if (p.dpr) console.log(`Pixels:   ${p.dpr}`);
   if (p.avoidWith?.length) console.log(`Not with: ${p.avoidWith.join(', ')}`);
+  if (p.origin) console.log(`From:     ${p.origin.path} in ${p.origin.kit} (${p.origin.licence}), ${p.origin.how}; keep licenses/${p.origin.kit}.txt beside it`);
   console.log(`GSAP:     ${p.gsap.length ? p.gsap.join(', ') : p.kind === 'surface' ? 'none (WebGL or canvas)' : 'core only'}`);
   console.log(`\nPlain HTML: <link rel="stylesheet" href="ff-kit/ff-kit.css"> and <script src="ff-kit/ff-kit.bundle.js" defer></script> (works opened from disk;\n  kit.mjs add writes it), or <script type="module" src="ff-kit/ff-kit.js"></script> when served. Then\n  ${p.markup}`);
   const name = p.id.replace(/-(\w)/g, (_, c) => c.toUpperCase()), libs = ['gsap', ...p.gsap];
@@ -80,21 +90,23 @@ function show() {
 // One classic script with the loader and the named parts inline, for pages
 // opened from disk (Chrome refuses module scripts on file://) and for sites
 // with no build step. The kit's files are written in one plain form (named
-// exports, one default mount, imports only from ./gl.js), which is what lets a
+// exports, one default mount, imports only from the SHARED files), which is what lets a
 // few textual rewrites stand in for a bundler; check() proves the result runs.
 export function bundle(ids) {
-  const ps = ids.map((id) => part(id) || die(`no part "${id}"`));
+  const ps = ids.map((id) => part(id) || die(noPart(id)));
   const strip = (src) => src.replace(/^export default (async )?function mount/m, '$1function mount').replace(/^export (async function|function|const|let) /gm, '$1 ');
   const src = (rel) => fs.readFileSync(path.join(KIT, rel), 'utf8');
   const out = ['/* Form & Force kit, bundled by kit.mjs for: ' + ids.join(', ') + '. SPDX-License-Identifier: MIT */', '(function () {', "'use strict';", 'const __ffSrc = (document.currentScript && document.currentScript.src) || location.href;', 'const __ffParts = (globalThis.__ffParts = globalThis.__ffParts || {});'];
-  if (ps.some((p) => /from '\.\/gl\.js'/.test(src(path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`))))) {
-    const gl = strip(src('surfaces/gl.js'));
-    const names = [...src('surfaces/gl.js').matchAll(/^export (?:async function|function|const|let) ([A-Za-z_$][\w$]*)/gm)].map((m) => m[1]);
-    out.push(`const __gl = (function () {\n${gl}\nreturn { ${names.join(', ')} };\n})();`);
+  for (const f of licencesOf(ps)) out.push(`/* Some of these parts are adapted from another kit:\n${src(f).trim()}\n*/`);
+  for (const sh of SHARED.filter((x) => ps.some((p) => sharedBy(p).includes(x)))) {
+    const names = [...src(sh.file).matchAll(/^export (?:async function|function|const|let) ([A-Za-z_$][\w$]*)/gm)].map((m) => m[1]);
+    let code = src(sh.file);
+    for (const x of usedIn(sh.file)) code = code.replace(importOf(x.file), `const {$1} = ${x.name};`);
+    out.push(`const ${sh.name} = (function () {\n${strip(code)}\nreturn { ${names.join(', ')} };\n})();`);
   }
   for (const p of ps) {
     let code = src(path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`));
-    code = code.replace(/^import \{([^}]+)\} from '\.\/gl\.js';$/m, 'const {$1} = __gl;');
+    for (const sh of usedIn(relOf(p))) code = code.replace(importOf(sh.file), `const {$1} = ${sh.name};`);
     if (/^import /m.test(code)) die(`${p.id}: an import kit.mjs cannot bundle`);
     out.push(`__ffParts[${JSON.stringify(p.id)}] = (function () {\n${strip(code)}\nreturn { meta, default: mount };\n})();`);
   }
@@ -108,7 +120,7 @@ export function bundle(ids) {
 function add() {
   const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))];   // zsh hands a list in one variable over as one word
   if (!ids.length) die('name the parts to add: node kit.mjs add lines-mask clip-reveal');
-  const ps = ids.map((id) => part(id) || die(`no part "${id}"`));
+  const ps = ids.map((id) => part(id) || die(noPart(id)));
   const to = path.resolve(opt('to') || (fs.existsSync('public') ? 'public/ff-kit' : 'ff-kit'));
   fs.mkdirSync(path.join(to, 'moments'), { recursive: true });
   fs.mkdirSync(path.join(to, 'surfaces'), { recursive: true });
@@ -117,8 +129,11 @@ function add() {
   copy('ff-kit.js'); copy('ff-kit.css');
   for (const p of ps) {
     copy(path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`));
-    if (p.kind === 'surface') copy(path.join('surfaces', 'gl.js'));
+    for (const sh of sharedBy(p)) copy(sh.file);
   }
+  const notices = licencesOf(ps);
+  if (notices.length) fs.mkdirSync(path.join(to, 'licenses'), { recursive: true });
+  notices.forEach(copy);
   // The bundle holds every part in the folder, not only the ones named this time.
   const present = PARTS.filter((p) => fs.existsSync(path.join(to, p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`))).map((p) => p.id);
   fs.writeFileSync(path.join(to, 'ff-kit.bundle.js'), bundle(present));

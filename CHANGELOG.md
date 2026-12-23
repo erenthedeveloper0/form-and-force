@@ -6,21 +6,40 @@ All notable changes to this project are documented here. The format follows [Kee
 
 What comes under the first screen. The kit had fifteen layouts and every one was an opening; how to compose the rest was advice that no tool read. Now each section is decided from the shape of what it holds, drawn as boxes before any markup, and read again on the built page. The reasons, and what was compared with Taste Skill, are in [layout decisions](docs/development/layout-decisions.md). Nothing here has been measured against people, and no new page has been built with it.
 
+Then a larger kit. The best of [Taste Skill's kit](docs/development/taste-kit.md) was ported into the one catalogue here, with its licence and its source on every file, and what neither kit had was made: interfaces where the content is the control, drawings from the client's own figures, layouts with true distances. The kit went from 84 entries to 166. No page made with it has been compared with one made without it.
+
 ### Added
+- **42 parts and layouts from Taste Skill 2.6** (MIT, commit `bada7b70`): ten held scenes on one stage (`pull-back`, `letter-flood`, `through-type`, `full-stop`, `panels-lock`, `into-the-mark`, `two-windows`, `through-cloud`, `drum`, `rising-columns`), six grounds and picture treatments (`engraving`, `halftone`, `reeded-glass`, `dot-terrain`, `pool-light`, `window-light`), six working parts (`tabs`, `form-states`, `lightbox`, `copy-line`, `split-flap`, `held-side`), sixteen sections and four openings. Each file names its source, the commit and what was changed; `force.mjs validate` refuses one that does not, `kit.mjs add` brings the licence along, and the [notices](THIRD_PARTY_NOTICES.md#taste-skill) list them all from the catalogue. No photograph, font or icon file was taken.
+- **40 parts, layouts and pages of our own.** A sentence that is the form, a paragraph that points into its picture, one text at three true lengths, a page that weighs itself; years as the rings of a tree, a cloth woven from a name, a folded plan, a turned thing drawn from its own section and cut open (`cut-and-whole`); a programme, a walk and a row of things at their true distances and sizes; a name whose letters are doors, a house cut open whose rooms are the work; two complete pages, `kept-orchard` and `one-night-guide`. All in the [record](docs/development/taste-kit.md#what-was-made-here).
+- **How a page opens, by its reason** (`compose.mjs openings`). 41 ways to open a page, each with when it is true, what it needs, its usual fault and its phone. A brief gets three, never the two that every page opens with unless they are asked for.
+- **A question about habit.** `compose.mjs check` remembers layouts and openings by project. The same one twice in six for the same kind of site, or half of an earlier page again, is refused; for another kind of site it is asked about. A reason from the subject answers it.
+- **`draw.mjs`**: objects from their real measures with the measures on them, a ground from a client's initials or mark, and the real streets, water and houses round a point from OpenStreetMap, credited. In the page's three colours.
+- **Icons** (`assets.mjs icons`): a few symbols of one open family at one weight of line, from pinned versions checked by SHA-256, in one file with the licence beside it. A second family is refused.
+- **Eleven questions about craft** in `slop_scan.mjs`: a lift under every pointer, a slow answer, a curve that overshoots, a drawing that does not say what it shows.
+- **The even scroll** in `audit_page.mjs`: how many frames came late at a steady speed, and over which section.
+- **A design that arrives as a picture** ([project-modes §18](skills/form-and-force/references/project-modes.md)): how to measure a screenshot or a generated image, what it cannot tell, and how to compare the build with it. `route.mjs --needs picture` leads there.
+- **Seven sizes of thing.** Every entry says whether it is a layout, a section, an effect, a sequence, a component, a primitive or a complete experience, and a brief for one is not answered with another (`force.mjs list --level`).
 - **How each section stands** (`compose.mjs`, `.ff/layout.json`). `init` names the shape of each section's content with its reason (a sequence, a comparison, a price, an archive…) and offers three layouts, far from each other, from the neighbours and from recent projects; the same seed gives the same three. `draw` shows them as boxes, wide and narrow, with the page's own headings. `check` refuses cards by default, neighbours that stand alike, a phone that only stacks and a layout that says nothing with its heading covered. A reason from the subject answers any of them.
 - **The improver** (`compose.mjs read <file|url>`), for any page, with or without a job. It measures how every section of a rendered page stands, names what repeats, says what drifted from the plan, and proposes three other layouts for the sections it names.
-- **A composition grammar** (`grammar.json`, [composition.md](skills/form-and-force/references/composition.md) §14): ten properties, thirteen content shapes, 38 layouts described in them. Every shape has three that need no picture; where fewer can hold a content, the tool says so.
+- **A composition grammar** (`grammar.json`, [composition.md](skills/form-and-force/references/composition.md) §14): ten properties, thirteen content shapes, 38 layouts described in them at first, 58 now. Every shape has three that need no picture; where fewer can hold a content, the tool says so.
 - **Seven sections in the kit**, a kind of their own: `parting-lines`, `sorted-by-the-question`, `camera-on-the-thing`, `price-as-a-line`, `is-anybody-there`, `two-clocks` and `three-distances`, for services, an archive, an object, pricing, contact, a process and a case.
 - **Six parts**: `part-lines`, `regroup`, `view-travel`, `cost-lines` and `open-hours`, and the surface `raking-light`, which lights a photographed surface from the side with a lamp the hand carries. Each works from the keyboard, at 390 and with reduced motion, and cleans up.
 
 ### Changed
+- **The catalogue is read by level**, by section and by site (`force.mjs list`), and a brief that names a thing ("a cutaway", "in four glazes") gets the part made for it. The benchmark has 53 cases.
+- **`kit.mjs add` brings what a part stands on**: the shared stage and grounds, and a licence where one is owed. Asked for a section, it says what a section is for.
+- **`force.mjs check` reads four pages at a time** (`--at-once`): 76 pages in one minute instead of two.
+- **The reading of clipped letters** no longer counts a heading that a held scene has not brought in yet, nor text inside a closed `<details>`.
 - **A build has sixteen stages.** The layout comes after the sketch and before the score, and the gate asks for it (`layout`) and for the reading of the built page (`sections`). A plan made by an earlier version has neither and is not asked. Each builder's hand-off says how its section stands.
 - **F.O.R.C.E. serves one section.** A brief that names a section wants that section and not the rest of the site, and stands on a layout made for it where the kit has one. `force.mjs check` renders the sections and compares each with what the grammar says of it.
 - `assets/page-plan.md` keeps the conventions and the media plan. The section ledger that was filled in by hand is gone: the tool has it.
-- The retrieval benchmark has 39 cases. `view-travel` was added to what is acceptable for the shop; the seven new cases were written with the rule they guard.
+- The retrieval benchmark grew to 39 cases. `view-travel` was added to what is acceptable for the shop; the seven new cases were written with the rule they guard.
 - **The anti-clone check knows the sections.** One pasted into a page is named by its source, also without its attribute.
 
 ### Fixed
+- `force.mjs check` could read a page before the first picture of its surface, and gave two answers for one page in a cold browser. It waits for the canvas now.
+- `plate-register` kept the photograph transparent for as long as its plates played, and on a machine with half-second frames they played for most of a minute. The scene has a limit in real time now.
+- The checks for hidden content look again for three seconds before they call a picture hidden: a busy machine plays an entrance late.
 - "A pricing section for a scheduling tool" was read as a whole site. A section that is named is one part of a page.
 - "Opening hours" was read as a wish for an opening screen.
 

@@ -9,11 +9,9 @@ metadata:
 
 # Form & Force
 
-A method for deciding what a page should be, building it properly, and judging what was built.
-
 ## Taste first
 
-Taste decides what to leave out, where to spend, and whether this round is better than the last. It is a filter against one idea, not a style, and none of it rests on your own eye:
+Taste decides what to leave out, where to spend, and whether this round is better than the last. None of it rests on your own eye:
 
 1. **Write it down before you draw.** `.ff/taste.json`: the one idea, three things this site always does and three it never does, where it spends and where it stays plain, the sector's cliché and the one after it, a voice, and a ledger with one job and one leading thing for each section. A brief that a rival could sign is refused, and no sketch comes before it holds.
 2. **Restraint is the default.** One signature, earned by a fact. When in doubt, take something out.
@@ -51,7 +49,7 @@ It prints the first stage that is not done: what it decides, what to read, run a
 
 - **Derive, never decorate.** Every decision cites a fact about the subject.
 - **The register sets the ambition.** Quiet, Composed, Expressive or Radical, from the brief. Timid and overwrought both fail.
-- **Decide by looking,** before reading the rationale. Measurements are evidence, never verdicts.
+- **Decide by looking,** before reading the rationale.
 - **Truth and the floor are not traded.** No invented clients, people, quotes, numbers or history; samples say so. Accessibility, reduced motion, performance and security are gates.
 - **Respect the project.** Inspect first, keep working architecture and uncommitted work, use the lowest tool that carries the idea.
 - **Claim only what ran.** A check that did not run is reported as not run; a reference not read was not used.
@@ -98,7 +96,7 @@ For L and XL, [references/concept.md](references/concept.md) is the core. The ki
 5. **The proposal**: your reading of the brief, then type, palette, motion and imagery for each idea in `.ff/proposal.json`.
 6. **The taste brief** of the first-ranked idea, in `.ff/taste.json`. `start.mjs check-proposal` says what to answer again, or writes the plan and three empty sketches.
 7. **The words** ([references/writing.md](references/writing.md)): `copy.mjs init`, `.ff/copy.json`, `copy.mjs check`. What this is in one plain sentence, the one action, and for each section what is seen, a heading that makes its point, and its facts. A figure or claim without a source is refused.
-8. **Draw each sketch from nothing**, with those words: the opening, the signature moment, the start of the journey, real size. `force.mjs packet --frame <X> --stage sketch` says what to learn from three references, without their files. View `board.jpg` and choose by looking.
+8. **Draw each sketch from nothing**, with those words: the opening, the signature moment, the start of the journey, real size. `force.mjs packet --frame <X> --stage sketch` says what to learn from three references, without their files; `compose.mjs openings "<the idea>" --has <what there is to show>` gives three ways to open and when each is true. View `board.jpg` and choose by looking.
    ```bash
    sketch_board.mjs .ff/sketches/frame-*.html
    start.mjs choose <X> --css <styles folder>/ff-tokens.css
@@ -114,7 +112,7 @@ For L and XL, [references/concept.md](references/concept.md) is the core. The ki
 
 For M, answer the dealt lenses as devices (*fact, therefore a rule you could see in a screenshot*), see three ways the content can stand (`compose.mjs offer "<what it holds>"`), and run `direction_check.mjs` ([references/direction.md](references/direction.md) §5–7).
 
-A direction the user supplied is one of the three. A brand's own marks, colours and typefaces are binding.
+A design that arrives as a picture is measured, then built: [references/project-modes.md](references/project-modes.md) §18. A direction the user supplied is one of the three. A brand's own marks, colours and typefaces are binding.
 
 ## 4. Derive the language
 
@@ -122,24 +120,26 @@ The chosen frame is the source of truth. Import its tokens; use `var(--ff-…)` 
 
 | Deciding | Read |
 |---|---|
-| The grid, the flatplan, the narrow screen | [references/composition.md](references/composition.md) |
-| The voice, the type system | [references/typography.md](references/typography.md) |
-| Colour strategy, material and light, the media plan | [references/colour-and-imagery.md](references/colour-and-imagery.md) |
-| Finding and making imagery, licences, credits | [references/imagery-sourcing.md](references/imagery-sourcing.md) |
-| A drawing, canvas, shader or 3D scene | [references/creative-coding.md](references/creative-coding.md) |
-| What moves, the character, choreography, scroll | [references/motion-direction.md](references/motion-direction.md) |
-| The kit parts, GSAP and Lenis architecture | [references/kit.md](references/kit.md) |
-| The journey, state inventories | [references/experience-flow.md](references/experience-flow.md) |
-| Tokens in three tiers, component contracts | [references/component-architecture.md](references/component-architecture.md), [assets/component-spec.md](assets/component-spec.md) |
+| The grid, the flatplan, the narrow screen | [composition](references/composition.md) |
+| The voice, the type system | [typography](references/typography.md) |
+| Colour strategy, material and light, the media plan | [colour-and-imagery](references/colour-and-imagery.md) |
+| Finding and making imagery, licences, credits | [imagery-sourcing](references/imagery-sourcing.md) |
+| A drawing, canvas, shader or 3D scene | [creative-coding](references/creative-coding.md) |
+| What moves, the character, choreography, scroll | [motion-direction](references/motion-direction.md) |
+| The kit parts, GSAP and Lenis architecture | [kit](references/kit.md) |
+| The journey, state inventories | [experience-flow](references/experience-flow.md) |
+| Tokens in three tiers, component contracts | [component-architecture](references/component-architecture.md), [assets/component-spec.md](assets/component-spec.md) |
 
 Cast and time any sequence of two or more movers in [assets/motion-score.md](assets/motion-score.md) before coding it. L and XL: [references/craft-curriculum.md](references/craft-curriculum.md), and the media in [assets/page-plan.md](assets/page-plan.md).
 
 ## 5. Build
 
-- **Imagery first**, as the frame's plan says. Look at every contact sheet. Credits stay visible; generated and acquired images are never presented as the owner's work.
+- **Imagery first**, as the frame's plan says. Look at every contact sheet. Credits stay; no acquired image is presented as the owner's work.
   ```bash
   assets.mjs search "<what is in the picture, 2-4 words>"   # then: assets.mjs get <ids> --to <image folder>
   assets.mjs art --surface contour --count 4 --to <image folder>
+  assets.mjs icons get clock map-pin --to <folder>          # one family
+  draw.mjs object|mark|place …                             # a thing at true size, a mark, real streets
   ```
 - **What is seen close up is scanned, photographed or modelled**: `assets.mjs material search "<what it is made of>"`.
 - **Builders** get their folder of `.ff/handoff/` and nothing else. `assemble.mjs build` joins their acts. Then **one hand** finishes: `compose.mjs read <url>`, `seams.mjs <url>`, one finish, one motion, one type, something taken out, `seams.mjs finish`.
@@ -148,7 +148,7 @@ Cast and time any sequence of two or more movers in [assets/motion-score.md](ass
 - Mark each section with its row of the ledger (`data-act="J1"`) and each beat with its name (`data-beat`).
 - The project's stack and conventions. Real routes, every state: loading, empty, error, success, disabled, long text. Native elements first; ARIA only where they cannot do the job.
 - Compose the narrow screen again; never shrink the wide one. Hover is never the only way.
-- Components: the interaction foundation, then this project's visual layer ([references/component-craft.md](references/component-craft.md); [references/component-atlas.md](references/component-atlas.md) by heading).
+- Components: the interaction foundation, then this project's visual layer ([component-craft](references/component-craft.md); [component-atlas](references/component-atlas.md) by heading).
 
 ## 6. Clear the floor
 
@@ -164,7 +164,7 @@ taste.mjs measure               # fix each trigger, or answer it with a fact
 copy.mjs page
 ```
 
-Look at `first.jpg`, `flatplan.jpg` and `sheet.jpg` after every audit. Hard gates: [references/floor.md](references/floor.md); more: [references/accessibility.md](references/accessibility.md), [references/responsive-engineering.md](references/responsive-engineering.md), [references/performance-engineering.md](references/performance-engineering.md) and [references/security-and-integrity.md](references/security-and-integrity.md). Also by hand: keyboard, 200% zoom, reduced motion, touch.
+Look at `first.jpg`, `flatplan.jpg` and `sheet.jpg` after every audit. Hard gates: [floor](references/floor.md); more: [accessibility](references/accessibility.md), [responsive-engineering](references/responsive-engineering.md), [performance-engineering](references/performance-engineering.md) and [security-and-integrity](references/security-and-integrity.md). Also by hand: keyboard, 200% zoom, reduced motion, touch.
 
 ## 7. Sit the jury
 
@@ -183,11 +183,11 @@ Look at `first.jpg`, `flatplan.jpg` and `sheet.jpg` after every audit. Hard gate
 gate.mjs    # PASS, or what is open and the command for each
 ```
 
-The Stop hook runs the same gate. If the user accepts the work as it is: `gate.mjs --done "<their words>"`. Report with [assets/report-template.md](assets/report-template.md): what changed, commands with their actual results, verdicts, assumptions, what was not verified.
+The Stop hook runs the same gate. If the user accepts the work as it is: `gate.mjs --done "<their words>"`. Report with [assets/report-template.md](assets/report-template.md): commands with their actual results, and what was not verified.
 
 ## With other design skills
 
-When the user names another one, follow theirs. Otherwise this skill leads and no second one is loaded for the same page. Never say another skill's tool ran unless it did.
+When the user names another one, follow theirs. Otherwise this skill leads and no second one is loaded for the same page.
 
 ## Load only what the task needs
 
@@ -202,7 +202,7 @@ Run them, unread. Each has `--help`.
 | `scripts/start.mjs "<brief>"\|check-proposal\|choose\|show` | Opens a job, checks it, writes the plan |
 | `scripts/next.mjs [--all]` | The one next step |
 | `scripts/copy.mjs init\|check\|page\|show` | The words, and the page against them |
-| `scripts/compose.mjs init\|draw\|check\|read <url>\|offer` | How each section stands, planned and as built |
+| `scripts/compose.mjs openings\|init\|draw\|check\|read <url>\|offer` | How the page opens and each section stands, planned and as built |
 | `scripts/concept_check.mjs [--stage …]\|moves\|critic-brief` | Seeds, treatments, marks |
 | `scripts/taste.mjs init\|check\|moves\|measure\|show` | The taste brief, and what is measured of taste |
 | `scripts/review.mjs predict\|open\|close\|restore\|pick` | Rounds judged blind; blind choices |
@@ -219,9 +219,10 @@ Run them, unread. Each has `--help`.
 | `scripts/sketch_board.mjs <frames…>` | Sketches side by side |
 | `scripts/motion_tokens.mjs --action …` | Timings from a motion character |
 | `scripts/kit.mjs list\|show\|add\|check` | The kit: markup, install, rendered check |
-| `scripts/force.mjs packet --stage …\|query\|show\|feedback` | F.O.R.C.E.: references to study, by stage ([references/kit.md](references/kit.md) §9) |
-| `scripts/assets.mjs search\|get\|material\|art` | Licensed photographs, CC0 surfaces and models, stills |
-| `scripts/browser.mjs doctor\|setup` | Finds or installs Playwright and a browser |
+| `scripts/force.mjs packet --stage …\|query\|show\|feedback` | F.O.R.C.E.: references to study, by stage (kit.md §9) |
+| `scripts/assets.mjs search\|get\|material\|icons\|art` | Licensed photographs, CC0 surfaces and models, icons, stills |
+| `scripts/draw.mjs object\|mark\|place` | Things at true size, a mark as a ground, real streets |
+| `scripts/browser.mjs doctor\|setup` | Finds or installs a browser |
 | `scripts/audit_page.mjs <url…>` | Rendered audit |
 | `scripts/uniqueness.mjs <report.json>` | The page against stock pages, the kit and earlier projects |
 | `scripts/layout_signature.mjs <page.html>` | The clone check from the source |
