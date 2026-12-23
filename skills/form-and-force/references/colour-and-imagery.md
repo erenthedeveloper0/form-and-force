@@ -156,9 +156,13 @@ Treat at build time when possible. Live filters on large images cost paint on ev
 ## 9. Icons and small graphics
 
 - Use an icon where it speeds recognition: navigation, actions, status. A feature list does not need an icon per item.
-- One set, one stroke weight, one grid, matched to the type's weight and corner character. Inline SVG with `currentColor`.
+- One set, one stroke weight, one grid, matched to the type's weight and corner character: 1.25 beside light text, 2 beside semibold. `node assets.mjs icons search "opening hours"`, then `icons get clock map-pin --to <folder> --stroke 1.5` writes one file of symbols from Lucide, Tabler or Phosphor, in the colour of the text, with the licence beside it. It refuses a second family or a second weight in one folder.
+- A brand's mark (`--set marks`) says that the product works with that company. It never says that they are a client, and it keeps its owner's rules.
 - Decorative icons take `aria-hidden="true"`. Icon-only buttons need an accessible name.
 - If the subject has its own marks (symbols from its trade, its notation, its instruments), those are better than any generic set. Draw them.
+- **A thing sold or made by its size** is drawn at that size: `node draw.mjs object table --size 220x95x73 --to <file.svg>` draws boxes, tables, shelves, chairs, rooms, houses, bottles, jars and cans from their real measures and writes the measures on them. All drawings of a page share one light and three weights of line: outline, part, hatching.
+- **The client's own mark** is a better ground than any texture: `node draw.mjs mark field|mirror|cut --path "<their path>"`, or `--initials`, repeats it, mirrors it so that its strokes meet, or shows it once so large that the frame cuts it.
+- **A client without a mark** needs a word set well before a symbol: the name in the page's own display face, one letter cut, joined or moved for a reason that is a fact. Where a symbol is wanted, take what the thing does (joins, turns, holds, pours) and the first letter, no more than two ideas; test it at 16 px, in one colour, and beside three rivals' marks. Say in the report that it is a proposal: a mark is the owner's decision.
 
 ## 10. Delivery
 

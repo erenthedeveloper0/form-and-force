@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: the-sentence-is-the-control</title>
+<!-- F.O.R.C.E. section "the-sentence-is-the-control". One sentence at display size holds the values that matter; each can be changed where it stands, and the drawing beside it answers at once. Mounts live-sentence. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..700&amp;family=Funnel+Sans:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #e9f0e1; --ff-surface: #d3dfc6; --ff-ink: #17240f; --ff-muted: #51624a; --ff-line: #9bae8c; --ff-accent: #e4572e; --ff-accent-text: #b5380f; --ff-on-accent: #fff; --font-display: 'Funnel Display', system-ui, sans-serif; --font-text: 'Funnel Sans', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="the-sentence-is-the-control"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    min-height: 100svh; padding: 8vh var(--gut) var(--gut); display: grid; grid-template-rows: 1fr auto; row-gap: 5vh;
+    & .sc-say { margin: 0; max-width: 19ch; font: 400 clamp(36px, 7vw, 140px)/1.06 var(--font-display); letter-spacing: -0.04em; } & .sc-say output { font-weight: 600; }
+    & .sc-foot { display: grid; grid-template-columns: 1fr auto; gap: 24px var(--gut); align-items: end; } & .sc-foot p { margin: 0; max-width: 46ch; font: 400 17px/1.5 var(--font-text); color: var(--ff-muted); }
+    /* the hedge is drawn from the same numbers: --v-m metres long, --v-h centimetres high, one stem for each plant; a person of 170 cm for scale */
+    & .sc-draw { --u: min(calc((100vw - 2 * var(--gut)) / 31), 46px); position: relative; grid-column: 1 / -1; display: flex; align-items: end; gap: calc(var(--u) * 0.7); height: calc(var(--u) * 2.6); border-bottom: 2px solid var(--ff-ink); } & .sc-draw svg { flex: none; height: calc(var(--u) * 1.7); width: auto; } & .sc-hedge { flex: none; width: calc(var(--v-m, 12) * var(--u)); max-width: calc(100% - var(--u) * 1.8); height: calc(var(--v-h, 180) / 100 * var(--u)); transition: width var(--dur-move, 450ms) var(--ease-move, ease), height var(--dur-move, 450ms) var(--ease-move, ease);
+      background: radial-gradient(ellipse 60% 70% at 50% 46%, var(--leaf, #3f6b2a) 62%, transparent 66%) 0 100% / calc(var(--u) / 2.5) 100%, linear-gradient(#5b4327, #5b4327) calc(var(--u) / 5 - 1px) 100% / calc(var(--u) / 2.5) 30%; background-repeat: repeat-x; } &[data-v-kind="26"] .sc-hedge, & [data-v-kind="26"] .sc-hedge { --leaf: #7d8f2f; } & [data-v-kind="34"] .sc-hedge { --leaf: #1f4a35; }
+    @media (max-width: 760px) { & .sc-say { font-size: 40px; } & .sc-foot { grid-template-columns: 1fr; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="the-sentence-is-the-control" aria-labelledby="sc-h">
+  <h2 id="sc-h" class="ff-said">What a hedge costs</h2>
+  <div data-ff="live-sentence" data-ff-opts='{"sum":[[180],[2.5,"m","kind"],[0.11,"m","h"]],"round":5,"format":{"style":"currency","currency":"EUR","maximumFractionDigits":0}}' style="display:contents">
+    <p class="sc-say">I want <input type="number" name="m" value="12" min="2" max="28" aria-label="Metres"> metres of <select name="kind" aria-label="Plant"><option value="18">hornbeam</option><option value="26">beech</option><option value="34">yew</option></select>, as high as <select name="h" aria-label="Height"><option value="80">my hip</option><option value="120">my chest</option><option value="180" selected>my hat</option><option value="230">my brother</option></select>. That is <output data-ff-sum aria-live="polite">€960</output>.</p>
+    <div class="sc-foot"><p>Planted, watered in and staked, with 2.5 plants to the metre. What does not come up in the first spring is replaced, and we do not discuss whose fault it was.</p>
+      <div class="sc-draw" aria-hidden="true"><svg viewBox="0 0 34 100"><path fill="#17240f" d="M9 9c0-5 3-9 8-9s8 4 8 9h3v2H6V9zM10 12h14c0 6-3 10-7 10s-7-4-7-10zM7 25c3-2 17-2 20 0 3 3 4 18 3 32h-4l-1-20v63h-6l-2-40-2 40H9V37L8 57H4C3 43 4 28 7 25z"/></svg><div class="sc-hedge"></div></div></div>
+  </div>
+</section>
+</main>
+<p class="ff-credit">A sample nursery; the prices are invented, the sum is really worked out.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

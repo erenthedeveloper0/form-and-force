@@ -42,7 +42,7 @@ import { makeSheet } from './contact_sheet.mjs';
 import { LAYOUT_FACTS, rasterOf } from './layout_signature.mjs';
 import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
 import { TASTE_FACTS } from './taste_facts.mjs';
-import { CLIPPED_TEXT, IMAGE_FACTS, PICTURES_AND_WEIGHT, holdAt, revealPass, revealVocabulary, waitStill } from './page_probes.mjs';
+import { CLIPPED_TEXT, IMAGE_FACTS, PACE, PICTURES_AND_WEIGHT, holdAt, revealPass, revealVocabulary, waitStill } from './page_probes.mjs';
 import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
 import { NORMAL, limitsFor } from './limits.mjs';
@@ -597,6 +597,7 @@ async function auditReveals(browser, url, vp) {
     await page.waitForFunction(() => !document.documentElement.classList.contains('ff-js') || document.documentElement.classList.contains('ff-ready'), null, { timeout: 8000 }).catch(() => {});
     await page.mouse.move(vp.width / 2, vp.height / 2).catch(() => {});
     res = await revealVocabulary(page, vp.height);
+    if (res && !res.error) res.pace = await page.evaluate(PACE).catch(() => null);
   } catch (e) {
     res = { error: String(e.message || e).split('\n')[0] };
   }
@@ -699,6 +700,8 @@ function summarize(r) {
     flag(v.weight?.oversizedCount, `images much larger than they are shown: ${v.weight?.oversizedCount} e.g. ${(v.weight?.oversized || []).slice(0, 2).join('; ')}`);
     flag(v.weight?.kb.image > BUDGET.imagesKb / 2 && v.weight?.kb.image <= BUDGET.imagesKb, `images weigh ${v.weight?.kb.image} KB: past half the budget (${BUDGET.imagesKb} KB)`);
     flag(v.perf?.cls > 0.1, `CLS ${v.perf?.cls} > 0.1`);
+    const pace = v.design?.motion?.reveals?.pace; if (pace) L.push(`   scroll: ${pace.frames} frames, ${pace.median} ms each, ${Math.round(pace.late * 100)}% late${pace.worst ? `, most at ${pace.worst.at} (${Math.round(pace.worst.late * 100)}%)` : ''}`);
+    flag(pace && pace.late > 0.08 && pace.worst, `the scroll stumbles at ${pace?.worst?.at} (${Math.round((pace?.worst?.late || 0) * 100)}% of its frames came late, drawn without a graphics card): look at what runs there`);
     flag(v.perf?.lcp?.t > 2500, `LCP ${v.perf?.lcp?.t}ms > 2500ms (lab, unthrottled)`);
   }
   for (const e of r.evidenceErrors || []) L.push(`  ! evidence not composed (${e}). Judge from the screenshots in the output folder and say so.`);

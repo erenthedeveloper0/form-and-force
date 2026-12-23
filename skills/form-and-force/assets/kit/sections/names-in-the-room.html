@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: names-in-the-room</title>
+<!-- F.O.R.C.E. section "names-in-the-room". A crew as four long lines of names with what each looks after; the lines slide against each other as the page passes, like people in a narrow kitchen. No script.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/sections/sec-team-line-with-drifting-name-tags.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: names at display size that leave both edges, driven by a CSS view timeline instead of a script, wrapped lines on a phone, written for our tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..700&amp;family=Albert+Sans:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #f7c9b6; --ff-surface: #f1b39b; --ff-ink: #3b0f1c; --ff-muted: #7a3a45; --ff-line: #d39184; --ff-accent: #3b0f1c; --ff-accent-text: #8a1030; --ff-on-accent: #fff; --font-display: 'Unbounded', system-ui, sans-serif; --font-text: 'Albert Sans', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="names-in-the-room"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    padding: 10vh 0 11vh; overflow: clip; view-timeline: --nr block; & h2 { margin: 0 var(--gut) 6vh; font: 400 20px/1.4 var(--font-text); max-width: 34ch; } & ul { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; gap: clamp(22px, 3.2vw, 58px); } & li { display: grid; padding-bottom: clamp(14px, 2.4vh, 26px); } & b { font: 500 clamp(40px, 6.7vw, 132px)/1 var(--font-display); letter-spacing: -0.07em; } & li span { font: 400 17px/1.3 var(--font-text); color: var(--ff-muted); padding-left: 0.3em; }
+    & ul { transform: translateX(var(--a)); --a: -3vw; --b: -26vw; } & ul:nth-of-type(even) { --a: -38vw; --b: -14vw; } & ul:nth-of-type(3) { --a: 4vw; --b: -20vw; }
+    @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { & ul { animation: nr-pass linear both; animation-timeline: --nr; animation-range: cover; } } }
+    @media (max-width: 760px) { & ul { flex-wrap: wrap; width: auto; margin: 0 var(--gut); gap: 0 18px; transform: none; animation: none !important; } & li { padding-bottom: 14px; } & b { font-size: 31px; } & li span { padding: 0; font-size: 16px; } }
+  }
+  @keyframes nr-pass { from { transform: translateX(var(--a)); } to { transform: translateX(var(--b)); }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="names-in-the-room" aria-labelledby="nr-h">
+  <h2 id="nr-h">Twenty people and one kitchen of nineteen square metres. Whoever is on tonight cooked your dinner.</h2>
+  <ul><li><b>Mette</b><span>stove</span></li><li><b>Jonas</b><span>stove, late</span></li><li><b>Aiko</b><span>everything sweet</span></li><li><b>Samir</b><span>fire</span></li><li><b>Lena</b><span>what is in the glass</span></li></ul>
+  <ul><li><b>Ola</b><span>bread</span></li><li><b>Petra</b><span>fish</span></li><li><b>Tomás</b><span>cold side</span></li><li><b>Ida</b><span>the room</span></li><li><b>Kofi</b><span>the bar</span></li></ul>
+  <ul><li><b>Hanne</b><span>the room</span></li><li><b>Marco</b><span>pasta</span></li><li><b>Siv</b><span>plates</span></li><li><b>Erik</b><span>knives</span></li><li><b>Nora</b><span>the door</span></li></ul>
+  <ul><li><b>Yusuf</b><span>plates</span></li><li><b>Elin</b><span>everything sweet</span></li><li><b>Rune</b><span>the telephone</span></li><li><b>Maja</b><span>the room</span></li><li><b>Kai</b><span>on trial since Tuesday</span></li></ul>
+</section>
+</main>
+<p class="ff-credit">A sample kitchen; the people are invented. Use first names only with everybody’s leave.</p>
+</body>
+</html>

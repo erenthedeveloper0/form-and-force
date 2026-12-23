@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: cut-through-the-wall</title>
+<!-- F.O.R.C.E. section "cut-through-the-wall". The thing cut through and drawn at one scale across the whole page; every layer is as wide as it is thick, and its name starts inside it. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@300..800&amp;family=Chivo+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #eceae4; --ff-surface: #d8d4c9; --ff-ink: #191713; --ff-muted: #57524a; --ff-line: #a8a294; --ff-accent: #191713; --ff-accent-text: #8f3a12; --ff-on-accent: #fff; --font-display: 'Chivo', system-ui, sans-serif; --font-text: 'Chivo', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="cut-through-the-wall"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    position: relative; padding: 0; & .cw-top { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding: 8vh var(--gut) 5vh; } & h2 { margin: 0; font: 700 clamp(36px, 5.6vw, 110px)/0.94 var(--font-display); letter-spacing: -0.045em; max-width: 14ch; } & .cw-top p { margin: 0; font: 400 17px/1.45 var(--font-text); max-width: 30ch; }
+    & .cw-cut { position: relative; height: 62vh; min-height: 460px; } & svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    /* the names go down the cut in the order a hand would meet them; each starts at its own layer */
+    & ol { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; } & li { position: absolute; left: calc(var(--x) * 1%); top: calc(6% + var(--i) * 14.5%); display: flex; align-items: baseline; gap: 10px; padding: 7px 14px 8px 12px; background: var(--ff-ground); border-left: 3px solid var(--ff-ink); font: 400 18px/1.2 var(--font-text); white-space: nowrap; } & li b { font: 700 28px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; } & li:nth-last-child(-n + 1) { left: auto; right: 0; border-left: 0; border-right: 3px solid var(--ff-ink); }
+    & .cw-side { display: flex; justify-content: space-between; margin: 0; padding: 12px var(--gut) var(--gut); font: 500 17px/1.3 var(--font-text); }
+    @media (max-width: 760px) { & .cw-top { grid-template-columns: 1fr; } & li { font-size: 16px; } & li:nth-child(n + 4) { left: auto; right: calc((100 - var(--x) - var(--w)) * 1%); border-left: 0; border-right: 3px solid var(--ff-ink); } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="cut-through-the-wall" aria-labelledby="cw-h">
+  <div class="cw-top"><h2 id="cw-h">43.7 centimetres between you and November</h2><p>The wall of the house in Rørvig, cut through and drawn to its own measure. The numbers are millimetres.</p></div>
+  <div class="cw-cut"><svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><defs>
+    <pattern id="cu-boards" width="60" height="150" patternUnits="userSpaceOnUse"><path fill="#b5713a" d="M0 0h60v150H0z"/><path stroke="#6e3e1b" stroke-width="5" d="M0 0h60"/><path stroke="#94582a" stroke-width="2" d="M14 0v150M31 0v150M46 0v150"/></pattern>
+    <pattern id="cu-air" width="40" height="40" patternUnits="userSpaceOnUse"><path fill="#eceae4" d="M0 0h40v40H0z"/></pattern>
+    <pattern id="cu-fibre" width="26" height="26" patternUnits="userSpaceOnUse"><path fill="#9b8461" d="M0 0h26v26H0z"/><path stroke="#75603f" stroke-width="1.6" d="M2 6l9 3M14 3l8 5M4 16l10-2M16 20l8-4M3 24l7-2"/></pattern>
+    <pattern id="cu-hemp" width="90" height="70" patternUnits="userSpaceOnUse"><path fill="#d6c48d" d="M0 0h90v70H0z"/><path fill="none" stroke="#a8935a" stroke-width="2.4" d="M0 18c14-16 30-16 44 0s32 16 46 0M0 42c14-16 30-16 44 0s32 16 46 0M0 66c14-16 30-16 44 0s32 16 46 0"/></pattern>
+    <pattern id="cu-clt" width="400" height="180" patternUnits="userSpaceOnUse"><path fill="#e6c999" d="M0 0h400v180H0z"/><path stroke="#c79e62" stroke-width="3" d="M0 30h400M0 60h400M0 120h400M0 150h400"/><path stroke="#8a6330" stroke-width="4" d="M0 0h400M0 90h400"/></pattern>
+    <pattern id="cu-clay" width="34" height="34" patternUnits="userSpaceOnUse"><path fill="#a5553a" d="M0 0h34v34H0z"/><path fill="#c67a5a" d="M5 7h3v3H5zM20 4h2v2h-2zM13 19h3v2h-3zM27 25h2v3h-2zM6 28h2v2H6z"/></pattern></defs><rect x="0.0" y="0" width="98.9" height="900" fill="url(#cu-boards)"/><rect x="98.9" y="0" width="139.1" height="900" fill="url(#cu-air)"/><rect x="238.0" y="0" width="219.7" height="900" fill="url(#cu-fibre)"/><rect x="457.7" y="0" width="732.3" height="900" fill="url(#cu-hemp)"/><rect x="1189.9" y="0" width="329.5" height="900" fill="url(#cu-clt)"/><rect x="1519.5" y="0" width="80.5" height="900" fill="url(#cu-clay)"/></svg>
+  <ol aria-label="The layers from outside to inside, in millimetres"><li style="--x:0.00;--w:6.18;--i:0"><b>27</b><span>Larch boards, sawn</span></li><li style="--x:6.18;--w:8.70;--i:1"><b>38</b><span>Air, so that it dries</span></li><li style="--x:14.87;--w:13.73;--i:2"><b>60</b><span>Wood fibre board</span></li><li style="--x:28.60;--w:45.77;--i:3"><b>200</b><span>Hemp between the studs</span></li><li style="--x:74.37;--w:20.59;--i:4"><b>90</b><span>Spruce, laid crosswise</span></li><li style="--x:94.97;--w:5.03;--i:5"><b>22</b><span>Clay, by hand</span></li></ol></div>
+  <p class="cw-side"><span>Rain, from the west</span><span>You, with a cup</span></p>
+</section>
+</main>
+<p class="ff-credit">A sample wall. The thicknesses are invented and the drawing is made from them.</p>
+</body>
+</html>

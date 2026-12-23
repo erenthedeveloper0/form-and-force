@@ -444,7 +444,7 @@ export const TEXT_COLLISIONS = () => {
         clip = { l: Math.max(clip.l, q.left), t: Math.max(clip.t, q.top), r: Math.min(clip.r, q.right), b: Math.min(clip.b, q.bottom) };
       }
     }
-    if (!visible) continue;
+    if (!visible || (el.checkVisibility && !el.checkVisibility())) continue;
     const own = cs(el); if (own.overflowX !== 'visible' || own.overflowY !== 'visible') { const q = el.getBoundingClientRect(); clip = { l: Math.max(clip.l, q.left), t: Math.max(clip.t, q.top), r: Math.min(clip.r, q.right), b: Math.min(clip.b, q.bottom) }; }
     const range = document.createRange(); range.selectNodeContents(node);
     for (const q of range.getClientRects()) {
@@ -487,6 +487,7 @@ export const TEXT_OVER_PICTURE = () => {
   while ((node = walker.nextNode()) && out.length < 60) {
     const text = node.textContent.replace(/\s+/g, ' ').trim(), el = node.parentElement;
     if (text.length < 2 || !el || el.closest('svg,script,style,noscript,template,select,option,[aria-hidden="true"]')) continue;
+    if (el.checkVisibility && !el.checkVisibility()) continue;      // a closed <details> keeps its boxes and shows nothing
     const cuts = []; for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const c = left(e); if (c && c.every(Number.isFinite)) cuts.push(c); }
     let ok = true; for (let e = el; e && e.nodeType === 1 && ok; e = e.parentElement) { const c = getComputedStyle(e); if (c.visibility === 'hidden' || c.display === 'none' || Number(c.opacity) < 0.85 || c.mixBlendMode !== 'normal' || /text/.test(c.webkitBackgroundClip || '')) ok = false; }
     if (!ok) continue;

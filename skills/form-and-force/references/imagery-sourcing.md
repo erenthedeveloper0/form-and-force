@@ -8,7 +8,7 @@ Most generated pages have no pictures, and it is rarely a decision: the agent ha
 3. Licences that may be used
 4. Choosing by looking
 5. Preparing images for the page
-6. Generated stills
+6. Generated stills, drawings and maps
 7. What never to use
 8. Credits in the page
 
@@ -48,7 +48,7 @@ node assets.mjs get wc-154912 ov-eb5fa152 --to public/images
 
 `get` downloads each chosen image, writes webp files at 800 and 1600 px wide (never upscaled; a smaller original stays its own size) when a browser is available, and records `credits.json` beside them. Then, in the page: `srcset` with the written widths and a `sizes` that matches the layout; `width` and `height` attributes so nothing shifts; `loading="lazy"` below the first screen, and `fetchpriority="high"` without lazy on the one image that is the largest paint; `object-fit: cover` with a deliberate `object-position`. Tone images into the palette with CSS (a duotone via `mix-blend-mode` or a filter) only when the frame asks for it, and only under BY-SA's share-alike terms where they apply.
 
-## 6. Generated stills
+## 6. Generated stills, drawings and maps
 
 ```bash
 node assets.mjs art --surface contour --count 4 --to public/images          # reads .ff/tokens.css for colours
@@ -56,6 +56,14 @@ node assets.mjs art --surface noise-field --colours "#101418,#e0a100,#eae6dc,#26
 ```
 
 `art` renders kit surfaces (contour lines, a noise field, a dither) in the page's own palette as still images: covers for sample projects, posters for a WebGL surface, a ground for a sample case study. They are honest because they claim nothing: label each use as a sample ("Sample project · generated image"), and the report lists them for replacement. They are never captioned as photographs or as anyone's work.
+
+**Where it is** is drawn from the map, not from a grey embed and not from imagination:
+
+```bash
+node draw.mjs place --at 45.4341,12.3388 --across 900 --marks "45.4341,12.3388=The shop" --route "45.4371,12.3352; 45.4341,12.3388" --to public/images/map.svg
+```
+
+The streets, water, parks and houses come from OpenStreetMap in the page's own colours. Only the point is sent. The credit is part of the drawing and stays readable; the name of the place, the address and a link to directions stand beside it as text, because nobody can walk with a picture. Open sea is not filled. Things with a size and the client's own mark: colour-and-imagery.md §9.
 
 ## 7. What never to use
 

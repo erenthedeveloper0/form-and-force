@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: larger-than-the-page</title>
+<!-- F.O.R.C.E. section "larger-than-the-page". The thing is larger than the frame and cut on two sides, so that its surface is what is seen; a few words sit in the room it leaves. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Figtree:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #12100e; --ff-surface: #25201b; --ff-ink: #efe6d6; --ff-muted: #a99c88; --ff-line: #4b4136; --ff-accent: #d9a441; --ff-accent-text: #d9a441; --ff-on-accent: #12100e; --font-display: 'Marcellus', Georgia, serif; --font-text: 'Figtree', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="larger-than-the-page"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    position: relative; height: 100svh; min-height: 600px; overflow: clip; background: var(--ff-ground); color: var(--ff-ink);
+    & svg { position: absolute; right: -14%; top: -26%; height: 190%; width: auto; } & .lp-say { position: absolute; left: var(--gut); top: var(--gut); max-width: 25ch; } & h2 { margin: 0; font: 400 clamp(20px, 1.6vw, 28px)/1.3 var(--font-display); } & p { margin: 10px 0 0; font: 400 17px/1.5 var(--font-text); color: var(--ff-muted); } & a { display: inline-block; padding: 12px 0; color: var(--ff-accent-text); font: 500 17px/1.3 var(--font-text); text-underline-offset: 5px; }
+    @media (max-width: 760px) { & svg { height: 128%; right: -92%; top: 16%; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="larger-than-the-page" aria-labelledby="lp-h">
+  <svg viewBox="0 0 1000 1200" role="img" aria-label="The flank of a bronze bell, close (drawing)"><defs>
+    <linearGradient id="lp-b" x1="0" x2="1"><stop offset="0" stop-color="#1c1208"/><stop offset=".1" stop-color="#6b4517"/><stop offset=".2" stop-color="#e7bd68"/><stop offset=".25" stop-color="#fbe9b4"/><stop offset=".33" stop-color="#c08a35"/><stop offset=".55" stop-color="#6d4718"/><stop offset=".8" stop-color="#2d1c0b"/><stop offset="1" stop-color="#0f0904"/></linearGradient>
+    <linearGradient id="lp-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+    <filter id="lp-n" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".012 .3" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .9 0 0 0 -.36"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <path id="lp-shape" d="M330 60C350 20 650 20 670 60c44 90 40 330 74 560 26 176 92 300 170 402 24 32 8 62-34 70-240 44-520 44-760 0-42-8-58-38-34-70 78-102 144-226 170-402 34-230 30-470 74-560z"/><path id="lp-a" d="M247 640c170 34 336 34 506 0"/><path id="lp-c" d="M292 330c140 24 276 24 416 0"/></defs>
+    <use href="#lp-shape" fill="url(#lp-b)"/><use href="#lp-shape" fill="#000" filter="url(#lp-n)" opacity=".5"/>
+    <g fill="none" stroke="#2a1a08" stroke-width="7"><path d="M302 250c132 22 264 22 396 0M297 278c134 22 272 22 406 0M250 590c168 34 332 34 500 0M238 690c176 36 348 36 524 0M118 990c250 50 514 50 764 0M96 1022c266 54 542 54 808 0"/></g><g fill="none" stroke="#ffe7ab" stroke-opacity=".5" stroke-width="2.5"><path d="M302 256c132 22 264 22 396 0M250 596c168 34 332 34 500 0M238 696c176 36 348 36 524 0M118 997c250 50 514 50 764 0"/></g>
+    <g font-family="Marcellus, Georgia, serif" font-size="47" fill="#20130a" letter-spacing="3"><text><textPath href="#lp-a" startOffset="2%">I CALL THE LIVING · CAST IN THIS FIELD</textPath></text><text font-size="34"><textPath href="#lp-c" startOffset="16%">ANNO · MMXXV</textPath></text></g>
+    <use href="#lp-shape" fill="url(#lp-s)"/></svg>
+  <div class="lp-say"><h2 id="lp-h">You can put your whole arm round it, and it will still not be quiet for a minute</h2><p>Bronze, 1,140 kilos, the note is F.</p><a href="#hear">Hear it</a></div>
+</section>
+</main>
+<p class="ff-credit">A sample bell, drawn. With a photograph: the largest file you have, cropped until the edge of the thing leaves the screen twice.</p>
+</body>
+</html>

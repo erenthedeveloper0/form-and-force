@@ -50,6 +50,9 @@ class Temp(unittest.TestCase):
 # ---------------------------------------------------------------- activation
 
 ACTIVATES = [
+    ("A pricing section for a scheduling tool", "section", "M"),
+    ("Contact section for a blacksmith with opening hours", "section", "M"),
+    ("Design a case study section for an architecture studio", "section", "M"),
     ("Make me a portfolio website.", "site", "L"),
     ("Make me a portfolio site", "site", "L"),
     ("build a website for my bakery", "site", "L"),
@@ -115,6 +118,9 @@ STAYS_SILENT = [
     "A website is a collection of pages",
     "Add a loading spinner to the submit button",
     "Improve the developer experience of our CLI",
+    "An about section for the README",
+    "Write a features section of the documentation",
+    "The specs section of the config parser throws",
     "Create an interactive prompt for the setup script",
 ]
 
@@ -221,7 +227,7 @@ class Kit(Temp):
         self.assertEqual(len(ids), len(set(ids)))
         surfaces = {p["id"] for p in parts if p["kind"] == "surface"}
         loader = (KIT / "ff-kit.js").read_text(encoding="utf-8")
-        routed = set(re.search(r"const SURFACES = new Set\(\[([^\]]+)\]\)", loader).group(1).replace("'", "").replace(" ", "").split(","))
+        routed = set(re.findall(r"'([^']+)'", re.search(r"const SURFACES = new Set\(\[([^\]]+)\]\)", loader).group(1)))
         self.assertEqual(routed, surfaces, "ff-kit.js routes surfaces by a list that must match catalog.json")
         for p in parts:
             f = KIT / ("surfaces" if p["kind"] == "surface" else "moments") / f"{p['id']}.js"
@@ -229,6 +235,9 @@ class Kit(Temp):
             src = f.read_text(encoding="utf-8")
             self.assertIn("export const meta", src, p["id"])
             self.assertRegex(src, r"export default (?:async )?function mount", p["id"])
+            for helper, made in (("stage", "hold(el, lib"), ("ground", "return ground(el, o, lib")):      # the shared stage and grounds clean up for the parts on them
+                if f"from './{helper}.js'" in src and made in src:
+                    src = (f.parent / f"{helper}.js").read_text(encoding="utf-8")
             self.assertRegex(src, r"destroy(?:\(\)|\s*:)", f"{p['id']} must return a destroy")
             self.assertLessEqual(set(p["fits"]), set(k["sites"]), p["id"])
             self.assertLessEqual(set(p["registers"]), set(k["registers"]), p["id"])
@@ -237,8 +246,8 @@ class Kit(Temp):
             for field in ("job", "needs", "reduced", "narrow", "markup"):
                 self.assertTrue(p[field].strip(), f"{p['id']}.{field}")
             self.assertIn(f'data-ff="{p["id"]}"', p["markup"], p["id"])
-        galleries = "".join(g.read_text(encoding="utf-8") for g in sorted(KIT.glob("gallery*.html")))
-        self.assertEqual(set(re.findall(r'data-ff="([a-z-]+)"', galleries)), set(ids), "the galleries mount every part, and kit.mjs check runs them")
+        pages = "".join(g.read_text(encoding="utf-8") for g in sorted(KIT.glob("gallery*.html")) + sorted((KIT / "sections").glob("*.html")))
+        self.assertEqual(set(re.findall(r'data-ff="([a-z-]+)"', pages)), set(ids), "a gallery or a section mounts every part, and kit.mjs check runs them")
 
     def test_add_copies_the_parts_and_a_bundle_that_parses(self):
         ids = [e["id"] for e in load(SCRIPTS / "catalog.json")["entries"] if e["kind"] in ("moment", "surface")]

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: house-of-rooms</title>
+<!-- F.O.R.C.E. composition "house-of-rooms" (structure: matrix, index). Work shown as a house cut open: every project is the room it belongs to, as large as the job was, and the light goes on where the hand or the focus is. The attic holds what was never built, the cellar the old work, the front door is the contact. No script. Pairs with page-transition, lightbox. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Karla:wght@400;600&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #1d2745; --ff-surface: #141b33; --ff-ink: #f5ecd8; --ff-muted: #aab3cd; --ff-line: #0c1124; --ff-accent: #ffcf66; --ff-accent-text: #ffcf66; --ff-on-accent: #1d2745; --font-display: 'Gloock', Georgia, serif; --font-text: 'Karla', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="house-of-rooms"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(250px, 27fr) 73fr; column-gap: var(--gut); padding: var(--gut) var(--gut) 0; align-items: end; & .hr-say { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: var(--gut); } & h1 { margin: 0; font: 400 clamp(40px, 5.2vw, 100px)/0.95 var(--font-display); letter-spacing: -0.03em; } & .hr-say p { margin: 0; max-width: 28ch; font: 400 18px/1.5 var(--font-text); }
+    & ol { list-style: none; margin: 0; padding: 0; height: calc(100svh - var(--gut)); min-height: 600px; display: grid; gap: 10px; grid-template-columns: repeat(6, 1fr); grid-template-areas: "attic attic attic attic attic attic" "study bed bed bed bath bath" "living living living living kitchen kitchen" "door cellar cellar cellar cellar cellar"; grid-template-rows: 23fr 23fr 30fr 20fr; background: var(--ff-line); padding: 0 12px 12px; box-sizing: border-box; clip-path: polygon(0 21%, 50% 0, 100% 21%, 100% 100%, 0 100%); }
+    & li { min-width: 0; min-height: 0; } & a { position: relative; display: block; height: 100%; overflow: clip; color: var(--ff-ink); text-decoration: none; background: var(--ff-surface); } & img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.36) saturate(.5); transition: filter 260ms, scale var(--dur-scene, 700ms) var(--ease-enter, ease); }
+    & a span { position: absolute; left: 0; bottom: 0; padding: 8px 14px 10px; background: var(--ff-line); font: 400 clamp(18px, 1.45vw, 25px)/1.15 var(--font-display); } & a small { display: block; font: 400 16px/1.3 var(--font-text); color: var(--ff-muted); } & .hr-attic a span { left: 50%; translate: -50% 0; bottom: 0; text-align: center; white-space: nowrap; }
+    & a:is(:hover, :focus-visible) img { filter: none; } & a:is(:hover, :focus-visible) span { background: var(--ff-accent); color: var(--ff-on-accent); } & a:is(:hover, :focus-visible) small { color: inherit; } & a:focus-visible { outline: 4px solid var(--ff-accent); outline-offset: -4px; } & ol:not(:has(a:is(:hover, :focus-visible))) .hr-living img { filter: none; } & ol:not(:has(a:is(:hover, :focus-visible))) .hr-living span { background: var(--ff-accent); color: var(--ff-on-accent); } & ol:not(:has(a:is(:hover, :focus-visible))) .hr-living small { color: inherit; }
+    & .hr-hall a { background: #7e2f26; } & .hr-hall img { display: none; } & .hr-hall a::after { content: ''; position: absolute; right: 14%; top: 44%; width: 12px; height: 12px; border-radius: 50%; background: var(--ff-accent); } & .hr-hall span { background: none; }
+    @media (prefers-reduced-motion: reduce) { & img { transition: none; } }
+    @media (max-width: 860px) { grid-template-columns: 1fr; row-gap: 5vh; padding: var(--gut) 0 0; & .hr-say { padding: 0 var(--gut); gap: 20px; } & ol { height: auto; min-height: 0; grid-template-columns: repeat(2, 1fr); grid-template-areas: "attic attic" "study bed" "bath bed" "living living" "kitchen kitchen" "door cellar"; grid-template-rows: 190px 170px 130px 230px 190px 150px; gap: 8px; padding: 0 8px 8px; clip-path: polygon(0 120px, 50% 0, 100% 120px, 100% 100%, 0 100%); } & a span { padding: 7px 10px 8px; } }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="house-of-rooms">
+  <div class="hr-say"><h1>Holm and Lind, one house</h1><p>Eight ways in. Every room is a job we have done, except the attic.</p></div>
+  <ol><li class="hr-attic" style="grid-area:attic"><a href="#attic"><img src="../placeholders/above.svg" alt="" width="1600" height="1200"><span>Attic<small>Unbuilt</small></span></a></li><li class="hr-study" style="grid-area:study"><a href="#study"><img src="../placeholders/detail.svg" alt="" width="1600" height="1200"><span>Study<small>A desk for two sisters</small></span></a></li><li class="hr-bed" style="grid-area:bed"><a href="#bed"><img src="../placeholders/cloth.svg" alt="" width="1600" height="1200"><span>Bedroom<small>Bed in a wall, Malmö</small></span></a></li><li class="hr-bath" style="grid-area:bath"><a href="#bath"><img src="../placeholders/material.svg" alt="" width="1600" height="1200"><span>Bath<small>One room of tile</small></span></a></li><li class="hr-living" style="grid-area:living"><a href="#living"><img src="../placeholders/wide.svg" alt="" width="1600" height="1200"><span>Living room<small>House at the end of the tram</small></span></a></li><li class="hr-kitchen" style="grid-area:kitchen"><a href="#kitchen"><img src="../placeholders/process.svg" alt="" width="1600" height="1200"><span>Kitchen<small>Eleven at a table</small></span></a></li><li class="hr-hall" style="grid-area:door"><a href="#hall"><img src="../placeholders/portrait.svg" alt="" width="1600" height="1200"><span>Hall<small>Write to us</small></span></a></li><li class="hr-cellar" style="grid-area:cellar"><a href="#cellar"><img src="../placeholders/night.svg" alt="" width="1600" height="1200"><span>Cellar<small>Everything before 2015</small></span></a></li></ol>
+</main>
+<p class="ff-credit">A sample practice; pictures are drawings. The rooms are the practice’s own kinds of work, and their sizes the size of the jobs.</p>
+</body>
+</html>

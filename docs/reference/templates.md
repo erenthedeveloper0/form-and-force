@@ -18,7 +18,7 @@
 
 ## Page plan
 
-[`page-plan.md`](../../skills/form-and-force/assets/page-plan.md). The conventions of the category the page keeps, and where; a ledger with one row per section (the visitor's question it answers, its content's shape, its composition and what changed from the section before, its largest element, its media, whether the device is spent there in full, as a trace or not at all, its motion role, and what it becomes at 390 px); a media plan with one row per image, film or coded visual (what it says, subject, ratio and crop, focal point, its relation to the type, still or moving, at 390, source and licence); and, after building, what changed from the plan. Its columns are read down, not across: one value all the way down a column is a template, and the device spent in every row is a costume.
+[`page-plan.md`](../../skills/form-and-force/assets/page-plan.md). The conventions of the category the page keeps, and where; for each section, whether the device is spent there in full, as a trace or not at all, and its motion role; and a media plan with one row per image, film or coded visual (what it says, subject, ratio and crop, focal point, its relation to the type, still or moving, at 390, source and licence). How each section stands is no longer written here: it is `.ff/layout.json`, which [`compose`](tools.md#compose) reads.
 
 ## Motion score
 

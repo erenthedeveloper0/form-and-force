@@ -59,7 +59,9 @@
         "liquid-reveal",
         "staged-subject",
         "grid-entrance",
-        "to-drawing"
+        "to-drawing",
+        "pull-back",
+        "drum"
       ],
       "layouts": [
         "index-table",
@@ -68,7 +70,9 @@
         "salon-wall",
         "swiss-axis",
         "horizon-strip",
-        "plan-key"
+        "plan-key",
+        "name-as-doors",
+        "house-of-rooms"
       ]
     },
     "studio": {
@@ -128,7 +132,10 @@
         "title-river",
         "slice-shift",
         "disperse",
-        "to-drawing"
+        "to-drawing",
+        "panels-lock",
+        "two-windows",
+        "window-light"
       ],
       "layouts": [
         "index-table",
@@ -137,12 +144,14 @@
         "studio-index",
         "swiss-axis",
         "broadsheet",
-        "contact-sheet"
+        "contact-sheet",
+        "name-as-doors",
+        "house-of-rooms"
       ]
     },
     "saas": {
       "name": "Software product",
-      "words": "\\b(?:saas|platform|api|sdk|developer\\s+tool|devtool|cli\\b|open[-\\s]source\\s+tool|startup|b2b|software|app\\s+landing|for\\s+developers|developer\\s+(?:platform|product))\\b",
+      "words": "\\b(?:saas|platform|api|sdk|developer\\s+tool|devtool|cli\\b|open[-\\s]source\\s+tool|startup|b2b|software|app\\s+landing|(?:schedul|plann|book|invoic|bill|track|report|monitor|account|hir|rout|ticket|test|deploy|messag|collaborat|time[-\\s]track)ing\\s+(?:tool|app|service\\s+for\\s+teams)|for\\s+developers|developer\\s+(?:platform|product))\\b",
       "register": "composed",
       "media": [
         "interface",
@@ -196,12 +205,14 @@
         "assemble",
         "path-traveller",
         "shape-shift",
-        "telegram-type"
+        "telegram-type",
+        "halftone"
       ],
       "layouts": [
         "console-stage",
         "strata-bands",
-        "specimen-sheet"
+        "specimen-sheet",
+        "first-question"
       ]
     },
     "editorial": {
@@ -259,14 +270,17 @@
         "time-rail",
         "telegram-type",
         "material-seam",
-        "to-drawing"
+        "to-drawing",
+        "engraving",
+        "through-type"
       ],
       "layouts": [
         "margin-column",
         "strata-bands",
         "overlap-pair",
         "margin-longread",
-        "broadsheet"
+        "broadsheet",
+        "profile-horizon"
       ]
     },
     "commerce": {
@@ -322,13 +336,16 @@
         "lens",
         "material-seam",
         "plate-register",
-        "one-of-many"
+        "one-of-many",
+        "held-side",
+        "two-windows"
       ],
       "layouts": [
         "specimen-sheet",
         "contact-sheet",
         "split-case",
-        "salon-wall"
+        "salon-wall",
+        "object-between"
       ]
     },
     "brand": {
@@ -386,14 +403,20 @@
         "telegram-type",
         "staged-subject",
         "time-rail",
-        "depth-type"
+        "depth-type",
+        "letter-flood",
+        "woven-name",
+        "window-light",
+        "through-cloud"
       ],
       "layouts": [
         "monolith-open",
         "perimeter-frame",
         "overlap-pair",
         "swiss-axis",
-        "horizon-strip"
+        "horizon-strip",
+        "spine-name",
+        "kept-orchard"
       ]
     },
     "product": {
@@ -448,13 +471,17 @@
         "staged-subject",
         "lens",
         "shape-shift",
-        "to-drawing"
+        "to-drawing",
+        "held-side",
+        "full-stop",
+        "into-the-mark"
       ],
       "layouts": [
         "specimen-sheet",
         "monolith-open",
         "console-stage",
-        "horizon-strip"
+        "horizon-strip",
+        "object-between"
       ]
     },
     "campaign": {
@@ -511,12 +538,19 @@
         "disperse",
         "depth-type",
         "telegram-type",
-        "one-of-many"
+        "one-of-many",
+        "letter-flood",
+        "through-type",
+        "rising-columns"
       ],
       "layouts": [
         "perimeter-frame",
         "monolith-open",
-        "swiss-axis"
+        "swiss-axis",
+        "billing-block",
+        "programme-score",
+        "one-night-guide",
+        "spine-name"
       ]
     },
     "experimental": {
@@ -572,12 +606,18 @@
         "disperse",
         "open-plane",
         "depth-type",
-        "slice-shift"
+        "slice-shift",
+        "woven-name",
+        "reeded-glass",
+        "pull-back",
+        "drum"
       ],
       "layouts": [
         "perimeter-frame",
         "monolith-open",
-        "horizon-strip"
+        "horizon-strip",
+        "name-as-doors",
+        "house-of-rooms"
       ]
     },
     "service": {
@@ -631,12 +671,15 @@
         "contour",
         "path-traveller",
         "telegram-type",
-        "staged-subject"
+        "staged-subject",
+        "held-side",
+        "window-light"
       ],
       "layouts": [
         "split-case",
         "strata-bands",
-        "margin-column"
+        "margin-column",
+        "first-question"
       ]
     },
     "place": {
@@ -693,7 +736,10 @@
         "path-traveller",
         "time-rail",
         "material-seam",
-        "liquid-reveal"
+        "liquid-reveal",
+        "pool-light",
+        "dot-terrain",
+        "two-windows"
       ],
       "layouts": [
         "monolith-open",
@@ -701,7 +747,11 @@
         "strata-bands",
         "aperture-chronicle",
         "plan-key",
-        "horizon-strip"
+        "horizon-strip",
+        "profile-horizon",
+        "kept-orchard",
+        "one-night-guide",
+        "first-question"
       ]
     },
     "docs": {
@@ -752,7 +802,8 @@
       "layouts": [
         "margin-column",
         "index-table",
-        "broadsheet"
+        "broadsheet",
+        "first-question"
       ]
     },
     "dashboard": {

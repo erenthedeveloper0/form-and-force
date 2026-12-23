@@ -21,6 +21,10 @@
 //                scales, slides or unblurs, measured from its computed style before and after
 //   revealVocabulary  drives REVEALS from Node and counts each kind of entrance: "every
 //                section fades up" becomes a number instead of an impression
+//   PACE         how evenly the page scrolls at a steady speed, and the section where it stumbles.
+//                The method is reimplemented from taste-skill (https://github.com/Leonxlnx/taste-skill
+//                @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb, skills/taste-skill/scripts/perf.mjs),
+//                Copyright (c) 2026 Leonxlnx, MIT: assets/kit/licenses/taste-skill.txt
 //
 // Facts, not verdicts: an element can be hidden on purpose. The exclusions below
 // leave out what is hidden by design (closed menus, dialogs, tabs, slides, absolutely
@@ -206,6 +210,8 @@ export const CLIPPED_TEXT = async () => {
         for (let a = host; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
           const b = clipBox(a);
           if (b.right - b.left <= 2 || b.bottom - b.top <= 2) break;   // kept for a screen reader only
+          // Wholly off a stage as tall as the screen: a held scene has not brought it in yet. A mask as high as its line is no stage.
+          if (b.bottom - b.top > innerHeight * 0.6 && (ink.top >= b.bottom || ink.bottom <= b.top || ink.left >= b.right || ink.right <= b.left)) break;
           const side = Math.max(b.left - ink.left, ink.right - b.right), end = Math.max(b.top - ink.top, ink.bottom - b.bottom);
           if (side > Math.max(3, fs * 0.08) || end > Math.max(2, fs * 0.05)) { const cut = Math.round(Math.max(side, end)); if (!worst || cut > worst.cut) worst = { el: name(el), by: name(a), cut, text: text.trim().slice(0, 40), way: side > end ? 'at the side' : 'above or below' }; }
         }
@@ -430,6 +436,8 @@ export async function revealPass(page, viewportHeight, { maxSteps = 80, recheck 
       }
       if (!h) break;
     }
+    // A busy machine plays an entrance late. What is still not there after three more seconds in view is hidden.
+    if (h) { await page.evaluate(UNREVEALED, { action: 'focus', id: s.id }); for (let k = 0; h && k < 10; k++) { await new Promise((r) => setTimeout(r, 300)); h = await page.evaluate(UNREVEALED, { action: 'check', id: s.id }); } }
     if (h) still.push(h);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -605,3 +613,19 @@ export async function revealVocabulary(page, viewportHeight, { maxSteps = 45, pa
   await page.evaluate(() => window.scrollTo(0, 0));
   return { ...out, steps: steps + 1 };
 }
+
+// How evenly the page scrolls: a steady 1500 px a second through it, after everything was loaded once, with the time between
+// frames kept beside the section that filled the middle of the screen. The method is taste-skill's (see the head of this file). Changed: one short run inside the audit, a fact that names the place and never a failure, because a
+// frame drawn without a graphics card is slower than any visitor's.
+export const PACE = ({ speed = 1500, most = 5000 } = {}) => new Promise((done) => {
+  const end = document.documentElement.scrollHeight - innerHeight; if (end < innerHeight) return done(null);
+  const rate = Math.max(speed, (end / most) * 1000), at = {}, all = []; let y = 0, last = 0; scrollTo({ top: 0, behavior: 'instant' });
+  const place = () => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('section, header, footer, article, [data-ff-section], [data-ff-composition]'); return e ? e.id ? `#${e.id}` : e.dataset.ffSection || e.dataset.ffComposition || (e.getAttribute('class') || '').split(' ')[0] || e.tagName.toLowerCase() : 'between sections'; };
+  const step = (t) => {
+    if (last) { const d = t - last; all.push(d); const p = place(); (at[p] ||= []).push(d); y += (rate * Math.min(d, 100)) / 1000; scrollTo({ top: y, behavior: 'instant' }); } last = t;
+    if (y < end && all.length < 1200) return requestAnimationFrame(step);
+    const s = [...all].sort((a, b) => a - b), beat = Math.max(8, s[Math.floor(s.length / 2)] || 16.7), late = (v) => v.filter((d) => d > beat * 2.2 && d > 34).length / v.length, worst = Object.entries(at).filter(([, v]) => v.length >= 12).map(([p, v]) => [p, late(v)]).sort((a, b) => b[1] - a[1])[0];
+    scrollTo({ top: 0, behavior: 'instant' }); done({ frames: all.length, median: +beat.toFixed(1), p95: +(s[Math.floor(s.length * 0.95)] || 0).toFixed(1), late: +late(all).toFixed(3), worst: worst && worst[1] > 0 ? { at: worst[0], late: +worst[1].toFixed(3) } : null });
+  };
+  requestAnimationFrame(step);
+});

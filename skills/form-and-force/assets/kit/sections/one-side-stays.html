@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: one-side-stays</title>
+<!-- F.O.R.C.E. section "one-side-stays". Two fields at two to five: the claim stays and changes one word as each reason for it goes past. Mounts held-side. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..600&amp;family=Instrument+Sans:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #dfe7ea; --ff-surface: #c6d4d9; --ff-ink: #10262e; --ff-muted: #3f5a63; --ff-line: #8fa8b0; --ff-accent: #b3261e; --ff-accent-text: #a11d16; --ff-on-accent: #fff; --font-display: 'Literata', Georgia, serif; --font-text: 'Instrument Sans', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="one-side-stays"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    display: grid; grid-template-columns: 2fr 5fr; column-gap: clamp(28px, 5vw, 96px); padding: 12vh var(--gut) 16vh; --ff-held: 12vh;
+    & h2 { margin: 0; font: 300 clamp(32px, 3.5vw, 68px)/1.02 var(--font-display); letter-spacing: -0.035em; } & [data-ff-turn] { color: var(--ff-accent-text); }
+    & .os-sum { margin: 5vh 0 0; max-width: 26ch; font: 400 17px/1.5 var(--font-text); color: var(--ff-muted); }
+    & article { display: grid; grid-template-columns: 3fr 2fr; gap: 14px clamp(20px, 3vw, 56px); padding-bottom: 22vh; } & article:last-child { padding: 0; }
+    & h3 { margin: 0; grid-column: 1; font: 400 clamp(24px, 2.3vw, 42px)/1.12 var(--font-display); letter-spacing: -0.02em; } & article p { margin: 0; grid-column: 1; max-width: 54ch; font: 400 18px/1.55 var(--font-text); } & dl { grid-column: 2; grid-row: 1 / span 2; margin: 0; font: 400 16px/1.4 var(--font-text); color: var(--ff-muted); } & dd { margin: 0 0 14px; font: 300 clamp(44px, 5.6vw, 108px)/0.95 var(--font-display); letter-spacing: -0.05em; color: var(--ff-ink); font-variant-numeric: tabular-nums; }
+    & img { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; margin-top: 14px; }
+    @media (max-width: 760px) { grid-template-columns: 1fr; padding-top: 9vh; & h2 { font-size: 40px; } & [data-ff-runs] { margin-top: 9vh; } & article { grid-template-columns: 1fr; padding-bottom: 9vh; } & dl { grid-column: 1; grid-row: auto; } & img { aspect-ratio: 4 / 3; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="one-side-stays" data-ff="held-side" aria-labelledby="os-h">
+  <div data-ff-held><h2 id="os-h">We left the city, and lost <span data-ff-turn>the noise</span></h2><p class="os-sum">Three years in the old dairy, counted once a year by the person who was against it.</p></div>
+  <div data-ff-runs>
+    <article data-ff-says="the noise"><h3>There is one road, and it ends here</h3><p>We used to stop talking when the tram went by. For the first month we still did, at the same minutes, although there was no tram.</p><dl><dt>Decibels at the drawing table</dt><dd>31</dd></dl><img src="../placeholders/wide.svg" alt="The dairy from the road" width="1600" height="1000" loading="lazy"></article>
+    <article data-ff-says="two clients"><h3>They wanted to be able to drop in</h3><p>One of them came back after a year. The other sends a card at Christmas with a picture of a traffic jam.</p><dl><dt>Of eleven, who stayed</dt><dd>9</dd></dl></article>
+    <article data-ff-says="the lunch place"><h3>So somebody cooks</h3><p>It goes round. The rule is that nobody may be praised, because then it becomes a competition, and we had that once.</p><dl><dt>Lunches at one table since</dt><dd>642</dd></dl><img src="../placeholders/in-place.svg" alt="The long table in the old milking room" width="1600" height="1280" loading="lazy"></article>
+  </div>
+</section>
+</main>
+<p class="ff-credit">A sample studio. The numbers are invented and the pictures are drawings.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

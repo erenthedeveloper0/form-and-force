@@ -6,7 +6,7 @@
 // and that the ones it does not need are left closed. The table is routes.json.
 //
 // Usage:
-//   node route.mjs --scope S|M|L|XL|review --mode <mode> [--needs motion,webgl,scroll,component,forms,type,imagery] [--json]
+//   node route.mjs --scope S|M|L|XL|review --mode <mode> [--needs motion,webgl,scroll,component,forms,type,imagery,picture] [--json]
 //   node route.mjs modes       the modes and the needs, with what each is for
 //   node route.mjs check       prove the table: every reference and template is reachable,
 //                              every file and section it names exists, no mode both adds and skips a file
@@ -65,7 +65,7 @@ function check() {
     for (const s of m.skip) if (!fs.existsSync(path.join(SKILL, s))) problems.push(`mode ${m.id} skips ${s}, which does not exist`);
   }
   const modeSections = sections.filter((s) => s.n >= 2 && !/^Budgets/.test(s.title));
-  for (const s of modeSections) if (!ROUTES.modes.some((m) => m.section === s.n)) problems.push(`project-modes §${s.n} (${s.title}) has no route`);
+  for (const s of modeSections) if (!ROUTES.modes.some((m) => m.section === s.n) && !Object.values(ROUTES.needs).some((x) => x.refs.some((e) => e.ref === 'references/project-modes.md' && String(e.sections || '').split(/,\s*/).includes(`§${s.n}`)))) problems.push(`project-modes §${s.n} (${s.title}) has no route`);
   const seen = new Set();
   for (const e of ROUTES.always) { const k = `${e.stage}|${e.ref}|${e.sections || ''}`; if (seen.has(k)) problems.push(`always: ${e.ref} at ${e.stage} is listed twice`); seen.add(k); }
   return problems;

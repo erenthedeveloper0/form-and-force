@@ -15,7 +15,8 @@ Composition is art direction, and it is decided before components exist. This fi
 10. Faults, and how to see them
 11. Layout mechanics in CSS
 12. Composing every section from its content
-13. The section ledger
+13. How each section stands
+14. The grammar: ten properties
 
 ---
 
@@ -189,7 +190,7 @@ Three checks cost nothing: blur it (is there a shape), shrink it to a thumbnail 
 
 The first screen gets the attention and the sections below get the template. The jury judges the whole site, so every section is composed, and composed from what it holds, not from the kind of section it resembles.
 
-Read the shape of the content first, then choose the composition:
+Read the shape of the content first, then choose the composition (`compose.mjs`, §13, has 58 layouts by these shapes):
 
 | The content is | Compose it as | Not as |
 |---|---|---|
@@ -207,19 +208,63 @@ Read the shape of the content first, then choose the composition:
 
 **Never invent the content a composition wants.** A statistics band without statistics, a logo strip without permission, a team grid without the team: if the material does not exist, the section is a different section, or a labelled slot ([experience-flow.md](experience-flow.md) §8).
 
-## 13. The section ledger
+**The opening has reasons too.** `node compose.mjs openings "<the brief>" --has photo,data,object` offers three ways to open, far from each other and from what your last projects opened with. Each begins with *when*: "the profile of the way is the horizon: there is a way, and its effort is the story". Take the one whose reason is true here. If none is, that is the finding, and the page opens in its own way. `--has` names what there is to show: with no photograph, no opening that lives on one is offered. Two of the forty-one, the centred line and the words beside a picture, are how most pages open; they come last, and ask why. An opening is a composition to draw a sketch from, never the idea ([concept.md](concept.md)), and never markup.
 
-For L and XL work, write the page as a ledger before building, one row per section, in [assets/page-plan.md](../assets/page-plan.md). It extends the flatplan (§5) from pacing to decisions:
+## 13. How each section stands
 
-| Column | Answers |
+For L and XL the layout of every section is decided after the sketch is chosen and before the score, in `.ff/layout.json`. The taste brief says what each section is for and how loud it is, the draft says what it tells; this says how it stands.
+
+```bash
+node compose.mjs init              # a row for each section: the shape of its content, and three layouts for it
+node compose.mjs draw --offers     # the three as boxes, wide and narrow, with your headings in them. Look first
+node compose.mjs check             # after you have answered
+node compose.mjs draw              # the page as one row of boxes: the flatplan (§5), before any markup
+node compose.mjs read <url>        # the built page in the same terms, and what to do instead
+```
+
+1. **Say what the content is, as a thing.** Not "features" but *five parts of one lamp*; not "our process" but *nine weeks, of which six hours are yours*. The tool guesses the shape from the words and gives its reason. You have read the content, so `is` is yours to change, and three new layouts come with it (`offer "<what it holds>" --is <shape>`).
+2. **Choose by looking.** The three are far from each other, from the neighbours and from your recent projects. They are a start: `"take": "own"` with its ten properties and its boxes is as good, and better where the content has a form of its own.
+3. **Cover the heading** (`seen`). If a stranger could not say what is there, the layout is a container and not a form.
+4. **Say how it stands here** (`how`): the ratio, the line, the crop, with this content. The layout's own sentence is refused.
+5. **Compose the phone again** (`phone`): what must not be lost at 390. "It stacks" is refused.
+
+A layout is offered with a part of the kit where one shows it working (`force.mjs show <id>`): study how it holds, then build yours. A single section without a job of its own gets the same three from `compose.mjs offer`.
+
+**What is refused, and why.** Each is a question; `"justified": {"<rule>:<section>": "<a reason from the subject>"}` answers it, `"series"` marks sections that repeat on purpose, and `"plain"` a section whose form is fixed (a legal text).
+
+| Rule | The question |
 |---|---|
-| Job | The visitor's question this section answers |
-| Content shape | From the table in §12 |
-| Composition | The structure chosen, and what changes from the previous section |
-| Largest element | What the eye lands on |
-| Media | Which image or medium, from the media plan ([colour-and-imagery.md](colour-and-imagery.md) §12) |
-| Device | Full strength, trace or none (the frame's `spend`: [direction.md](direction.md) §3) |
-| Motion | Its role and what leads (motion-direction §13) |
-| At 390 | What the narrow composition does (§9) |
+| `cards` | Three or more equal boxes of words. What are they: steps, a comparison, prices, names? Give them that form |
+| `neutral` | Fewer than two forces are pushed (§1). Where does this section stand on purpose? |
+| `twins`, `twice` | Two neighbours stand alike, or one layout is used twice. Is it a series, or a habit? |
+| `one-lead`, `told` | Three in a row, or most of the page, led by words. What could be shown? |
+| `centred`, `one-side`, `one-margin` | The page stands on the middle, or on one side, or never touches its frame |
+| `one-density` | No section is full and none is empty (§8) |
+| `stock-order` | Most sections are cards, a picture beside text, or centred words: the order every page of its kind has |
+| `plain-peak`, `busy-rest` | A loud section with nothing large, cut or layered; a quiet one that will not rest |
+| `habit` | This layout, or this opening, was in your recent projects too: in two of the last six, or half of one page again. For the same kind of site it is refused, for another it is asked, and where little else can hold the content it is only said. What in this subject asks for it? |
+| `drift` | The built section is not the one that was drawn. Build it, or change the row and say why |
 
-Read the ledger down each column before any code. A column with one value all the way down is a decision made once and copied: in the composition column it is a template, in the device column it is a costume, in the motion column it is a habit. After building, compare the ledger with `flatplan.jpg`; a section that drifted from its row is a finding.
+The conventions the page keeps and the media plan stay in [assets/page-plan.md](../assets/page-plan.md).
+
+## 14. The grammar: ten properties
+
+Seven of them are the forces of §1 in words a tool can compare. Describe a layout in these and two layouts can be told apart, a page can be read down its length, and a built page can be held to its plan. They say how a section stands and never how it looks.
+
+| Property | It asks | Values (the neutral one first, where there is one) |
+|---|---|---|
+| `lead` | What does the eye land on? | words, figure, picture, object, drawing, list, tool |
+| `weight` | Where is the mass? | **even**, left, right, top, foot, centre |
+| `scale` | How far apart are the largest and the next size? | **gentle**, huge (six times or more), one-size |
+| `line` | Which line do things stand on? | **edge**, **centre**, third, pair, rim |
+| `reads` | How does the eye travel? | **down**, across, diagonal, around, at-will, held |
+| `interval` | What do the gaps say? | **equal**, clustered, ratio, true (distance means time, size or money) |
+| `edge` | What happens at the frame? | **inside**, touches, cut |
+| `depth` | Does anything cover anything? | **flat**, overlap, window |
+| `words` | Where do the words stand to what leads? | beside, over, inside, under, apart, alone |
+| `density` | How much does one screen hold? | sparse, medium, dense |
+
+- **Start from the content, not from the table.** A row filled in by picking ten interesting values is decoration. `interval: true` is right for a process because the time is real; it is a lie for four services.
+- **Change two properties to change a layout.** A section that differs from its neighbour in one is the neighbour with a new colour.
+- **Boxes.** An `own` layout is drawn as `"wide": "P0,0,10,10 D11,1,4,2"`: a kind and x, y, width, height on a screen of 16 by 10, and `narrow` on 8 by 16. P is a picture, G a drawing, D display words, F a figure, T text, N rows, C a control, L a line.
+- **What a browser can read** is lead, weight, scale, line, edge, depth, words and density. How the eye travels and what a gap means are yours to judge, and `read` does not claim to.

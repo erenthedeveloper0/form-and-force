@@ -216,7 +216,8 @@ function opts(el) {
   try { return JSON.parse(el.dataset.ffOpts || '{}'); } catch { console.warn(`ff-kit: bad data-ff-opts on ${el.dataset.ff}`); return {}; }
 }
 // Which folder a part lives in (scripts/catalog.json is the catalogue; this list only routes the import).
-const SURFACES = new Set(['noise-field', 'contour', 'dither', 'image-displace', 'image-dissolve', 'point-field', 'ink-trail', 'liquid-reveal', 'disperse', 'lens', 'material-seam', 'set-in-words']);
+const SURFACES = new Set(['noise-field', 'contour', 'dither', 'image-displace', 'image-dissolve', 'point-field', 'ink-trail', 'liquid-reveal', 'disperse', 'lens', 'material-seam', 'hung-prints', 'raking-light', 'cut-and-whole', 'set-in-words', 'unfold', 'growth-rings', 'woven-name',
+  'dot-terrain', 'engraving', 'halftone', 'reeded-glass', 'pool-light', 'window-light']);
 const importPart = (id) => {
   if (!/^[a-z0-9-]+$/.test(id || '')) return Promise.reject(new Error(`bad part id "${id}"`));
   const bundled = parts[id] || (globalThis.__ffParts && globalThis.__ffParts[id]);   // handed to configure(), or inline in ff-kit.bundle.js

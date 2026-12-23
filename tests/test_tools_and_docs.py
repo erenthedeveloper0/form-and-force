@@ -373,9 +373,9 @@ class Counts(Temp):
         write(root, f"{skill}/scripts/new_tool.mjs", "#!/usr/bin/env node\n")
         write(root, f"{skill}/scripts/new_shared.mjs", "export const x = 1;\n")
         data = json.loads(read(root, f"{skill}/scripts/catalog.json"))
-        data["entries"] += [{"id": f"new-{kind}", "kind": kind} for kind in ("moment", "surface", "composition", "treatment", "experience")]
+        data["entries"] += [{"id": f"new-{kind}", "kind": kind} for kind in ("moment", "surface", "composition", "section", "treatment", "experience")]
         write(root, f"{skill}/scripts/catalog.json", json.dumps(data))
-        for name, file in (("moves", "moves"), ("measures", "measures"), ("arcs", "arcs"), ("handoffs", "techniques")):
+        for name, file in (("moves", "moves"), ("measures", "measures"), ("arcs", "arcs"), ("handoffs", "techniques"), ("layouts", "grammar"), ("openings", "grammar")):
             data = json.loads(read(root, f"{skill}/scripts/{file}.json"))
             data[name].append({"id": "new"})
             write(root, f"{skill}/scripts/{file}.json", json.dumps(data))

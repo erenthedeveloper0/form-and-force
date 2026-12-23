@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: billing-block</title>
+<!-- F.O.R.C.E. composition "billing-block" (structure: stage, monolith). Key art to all four edges with its title as large as its calm part allows, and at the foot the billing block: who made it, set the way a poster sets it. For a film, a season, a game, a record. Pairs with through-cloud, light-flood, video-playhead.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/layout/hero-keyart-lockup.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: the title as large as the calm part of the art, a real billing block instead of a platform line, a drawing of our own, own type, copy and tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;family=Oswald:wght@300..600&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #0b0f1a; --ff-surface: #161c2c; --ff-ink: #f3e7d3; --ff-muted: #c8bda9; --ff-line: #39425a; --ff-accent: #f3e7d3; --ff-accent-text: #f3e7d3; --ff-on-accent: #0b0f1a; --font-display: 'Six Caps', Impact, sans-serif; --font-text: 'Oswald', 'Arial Narrow', sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="billing-block"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    position: relative; height: 100svh; min-height: 640px; overflow: clip; display: grid; grid-template-rows: 1fr auto; & > svg { position: absolute; inset: 0; width: 100%; height: 100%; } & .bb-title { position: relative; padding: 2vh var(--gut) 0; text-align: center; } & h1 { margin: 0; font: 400 min(62svh, 41vw)/0.86 var(--font-display); letter-spacing: 0.005em; } & .bb-title p { margin: 1.4vh auto 0; font: 300 clamp(18px, 1.5vw, 25px)/1.4 var(--font-text); letter-spacing: 0.02em; }
+    & .bb-foot { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px var(--gut); padding: 0 var(--gut) var(--gut); }
+    /* the billing block: names tall and narrow, what they did a third of that height, on the same line */
+    & .bb-bill { margin: 0; max-width: 62vw; font: 400 clamp(26px, 2.35vw, 44px)/1.12 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; } & .bb-bill small { font: 400 0.47em/1 var(--font-text); letter-spacing: 0.03em; text-transform: none; } & .bb-foot a { padding: 16px 24px; font: 500 19px/1 var(--font-text); background: var(--ff-accent); color: var(--ff-on-accent); text-decoration: none; } & .bb-foot a:is(:hover, :focus-visible) { background: #e2694b; }
+    @media (max-width: 760px) { & h1 { font-size: 72vw; } & .bb-title { padding-top: 5vh; } & .bb-foot { grid-template-columns: 1fr; } & .bb-bill { max-width: none; font-size: 27px; } & .bb-foot a { text-align: center; } }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="billing-block">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="bb-s" x2="0" y2="1"><stop offset="0" stop-color="#0b0f1a"/><stop offset=".5" stop-color="#1d2740"/><stop offset=".78" stop-color="#7b3a3d"/><stop offset="1" stop-color="#e2694b"/></linearGradient></defs><rect width="1440" height="900" fill="url(#bb-s)"/><circle cx="1010" cy="640" r="74" fill="#ffd9a0"/><path d="M0 690L150 660 290 676 420 634 560 668 700 640 860 676 1040 650 1200 678 1440 646V900H0Z" fill="#39223a"/><path d="M0 760L240 722 460 752 700 716 980 758 1210 728 1440 756V900H0Z" fill="#1c1428"/><g fill="#0b0f1a"><path d="M0 820Q360 776 720 806T1440 790V900H0Z"/><path d="M300 806V640h7V560h-24v-6h58v6h-28v80h7v166ZM420 800V664h6V596h-20v-5h49v5h-23v68h6v136ZM528 798V684h5V628h-17v-5h42v5h-20v56h5v114Z"/></g><g fill="none" stroke="#0b0f1a" stroke-width="2"><path d="M283 556Q340 610 406 593Q466 640 516 625Q700 700 1440 610M341 556Q400 604 455 593Q510 636 558 625Q760 690 1440 624"/></g></svg>
+  <div class="bb-title"><h1>Nine Poles</h1><p>In cinemas from 3 October</p></div>
+  <div class="bb-foot"><p class="bb-bill"><small>a film by</small> Judit Sárosi <small>with</small> Ilse Brandt <small>and</small> Tomás Reál <small>camera</small> Ade Olu <small>cut by</small> Hanna Frey <small>music</small> Pál Kos <small>sound</small> Mio Ek <small>produced by</small> Night Shift</p><a href="#near">Where it runs near you</a></div>
+</main>
+<p class="ff-credit">A sample film, drawn; every name is invented. Key art of your own goes in place of the drawing.</p>
+</body>
+</html>

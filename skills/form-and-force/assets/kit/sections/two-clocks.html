@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: two-clocks</title>
+<!-- F.O.R.C.E. section "two-clocks". One axis of days at its true spacing: what the client does on the left of it, what the maker does on the right, each as long as it takes. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&amp;family=Public+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #d5e2ec; --ff-surface: #b9cede; --ff-ink: #0d2136; --ff-muted: #3f5a72; --ff-line: #8aa5ba; --ff-accent: #0d2136; --ff-accent-text: #a51c30; --ff-on-accent: #e9f1f6; --font-display: 'Newsreader', Georgia, serif; --font-text: 'Public Sans', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="two-clocks"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    --day: clamp(17px, 2.5vh, 26px); padding: var(--gut) var(--gut) calc(var(--gut) * 2);
+    & .tc-top { display: grid; grid-template-columns: 38fr 62fr; align-items: end; row-gap: 4vh; margin-bottom: 6vh; } & .tc-top p { grid-column: 2; margin: 0; padding-left: 20px; max-width: 30ch; font: 400 18px/1.45 var(--font-text); } & h2 { margin: 0; grid-column: 1 / -1; font: 300 clamp(44px, 7.2vw, 132px)/0.92 var(--font-display); letter-spacing: -0.045em; max-width: 13ch; }
+    /* one row is one day: a bar is as long as the thing takes, and the empty stretches stay */
+    & ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 38fr 62fr; grid-template-rows: repeat(63, var(--day)); position: relative; }
+    & .tc-weeks { grid-column: 1; grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; justify-items: end; border-right: 1px solid var(--ff-ink); } & .tc-weeks span { grid-row: var(--a); font: 500 14px/1 var(--font-text); color: var(--ff-muted); padding: 5px 10px 0 0; border-top: 1px solid var(--ff-ink); min-width: 22px; text-align: end; }
+    & li:not(.tc-weeks) { grid-row: var(--a) / var(--b); } & h3 { margin: 0; font: 400 clamp(23px, 2vw, 34px)/1.08 var(--font-display); letter-spacing: -0.015em; text-wrap: balance; } & h3 small { display: block; font: 600 14px/1.3 var(--font-text); letter-spacing: 0; margin-bottom: 5px; } & li p { margin: 8px 0 0; font: 400 16px/1.45 var(--font-text); max-width: 36ch; text-wrap: pretty; }
+    & .tc-you { grid-column: 1; position: relative; padding-right: 96px; color: var(--ff-accent-text); } & .tc-you::after { content: ''; position: absolute; right: 0; top: 0; width: 72px; height: 100%; background: var(--ff-accent-text); } & .tc-you p { color: var(--ff-ink); }
+    & .tc-us { grid-column: 2; background: var(--ff-ink); color: var(--ff-on-accent); padding: 14px 20px; margin-right: var(--in, 0); overflow: clip; border-bottom: 1px solid var(--ff-ground); } /* and as wide as the number of people on it, of three; where nobody works there is no bar */
+    & .tc-us { --in: calc((3 - var(--n)) / 3 * 100%); } & .tc-us[style*="--n:0"] { --in: 0px; background: none; color: var(--ff-ink); }
+    /* the sum, drawn at the same measure */
+    & .tc-sum { display: grid; grid-template-columns: 38fr 62fr; margin: 7vh 0 0; font: 400 clamp(19px, 1.5vw, 25px)/1.3 var(--font-text); } & .tc-sum p { margin: 0; padding-right: 24px; } & .tc-sum p + p { padding: 0 0 0 20px; } & .tc-sum b { display: block; font: 300 clamp(52px, 7.4vw, 136px)/0.9 var(--font-display); letter-spacing: -0.05em; } & .tc-sum p:first-child b { color: var(--ff-accent-text); }
+    @media (max-width: 760px) {
+      --day: 27px; & ol { grid-template-columns: 34px 1fr; } & .tc-weeks { justify-items: start; } & .tc-weeks span { padding-right: 0; text-align: start; font-size: 13px; } & .tc-weeks span:first-child { font-size: 0; } & .tc-weeks span:first-child::after { content: '1'; font-size: 13px; }
+      & .tc-you, & .tc-us { grid-column: 2; } & .tc-you { padding: 0 0 0 30px; z-index: 1; } & .tc-you::after { right: auto; left: 0; width: 18px; } & .tc-you p { display: none; } & .tc-top { grid-template-columns: 1fr; } & .tc-top p { grid-column: 1; padding: 0; } & .tc-top p span { display: none; } & .tc-us { --in: 0px; padding: 12px 14px 12px 30px; } & h3 { font-size: 23px; }
+      & .tc-you h3 { font-size: 21px; line-height: 27px; white-space: nowrap; } & .tc-you h3 small { display: none; } & .tc-us { margin-top: 6px; } & .tc-sum { grid-template-columns: 1fr 1fr; }
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="two-clocks" aria-labelledby="tc-h">
+  <div class="tc-top"><h2 id="tc-h">Nine weeks for us, six hours for you</h2><p>A bar is as tall as the work is long, <span>and as wide as the number of us on it.</span></p></div>
+  <ol aria-label="The nine weeks, day by day (sample)">
+      <li class="tc-weeks" aria-hidden="true"><span style="--a:1">Week 1</span><span style="--a:8">2</span><span style="--a:15">3</span><span style="--a:22">4</span><span style="--a:29">5</span><span style="--a:36">6</span><span style="--a:43">7</span><span style="--a:50">8</span><span style="--a:57">9</span></li>
+      <li class="tc-you" style="--a:1;--b:2"><h3><small>You, day 1</small>Two hours at your table</h3><p>What you want, what you have, what it may cost.</p></li>
+      <li class="tc-us" style="--a:2;--b:12;--n:1"><h3><small>We, day 2 to 11, one of us</small>We draw it</h3><p>Ten days, by hand first. You hear nothing, and that is right.</p></li>
+      <li class="tc-you" style="--a:12;--b:13"><h3><small>You, day 12</small>An hour with the drawing</h3><p>You take a pencil to it. That is what it is for.</p></li>
+      <li class="tc-us" style="--a:13;--b:24;--n:2"><h3><small>We, day 13 to 23, two of us</small>We price it</h3><p>Every line with its supplier. No sum that says “about”.</p></li>
+      <li class="tc-you" style="--a:24;--b:25"><h3><small>You, day 24</small>One signature</h3><p>After this the price does not move.</p></li>
+      <li class="tc-us" style="--a:25;--b:33;--n:0"><h3><small>We, day 25 to 32, nobody</small>We order, and wait</h3><p>The oak needs a week to get used to the room.</p></li>
+      <li class="tc-us" style="--a:33;--b:58;--n:3"><h3><small>We, day 33 to 57, three of us</small>We build</h3><p>Five weeks, eight to five. The noise is over by Friday noon.</p></li>
+      <li class="tc-you" style="--a:58;--b:59"><h3><small>You, day 58</small>An afternoon</h3><p>You walk through it with us and we write down what is wrong.</p></li>
+      <li class="tc-us" style="--a:59;--b:63;--n:2"><h3><small>We, day 59 to 62, two of us</small>We put it right</h3></li>
+  </ol>
+  <div class="tc-sum"><p><b>6 hours</b> is what we need from you, on four days.</p><p><b>9 weeks</b> from the first conversation to the keys.</p></div>
+</section>
+</main>
+<p class="ff-credit">A sample joinery. The days and hours are invented; the bars are drawn to them.</p>
+</body>
+</html>

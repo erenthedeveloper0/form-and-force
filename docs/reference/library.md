@@ -1,6 +1,6 @@
 # Reference library
 
-The skill's knowledge lives in <span data-count="references">26</span> references and <span data-count="templates">7</span> templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
+The skill's knowledge lives in <span data-count="references">27</span> references and <span data-count="templates">7</span> templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
 
 ## How it is organised
 
@@ -12,7 +12,7 @@ How the work is decided, gated and judged. These shape every engagement.
 
 | Reference | What it is for | Loaded |
 |---|---|---|
-| [project-modes.md](../../skills/form-and-force/references/project-modes.md) | Fifteen modes, each with its usual register, key frame, budgets and the page a competent agent would make by default | At the start: one section, for the project's mode |
+| [project-modes.md](../../skills/form-and-force/references/project-modes.md) | Fifteen modes, each with its usual register, key frame, budgets and the page a competent agent would make by default; and how to work from a design that arrives as a picture | At the start: one section, for the project's mode |
 | [repository-workflow.md](../../skills/form-and-force/references/repository-workflow.md) | Inspecting a project, protecting existing work, the dependency policy, running checks, greenfield setup, feedback between stages and the lessons kept | At the start of any build |
 | [taste.md](../../skills/form-and-force/references/taste.md) | The taste brief, twelve parts of a page each with a principle, tests, the usual fault and its repair, judging in rounds, borrowed relationships, and what is measured | L and XL: before the first sketch, while deriving, and before every review |
 | [concept.md](../../skills/form-and-force/references/concept.md) | From facts to ideas: reading the brand, twelve seeds, three treatments, the cold critic, the proposal, drawing a sketch from nothing | L and XL, before anything is drawn |
@@ -28,9 +28,9 @@ How the language is derived from the chosen frame. Only what the direction uses 
 
 | Reference | What it is for |
 |---|---|
-| [composition.md](../../skills/form-and-force/references/composition.md) | Seven forces, three reads, building each structure, the grid as a decision, the flatplan, image and text, density, the narrow screen as a second composition, CSS layout mechanics, composing each section from its content, the section ledger |
+| [composition.md](../../skills/form-and-force/references/composition.md) | Seven forces, three reads, building each structure, the grid as a decision, the flatplan, image and text, density, the narrow screen as a second composition, CSS layout mechanics, composing each section from its content, the openings and when each is true, how each section stands, the grammar of ten properties |
 | [typography.md](../../skills/form-and-force/references/typography.md) | Voice before typeface, a map of voices, pairing, the type system, display and text craft, variable fonts, type as image and interaction, responsive type, loading and licences |
-| [colour-and-imagery.md](../../skills/form-and-force/references/colour-and-imagery.md) | Colour strategies with proportions, where colour comes from, building the system, material and light, choosing a medium, working with no assets, art-directing photographs, delivery, the media plan, sourcing and rights, presenting images |
+| [colour-and-imagery.md](../../skills/form-and-force/references/colour-and-imagery.md) | Colour strategies with proportions, where colour comes from, building the system, material and light, choosing a medium, working with no assets, art-directing photographs, delivery, the media plan, sourcing and rights, presenting images, icons and drawn objects, a client without a mark |
 | [creative-coding.md](../../skills/form-and-force/references/creative-coding.md) | SVG, Canvas 2D, fragment shaders, three.js and React Three Fiber, product scenes, scroll-linked scenes, pointer systems, budgets, fallbacks and testing. Only when a coded medium is dealt or chosen |
 | [experience-flow.md](../../skills/form-and-force/references/experience-flow.md) | Journeys, the experience map, continuity between sections, functional interaction, state inventories, content truth and placeholders |
 

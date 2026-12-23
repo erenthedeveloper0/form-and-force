@@ -106,6 +106,7 @@ function motionText(p) {
 
 // Not the user's words: what the harness or another agent puts in the prompt's place.
 const NOT_THE_USER = /^\s*(?:<(?:task-notification|agent-message|system-reminder|teammate-message|local-command|command-name|bash-)|\[SYSTEM NOTIFICATION|(?:Another|Other) Claude session sent|This session is being continued)/i;
+const NAMED_SECTION = /^\s*(?:(?:please\s+)?(?:design|build|make|create|draw|lay\s*out|we\s+need|i\s+(?:need|want))\s+)?(?:(?:a|an|the|our|my|one)\s+)?(?:[\w-]+\s+)?(?:hero|opening|pricing|contact|process|services|features?|about|team|testimonials?|specs?|specifications?|gallery|archive|work|projects?|case[\s-]stud(?:y|ies)|story|history|statement|faq|booking|comparison|figures|numbers|programme|program|schedule|map|visit|awards|clients|recognition|docs|footer|menu)\s+section\s+(?:for|of|with|on|about)\s+(?!(?:the\s+)?(?:readme|docs?|documentation|report|contract|paper|thesis|config|spec\s+file)\b)/i;
 const LONG = 1200;   // characters; past this a prompt is a document, and documents mention everything
 
 // Classify one prompt. Returns { kind, scope, why, sure }: sure is false when the words only raise the question.
@@ -151,6 +152,8 @@ function classifyWords(prompt) {
   const whole = /\b(?:site|website|landing|portfolio|home\s?page|shop|store)\b/i.test(p) || RX.experience.test(p);
   const scopeFor = () => (/\b(?:full|entire|whole|complete|multi-?page|several\s+pages|all\s+(?:the\s+)?pages|pages\s+for)\b/i.test(p) ? 'XL' : 'L');
   const better = better0;
+  // "A pricing section for a scheduling tool", "Contact section for a blacksmith": the section is the thing asked for, whoever it is for.
+  if (NAMED_SECTION.test(p) && !whole && !has('improve')) return { kind: 'section', scope: 'M', why: 'one section, named' };
   if ((has('make') || opens) && has('surface') && !existing && !has('improve')) {
     if (has('part') && !whole) return { kind: 'section', scope: 'M', why: 'one part of a page' };
     return { kind: 'site', scope: scopeFor(), why: 'a site or page from scratch' };
@@ -189,7 +192,7 @@ export function contextFor(c) {
     `Form & Force: this request looks like ${lead} (scope ${c.scope}). If so, before writing or editing any file, load the ${SKILL} skill with the Skill tool and follow its path for this scope:`,
     c.kind === 'review'
       ? 'inspect, gather rendered evidence, judge it, report; redesign nothing uninvited.'
-      : 'start with its scripts/start.mjs, build with its kit and its assets, and finish only when its gate passes.',
+      : 'start with its scripts/start.mjs, take each next step from its scripts/next.mjs, build with its kit and its assets, and finish only when its gate passes.',
     'If it is engineering that only mentions a page, ignore this note. Do not ask the user for information the skill tells you to assume. If the user named another design skill or said not to use this one, do what they said.',
   ].join(' ');
 }

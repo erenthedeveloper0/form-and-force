@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sample orchard, by the year</title>
+<!-- F.O.R.C.E. experience "kept-orchard": a place that is looked after, told by what was written down. The opening is thirty-two harvests as the
+     rings of one tree and the hand goes through them; the story comes as long as the reader has time for; a text
+     points into a drawing; the season is drawn to its weeks; the page's edge is its index, and the end is measured.
+     Parts: growth-rings, as-long-as-you-have, read-the-picture, thumb-index, page-facts.
+     Take the sequence and the parts, never the subject, the words, the palette or the type: those belong to this page. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..700;1,400..700&amp;family=Alegreya+Sans:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  :root { color-scheme: light; --ff-ground: #dfe7dc; --ff-surface: #c3d0be; --ff-ink: #17251a; --ff-muted: #48594a; --ff-line: #97a994; --ff-accent: #cf3a24; --ff-accent-text: #a82813; --ff-on-accent: #fff8ec; --font-display: 'Alegreya', Georgia, serif; --font-text: 'Alegreya Sans', system-ui, sans-serif;
+          --dur-scene: 900ms; --dur-move: 420ms; --dur-quick: 180ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-exit: cubic-bezier(0.4, 0, 1, 1); --ease-move: cubic-bezier(0.65, 0, 0.35, 1); }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  a { color: inherit; text-underline-offset: 0.2em; } :focus-visible { outline: 2px solid var(--ff-accent-text); outline-offset: 3px; }
+</style>
+<style data-ff-sections>
+  main, footer { --gut: clamp(16px, 2.6vw, 44px); --edge: 22px; } :is(section, footer) { box-sizing: border-box; }
+  .ko-h { margin: 0; font: 500 clamp(38px, 5.2vw, 100px)/0.94 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
+  /* the harvests: one disc, off two edges, and the words in the bay it leaves */
+  .ko-open { position: relative; min-height: 100svh; overflow: clip; --ff-c1: var(--ff-ground); --ff-c2: var(--ff-ink); --ff-c4: var(--ff-accent); }
+  .ko-open figure { margin: 0; min-height: 100svh; display: grid; grid-template-columns: 5fr 7fr; }
+  .ko-open [data-ff-face] { grid-column: 2; grid-row: 1; aspect-ratio: auto; margin-right: -8vw; }
+  .ko-say { grid-column: 1; grid-row: 1; z-index: 1; padding: var(--gut) 0 var(--gut) var(--gut); display: grid; grid-template-rows: auto 1fr auto auto; } .ko-say > p:first-child { margin: 0; font: 500 18px/1.3 var(--font-text); }
+  .ko-open h1 { margin: 0; align-self: center; font: 500 clamp(56px, 8.6vw, 172px)/0.84 var(--font-display); letter-spacing: -0.05em; margin-right: -12vw; padding: 4vh 0; }
+  .ko-open [data-ff-year] { margin: 0; min-height: 5.6em; font: 400 21px/1.3 var(--font-text); } .ko-open [data-ff-year] b { display: block; font: 500 clamp(48px, 5vw, 96px)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: lining-nums; color: var(--ff-accent-text); }
+  .ko-open details { font: 400 17px/1.4 var(--font-text); } .ko-open summary { padding: 11px 0; cursor: pointer; } .ko-roll { max-height: 26vh; overflow: auto; } .ko-open :is(th, td) { text-align: start; font-weight: 400; padding: 2px 18px 2px 0; }
+  /* the story */
+  .ko-tale { background: #17251a; color: #eef2e6; --ff-ink: #eef2e6; --ff-muted: #a9b9a6; --ff-accent: #ff8f6b; --ff-mark: #45593f; padding: 16vh var(--gut) 18vh; }
+  .ko-tale [data-ff] { display: grid; grid-template-columns: 1fr minmax(0, 680px) minmax(var(--edge), 1fr); } .ko-tale [data-ff] > * { grid-column: 2; } .ko-tale [data-ff-ask] { grid-column: 1 / 3; margin-bottom: 9vh; font: 500 clamp(34px, 4.2vw, 80px)/1.12 var(--font-display); letter-spacing: -0.03em; } .ko-tale h2 { font: inherit; margin: 0; letter-spacing: inherit; }
+  .ko-tale [data-ff] > p { margin: 0 0 1em; font: 400 clamp(20px, 1.5vw, 24px)/1.56 var(--font-display); }
+  /* a text that points */
+  .ko-graft figure { margin: 0; display: grid; grid-template-columns: 5fr 7fr; } .ko-graft [data-ff-picture] { grid-column: 2; grid-row: 1; height: 100svh; min-height: 600px; } .ko-graft img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ko-graft figcaption { grid-row: 1; padding: 12vh clamp(24px, 4vw, 76px) 10vh var(--gut); display: flex; flex-direction: column; justify-content: end; gap: 5vh; } .ko-graft p { margin: 0; font: 400 clamp(19px, 1.45vw, 24px)/1.5 var(--font-display); max-width: 34ch; }
+  /* the season: twenty-two weeks across the page, every sort where it is ripe */
+  .ko-ripe { padding: 15vh calc(var(--gut) + var(--edge)) 16vh var(--gut); } .ko-ripe .ko-h { max-width: 12ch; margin-bottom: 9vh; }
+  .ko-weeks { --w: calc(100% / 22); position: relative; background: repeating-linear-gradient(90deg, var(--ff-line) 0 1px, transparent 1px var(--w)); } .ko-weeks ol { list-style: none; margin: 0; padding: 14px 0 0; }
+  .ko-months { display: flex; margin: 0; padding: 0; list-style: none; font: 500 17px/1 var(--font-text); } .ko-months li { flex: var(--n) 0 0; padding: 0 0 14px 8px; }
+  .ko-weeks ol li { margin-left: calc((var(--a) - 1) * var(--w)); display: flex; align-items: baseline; gap: 14px; white-space: nowrap; padding: 9px 0; position: relative; isolation: isolate; font: 400 17px/1.2 var(--font-text); color: var(--ff-muted); }
+  .ko-weeks ol li::before { content: ''; position: absolute; z-index: -1; inset: 3px auto 3px 0; width: calc((var(--b) - var(--a)) / (23 - var(--a)) * 100%); background: var(--ff-accent); } .ko-weeks b { font: 500 clamp(24px, 2.5vw, 46px)/1 var(--font-display); letter-spacing: -0.03em; padding-left: 10px; color: var(--ff-on-accent); min-width: calc((var(--b) - var(--a)) / (23 - var(--a)) * 100% - 10px); box-sizing: border-box; }
+  @media (min-width: 761px) { .ko-weeks .is-late span { position: absolute; right: 100%; padding-right: 14px; } }
+  .ko-weeks ol li:nth-child(even)::before { background: #e8a92f; } .ko-weeks ol li:nth-child(even) b { color: #17251a; }
+  /* the end */
+  .ko-end { background: var(--ff-accent); color: var(--ff-on-accent); padding: 13vh calc(var(--gut) + var(--edge)) var(--gut) var(--gut); --ff-accent-text: var(--ff-on-accent); } .ko-end > p { margin: 0; } .ko-visit { font: 500 clamp(36px, 6vw, 118px)/0.96 var(--font-display); letter-spacing: -0.04em; max-width: 15ch; } .ko-end [data-ff] { margin-top: 14vh; max-width: 62ch; font: 400 18px/1.5 var(--font-text); } .ko-end :focus-visible { outline-color: currentColor; }
+  .ko-index:not(.is-live) { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 14px 16px; }
+  @media (max-width: 760px) {
+    .ko-open figure { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; } .ko-open [data-ff-face] { grid-column: 1; grid-row: 1; aspect-ratio: 1; margin: -20vw -14vw 0 14vw; } .ko-say { grid-row: 2; padding: 0 calc(var(--gut) + var(--edge)) var(--gut) var(--gut); } .ko-say { grid-template-rows: none; } .ko-say > p:first-child { order: 1; padding-bottom: 18px; } .ko-say > :nth-child(n+3) { order: 2; } .ko-open h1 { margin: -13vw 0 0; padding: 0 0 22px; font-size: 19vw; }
+    .ko-tale { padding-right: calc(var(--gut) + var(--edge)); } .ko-tale [data-ff] { grid-template-columns: 1fr; } .ko-tale [data-ff] > * { grid-column: 1; }
+    .ko-graft figure { grid-template-columns: 1fr; } .ko-graft [data-ff-picture] { grid-column: 1; height: 58svh; min-height: 0; } .ko-graft figcaption { grid-row: 2; padding: 32px calc(var(--gut) + var(--edge)) 12vh var(--gut); gap: 22px; }
+    /* on a phone every sort takes two lines: its name, and its weeks as a bar under it */
+    .ko-weeks ol li { margin-left: 0; display: block; white-space: normal; padding: 10px 0 22px; } .ko-weeks b { display: inline; padding: 0 10px 0 0; color: var(--ff-ink) !important; background: var(--ff-ground); font-size: 25px; } .ko-weeks span { background: var(--ff-ground); } .ko-weeks ol li::before { inset: auto auto 4px calc((var(--a) - 1) * var(--w)); height: 12px; width: calc((var(--b) - var(--a)) * var(--w)); } .ko-months { font-size: 15px; } .ko-months li { padding-left: 4px; }
+  }
+
+</style>
+</head>
+<body>
+<nav class="ko-index" data-ff="thumb-index" aria-label="On this page"><a href="#harvests">Thirty-two harvests</a> <a href="#story">How it got here</a> <a href="#graft">The graft</a> <a href="#season">What is ripe</a> <a href="#visit">Come and pick</a></nav>
+<main>
+<section class="ko-open" id="harvests" aria-labelledby="ko-h1"><figure data-ff="growth-rings" data-ff-opts='{"crop":1.34,"heart":[0.56,0.47],"seed":9,"label":"Go through the thirty-two harvests"}'>
+  <div data-ff-face></div>
+  <figcaption class="ko-say"><p>Skånes Värsjö, since the winter of 1993</p><h1 id="ko-h1">An orchard,<br>by the year</h1><p data-ff-year>Each ring is one harvest, as wide as the crates it filled. Lay your hand on one.</p>
+  <details><summary>The same as a table</summary><div class="ko-roll" tabindex="0" role="region" aria-label="The harvests as a table"><table><tbody><tr data-ff-ring="14"><th scope="row">1994</th><td>14 crates</td><td>planted the winter before</td></tr><tr data-ff-ring="19"><th scope="row">1995</th><td>19 crates</td><td></td></tr><tr data-ff-ring="31"><th scope="row">1996</th><td>31 crates</td><td></td></tr><tr data-ff-ring="28"><th scope="row">1997</th><td>28 crates</td><td></td></tr><tr data-ff-ring="46"><th scope="row">1998</th><td>46 crates</td><td></td></tr><tr data-ff-ring="52"><th scope="row">1999</th><td>52 crates</td><td></td></tr><tr data-ff-ring="61"><th scope="row">2000</th><td>61 crates</td><td>the first year with a press</td></tr><tr data-ff-ring="58"><th scope="row">2001</th><td>58 crates</td><td></td></tr><tr data-ff-ring="9"><th scope="row">2002</th><td>9 crates</td><td>frost on the third of May</td></tr><tr data-ff-ring="66"><th scope="row">2003</th><td>66 crates</td><td></td></tr><tr data-ff-ring="74"><th scope="row">2004</th><td>74 crates</td><td></td></tr><tr data-ff-ring="70"><th scope="row">2005</th><td>70 crates</td><td></td></tr><tr data-ff-ring="88"><th scope="row">2006</th><td>88 crates</td><td></td></tr><tr data-ff-ring="41"><th scope="row">2007</th><td>41 crates</td><td>hail, eleven minutes of it</td></tr><tr data-ff-ring="83"><th scope="row">2008</th><td>83 crates</td><td></td></tr><tr data-ff-ring="97"><th scope="row">2009</th><td>97 crates</td><td></td></tr><tr data-ff-ring="92"><th scope="row">2010</th><td>92 crates</td><td></td></tr><tr data-ff-ring="118"><th scope="row">2011</th><td>118 crates</td><td>the most there has ever been</td></tr><tr data-ff-ring="36"><th scope="row">2012</th><td>36 crates</td><td>they rested</td></tr><tr data-ff-ring="101"><th scope="row">2013</th><td>101 crates</td><td></td></tr><tr data-ff-ring="95"><th scope="row">2014</th><td>95 crates</td><td></td></tr><tr data-ff-ring="104"><th scope="row">2015</th><td>104 crates</td><td></td></tr><tr data-ff-ring="87"><th scope="row">2016</th><td>87 crates</td><td></td></tr><tr data-ff-ring="6"><th scope="row">2017</th><td>6 crates</td><td>frost again, two nights</td></tr><tr data-ff-ring="112"><th scope="row">2018</th><td>112 crates</td><td>propped with ladders</td></tr><tr data-ff-ring="90"><th scope="row">2019</th><td>90 crates</td><td></td></tr><tr data-ff-ring="99"><th scope="row">2020</th><td>99 crates</td><td></td></tr><tr data-ff-ring="72"><th scope="row">2021</th><td>72 crates</td><td></td></tr><tr data-ff-ring="58"><th scope="row">2022</th><td>58 crates</td><td>no rain from May to August</td></tr><tr data-ff-ring="94"><th scope="row">2023</th><td>94 crates</td><td></td></tr><tr data-ff-ring="91"><th scope="row">2024</th><td>91 crates</td><td></td></tr><tr data-ff-ring="107"><th scope="row">2025</th><td>107 crates</td><td></td></tr></tbody></table></div></details></figcaption>
+</figure></section>
+<section class="ko-tale" id="story"><div data-ff="as-long-as-you-have" data-ff-opts='{"open":2}'>
+  <div data-ff-ask><h2>Two people bought a field with nothing in it.</h2>I have time for <span data-ff-length>all of it</span></div>
+  <p>There were forty-one stakes in the ground before there was a single tree, because the hole has to be older than the tree by one winter. Somebody told them that at a petrol station, and it turned out to be right.</p>
+  <p data-ff-from="2">The first harvest was fourteen crates. They had borrowed sixty. <span data-ff-from="3">The other forty-six stood empty in the barn until spring, and a hen moved into the top one; it is still called the hotel, although it is the fourth crate by now and the ninth hen.</span></p>
+  <p data-ff-from="3">In 2002 the frost came on the third of May, with everything in flower. They lit straw between the rows, as it says in the book, and stood in the smoke until five. Nine crates. The book is still in the kitchen, with a burn in the shape of a thumb on that page.</p>
+  <p data-ff-from="2">They write down three things every evening in autumn: the weather, the crates and one sentence. <span data-ff-from="3">The sentence is not allowed to be about the weather or the crates. In 2011, with a hundred and eighteen of them in the yard, it says only: “We are too old for this and it is wonderful.”</span></p>
+  <p>That is the whole archive: thirty-two notebooks, a shelf and a half. Everything on this page was copied out of them.</p>
+</div></section>
+<section class="ko-graft" id="graft" aria-labelledby="ko-g"><figure data-ff="read-the-picture">
+  <div data-ff-picture><img src="../placeholders/parts.svg" alt="The pieces, laid out on the bench before they go together" width="1600" height="1067" loading="lazy"></div>
+  <figcaption><h2 class="ko-h" id="ko-g">A tree is made of two</h2><p>What you eat grows on one tree and stands on another. <a href="#ko-g" data-ff-region="77.8,6 89,35 68,35">The wedge</a> is cut from the sort you want, in January, as long as a thumb. It goes into <a href="#ko-g" data-ff-region="47,6 66,6 66,35 47,35">the ring</a> of the one that has the roots. Then both are tied, waxed and left alone, <a href="#ko-g" data-ff-region="70,94 70,84 74,75 80,69 87,68 87,77 81,79 78,85 78,94">the bent one</a> in the middle, and by June nobody can say where one stops.</p></figcaption>
+</figure></section>
+<section class="ko-ripe" id="season" aria-labelledby="ko-r"><h2 class="ko-h" id="ko-r">What is ripe, and how long it keeps</h2>
+  <div class="ko-weeks"><ul class="ko-months" aria-hidden="true"><li style="--n:5">July</li><li style="--n:4">August</li><li style="--n:4">September</li><li style="--n:5">October</li><li style="--n:4">November</li></ul><ol><li style="--a:2;--b:5"><b>Klar</b><span>eat it under the tree</span></li><li style="--a:6;--b:9"><b>Red Astrakhan</b><span>for sauce, and only for sauce</span></li><li style="--a:8;--b:14"><b>Gravenstein</b></li><li style="--a:12;--b:19"><b>Ingrid Marie</b></li><li style="--a:13;--b:21"><b>Cox</b></li><li style="--a:14;--b:17"><b>The one by the gate</b><span>nobody knows what it is</span></li><li class="is-late" style="--a:15;--b:23"><b>Belle de Boskoop</b><span>gets better in the dark</span></li><li style="--a:16;--b:23"><b>Glockenapfel</b></li></ol></div></section>
+</main>
+<footer class="ko-end" id="visit"><p class="ko-visit">Saturdays from August, bring a bag. <a href="mailto:hej@example.com">hej@example.com</a></p>
+  <p data-ff="page-facts">A sample orchard; the harvests are invented and the drawing is a stand-in. This page is <span data-ff-fact="words">about seven hundred</span> words long and came in <span data-ff-fact="files">a few</span> files. You have been here for <span data-ff-fact="here">a little while</span>, which is longer than it takes to eat an apple.</p></footer>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

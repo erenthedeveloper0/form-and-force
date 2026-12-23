@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: form-and-what-follows</title>
+<!-- F.O.R.C.E. section "form-and-what-follows". The form at reading width on a line at a third; beside each field, small, why it is asked; under it the next three things that happen, with their real times. Mounts form-states. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #eef0f4; --ff-surface: #dde1e9; --ff-ink: #161a26; --ff-muted: #535b70; --ff-line: #969eb3; --ff-accent: #2b50d8; --ff-accent-text: #2443b5; --ff-on-accent: #fff; --font-display: 'Onest', system-ui, sans-serif; --font-text: 'Onest', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="form-and-what-follows"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    padding: 9vh var(--gut) 10vh; --ff-wrong: #b3122b; & h2 { margin: 0 0 7vh calc((100% + var(--gut)) / 3); max-width: 13ch; font: 400 clamp(38px, 5vw, 96px)/0.98 var(--font-display); letter-spacing: -0.045em; }
+    & .fw-row { display: grid; grid-template-columns: 1fr 1.25fr 0.75fr; column-gap: var(--gut); align-items: start; margin-bottom: 26px; } & .fw-row > :first-child { grid-column: 2; min-width: 0; } & .fw-why { margin: 0; padding-top: 30px; font: 400 16px/1.45 var(--font-text); color: var(--ff-muted); max-width: 28ch; }
+    & label, & legend { display: block; padding: 0; margin-bottom: 7px; font: 500 17px/1.3 var(--font-text); } & :is(input[type="text"], input[type="tel"], textarea) { box-sizing: border-box; width: 100%; min-height: 56px; padding: 12px 14px; font: 400 20px/1.4 var(--font-text); color: inherit; background: #fff; border: 1.5px solid var(--ff-line); border-radius: 4px; } & :is(input, textarea):focus-visible { outline: 3px solid var(--ff-accent); outline-offset: 1px; border-color: var(--ff-accent); }
+    & fieldset { border: 0; margin: 0; padding: 0; } & .fw-days { display: flex; flex-wrap: wrap; gap: 0 26px; } & .fw-days label { display: flex; align-items: center; gap: 9px; min-height: 44px; margin: 0; font-weight: 400; font-size: 18px; cursor: pointer; } & .fw-days input { width: 21px; height: 21px; margin: 0; accent-color: var(--ff-accent); }
+    & button { min-height: 58px; padding: 0 30px; font: 600 19px/1 var(--font-text); color: var(--ff-on-accent); background: var(--ff-accent); border: 0; border-radius: 4px; cursor: pointer; transition: background-color var(--dur-quick, 220ms); } & button:hover { background: var(--ff-accent-text); } & [data-ff-status] { margin: 12px 0 0; min-height: 1.4em; font: 400 17px/1.4 var(--font-text); }
+    & .fw-next { list-style: none; margin: 6vh 0 0; padding: 22px 0 0; display: grid; grid-template-columns: 1fr 1.25fr 0.75fr; column-gap: var(--gut); border-top: 1.5px solid var(--ff-ink); font: 400 18px/1.5 var(--font-text); } & .fw-next b { display: block; font-weight: 500; font-size: 22px; line-height: 1.25; margin-bottom: 4px; }
+    @media (max-width: 760px) { & h2 { margin-left: 0; margin-bottom: 5vh; } & .fw-row { grid-template-columns: 1fr; } & .fw-row > :first-child { grid-column: 1; } & .fw-why { padding-top: 8px; max-width: none; } & button { width: 100%; } & .fw-next { grid-template-columns: 1fr; row-gap: 18px; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="form-and-what-follows" aria-labelledby="fw-h">
+  <h2 id="fw-h">Tell us what the piano does</h2>
+  <form data-ff="form-states" action="mailto:tuner@example.com" method="post" enctype="text/plain">
+    <div class="fw-row"><div><label for="fw-m">What you hear, in your own words</label><textarea id="fw-m" name="what" rows="4" required data-ff-says="A few words are enough: “one key buzzes”."></textarea></div><p class="fw-why">“It buzzes when the lorry goes by” tells us more than the make.</p></div>
+    <div class="fw-row"><div><label for="fw-a">Where it stands: floor, street, town</label><input id="fw-a" type="text" name="where" autocomplete="street-address" required data-ff-says="We need the street to say when we can be there."></div><p class="fw-why">The floor, because of the stairs and the action, which weighs eleven kilos.</p></div>
+    <div class="fw-row"><fieldset><legend>Days on which nobody is asleep before ten</legend><div class="fw-days"><label><input type="checkbox" name="day" value="Mon">Mon</label><label><input type="checkbox" name="day" value="Tue">Tue</label><label><input type="checkbox" name="day" value="Wed">Wed</label><label><input type="checkbox" name="day" value="Thu">Thu</label><label><input type="checkbox" name="day" value="Fri">Fri</label></div></fieldset><p class="fw-why">Tuning is two hours of one note at a time.</p></div>
+    <div class="fw-row"><div><label for="fw-t">Telephone</label><input id="fw-t" type="tel" name="phone" autocomplete="tel" required minlength="6" data-ff-says="A number we can ring before we set out."></div><p class="fw-why">For the morning itself. We ring once, half an hour before.</p></div>
+    <div class="fw-row"><div><button>Write the mail to Oskar</button><p data-ff-status role="status"></p></div></div>
+  </form>
+  <ol class="fw-next" aria-label="What happens then"><li><b>The same evening</b>Oskar reads it and answers with two dates.</li><li><b>In the week you choose</b>He comes, plays, and says what it will cost before he opens the lid.</li><li><b>Four weeks later</b>He rings and asks. A piano settles, and so do people.</li></ol>
+</section>
+</main>
+<p class="ff-credit">A sample piano tuner. The form opens a mail; give the part an endpoint to send it without one.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: one-comes-forward</title>
+<!-- F.O.R.C.E. section "one-comes-forward". One is shown whole across two thirds of the screen; the others wait as names on the far edge, and the names never move. Mounts tabs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500..700&amp;family=Hanken+Grotesk:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #f0eef0; --ff-surface: #dcd8dd; --ff-ink: #1c1520; --ff-muted: #5c5262; --ff-line: #a79dad; --ff-accent: #1c1520; --ff-accent-text: #6a2c91; --ff-on-accent: #fff; --font-display: 'Syne', system-ui, sans-serif; --font-text: 'Hanken Grotesk', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="one-comes-forward"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    display: grid; grid-template-columns: 1fr; & > div { display: grid; grid-template-columns: 2fr 1fr; min-height: 0; } & > .is-live { height: max(100svh, 620px); }
+    /* without script the four stand under one another, each whole */
+    & > div:not(.is-live) figure { height: max(80svh, 520px); }
+    & [data-ff-panels] { min-height: 0; } & figure { margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; } & img { width: 100%; height: 100%; object-fit: cover; display: block; } & figcaption { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; align-items: baseline; padding: 14px var(--gut) var(--gut); font: 400 17px/1.45 var(--font-text); } & figcaption b { font: 600 clamp(30px, 4.4vw, 84px)/0.95 var(--font-display); letter-spacing: -0.04em; }
+    & .oc-side { display: flex; flex-direction: column; justify-content: space-between; padding: var(--gut) var(--gut) var(--gut) clamp(24px, 4vw, 72px); } & h2 { margin: 0; max-width: 15ch; font: 500 clamp(22px, 1.8vw, 32px)/1.2 var(--font-display); letter-spacing: -0.02em; }
+    & nav { display: grid; justify-items: end; } & nav a { display: flex; align-items: center; justify-content: end; gap: 12px; min-height: 44px; font: 500 18px/1.2 var(--font-text); color: var(--ff-muted); text-decoration: none; } & nav a::after { content: ''; width: 12px; height: 2px; background: currentColor; transition: width var(--dur-move, 400ms) var(--ease-enter, ease); } & nav a:is([aria-selected="true"], :hover) { color: var(--ff-ink); } & nav a[aria-selected="true"]::after { width: clamp(40px, 6vw, 110px); }
+    @media (max-width: 760px) { & > .is-live, & > div:not(.is-live) figure { height: auto; } & > div { grid-template-columns: 1fr; } & .oc-side { order: -1; padding: 7vh var(--gut) 18px; gap: 18px; } & nav { display: flex; overflow-x: auto; gap: 22px; justify-content: start; scrollbar-width: none; margin-right: calc(var(--gut) * -1); } & nav a { white-space: nowrap; flex-direction: column-reverse; justify-content: center; gap: 4px; } & nav a::after { width: 100% !important; opacity: 0; } & nav a[aria-selected="true"]::after { opacity: 1; } & img { height: auto; aspect-ratio: 4 / 5; } & figcaption { grid-template-columns: 1fr; gap: 8px; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="one-comes-forward" aria-labelledby="oc-h"><div data-ff="tabs">
+  <div data-ff-panels>
+    <figure id="oc-1"><img src="../placeholders/cloth.svg" alt="Tide: the cloth, laid flat" width="1600" height="1067"><figcaption><b>Tide</b><span>Linen and paper yarn, 140 cm. Woven for a ferry; the ferry was sold, the cloth stayed.</span></figcaption></figure>
+    <figure id="oc-2"><img src="../placeholders/colour.svg" alt="Orchard: the five colours" width="1600" height="900" loading="lazy"><figcaption><b>Orchard</b><span>Wool, 150 cm. Five greens, one of which only shows from the side.</span></figcaption></figure>
+    <figure id="oc-3"><img src="../placeholders/material.svg" alt="Gravel: the yarn, close" width="1400" height="1050" loading="lazy"><figcaption><b>Gravel</b><span>Wool and horsehair, 130 cm. For seats that are sat on by hundreds.</span></figcaption></figure>
+    <figure id="oc-4"><img src="../placeholders/night.svg" alt="Last Train: at dusk" width="1600" height="1067" loading="lazy"><figcaption><b>Last Train</b><span>Cotton velvet, 140 cm. Black until somebody lights a lamp.</span></figcaption></figure>
+  </div>
+  <div class="oc-side"><h2 id="oc-h">Four cloths we still weave</h2><nav data-ff-choices aria-label="The cloths"><a href="#oc-1">Tide</a><a href="#oc-2">Orchard</a><a href="#oc-3">Gravel</a><a href="#oc-4">Last Train</a></nav></div>
+</div></section>
+</main>
+<p class="ff-credit">A sample mill; the cloths are invented and the pictures are drawings.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

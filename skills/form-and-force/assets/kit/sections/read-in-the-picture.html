@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: read-in-the-picture</title>
+<!-- F.O.R.C.E. section "read-in-the-picture". A picture and a text that points into it: each phrase finds its place in the picture, each place finds its phrase. Mounts read-the-picture. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@300..600&amp;family=Hind:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #eceff1; --ff-surface: #d2d9dd; --ff-ink: #13242c; --ff-muted: #4a606b; --ff-line: #9cadb5; --ff-accent: #d1372c; --ff-accent-text: #b1261c; --ff-on-accent: #fff; --font-display: 'Spectral', Georgia, serif; --font-text: 'Hind', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="read-in-the-picture"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    --ff-accent: var(--ff-accent-text); & figure { margin: 0; display: grid; grid-template-columns: 62fr 38fr; } & [data-ff-picture] { height: 100svh; min-height: 620px; } & img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    & figcaption { padding: 8vh var(--gut) 8vh clamp(28px, 5vw, 92px); display: flex; flex-direction: column; justify-content: space-between; } & h2 { margin: 0; font: 400 clamp(30px, 3.1vw, 58px)/1.04 var(--font-display); letter-spacing: -0.035em; max-width: 14ch; } & p { margin: 0 0 1em; font: 400 clamp(19px, 1.45vw, 25px)/1.52 var(--font-display); } & p:last-child { margin: 0; font: 400 16px/1.45 var(--font-text); color: var(--ff-muted); }
+    @media (max-width: 760px) { & figure { grid-template-columns: 1fr; } & [data-ff-picture] { height: 56svh; min-height: 0; } & figcaption { padding: 28px var(--gut) 10vh; } & h2 { margin-bottom: 22px; } & p { font-size: 20px; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="read-in-the-picture" aria-labelledby="ri-h"><figure data-ff="read-the-picture">
+  <div data-ff-picture><img src="../placeholders/parts.svg" alt="The parts of a wooden toy, laid out on a table" width="1600" height="1067"></div>
+  <figcaption><h2 id="ri-h">Twelve pieces, no glue</h2><div><p>It looks like a box of leftovers, and in a way it is one. <a href="#ri-h" data-ff-region="47,6 66,6 66,35 47,35">The ring</a> was a lampshade that nobody bought. <a href="#ri-h" data-ff-region="77.8,6 89,35 68,35">The wedge</a> holds it upright, and is cut a degree too steep on purpose, so that it creaks. All of it stands on <a href="#ri-h" data-ff-region="70,94 70,84 74,75 80,69 87,68 87,77 81,79 78,85 78,94">the arch</a>, which children find out in the end is a boat.</p><p>Beech and cherry, oiled. From three years.</p></div></figcaption>
+</figure></section>
+</main>
+<p class="ff-credit">A sample toy. The picture is a drawing; the corners of each place are given in percent of the whole picture.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

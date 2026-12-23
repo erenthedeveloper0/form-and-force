@@ -299,7 +299,8 @@ export function createSurface(host, { frag = null, uniforms = {}, textures: firs
     if (!state.visible || document.hidden || state.lost || state.dead) { state.last = 0; return; }
     if (state.last) pace(now - state.last);
     render(now);
-    if (busy()) state.raf = requestAnimationFrame(loop); else state.last = 0;
+    // A part may have asked for the next frame while it drew this one: one frame is asked for once, or they double.
+    if (busy()) start(); else if (!state.raf) state.last = 0;
   };
   const start = () => { if (!still && !state.raf && !state.dead) state.raf = requestAnimationFrame(loop); };
   const invalidate = () => { if (still) render(); else start(); };

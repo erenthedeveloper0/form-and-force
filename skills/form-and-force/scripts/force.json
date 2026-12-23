@@ -13,9 +13,19 @@
   "taxonomy": {
     "kinds": [
       "composition",
+      "section",
       "moment",
       "surface",
       "treatment",
+      "experience"
+    ],
+    "levels": [
+      "layout",
+      "section",
+      "effect",
+      "sequence",
+      "component",
+      "primitive",
       "experience"
     ],
     "categories": [
@@ -63,7 +73,17 @@
       "transition",
       "background",
       "pricing",
-      "specs"
+      "specs",
+      "testimonial",
+      "faq",
+      "team",
+      "booking",
+      "figures",
+      "comparison",
+      "visit",
+      "programme",
+      "recognition",
+      "docs"
     ],
     "composition": [
       "asymmetric",
@@ -355,15 +375,15 @@
   },
   "aliases": {
     "sections": {
-      "opening": "\\b(?:hero|first\\s+screen|above\\s+the\\s+fold|opening|intro(?:duction)?\\s+(?:section|screen))\\b",
+      "opening": "\\b(?:hero|first\\s+screen|above\\s+the\\s+fold|opening(?!\\s+(?:hours|times|days))|intro(?:duction)?\\s+(?:section|screen))\\b",
       "navigation": "\\b(?:nav(?:igation|bar)?|menu|header)\\b",
       "work-index": "\\b(?:work\\s+(?:index|list|grid)|projects?\\s+(?:list|index|grid)|selected\\s+work|portfolio\\s+grid)\\b",
       "case-study": "\\bcase\\s+stud(?:y|ies)\\b",
       "gallery": "\\b(?:galler(?:y|ies)|lookbook|photo\\s+grid|image\\s+grid)\\b",
       "archive": "\\b(?:archive|catalogu?e\\s+of\\s+projects|project\\s+archive)\\b",
-      "about": "\\babout\\s+(?:page|section|me|us)\\b",
+      "about": "\\b(?:about\\s+(?:page|section|me|us)|services\\s+section|capabilities|what\\s+we\\s+(?:do|make))\\b",
       "process": "\\b(?:process|how\\s+it\\s+works|methodology|steps)\\b",
-      "product-tour": "\\b(?:product\\s+tour|feature\\s+tour|walk-?through|demo\\s+section)\\b",
+      "product-tour": "\\b(?:product\\s+tour|features?\\s+(?:tour|section)|walk-?through|demo\\s+section)\\b",
       "story": "\\b(?:story(?:telling)?|narrative|timeline|history)\\b",
       "article": "\\b(?:articles?|essays?|long-?form|long\\s+reads?|stories)\\b",
       "statement": "\\b(?:manifesto|statement|mission)\\b",
@@ -372,8 +392,18 @@
       "loader": "\\b(?:loader|loading\\s+(?:screen|experience|animation)|preloader|intro\\s+animation)\\b",
       "transition": "\\b(?:page\\s+transitions?|route\\s+transitions?|between\\s+pages)\\b",
       "background": "\\b(?:background|backdrop)\\b",
-      "pricing": "\\bpricing\\b",
-      "specs": "\\b(?:specs?|specifications|tech\\s+specs|materials\\s+list)\\b"
+      "pricing": "\\b(?:pricing|price\\s+list|menu\\s+with\\s+prices|food\\s+menu)\\b",
+      "specs": "\\b(?:specs?|specifications|tech\\s+specs|materials\\s+list)\\b",
+      "testimonial": "\\b(?:testimonials?|(?:customer|client|press)\\s+quot(?:es|ations)|what\\s+(?:clients|customers|people|the\\s+press)\\s+say|reviews\\s+section)\\b",
+      "faq": "\\b(?:faqs?|frequently\\s+asked|common\\s+questions|questions\\s+(?:section|page))\\b",
+      "team": "\\b(?:team\\s+(?:section|page|grid)|meet\\s+the\\s+(?:team|crew|people)|our\\s+people|crew\\s+section|staff\\s+page)\\b",
+      "booking": "\\b(?:booking\\s+(?:form|section|page|calendar|flow)|reservation\\s+(?:form|section|page)|book\\s+a\\s+(?:table|visit|room|slot|place|time)|scheduler|appointment\\s+(?:form|calendar))\\b",
+      "figures": "\\b(?:stats?\\s+(?:section|row|band)|key\\s+(?:figures|numbers)|figures\\s+section|numbers\\s+section|metrics\\s+section)\\b",
+      "comparison": "\\b(?:comparison\\s+(?:section|table|page)|compare\\s+(?:plans|us)|us\\s+(?:vs\\.?|versus|and)\\s+them)\\b",
+      "visit": "\\b(?:visit\\s+(?:section|page|us)|how\\s+to\\s+(?:get|find)\\s+(?:there|here|us)|directions\\s+(?:section|page)|getting\\s+here|find\\s+us|opening\\s+hours|maps?\\s+section|(?:site|area|festival|folded)\\s+map)\\b",
+      "programme": "\\b(?:program(?:me)?\\s+(?:section|page|of)|line-?up|time\\s?table|schedule\\s+(?:section|page)|agenda)\\b",
+      "recognition": "\\b(?:awards?\\s+(?:section|list|page|wall)|recognition|press\\s+section|logo\\s+(?:wall|row|cloud)|as\\s+seen\\s+in)\\b",
+      "docs": "\\b(?:docs\\s+(?:section|page)|api\\s+(?:reference|section)|code\\s+(?:samples?|examples?|section)|documentation\\s+(?:section|page))\\b"
     },
     "composition": {
       "asymmetric": "\\b(?:asymmetric(?:al)?|off-?centre|off-?center|unbalanced)\\b",
@@ -564,8 +594,26 @@
       ]
     }
   },
+  "parts": {
+    "about": "Sections that are never a page of their own: a brief that opens with one of them (\"a footer for a studio\") asks for that part, not for the site around it.",
+    "ids": ["navigation", "footer", "loader", "pricing", "specs", "testimonial", "faq", "team", "booking", "contact", "figures", "comparison", "visit", "programme", "recognition", "docs"]
+  },
+  "levels": {
+    "about": "What size of thing a brief for one thing asks for. A component is not answered with a page layout, nor a background with a section, however well the technique fits. Read only when the scope is S or M; a whole page needs all of them.",
+    "component": "\\b(?:components?|widgets?|controls?|interactive\\s+(?:element|part|module))\\b",
+    "effect": "\\b(?:(?:hover|visual|shader|webgl|image|text|type|scroll|cursor|background)\\s+effects?|(?:shader|animated|generative|webgl)\\s+backgrounds?|backdrop)\\b",
+    "sequence": "\\b(?:scroll\\s+(?:sequences?|scenes?|story)|pinned\\s+(?:scene|section|sequence)|motion\\s+sequence|scrollytelling)\\b",
+    "section": "\\bsections?\\b",
+    "layout": "\\b(?:page\\s+layout|layout\\s+(?:for|system)|hero|first\\s+screen|opening\\s+screen)\\b",
+    "primitive": "\\b(?:primitive|utility\\s+class|film\\s+grain|custom\\s+cursor)\\b",
+    "experience": "\\b(?:complete|entire|whole|full)\\s+(?:page|site|website|experience)\\b"
+  },
   "named": {
     "about": "What people call an effect when they ask for it by name. A brief that uses the name gets the part, ahead of the ranking, unless a constraint forbids it.",
+    "cut-and-whole": "\\b(?:cut\\s?-?away|cut\\s+open|(?:cross[- ])?section\\s+(?:of|through)\\s+(?:a|an|the|our|one)\\s+(?:\\w+\\s+){0,2}(?:bowl|cup|vase|pot|bottle|jar|lamp|bell))\\b",
+    "stands-on-its-choices": "\\b(?:(?:choos\\w+|pick\\w*|order(?:ed)?|comes?|available)\\b[^.]{0,50}\\b(?:glazes?|colou?rways?|finishes)|(?:glazes|colou?rways|finishes)\\s+to\\s+(?:choose|pick)\\s+from)\\b",
+    "raking-light": "\\brak(?:ing|ed)\\s+light\\b|\\blit\\s+from\\s+the\\s+side\\b",
+    "regroup": "\\b(?:re-?sort|sort|regroup|re-?arrang)\\w*\\b[^.]{0,30}\\b(?:by|along)\\s+(?:year|date|size|place|when)\\b",
     "liquid-reveal": "\\bliquid\\b[^.]{0,30}\\b(?:cursor|reveal|mask|hover|mouse)\\b|\\b(?:cursor|mouse)\\b[^.]{0,20}\\breveal\\w*\\b",
     "disperse": "\\bdisintegrat\\w*|\\b(?:dissolv\\w*|shatter\\w*|explod\\w*|break\\w*|scatter\\w*|turn\\w*)\\b[^.]{0,20}\\b(?:into|to)\\s+(?:particles?|dust|pieces|shards)\\b",
     "assemble": "\\b(?:assembl\\w*|builds?|constructs?)\\s+itself\\b|\\bagentic\\s+build\\b|\\bself[-\\s](?:building|assembling)\\b",
@@ -589,7 +637,28 @@
     "open-plane": "\\binfinite\\s+(?:canvas|plane|grid)\\b",
     "duotone": "\\bduotone\\b",
     "grain": "\\b(?:film\\s+grain|grainy)\\b",
-    "dither": "\\bdither\\w*\\b"
+    "dither": "\\bdither\\w*\\b",
+    "is-anybody-there": "\\bopening\\s+(?:hours|times)\\b|\\bopen\\s+(?:now|today)\\b",
+    "price-as-a-line": "\\bper[-\\s]seat\\b|\\bpric\\w+\\b[^.]{0,40}\\b(?:depends?\\s+on|by\\s+the\\s+number\\s+of|grows?\\s+with|per)\\s+(?:seats?|users?|people|members?|usage|volume)\\b",
+    "tabs": "\\btabs?\\b|\\b(?:choose|pick|switch\\w*|select)\\b[^.]{0,30}\\b(?:colou?rs?|finish(?:es)?|variants?|materials?)\\b",
+    "split-flap": "\\bsplit[-\\s]?flaps?\\b|\\b(?:departure|flip)\\s+boards?\\b",
+    "halftone": "\\bhalf-?tone\\b",
+    "engraving": "\\b(?:engraved?|engraving|banknote)\\b[^.]{0,24}\\b(?:lines?|ground|background|texture|look)\\b|\\bguilloch\\w*",
+    "reeded-glass": "\\b(?:reeded|fluted|ribbed)\\s+glass\\b",
+    "pool-light": "\\bcaustics\\b|\\b(?:pool|water)\\s+light\\b",
+    "dot-terrain": "\\b(?:lidar|dot(?:ted)?\\s+terrain|point[-\\s]cloud\\s+(?:land|terrain))\\b",
+    "unfold": "\\bunfold\\w*\\b[^.]{0,24}\\b(?:map|sheet|paper|plan|programme)\\b|\\b(?:map|sheet|programme)\\b[^.]{0,60}\\bunfold\\w*\\b|\\bfolded\\s+(?:map|sheet|paper|plan)\\b",
+    "growth-rings": "\\b(?:tree|growth|annual)\\s+rings\\b",
+    "woven-name": "\\b(?:wov\\w*|weav\\w*)\\b[^.]{0,30}\\b(?:name|word|pattern)\\b",
+    "lightbox": "\\blight-?box\\b",
+    "thumb-index": "\\bthumb\\s+index\\b",
+    "copy-line": "\\bcopy[-\\s]to[-\\s]clipboard\\b|\\bcopy\\s+button\\b",
+    "pull-back": "\\b(?:pull(?:s|ing)?|zoom(?:s|ing)?)\\s+(?:back|out)\\b[^.]{0,30}\\b(?:reveal|from|until)\\b|\\bpowers\\s+of\\s+ten\\b",
+    "live-sentence": "\\b(?:natural[-\\s]language\\s+form|mad[-\\s]?libs?|fill[-\\s]in[-\\s]the[-\\s]blanks?\\s+(?:form|sentence))\\b",
+    "read-the-picture": "\\b(?:annotat\\w+|text\\s+that\\s+points)\\b[^.]{0,24}\\b(?:picture|image|photo\\w*)\\b",
+    "billing-block": "\\bbilling\\s+block\\b|\\b(?:film|movie)\\s+poster\\s+(?:hero|opening|layout)\\b",
+    "two-windows": "\\bthrough\\s+(?:the|two)\\s+windows?\\b",
+    "drum": "\\b(?:rolling|turning|rotating)\\s+(?:drum|wheel)\\s+of\\s+(?:names|words)\\b"
   },
   "constraints": [
     {
@@ -783,6 +852,122 @@
     "service": "saas",
     "dashboard": "saas"
   },
+  "treatment": {
+    "about": "How a treatment (an idea that was found, not dealt) says what it needs from the catalogue: its hero, the way it opens, its signature's trigger and the sections of its journey, in the catalogue's own terms. Read by withTreatment in force.mjs.",
+    "hero": {
+      "brand": "type",
+      "product": "object",
+      "image": "photo",
+      "type": "type",
+      "world": "generative"
+    },
+    "opens": {
+      "centred-stack": [
+        "centred",
+        "sparse"
+      ],
+      "split": [
+        "split-screen"
+      ],
+      "full-bleed-media": [
+        "full-bleed",
+        "image-first"
+      ],
+      "type-mass": [
+        "oversized-type",
+        "typographic"
+      ],
+      "artefact": [
+        "image-first",
+        "sparse"
+      ],
+      "index": [
+        "tabular",
+        "dense"
+      ],
+      "offset": [
+        "asymmetric",
+        "sparse"
+      ],
+      "tool": [
+        "dense",
+        "columns"
+      ]
+    },
+    "trigger": {
+      "load": {
+        "triggers": [
+          "load"
+        ],
+        "motion": [
+          "reveal",
+          "choreography"
+        ]
+      },
+      "scroll": {
+        "triggers": [
+          "scroll"
+        ],
+        "motion": [
+          "storytelling",
+          "scrub"
+        ]
+      },
+      "pointer": {
+        "triggers": [
+          "pointer",
+          "hover"
+        ],
+        "motion": [
+          "feedback",
+          "spatial"
+        ]
+      },
+      "gesture": {
+        "triggers": [
+          "drag",
+          "click"
+        ],
+        "motion": [
+          "physics",
+          "spatial"
+        ]
+      },
+      "key": {
+        "triggers": [
+          "keyboard",
+          "click"
+        ],
+        "motion": [
+          "transition"
+        ]
+      },
+      "time": {
+        "triggers": [
+          "time"
+        ],
+        "motion": [
+          "ambient",
+          "drift"
+        ]
+      }
+    },
+    "sections": {
+      "index": "work-index",
+      "quote": "statement",
+      "media": "gallery",
+      "text": "story",
+      "split": "process",
+      "form": "contact",
+      "cta": "contact",
+      "pricing": "pricing",
+      "footer": "footer"
+    },
+    "tech": {
+      "three": "webgl",
+      "webgpu": "webgl"
+    }
+  },
   "roles": {
     "structure": {
       "categories": [
@@ -802,6 +987,7 @@
       ],
       "prefer": [
         "composition",
+        "section",
         "experience"
       ],
       "tech": [
@@ -843,6 +1029,11 @@
         "motionpath",
         "morphsvg"
       ],
+      "held": {
+        "about": "Parts that serve one piece of content: a form, a sum, a code line, a text with places in a picture. On a whole page they come with that content (compose.mjs, or the brief names it), so they rank a step down as the page's motion reference.",
+        "ids": ["live-sentence", "tabs", "copy-line", "form-states", "lightbox", "thumb-index", "read-the-picture", "as-long-as-you-have", "page-facts", "split-flap", "growth-rings"],
+        "factor": 0.7
+      },
       "finish": {
         "about": "Entrances and surface behaviour: good finish, never the scene a page is remembered for. At these registers the motion reference has to carry an idea, so they rank a step down for that role.",
         "registers": [
@@ -969,6 +1160,7 @@
     "historyProjects": 6,
     "roleFloor": 35,
     "offKind": 0.85,
+    "offLevel": 0.7,
     "adequate": 45,
     "passes": 2,
     "cacheKeep": 24
@@ -987,6 +1179,7 @@
         "id",
         "name",
         "kind",
+        "level",
         "categories",
         "job",
         "principle",
@@ -1011,6 +1204,9 @@
         },
         "kind": {
           "enum": "taxonomy.kinds"
+        },
+        "level": {
+          "enum": "taxonomy.levels"
         },
         "categories": {
           "type": "array",
@@ -1156,6 +1352,39 @@
         },
         "signature": {
           "type": "object"
+        },
+        "origin": {
+          "type": "object",
+          "required": [
+            "kit",
+            "path",
+            "licence",
+            "how",
+            "changed"
+          ],
+          "properties": {
+            "kit": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 5
+            },
+            "licence": {
+              "type": "string"
+            },
+            "how": {
+              "enum": [
+                "ported",
+                "adapted",
+                "reimplemented"
+              ]
+            },
+            "changed": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
         }
       }
     },

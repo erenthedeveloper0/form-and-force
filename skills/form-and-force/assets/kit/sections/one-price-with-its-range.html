@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: one-price-with-its-range</title>
+<!-- F.O.R.C.E. section "one-price-with-its-range". One service, one price quoted as a range and set as the section’s picture; three real jobs stand on it where they fell. No script.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/sections/sec-pricing-range-dominant.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: the range is a drawn line and the jobs stand on it at their true places, one line on what it covers instead of a list, written for our tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #eef3ff; --ff-surface: #d5e0fb; --ff-ink: #101c3f; --ff-muted: #4d5b85; --ff-line: #9caad3; --ff-accent: #1d3fbb; --ff-accent-text: #1d3fbb; --ff-on-accent: #fff; --font-display: 'Schibsted Grotesk', system-ui, sans-serif; --font-text: 'Schibsted Grotesk', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="one-price-with-its-range"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    /* the line runs from 18 to 64 thousand; --at is where a job fell on it */
+    padding: 9vh 0 10vh; & .pr-top { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px var(--gut); padding: 0 var(--gut); } & h2 { margin: 0; font: 500 clamp(22px, 1.9vw, 34px)/1.25 var(--font-text); letter-spacing: -0.02em; max-width: 24ch; } & .pr-top p { margin: 0; font: 400 17px/1.5 var(--font-text); max-width: 34ch; color: var(--ff-muted); }
+    & .pr-fig { margin: 7vh var(--gut) 0; display: flex; justify-content: space-between; align-items: baseline; font: 700 clamp(56px, 13.2vw, 270px)/0.86 var(--font-display); letter-spacing: -0.075em; font-variant-numeric: tabular-nums; } & .pr-fig small { font: 400 20px/1.2 var(--font-text); letter-spacing: 0; color: var(--ff-muted); }
+    & ol { list-style: none; position: relative; margin: 3vh var(--gut) 0; padding: 0; height: 218px; border-top: 6px solid var(--ff-accent); } & li { position: absolute; left: calc(var(--at) * 1%); top: 0; width: 215px; padding: 58px 0 0 14px; border-left: 2px solid var(--ff-ink); font: 400 17px/1.4 var(--font-text); } & li b { display: block; font: 700 27px/1.1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-bottom: 4px; } & li:nth-child(2) { padding-top: 26px; }
+    & .pr-foot { display: grid; grid-template-columns: 2fr 1fr; gap: 24px var(--gut); align-items: end; margin: 5vh var(--gut) 0; font: 400 18px/1.5 var(--font-text); } & .pr-foot p { margin: 0; max-width: 62ch; } & a { justify-self: end; padding: 18px 26px; font: 600 19px/1.1 var(--font-text); color: var(--ff-on-accent); background: var(--ff-accent); text-decoration: none; } & a:is(:hover, :focus-visible) { background: var(--ff-ink); }
+    @media (max-width: 760px) { & .pr-top, & .pr-foot { grid-template-columns: 1fr; } & .pr-fig { font-size: 18.5vw; margin-top: 5vh; } & .pr-fig small { font-size: 16px; } & ol { height: auto; border-top: 0; border-left: 6px solid var(--ff-accent); } & li { position: static; width: auto; padding: 0 0 24px 18px !important; border: 0; } & a { justify-self: stretch; text-align: center; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="one-price-with-its-range" aria-labelledby="pr-h">
+  <div class="pr-top"><h2 id="pr-h">What it costs to have a house drawn, from the first visit to the building permit</h2><p>Kroner, in thousands, without VAT. The last forty jobs lie between these two.</p></div>
+  <p class="pr-fig"><span>18</span><small>to</small><span>64</span></p>
+  <ol aria-label="Three jobs on the range"><li style="--at:7"><b>21</b>A bathroom moved one floor up, Amager</li><li style="--at:39"><b>36</b>A dormer and the stair to it, Valby</li><li style="--at:78"><b>54</b>A whole roof, and a neighbour who was against it, Roskilde</li></ol>
+  <div class="pr-foot"><p>It covers two visits, the drawings, the letters to the town hall and as many telephone calls as that takes. If it goes over the figure we have said, that is our mistake and we pay for it.</p><a href="#ask">Ask where yours would lie</a></div>
+</section>
+</main>
+<p class="ff-credit">A sample office; the jobs and prices are invented and stand where they belong on the line.</p>
+</body>
+</html>

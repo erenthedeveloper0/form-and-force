@@ -14,6 +14,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from support import NODE, ROOT, playwright_dir, require, run
@@ -278,7 +279,7 @@ class Validate(Temp):
         self.assertEqual(out.returncode, 0, out.stdout)
         v = json.loads(out.stdout)
         self.assertTrue(v["ok"], v["errors"])
-        self.assertEqual(v["counts"], {"moment": 38, "surface": 12, "composition": 15, "treatment": 2, "experience": 3})
+        self.assertEqual(v["counts"], {"moment": 64, "surface": 24, "composition": 23, "section": 48, "treatment": 2, "experience": 5})
         self.assertFalse(v["warnings"], v["warnings"])
 
     def test_a_script_reached_through_a_symlink_still_runs(self):
@@ -290,7 +291,7 @@ class Validate(Temp):
 
     def test_every_part_the_loader_can_mount_is_in_the_catalogue_and_on_disk(self):
         cat = load(SCRIPTS / "catalog.json")["entries"]
-        on_disk = {p.stem for d in ("moments", "surfaces") for p in (SKILL / "assets" / "kit" / d).glob("*.js")} - {"gl"}  # gl.js is the surfaces' shared helper
+        on_disk = {p.stem for d in ("moments", "surfaces") for p in (SKILL / "assets" / "kit" / d).glob("*.js")} - {"gl", "ground", "stage"}  # shared helpers of the surfaces and the held scenes
         listed = {e["id"] for e in cat if e["kind"] in ("moment", "surface")}
         self.assertEqual(on_disk, listed)
         for e in cat:
@@ -473,7 +474,7 @@ class Rendered(Temp):
         self.assertEqual(out.returncode, 0, out.stdout[-2000:] + out.stderr)
         r = json.loads(out.stdout)
         self.assertTrue(r["pass"])
-        self.assertEqual(len(r["rows"]), 18, "fifteen layouts and three experiences")
+        self.assertEqual(len(r["rows"]), 76, "23 openings, 48 sections and 5 experiences")
         self.assertEqual({row["id"]: row["problems"] for row in r["rows"] if row["problems"]}, {})
 
     def test_the_new_parts_respond_to_a_hand(self):
@@ -498,7 +499,7 @@ class Rendered(Temp):
 
     def play(self, gallery):
         """kit.mjs check: at 1440, at 390 and with reduced motion, every part mounts, draws, hides nothing and cleans up."""
-        out = run([NODE, str(SCRIPTS / "kit.mjs"), "check", str(SKILL / "assets" / "kit" / gallery), "--out", os.path.join(self.dir, "check")],
+        out = run([NODE, str(SCRIPTS / "kit.mjs"), "check", str(SKILL / "assets" / "kit" / gallery), "--out", os.path.join(self.dir, "check", Path(gallery).stem)],
                   cwd=self.dir, env=self.env_pw(), timeout=240)
         self.assertEqual(out.returncode, 0, out.stdout[-3000:] + out.stderr[-1000:])
         self.assertIn("KIT CHECK: PASS (1440, 390, 1440 reduced)", out.stdout)
@@ -522,6 +523,33 @@ class Rendered(Temp):
         self.assertIn("material-seam yes", out.stdout, out.stdout[-600:] + out.stderr[-600:])
         self.assertEqual(out.returncode, 0, out.stdout[-600:])
 
+    def test_the_sections_that_mount_a_part_play_and_clean_up(self):
+        pages = [p for p in sorted((SKILL / "assets" / "kit" / "sections").glob("*.html")) if "data-ff=" in p.read_text(encoding="utf-8")]
+        with ThreadPoolExecutor(3) as pool:      # each in a browser of its own
+            runs = {p.stem: pool.submit(self.play, f"sections/{p.name}") for p in pages}
+        for name, done in runs.items():
+            with self.subTest(name):
+                done.result()
+
+    def test_the_held_scenes_play_and_clean_up(self):
+        self.play("gallery-held.html")
+
+    def test_the_grounds_play_and_clean_up(self):
+        self.play("gallery-grounds.html")
+
+    def test_what_the_hand_moves_plays_and_cleans_up(self):
+        self.play("gallery-hand.html")
+
+    def test_a_machine_with_slow_frames_still_gets_its_photograph(self):
+        """GSAP counts a frame of half a second as 33 ms, so the plates played for most of a minute over a photograph that was not there yet."""
+        script = Path(self.dir, "slow.mjs")
+        script.write_text(SLOW)
+        out = run([NODE, str(script), str(SCRIPTS / "browser.mjs"), str(SKILL / "assets" / "kit")], env=self.env_pw(), timeout=90)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        r = json.loads(out.stdout.strip().splitlines()[-1])
+        self.assertTrue(r["printed"], "the photograph never stood")
+        self.assertEqual([r["opacity"], r["plates"]], ["1", 0])
+
     def test_the_surfaces_play_and_clean_up(self):
         self.play("gallery-surfaces.html")
 
@@ -534,6 +562,17 @@ class Rendered(Temp):
         self.assertEqual(r["before"], {"keys": 0, "rest": 0}, "nothing shows before its entrance, so nothing blinks out")
         self.assertEqual(r["gist"], {"keys": 1, "rest": 0}, "the key words stand alone: the rest would sit on top of them")
         self.assertEqual(r["text"], r["source"], "it settles on the page's own sentence")
+
+
+SLOW = r"""
+const [browserFile, kit] = process.argv.slice(2), { launch, serve } = await import('file://' + browserFile), site = await serve(kit), b = await launch('slow'), p = await b.newPage({ viewport: { width: 1000, height: 800 } });
+await p.goto(site.origin + '/sections/three-distances.html', { waitUntil: 'load' });
+await p.evaluate(() => { const tick = () => { const t = performance.now(); while (performance.now() - t < 520); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+const r = await p.evaluate(async () => { const { scope } = await import('/ff-kit.js'), f = document.createElement('figure'); f.dataset.ff = 'plate-register'; f.style.cssText = 'width:600px;margin:0'; f.innerHTML = '<img src="/placeholders/above.svg" alt="" width="600" height="400" style="width:100%">'; document.querySelector('main').prepend(f); scrollTo(0, 0);
+  const t0 = performance.now(); await scope(f.parentNode); while (!f.dataset.ffPrinted && performance.now() - t0 < 20000) await new Promise((r) => setTimeout(r, 200));
+  return { printed: f.dataset.ffPrinted || null, opacity: getComputedStyle(f.querySelector('img')).opacity, plates: f.querySelectorAll('.ff-plates').length }; });
+console.log(JSON.stringify(r)); await b.close(); await site.close(); process.exit(0);
+"""
 
 
 DRIVE = r"""

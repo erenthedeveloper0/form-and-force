@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: is-anybody-there</title>
+<!-- F.O.R.C.E. section "is-anybody-there". How to reach them, set to the width of the page, under a band that shows whether anybody is there now. Part: open-hours. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Albert+Sans:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #1b2f8a; --ff-surface: #2a409f; --ff-ink: #f4f0e1; --ff-muted: #c3cbee; --ff-line: #5367bd; --ff-accent: #ffb3a1; --ff-accent-text: #ffb3a1; --ff-on-accent: #1b2f8a; --font-display: 'Young Serif', Georgia, serif; --font-text: 'Albert Sans', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="is-anybody-there"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; container-type: inline-size;
+    & a { color: inherit; } & a:focus-visible { outline: 3px solid var(--ff-accent); outline-offset: 4px; }
+    & h2 { margin: 0; padding: var(--gut) var(--gut) 0; font: 500 17px/1.4 var(--font-text); color: var(--ff-muted); }
+    & [data-ff="open-hours"] { display: contents; }
+    & [data-ff-now] { margin: 0; padding: 14px var(--gut) clamp(26px, 5vh, 56px); max-width: 27ch; font: 400 clamp(26px, 2.6vw, 44px)/1.16 var(--font-display); text-wrap: balance; }
+    /* the day runs from edge to edge: its two ends are the page's */
+    & .ff-band { --ff-band: clamp(52px, 9vh, 96px); margin-bottom: 30px; } & .ff-band small { font: 500 14px/1 var(--font-text); color: var(--ff-muted); } & .ff-band small:first-of-type { margin-left: var(--gut); } & .ff-band small:last-of-type { margin-left: calc(var(--gut) * -1); }
+    & table { align-self: start; margin: 22px var(--gut) 0; border-collapse: collapse; } & tbody { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 14px; } & tr { display: grid; align-content: start; padding-top: 10px; border-top: 2px solid transparent; } & th, & td { padding: 0; text-align: start; font: 400 15px/1.45 var(--font-text); color: var(--ff-muted); } & th { font-weight: 600; }
+    & tr[aria-current] { border-color: var(--ff-accent); } & tr[aria-current] > * { color: var(--ff-ink); }
+    /* the address: set the factor so that yours fills the width (100 divided by its length in ems) */
+    & .at-mail { display: block; padding: 5vh var(--gut) calc(var(--gut) * 0.7); font: 400 calc((100cqw - 2 * var(--gut)) / 9.62)/1 var(--font-display); letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; } & .at-mail:hover { color: var(--ff-accent); }
+    & .at-too { display: flex; flex-wrap: wrap; gap: 6px 2.4em; margin: 0; padding: 0 var(--gut) var(--gut); font: 400 17px/1.4 var(--font-text); }
+    grid-template-rows: auto auto auto 1fr auto auto;
+    @media (max-width: 760px) {
+      & tbody { grid-template-columns: 1fr; } & tr { grid-template-columns: 7.2em 1fr; padding: 7px 0; border-top: 1px solid var(--ff-line); } & tr[aria-current] { border-top: 1px solid var(--ff-accent); } & th, & td { font-size: 16px; }
+      & .at-mail { white-space: normal; font-size: calc((100cqw - 2 * var(--gut)) / 7.05); line-height: 1.02; }
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="is-anybody-there" aria-labelledby="at-h">
+  <h2 id="at-h">Write to the forge, or ring</h2>
+  <div data-ff="open-hours" data-ff-opts='{"zone":"Europe/Lisbon","shut":["2026-12-25","2027-01-01"],"say":{"now":"It is {now} at the forge.","open":"Somebody answers until {until}.","shut":"Nobody is here now. We are back {day} at {from}."}}'>
+    <p data-ff-now>Somebody answers from Monday to Saturday.</p>
+    <table aria-label="When somebody answers, in Lisbon time"><tbody>
+      <tr data-ff-day="1" data-open="8:00-12:30 14:00-18:00"><th scope="row">Monday</th><td>8:00 to 12:30<br>14:00 to 18:00</td></tr>
+      <tr data-ff-day="2" data-open="8:00-12:30 14:00-18:00"><th scope="row">Tuesday</th><td>8:00 to 12:30<br>14:00 to 18:00</td></tr>
+      <tr data-ff-day="3" data-open="8:00-12:30 14:00-18:00"><th scope="row">Wednesday</th><td>8:00 to 12:30<br>14:00 to 18:00</td></tr>
+      <tr data-ff-day="4" data-open="8:00-12:30 14:00-20:00"><th scope="row">Thursday</th><td>8:00 to 12:30<br>14:00 to 20:00</td></tr>
+      <tr data-ff-day="5" data-open="8:00-12:30 14:00-17:00"><th scope="row">Friday</th><td>8:00 to 12:30<br>14:00 to 17:00</td></tr>
+      <tr data-ff-day="6" data-open="9:00-13:00"><th scope="row">Saturday</th><td>9:00 to 13:00</td></tr>
+      <tr data-ff-day="7"><th scope="row">Sunday</th><td>Shut</td></tr>
+    </tbody></table>
+  </div>
+  <a class="at-mail" href="mailto:rita@forge.example">rita@<wbr>forge.example</a>
+  <p class="at-too"><a href="tel:+351000000000">+351 000 000 000 (sample)</a><span>Rita reads it herself, and answers the same day.</span></p>
+</section>
+</main>
+<p class="ff-credit">A sample forge: the name, the hours and the address are invented.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

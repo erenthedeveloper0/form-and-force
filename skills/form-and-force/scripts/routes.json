@@ -151,6 +151,16 @@
    ]
   },
   {
+   "stage": "direct",
+   "ref": "references/writing.md",
+   "sections": "§1–8",
+   "why": "The words, before any sketch: what this is, the one action, a point for each section, and no figure without a source.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
    "stage": "derive",
    "ref": "references/taste.md",
    "sections": "§3–13",
@@ -218,7 +228,7 @@
   {
    "stage": "derive",
    "ref": "assets/page-plan.md",
-   "why": "The section ledger, the media plan and the conventions kept, written before building so the device reaches past the first screen without becoming a costume.",
+   "why": "The conventions kept, the media plan, and how far the device and the motion reach down the page. How each section stands is in .ff/layout.json.",
    "scopes": [
     "L",
     "XL"
@@ -260,6 +270,16 @@
    "stage": "build",
    "ref": "assets/builder-rules.md",
    "why": "Files, tests at every width, reduced motion and limits for whoever builds an act.",
+   "scopes": [
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "build",
+   "ref": "references/writing.md",
+   "sections": "§6, §9",
+   "why": "What may be written while building, and how the page is held to its draft.",
    "scopes": [
     "L",
     "XL"
@@ -733,6 +753,24 @@
      "stage": "derive",
      "ref": "references/imagery-sourcing.md",
      "why": "Finding licensed photographs, generating sample stills, preparing and crediting them.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    }
+   ]
+  },
+  "picture": {
+   "about": "The design arrives as a picture: a screenshot, a mock-up or a generated image of a page to build.",
+   "refs": [
+    {
+     "stage": "direct",
+     "ref": "references/project-modes.md",
+     "sections": "§18",
+     "why": "How to measure a picture of a page, what it cannot tell, and how to compare the build with it.",
      "scopes": [
       "S",
       "M",

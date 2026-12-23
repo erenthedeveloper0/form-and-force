@@ -9,6 +9,11 @@
 //   <body data-ff="page-transition" data-ff-opts='{"from":"bottom"}'> … </body>
 // opts: from (bottom|top|left|right, "bottom"), colour (CSS colour, var(--ff-ink)),
 //       label (a word shown on the panel while it covers, none).
+// From an index into a case, the picture that was pressed can travel instead: it grows into the next page's lead picture and
+// no panel is shown. Mark it data-ff-carry inside its link, mark the lead picture there data-ff-carried, and put
+//   @view-transition { navigation: auto; }
+// into the stylesheet of both pages. A browser without view transitions between pages, or a page without that line, shows
+// the panel as before.
 // Under reduced motion, links navigate at once and no page opens covered.
 export const meta = { gsap: [] };
 
@@ -54,18 +59,24 @@ export default function mount(el, o, { gsap, tokens }) {
     if (url.pathname === location.pathname && url.search === location.search) return false;   // the same page: a hash link or a reload
     return url;
   };
+  // Can a picture travel from here? Only where the browser does it and this page has asked for it.
+  const travels = () => { if (!('CSSViewTransitionRule' in window)) return false; for (const s of document.styleSheets) { try { for (const r of s.cssRules) if (r instanceof CSSViewTransitionRule) return true; } catch { /* another origin's sheet */ } } return false; };
+  let carried = null;
+  const name = (v) => root.querySelectorAll('[data-ff-carried]').forEach((x) => { x.style.viewTransitionName = v; });   // a name stands on one element of a page
   const go = (href) => { if (leaving) return; leaving = true; clearTimeout(fallback); location.assign(href); };
   const onClick = (e) => {
     const a = e.target.closest('a[href]');
     const url = ours(a, e);
     if (!url) return;
+    const picture = a.querySelector('[data-ff-carry]') || (a.matches('[data-ff-carry]') && a);
+    if (picture && travels()) { name('none'); carried = picture; carried.style.viewTransitionName = 'ff-carried'; return; }   // the browser follows the link itself, and joins the two pictures
     e.preventDefault();
     store.set();
     gsap.to(veil, { clipPath: FULL, duration: tokens.move, ease: tokens.enter, onComplete: () => go(url.href) });
     fallback = setTimeout(() => go(url.href), 1200);   // never hold the visitor: navigate even if the wipe stalls
   };
   // Back and forward restore a page from memory with its cover still up: take it down at once.
-  const onShow = (e) => { if (e.persisted) { clearTimeout(fallback); leaving = false; store.clear(); gsap.set(veil, { clipPath: SHUT[from] }); } };
+  const onShow = (e) => { if (e.persisted) { if (carried) { carried.style.viewTransitionName = ''; carried = null; name(''); } clearTimeout(fallback); leaving = false; store.clear(); gsap.set(veil, { clipPath: SHUT[from] }); } };
   document.addEventListener('click', onClick);
   window.addEventListener('pageshow', onShow);
   return {
@@ -77,6 +88,7 @@ export default function mount(el, o, { gsap, tokens }) {
       gsap.killTweensOf(veil);
       veil.remove();
       root.classList.remove('ff-arrive');
+      if (carried) carried.style.viewTransitionName = '';
     },
   };
 }

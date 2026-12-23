@@ -28,6 +28,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch } from './browser.mjs';
+import { grammarOf, layoutOf } from './composition.mjs';
+import { passage } from './copy.mjs';
 import { filled, said } from './concept.mjs';
 import { fileDigest, latest, loadEvidence, record } from './evidence.mjs';
 import { historyFile, loadHistory, projectId, rememberTaste } from './history.mjs';
@@ -68,11 +70,14 @@ const needPlan = (b) => { if (!b.plan || !b.plan.chosen) throw new Stop('no fram
 const readFlow = (f) => { let d; try { d = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { throw new Stop(`${path.relative(process.cwd(), f)} ${e.code === 'ENOENT' ? 'is not there' : 'is not JSON'}`, 2); } const wrong = shapeError(d, SHAPES.flow); if (wrong) throw new Stop(`${path.relative(process.cwd(), f)}: ${wrong}`, 2); return d; };
 const drafts = (b) => Object.fromEntries(DRAFTS.filter((k) => fs.existsSync(path.join(scoresDir(b), `${k}.json`))).map((k) => [k, readFlow(path.join(scoresDir(b), `${k}.json`))]));
 
+// The words were written before the sketches (.ff/copy.json); each act starts with those of its row.
+function wordsOf(b, row) { let d = null; try { d = JSON.parse(fs.readFileSync(path.join(b.dir, '.ff', 'copy.json'), 'utf8')); } catch { /* an older build has none */ } const s = d && list(d.sections).find((x) => x && x.id === row); return s ? passage(s) : ''; }
+
 // ---- three drafts ----------------------------------------------------------------------------------
 export function draft(b, arc) {
   const rows = list(b.taste && b.taste.ledger), t = b.treatment || {}, sigRow = ((b.taste && list(b.taste.spend)[0]) || {}).on || 'open', step = arc && arc.step ? `<${arc.step}>` : undefined;
   const act = (r, i, last) => ({ id: `A${i + 1}`, row: r.id, title: '<a few words, as the visitor would call it>', beat: r.id === 'open' ? 'O1 SIG' : r.id, role: i === 0 ? 'open' : r.section === 'form' ? 'act' : last ? 'close' : 'explain | prove | decide', loud: r.loud, screens: i === 0 ? 2 : 1.5, held: 0, ...(step ? { step } : {}),
-    task: r.job, technique: r.loud === 'quiet' ? null : '<technique id, or null in a quiet act>', fact: '<fact id>', earned: '<why this technique is true here>', shows: '<what is seen to happen, in this act\'s own terms>', copy: '',
+    task: r.job, technique: r.loud === 'quiet' ? null : '<technique id, or null in a quiet act>', fact: '<fact id>', earned: '<why this technique is true here>', shows: '<what is seen to happen, in this act\'s own terms>', copy: wordsOf(b, r.id),
     ...(i ? { enter: { handoff: '<hand-off id>', crosses: '<what goes over the seam>', how: '<what the visitor sees while the last act becomes this one>' } } : {}),
     owner: r.id === sigRow ? 'signature' : `builder-${i}`, details: ['<one input, one change>'], reduced: '<the designed still version>', phone: '<the designed touch version>',
     ...(r.loud === 'loud' ? { material: { kind: 'type | code | interface | model | photo | film | scan', what: '<the surface, the light on it, what is seen up close>', origin: '<for anything brought in: polyhaven:<id>, ambientcg:<id>, a page, the owner>', licence: '<CC0, CC BY, own work, the owner\'s>', lit: '<for code: the light map or scan it is lit or surfaced with>' } } : {}) });
@@ -335,10 +340,16 @@ ${VOCAB.atmosphere.filter((k) => filled((flow.atmosphere || {})[k])).map((k) => 
 The lead adds grain and grade once, for the whole page. You add none.
 `;
 }
-function actBrief(flow, a, taste) {
+// How the section stands, as it was drawn (.ff/layout.json): a builder starts from the boxes, not from a habit.
+function standsAs(dir, row) {
+  let doc = null; try { doc = JSON.parse(fs.readFileSync(path.join(dir, '.ff', 'layout.json'), 'utf8')); } catch { return []; }
+  const r = list(doc && doc.sections).find((x) => x && x.id === row); if (!r || r.take === 'sketch' || filled(r.plain) || !filled(r.take)) return [];
+  const l = layoutOf(r.take), g = grammarOf(r); return ['', `## How it stands: ${l ? l.name : 'its own layout'}`, '', `${filled(r.how) ? r.how : l ? l.how : ''}`, '', `- With the heading covered it still says: ${r.seen}`, `- ${Object.entries(g).map(([k, v]) => `${k} ${v}`).join(', ')}`, `- At 390: ${r.phone}`, ...(l ? [`- Not: ${l.trap}`] : []), ...(l && l.kit ? [`- To study, never to copy: node force.mjs show ${l.kit}`] : [])];
+}
+function actBrief(flow, a, taste, dir) {
   const i = flow.acts.indexOf(a), t = techOf(a.technique), sig = flow.signature || {}, row = list(taste && taste.ledger).find((r) => r.id === a.row), prev = flow.acts[i - 1], next = flow.acts[i + 1], h = a.enter && handoffOf(a.enter.handoff), nh = next && next.enter && handoffOf(next.enter.handoff);
   return [`# ${a.id}: ${a.title}`, '', `${a.role}, ${a.loud}, ${a.screens} screen${Number(a.screens) === 1 ? '' : 's'}${a.held ? `, of which ${a.held} held` : ''}.${a.beat ? ` Beat: ${a.beat}.` : ''}${a.step ? ` Its step in the arc: ${a.step}.` : ''}`, '', `**The visitor's task here:** ${a.task}`,
-    ...(row ? ['', `**From the ledger (${row.id}):** its one job: ${row.job} What leads: ${row.dominant}. Words: ${a.words || row.words} at most. Already left out: ${row.cut}`] : []), '', `**The words:** ${filled(a.copy) ? a.copy : 'not given yet. Ask the lead for them before you set any: words are not a builder\'s to invent.'}`,
+    ...(row ? ['', `**From the ledger (${row.id}):** its one job: ${row.job} What leads: ${row.dominant}. Words: ${a.words || row.words} at most. Already left out: ${row.cut}`] : []), '', `**The words:** ${filled(a.copy) ? a.copy : 'not given yet. Ask the lead for them before you set any: words are not a builder\'s to invent.'}`, ...standsAs(dir, a.row),
     '', ...(t ? [`## What happens: ${t.name}`, '', ...(a.shows ? [a.shows, ''] : []), `The kind of thing it is: ${t.does}.`, '', `- True here because: ${a.earned} (${a.fact})`, `- Nearest kit parts: ${t.kit.length ? `${t.kit.join(', ')} (kit.mjs show <id>)` : 'none; write it'}`, `- Less motion: ${a.reduced}`, `- Phone: ${a.phone}`] : ['## Nothing performs here', '', 'A quiet act: familiar forms, set with great care.']),
     ...(a.material ? ['', `## Made of`, '', `${a.material.kind}: ${a.material.what}${filled(a.material.origin) ? ` From ${a.material.origin}, ${a.material.licence}.` : ''}${filled(a.material.lit) ? ` Lit or surfaced with ${a.material.lit}.` : ''} Its files are in the project already, or the lead fetches them. Never draw in code what a scan or a photograph should be.`] : []),
     ...(a.id === sig.act ? ['', '## This is the signature', '', `It was chosen by eye and has passed on its own. Bring \`.ff/spike/\` into the page unchanged in kind. Keyboard: ${sig.keyboard} Phone: ${sig.phone} Less motion: ${sig.reduced}`] : []),
@@ -358,7 +369,7 @@ function handoff() {
   const shared = path.join(b.dir, '.ff', 'shared'), tokens = path.join(b.dir, '.ff', 'tokens.css'), words = contract(flow, { brief: b.plan && b.plan.brief, shared: sharedFiles(shared) }), seams = seamsOf(flow);
   for (const [who, acts] of Object.entries(builders)) {
     const to = path.join(out, who.replace(/[^\w-]+/g, '-')), near = seams.filter((s) => acts.some((a) => a.id === s.from || a.id === s.to)).map((s) => s.id);
-    put(path.join(to, 'brief.md'), acts.map((a) => actBrief(flow, a, b.taste)).join('\n\n---\n\n')); put(path.join(to, 'contract.md'), words);
+    put(path.join(to, 'brief.md'), acts.map((a) => actBrief(flow, a, b.taste, b.dir)).join('\n\n---\n\n')); put(path.join(to, 'contract.md'), words);
     put(path.join(to, 'taste.md'), `# What this page is, and is not\n\nEvery builder works to this one filter. Where a brief leaves something open, this decides.\n\n\`\`\`\n${sheet(b.taste, ctx)}\n\`\`\`\n`);
     fs.copyFileSync(path.join(HERE, '..', 'assets', 'builder-rules.md'), path.join(to, 'rules.md')); fs.copyFileSync(STAGE, path.join(to, 'ff-stage.js')); if (fs.existsSync(tokens)) fs.copyFileSync(tokens, path.join(to, 'tokens.css'));
     for (const id of [...acts.map((a) => a.id), ...near]) for (const w of [1440, 390]) { const f = boardShot(b.dir, id, w); if (fs.existsSync(f)) { fs.mkdirSync(path.join(to, 'frames'), { recursive: true }); fs.copyFileSync(f, path.join(to, 'frames', path.basename(f))); } }

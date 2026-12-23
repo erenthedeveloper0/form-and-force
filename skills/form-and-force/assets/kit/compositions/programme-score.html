@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composition: programme-score</title>
+<!-- F.O.R.C.E. composition "programme-score" (structure: matrix, strata). The programme is the opening, written as a score: a staff for every stage, time to scale across the page, and each act as long as it plays and as tall as it is loud. Read across for one stage, down for one moment. No script. Pairs with split-flap, folded-plan, rising-columns. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@400..900&amp;family=Instrument+Sans:wght@400;600&amp;display=swap">
+<style data-ff-demo>
+  /* Shown when the layout is opened on its own; a sketch takes the layout below with its own tokens. */
+  :root { --ff-ground: #f0e9dc; --ff-surface: #ded4c0; --ff-ink: #16110c; --ff-muted: #5c5145; --ff-line: #b6a88f; --ff-accent: #e4002b; --ff-accent-text: #b80023; --ff-on-accent: #fff; --font-display: 'Big Shoulders', Impact, sans-serif; --font-text: 'Instrument Sans', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-composition="programme-score"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    --h: 10; min-height: 100svh; display: grid; grid-template-rows: auto auto 1fr; padding: var(--gut) 0 0; & header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px var(--gut); padding: 0 var(--gut); } & h1 { margin: 0; font: 800 clamp(60px, 11.6vw, 236px)/0.76 var(--font-display); letter-spacing: -0.035em; text-transform: uppercase; } & header p { margin: 0; font: 400 18px/1.45 var(--font-text); max-width: 27ch; } & header a { color: var(--ff-accent-text); font-weight: 600; display: inline-block; padding: 8px 0; text-underline-offset: 4px; }
+    & .ps-hours { display: flex; margin: 34px 0 0 118px; padding: 0; list-style: none; font: 600 16px/1 var(--font-text); font-variant-numeric: tabular-nums; } & .ps-hours li { flex: 1; padding-bottom: 9px; }
+    & .ps-staves { display: grid; grid-template-rows: repeat(4, 1fr); min-height: 440px; } & .ps-staves > section { position: relative; display: grid; grid-template-columns: 118px 1fr; border-top: 1px solid var(--ff-ink); } & h2 { margin: 0; padding: 12px 0 0 var(--gut); font: 600 18px/1.2 var(--font-text); }
+    /* one hour is a tenth of the staff: the hours stand on hairlines through all four */
+    & .ps-acts { position: relative; margin: 0; padding: 0; list-style: none; background: repeating-linear-gradient(90deg, var(--ff-line) 0 1px, transparent 1px calc(100% / var(--h))); } & .ps-acts li { position: absolute; bottom: 0; left: calc(var(--a) / var(--h) * 100%); width: calc((var(--b) - var(--a)) / var(--h) * 100% - 3px); height: calc(var(--l) * 92%); }
+    & .ps-acts a { display: flex; flex-direction: column; justify-content: space-between; height: 100%; box-sizing: border-box; padding: 7px 9px; overflow: clip; color: var(--ff-ground); background: var(--ff-ink); text-decoration: none; transition: background-color var(--dur-quick, 180ms); } & .ps-acts a:is(:hover, :focus-visible) { background: var(--ff-accent-text); outline: 0; } & .ps-acts a:focus-visible { box-shadow: 0 0 0 3px var(--ff-ground), 0 0 0 6px var(--ff-accent-text); } & .ps-acts b { font: 700 clamp(18px, 1.72vw, 33px)/0.94 var(--font-display); letter-spacing: -0.005em; } & .ps-acts small { font: 400 15px/1 var(--font-text); font-variant-numeric: tabular-nums; } & .ps-acts li.is-soft { display: flex; flex-direction: column-reverse; } & .ps-acts li.is-soft a { overflow: visible; padding: 0; } & .ps-acts li.is-soft b { position: absolute; left: 0; bottom: calc(100% + 5px); color: var(--ff-ink); white-space: nowrap; } & .ps-acts li.is-soft small { padding: 7px 9px; } & .ps-acts .is-head a { background: var(--ff-accent); }
+    @media (max-width: 860px) {
+      /* the score is turned: time runs down, the four stages stand side by side */
+      --u: 86px; & header { grid-template-columns: 1fr; } & .ps-hours { position: absolute; margin: 0; } & h1 { font-size: 21vw; line-height: 0.82; } & .ps-hours { position: static; display: none; }
+      & .ps-staves { grid-template: auto / repeat(4, 1fr); margin-top: 26px; min-height: 0; } & .ps-staves > section { grid-template: auto 1fr / 1fr; border-top: 0; border-left: 1px solid var(--ff-ink); } & h2 { padding: 0 0 12px 8px; } & .ps-acts { height: calc(var(--u) * var(--h)); background: repeating-linear-gradient(var(--ff-line) 0 1px, transparent 1px var(--u)); }
+      & .ps-acts li { left: 0; bottom: auto; top: calc(var(--a) * var(--u)); height: calc((var(--b) - var(--a)) * var(--u) - 3px); width: 100%; min-height: 0; } & .ps-acts a { padding: 6px 7px; width: calc(62% + var(--l) * 38%); } & .ps-acts b { font-size: 19px; } & .ps-acts small { order: -1; margin-bottom: 4px; } & .ps-acts a { justify-content: start; } & .ps-acts li.is-soft { display: block; } & .ps-acts li.is-soft a { overflow: clip; padding: 6px 7px; } & .ps-acts li.is-soft b { position: static; color: inherit; white-space: normal; } & .ps-acts li.is-soft small { padding: 0; }
+    }
+  }
+</style>
+</head>
+<body>
+<main data-ff-composition="programme-score">
+  <header><h1>Loud Saturday</h1><p>Four stages in a brickworks, 15 August, from two until midnight. As tall as it is loud. <a href="#tickets">A ticket, €38</a></p></header>
+  <ol class="ps-hours" aria-hidden="true"><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li><li>23</li></ol>
+  <div class="ps-staves"><section aria-label="Quarry"><h2>Quarry</h2><ol class="ps-acts"><li class="is-soft" style="--a:1;--b:2.25;--l:0.42"><a href="#mirel-oduya"><b>Mirel Oduya</b><small>15:00</small></a></li><li style="--a:3;--b:4;--l:0.7"><a href="#sleet"><b>Sleet</b><small>17:00</small></a></li><li style="--a:5.5;--b:7;--l:0.86"><a href="#halden-and-kin"><b>Halden & Kin</b><small>19:30</small></a></li><li class="is-head" style="--a:8;--b:9.75;--l:1"><a href="#nattergal"><b>Nattergal</b><small>22:00</small></a></li></ol></section><section aria-label="Kiln"><h2>Kiln</h2><ol class="ps-acts"><li class="is-soft" style="--a:0.5;--b:1.75;--l:0.3"><a href="#four-women-humming"><b>Four Women Humming</b><small>14:30</small></a></li><li style="--a:2.5;--b:3.5;--l:0.56"><a href="#oro"><b>Oro</b><small>16:30</small></a></li><li style="--a:4.5;--b:6;--l:0.62"><a href="#ines-varga-trio"><b>Ines Varga Trio</b><small>18:30</small></a></li><li style="--a:7;--b:8.25;--l:0.8"><a href="#the-late-post"><b>The Late Post</b><small>21:00</small></a></li></ol></section><section aria-label="Loft"><h2>Loft</h2><ol class="ps-acts"><li class="is-soft" style="--a:1.5;--b:3;--l:0.36"><a href="#tape-club"><b>Tape Club</b><small>15:30</small></a></li><li class="is-soft" style="--a:4;--b:5;--l:0.48"><a href="#selma"><b>Selma</b><small>18:00</small></a></li><li style="--a:6;--b:7.25;--l:0.74"><a href="#pilot"><b>Pilot</b><small>20:00</small></a></li><li style="--a:8.25;--b:10;--l:0.95"><a href="#vektor"><b>Vektor</b><small>22:15</small></a></li></ol></section><section aria-label="Yard"><h2>Yard</h2><ol class="ps-acts"><li class="is-soft" style="--a:0;--b:2;--l:0.34"><a href="#for-children"><b>For children</b><small>14:00</small></a></li><li class="is-soft" style="--a:3;--b:5;--l:0.5"><a href="#anyone"><b>Anyone</b><small>17:00</small></a></li><li style="--a:6.25;--b:7.25;--l:0.9"><a href="#brass-walking"><b>Brass, walking</b><small>20:15</small></a></li></ol></section></div>
+</main>
+<p class="ff-credit">A sample festival; acts and loudness are invented. Times come from the programme, and the height from something true: loudness, places, or how full it was last year.</p>
+</body>
+</html>

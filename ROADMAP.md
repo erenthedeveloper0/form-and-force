@@ -35,7 +35,9 @@ The concept stage asks for ideas the kit has no part for. 0.5.1 deferred these o
 - **Templates the scan cannot read** (Pug, Haml, Slim, Razor, JSP, HEEx, Go HTML): rules for the most common, so fewer projects end with incomplete coverage.
 - **Headed rendering for WebGL:** an option for the rendered tools to use a headed browser, for experiences that stall headless.
 - **Timings in the gate:** the audit holds images and scripts to a weight limit in one run; loading and frame times measured over several loads are not judged yet.
-- **Section layouts, not only openings:** the catalogue's layouts compose a first screen and its continuation; a pricing page, a specification table and a long case study have no layout built for them yet, and F.O.R.C.E. says so instead of pretending.
+- **The enlarged kit against the smaller one:** pages built from the same briefs with and without the ported and new parts, judged blind. More to choose from has not been shown to give better pages ([what is not known](docs/development/taste-kit.md#what-is-not-known)).
+- **Turned things from a drawing file:** `cut-and-whole` takes its section as points; reading them from an SVG or DXF would save a maker the typing.
+- **The layout tool against people:** whether pages planned with `compose.mjs` are judged better than pages without it has not been measured.
 - **Retrieval beyond English:** the brief is read with English aliases; another language falls back to the site type's playbook.
 - **A stress test for the first screen:** long names, translated headlines and missing images, rendered at every jury width.
 - **Research upkeep:** a manual browser check of the Deep Beauty reference, and a periodic external link audit ([research gaps](research/RESEARCH_GAPS.md)).

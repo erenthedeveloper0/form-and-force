@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: ours-in-one-column</title>
+<!-- F.O.R.C.E. section "ours-in-one-column". Two ways side by side: ours is one solid bar from the top of the table to the action at its foot, the usual one stands plain beside it. A real table, no script.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/sections/sec-comparison-own-column-band.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: a real table instead of grid roles, the last row says what is not done, the action is the foot of the bar at every width, written for our tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #f3f1fa; --ff-surface: #e0dcf0; --ff-ink: #1d1838; --ff-muted: #5d5779; --ff-line: #aaa4c4; --ff-accent: #ffb400; --ff-accent-text: #7a4b00; --ff-on-accent: #1d1838; --font-display: 'Outfit', system-ui, sans-serif; --font-text: 'Outfit', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="ours-in-one-column"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    padding: 9vh var(--gut) 11vh; display: grid; grid-template-columns: 4fr 8fr; column-gap: var(--gut); align-items: start;
+    & h2 { margin: 0; font: 500 clamp(34px, 4vw, 78px)/1 var(--font-display); letter-spacing: -0.04em; } & .oo-say { margin: 22px 0 0; max-width: 30ch; font: 400 18px/1.5 var(--font-text); color: var(--ff-muted); }
+    & table { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 19px/1.35 var(--font-text); } & caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } & :is(th, td) { text-align: start; font-weight: 400; padding: 15px 22px 15px 0; vertical-align: baseline; } & col:first-child { width: 28%; } & col:nth-child(2) { width: 42%; }
+    & :is(td, th).oo-us { background: var(--ff-accent); color: var(--ff-on-accent); padding-inline: 28px; font-weight: 500; font-size: 22px; } & thead .oo-us { font: 600 clamp(28px, 2.6vw, 48px)/1 var(--font-display); letter-spacing: -0.03em; padding-block: 34px 26px; } & thead th:last-child { font-weight: 500; vertical-align: bottom; padding-bottom: 26px; } & :is(td, th):last-child { padding-left: 26px; color: var(--ff-muted); } & tbody th { color: var(--ff-muted); }
+    & tfoot .oo-us { padding-block: 26px 30px; } & a { display: block; padding: 18px 20px; text-align: center; font: 600 20px/1.1 var(--font-text); color: var(--ff-accent); background: var(--ff-on-accent); text-decoration: none; } & a:is(:hover, :focus-visible) { outline: 3px solid var(--ff-on-accent); outline-offset: 3px; }
+    @media (max-width: 760px) { grid-template-columns: 1fr; row-gap: 5vh; & table { font-size: 16px; } & col:first-child { width: 27%; } & col:nth-child(2) { width: 43%; } & :is(th, td) { padding: 11px 8px 11px 0; } & :is(td, th).oo-us { padding-inline: 12px; font-size: 17px; } & :is(td, th):last-child { padding-left: 12px; padding-right: 0; } & a { padding: 16px 8px; font-size: 17px; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="ours-in-one-column" aria-labelledby="oo-h">
+  <div><h2 id="oo-h">A morning, not ten minutes</h2><p class="oo-say">What a first visit is here, beside what it is in most places. We worked in most places.</p></div>
+  <table><caption>A first visit with us and in most surgeries</caption><colgroup><col><col><col></colgroup><thead><tr><td></td><th scope="col" class="oo-us">With us</th><th scope="col">In most places</th></tr></thead><tbody><tr><th scope="row">First visit</th><td class="oo-us">75 minutes</td><td>10 minutes</td></tr><tr><th scope="row">Who you see</th><td class="oo-us">One doctor, every time</td><td>Whoever is on</td></tr><tr><th scope="row">Blood results</th><td class="oo-us">Rung through by the doctor</td><td>By letter</td></tr><tr><th scope="row">Between visits</th><td class="oo-us">You write, we answer that day</td><td>You book again</td></tr><tr><th scope="row">What we do not do</th><td class="oo-us">Anything that can wait</td><td>The same, we think</td></tr></tbody><tfoot><tr><td></td><td class="oo-us"><a href="#book">Ask for a morning</a></td><td></td></tr></tfoot></table>
+</section>
+</main>
+<p class="ff-credit">A sample surgery. The comparison is invented; a real one is true of both columns, and says who measured.</p>
+</body>
+</html>

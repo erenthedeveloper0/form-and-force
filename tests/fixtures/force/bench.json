@@ -1,5 +1,5 @@
 {
-  "about": "F.O.R.C.E. retrieval benchmark. Each case is a brief and what its author judged acceptable for it, case by case against catalog.json: for each role, every entry that can be defended for that brief, so a set is deliberately wider than any single pick; 'never' lists what the brief rules out. The author is the agent that built the kit, not a panel, and the sets were reviewed while reading the ranker's output, so they record judgement about fit, not the ranker's own scores. Run: node skills/form-and-force/scripts/force.mjs bench --file tests/fixtures/force/bench.json A case may also list 'relevant': entries acceptable as a supporting reference in any role; precision counts the selected entries found in the role sets or there.",
+  "about": "F.O.R.C.E. retrieval benchmark. Each case is a brief and what its author judged acceptable for it, case by case against catalog.json: for each role, every entry that can be defended for that brief, so a set is deliberately wider than any single pick; 'never' lists what the brief rules out. The author is the agent that built the kit, not a panel, and the sets were reviewed while reading the ranker's output, so they record judgement about fit, not the ranker's own scores. Run: node skills/form-and-force/scripts/force.mjs bench --file tests/fixtures/force/bench.json A case may also list 'relevant': entries acceptable as a supporting reference in any role; precision counts the selected entries found in the role sets or there. The 'section-' cases were written together with the section layouts and the rule that serves them: they guard against regressions and say nothing about quality.",
   "cases": [
     {
       "id": "generic-portfolio",
@@ -145,7 +145,9 @@
             "monolith-open",
             "split-case",
             "swiss-axis",
-            "horizon-strip"
+            "horizon-strip",
+            "house-of-rooms",
+            "name-as-doors"
           ]
         }
       }
@@ -183,7 +185,10 @@
             "title-river",
             "one-of-many",
             "staged-subject",
-            "slice-shift"
+            "slice-shift",
+            "two-windows",
+            "panels-lock",
+            "pull-back"
           ]
         },
         "relevant": [
@@ -320,7 +325,9 @@
             "monolith-open",
             "perimeter-frame",
             "horizon-strip",
-            "overlap-pair"
+            "overlap-pair",
+            "spine-name",
+            "billing-block"
           ]
         }
       }
@@ -359,7 +366,8 @@
             "console-stage",
             "specimen-sheet",
             "monolith-open",
-            "horizon-strip"
+            "horizon-strip",
+            "staged-subject"
           ]
         },
         "relevant": [
@@ -455,7 +463,8 @@
             "split-case",
             "index-table",
             "salon-wall",
-            "horizon-strip"
+            "horizon-strip",
+            "strips-that-open"
           ],
           "motion": [
             "clip-reveal",
@@ -722,7 +731,8 @@
             "frame-drift",
             "zoom-through",
             "one-of-many",
-            "staged-subject"
+            "staged-subject",
+            "view-travel"
           ]
         },
         "relevant": [
@@ -780,7 +790,8 @@
             "compare",
             "zoom-through",
             "shared-detail",
-            "draw-line"
+            "draw-line",
+            "pull-back"
           ]
         },
         "relevant": [
@@ -992,6 +1003,348 @@
             "lines-mask"
           ]
         }
+      }
+    },
+    {
+      "id": "section-pricing",
+      "brief": "A pricing section for a scheduling tool, the price depends on seats",
+      "expect": {
+        "roles": {
+          "structure": [
+            "price-as-a-line"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ],
+        "relevant": [
+          "cost-lines",
+          "one-price-with-its-range"
+        ]
+      }
+    },
+    {
+      "id": "section-contact",
+      "brief": "Contact section for a blacksmith with opening hours",
+      "expect": {
+        "roles": {
+          "structure": [
+            "is-anybody-there"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ],
+        "relevant": [
+          "copy-line",
+          "open-hours"
+        ]
+      }
+    },
+    {
+      "id": "section-archive",
+      "brief": "An archive section for an architect, twenty houses by year and size",
+      "expect": {
+        "roles": {
+          "structure": [
+            "sorted-by-the-question"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ],
+        "relevant": [
+          "duotone"
+        ]
+      }
+    },
+    {
+      "id": "section-specs",
+      "brief": "A specs section for a desk lamp that can be repaired",
+      "expect": {
+        "roles": {
+          "structure": [
+            "camera-on-the-thing"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "section-case-study",
+      "brief": "A case study section for an architecture studio",
+      "expect": {
+        "roles": {
+          "structure": [
+            "three-distances",
+            "chapters-pass-over"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ],
+        "relevant": [
+          "read-the-picture"
+        ]
+      }
+    },
+    {
+      "id": "section-process",
+      "brief": "A process section for a joinery",
+      "expect": {
+        "roles": {
+          "structure": [
+            "two-clocks",
+            "handed-on"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ],
+        "relevant": [
+          "to-drawing"
+        ]
+      }
+    },
+    {
+      "id": "section-services",
+      "brief": "A services section for a carpentry workshop, only type, no pictures",
+      "expect": {
+        "roles": {
+          "structure": [
+            "parting-lines",
+            "every-line-ends-it"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "one-footer",
+      "brief": "A footer for a studio",
+      "expect": {
+        "roles": {
+          "structure": [
+            "name-between-two-grounds",
+            "page-about-itself",
+            "is-anybody-there"
+          ]
+        },
+        "never": [
+          "monolith-open",
+          "console-stage"
+        ]
+      }
+    },
+    {
+      "id": "one-testimonial",
+      "brief": "A testimonial section for a small hotel",
+      "expect": {
+        "roles": {
+          "structure": [
+            "said-by-each",
+            "letter-on-its-paper"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "one-team",
+      "brief": "A team section for a restaurant kitchen",
+      "expect": {
+        "roles": {
+          "structure": [
+            "names-in-the-room"
+          ]
+        }
+      }
+    },
+    {
+      "id": "one-booking",
+      "brief": "A booking section for a boat trip",
+      "expect": {
+        "roles": {
+          "structure": [
+            "form-and-what-follows",
+            "days-and-hours",
+            "the-sentence-is-the-control"
+          ]
+        }
+      }
+    },
+    {
+      "id": "one-map",
+      "brief": "A map section for a festival that unfolds",
+      "expect": {
+        "roles": {
+          "structure": [
+            "folded-plan"
+          ]
+        },
+        "never": [
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "one-comparison",
+      "brief": "A comparison table section for a surgery",
+      "expect": {
+        "roles": {
+          "structure": [
+            "ours-in-one-column",
+            "to-one-scale"
+          ]
+        },
+        "never": [
+          "index-table"
+        ]
+      }
+    },
+    {
+      "id": "one-docs",
+      "brief": "Code examples section for a developer library",
+      "expect": {
+        "roles": {
+          "structure": [
+            "code-and-result"
+          ]
+        },
+        "never": [
+          "horizon-strip"
+        ]
+      }
+    },
+    {
+      "id": "one-recognition",
+      "brief": "Awards section for a bakery",
+      "expect": {
+        "roles": {
+          "structure": [
+            "counted-honours"
+          ]
+        }
+      }
+    },
+    {
+      "id": "one-component",
+      "brief": "An interactive component for a shop where people choose a colour",
+      "expect": {
+        "roles": {
+          "motion": [
+            "drag-strip",
+            "tabs",
+            "compare",
+            "live-sentence",
+            "lightbox",
+            "flip-index",
+            "thumb-index"
+          ]
+        },
+        "never": [
+          "salon-wall",
+          "monolith-open"
+        ]
+      }
+    },
+    {
+      "id": "one-background",
+      "brief": "A shader background for a swimming pool",
+      "expect": {
+        "roles": {
+          "visual": [
+            "pool-light",
+            "ink-trail",
+            "noise-field",
+            "reeded-glass",
+            "image-displace",
+            "liquid-reveal",
+            "light-falls"
+          ]
+        },
+        "never": [
+          "monolith-open",
+          "console-stage"
+        ]
+      }
+    },
+    {
+      "id": "architecture-not-saas",
+      "brief": "An architecture portfolio with a WebGL hero",
+      "expect": {
+        "roles": {
+          "structure": [
+            "plan-key",
+            "monolith-open",
+            "house-of-rooms",
+            "perimeter-frame",
+            "horizon-strip",
+            "split-case",
+            "overlap-pair"
+          ]
+        },
+        "never": [
+          "console-stage",
+          "telemetry-stage",
+          "first-question"
+        ]
+      }
+    },
+    {
+      "id": "festival-programme",
+      "brief": "Programme page for a music festival, loud, one day, four stages",
+      "expect": {
+        "roles": {
+          "structure": [
+            "programme-score",
+            "billing-block",
+            "one-night-guide"
+          ]
+        },
+        "never": [
+          "console-stage"
+        ]
+      }
+    },
+    {
+      "id": "section-glazes",
+      "brief": "A product section where a potter's bowl can be ordered in one of four glazes",
+      "expect": {
+        "roles": {
+          "structure": [
+            "stands-on-its-choices",
+            "camera-on-the-thing",
+            "written-by-the-workshop"
+          ]
+        },
+        "never": [
+          "console-stage",
+          "ledger-hero"
+        ]
+      }
+    },
+    {
+      "id": "section-cutaway",
+      "brief": "A specs section with a cutaway of a stoneware cup",
+      "expect": {
+        "roles": {
+          "structure": [
+            "stands-on-its-choices",
+            "cut-through-the-wall",
+            "written-by-the-workshop",
+            "camera-on-the-thing"
+          ]
+        },
+        "never": [
+          "console-stage"
+        ]
       }
     }
   ]

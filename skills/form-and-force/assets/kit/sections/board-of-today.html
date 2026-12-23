@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: board-of-today</title>
+<!-- F.O.R.C.E. section "board-of-today". What is true today, on a board whose tiles turn over once and stop; the label is a sentence and the board is the whole width. Mounts split-flap.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/sections/sec-figures-split-flap-board.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: the figure comes first and the label finishes the sentence, tiles are made by our split-flap part and can follow a live number, written for our tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..700&amp;family=Overpass+Mono:wght@500..700&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #14161a; --ff-surface: #24282f; --ff-ink: #f5f3ea; --ff-muted: #a7abb3; --ff-line: #3b414b; --ff-accent: #ffcc00; --ff-accent-text: #ffcc00; --ff-on-accent: #14161a; --font-display: 'Overpass Mono', ui-monospace, monospace; --font-text: 'Overpass', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="board-of-today"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
+    padding: 8vh var(--gut); background: var(--ff-ground); color: var(--ff-ink); --ff-flap-ground: var(--ff-surface); --ff-flap-ink: var(--ff-accent); & .bt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 6vh; font: 400 18px/1.4 var(--font-text); } & h2 { margin: 0; font: 600 18px/1.4 var(--font-text); } & .bt-top p { margin: 0; color: var(--ff-muted); }
+    & dl { margin: 0; display: grid; gap: clamp(10px, 1.6vh, 20px); } & dl > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(20px, 3vw, 54px); align-items: end; } & dd { grid-column: 1; grid-row: 1; margin: 0; --ff-flap: clamp(44px, 9.6vw, 178px); font-family: var(--font-display); font-weight: 600; line-height: 1; } & dt { grid-column: 2; padding-bottom: 0.9em; font: 400 clamp(19px, 2vw, 34px)/1.25 var(--font-text); letter-spacing: -0.02em; max-width: 22ch; } & .ff-flap i:first-child { border-color: var(--ff-ground); }
+    @media (max-width: 760px) { & .bt-top { display: block; } & dd { --ff-flap: 13.6vw; } & dt { font-size: 17px; padding-bottom: 0.5em; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="board-of-today" aria-labelledby="bt-h">
+  <div class="bt-top"><h2 id="bt-h">The bakery, today</h2><p>Counted at ten to eleven by whoever was nearest</p></div>
+  <dl data-ff="split-flap"><div><dt>loaves came out of the oven since four</dt><dd data-ff-flaps>312</dd></div><div><dt>of them are still here</dt><dd data-ff-flaps>47</dd></div><div><dt>is when the second oven opens</dt><dd data-ff-flaps>13:30</dd></div></dl>
+</section>
+</main>
+<p class="ff-credit">A sample bakery. The figures are invented; live ones are set through data-ff-reads.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

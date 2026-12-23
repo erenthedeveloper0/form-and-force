@@ -62,6 +62,15 @@ def atlas():
             yield int(parts[k]), parts[k + 1], name[4:].strip(), sev.group(1).strip() if sev else "", job.group(1).strip() if job else "See the entry"
 
 
+def ported(kit):
+    """What came from another kit, as the catalogue records it: a part, a layout or a helper, and what became of it."""
+    with open(os.path.join(SKILL, "scripts", "catalog.json"), encoding="utf-8") as fh:
+        catalog = json.load(fh)
+    rows = [(e["source"], e["origin"]) for e in catalog["entries"] if e.get("origin", {}).get("kit") == kit]
+    rows += [(x["file"], x) for x in catalog["origins"][kit].get("shared", [])]
+    return rows
+
+
 def counts():
     """Every number the pages may state about the skill, from the files themselves."""
     def files(folder, ext):
@@ -82,8 +91,11 @@ def counts():
         "shared-modules": len(scripts) - len(tools),
         "data-tables": len(files("scripts", ".json")),
     }
-    out.update({f"{kind}s": kinds.count(kind) for kind in ("moment", "surface", "composition", "treatment", "experience")})
+    out.update({f"{kind}s": kinds.count(kind) for kind in ("moment", "surface", "composition", "section", "treatment", "experience")})
     out["parts"] = out["moments"] + out["surfaces"]
+    with open(os.path.join(SKILL, "scripts", "grammar.json"), encoding="utf-8") as fh:
+        grammar = json.load(fh)
+    out["layouts"], out["openings"] = len(grammar["layouts"]), len(grammar["openings"])
     for name, file in (("moves", "moves"), ("measures", "measures"), ("arcs", "arcs"), ("handoffs", "techniques")):
         with open(os.path.join(SKILL, "scripts", file + ".json"), encoding="utf-8") as fh:
             out[name] = len(json.load(fh)[name])
@@ -121,6 +133,16 @@ def generate(name):
     if name == "atlas-index":
         rows = [[f"{n}. {section}", name_, sev, job] for n, section, name_, sev, job in atlas()]
         return f"{len(rows)} components.\n\n" + table(["Section", "Component", "Severity", "Job"], rows)
+    if name == "ports-taste-skill":
+        with open(os.path.join(SKILL, "scripts", "catalog.json"), encoding="utf-8") as fh:
+            up = json.load(fh)["origins"]["taste-skill"]
+
+        def there(path):
+            """The file as it was when it was read: a link to the commit, named by its last two folders."""
+            kind = "blob" if "." in path.rsplit("/", 1)[-1] else "tree"
+            return f"[{' / '.join(path.split('/')[-2:])}]({up['repo']}/{kind}/{up['commit']}/{path})"
+        return table(["File in `skills/form-and-force/`", "Comes from", "How", "Changed"],
+                     [[f"`{f}`", there(o["path"]), o["how"], o["changed"]] for f, o in sorted(ported("taste-skill"))])
     raise KeyError(name)
 
 
