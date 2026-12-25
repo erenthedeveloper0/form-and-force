@@ -138,6 +138,6 @@ Studios that make their own material: basement.studio paints with acrylics, Lusi
 
 ## What is not shown
 
-- **That a scored page is a better page.** One run had been made with the first version of this stage, and its signature did not pass. The new version was tried once ([the record](../docs/development/taste-and-flow-plan.md#the-trial)). Neither is a comparison.
+- **That a scored page is a better page.** One run had been made with the first version of this stage, and its signature did not pass. The new version was tried once ([the record](https://github.com/erenthedeveloper0/form-and-force/blob/6835e4df8c8a/docs/development/taste-and-flow-plan.md#the-trial)). Neither is a comparison.
 - **That twelve arcs are the right twelve**, or that a page's loudness can be drawn as one line. The rules check that a score is consistent with the shape it names.
 - **The caps.** They were set from N1, N2 and the 6.8 screens of the first run. They are defaults, and a written reason lifts them.

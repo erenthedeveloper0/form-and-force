@@ -3,7 +3,7 @@
 // Static scan of a frontend codebase for default-pattern review triggers (A),
 // combined-sameness escalations (B), and concrete failures (C).
 // Findings are prompts for judgement, not verdicts: an A trigger is fine when
-// the creative direction justifies it. C findings are defects to fix.
+// you chose it for a reason of this page. C findings are defects to fix.
 //
 // It reads source files and the server-rendered templates that are HTML with
 // template tags in it (Blade, ERB, EJS, Twig, Nunjucks, Jinja, Handlebars,
@@ -11,20 +11,18 @@
 // JSP and others) are counted and reported as not scanned. Every report states
 // its coverage, so a zero never stands for a file that nobody read.
 //
-// Usage: node slop_scan.mjs [dir] [--json] [--max <n per rule>] [--strict] [--direction <file>]
-//   --strict     for CI and pre-handoff gates: exit 1 when any C finding exists,
-//                exit 2 when there is none but template files were not scanned
-//   --direction  the project's .ff/direction.json: an A trigger whose id is a key of its
-//                "justified" object is reported as justified, with the reason, and no
-//                longer counts toward combined sameness. A C finding cannot be justified.
+// Usage: node slop_scan.mjs [dir] [--json] [--max <n per rule>] [--strict] [--allow <id,id>]
+//   --strict   for CI: exit 1 when any C finding exists,
+//              exit 2 when there is none but template files were not scanned
+//   --allow    A triggers this page uses on purpose: listed as allowed, and no longer counted
+//              toward combined sameness. A C finding cannot be allowed.
 // Zero dependencies. Never prints matched secret values.
 
 import { CRAFT, craftFindings } from './craft_rules.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import { record } from './evidence.mjs';
 import { optionError } from './input.mjs';
-import { CONTRAST_FRAME, COPY_CLICHES, CTA_SOFT, CTA_START, DEFAULT_CAST, GENERIC_HEADINGS, RESIDUE, SLOP_WORDS, TRIPLET, copyOf } from './lexicon.mjs';
+import { COMMON_FACES, CONTRAST_FRAME, COPY_CLICHES, CTA_SOFT, CTA_START, DEFAULT_CAST, GENERIC_HEADINGS, RESIDUE, SLOP_WORDS, TRIPLET, copyOf } from './lexicon.mjs';
 
 const argv = process.argv.slice(2);
 if (argv.includes('--help') || argv.includes('-h')) {
@@ -32,9 +30,9 @@ if (argv.includes('--help') || argv.includes('-h')) {
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(0);
 }
-const wrong = optionError(argv, { values: ['max', 'direction'], flags: ['json', 'strict'] });
+const wrong = optionError(argv, { values: ['max', 'allow'], flags: ['json', 'strict'] });
 if (wrong) { console.error('slop_scan: ' + wrong); process.exit(2); }
-const valueOf = new Set(['--max', '--direction'].map((f) => argv.indexOf(f) + 1).filter((i) => i > 0));
+const valueOf = new Set(['--max', '--allow'].map((f) => argv.indexOf(f) + 1).filter((i) => i > 0));
 const root = path.resolve(argv.find((a, i) => !a.startsWith('--') && !valueOf.has(i)) || '.');
 if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
   console.error(`slop_scan: ${root} is not a directory. See --help.`);
@@ -44,13 +42,7 @@ const asJson = argv.includes('--json');
 const strict = argv.includes('--strict');
 const maxIdx = argv.indexOf('--max');
 const MAX = maxIdx >= 0 ? Number(argv[maxIdx + 1]) || 5 : 5;
-const dirIdx = argv.indexOf('--direction');
-let justified = {};
-if (dirIdx >= 0) {
-  const file = argv[dirIdx + 1];
-  try { justified = JSON.parse(fs.readFileSync(file, 'utf8')).justified || {}; }
-  catch (e) { console.error(`slop_scan: cannot read --direction ${file}: ${String(e.message).split('\n')[0]}`); process.exit(2); }
-}
+const allowed = new Set(argv.includes('--allow') ? argv[argv.indexOf('--allow') + 1].split(',').map((x) => x.trim()) : []);
 
 // ff-kit is the Form & Force kit as kit.mjs add copied it: its cursor and pointer parts are the kit's own code, not the page's.
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'out', 'coverage', '.turbo', '.vercel', '.netlify', '.svelte-kit', '.nuxt', '.output', '.astro', 'vendor', '.cache', 'storybook-static', '__snapshots__', '.ff-audit', 'ff-kit']);
@@ -229,7 +221,7 @@ const isVioletish = (c) => { const hs = hueSat(c); return !!hs && hs.s > 0.35 &&
 
 const LINE_RULES = [
   // C — failures
-  { id: 'placeholder-copy', cat: 'C', sev: 'high', title: 'Placeholder or filler content', why: 'Lorem ipsum / dummy names / "Your Company" ship as broken content.', re: /\blorem ipsum\b|\bdolor sit amet\b|\b(?:John|Jane) (?:Doe|Smith)\b|\bAcme (?:Inc|Corp|Co)\b|\bYour (?:Company|Brand|Name|Logo) Here\b|\bCompany Name\b|\bTODO:? (?:copy|text|content)\b/i },
+  { id: 'placeholder-copy', cat: 'C', sev: 'high', title: 'Placeholder or filler content', why: 'Lorem ipsum / dummy names / "Your Company" ship as broken content.', re: /\blorem ipsum\b|\bdolor sit amet\b|\b(?:John|Jane) (?:Doe|Smith)\b|\bAcme (?:Inc|Corp|Co)\b|\bYour (?:Company|Brand|Name|Logo) Here\b|\bCompany Name\b(?=\s*(?:[<\]\"'|]|$))|\bTODO:? (?:copy|text|content)\b/i },
   { id: 'placeholder-media', cat: 'C', sev: 'high', title: 'Placeholder / random media service', why: 'Random stock or generated faces imply people and products that do not exist.', re: /(?:via\.placeholder\.com|placehold\.co|placekitten|picsum\.photos|source\.unsplash\.com|loremflickr|dummyimage\.com|i\.pravatar\.cc|randomuser\.me|robohash\.org|thispersondoesnotexist)/i },
   // An empty or "#" value, written as href="#", as a bound string (Vue, Alpine: :href="'#'") or in JSX (href={"#"}),
   // or a javascript: URL. The quotes around each value must be the same character (\1; \2 and \3; \4). Two different
@@ -240,7 +232,7 @@ const LINE_RULES = [
   { id: 'zoom-blocked', cat: 'C', sev: 'high', title: 'Viewport blocks zoom', why: 'user-scalable=no / maximum-scale=1 blocks low-vision users (WCAG 1.4.4).', re: /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?\b/i },
   { id: 'positive-tabindex', cat: 'C', sev: 'high', title: 'Positive tabindex', why: 'Breaks natural focus order (WCAG 2.4.3).', re: /tab[iI]ndex\s*=\s*(?:\{\s*[1-9]|["'][1-9])/ },
   // Code that asks whether a browser is automated, so the page can behave differently when it is measured.
-  { id: 'checker-gaming', cat: 'C', sev: 'high', title: 'The page tests whether it is being measured', why: 'navigator.webdriver, a headless user agent or an automation global changes what the audit and the jury see; the page must behave the same for every visitor.', re: /\bnavigator\.webdriver\b|HeadlessChrome|\/headless\/i?\.test\(\s*navigator|\bwindow\.(?:__playwright\w*|__pwInitScripts|__ff)\b|\b(?:_phantom|callPhantom|__nightmare)\b/ },
+  { id: 'checker-gaming', cat: 'C', sev: 'high', title: 'The page tests whether it is being measured', why: 'navigator.webdriver, a headless user agent or an automation global changes what the audit and a reviewer see; the page must behave the same for every visitor.', re: /\bnavigator\.webdriver\b|HeadlessChrome|\/headless\/i?\.test\(\s*navigator|\bwindow\.(?:__playwright\w*|__pwInitScripts|__ff)\b|\b(?:_phantom|callPhantom|__nightmare)\b/ },
   { id: 'client-secret', cat: 'C', sev: 'high', title: 'Possible secret in client-side code', why: 'Anything bundled for the browser is public.', re: /(?:NEXT_PUBLIC_|VITE_|PUBLIC_)\w*(?:SECRET|PRIVATE|PASSWORD)\w*|\bsk_live_[0-9a-zA-Z]{10,}|\bAKIA[0-9A-Z]{16}\b|-----BEGIN (?:RSA )?PRIVATE KEY/, secret: true },
 
   // A — review triggers (justify or replace)
@@ -324,14 +316,6 @@ const add = (rule, file, line, text) => {
   if (f.samples.length < MAX) f.samples.push(`${path.relative(root, file)}:${line}${rule.secret ? '' : '  ' + text.trim().replace(/\s+/g, ' ').slice(0, 110)}`);
 };
 
-// The faces generated pages reach for by default: type.json's 'common' faces (the ones
-// start.mjs deals last) and the system and web defaults it never deals at all.
-const COMMON_FACES = (() => {
-  let lib = [];
-  try { lib = Object.entries(JSON.parse(fs.readFileSync(new URL('./type.json', import.meta.url), 'utf8')).faces).filter(([, f]) => f.common).map(([n]) => n); } catch {}
-  return [...new Set([...lib, 'Inter', 'Roboto', 'Open Sans', 'Lato', 'Arial', 'Poppins', 'Montserrat', 'Space Grotesk', 'Geist', 'DM Sans', 'Playfair Display', 'Instrument Serif'])]
-    .sort((a, b) => b.length - a.length);   // longest first, so 'Inter Tight' is not read as 'Inter'
-})();
 const COMMON_FACE_RE = new RegExp(`(?:font-family\\s*:\\s*['"]?|from\\s+['"]next\\/font\\/google['"][^\\n]*|import\\s*\\{\\s*|family=)(${COMMON_FACES.map((n) => n.replace(/ /g, '[ _+]')).join('|')})(?![\\w-])`, 'g');
 
 const agg = { bigMotion: false, entrance: 0, entranceFiles: new Set(), parallax: 0, cursor: 0, smooth: 0, motion: false, reduced: 0, sections: new Set(), radius: {}, fonts: new Set(), scrollTriggerUse: false, scrollTriggerReg: false, violetCss: 0, strokes: new Set(), drawings: 0 };
@@ -447,10 +431,8 @@ if (shadcnCfg) {
 
 const found = [...findings.values(), ...projectFindings];
 // Justified A triggers are kept, with their reason, out of the counts. A C finding is a defect and cannot be argued away.
-const justifiedFindings = [], refusedJustifications = [];
-for (const f of found) if (justified[f.id]) (f.cat === 'C' ? refusedJustifications : justifiedFindings).push(f);
-for (const f of justifiedFindings) f.justified = String(justified[f.id]);
-const all = found.filter((f) => !justifiedFindings.includes(f));
+const kept = found.filter((f) => allowed.has(f.id) && f.cat !== 'C'), refused = found.filter((f) => allowed.has(f.id) && f.cat === 'C');
+const all = found.filter((f) => !kept.includes(f));
 const violetKinds = ['icon-card-grid', 'stock-cta-pair', 'fragment-headline', 'slop-words', 'contrast-frame', 'triplet-headline', 'generic-headings', 'default-cast', 'violet-gradient-tw', 'violet-gradient-css', 'gradient-text', 'glass', 'glow', 'orb', 'emoji-icon', 'stock-ai-icons', 'pill-badge', 'template-stack', 'entrance-everywhere', 'uniform-radius', 'default-theme-tokens', 'eyebrow', 'arrow-suffix'];
 const sameness = all.filter((f) => violetKinds.includes(f.id));
 if (sameness.length >= 3) all.push({ id: 'combined-sameness', cat: 'B', sev: 'high', title: 'Several high-sameness defaults combined', why: 'Each may be defensible alone; together they produce the generic look. Write a justification per pattern or replace them (see references/floor.md §5 and §10).', count: sameness.length, samples: [sameness.map((s) => s.id).join(', ')] });
@@ -482,12 +464,12 @@ const coverage = {
   },
   skipped: named(skipped),
 };
-const summary = { root, filesScanned: scanned.length, coverage: coverage.status, C: all.filter((f) => f.cat === 'C').length, B: all.filter((f) => f.cat === 'B').length, A: all.filter((f) => f.cat === 'A').length, justified: justifiedFindings.length };
+const summary = { root, filesScanned: scanned.length, coverage: coverage.status, C: all.filter((f) => f.cat === 'C').length, B: all.filter((f) => f.cat === 'B').length, A: all.filter((f) => f.cat === 'A').length, allowed: kept.length };
 const count = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 const unread = `${count(unscanned.length, 'template file')} ${unscanned.length === 1 ? 'was' : 'were'} not scanned`;
 
 if (asJson) {
-  console.log(JSON.stringify({ summary, coverage, findings: all, justified: justifiedFindings, refusedJustifications: refusedJustifications.map((f) => f.id) }, null, 2));
+  console.log(JSON.stringify({ summary, coverage, findings: all, allowed: kept, refused: refused.map((f) => f.id) }, null, 2));
 } else {
   const perExt = (o) => Object.entries(o).map(([ext, n]) => `${ext} ×${n}`).join(', ');
   const some = (items) => items.slice(0, MAX).map((i) => `${i.file} (${i.reason})`).join(', ') + (items.length > MAX ? `, and ${items.length - MAX} more` : '');
@@ -510,21 +492,17 @@ if (asJson) {
     console.log(`      ${f.why}`);
     for (const s of f.samples) console.log(`      · ${s}`);
   }
-  if (justifiedFindings.length) {
-    console.log(`── JUSTIFIED IN THE DIRECTION ${'─'.repeat(28)}`);
-    for (const f of justifiedFindings) console.log(`[${f.sev}] ${f.title}  (${f.id}, ×${f.count})\n      justified: ${f.justified}`);
-  }
-  for (const f of refusedJustifications) console.log(`  ! ${f.id} is a C failure; the justification in the direction does not apply to it.`);
+  if (kept.length) console.log(`allowed on purpose: ${kept.map((f) => `${f.id} ×${f.count}`).join(', ')}`);
+  for (const f of refused) console.log(`  ! ${f.id} is a C failure and cannot be allowed.`);
   if (!all.length) {
     console.log(coverage.status === 'empty' ? 'Nothing was scanned, so there is no result. This is not a pass.'
       : coverage.status === 'incomplete' ? `No triggers found in what was scanned. This is not a clean result: ${unread}.`
-        : 'No triggers found. Static scanning cannot judge originality; still run the critique protocol.');
+        : 'No triggers found. Static scanning cannot judge originality; open the page and look.');
   }
 }
 
 // --strict: a C finding is exit 1, as it always was. Unread templates with no C finding are exit 2, so a
 // gate cannot take them for a pass and a caller can still tell the two apart.
 const exitCode = !strict ? 0 : summary.C > 0 ? 1 : coverage.status === 'incomplete' ? 2 : 0;
-record('slop scan', { target: root, strict, C: summary.C, A: summary.A, B: summary.B, coverage: coverage.status });
 if (exitCode === 2) console.error(`slop_scan --strict: no C finding, but coverage is incomplete: ${unread}. Exit 2.`);
 process.exit(exitCode);

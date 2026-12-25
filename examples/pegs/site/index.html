@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mika Oren, creative developer (sample portfolio)</title>
+<meta name="description" content="Sample portfolio of a creative developer. Four small working pieces, all running on one bed of pegs.">
+<meta name="theme-color" content="#f07a5e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Crect width='4' height='4' fill='%238c2337'/%3E%3Cpath d='M.3.3h1.5v1.5H.3zM2.2.3h1.5v1.5H2.2zM2.2 2.2h1.5v1.5H2.2z' fill='%23ff7d62'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<canvas id="bed" aria-hidden="true"></canvas>
+
+<header class="scene open" data-scene="name">
+  <nav data-calm aria-label="Main">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <!-- The pegs spell whatever this h1 says. Change it here and nowhere else. -->
+  <h1 class="relief">Mika Oren</h1>
+  <div class="foot">
+    <p class="lead" data-calm>I’m a creative developer. I build websites and installations that push back when you touch them.</p>
+    <p class="sample" data-calm>Sample portfolio. The name, projects and contact details are placeholders. The four pieces really run.</p>
+  </div>
+</header>
+
+<main>
+<section class="scene tide" id="work" data-scene="water" aria-labelledby="t1">
+  <div class="words" data-calm>
+    <h2 id="t1">Low Water</h2>
+    <p>A tide wall for a harbour museum. Drag a hand through it and the wave travels to the far side, bounces, and comes back to you.</p>
+    <p class="meta">Sample project, 2026. Wave simulation, WebGL. <a href="js/scenes/water.js">Read the code</a></p>
+    <button type="button" id="stone">Drop a stone</button>
+  </div>
+</section>
+
+<section class="scene loud" data-scene="type" aria-labelledby="t2">
+  <div class="words" data-calm>
+    <h2 id="t2">Louder</h2>
+    <div>
+      <p>A headline machine for a magazine’s front page. Editors type, the pegs set it as big as the space allows.</p>
+      <p class="meta">Sample project, 2026. Variable type, canvas. <a href="js/scenes/type.js">Read the code</a></p>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true"></div>
+  <form id="louder" data-calm>
+    <label for="say">Your headline</label>
+    <input id="say" type="text" maxlength="12" value="Oh, hello" autocomplete="off" spellcheck="false" enterkeyhint="done">
+  </form>
+</section>
+
+<section class="scene drum" data-scene="beat" aria-labelledby="t3">
+  <div class="pegs"></div>
+  <div class="words" data-calm>
+    <h2 id="t3">Peg Beat</h2>
+    <div>
+      <p>A music box for a primary school. Press a block to add a note. Any pattern sounds fine, because all five notes belong together.</p>
+      <p class="meta">Sample project, 2025. Web Audio, no recordings. <a href="js/scenes/beat.js">Read the code</a></p>
+    </div>
+    <button type="button" id="play" aria-pressed="false">Play the pegs</button>
+  </div>
+</section>
+
+<section class="scene sun" data-scene="hills" aria-labelledby="t4">
+  <div class="words" data-calm>
+    <h2 id="t4">Long Shadow</h2>
+    <p>A sun study for a mountain hut. Choose an hour and see which slopes are still in the shade.</p>
+    <p class="meta">Sample project, 2025. Terrain, traced shadows. <a href="js/scenes/hills.js">Read the code</a></p>
+    <div class="hour">
+      <label for="hour">Time of day</label><output id="clock" for="hour">08:00</output>
+      <input id="hour" type="range" min="6.5" max="17.5" step="0.08333" value="8">
+    </div>
+  </div>
+</section>
+
+<section class="scene about" id="about" data-scene="hand" aria-labelledby="t5">
+  <div class="hand" aria-hidden="true"></div>
+  <div class="words" data-calm>
+    <h2 id="t5">I like things that answer a hand.</h2>
+    <p>I work between design and engineering. I join when there is still only a sketch, and I stay until the thing runs on the slowest phone in the room.</p>
+    <p>You can hire me for a prototype, for one difficult piece of a larger site, or for the whole build. I mostly write TypeScript and shaders, and I leave code your team can take over.</p>
+    <p>This page is an example: about twenty-five thousand pegs on a laptop screen, one draw call, no libraries.</p>
+    <p class="meta">Sample biography.</p>
+  </div>
+</section>
+</main>
+
+<footer class="scene end" id="contact" data-scene="end">
+  <div class="words" data-calm>
+    <h2>Send me the sketch.</h2>
+    <p>A drawing, a sentence or a link is enough to start.</p>
+    <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+  </div>
+  <div class="relief" aria-hidden="true"></div>
+  <p class="meta" data-calm>Sample address. <a href="#top">Back to the top</a></p>
+</footer>
+</body>
+</html>

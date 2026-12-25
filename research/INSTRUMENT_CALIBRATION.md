@@ -93,7 +93,7 @@ Hover, drag and consent dialogs are still not exercised on live sites; the probe
 
 ## The questions added in 0.5
 
-`uniform-reveal`, `common-type`, `default-palette`, `heading-over-grid`, `one-mould`, `split-run`, `no-second-scene`, `text-heavy`, `icon-row`, `boxed-in`, `stat-row`, `stock-actions`, `glow` and `empty-box` were tuned on fixture pages and the kit's own pages only. They have not been run on the 19 reference sites and 11 templates, so how well they separate strong work from stock work is unknown, and [jury.md](../skills/form-and-force/references/jury.md) §8 says so beside each. `text-over-picture` estimates contrast from the pixels under the words and is an engineering question.
+`uniform-reveal`, `common-type`, `default-palette`, `heading-over-grid`, `one-mould`, `split-run`, `no-second-scene`, `text-heavy`, `icon-row`, `boxed-in`, `stat-row`, `stock-actions`, `glow` and `empty-box` were tuned on fixture pages and the kit's own pages only. They have not been run on the 19 reference sites and 11 templates, so how well they separate strong work from stock work is unknown, and [jury.md](https://github.com/erenthedeveloper0/form-and-force/blob/6835e4df8c8a/skills/form-and-force/references/jury.md) §8 says so beside each. `text-over-picture` estimates contrast from the pixels under the words and is an engineering question.
 
 ## The layout signature, 0.5.1
 

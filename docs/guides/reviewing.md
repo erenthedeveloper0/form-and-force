@@ -1,39 +1,27 @@
 # Reviewing existing work
 
-Asked to "audit this" or "critique this", Form & Force reviews what exists and redesigns nothing uninvited. The review uses the same instruments and the same jury as a build, so its findings are evidence, not opinion. The agent follows the review path in [SKILL.md](../../skills/form-and-force/SKILL.md#1-size-the-job) and [project-modes.md §13](../../skills/form-and-force/references/project-modes.md#13-redesign-or-audit-of-an-existing-product).
-
-## What it does
-
-1. **Reads** the repository, if there is one: `inspect_repo.mjs` for the stack and git state, `slop_scan.mjs` for failures and default patterns, with its coverage stated.
-2. **Gathers rendered evidence** with `audit_page.mjs` on the routes that matter, at narrow and wide widths, and filmstrips of the entrance and the main interactions with `motion_strip.mjs`.
-3. **Runs the floor** on what exists: each of the ten gates passes or fails, with evidence.
-4. **Reads its taste**, where that helps: `taste.mjs measure` on the audit's facts, each a question and not a verdict.
-5. **Sits the jury**: cold read, twin test, the uniqueness gate, the interaction check, ten dimensions marked out of 100 with evidence, the disqualifiers, findings with a location and a change, and a verdict computed by `jury_score.mjs` from the record.
-6. **Reports** the findings in order of level (concept, system, execution) and severity. It does not change code unless you ask.
-
-## Asking for a review
+Ask for a review and nothing is changed.
 
 ```text
-Audit https://example.com/pricing and /checkout. Report only; do not change anything.
+Review https://example.com/pricing. Change nothing.
 ```
-
 ```text
-Critique the landing page in this repo against its brief in docs/brief.md.
-Tell me whether the idea is strong enough before we polish anything.
+Is this landing page ready to be our flagship? Tell me honestly. The brief is in docs/brief.md.
 ```
 
-Say whether you want **a report only** or **fixes for the failures** (C findings and failed gates). Redesign is a separate decision: if the finding is that the idea itself is weak (a *redirect* verdict), the review says so and stops there.
+## What happens
 
-## What a review can reach
+1. Claude opens the page at three widths with `look.mjs` and looks at it, before reading any code.
+2. It runs `audit_page.mjs` for what the eye does not see: keyboard, names, focus, reduced motion, weight.
+3. In a repository it also reads the stack with `inspect_repo.mjs` and the source with `slop_scan.mjs`.
+4. It reports the three changes that would move the page most, then the faults. Each finding has its place, what it does to a visitor, and a change. It says what is good and has to survive, and what could not be seen.
 
-A review can conclude that a clean, well-built page has no idea of its own. That is the purpose of the twin test: a page whose only differences from the twin are of finish is sent back to the hand (redirect) however well it is executed. The eval case `jury-rejects-the-twin` exists to test exactly this behaviour.
+A review can conclude that a clean, well-built page has no idea of its own. It then says so, because polishing will not help.
 
-## What it cannot see
+## Then
 
-- Field performance: LCP and CLS are measured once, in a lab.
-- Behaviour that needs a person: how motion feels at speed, under a thumb, on the fiftieth use; screen-reader experience beyond what automated checks and a focus walk show.
-- Heavy WebGL in a headless browser, which can stall at the loader. The report says so and asks for a check in a headed browser or on a device.
+Say how far to go: *"Fix the faults only"*, *"Do the three changes"*, or *"Redesign the first two screens"*. A redesign is a separate decision and is never started from a review.
 
-## For the agent
+## Without a browser
 
-[floor.md](../../skills/form-and-force/references/floor.md) · [jury.md](../../skills/form-and-force/references/jury.md) · [project-modes.md §13](../../skills/form-and-force/references/project-modes.md#13-redesign-or-audit-of-an-existing-product) · [report-template.md](../../skills/form-and-force/assets/report-template.md)
+The review reads the source only and says that nothing was seen. Give it screenshots, or run `browser.mjs setup` once.

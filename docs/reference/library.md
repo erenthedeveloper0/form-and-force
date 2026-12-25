@@ -1,109 +1,87 @@
-# Reference library
+# The library
 
-The skill's knowledge lives in <span data-count="references">30</span> references and <span data-count="templates">7</span> templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
+<span data-count="screens">125</span> screens from <span data-count="sites">54</span> sites, in `skills/form-and-force/library/index.json`. How it is used is in [References](../guides/references.md).
 
-## How it is organised
+## An entry
 
-The folder is flat on purpose. Every reference is linked directly from `SKILL.md`, references point at each other by section number (`jury.md §8`), and the agent's search commands assume one directory. The grouping below is how to think about it, not a folder structure.
-
-### Method
-
-How the work is decided, gated and judged. These shape every engagement.
-
-| Reference | What it is for | Loaded |
-|---|---|---|
-| [project-modes.md](../../skills/form-and-force/references/project-modes.md) | Fifteen modes, each with its usual register, key frame, budgets and the page a competent agent would make by default; and how to work from a design that arrives as a picture | At the start: one section, for the project's mode |
-| [repository-workflow.md](../../skills/form-and-force/references/repository-workflow.md) | Inspecting a project, protecting existing work, the dependency policy, running checks, greenfield setup, feedback between stages and the lessons kept | At the start of any build |
-| [brief.md](../../skills/form-and-force/references/brief.md) | What is true, one idea and one moment, how it looks, what the user decides, and every section before there is a page | M, L and XL: before the kit is opened |
-| [benchmark.md](../../skills/form-and-force/references/benchmark.md) | What a Site of the Year is for, which one and who decides, what may be called one, looking at it, from a principle to this page | L and XL, with the brief |
-| [foundation.md](../../skills/form-and-force/references/foundation.md) | Asking the kit for every section, choosing, the first page, making it theirs, what the ledger measures, one section in an existing project | M, L and XL: with the kit, and while the page is changed |
-| [writing.md](../../skills/form-and-force/references/writing.md) | The words of a page, before there is a page | M, L and XL, with the screens |
-| [taste.md](../../skills/form-and-force/references/taste.md) | The taste brief, twelve parts of a page each with a principle, tests, the usual fault and its repair, judging in rounds, borrowed relationships, and what is measured | M, L and XL: while the page is made theirs |
-| [concept.md](../../skills/form-and-force/references/concept.md) | From facts to ideas: reading the brand, twelve seeds, three treatments, the cold critic, the proposal, drawing a sketch from nothing | Only with `--explore` |
-| [flow.md](../../skills/form-and-force/references/flow.md) | The page as one piece: shapes, the score, the signature proven alone, material, the storyboard, the hand-off to builders, joining, and the one hand that finishes | Only with `--explore` |
-| [direction.md](../../skills/form-and-force/references/direction.md) | The creative method: facts, register, the conventions to keep and where the device is spent, twin, hand, devices, sketches, the board, committing, being sent back | §3 (the register) for M, L and XL; the rest with `--explore` and `--deal` |
-| [floor.md](../../skills/form-and-force/references/floor.md) | The ten hard gates, failures fixed without exception, the registry of defaults including the skill's own, running the scan | Before hand-over, and for audits |
-| [jury.md](../../skills/form-and-force/references/jury.md) | Judging the rendered work: evidence by scope, who judges, cold read, twin test and the uniqueness gate, ten dimensions out of 100 and the disqualifiers, reading the design facts, findings, computed verdicts | After the floor, and for critiques |
-| [craft-curriculum.md](../../skills/form-and-force/references/craft-curriculum.md) | How award juries judge and how this skill differs; twelve disciplines of a finished site (art direction, composition, typography, imagery, colour, motion, transitions, interaction, components, responsive, performance, content), each as a principle, why it works, when it applies, how to build it and how it fails; what not to learn from winners | When deriving the language for L and XL work |
-
-### Design craft
-
-How the language follows from the brief. Only what the direction uses is loaded.
-
-| Reference | What it is for |
+| Field | Holds |
 |---|---|
-| [composition.md](../../skills/form-and-force/references/composition.md) | Seven forces, three reads, building each structure, the grid as a decision, the flatplan, image and text, density, the narrow screen as a second composition, CSS layout mechanics, composing each section from its content, the openings and when each is true, how each section stands, the grammar of ten properties |
-| [typography.md](../../skills/form-and-force/references/typography.md) | Voice before typeface, a map of voices, pairing, the type system, display and text craft, variable fonts, type as image and interaction, responsive type, loading and licences |
-| [colour-and-imagery.md](../../skills/form-and-force/references/colour-and-imagery.md) | Colour strategies with proportions, where colour comes from, building the system, material and light, choosing a medium, working with no assets, art-directing photographs, delivery, the media plan, sourcing and rights, presenting images, icons and drawn objects, a client without a mark |
-| [creative-coding.md](../../skills/form-and-force/references/creative-coding.md) | SVG, Canvas 2D, fragment shaders, three.js and React Three Fiber, product scenes, scroll-linked scenes, pointer systems, budgets, fallbacks and testing. Only when a coded medium is dealt or chosen |
-| [experience-flow.md](../../skills/form-and-force/references/experience-flow.md) | Journeys, the experience map, continuity between sections, functional interaction, state inventories, content truth and placeholders |
+| `id`, `name`, `url` | The site |
+| `kind` | What it is: studio, architecture, product, editorial, software, shop … |
+| `mood` | Three words for the whole |
+| `idea` | What the site is, in one sentence |
+| `screens[].n`, `role` | Which screen, and its job: hero, index, gallery, type, story, product, footer … |
+| `screens[].see` | What is there, written with the picture open |
+| `screens[].use` | What to take from it, or what to be careful about |
+| `screens[].tags` | Words to find it by: materials, devices, techniques |
 
-### Motion
+`seen` at the top of the file says when the sites were looked at. Sites change; `library.mjs look --fresh` photographs one again.
 
-| Reference | What it is for |
-|---|---|
-| [motion-direction.md](../../skills/form-and-force/references/motion-direction.md) | Five kinds of motion, the gate, layers by register, character and generated tokens, the life of one interaction, choreography, scroll, the signature moment, transitions, reduced motion, seeing it slowly, the motion system's roles and triggers |
-| [motion-craft.md](../../skills/form-and-force/references/motion-craft.md) | Values by job, choosing the tool, the reduced path, recipes for feedback, overlays, text and image reveals, groups, View Transitions and FLIP, scroll, gestures and springs, GSAP, Motion and Lenis lifecycles, cleanup, testing, proving that every trigger fires, route transitions and re-initialisation |
+Rules for an entry: open the picture first. Describe what is there, not what the site is famous for. Claim movement only if it was seen on the live site. Never commit the picture.
 
-### Components
+## Your own
 
-| Reference | What it is for |
-|---|---|
-| [component-craft.md](../../skills/form-and-force/references/component-craft.md) | Building a component in two layers, the interaction foundation and the visual construction; reasoning from the content before choosing a pattern; navigation, image and media, sliders, marquees and scroll, disclosure, tabs, filters and forms, buttons, hover, cursors, text and loaders; the finish checklist and the traps |
-| [component-architecture.md](../../skills/form-and-force/references/component-architecture.md) | Principles, custom component specifications, tokens in three tiers, variation, building on libraries, state machines, TypeScript contracts, file organisation, documentation and tests |
-| [component-atlas.md](../../skills/form-and-force/references/component-atlas.md) | 180 components: job, common default, ways out, states, build notes, tests and severity. Searched for one component at a time ([atlas reference](component-atlas.md)) |
+`library.mjs add` and `describe` keep your references in `~/.form-and-force/library/index.json`, in the same shape. They are searched together with the shipped ones and rank above them.
 
-### Engineering
+## The sites
 
-The detail behind the floor's gates.
+Generated from the index by `tooling/sync_docs.py`.
 
-| Reference | What it is for |
-|---|---|
-| [accessibility.md](../../skills/form-and-force/references/accessibility.md) | WCAG 2.2 AA plus 2.3.3: semantics, names, keyboard and focus, overlays, forms, contrast, motion, touch, media, WebGL, the testing protocol, honest reporting |
-| [responsive-engineering.md](../../skills/form-and-force/references/responsive-engineering.md) | Ranges to design and test, transforming instead of shrinking, layout techniques, input modes, mobile patterns, motion across devices, art direction |
-| [performance-engineering.md](../../skills/form-and-force/references/performance-engineering.md) | Budgets, LCP, INP, CLS, bundles, fonts and images, rendering cost, WebGL, memory, third parties, measuring |
-| [security-and-integrity.md](../../skills/form-and-force/references/security-and-integrity.md) | Secrets, client-side exposure, untrusted HTML, forms, embeds, redirects, dependencies, content integrity, dark patterns, reporting |
-
-### Execution
-
-What turns a decision into a build: the site's playbook, the kit and its retrieval, and honest pictures. The kit itself is code in [`assets/kit/`](../../skills/form-and-force/assets/kit/), described entry by entry in `scripts/catalog.json`.
-
-| Reference | What it is for | Loaded |
-|---|---|---|
-| [site-types.md](../../skills/form-and-force/references/site-types.md) | How a brief becomes a site type; for portfolios, studios, software products, editorial, commerce, brand and campaign, place and service, and experimental sites: what visitors expect, what must be real, the twin to beat; sample content, honestly | At the start of M, L and XL work and reviews |
-| [kit.md](../../skills/form-and-force/references/kit.md) | Where the kit sits on the ladder of means, installing and loading, the parts by job, choosing parts, GSAP architecture, Lenis, WebGL surfaces, layouts, treatments and experiences, F.O.R.C.E., frameworks and route changes, writing an entry, checking | When motion, scroll, WebGL or transitions are needed, at the sections those need |
-| [imagery-sourcing.md](../../skills/form-and-force/references/imagery-sourcing.md) | The order of preference, searching, the licences that may be used, choosing by looking, preparing images, generated stills, what never to use, credits | When imagery is needed |
-
-### Templates
-
-The documents the agent fills in or hands out, in [`assets/`](../../skills/form-and-force/assets/). See [templates](templates.md).
-
-## What loads for which task
-
-From `SKILL.md`'s routing table:
-
-| Task | Read | Skip |
-|---|---|---|
-| A page or a site | brief · benchmark · writing · foundation · then what the design uses | concept, flow and the deck, unless ideas are explored |
-| One section in an existing page | brief · writing · foundation §6 | benchmark, jury |
-| Fix or add one interaction or animation | motion-direction §2, §5, §13 · motion-craft · kit §1–5 · `motion_strip` and `interaction_check` before and after | Direction, composition, colour |
-| A scroll scene, shader, canvas or 3D piece | motion-direction §7 · creative-coding · kit §3–7 · performance-engineering | The atlas |
-| A dashboard, application screen or admin tool | project-modes §8–9 · direction §11 · typography §4–6 · composition §8 · experience-flow | creative-coding, arrival and narrative motion |
-| A brand, luxury, studio or campaign page | Every stage: composition, typography, colour-and-imagery, motion-direction | creative-coding unless a coded medium is used |
-| An editorial or long-form piece | typography §6 · composition §5–6 · motion-direction §7 | |
-| A restrained business or service site | project-modes §14 · direction §3 · typography | creative-coding, the signature moment |
-| A design system | project-modes §12 · component-architecture · typography §4 · colour-and-imagery §3 | |
-| An audit or critique | floor · jury · project-modes §13 | Direction, unless a redirect is the finding |
-
-## How references are written
-
-These rules keep the library usable by an agent. Tests and the validator enforce most of them.
-
-- **Linked from `SKILL.md`**, directly. A reference nothing links to is never loaded.
-- **Numbered sections**, so other files can point at them (`jury.md §8`). A test resolves every pointer. A reference over 100 lines opens with a `## Contents` list that matches its sections.
-- **Questions and principles, not answers.** No example palettes, typeface pairings or token values: examples become a house style. Illustrations show the form of an answer and say they are not to be reused. Concrete values are dealt from data (`type.json`, `palette.mjs`, the kit's layouts), per frame and away from recent projects, never printed in a reference as the answer.
-- **Claims match the research.** Guidance traces to a source in the [research ledger](../../research/RESEARCH_LEDGER.md) or is marked as reasoned.
-- **One place for each idea.** A topic lives in one reference; others point to it.
-- **Tools and documents agree.** Every question a tool can raise is explained in `jury.md` or `motion-craft.md`, and every tool named exists.
-
-Adding or changing a reference: [extending](../development/extending.md#a-reference).
+<!-- generated:library-sites -->
+| Site | Kind | Screens | What to look at |
+|---|---|---|---|
+| [Active Theory](https://activetheory.net) | studio, technology, 3d | 2 | The logo as a relic in an overgrown, glowing underworld. |
+| [AirPods Pro](https://www.apple.com/airpods-pro/) | product, electronics, commerce | 3 | One object, looked at from closer and closer. |
+| [Anime.js](https://animejs.com) | developer, tool, technology | 2 | The library as a machine with a glass dial you can look into. |
+| [Aristide Benoist](https://aristidebenoist.com) | developer, portfolio | 1 | A life's work as a strip of slits; one lights up at a time. |
+| [Bang & Olufsen](https://www.bang-olufsen.com/en/us) | commerce, luxury, electronics, audio | 3 | The loudspeaker as furniture in a beautiful room. |
+| [basement.studio](https://basement.studio) | studio, developer, technology | 2 | You are standing in their basement. |
+| [BIG](https://big.dk) | architecture, archive | 1 | Every building has an icon, and the whole output is one endless list. |
+| [Bruno Simon](https://bruno-simon.com) | developer, portfolio, game | 1 | A small island with a toy car: drive through the CV. |
+| [Build in Amsterdam](https://www.buildinamsterdam.com) | agency, commerce | 1 | Work on one side, words on the other, and a handle between them. |
+| [COLLINS](https://www.wearecollins.com) | agency | 2 | Three quiet words, then the work arrives as a stage. |
+| [Cosmos](https://www.cosmos.so) | app, community, search | 2 | Everything people have saved drifts round one search field. |
+| [darkroom.engineering](https://darkroom.engineering) | studio, developer, technology | 3 | Everything is lit by the red safelight of a photographic darkroom. |
+| [Dennis Snellenberg](https://dennissnellenberg.com) | developer, portfolio, person | 3 | The person, and the name running past behind and before. |
+| [Don't Board Me](https://dontboardme.com) | service, pets, local | 1 | You have to play with the ball before you may come in. |
+| [Dropbox Brand Guidelines](https://brand.dropbox.com) | brand, guide, technology | 2 | The logo's box opens into the whole system. |
+| [Emergence Magazine](https://emergencemagazine.org) | editorial, publication, ecology, magazine | 3 | A magazine that opens with an object from the ground and not with a headline. |
+| [Exat](https://exat.hottype.co) | typeface, product, swiss | 4 | The grid that built the letters builds the page. |
+| [Exo Ape](https://www.exoape.com) | studio, agency | 4 | A studio that opens like a film: a city at dusk, then the title rises through it. |
+| [Floema](https://www.floema.com/en) | product, furniture, industry | 3 | Street furniture, shown where people sit, not on white. |
+| [14islands](https://14islands.com) | agency, technology | 2 | Plain sentences and very well photographed screens. |
+| [GSAP](https://gsap.com) | developer, product, tool | 3 | A sentence that is animated by the thing it advertises. |
+| [Hello Monday](https://www.hellomonday.com) | agency | 2 | A drawn couple greets you before any work is shown. |
+| [House of Dreamers](https://www.houseofdreamers.fr) | event, exhibition | 1 | A pink doorway with weather inside. |
+| [Igloo Inc](https://www.igloo.inc) | company, technology, web3 | 3 | The name made literal: an igloo builds itself out of light. |
+| [Immersive Garden](https://immersive-g.com) | studio, luxury | 2 | The page is a plaster wall, and a relief of flowers and animals is carved into it. |
+| [Kinfolk](https://www.kinfolk.com) | editorial, magazine, publication, lifestyle | 2 | The printed issue lies on the page as an object. |
+| [Lando Norris](https://landonorris.com) | person, sport, campaign | 4 | The driver's face, and the helmet that is drawn over it. |
+| [Linear](https://linear.app) | saas, product, ai | 2 | The product, rendered better than most products are, on almost black. |
+| [Locomotive](https://locomotive.ca/en) | studio, agency | 4 | A digital agency set like a condensed newspaper, with tiny technical glyphs wedged into the lines. |
+| [Lusion](https://lusion.co) | studio, 3d, technology | 3 | A box full of connectors that tumble when you touch them. |
+| [MANA yerba mate](https://en.manayerbamate.com) | commerce, drink, food | 2 | The garden on the can grows out of the can and over the screen. |
+| [PP Neue Montreal](https://neuemontreal.com) | typeface, product, campaign | 4 | A typeface sold as an old city guide. |
+| [Noomo](https://noomoagency.com) | agency, technology | 2 | Glass and porcelain things float up through one long sky. |
+| [Norm Architects](https://normcph.com) | architecture, interior, luxury | 3 | Rooms so calm that the page only has to hold still. |
+| [Obys](https://obys.agency) | studio, portfolio | 1 | The logo's two brackets become the viewfinder through which every project passes. |
+| [Olson Kundig](https://olsonkundig.com) | architecture | 3 | Look out of the building before you look at it. |
+| [ORYZO](https://oryzo.ai) | product, commerce, ai, parody | 4 | A cork coaster launched with the full ceremony of a flagship phone. |
+| [The Other Side of Truth](https://theothersideoftruth.com) | journalism, campaign, editorial | 3 | A country's two colours are the only two the page has. |
+| [Pentagram](https://www.pentagram.com) | studio, archive | 2 | The work speaks at full size, the frame stays neutral. |
+| [Porto Rocha](https://portorocha.com) | studio, agency, editorial | 2 | A studio's news feed as its home page. |
+| [The Pudding](https://pudding.cool) | editorial, publication, data | 2 | Every story gets its own book cover. |
+| [Raycast](https://www.raycast.com) | saas, product, app | 2 | Speed as a set of red glass blades cutting across the dark. |
+| [Resn](https://resn.co.nz) | studio | 1 | The studio's drop as a cut gemstone, alone in the dark. |
+| [Siena Film Foundation](https://siena.film) | film, culture | 1 | The title card before the film. |
+| [Snøhetta](https://www.snohetta.com) | architecture | 2 | One sentence and one row of buildings, the middle one larger. |
+| [Son Daven](https://sondaven.com/en) | hotel, architecture, luxury | 3 | A mountain hotel seen through carved wood grain. |
+| [Stedelijk Museum](https://www.stedelijk.nl/en) | museum, culture, programme | 2 | The whole home page is a departure board of running lines. |
+| [Stripe](https://stripe.com) | saas, finance, platform | 2 | A ribbon of light for the money that moves. |
+| [Studio MK27](https://studiomk27.com.br) | architecture, portfolio | 1 | Every section of the office is one letterbox slit across the screen. |
+| [Synchronized](https://synchronized.studio) | studio, agency | 3 | A night poster in a sharp art-nouveau serif, drawn round thin orbits. |
+| [teenage engineering](https://teenage.engineering) | commerce, product, electronics | 2 | A shop window as a sheet of white plaster keys, each embossed with a thing. |
+| [Terminal](https://terminal-industries.com) | saas, ai, logistics, industry | 3 | An AI product shown as the lorry it moves. |
+| [Tracing Art, Getty](https://www.getty.edu/tracingart/) | culture, museum, data, editorial | 3 | Follow one painting through everybody who owned it. |
+| [Zero](https://why.zero.university) | campaign, education, ai | 1 | A furry finger draws the zero for you in the water. |
+<!-- /generated -->

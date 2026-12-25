@@ -33,7 +33,7 @@ Run `node skills/form-and-force/scripts/browser.mjs setup` once: it installs the
 Run `npx playwright install chromium` in the directory where Playwright is installed, or set `FF_CHROMIUM_PATH` to an existing Chromium or Chrome for Testing binary. On Linux, `npx playwright install --with-deps chromium` also installs the system libraries.
 
 **The audit hangs or shows only a loader.**
-Heavy WebGL can stall in headless Chromium, which draws it in software. Set `FF_GL=gpu` to draw it on your graphics chip, raise `--wait`, audit a lighter route, and check the experience in a headed browser or on a device. Say in the report what was not observed.
+Heavy WebGL can stall in headless Chromium, which draws it in software in the checking tools. Set `FF_GL=gpu` to draw it on your graphics chip, raise `--wait`, audit a lighter route, and check the experience in a headed browser or on a device. Say in the report what was not observed.
 
 **`motion_strip` says it could not reach the trigger's element.**
 The selector did not match a visible element within 8 seconds. Check the selector, and use `--before` when something has to be opened first (a menu before its item). When the moment comes only after a while, `--until <selector>` waits for it.
@@ -55,68 +55,28 @@ There was no C finding, but some template files were not read (their format has 
 **The scan reports zero findings on a project you know has problems.**
 Check the coverage line first: `empty` means nothing was read. Then remember what it cannot see: composition, rendered behaviour, and anything a template helper prints at render time. A clean scan is not a compliment.
 
-## The dealer
+## The library
 
-**Every hand avoids the cards I want.**
-That is the history at work: the dealer steers away from the last two hands and from what recent projects committed to. Pass `--no-history` for an unconnected deal, or delete `~/.form-and-force/history.json` to start over ([configuration](reference/configuration.md#the-dealers-history)).
+**`look` says that a site could not be photographed.**
+Sites change, move and refuse automated visits. The message says which. Use another screen, or open the address yourself and add a screenshot with `library.mjs add`. `--fresh` photographs a site again when it has been redesigned.
 
-**A swap is refused.**
-A swap needs a reason of at least twelve characters that says why the card cannot apply to this project, and each frame may be swapped once.
+**The picture shows a cookie notice or a loader.**
+Most are dismissed or waited for. When one stays, `look <id> --fresh` often gets past a slow loader. On Linux, heavy WebGL sites need `FF_GL=gpu`; on macOS and Windows the library uses the graphics chip already.
 
-## The kit first
+## The page
 
-**The gate says a section "was written again, not built from the piece".**
-The ledger compares the layout rules on the page with those of the piece the section began from, and almost none are left. Usually the page was rewritten in a new file beside the assembled one. `node foundation.mjs section <id>` prints the section's markup and styles with their lines, so they can be changed where they are. If the piece really was wrong for the content, set `"take": "bespoke"` in `.ff/kit.json` and say why.
+**The page is empty when I open the file.**
+Pages with ES modules or textures need a server: browsers block them from `file://`. Run `python3 -m http.server` in the folder.
 
-**`foundation.mjs assemble` stops because the page is there already.**
-It never writes over a page. Give `--out` another name and move the sections across, or add `--force` when the page may go.
+**A kit part does nothing.**
+Its element carries `data-ff-failed="<why>"`. The usual reasons are that GSAP or Three.js was not reached (no network, a content security policy) or that an option is not valid JSON. `kit.mjs check <page>` names it.
 
-**A kit part is asked for that the page no longer needs.**
-Name it under `"not"` for its section in `.ff/kit.json` with the reason, and `kit.mjs check` and the gate stop asking for it.
+**The result looks like the kit's example.**
+Pages under `sections/` and `compositions/` are there to be read, not copied with their words and colours. Say so, and ask for the idea of your subject to come first.
 
-**The benchmark's site does not open.**
-Some winners are offline, replaced or refuse an automated visit. The card says which. `benchmark.mjs look` then has nothing to show: choose another with `node benchmark.mjs use <slug>`, or keep it and say in the report that nobody looked at it.
+## Upgrading from 0.5
 
-## Upgrading from 0.5.2
-
-**`start.mjs` no longer asks for seeds, treatments and a taste brief.**
-A page, a site and a section begin from one creative brief and the kit ([kit first](guides/kit-first.md)). `node start.mjs "<brief>" --explore` is the way of 0.5.2, and `--deal` still deals frames at once. A build that an earlier version started keeps its own stages and checks.
-
-## Upgrading from 0.5.0
-
-**A job that 0.5.0 opened is stopped by the `clone` check.**
-Its frame can still be chosen. Its sketches began as a copy of a kit layout, though, and a page that stands like one is refused since 0.5.1. Draw the opening from the idea, or start again with `--force`.
-
-**`jury_score` refuses the record of a finished round.**
-The concept has a mark of its own now. Mark the page again from the same evidence, starting from `jury_score.mjs template`.
-
-**A script of yours fails on a tool it used to run.**
-An option the tool does not know is an error (exit 2) instead of being ignored, and `audit_page.mjs` exits 1 when a page cannot be opened.
-
-## Upgrading from 0.4.0
-
-**The session keeps going after Claude says it is done.**
-That is the finish gate: a build `start.mjs` began is finished when the evidence says so. Claude is told what has not run, in order, with the command for each. If you accept the work as it is, say so; Claude records your words with `gate.mjs --done` and the gate lets the session end. It never blocks more than eight times, never blocks a stop that changes nothing, and never blocks a question to you. `FF_GATE=off` turns it off everywhere.
-
-**The gate asks for a verdict on references.**
-F.O.R.C.E. handed the chosen frame a few references; after the build, each gets one word (used, adapted, unused, redundant, failed or generic): `node force.mjs feedback <ids> --verdict <word>`. The verdicts are kept for a person to review and never change the ranking on their own.
-
-**`start.mjs` refuses to start.**
-A plan already exists in `.ff/`. `start.mjs show` prints it; `--force` deals a new one over it.
-
-**`slop_scan` reports `copy-residue` or `slop-words-over-budget`.**
-Both are defects: text a tool left in the page (an assistant's aside, a bracketed slot, a layout's sample caption), or a page written in the generated register. Write the subject's words. Sample content you keep on purpose is labelled as a sample in a way the visitor reads, not with the layout's placeholder text.
-
-## Upgrading from 0.3.0
-
-**A direction that passed in 0.3.0 fails `direction_check`.**
-0.4.0 bounds how far a direction is pushed. Add to the direction file the conventions a visitor relies on, each kept or bent with a reason (`subject.expectations`: two at M, three at L and XL), and to each frame the sections where its device is spent (`spend`) and what it leaves plain (`restraint`). The mode's "Keep convention" line in `project-modes.md` is the place to start, and `direction_check.mjs template` shows the shape ([direction.md §3](../skills/form-and-force/references/direction.md#conventions-to-keep-and-where-the-device-is-spent)).
-
-**`jury_score` refuses a record "marked on the eight-dimension rubric" or "the nine-dimension rubric".**
-The jury marks ten dimensions since 0.5.1, with one for the concept, and an older record cannot be converted honestly. Mark it again from the same evidence, starting from `jury_score.mjs template`. Run `interaction_check.mjs` first: the new record asks for its result.
-
-**`feedback` refuses a checkpoint.**
-A checkpoint names its stage and the evidence it came from (`--source`), holds at most five observations in about 600 characters, and names what is seen rather than a feeling ("make it pop" is refused). A general lesson that holds a URL, an email address or a file path is refused too: write the principle, and keep the case in the project with `--class project`.
+0.6.0 is another design, not an extension ([decisions](development/decisions.md)). `.ff/` folders of earlier versions are not read any more and can be deleted, as can `~/.form-and-force/history.json` and `lessons.json`. Scripts such as `start`, `next`, `gate`, `foundation`, `force` and `jury_score` are gone, and so is the hook that kept a session open. If you relied on one of them, install 0.5.2 from its [release](https://github.com/erenthedeveloper0/form-and-force/releases).
 
 ## This repository's checks
 
@@ -130,4 +90,4 @@ Every image, video or font needs recorded provenance. A rendered brand file must
 Every link in the documentation has to resolve, including anchors. The message names the page and the link. A Markdown file under `docs/` that `site/nav.json` does not list also fails the build, so that no page is published without navigation.
 
 **`tooling/sync_docs.py --check` fails.**
-A generated table in the documentation no longer matches its source (the deck or the atlas). Run `python3 tooling/sync_docs.py` and commit the result.
+A generated table or number in the documentation no longer matches its source (the kit, the library, the atlas). Run `python3 tooling/sync_docs.py` and commit the result.

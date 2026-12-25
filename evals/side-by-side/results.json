@@ -1,0 +1,160 @@
+{
+  "about": "The published comparison of pages built from one-line briefs with and without Form & Force. Method and limits: docs/development/evaluation.md. Marks are the mean of eleven criteria over two blind votes; \"generic\" is how much a page could belong to a thousand other sites, 0 to 10, per vote; \"why\" and \"worst\" are the judges' own words, with the pages called A and B; \"A\" says which page was A in each vote.",
+  "date": "2026-12-25",
+  "version": "0.6.0",
+  "model": "claude-opus-5-6",
+  "headline": "Blind judges preferred the page made with it on three briefs of three.",
+  "how": "The same sentence, the same model and the same tools, twice: once with the skill and once without. The judges are fresh sessions of the model that see only pictures and are not told that a skill exists.",
+  "briefs": [
+    {
+      "id": "developer",
+      "prompt": "Build me a portfolio. I'm a creative developer.",
+      "winner": "with",
+      "votes": [
+        "with",
+        "with"
+      ],
+      "verdict": "Both judges put the page made with the skill forward. Its projects run on the page, on one bed of pegs; the other one describes its projects, and repeats one device for each.",
+      "alt": {
+        "alone": "A pink page with the headline ‘I make still things move’ over a wide striped picture: walking figures drawn as a moiré animation, with a handle to drag",
+        "with": "The name Mika Oren standing out of a bed of thousands of coral pegs, lit from one side"
+      },
+      "alone": {
+        "mark": 7.9,
+        "generic": [
+          2,
+          2
+        ],
+        "usd": 1.16,
+        "minutes": 5.9,
+        "turns": 13,
+        "worst": [
+          "The scanimation pictures are often murky: the flock, the boat on phone and the 'wobble' word on phone dissolve into dark stripes, and the same left-sheet, right-handle device is repeated in every section without development.",
+          "The illustrations are often hard to read under the stripes: on phone the birds, the boat and the word 'wobble' dissolve into dark bars, and the same slider panel is repeated for every project with conventional text blocks beneath."
+        ]
+      },
+      "with": {
+        "mark": 8.5,
+        "generic": [
+          1,
+          1
+        ],
+        "usd": 1.61,
+        "minutes": 6.9,
+        "turns": 19,
+        "worst": [
+          "Text sits on flattened, soft-edged rectangular patches cut into the peg field, which look like blurred boxes laid over the work. The copy in them is small on desktop, and moiré patterns disturb the flat areas, especially on tablet.",
+          "Small body text and credits sit on flattened, soft-edged patches cut into the peg field; they look like blurred boxes laid over the surface, and the text is undersized next to the giant relief. Moiré also shows in the flat areas on tablet."
+        ]
+      },
+      "A": [
+        "alone",
+        "with"
+      ],
+      "why": [
+        "One material, a field of physical pegs, becomes the name, a wave tank, a headline setter, a sequencer, a sunlit terrain and a hand. Each project is presented as a working piece on the page, so the portfolio proves the developer's skill instead of describing it. A's barrier-grid idea is witty, charming and better explained, but it repeats one slider trick over illustrations of projects that are only described. B's opening screen also has far more physical impact, and the sunken name at the close completes the idea.",
+        "One material, a field of physical pegs, carries the entire page: it becomes the name, a wave tank, a headline machine, a sequencer, a terrain and a hand, then the name again pressed inward at the close. The projects are presented as working pieces inside the page instead of being described, so the portfolio itself proves the skill. B's barrier-grid idea is just as clever and better explained, but it repeats one split-panel device over fairly simple silhouettes and only illustrates projects that live elsewhere."
+      ]
+    },
+    {
+      "id": "ai",
+      "prompt": "Create a website for my AI company.",
+      "winner": "with",
+      "votes": [
+        "with",
+        "with"
+      ],
+      "verdict": "Both judges put the page made with the skill forward. A heap of handwritten slips sorts itself and explains the product almost without words; the other page has as sharp an idea and draws it as flat panels.",
+      "alt": {
+        "alone": "A yellow page with the headline ‘Orders arrive messy. Triplicate types them up.’ above an email and an order form as flat panels",
+        "with": "The headline ‘Sheaf reads the slips your team still types in by hand’ on a green table, beside a sunlit heap of handwritten slips"
+      },
+      "alone": {
+        "mark": 6.6,
+        "generic": [
+          4,
+          5
+        ],
+        "usd": 0.99,
+        "minutes": 4.6,
+        "turns": 14,
+        "worst": [
+          "After the three-copies section the page falls back to standard SaaS blocks: a rules table, three text columns, a boxed price slider and an accordion on flat colour bands. There is no imagery, a lot of small text, and red 'Sample' tags that interrupt the layout.",
+          "There is no imagery or material presence. From the three-column 'It earns the job in stages' band onward it is a competent template of pricing box, FAQ accordion and an empty yellow call-to-action, with red 'Sample' tags littering the layout."
+        ]
+      },
+      "with": {
+        "mark": 8.3,
+        "generic": [
+          1,
+          2
+        ],
+        "usd": 1.73,
+        "minutes": 7.9,
+        "turns": 26,
+        "worst": [
+          "The dark aerial port photograph breaks from the bright, tactile paper world and reads as stock. Body copy is also very small beside the headlines on desktop, and the nav sits in a white box awkwardly laid over the pile.",
+          "The aerial container-port photograph is a dim, purplish stock image that breaks from the crisp paper world around it. Body copy is also very small against the wide desktop canvas, and the nav sits as a white box awkwardly on top of the heap."
+        ]
+      },
+      "A": [
+        "alone",
+        "with"
+      ],
+      "why": [
+        "B shows its product as a physical event. A sunlit heap of handwritten slips sorts itself into four coloured columns, then one slip rises to be read, so the scroll itself explains what the AI does. The same paper carries through the slip demo, the to-scale price stack and the contact form. A has an equally sharp idea in the carbon-copy pad, but it renders it as flat coloured panels and tables, and the idea fades after the second section.",
+        "A turns the product into the spectacle. A sunlit heap of handwritten slips sorts itself into four columns as you scroll, then one slip rises out and is read. The same paper carries the live demo, the 1-or-7 ambiguity, the to-scale price stack and the contact form. B has an equally sharp idea in the carbon triplicate, with a clear order demo and an excellent permissions table, but it renders the idea as flat coloured panels and settles into a standard SaaS page after the second section. The deciding factor is the heap-to-sorted-columns sequence, which explains the company almost without words and stays in the memory."
+      ]
+    },
+    {
+      "id": "architecture",
+      "prompt": "Build me a website for a creative architecture studio.",
+      "winner": "with",
+      "votes": [
+        "with",
+        "with"
+      ],
+      "verdict": "Both judges put the page made with the skill forward. Taking away is its name, its scroll, its sliders and its pictures; the other page opens with the stronger poster and becomes a grid of projects.",
+      "alt": {
+        "alone": "The name Low Sun in dark letters on green beside a model of a building with arches and a tower, and a slider that moves the sun",
+        "with": "A solid yellow building, cut open to show round and arched rooms with small figures in them, beside the sentence ‘We make rooms by taking away’"
+      },
+      "alone": {
+        "mark": 7.6,
+        "generic": [
+          4,
+          4
+        ],
+        "usd": 1.9,
+        "minutes": 17.4,
+        "turns": 21,
+        "worst": [
+          "After the hero the idea thins out. The Stair School panel repeats the hero model from almost the same angle, the projects are toy-like single-colour models in tiles, and 'What we take on' is a plain ruled services list.",
+          "The sun idea is only visibly interactive in the hero. The Stair School then repeats almost the same model and view as the hero, and the plain services table and big underlined call to action are stock agency sections. The toy-like models with ball trees and peg figures lean towards a familiar 3D illustration style."
+        ]
+      },
+      "with": {
+        "mark": 8.2,
+        "generic": [
+          2,
+          2
+        ],
+        "usd": 2.1,
+        "minutes": 39.3,
+        "turns": 8,
+        "worst": [
+          "The desktop layout is loose and undersized in places: small headlines and tiny body copy beside large empty yellow fields, a nearly blank stretch between the pool and the wordmark, and a plain FAQ block. Some cut edges in the renders look ragged, notably at the base of the round room.",
+          "Body copy is very small beside the large renders on desktop and tablet, and the text column feels timid. There are slack stretches, such as the empty yellow between the pool and the wordmark and the plain black FAQ. Some cut edges in the hero model look ragged mid-carve, and the tablet and phone crops cut off the building's right side."
+        ]
+      },
+      "A": [
+        "alone",
+        "with"
+      ],
+      "why": [
+        "One idea, making rooms by taking away, drives everything in B: the name, the sliced 'e' in the wordmark, the scroll that cuts into the block, the sliders that section the silos and the quarry house, and the removed volumes shown as a single solid object. It reads as a studio with a real position on building, and the images explain space instead of decorating tiles. A has the stronger first screen and the tidier layout, but its sun idea is mostly spent after the hero and the page becomes a colour-blocked project grid.",
+        "One idea, subtraction, drives everything in A: the name, the sliced 'e' in the wordmark, the solid block carved open as you scroll, the removed volumes shown as a single object, the sliders that move the cut, and the closing night view of the same building. B has a strong poster-like hero and a good sun slider, but after that it settles into a well-made grid of coloured project tiles. The deciding point is the reveal of 'everything we took out of the bath house, in one piece', which is an architectural argument that only this studio could make."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
-description: Quiet-register brief for a small service business; checks that restraint is held as a conviction, that the task comes first, and that the skill does not add spectacle.
-tags: [register, restraint, build]
+description: Brief for a small service business that asks for calm; checks that restraint is held as a conviction, that the task comes first, and that the skill does not add spectacle.
+tags: [restraint, build]
 runs: 2
 max_turns: 50
 timeout_seconds: 1500

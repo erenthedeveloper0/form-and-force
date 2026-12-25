@@ -7,30 +7,25 @@
 //           licences that allow commercial use and changes (CC0, public domain,
 //           CC BY, CC BY-SA). Writes the candidates and a numbered contact sheet
 //           to look at before choosing (Read the .jpg).
-//   get     Downloads the chosen ones at page sizes (webp at 800 and 1600 px wide
+//   get     Downloads the chosen ones at page sizes (webp at 1200 and 2400 px wide
 //           when a browser is available, never upscaled) and writes credits.json:
 //           the credit line each image must carry, near it or on a credits page.
 //   material  Scanned surfaces, measured light (HDRI) and models from Poly Haven and
 //           ambientCG, everything CC0: for a surface that has to look made and not
-//           drawn (references/flow.md §5). Same way round: search, look, get.
+//           drawn. Same way round: search, look, get.
 //   icons   Interface icons from one open family (Lucide, Tabler or Phosphor), at one weight
 //           of line, as symbols in one file that the page serves itself; brand marks from
-//           Simple Icons, for things the product really works with (references/colour-and-imagery.md §9).
-//   art     Renders generated stills from the kit's surfaces in the page's own
-//           palette: honest covers for sample entries. They are labelled as
-//           generated and sample; they never stand in for someone's real work.
+//           Simple Icons, for things the product really works with.
 //
 // Usage:
 //   node assets.mjs search "<2-4 words: the subject's material, place or process>" [--count 12]
 //                   [--source openverse|commons|all] [--orientation landscape|portrait] [--json]
-//   node assets.mjs get <id> [<id> ...] --to <image folder> [--widths 800,1600]
+//   node assets.mjs get <id> [<id> ...] --to <image folder> [--widths 1200,2400] [--image-kb 700]
 //   node assets.mjs material search "<what it is made of>" [--kind surface|light|model] [--count 8]
 //                   [--source polyhaven|ambientcg|all] [--json]
 //   node assets.mjs material get <id> [<id> ...] --to <folder> [--size 1k|2k]
 //   node assets.mjs icons search "<what it means>" [--set lucide|tabler|phosphor|marks] [--count 12]
 //   node assets.mjs icons get <name> [<name> ...] --to <folder> [--set …] [--stroke 1.5]
-//   node assets.mjs art [--surface noise-field|contour|dither] [--count 4] [--size 1600x1000]
-//                   [--tokens .ff/tokens.css | --colours "#hex,#hex,#hex,#hex"] --to <image folder> [--seed n]
 //   node assets.mjs credits [--to <image folder>]      print the credit lines for the page
 //
 // Search terms: describe what is in the picture, not the mood ("raw concrete
@@ -47,10 +42,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, renderHtml, tryLaunch } from './browser.mjs';
-import { record } from './evidence.mjs';
 import { optionError } from './input.mjs';
-import { NORMAL, limitsFor } from './limits.mjs';
-import { bundle } from './kit.mjs';
 import { licenceText, listIcons, matchIcons, readSheet, SETS, takeIcon, writeSheet } from './icons.mjs';
 import { creditFor, findMaterials, KINDS, takeMaterial } from './materials.mjs';
 
@@ -64,7 +56,7 @@ const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 &
 const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json'].includes(all[i - 1])));
 const die = (m, code = 2) => { console.error('assets: ' + m); process.exit(code); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const MAX_IMAGE_KB = { ...NORMAL, ...limitsFor() }['image-kb'] - 10;   // the audit's limit, less a little: what this tool writes must pass there
+const MAX_IMAGE_KB = Number(opt('image-kb', 700)) - 10;   // what audit_page.mjs lets one picture weigh, less a little
 
 async function get(url, { json = true, tries = 3 } = {}) {
   let last;
@@ -209,7 +201,7 @@ async function fetchChosen() {
   if (!ids.length || !to) die('node assets.mjs get <id> [<id> …] --to <image folder>');
   if (!fs.existsSync(CANDIDATES)) die('no candidates yet: run node assets.mjs search "<words>" first', 1);
   const all = JSON.parse(fs.readFileSync(CANDIDATES, 'utf8'));
-  const widths = opt('widths', '800,1600').split(',').map(Number).filter(Boolean).sort((a, b) => a - b);
+  const widths = opt('widths', '1200,2400').split(',').map(Number).filter(Boolean).sort((a, b) => a - b);
   fs.mkdirSync(to, { recursive: true });
   const creditsFile = path.join(to, 'credits.json');
   const credits = fs.existsSync(creditsFile) ? JSON.parse(fs.readFileSync(creditsFile, 'utf8')) : [];
@@ -239,67 +231,9 @@ async function fetchChosen() {
   }
   if (browser) await browser.close();
   fs.writeFileSync(creditsFile, JSON.stringify(credits, null, 2) + '\n');
-  record('assets get', { images: done.length, to: path.relative(process.cwd(), path.resolve(to)), licences: [...new Set(done.map((d) => d.licence))] });
   console.log(`\n${done.length} saved to ${to}; credits in ${path.relative(process.cwd(), creditsFile)}.${page ? '' : ` Not resized (${why}).`}`);
   console.log('Use srcset with the sizes written, width and height attributes, and the credit line near the image or on a credits page.');
   return done.length ? 0 : 1;
-}
-
-// ---- art ----------------------------------------------------------------------
-function coloursFrom() {
-  const list = opt('colours');
-  if (list) return list.split(',').map((s) => s.trim());
-  const file = opt('tokens') || (fs.existsSync('.ff/tokens.css') ? '.ff/tokens.css' : null);
-  if (!file) return ['#14181f', '#e2553a', '#e9e4da', '#2b3442'];
-  const css = fs.readFileSync(file, 'utf8');
-  const pick = (k) => (css.match(new RegExp(`--ff-${k}:\\s*(#[0-9a-f]{6})`, 'i')) || [])[1];
-  return ['c1', 'c2', 'c3', 'c4'].map(pick).map((v, i) => v || ['#14181f', '#e2553a', '#e9e4da', '#2b3442'][i]);
-}
-async function art() {
-  const surface = opt('surface', 'noise-field');
-  if (!['noise-field', 'contour', 'dither'].includes(surface)) die('--surface is noise-field, contour or dither');
-  const to = opt('to');
-  if (!to) die('--to <image folder>');
-  const count = Number(opt('count', 4));
-  const [W, H] = opt('size', '1600x1000').split('x').map(Number);
-  const seed = Number(opt('seed', Math.floor(Math.random() * 1000)));
-  const [c1, c2, c3, c4] = coloursFrom();
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ff-art-'));
-  fs.writeFileSync(path.join(tmp, 'ff-kit.bundle.js'), bundle([surface]));
-  fs.copyFileSync(path.join(HERE, '..', 'assets', 'kit', 'ff-kit.css'), path.join(tmp, 'ff-kit.css'));
-  // dither needs a picture to dither: a gradient drawn in the page.
-  const items = Array.from({ length: count }, (_, i) => surface === 'dither'
-    ? `<div class="a" data-ff="dither" data-ff-opts='{"scroll":false,"pointer":false}'><img alt="" data-g="${i}"></div>`
-    : `<div class="a" data-ff="${surface}" data-ff-opts='${JSON.stringify({ seed: seed + i * 17.3, pointer: false, ...(surface === 'contour' ? { lines: 10 + ((seed + i) % 9) } : { scale: 1.6 + ((seed + i * 7) % 10) / 6 }) })}'></div>`).join('');
-  fs.writeFileSync(path.join(tmp, 'art.html'), `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="ff-kit.css">
-<style>body{margin:0}.a{width:${W}px;height:${H}px;position:relative;--ff-c1:${c1};--ff-c2:${c2};--ff-c3:${c3};--ff-c4:${c4};background:${c1}}.a img{width:100%;height:100%;object-fit:cover;display:block}</style>
-<script>window.ffKitManual = true;</script><script src="ff-kit.bundle.js"></script>${items}
-<script>(async()=>{for(const img of document.querySelectorAll('img[data-g]')){const c=document.createElement('canvas');c.width=${W};c.height=${H};const x=c.getContext('2d');const i=+img.dataset.g;const g=x.createRadialGradient(${W}*(0.2+0.15*i),${H}*0.4,10,${W}/2,${H}/2,${W}*0.7);g.addColorStop(0,'#fff');g.addColorStop(0.5,'#777');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,${W},${H});img.src=c.toDataURL();await img.decode();}await ffKit.mountAll(document);})();</script>`);
-  const { browser, why } = await tryLaunch();
-  if (!browser) die(`art needs a browser (${why}). Run node browser.mjs setup.`, 2);
-  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.join(tmp, 'art.html'));
-  await page.waitForFunction(() => document.documentElement.classList.contains('ff-ready'), null, { timeout: 30000 });
-  await page.waitForTimeout(1500);
-  fs.mkdirSync(to, { recursive: true });
-  const creditsFile = path.join(to, 'credits.json');
-  const credits = fs.existsSync(creditsFile) ? JSON.parse(fs.readFileSync(creditsFile, 'utf8')) : [];
-  const els = await page.$$('.a');
-  const made = [];
-  for (let i = 0; i < els.length; i++) {
-    const f = `sample-${surface}-${seed}-${i + 1}.jpg`;
-    await els[i].scrollIntoViewIfNeeded();
-    await page.waitForTimeout(400);
-    await els[i].screenshot({ path: path.join(to, f), type: 'jpeg', quality: 86 });
-    made.push(f);
-    credits.push({ id: f.replace(/\.jpg$/, ''), files: [{ file: f, width: W, height: H }], title: `Generated ${surface} still`, creator: 'Generated with the Form & Force kit', licence: 'No rights reserved (generated)', licenceUrl: null, source: null, credit: 'Generated image (sample)', generated: true, sample: true });
-  }
-  await browser.close();
-  fs.rmSync(tmp, { recursive: true, force: true });
-  fs.writeFileSync(creditsFile, JSON.stringify(credits, null, 2) + '\n');
-  record('assets art', { surface, images: made.length, to: path.relative(process.cwd(), path.resolve(to)) });
-  console.log(`${made.length} generated stills in ${to}: ${made.join(', ')}\nColours: ${[c1, c2, c3, c4].join(' ')}. Label each use as a sample (e.g. "Sample project · generated image"); replace with the real work.`);
-  return 0;
 }
 
 // ---- material -------------------------------------------------------------------
@@ -336,7 +270,7 @@ async function material() {
     console.log(`  ${id}: ${files.map((f) => `${path.posix.join(folder, f.to)} ${Math.round(f.data.length / 1024)} KB`).join(', ')}`);
   }
   if (browser) await browser.close(); if (!done) return 1;
-  fs.writeFileSync(creditsFile, JSON.stringify(kept, null, 2) + '\n'); record('material get', { sets: done, to: path.relative(process.cwd(), path.resolve(to)), licences: ['CC0 1.0'] });
+  fs.writeFileSync(creditsFile, JSON.stringify(kept, null, 2) + '\n');
   console.log(`\n${done} saved to ${to}, with where it is from in ${path.relative(process.cwd(), creditsFile)}. color is sRGB, everything else is data; arm is occlusion, roughness and metal in red, green and blue.${page ? '' : ` Not made smaller (${why}).`}\nWrite the id into the act's material.origin in .ff/flow.json. A page carries one large map well, and four badly.`); return 0;
 }
 
@@ -364,7 +298,7 @@ async function icons() {
   const terms = `${file.slice(0, -4)}-licence.txt`; fs.mkdirSync(to, { recursive: true }); if (!fs.existsSync(path.join(to, terms))) { try { fs.writeFileSync(path.join(to, terms), await licenceText(set, { get })); } catch (e) { die(`the licence of ${set} did not come (${e.message}), and it has to stand beside the icons: try again`, 1); } }
   fs.writeFileSync(at, writeSheet({ set, stroke, symbols: sheet.symbols }));
   const creditsFile = path.join(to, 'credits.json'), all = fs.existsSync(creditsFile) ? JSON.parse(fs.readFileSync(creditsFile, 'utf8')) : [], id = `icons:${set}`, entry = { id, files: [{ file }, { file: terms }], title: `${Object.keys(sheet.symbols).length} icons`, creator: SETS[set].by, licence: SETS[set].licence, licenceUrl: SETS[set].url, source: `https://www.npmjs.com/package/${SETS[set].pack.replace(/@([^@]*)$/, '/v/$1')}`, credit: `Icons: ${SETS[set].by}, ${SETS[set].licence}`, generated: false };
-  const i = all.findIndex((x) => x.id === id); if (i >= 0) all[i] = entry; else all.push(entry); fs.writeFileSync(creditsFile, JSON.stringify(all, null, 2) + '\n'); record('assets icons', { icons: done, set, to: path.relative(process.cwd(), path.resolve(to)) });
+  const i = all.findIndex((x) => x.id === id); if (i >= 0) all[i] = entry; else all.push(entry); fs.writeFileSync(creditsFile, JSON.stringify(all, null, 2) + '\n');
   console.log(`${at}: ${Object.keys(sheet.symbols).length} from ${set}${stroke ? `, line ${stroke}` : ''}, ${Math.round(fs.statSync(at).size / 102.4) / 10} KB. Use one:\n  <svg class="icon" aria-hidden="true" width="20" height="20"><use href="${file}#${words.find((n) => sheet.symbols[n])}"/></svg>\nIt takes the colour of the text. Beside a word it stays aria-hidden; alone in a button, the button says what it does.${set === 'marks' ? '\nA mark says that the product works with that company. It never says that they are a client.' : ''}`);
   return missed ? 1 : 0;
 }
@@ -378,13 +312,12 @@ function credits() {
 }
 
 async function main() {
-  const cmd = argv[0], wrong = optionError(argv, { values: ['count', 'source', 'orientation', 'to', 'widths', 'surface', 'size', 'tokens', 'colours', 'seed', 'kind', 'set', 'stroke'], flags: ['json'] });
+  const cmd = argv[0], wrong = optionError(argv, { values: ['count', 'source', 'orientation', 'to', 'widths', 'image-kb', 'size', 'tokens', 'colours', 'seed', 'kind', 'set', 'stroke'], flags: ['json'] });
   if (wrong) { console.error('assets: ' + wrong); return 2; }
   if (cmd === 'search') return search();
   if (cmd === 'get') return fetchChosen();
   if (cmd === 'material') return material();
   if (cmd === 'icons') return icons();
-  if (cmd === 'art') return art();
   if (cmd === 'credits') return credits();
   const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);
   console.log(head.slice(0, head.findIndex((l) => !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));

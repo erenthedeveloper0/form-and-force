@@ -4,7 +4,7 @@ Form & Force is maintained by one person in their own time. There is no paid sup
 
 ## Before you ask
 
-- [Troubleshooting](docs/troubleshooting.md) covers installation, the skill not loading, the rendered tools, the scan, the dealer and this repository's checks.
+- [Troubleshooting](docs/troubleshooting.md) covers installation, the skill not loading, the rendered tools, the library, the scan and this repository's checks.
 - [Installation](docs/installation.md) and [compatibility](docs/reference/compatibility.md) say what has been verified, and where.
 - The [documentation home](docs/README.md) links everything else.
 

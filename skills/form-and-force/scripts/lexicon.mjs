@@ -33,3 +33,7 @@ export function copyOf(raw) {
   for (const m of markup.matchAll(/<h([1-6])\b[^>]*>([\s\S]{0,400}?)<\/h\1>/gi)) { const t = decode(m[2].replace(/<[^>]*>/g, ' ')); if (t) heads.push({ level: +m[1], t, at: m.index }); }
   return { texts, heads };
 }
+
+// The faces generated pages reach for first, longest names first so 'Inter Tight' is not read as 'Inter'.
+export const COMMON_FACES = ['Fraunces', 'Instrument Serif', 'Playfair Display', 'Cormorant Garamond', 'Inter', 'Inter Tight', 'Space Grotesk', 'Poppins', 'Manrope', 'DM Sans', 'Outfit', 'Syne', 'Bricolage Grotesque', 'Geist', 'IBM Plex Sans',
+  'IBM Plex Mono', 'JetBrains Mono', 'Space Mono', 'DM Mono', 'Geist Mono', 'Satoshi', 'General Sans', 'Clash Display', 'Cabinet Grotesk', 'Roboto', 'Open Sans', 'Lato', 'Arial', 'Montserrat'].sort((a, b) => b.length - a.length);

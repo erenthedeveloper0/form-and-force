@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form & Force kit: the stage</title>
+<!-- The kit's test page for the lit 3D stage: one jug under a camera that moves with the text, and the five lights side
+     by side. Neutral styling. It shows how the part behaves, never how a project should look. -->
+<style>
+  :root { --ff-ground: #d9d6d0; --ff-ink: #14130f; --ff-muted: #55524a; }
+  * { box-sizing: border-box; } body { margin: 0; background: var(--ff-ground); color: var(--ff-ink); font: 400 18px/1.45 system-ui, sans-serif; }
+  h1, h2, p, figure { margin: 0; } h2 { font: 600 clamp(38px, 5vw, 76px)/1 system-ui, sans-serif; letter-spacing: -0.035em; text-wrap: balance; }
+  [data-ff-shot] { display: grid; align-content: center; gap: 18px; padding: 0 5vw; } [data-ff-shot] > * { max-width: 34vw; } [data-ff-shot]:nth-of-type(even) { justify-items: end; }
+  .lights { display: grid; grid-template-columns: repeat(5, 1fr); } .lights figure { position: relative; height: 78svh; } .lights figcaption { position: absolute; left: 20px; bottom: 18px; font-size: 14px; }
+  .lights figure:nth-child(1) { background: #e8e6e1; } .lights figure:nth-child(2) { background: #cfc7ba; } .lights figure:nth-child(3) { background: #b9c0c5; } .lights figure:nth-child(4) { background: #4a4152; color: #fff; } .lights figure:nth-child(5) { background: #0b0b0c; color: #fff; }
+  @media (max-width: 760px) { [data-ff-shot] { align-content: end; padding: 0 20px 7svh; justify-items: start !important; } [data-ff-shot] > * { max-width: none; } .lights { grid-template-columns: 1fr 1fr; } .lights figure { height: 60svh; } }
+</style>
+<link rel="stylesheet" href="ff-kit.css">
+<script>
+  // A glazed jug: the profile in tenths of its height, a handle bent from a tube, and a glaze whose colour and gloss
+  // break over the clay. All of it is drawn here, so the page needs no file.
+  window.ffScenes = {
+    jug({ THREE, lathe, pbr }) {
+      const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'); let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+      x.fillStyle = '#8f9c8d'; x.fillRect(0, 0, 1024, 1024);
+      const g = x.createLinearGradient(0, 1024, 0, 0); g.addColorStop(0, '#6b4a30'); g.addColorStop(0.2, '#7d5c3e'); g.addColorStop(0.26, '#93a08f'); g.addColorStop(0.86, '#a3ad9a'); g.addColorStop(1, '#7a5a3c'); x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
+      for (let i = 0; i < 90; i++) { const px = rnd() * 1024, w = 6 + rnd() * 26; x.fillStyle = 'rgba(147,160,143,0.5)'; x.beginPath(); x.ellipse(px, 760 + rnd() * 20, w, 20 + rnd() * 90, 0, 0, 7); x.fill(); }
+      for (let i = 0; i < 5200; i++) { x.fillStyle = `rgba(${rnd() > 0.7 ? '40,28,18' : '214,214,196'},${0.12 + rnd() * 0.4})`; x.beginPath(); x.arc(rnd() * 1024, rnd() * 1024, rnd() * 1.9 + 0.3, 0, 7); x.fill(); }
+      const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.wrapS = THREE.RepeatWrapping; map.anisotropy = 8;
+      const r = document.createElement('canvas'); r.width = 4; r.height = 1024; const y = r.getContext('2d'); for (let i = 0; i < 1024; i++) { const v = 128 + 60 * Math.sin(i * 0.19) + 40 * Math.sin(i * 0.071); y.fillStyle = `rgb(${v},${v},${v})`; y.fillRect(0, i, 4, 1); }
+      const rings = new THREE.CanvasTexture(r), clay = pbr({ map, bump: rings, bumpScale: 1.4, rough: 0.34, clearcoat: 0.55, clearcoatRoughness: 0.22 });
+      const jug = new THREE.Group();
+      jug.add(new THREE.Mesh(lathe([[0, 0], [0.19, 0], [0.205, 0.012], [0.25, 0.12], [0.292, 0.3], [0.275, 0.5], [0.19, 0.7], [0.135, 0.82], [0.14, 0.92], [0.168, 1], [0.158, 1.004], [0.128, 0.92], [0.122, 0.82], [0.17, 0.69], [0.25, 0.5], [0.26, 0.3], [0, 0.04]]), clay));
+      const arc = new THREE.CatmullRomCurve3([[0.13, 0.9, 0], [0.24, 0.95, 0], [0.335, 0.86, 0], [0.345, 0.7, 0], [0.29, 0.56, 0], [0.232, 0.52, 0]].map((p) => new THREE.Vector3(...p)));
+      const h = new THREE.Mesh(new THREE.TubeGeometry(arc, 90, 0.026, 24), clay); h.scale.z = 1.7; jug.add(h); return jug;
+    },
+  };
+</script>
+</head>
+<body>
+<main>
+<section id="studio" data-ff="studio" data-ff-opts='{"scene":"jug","light":"window","sway":4}'>
+  <img src="placeholders/object.svg" alt="A tall jug with an ash glaze that stops above its foot" width="1200" height="1500">
+  <article data-ff-shot='{"turn":-30,"up":7,"away":2.7,"put":[0.2,0]}'><h2>The thing stands on the page</h2><p>One shot to each text. The camera rests while the text is read.</p></article>
+  <article data-ff-shot='{"turn":46,"up":38,"away":1.7,"at":[0,0.82,0],"lens":70,"put":[-0.2,0]}'><h2>From above, closer</h2><p>Between two texts it travels, as far as the reader scrolls.</p></article>
+  <article data-ff-shot='{"turn":100,"up":3,"away":1.25,"at":[0,0.2,0],"lens":85,"put":[0.2,0.05],"key":60}'><h2>Down to the foot</h2><p>The light has moved round as well, so the glaze line shows.</p></article>
+</section>
+<div class="lights">
+  <figure data-ff="studio" data-ff-opts='{"scene":"jug","light":"softbox"}'><figcaption>softbox</figcaption></figure>
+  <figure data-ff="studio" data-ff-opts='{"scene":"jug","light":"window"}'><figcaption>window</figcaption></figure>
+  <figure data-ff="studio" data-ff-opts='{"scene":"jug","light":"overcast"}'><figcaption>overcast</figcaption></figure>
+  <figure data-ff="studio" data-ff-opts='{"scene":"jug","light":"dusk"}'><figcaption>dusk</figcaption></figure>
+  <figure data-ff="studio" data-ff-opts='{"scene":"jug","light":"rim"}'><figcaption>rim</figcaption></figure>
+</div>
+</main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

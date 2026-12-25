@@ -20,17 +20,16 @@ Type does four jobs at once. It carries the voice, it builds the structure, it c
 
 ## 1. Choose a voice before a typeface
 
-A typeface is a tone of voice with a history. Decide the voice in words first, from the position in the direction brief, then find the face that speaks that way.
+A typeface is a tone of voice with a history. Decide the voice in words first, from the idea of the site, then find the face that speaks that way.
 
-Answer five questions:
+Answer four questions:
 
 1. **Who is speaking, and how?** A clerk, a craftsperson, an engineer, a host, a critic, an institution. Plainly, warmly, exactly, loudly, drily.
 2. **What should the letters be made of?** Pen, chisel, brush, compass and ruler, a pixel grid, a typewriter's strike, a stencil. Construction is where character comes from.
 3. **What does the subject already use?** The trade's own lettering (signage, labels, instruments, documents, packaging) is the strongest lead. Use its structure. A pastiche of its surface is the trap.
 4. **What job dominates?** Long reading, dense data, a few enormous words, an interface used all day. This narrows the field faster than taste does.
-5. **What have recent projects used?** Run `deal.mjs recent`. Those faces are taken unless this client owns them.
 
-Then test the candidates in the key frame with the project's real words, at the real sizes. Judge the actual headline, the actual numerals, the actual longest word. A face chosen from a specimen of "Hamburgefonstiv" has not been chosen.
+Then test the candidates on the first screen with the project's real words, at the real sizes. Judge the actual headline, the actual numerals, the actual longest word. A face chosen from a specimen of "Hamburgefonstiv" has not been chosen.
 
 If the client owns a typeface, use it. An owned face used with conviction beats any better-drawn substitute.
 
@@ -62,7 +61,7 @@ How to use the map:
 - Pick the **territory** from §1, then look through the whole territory at its source (Google Fonts, Fontshare, The League of Moveable Type, the foundry's own site), not just these names.
 - Many of the best faces are commercial. If one is clearly right, name it to the user as a recommendation with its cost, and build with the nearest open face in the meantime. Never ship a face the project has no licence for.
 - Check that the face covers the project's languages, and has the numerals, punctuation and weights the content needs.
-- A face that appears in the defaults registry ([floor.md](floor.md)) is not forbidden. It needs a reason that is about this project.
+- A face that everybody uses this year ([generic.md](generic.md)) is not forbidden. It needs a reason that is about this project.
 
 ## 3. Pairing
 
@@ -80,7 +79,7 @@ A system is a small set of sizes and weights that can be recited from memory. If
 
 - **Roles before sizes.** Decide which roles exist (display, title, heading, body, note, label, data) and give each exactly one size and weight per breakpoint range.
 - **Fewer sizes, further apart.** Five or six sizes with clear steps beat ten that blur. The audit reports the count in use as a fact; large pages legitimately carry more, so read it against the roles you defined.
-- **Decide the scale contrast.** The ratio between the largest type on the first screen and the body size is the most telling number on a page (the audit calls it the first-screen scale ratio). A ratio under about three means type is labelling, not composing. Expressive and Radical work usually wants it far higher. Quiet work may sit lower, and then the hierarchy must come from somewhere else that is just as decisive: weight, position or space.
+- **Decide the scale contrast.** The ratio between the largest type on the first screen and the body size is the most telling number on a page . A ratio under about three means type is labelling, not composing. Loud work usually wants it far higher. Quiet work may sit lower, and then the hierarchy must come from somewhere else that is just as decisive: weight, position or space.
 - **One loud axis.** Build hierarchy from size, or weight, or colour, or position. Using all four at once at every level makes everything shout.
 - **Weight strategy.** Either one weight everywhere with scale doing the work, or two weights far apart (regular with heavy, light with bold). Neighbouring weights (400 with 500) rarely read as a decision except in interface text.
 - **Space is part of the system.** More space above a heading than below it. Related lines closer than unrelated ones.
@@ -162,7 +161,7 @@ Every use still has to be real text in the DOM, selectable and readable by assis
 - **Input as the hero.** For a search-first or tool-first page, the text field is the display type. Style the typed text at display size.
 - **Type that carries data.** Size, weight or position set by a real value.
 
-Each needs a purpose that passes the motion gate ([motion-direction.md](motion-direction.md)) and a reduced-motion state.
+Each needs a purpose ([motion.md](motion.md)) and a reduced-motion state.
 
 ## 10. Responsive type composition
 
@@ -206,7 +205,7 @@ h1 { font-family: "Project Display", "Project Display Fallback", sans-serif; }
 | Fault | Why it reads as default |
 |---|---|
 | A face chosen because it is "nice" | No voice was decided; any nice face would do |
-| The current reflex pairing | Recognisable as this year's template ([floor.md](floor.md)) |
+| The current reflex pairing | Recognisable as this year's template ([generic.md](generic.md)) |
 | Many sizes close together | Drift, not system |
 | Display type at default tracking and leading | Set by the browser, not by a person |
 | Tracked-out lowercase | Breaks word shapes |

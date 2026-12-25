@@ -58,7 +58,7 @@ skills/form-and-force/*.md ┤
 brand/**/*.md, research/*.md, root documents ──► site/build.py ──► dist/site/
 site/nav.json (order) ────┤        │                                ├── index.html (the landing page)
 site/theme/ (templates, CSS, JS)   ├── site/markdown.py             ├── docs/**/*.html, 404.html
-brand/ (tokens, fonts, logo) ──────┘   site/landing.py              ├── assets/ (CSS with brand tokens, JS, fonts, icons, folds, deck.json)
+brand/ (tokens, fonts, logo) ──────┘   site/landing.py              ├── assets/ (CSS with brand tokens, JS, fonts, icons, folds, comparison pictures)
                                                                     ├── assets/search-index.json, sitemap.xml
                                                                     └── redirects from the addresses used before docs/
 ```
@@ -71,15 +71,15 @@ python3 site/build.py                 # build into dist/site/
 python3 site/build.py --serve         # build, then serve at http://localhost:8000/
 ```
 
-The landing page (`site/landing.py`, `site/theme/landing.html`, `site/theme/landing.css`) writes nothing of its own: the loop and the tools come from `SKILL.md`, the hand from `deck.json`, the gates from `floor.md`, the dimensions and verdicts from `jury.md`, the causes from `docs/introduction.md`, and the status from the README and the compatibility reference, so it cannot drift from them. It is always dark. Its hero is the brand's dark fold, cut into slabs that each move the fold along their length.
+The landing page (`site/landing.py`, `site/theme/landing.html`, `site/theme/landing.css`) writes little of its own: the steps come from `SKILL.md`, the tools from the tools reference, the three screens from the library's index, the questions from `critique.md`, the comparison from `evals/side-by-side/results.json`, the causes from `docs/introduction.md`, and the status from the README and the compatibility reference, so it cannot drift from them. It is always dark. Its hero is the brand's dark fold, cut into slabs that each move the fold along their length.
 
 Every address the documentation had before it moved under `docs/` (`guides/motion.html`, for example) is written as a small page that sends the reader to the new one, keeping any `#section`, and names it as canonical. The sitemap lists only the real pages.
 
-Every reference to a file under `assets/` or `files/` (the stylesheets, the script, fonts, icons, images, the deck and the search index) carries `?v=` and the first ten hex digits of that file's SHA-256. GitHub Pages lets a browser keep a file for ten minutes under one address, so without it a deploy could pair new pages with the stylesheet from the deploy before: no colour tokens, no fold, a black crest. A file that does not change keeps its address and stays cached.
+Every reference to a file under `assets/` or `files/` (the stylesheets, the script, fonts, icons, images and the search index) carries `?v=` and the first ten hex digits of that file's SHA-256. GitHub Pages lets a browser keep a file for ten minutes under one address, so without it a deploy could pair new pages with the stylesheet from the deploy before: no colour tokens, no fold, a black crest. A file that does not change keeps its address and stays cached.
 
 The build fails on a missing source, a `docs/` page not in the navigation, a link or anchor that does not resolve, a duplicate id, or a page without exactly one `h1`. External links are not fetched; the [external link audit](testing.md#external-link-audit-on-demand) checks them on demand.
 
-The site needs no JavaScript to read: the navigation opens as a sheet from a plain link, and the landing page's hand is dealt when the site is built. Script adds the theme switch (system, light, dark) to the documentation, focus handling for the navigation sheet, copy buttons, the current section in the navigation, a fresh hand dealt in the browser by `deal.mjs`'s rules, and search over every page and section, including all 180 atlas entries (`/`, or Cmd or Ctrl and K). Search loads its index on first use, so the pages work offline from `file://` except for search; `--serve` gives the full site. Under reduced motion nothing travels: the landing page's arrival, the slabs' answer to the pointer and the page transitions are off, and states change in place.
+The site needs no JavaScript to read: the navigation opens as a sheet from a plain link. Script adds the theme switch (system, light, dark) to the documentation, focus handling for the navigation sheet, copy buttons, the current section in the navigation, and search over every page and section, including all 180 atlas entries (`/`, or Cmd or Ctrl and K). Search loads its index on first use, so the pages work offline from `file://` except for search; `--serve` gives the full site. Under reduced motion nothing travels: the landing page's arrival, the slabs' answer to the pointer and the page transitions are off, and states change in place.
 
 ### Publishing
 

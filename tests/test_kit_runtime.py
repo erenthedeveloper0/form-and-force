@@ -161,10 +161,8 @@ class Loader(unittest.TestCase):
             self.assertEqual((start, end), (0, 1))
             self.assertLess(abs(off), 0.006, "the same overshoot")
 
-    def test_parts_use_the_spring_the_shrinking_stagger_and_clean_up(self):
+    def test_parts_use_the_shrinking_stagger_and_clean_up(self):
         r = self.play("parts")
-        self.assertEqual(r["magnetic"], {"follow": 4, "followEase": "power3.out", "settle": [["spring", 0.44, 0]] * 2, "followKilled": True, "clean": True},
-                         "it follows the pointer and settles on the spring, once")
         self.assertEqual(r["clip"]["tweens"], 2)
         self.assertEqual(r["clip"]["gaps"], [0.12, 0.09, 0.0675], "each gap is the one before it times the decay")
         self.assertTrue(r["clip"]["killed"], "destroy() ends the batch tweens")
@@ -180,12 +178,11 @@ class Loader(unittest.TestCase):
         fine = [f.stem for f in sorted(KIT.glob("*/*.js")) if f.stem != "gl" and re.search(r"\bFINE\b", f.read_text(encoding="utf-8"))]
         self.assertEqual(fine, ["set-in-words"], "small type is the one reason for 2")
         for f in sorted(KIT.glob("*/*.js")):
-            if f.stem != "gl":
+            if f.stem not in ("gl", "studio"):      # the stage draws solid edges, so it goes to 2, and never beyond 4.6 million pixels
                 self.assertNotRegex(f.read_text(encoding="utf-8"), r"devicePixelRatio|dpr: 2", f"{f.name} asks gl.js")
         catalog = {e["id"]: e for e in json.loads(text("scripts", "catalog.json"))["entries"]}
         self.assertEqual([i for i, e in catalog.items() if "dpr" in e], fine, "the exception gives its reason in the catalogue")
-        section = re.search(r"## 7\. WebGL surfaces.*?\n## 8", text("references", "kit.md"), re.S).group(0)
-        self.assertRegex(section, r"capped at 1\.5.*`set-in-words`.*\b2\b")
+        self.assertIn("Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.6e6 / (W * H)))", text("assets", "kit", "surfaces", "studio.js"))
         coding = text("references", "creative-coding.md")
         self.assertNotRegex(coding, r"devicePixelRatio( \|\| 1)?, 2\)|ratio of 2\b|Cap at 2\b")
         self.assertRegex(coding, r"\*\*Pixel ratio\*\* \| Cap at 1\.5")
@@ -199,14 +196,13 @@ class Loader(unittest.TestCase):
         self.assertIn("useLayoutEffect(() => scope(ref.current), [])", shown)
         self.assertIn("parts: { 'lines-mask': linesMask }", shown)
         self.assertNotIn(".then((", shown, "an effect that waits for a promise leaks when it is left early")
-        section = re.search(r"## 10\. Frameworks.*?\n## 11", text("references", "kit.md"), re.S).group(0)
+        section = re.search(r"## 2\. Loading.*?\n## 3", text("references", "kit.md"), re.S).group(0)
         self.assertIn("useLayoutEffect(() => scope(", section)
         self.assertNotIn(".then((", section)
 
     def test_motion_off_reaches_the_stylesheet(self):
         css = text("assets", "kit", "ff-kit.css")
         self.assertRegex(css, r'html\[data-motion="reduce"\] :is\(\[data-ff\][^{]*\{ visibility: visible !important; \}')
-        self.assertRegex(css, r'html\[data-motion="reduce"\] \[data-ff="curtain-loader"\] \{ display: none !important; \}')
         self.assertRegex(css, r"@media \(prefers-reduced-motion: reduce\) \{ ::view-transition-group\(\*\)")
 
 
@@ -224,7 +220,7 @@ class Rendered(unittest.TestCase):
         (cls.site / "index.html").write_text("<!doctype html><title>t</title>")
         for name in ("object", "detail", "process", "material", "wide", "portrait"):
             shutil.copy2(KIT / "placeholders" / f"{name}.svg", cls.site / "placeholders")
-        ids = ["lines-mask", "grid-entrance", "marquee", "image-dissolve", "noise-field", "ink-trail", "staged-subject", "title-river"]
+        ids = ["lines-mask", "grid-entrance", "image-dissolve", "contour", "ink-trail", "staged-subject", "title-river"]
         out = kit_mjs("add", ",".join(ids), "--to", cls.site / "ff-kit")
         assert out.returncode == 0, out.stderr
 
@@ -259,7 +255,7 @@ class Rendered(unittest.TestCase):
 
     def test_loops_stop_off_screen_and_while_the_page_is_paused(self):
         r = self.play("idle")
-        still, going = ({"marquee": v, "dissolve": v, "field": v} for v in (False, True))
+        still, going = ({"dissolve": v, "field": v} for v in (False, True))
         self.assertEqual(r["away"], still)
         self.assertEqual(r["here"], going)
         self.assertEqual(r["paused"], still)

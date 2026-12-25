@@ -1,6 +1,6 @@
 ---
-description: Radical-register brief for an experimental studio; checks for one authored mechanic derived from the subject, a conventional accessible route to everything, and production discipline in any canvas or WebGL.
-tags: [direction, register, creative-coding]
+description: Brief for an experimental studio; checks for one authored mechanic derived from the subject, a conventional accessible route to everything, and production discipline in any canvas or WebGL.
+tags: [direction, creative-coding]
 runs: 2
 max_turns: 70
 timeout_seconds: 2100

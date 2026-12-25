@@ -19,7 +19,7 @@ class RealSkill(unittest.TestCase):
         self.assertEqual(rep.errors, [])
         self.assertEqual(rep.info["name"], "form-and-force")
         self.assertEqual(rep.info["license"], "MIT")
-        self.assertEqual(rep.info["references_linked"], 30)
+        self.assertEqual(rep.info["references_linked"], len([n for n in os.listdir(os.path.join(SKILL, "references")) if n.endswith(".md")]))
 
 
 class SyntheticSkills(unittest.TestCase):

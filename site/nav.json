@@ -18,13 +18,10 @@
     {
       "title": "Guides",
       "pages": [
-        { "source": "docs/guides/kit-first.md", "url": "docs/guides/kit-first.html" },
-        { "source": "docs/guides/creative-direction.md", "url": "docs/guides/creative-direction.html" },
-        { "source": "docs/guides/visual-exploration.md", "url": "docs/guides/visual-exploration.html" },
-        { "source": "docs/guides/taste-and-flow.md", "url": "docs/guides/taste-and-flow.html" },
-        { "source": "docs/guides/design-language.md", "url": "docs/guides/design-language.html" },
-        { "source": "docs/guides/motion.md", "url": "docs/guides/motion.html" },
+        { "source": "docs/guides/direction.md", "url": "docs/guides/direction.html" },
+        { "source": "docs/guides/references.md", "url": "docs/guides/references.html" },
         { "source": "docs/guides/building.md", "url": "docs/guides/building.html" },
+        { "source": "docs/guides/motion.md", "url": "docs/guides/motion.html" },
         { "source": "docs/guides/quality.md", "url": "docs/guides/quality.html" },
         { "source": "docs/guides/reviewing.md", "url": "docs/guides/reviewing.html" }
       ]
@@ -34,9 +31,8 @@
       "pages": [
         { "source": "docs/reference/tools.md", "url": "docs/reference/tools.html" },
         { "source": "docs/reference/library.md", "url": "docs/reference/library.html" },
+        { "source": "docs/reference/kit.md", "url": "docs/reference/kit.html" },
         { "source": "docs/reference/component-atlas.md", "url": "docs/reference/component-atlas.html" },
-        { "source": "docs/reference/deck.md", "url": "docs/reference/deck.html" },
-        { "source": "docs/reference/templates.md", "url": "docs/reference/templates.html" },
         { "source": "docs/reference/configuration.md", "url": "docs/reference/configuration.html" },
         { "source": "docs/reference/compatibility.md", "url": "docs/reference/compatibility.html" },
         { "source": "docs/troubleshooting.md", "url": "docs/troubleshooting.html" }
@@ -49,34 +45,27 @@
       "description": "What the agent reads, rendered as it ships.",
       "pages": [
         { "source": "skills/form-and-force/SKILL.md", "url": "docs/skill/index.html", "title": "SKILL.md" },
-        { "source": "skills/form-and-force/references/project-modes.md", "url": "docs/skill/project-modes.html", "title": "project-modes.md" },
-        { "source": "skills/form-and-force/references/repository-workflow.md", "url": "docs/skill/repository-workflow.html", "title": "repository-workflow.md" },
-        { "source": "skills/form-and-force/references/brief.md", "url": "docs/skill/brief.html", "title": "brief.md" },
-        { "source": "skills/form-and-force/references/benchmark.md", "url": "docs/skill/benchmark.html", "title": "benchmark.md" },
-        { "source": "skills/form-and-force/references/foundation.md", "url": "docs/skill/foundation.html", "title": "foundation.md" },
-        { "source": "skills/form-and-force/references/taste.md", "url": "docs/skill/taste.html", "title": "taste.md" },
-        { "source": "skills/form-and-force/references/flow.md", "url": "docs/skill/flow.html", "title": "flow.md" },
         { "source": "skills/form-and-force/references/direction.md", "url": "docs/skill/direction.html", "title": "direction.md" },
-        { "source": "skills/form-and-force/references/composition.md", "url": "docs/skill/composition.html", "title": "composition.md" },
+        { "source": "skills/form-and-force/references/library.md", "url": "docs/skill/library.html", "title": "library.md" },
+        { "source": "skills/form-and-force/references/material.md", "url": "docs/skill/material.html", "title": "material.md" },
+        { "source": "skills/form-and-force/references/craft.md", "url": "docs/skill/craft.html", "title": "craft.md" },
         { "source": "skills/form-and-force/references/typography.md", "url": "docs/skill/typography.html", "title": "typography.md" },
-        { "source": "skills/form-and-force/references/colour-and-imagery.md", "url": "docs/skill/colour-and-imagery.html", "title": "colour-and-imagery.md" },
-        { "source": "skills/form-and-force/references/creative-coding.md", "url": "docs/skill/creative-coding.html", "title": "creative-coding.md" },
-        { "source": "skills/form-and-force/references/motion-direction.md", "url": "docs/skill/motion-direction.html", "title": "motion-direction.md" },
+        { "source": "skills/form-and-force/references/motion.md", "url": "docs/skill/motion.html", "title": "motion.md" },
         { "source": "skills/form-and-force/references/motion-craft.md", "url": "docs/skill/motion-craft.html", "title": "motion-craft.md" },
+        { "source": "skills/form-and-force/references/creative-coding.md", "url": "docs/skill/creative-coding.html", "title": "creative-coding.md" },
+        { "source": "skills/form-and-force/references/kit.md", "url": "docs/skill/kit.html", "title": "kit.md" },
+        { "source": "skills/form-and-force/references/critique.md", "url": "docs/skill/critique.html", "title": "critique.md" },
+        { "source": "skills/form-and-force/references/generic.md", "url": "docs/skill/generic.html", "title": "generic.md" },
+        { "source": "skills/form-and-force/references/floor.md", "url": "docs/skill/floor.html", "title": "floor.md" },
+        { "source": "skills/form-and-force/references/component-craft.md", "url": "docs/skill/component-craft.html", "title": "component-craft.md" },
+        { "source": "skills/form-and-force/references/component-atlas.md", "url": "docs/skill/component-atlas.html", "title": "component-atlas.md" },
         { "source": "skills/form-and-force/references/experience-flow.md", "url": "docs/skill/experience-flow.html", "title": "experience-flow.md" },
         { "source": "skills/form-and-force/references/component-architecture.md", "url": "docs/skill/component-architecture.html", "title": "component-architecture.md" },
-        { "source": "skills/form-and-force/references/component-atlas.md", "url": "docs/skill/component-atlas.html", "title": "component-atlas.md" },
+        { "source": "skills/form-and-force/references/repository-workflow.md", "url": "docs/skill/repository-workflow.html", "title": "repository-workflow.md" },
         { "source": "skills/form-and-force/references/accessibility.md", "url": "docs/skill/accessibility.html", "title": "accessibility.md" },
         { "source": "skills/form-and-force/references/responsive-engineering.md", "url": "docs/skill/responsive-engineering.html", "title": "responsive-engineering.md" },
         { "source": "skills/form-and-force/references/performance-engineering.md", "url": "docs/skill/performance-engineering.html", "title": "performance-engineering.md" },
-        { "source": "skills/form-and-force/references/security-and-integrity.md", "url": "docs/skill/security-and-integrity.html", "title": "security-and-integrity.md" },
-        { "source": "skills/form-and-force/references/floor.md", "url": "docs/skill/floor.html", "title": "floor.md" },
-        { "source": "skills/form-and-force/references/jury.md", "url": "docs/skill/jury.html", "title": "jury.md" },
-        { "source": "skills/form-and-force/assets/direction-brief.md", "url": "docs/skill/templates/direction-brief.html", "title": "direction-brief.md" },
-        { "source": "skills/form-and-force/assets/motion-score.md", "url": "docs/skill/templates/motion-score.html", "title": "motion-score.md" },
-        { "source": "skills/form-and-force/assets/component-spec.md", "url": "docs/skill/templates/component-spec.html", "title": "component-spec.md" },
-        { "source": "skills/form-and-force/assets/jury-brief.md", "url": "docs/skill/templates/jury-brief.html", "title": "jury-brief.md" },
-        { "source": "skills/form-and-force/assets/report-template.md", "url": "docs/skill/templates/report.html", "title": "report-template.md" }
+        { "source": "skills/form-and-force/references/security-and-integrity.md", "url": "docs/skill/security-and-integrity.html", "title": "security-and-integrity.md" }
       ]
     },
     {
@@ -84,16 +73,11 @@
       "pages": [
         { "source": "CONTRIBUTING.md", "url": "docs/development/contributing.html", "title": "Contributing" },
         { "source": "ARCHITECTURE.md", "url": "docs/development/architecture.html", "title": "Architecture" },
-        { "source": "docs/development/progress.md", "url": "docs/development/progress.html" },
-        { "source": "docs/development/taste-and-flow-plan.md", "url": "docs/development/taste-and-flow-plan.html" },
+        { "source": "docs/development/decisions.md", "url": "docs/development/decisions.html" },
+        { "source": "docs/development/evaluation.md", "url": "docs/development/evaluation.html" },
         { "source": "docs/development/known-issues.md", "url": "docs/development/known-issues.html" },
-        { "source": "docs/development/limits.md", "url": "docs/development/limits.html" },
         { "source": "docs/development/testing.md", "url": "docs/development/testing.html" },
         { "source": "docs/development/extending.md", "url": "docs/development/extending.html" },
-        { "source": "docs/development/kit-first-decisions.md", "url": "docs/development/kit-first-decisions.html" },
-        { "source": "docs/development/workflow-decisions.md", "url": "docs/development/workflow-decisions.html" },
-        { "source": "docs/development/layout-decisions.md", "url": "docs/development/layout-decisions.html" },
-        { "source": "docs/development/taste-kit.md", "url": "docs/development/taste-kit.html" },
         { "source": "docs/development/brand-and-site.md", "url": "docs/development/brand-and-site.html" },
         { "source": "docs/development/releasing.md", "url": "docs/development/releasing.html" }
       ]
@@ -115,17 +99,10 @@
       "collapsed": true,
       "pages": [
         { "source": "research/README.md", "url": "docs/research/index.html", "title": "Research" },
+        { "source": "research/REFERENCE_STUDY.md", "url": "docs/research/reference-study.html", "title": "Reference study" },
         { "source": "research/CREATIVE_METHOD.md", "url": "docs/research/creative-method.html", "title": "Creative method" },
         { "source": "research/DESIGN_INTELLIGENCE.md", "url": "docs/research/design-intelligence.html", "title": "Design intelligence" },
-        { "source": "research/INSTRUMENT_CALIBRATION.md", "url": "docs/research/instrument-calibration.html", "title": "Instrument calibration" },
-        { "source": "research/ANTI_SLOP_TAXONOMY.md", "url": "docs/research/anti-slop-taxonomy.html", "title": "Anti-slop taxonomy" },
-        { "source": "research/TECHNICAL_FOUNDATIONS.md", "url": "docs/research/technical-foundations.html", "title": "Technical foundations" },
-        { "source": "research/REFERENCE_CORPUS.md", "url": "docs/research/reference-corpus.html", "title": "Reference corpus" },
-        { "source": "research/TASTE_RESEARCH.md", "url": "docs/research/taste.html", "title": "Taste" },
-        { "source": "research/FLOW_RESEARCH.md", "url": "docs/research/flow.html", "title": "Flow" },
-        { "source": "research/RESEARCH_LEDGER.md", "url": "docs/research/ledger.html", "title": "Research ledger" },
-        { "source": "research/RESEARCH_GAPS.md", "url": "docs/research/gaps.html", "title": "Research gaps" },
-        { "source": "research/SOURCE_STATUS.md", "url": "docs/research/source-status.html", "title": "Source status" }
+        { "source": "research/INSTRUMENT_CALIBRATION.md", "url": "docs/research/instrument-calibration.html", "title": "Instrument calibration" }
       ]
     },
     {

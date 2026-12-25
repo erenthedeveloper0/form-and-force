@@ -1,70 +1,42 @@
 # Introduction
 
-Form & Force gives a coding agent a method for web work: marketing sites, portfolios, e-commerce, SaaS products, dashboards, editorial pieces, immersive WebGL and design systems. It covers creative direction, interface design and motion engineering, and it ends with the agent judging what it actually built.
-
-It is an [Agent Skill](https://agentskills.io/specification): a folder of instructions, references and tools that an agent loads when a request matches. It is packaged as a Claude Code plugin, and as a standalone skill for claude.ai and the Skills API. It is free and open source under the MIT License.
+Form & Force is a skill for coding agents that make websites. It is a folder of short guidance and small tools that Claude loads when somebody asks for a site, a page, a section, a piece of motion or a design review.
 
 ## The problem
 
-Ask a capable agent for a website and you get competent, predictable work: a centred hero, three feature cards, a violet gradient, a tasteful serif, a fade-up on every section. Ask it to be original and you get the most typical original thing. The research behind this project ([creative method](../research/CREATIVE_METHOD.md)) traces this to three causes. A fourth showed in the pages of 0.5 ([flow](../research/FLOW_RESEARCH.md)), a fifth shows across projects ([design intelligence](../research/DESIGN_INTELLIGENCE.md)), and a sixth in this skill's own builds ([kit-first decisions](development/kit-first-decisions.md)):
+Ask a capable agent for a website and you often get good ideas drawn in flat colour. We compared pages that Claude makes from one sentence with 54 award-level sites, and the difference was not where most advice looks for it.
 
-| Cause | What happens |
+| Cause | What it looks like |
 |---|---|
-| **The mode** | Asked to choose, a model chooses the most typical option, including the most typical "unusual" one |
-| **Words** | Directions described in prose sound different and render as the same page |
-| **Self-defence** | Whoever wrote the rationale finds the result convincing |
-| **Nothing left out** | Every section is made as well as it can be, and none is held back, so the page has no shape and no moment |
-| **Repetition** | One agent, project after project, converges on the same few page structures, whatever their surface |
-| **The unused shelf** | Given a library of good parts, an agent lists it, admires it, and writes everything from scratch |
+| **There is nothing to look at** | Text and boxes on coloured bands. On the award-level sites one picture, film or scene covers the whole first screen at the median |
+| **The best was never seen** | The model designs from memory, and memory is an average |
+| **Hard things are avoided** | A lit object, a dissolve, a scene that follows the scroll take an afternoon to get right, so a card takes their place |
+| **Nobody looked** | The page is judged from its code, or from one screenshot. The weak screen in the middle stays, because no one saw it |
+| **It stops early** | The first version that works is delivered |
 
-Instructions alone do not fix these. "Be bold" and lists of things to avoid move the output to the nearest thing not on the list.
+Instructions do not fix this. This skill tried: its [execution study](../research/EXECUTION_STUDY.md) measured that 0.4.0 built much the same page as Claude without it, and by 0.5.3 the answer had grown to nine mandatory stages, fifty-five scripts and a gate at the end. [Decisions](development/decisions.md) has the account.
 
 ## What Form & Force does about it
 
-Each cause gets a mechanism, not an instruction.
-
-| Cause | Mechanism |
+| Cause | Answer |
 |---|---|
-| The mode | One **creative brief** comes before any layout: an idea with the fact under it, the obvious one named, another turned down with a reason. A script refuses a line that a rival could sign |
-| Words | Decisions are made on **real pages**: the candidates for every section are drawn in this site's own colours, and the first page exists before anybody argues for it |
-| Self-defence | The built page is **judged cold**, from screenshots, against the page any competent agent would have made; a script checks the jury's marks against the evidence and computes the verdict |
-| Nothing left out | The brief also says what this site **never does** and names its one signature. Every section gets a loudness before it gets a layout, and most of them are quiet |
-| Repetition | Every page's structure is **measured** (its opening, where the picture sits, the order of its sections) and compared with the category's stock pages, with the kit and with earlier projects |
-| The unused shelf | The kit is asked **for every section**. What fits is used, or turned down with a reason; the first page is put together from it, and the finished page is read for what really became of each piece |
+| **There is nothing to look at** | **Material**: tools that find or make it. Licensed photographs, scanned surfaces, 3D models, a lit stage for an object, drawings at true size |
+| **The best was never seen** | A **library** of 125 screens from 54 sites, found in words in a second, opened as pictures, measured so that one can be rebuilt |
+| **Hard things are avoided** | A small **kit** of parts that already work, for when one of them is better than what would be written by hand |
+| **Nobody looked** | **Eyes**: one command photographs every screen at three widths, for the agent to open and judge |
+| **It stops early** | A **second look**: a short text says what a jury would say, and asks for another round |
 
-Around those mechanisms sits a full method: reading the repository and the subject, setting how ambitious the project should be, taking one Awwwards Site of the Year as the measure of how good it has to be, writing the words before the page, redesigning the first page until it belongs to one client, building in the project's own stack, and clearing ten hard gates for accessibility, function, responsiveness, performance and honesty. [How it works](how-it-works.md) walks through it.
-
-## What makes it different
-
-- **It has no look of its own.** A public-service form, a trading dashboard and an immersive launch each get their own answer. Three projects made with it should not resemble one another, and the skill's own habits are on its list of defaults to check for.
-- **Ambition is set per project.** A register (Quiet, Composed, Expressive or Radical) decides what bold means. A restrained service site is not marked down for having no WebGL.
-- **Decisions are made by looking.** Drawn candidates before prose, the rendered page before the rationale.
-- **Nothing is invented.** No made-up testimonials, logos, metrics or screenshots. Missing proof becomes a labelled slot.
-- **Your stack, your code.** It inspects first, keeps working architecture and uncommitted work, and adds dependencies only for a stated need.
-- **The floor is not traded for beauty.** WCAG 2.2 AA, a designed reduced-motion version, real controls and performance budgets are gates, separate from the judgement of whether the work is good.
-- **It reports honestly.** The report says what ran, what passed and what was not verified.
+Everything is optional. The core instructions are about 1,300 words; the rest is read when its question comes up.
 
 ## What it is not
 
-- **Not a template.** It has a kit, and a page may not end as the kit: each piece is measured against what it became, and an opening that has not moved is refused. The [component atlas](reference/component-atlas.md) describes jobs, states and tests, never designs.
-- **Not a website generator.** It works inside a coding agent, on your repository, in your stack.
-- **Not a guarantee of taste or awards.** It makes using good parts, looking, leaving out and rejection hard to skip. It cannot promise a good idea.
-- **Not for native apps.** iOS and Android guidance is out of scope.
+- **Not a style.** It ships no palette, no typeface and no template. Two projects made with it should have nothing in common.
+- **Not a process.** There are no stages to complete, no files to fill in and no gate that keeps a session open.
+- **Not a guarantee.** It makes good work more likely. In our own blind comparison pages made with it were preferred on three briefs of three ([evaluation](development/evaluation.md)); that is a small sample, judged by models.
+- **Not for native apps.** Web only.
 
 ## Who it is for
 
-- People who use Claude Code (or another agent that reads Agent Skills) to design and build for the web, and want work that belongs to the project rather than to the model.
-- Designers and engineers who want an agent to use good parts well, and to judge its own output against evidence.
-- Teams who need accessibility, performance and honesty treated as gates, not as polish.
+People who ask Claude Code for websites and want more than a competent page: studios, developers with a design eye and without one, founders who need one page that is remembered. It also works on an existing codebase, on one section, or as a reviewer that changes nothing.
 
-## Limits
-
-- **Efficacy is unmeasured.** The model evaluations have not been run on any release. There is no measured evidence yet that the skill improves outcomes over no skill. The case for it is argued in the [research](../research/CREATIVE_METHOD.md).
-- **The rendered tools need a browser.** The kit look, the page audit and the motion strip need Playwright with Chromium. Without them the method runs on static checks, and the report says so.
-- **Checks are heuristics.** The scanners and the audit raise candidates and questions. They do not certify accessibility or field performance.
-
-The full list is in the [README](../README.md#limitations) and [compatibility](reference/compatibility.md).
-
-## Next
-
-[Install it](installation.md), then follow the [quick start](quick-start.md).
+Next: [install it](installation.md), or read [what happens after you send a prompt](how-it-works.md).

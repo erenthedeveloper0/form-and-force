@@ -1,31 +1,26 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
-// Rendered-page audit. Two kinds of evidence from one run:
-//   1. What a jury would see: the first screen (first.jpg), the whole page as a
-//      flatplan (flatplan.jpg), a scroll and responsive contact sheet (sheet.jpg),
-//      and measured design facts (scale, alignment, pacing, repetition, balance,
-//      colour, layering, motion inventory) with questions for the critique.
-//   2. What an auditor checks: console errors, overflow, focus visibility, target
-//      size, landmarks, reduced-motion response, LCP/CLS, libraries; content that
-//      never becomes visible on screen (with full and with reduced motion), and
-//      images stretched out of proportion or shown larger than their files.
-// Heuristic checks flag candidates for review; they do not certify anything, and
-// design facts are facts, not verdicts.
+// The deep check of a rendered page, for a review or before a launch: console errors, overflow, letters cut off, words on
+// words or on a picture where they cannot be read, focus, target size, landmarks, names, contrast, dead links, pictures
+// that are broken, stretched or too heavy, content that never becomes visible (also under reduced motion), LCP, layout
+// shift and frame times. It writes first.jpg, flatplan.jpg (the page as a sequence) and sheet.jpg beside its report.
+// To see whether the page is any good, use look.mjs and your eyes: nothing here judges a design.
 //
 // Usage:
 //   node audit_page.mjs <url|file> [more urls] [options]
 // Options:
-//   --out <dir>            Output directory (default: .ff/evidence/audit/… in a build, else <tmp>/ff-audit/<slug>-<time>)
-//   --viewports <list>     Comma list WxH (default 390x844,1440x900), or a preset:
-//                          jury = 390x844,768x1024,1024x768,1280x800,1440x900 (the widths
-//                          jury_score.mjs asks of an L or XL review)
+//   --out <dir>            Output directory (default: .ff/audit/… where there is a .ff folder, else <tmp>/ff-audit/…)
+//   --viewports <list>     Comma list WxH (default 390x844,1440x900), or
+//                          "all" = 390x844,768x1024,1024x768,1280x800,1440x900
 //   --scroll-shots <n>     Screenshots while wheel-scrolling per viewport (default 4)
-//   --plan-tiles <n>       Screens sampled for the flatplan and pacing facts (default 14; 0 skips design facts)
+//   --plan-tiles <n>       Screens sampled for the flatplan (default 14; 0 skips it and the checks per screen)
 //   --wait <ms>            Settle time after load (default 2500)
 //   --focus-steps <n>      Tab presses to inspect on the widest viewport (default 30)
 //   --full-page            Also capture a full-page screenshot per viewport
 //   --no-reduced           Skip the prefers-reduced-motion comparison pass (it runs by default;
 //                          --reduced is accepted and changes nothing)
+//   --image-kb <n> --images-kb <n> --script-kb <n>
+//                          What one picture, all pictures and all scripts may weigh (700, 3500, 900)
 //   --chromium <path>      Browser executable (or env FF_CHROMIUM_PATH)
 //   --json                 Print the full JSON report to stdout instead of a summary
 //
@@ -39,13 +34,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, renderHtml, sleep, slug, stamp, openTarget, toUrl as resolveUrl } from './browser.mjs';
 import { makeSheet } from './contact_sheet.mjs';
-import { LAYOUT_FACTS, rasterOf } from './layout_signature.mjs';
-import { DOM_FACTS, PIXEL_FACTS, READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE, describeDesign, pacing } from './design_facts.mjs';
-import { TASTE_FACTS } from './taste_facts.mjs';
+import { READ_OVER_PICTURE, TEXT_COLLISIONS, TEXT_OFF, TEXT_OVER_PICTURE } from './text_probes.mjs';
 import { CLIPPED_TEXT, IMAGE_FACTS, PACE, PICTURES_AND_WEIGHT, holdAt, revealPass, revealVocabulary, waitStill } from './page_probes.mjs';
-import { outDir, record } from './evidence.mjs';
+import { outDir } from './output.mjs';
 import { optionError } from './input.mjs';
-import { NORMAL, limitsFor } from './limits.mjs';
 
 const args = process.argv.slice(2);
 const opts = {
@@ -60,6 +52,7 @@ const opts = {
   reduced: true,
   chromium: process.env.FF_CHROMIUM_PATH || null,
   json: false,
+  imageKb: 700, imagesKb: 3500, scriptKb: 900,
 };
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
@@ -68,6 +61,9 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--viewports') opts.viewports = next();
   else if (a === '--scroll-shots') opts.scrollShots = Number(next());
   else if (a === '--plan-tiles') opts.planTiles = Number(next());
+  else if (a === '--image-kb') opts.imageKb = Number(next());
+  else if (a === '--images-kb') opts.imagesKb = Number(next());
+  else if (a === '--script-kb') opts.scriptKb = Number(next());
   else if (a === '--wait') opts.wait = Number(next());
   else if (a === '--focus-steps') opts.focusSteps = Number(next());
   else if (a === '--full-page') opts.fullPage = true;
@@ -85,7 +81,7 @@ for (let i = 0; i < args.length; i++) {
   } else opts.urls.push(a);
 }
 {
-  const wrong = optionError(args, { values: ['out', 'viewports', 'scroll-shots', 'plan-tiles', 'wait', 'focus-steps', 'chromium'], flags: ['full-page', 'no-reduced', 'reduced', 'json'] });
+  const wrong = optionError(args, { values: ['out', 'viewports', 'scroll-shots', 'plan-tiles', 'wait', 'focus-steps', 'chromium', 'image-kb', 'images-kb', 'script-kb'], flags: ['full-page', 'no-reduced', 'reduced', 'json'] });
   if (wrong) { console.error('audit_page: ' + wrong); process.exit(2); }
   for (const [k, v] of Object.entries({ '--scroll-shots': opts.scrollShots, '--plan-tiles': opts.planTiles, '--wait': opts.wait, '--focus-steps': opts.focusSteps })) if (!(v >= 0)) { console.error(`audit_page: ${k} takes a number`); process.exit(2); }
 }
@@ -95,8 +91,8 @@ if (!opts.urls.length) {
 }
 
 // "/pricing" after an http(s) URL is a route on that origin; other bare paths are local files.
-// Named sets of widths. "jury" is the set references/jury.md §4 reads at L and XL.
-const PRESETS = { jury: '390x844,768x1024,1024x768,1280x800,1440x900', quick: '390x844,1440x900' };
+// Named sets of widths.
+const PRESETS = { all: '390x844,768x1024,1024x768,1280x800,1440x900', quick: '390x844,1440x900' };
 if (PRESETS[opts.viewports]) opts.viewports = PRESETS[opts.viewports];
 if (!/^\d+x\d+(,\d+x\d+)*$/i.test(opts.viewports)) {
   console.error(`audit_page: --viewports takes WxH,WxH or one of ${Object.keys(PRESETS).join(', ')}; got "${opts.viewports}".`);
@@ -437,20 +433,15 @@ async function auditViewport(browser, url, vp, dir, label) {
       result.plan = await capturePlan(page, vp, dir, label);
       await page.evaluate(() => window.scrollTo(0, 0));
       await sleep(250);
-      result.design = await page.evaluate(DOM_FACTS);
-      result.layout = rasterOf(await page.evaluate(LAYOUT_FACTS).catch(() => null));   // where things stand, for the anti-clone check (uniqueness.mjs)
-      const distinct = new Set(result.plan.collisions.map((c) => c.replace(/^screen \d+: /, '')));   // the same pair can show on two overlapping samples
-      result.design.layering.textCollisions = distinct.size;
-      result.design.layering.collisionSamples = result.plan.collisions.slice(0, 4);
-    } catch (e) { result.designError = String(e.message || e).split('\n')[0]; }
+      result.textCollisions = [...new Set(result.plan.collisions.map((c) => c.replace(/^screen \d+: /, '')))];   // the same pair can show on two overlapping samples
+    } catch (e) { result.planError = String(e.message || e).split('\n')[0]; }
     // Defects a still can hide: content that stays invisible on screen, and pictures shown badly.
     // A check that breaks on this page has found nothing out, which is not the same as finding nothing: it is named in the summary.
     const missed = (what, e) => (result.notMeasured ||= []).push(`${what} (${String(e.message || e).split('\n')[0].slice(0, 90)})`);
-    if (result.designError) missed('design facts', result.designError);
+    if (result.planError) missed('the page screen by screen', result.planError);
     try { result.unrevealed = await revealPass(page, vp.height); } catch (e) { result.unrevealedError = String(e.message || e).split('\n')[0]; missed('content never revealed', e); }
     try { result.imagePresentation = await page.evaluate(IMAGE_FACTS); } catch (e) { missed('how the images are shown', e); }
     try { result.clippedText = await page.evaluate(CLIPPED_TEXT); } catch (e) { missed('letters cut off', e); }
-    try { await page.evaluate(() => window.scrollTo(0, 0)); result.taste = await page.evaluate(TASTE_FACTS); } catch (e) { missed('taste measures', e); }
     try { Object.assign(result, await page.evaluate(PICTURES_AND_WEIGHT)); } catch (e) { missed('pictures and weight', e); }
   }
   result.consoleErrors = log.consoleErrors; result.pageErrors = log.pageErrors;
@@ -459,7 +450,7 @@ async function auditViewport(browser, url, vp, dir, label) {
 }
 
 // One screenshot per screen from top to bottom (evenly sampled on very long pages):
-// the page as a jury scrolls it, and the source of the pacing facts.
+// the page as somebody scrolls it.
 async function capturePlan(page, vp, dir, label) {
   const height = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
   const screens = Math.max(1, Math.ceil(height / vp.height));
@@ -486,21 +477,15 @@ async function capturePlan(page, vp, dir, label) {
   return { files, screens, sampled: n < screens, collisions: [...collisions].slice(0, 20), over };
 }
 
-// Pixel facts for every plan tile, read back through a blank helper page.
-async function addPixelFacts(browser, report) {
+// Words on pictures: each screen with a caption on a photograph was taken with and without its words, and the two are
+// compared in a blank helper page. Those pictures do not belong in the report.
+async function readOverPictures(browser, report) {
   const page = await browser.newPage({ viewport: { width: 400, height: 300 } });
   try {
     for (const v of report.viewports) {
-      if (!v.design || !v.plan || v.design.read) continue;
-      const tiles = await page.evaluate(PIXEL_FACTS, v.plan.files.map(dataUri));
-      // The pictures of the screens without text are only for this reading; they do not belong in the report.
-      v.design.layering.unreadableOverPicture = v.plan.over && v.plan.over.length ? await page.evaluate(READ_OVER_PICTURE, v.plan.over).catch(() => []) : [];
+      if (!v.plan || !v.plan.over) continue;
+      v.unreadableOverPicture = v.plan.over.length ? await page.evaluate(READ_OVER_PICTURE, v.plan.over).catch(() => []) : [];
       delete v.plan.over;
-      const pace = pacing(tiles);
-      const fold = { ...tiles[0] }; delete fold.grid;
-      v.design.firstScreen = fold;
-      v.design.pacing = pace;
-      v.design.read = describeDesign(v.design, fold, pace);
     }
   } finally { await page.close(); }
 }
@@ -605,25 +590,21 @@ async function auditReveals(browser, url, vp) {
   return res;
 }
 
-// The budget every register shares (floor.md G10). Only bytes and layout shift block, because they are the
-// same on every machine; frame times under a software-rendered WebGL are not, so they stay findings.
-// A job may carry more weight when its user asked for it (start.mjs --limits); the summary then says so.
-const SET = limitsFor(), LIMIT = { ...NORMAL, ...SET };
-export const BUDGET = { imageKb: LIMIT['image-kb'], imagesKb: LIMIT['images-kb'], scriptKb: LIMIT['script-kb'], cls: 0.25 };
-const own = (k) => (SET[k] === undefined ? '' : ', set for this job');
+// Only bytes and layout shift count as faults, because they are the same on every machine; frame times under a
+// software-rendered WebGL are not, so they stay findings.
+const BUDGET = { imageKb: opts.imageKb, imagesKb: opts.imagesKb, scriptKb: opts.scriptKb, cls: 0.25 };
 function overBudget(v) {
   const w = v.weight, b = [];
   if (w) {
-    if (w.heaviest && w.heaviest.kb > BUDGET.imageKb) b.push(`${w.heaviest.file} weighs ${w.heaviest.kb} KB (limit ${BUDGET.imageKb}${own('image-kb')})`);
-    if (w.kb.image > BUDGET.imagesKb) b.push(`images weigh ${w.kb.image} KB (limit ${BUDGET.imagesKb}${own('images-kb')})`);
-    if (w.kb.script > BUDGET.scriptKb) b.push(`scripts weigh ${w.kb.script} KB compressed (limit ${BUDGET.scriptKb}${own('script-kb')})`);
+    if (w.heaviest && w.heaviest.kb > BUDGET.imageKb) b.push(`${w.heaviest.file} weighs ${w.heaviest.kb} KB (limit ${BUDGET.imageKb})`);
+    if (w.kb.image > BUDGET.imagesKb) b.push(`images weigh ${w.kb.image} KB (limit ${BUDGET.imagesKb})`);
+    if (w.kb.script > BUDGET.scriptKb) b.push(`scripts weigh ${w.kb.script} KB compressed (limit ${BUDGET.scriptKb})`);
   }
   if (v.perf?.cls > BUDGET.cls) b.push(`layout shift ${v.perf.cls} (limit ${BUDGET.cls})`);
   return b;
 }
 
-// What fails the floor outright, as recorded for the finish gate. The heuristic
-// contrast count and the lab LCP stay findings for judgement, not blockers.
+// What fails the floor outright (references/floor.md). The heuristic contrast count and the lab LCP stay findings.
 function floorBlockers(r) {
   if (r.unreachable) return ['unreachable'];
   const b = [];
@@ -646,18 +627,12 @@ function floorBlockers(r) {
   return [...new Set(b)];
 }
 
-// The pictures at the widest width, for the gate's imagery check.
-function pictureFacts(r) {
-  const v = [...r.viewports].reverse().find((x) => x.pictures);
-  return v ? { ...v.pictures, firstScreenShare: v.design?.media?.firstScreenShare ?? null, pageShare: v.design?.media?.areaShare ?? null } : null;
-}
-
 function summarize(r) {
   const L = [];
   const flag = (cond, text) => { if (cond) L.push('  ! ' + text); };
   L.push(`\n== ${r.url}`);
   L.push(`   out: ${r.dir}`);
-  if (r.first) L.push(`   first: ${r.first}  (view this first, before re-reading the concept)`);
+  if (r.first) L.push(`   first: ${r.first}  (look at this first)`);
   if (r.flatplan) L.push(`   flatplan: ${r.flatplan}  (the whole page as a sequence)`);
   if (r.sheet) L.push(`   sheet: ${r.sheet}  (scroll and responsive detail)`);
   if (r.unreachable) {
@@ -692,7 +667,8 @@ function summarize(r) {
     flag(v.fonts?.failed?.length, `font faces that failed to load: ${v.fonts.failed.join(', ')}`);
     flag(v.fonts?.fallback?.length, `showing a fallback face: ${v.fonts.fallback.join('; ')}`);
     flag(v.smallTargets?.count, `targets < 24px (WCAG 2.5.8 candidates): ${v.smallTargets?.count} e.g. ${(v.smallTargets?.samples || []).slice(0, 3).join(', ')}`);
-    flag(v.design?.layering?.unreadableOverPicture?.length, `words on a picture that cannot be read: ${(v.design?.layering?.unreadableOverPicture || []).slice(0, 3).join('; ')}`);
+    flag(v.unreadableOverPicture?.length, `words on a picture that cannot be read: ${(v.unreadableOverPicture || []).slice(0, 3).join('; ')}`);
+    flag(v.textCollisions?.length, `words on words: ${(v.textCollisions || []).slice(0, 3).join('; ')}`);
     flag(v.contrast?.belowAA, `text below AA contrast (heuristic): ${v.contrast?.belowAA}/${v.contrast?.checked} e.g. ${(v.contrast?.samples || []).slice(0, 2).join('; ')}`);
     flag(v.zoomBlocked, 'viewport meta blocks zoom');
     flag(v.deadLinks, `dead links (href="#"/javascript:): ${v.deadLinks}`);
@@ -700,27 +676,11 @@ function summarize(r) {
     flag(v.weight?.oversizedCount, `images much larger than they are shown: ${v.weight?.oversizedCount} e.g. ${(v.weight?.oversized || []).slice(0, 2).join('; ')}`);
     flag(v.weight?.kb.image > BUDGET.imagesKb / 2 && v.weight?.kb.image <= BUDGET.imagesKb, `images weigh ${v.weight?.kb.image} KB: past half the budget (${BUDGET.imagesKb} KB)`);
     flag(v.perf?.cls > 0.1, `CLS ${v.perf?.cls} > 0.1`);
-    const pace = v.design?.motion?.reveals?.pace; if (pace) L.push(`   scroll: ${pace.frames} frames, ${pace.median} ms each, ${Math.round(pace.late * 100)}% late${pace.worst ? `, most at ${pace.worst.at} (${Math.round(pace.worst.late * 100)}%)` : ''}`);
+    const pace = v === r.viewports[r.viewports.length - 1] ? r.reveals?.pace : null; if (pace) L.push(`   scroll: ${pace.frames} frames, ${pace.median} ms each, ${Math.round(pace.late * 100)}% late${pace.worst ? `, most at ${pace.worst.at} (${Math.round(pace.worst.late * 100)}%)` : ''}`);
     flag(pace && pace.late > 0.08 && pace.worst, `the scroll stumbles at ${pace?.worst?.at} (${Math.round((pace?.worst?.late || 0) * 100)}% of its frames came late, drawn without a graphics card): look at what runs there`);
     flag(v.perf?.lcp?.t > 2500, `LCP ${v.perf?.lcp?.t}ms > 2500ms (lab, unthrottled)`);
   }
   for (const e of r.evidenceErrors || []) L.push(`  ! evidence not composed (${e}). Judge from the screenshots in the output folder and say so.`);
-  const designed = r.viewports.filter((v) => v.design && v.design.read);
-  if (designed.length) {
-    const wide = designed[designed.length - 1], narrow = designed[0];
-    L.push(`-- design facts ${wide.viewport}  (facts, not verdicts: read them by register in references/jury.md)`);
-    for (const line of wide.design.read.lines) L.push('   ' + line);
-    if (narrow !== wide) {
-      L.push(`-- design facts ${narrow.viewport}`);
-      for (const line of narrow.design.read.lines.filter((x) => /^(scale|alignment|first screen|pacing)/.test(x))) L.push('   ' + line);
-    }
-    const seen = new Set();
-    for (const v of [wide, narrow]) for (const q of v.design.read.questions) {
-      if (seen.has(q.id)) continue;
-      seen.add(q.id);
-      L.push(`  ? [${q.id}] ${q.text}${v === narrow && narrow !== wide ? `  (${narrow.viewport})` : ''}`);
-    }
-  }
   if (r.focus) {
     L.push(`-- keyboard: ${r.focus.stops} tab stops; first: ${r.focus.order.slice(0, 6).join(' → ')}`);
     flag(r.focus.noVisibleIndicator.length, `no visible focus change: ${r.focus.noVisibleIndicator.slice(0, 5).join(', ')}`);
@@ -753,21 +713,16 @@ for (const raw of opts.urls) {
   if (!report.unreachable) {
     report.focus = await auditFocus(browser, page.url, vps[vps.length - 1]);
     if (opts.reduced) report.reduced = await auditReduced(browser, page.url, vps[vps.length - 1], dir);
-    if (opts.planTiles > 0) {
-      report.reveals = await auditReveals(browser, page.url, vps[vps.length - 1]);
-      const wideV = report.viewports[report.viewports.length - 1];
-      if (wideV && wideV.design && wideV.design.motion && report.reveals && !report.reveals.error) wideV.design.motion.reveals = report.reveals;
-    }
+    if (opts.planTiles > 0) report.reveals = await auditReveals(browser, page.url, vps[vps.length - 1]);
   }
-  for (const v of report.viewports) if (v.design && v.palette) v.design.palette = v.palette;   // the computed colours, for the default-palette question
-  // Compose the evidence. Each piece is independent: a sheet that cannot be drawn must not cost the design facts.
+  // Compose the evidence. Each piece is independent: a sheet that cannot be drawn must not cost the rest.
   const compose = async () => {
     const failed = [];
     const step = async (name, fn) => { try { return await fn(); } catch (e) { failed.push(`${name}: ${String(e.message || e).split('\n')[0]}`); return null; } };
     const shots = fs.readdirSync(dir).filter((f) => /\.jpg$/.test(f) && !/full|sheet|plan|first/.test(f)).map((f) => path.join(dir, f));
     if (shots.length && !report.sheet) report.sheet = await step('contact sheet', () => makeSheet(browser, shots, path.join(dir, 'sheet.jpg'), url));
     if (!report.unreachable && opts.planTiles > 0) {
-      await step('pixel facts', () => addPixelFacts(browser, report));
+      await step('words on pictures', () => readOverPictures(browser, report));
       if (!report.first) report.first = await step('first screen', () => makeFirst(browser, report, dir));
       if (!report.flatplan) report.flatplan = await step('flatplan', () => makeFlatplan(browser, report, dir));
     }
@@ -784,7 +739,6 @@ for (const raw of opts.urls) {
   reports.push(report);
   await page.close();
   const blockers = floorBlockers(report);
-  record('audit page', { target: raw, url, pass: !blockers.length, blockers: blockers.slice(0, 12), widths: report.viewports.map((v) => v.viewport), reduced: !!report.reduced, reducedHidden: report.reduced?.unrevealed?.count || 0, pictures: pictureFacts(report), report: path.join(dir, 'report.json') });
   if (!opts.json) console.log(summarize(report) + `\n   FLOOR (hard blockers): ${blockers.length ? 'FAIL: ' + blockers.slice(0, 6).join('; ') : 'none found'}`);
 }
 await browser.close();

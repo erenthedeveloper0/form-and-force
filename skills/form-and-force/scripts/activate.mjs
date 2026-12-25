@@ -32,10 +32,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findBuild } from './evidence.mjs';
 import { optionError } from './input.mjs';
 
-// start.mjs imports classify(): the command line below runs only when this file is the one run.
+// classify() is imported by the tests: the command line below runs only when this file is the one run.
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
 const isMain = !!process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 const argv = isMain ? process.argv.slice(2) : [];
@@ -193,14 +192,8 @@ export function contextFor(c) {
     review: 'a design review',
   }[c.kind];
   // Unsure (a long document, another language): the question alone. The model has read the request; these words have not.
-  if (c.sure === false) return `Form & Force: if this request asks for a website or a page to be made, redesigned, restyled, animated or reviewed for how it looks, load the ${SKILL} skill with the Skill tool before writing or editing any file, and follow its path (a new site starts with its scripts/start.mjs and is put together from the skill's own kit). If it is engineering, data or writing that only mentions a page, ignore this note.`;
-  return [
-    `Form & Force: this request looks like ${lead} (scope ${c.scope}). If so, before writing or editing any file, load the ${SKILL} skill with the Skill tool and follow its path for this scope:`,
-    c.kind === 'review'
-      ? 'inspect, gather rendered evidence, judge it, report; redesign nothing uninvited.'
-      : 'start with its scripts/start.mjs and take each next step from its scripts/next.mjs. The page is put together from the skill\'s own kit, asked section by section, before any page is written by hand; then it is designed into something of its own, and finished only when its gate passes.',
-    'If it is engineering that only mentions a page, ignore this note. Do not ask the user for information the skill tells you to assume. If the user named another design skill or said not to use this one, do what they said.',
-  ].join(' ');
+  const what = c.sure === false ? 'if this request asks for a website or page to be made, redesigned, restyled, animated or judged for how it looks' : `this request looks like ${lead}. If so`;
+  return `Form & Force: ${what}, load the ${SKILL} skill with the Skill tool before writing or editing any file. It brings references to look at, pictures and materials, and a way to see the page; the design is yours. If this is engineering, data or writing that only mentions a page, ignore this note. If the user named another design skill or said not to use this one, do what they said.`;
 }
 
 async function readStdin(ms = 2000) {
@@ -215,21 +208,11 @@ async function readStdin(ms = 2000) {
   });
 }
 
-// Where a build is open, mark when this turn began, so the finish gate (gate.mjs) can tell a turn that changed
-// the site from one that did something else.
-function stampTurn(cwd) {
-  const dir = findBuild(cwd || process.cwd(), { armed: true });
-  if (!dir) return;
-  const file = path.join(dir, '.ff', 'gate.json');
-  try { const g = JSON.parse(fs.readFileSync(file, 'utf8')); fs.writeFileSync(file, JSON.stringify({ ...g, turn: new Date().toISOString(), blocks: 0 }, null, 2) + '\n'); } catch { /* no build is open here */ }
-}
-
 async function main() {
   if (argv.includes('--hook')) {
     if (process.env.FF_ACTIVATE === 'off') return;
     let input = {};
     try { input = JSON.parse(await readStdin()); } catch { return; }
-    stampTurn(input.cwd);
     const c = classify(input.prompt);
     if (c.kind === 'none') return;
     process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: contextFor(c) } }));

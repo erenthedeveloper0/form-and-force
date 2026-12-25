@@ -126,7 +126,8 @@ def verify(zip_path, expected=None):
                     if resolved not in members and not any(m.startswith(resolved + "/") for m in members):
                         errors.append(f"{n}: link target {target} is not in the package")
                 for ref in validate_skill.SKILL_DIR_REF.findall(text):
-                    if f"{SKILL_NAME}/{ref.rstrip('.')}" not in members:
+                    named = f"{SKILL_NAME}/{ref.rstrip('./')}"
+                    if named not in members and not any(m.startswith(named + "/") for m in members):
                         errors.append(f"{n}: ${{CLAUDE_SKILL_DIR}}/{ref} is not in the package")
             if n.endswith((".mjs", ".js")):
                 text = zf.read(n).decode("utf-8")

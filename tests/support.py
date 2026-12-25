@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: MIT
 """Shared helpers for the test suite. Standard library only; no network."""
+import json
 import os
 import shutil
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLING = os.path.join(ROOT, "tooling")
@@ -73,3 +75,27 @@ def errors(root, check_name=None):
 
 def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+SKILL = Path(ROOT, "skills", "form-and-force")
+SCRIPTS = SKILL / "scripts"
+KIT = SKILL / "assets" / "kit"
+PAGES = Path(ROOT, "tests", "fixtures", "pages")
+PW = playwright_dir()
+needs_browser = unittest.skipUnless(PW, "set FF_PLAYWRIGHT_DIR to a Playwright install to run the rendered tests")
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def node(script, *args, cwd=None, env=None, stdin=None):
+    """Run one of the skill's scripts."""
+    return run([NODE, str(SCRIPTS / script), *map(str, args)], cwd=cwd, env={**os.environ, **(env or {})}, input=stdin)
+
+
+def module(code, *args, env=None, cwd=None):
+    """Run a few lines against the modules themselves; the last expression printed is JSON."""
+    out = run([NODE, "--input-type=module", "-e", code.replace("@/", SCRIPTS.as_uri() + "/"), *map(str, args)], env={**os.environ, **(env or {})}, cwd=cwd)
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout)

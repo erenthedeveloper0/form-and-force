@@ -1,8 +1,8 @@
 {
   "name": "form-and-force",
   "displayName": "Form & Force",
-  "version": "0.5.3",
-  "description": "Creative direction, interface design and motion engineering for websites. It writes one creative brief, takes a real Awwwards Site of the Year as the bar, asks its own kit of tested sections, motion and WebGL for every section, assembles a first page from what fits, redesigns it until it belongs to one client, and has the rendered page judged by a jury that can reject it, above hard accessibility and engineering gates.",
+  "version": "0.6.0",
+  "description": "Creative direction and craft for websites. It gives Claude eyes on what it builds, a library of real award-winning screens to open and learn from, ways to get photographs, light, models and drawings, and tested code for the hard parts of motion and WebGL. A short method, optional tools and no imposed look.",
   "author": {
     "name": "Eren Sümer",
     "url": "https://github.com/erenthedeveloper0"

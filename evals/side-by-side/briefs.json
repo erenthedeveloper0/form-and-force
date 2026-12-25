@@ -1,0 +1,14 @@
+{
+  "about": "One-line briefs, as a user types them. tooling/side_by_side.py builds each one with and without the plugin. Keep them short: a detailed brief would hide what the plugin has to add.",
+  "suffix": "I have nothing ready for you: no photos, texts or brand files. Use clearly marked sample content and make every decision yourself; don't ask me anything. The finished site has to open from index.html in this folder with a plain static server.",
+  "briefs": [
+    { "id": "architecture", "kind": "Luxury architecture studio", "prompt": "Build me a website for a creative architecture studio." },
+    { "id": "developer", "kind": "Creative developer portfolio", "prompt": "Build me a portfolio. I'm a creative developer." },
+    { "id": "ai", "kind": "AI SaaS product", "prompt": "Create a website for my AI company." },
+    { "id": "agency", "kind": "Experimental creative agency", "prompt": "We're an experimental creative agency. Make us a website nobody else could have." },
+    { "id": "publication", "kind": "Editorial publication", "prompt": "Make a website for our magazine about the sea." },
+    { "id": "shop", "kind": "E-commerce brand", "prompt": "I sell handmade knives online. Build my shop's website." },
+    { "id": "personal", "kind": "Minimalist personal website", "prompt": "Make me a simple personal website. I'm a translator." },
+    { "id": "product", "kind": "Interactive product experience", "prompt": "Make our new wireless speaker feel like a world-class digital experience." }
+  ]
+}

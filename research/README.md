@@ -4,6 +4,7 @@ The evidence behind the Form & Force skill. Nothing in this folder ships in the 
 
 | File | Contents |
 |---|---|
+| [REFERENCE_STUDY.md](REFERENCE_STUDY.md) | How the library of reference screens was made, and what its 54 sites have in common, measured (0.6). |
 | [RESEARCH_LEDGER.md](RESEARCH_LEDGER.md) | Every source read or measured: question, finding, verification status, and the skill file it shaped. |
 | [REFERENCE_CORPUS.md](REFERENCE_CORPUS.md) | 21 rendered reference sites analysed on 12 fields, plus the three seed references that no longer run. |
 | [ANTI_SLOP_TAXONOMY.md](ANTI_SLOP_TAXONOMY.md) | Classification of generic-design failure patterns. |
@@ -20,6 +21,8 @@ The evidence behind the Form & Force skill. Nothing in this folder ships in the 
 | [RESEARCH_GAPS.md](RESEARCH_GAPS.md) | What the research could not establish. |
 | [SOURCE_STATUS.md](SOURCE_STATUS.md) | Verification status of inaccessible or partly accessible sources, with dates and what was inspected. |
 | `captures/<site>/report.json` | Measured output of `skills/form-and-force/scripts/audit_page.mjs` for each corpus site. |
+
+The studies are records of their time. Those up to 0.5.3 explain a method of stages, scores and gates that 0.6.0 removed, and name tools and files that are no longer here; their links lead to the version they describe. Why it was removed is in [decisions](../docs/development/decisions.md). What they found about sites, sources and activation still holds.
 
 ## How claims are labelled
 

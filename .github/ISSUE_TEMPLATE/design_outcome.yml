@@ -18,14 +18,14 @@ body:
     id: result
     attributes:
       label: What it produced
-      description: Screenshots, the sketch board, the direction it chose and the report's verdict, if you have them.
+      description: Screenshots, the idea it said it was following, and its last message, if you have them.
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
       label: What is wrong with it
-      description: Where, what you see, and why it is wrong for this project. "It looks generic" is a start; "the pricing table is the twin with a new colour" is better.
+      description: Where, what you see, and why it is wrong for this project. "It looks generic" is a start; "the third screen is three equal boxes, and nothing on the page shows the product" is better.
     validations:
       required: true
   - type: dropdown
@@ -33,16 +33,17 @@ body:
     attributes:
       label: Where it seems to have gone wrong
       options:
-        - Reading the subject or the repository
-        - The register
-        - The hand, the devices or the sketches
-        - Deriving the language
-        - The build
-        - The floor
-        - The jury or the report
+        - Reading the brief or the repository
+        - The idea
+        - The pictures or the 3D
+        - Composition, type or colour
+        - Motion
+        - The phone
+        - It stopped too early
+        - Something is broken
         - Not sure
   - type: input
     id: version
     attributes:
       label: Form & Force version
-      placeholder: "0.2.1"
+      placeholder: "0.6.0"

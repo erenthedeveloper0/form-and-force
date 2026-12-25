@@ -16,8 +16,8 @@ class EvalDiscovery(unittest.TestCase):
         cases = evals.load_cases(ROOT)
         self.assertEqual(len(cases), 13)
         text = evals.plan(cases)
-        self.assertIn("Total: 68 paid agent session(s)", text)
-        self.assertIn("Total: 34 paid agent session(s)", evals.plan(cases, ablation="none"))
+        self.assertIn("Total: 54 paid agent session(s)", text)
+        self.assertIn("Total: 27 paid agent session(s)", evals.plan(cases, ablation="none"))
 
     def test_command_keeps_report_local_and_sets_ceiling(self):
         args = mock.Mock(max_cost_usd=5.0, runs=1, case=None, ablation="none", scaffold=True, publish=False)

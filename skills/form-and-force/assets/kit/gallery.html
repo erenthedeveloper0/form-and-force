@@ -40,16 +40,14 @@
   [data-ff="hover-preview"] { list-style: none; padding: 0; margin: 0; }
   [data-ff="hover-preview"] a { display: block; font-size: clamp(28px, 5vw, 72px); color: inherit; text-decoration: none; border-bottom: 1px solid #bbb; padding: 0.15em 0; }
   [data-ff="image-trail"] { min-height: 80vh; display: grid; place-items: center; }
-  [data-ff="marquee"] span { font-size: clamp(32px, 6vw, 96px); padding-right: 0.6em; white-space: nowrap; }
   [data-ff="draw-line"] svg { width: 100%; height: auto; stroke: #1c1c1a; fill: none; stroke-width: 2; }
-  [data-ff="noise-field"], [data-ff="contour"] { min-height: 80vh; color: #fff; display: grid; align-content: end; }
+  [data-ff="contour"] { min-height: 80vh; color: #fff; display: grid; align-content: end; }
   [data-ff="contour"] { color: #1c1c1a; }
   .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
   .duo figure, .duo a { margin: 0; aspect-ratio: 4 / 3; display: block; }
   .duo img { width: 100%; height: 100%; object-fit: cover; }
   [data-ff="point-field"] { font-size: clamp(80px, 16vw, 260px); line-height: 1; font-weight: 800; margin: 0; }
   [data-ff="type-weight"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: clamp(60px, 12vw, 200px); line-height: 1; }
-  [data-ff="magnetic"] { display: inline-block; padding: 1.2em 2.4em; border-radius: 99px; background: #1c1c1a; color: #fff; text-decoration: none; }
   [data-ff="observer-slides"] [data-ff-slide] { min-height: 70vh; display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center; padding: 8vh 6vw; background: #f4f3ef; }
   [data-ff="observer-slides"] [data-ff-slide]:nth-child(2) { background: #e3e1da; } [data-ff="observer-slides"] [data-ff-slide]:nth-child(3) { background: #1c1c1a; color: #f4f3ef; }
   [data-ff="observer-slides"] figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; } [data-ff="observer-slides"] figure img { width: 100%; height: 100%; object-fit: cover; }
@@ -61,8 +59,6 @@
   [data-ff="compare"] { max-width: 1100px; }
   [data-ff="drag-strip"] [data-ff-track] a { width: 26vw; color: inherit; text-decoration: none; } [data-ff="drag-strip"] img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   [data-ff="scrub-type"] { font-size: clamp(28px, 3.6vw, 52px); line-height: 1.15; max-width: 22ch; --ff-muted: #6b6960; }
-  .treat { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; } .treat figure { margin: 0; aspect-ratio: 4 / 3; --ff-duo-dark: #2a1a4a; --ff-duo-light: #f2d9b3; }
-  .treat .ff-grain { aspect-ratio: 4 / 3; background: #e6ddcc; display: grid; place-items: center; font-size: clamp(28px, 4vw, 56px); }
   @media (max-width: 899px) { [data-ff="shared-detail"] { grid-template-columns: repeat(2, 1fr); } [data-ff="drag-strip"] [data-ff-track] a { width: 64vw; } .treat, [data-ff="observer-slides"] [data-ff-slide] { grid-template-columns: 1fr; } }
   @media (max-width: 899px) { .grid3, .duo, [data-ff="pinned-steps"] { grid-template-columns: 1fr; } [data-ff="horizontal-track"] article { width: 72vw; } [data-ff-items].is-grid { grid-template-columns: repeat(2, 1fr); } }
 </style>
@@ -72,7 +68,6 @@
 </head>
 <body>
 <nav data-ff="menu-overlay" aria-label="Gallery" class="block" data-ff-opts='{"close":"Close"}'><button type="button" data-ff-menu-toggle>Menu</button><div data-ff-menu-panel><ul><li><a href="#top">Top of the gallery</a></li><li><a href="#index">The index</a></li><li><a href="#points">The points</a></li></ul><p>menu-overlay · a sample navigation</p></div></nav>
-<div data-ff="curtain-loader" data-ff-opts='{"once":false,"min":0.3,"max":1}'><span>Kit</span></div>
 <header class="block"><span class="tag">lines-mask · load</span><h1 data-ff="lines-mask" data-ff-opts='{"trigger":"load"}'>Every part of the kit, mounted on one page</h1></header>
 <section><span class="tag">clip-reveal · frame-drift</span><div class="grid3" data-ff="clip-reveal"><figure><img src="placeholders/after.svg" alt="Placeholder: the finished work" width="1600" height="1200" loading="lazy"></figure><figure><img src="placeholders/single.svg" alt="Placeholder: one thing, on its own" width="1500" height="1250" loading="lazy"></figure><figure><img src="placeholders/object.svg" alt="Placeholder: the object, square on" width="1600" height="1067" loading="lazy"></figure></div>
   <div class="grid3" data-ff="frame-drift" style="margin-top:4vh"><figure><img src="placeholders/detail.svg" alt="Placeholder: a detail, close" width="1500" height="1500" loading="lazy"></figure><figure><img src="placeholders/in-place.svg" alt="Placeholder: the work in its place" width="1600" height="1280" loading="lazy"></figure><figure><img src="placeholders/portrait.svg" alt="Placeholder: the maker’s hands at work" width="1200" height="1500" loading="lazy"></figure></div></section>
@@ -87,18 +82,16 @@
 <section data-ff="zoom-through"><div data-ff-window><img src="placeholders/single.svg" alt="Placeholder: one thing, on its own" width="1500" height="1250" loading="lazy"></div><div data-ff-after><h2>The detail becomes the world</h2></div></section>
 <section data-ff="flip-index"><span class="tag">flip-index</span><div data-ff-controls><button data-ff-layout="list">List</button><button data-ff-layout="grid">Grid</button><button data-ff-filter="*">All</button><button data-ff-filter="type">Type</button><button data-ff-filter="web">Web</button></div>
   <ul data-ff-items class="is-list"><li data-ff-item data-tags="type">Specimen<span>2026</span></li><li data-ff-item data-tags="web">Archive<span>2025</span></li><li data-ff-item data-tags="type web">Index<span>2025</span></li><li data-ff-item data-tags="web">Atlas<span>2024</span></li><li data-ff-item data-tags="type">Grotesk<span>2024</span></li><li data-ff-item data-tags="web">Tide<span>2023</span></li></ul></section>
-<section data-ff="cursor" id="index"><span class="tag">hover-preview · cursor</span><ul data-ff="hover-preview"><li><a href="#one" data-ff-src="placeholders/after.svg" data-ff-alt="Placeholder: the finished work" data-cursor="View">First project</a></li><li><a href="#two" data-ff-src="placeholders/single.svg" data-ff-alt="Placeholder: one thing, on its own" data-cursor="View">Second project</a></li><li><a href="#three" data-ff-src="placeholders/object.svg" data-ff-alt="Placeholder: the object, square on" data-cursor="View">Third project</a></li></ul></section>
+<section id="index"><span class="tag">hover-preview</span><ul data-ff="hover-preview"><li><a href="#one" data-ff-src="placeholders/after.svg" data-ff-alt="Placeholder: the finished work">First project</a></li><li><a href="#two" data-ff-src="placeholders/single.svg" data-ff-alt="Placeholder: one thing, on its own">Second project</a></li><li><a href="#three" data-ff-src="placeholders/object.svg" data-ff-alt="Placeholder: the object, square on">Third project</a></li></ul></section>
 <section data-ff="image-trail"><h2>Move across this section</h2><template data-ff-images><img src="placeholders/after.svg" alt="" width="1600" height="1200" loading="lazy"><img src="placeholders/single.svg" alt="" width="1500" height="1250" loading="lazy"><img src="placeholders/object.svg" alt="" width="1600" height="1067" loading="lazy"><img src="placeholders/detail.svg" alt="" width="1500" height="1500" loading="lazy"></template></section>
-<div class="block"><span class="tag">marquee</span><div data-ff="marquee" aria-label="Disciplines"><div data-ff-row><span>Type</span><span>Motion</span><span>Interfaces</span><span>Systems</span></div></div></div>
 <figure class="block" data-ff="draw-line"><svg viewBox="0 0 800 200" role="img" aria-label="A route"><path d="M10 150 C 150 10, 250 190, 400 100 S 650 20, 790 120"/><line x1="10" y1="180" x2="790" y2="180"/></svg></figure>
-<section data-ff="noise-field"><h2>noise-field</h2></section>
 <section data-ff="contour"><h2>contour</h2></section>
 <section class="duo"><figure data-ff="dither"><img src="placeholders/process.svg" alt="Placeholder: the work being made" width="1600" height="1200" loading="lazy"></figure><a data-ff="image-displace" href="#d"><img src="placeholders/material.svg" alt="Placeholder: the material, close up" width="1400" height="1050" loading="lazy"></a></section>
 <section class="duo"><figure data-ff="image-dissolve" id="dissolve"><img src="placeholders/before.svg" alt="Placeholder: the same view, before the work" width="1600" height="1200" loading="lazy"><img src="placeholders/after.svg" alt="Placeholder: the finished work" width="1600" height="1200" loading="lazy"><img src="placeholders/object.svg" alt="Placeholder: the object, square on" width="1600" height="1067" loading="lazy"></figure>
   <ul><li><a data-ff-show="0" data-ff-for="dissolve" href="#a">Show A</a></li><li><a data-ff-show="1" data-ff-for="dissolve" href="#b">Show B</a></li><li><a data-ff-show="2" data-ff-for="dissolve" href="#c">Show C</a></li></ul></section>
 <section data-ff="ink-trail" id="points" style="--ff-c2:#d2471f"><h2 data-ff="point-field">Points</h2></section>
-<section><h2 data-ff="type-weight" data-ff-opts='{"min":150,"max":950,"width":[60,140]}'>Weight</h2><p><a data-ff="magnetic" href="#m"><span data-ff-label>Magnetic control</span></a></p></section>
-<section><span class="tag">scrub-type · scramble-text</span><p><span data-ff="scramble-text" data-ff-opts='{"trigger":"enter","chars":"upperCase"}'>Chapter 04</span></p>
+<section><h2 data-ff="type-weight" data-ff-opts='{"min":150,"max":950,"width":[60,140]}'>Weight</h2></section>
+<section><span class="tag">scrub-type</span>
   <p data-ff="scrub-type">A statement that fills in as it is read: the reader's own scroll is the tempo, so nothing plays at them and the words arrive at the pace they are taken in.</p></section>
 <section data-ff="observer-slides" aria-label="Chapters" style="padding:0">
   <article data-ff-slide><div><span class="tag">observer-slides · 1</span><h2>One gesture, one chapter</h2><p>The page still scrolls; a flick only chooses where it lands.</p></div><figure><img src="placeholders/detail.svg" alt="Placeholder: a detail, close" width="1500" height="1500" loading="lazy"></figure></article>
@@ -115,7 +108,6 @@
 <section data-ff="drag-strip" aria-label="Drag strip"><span class="tag">drag-strip</span><div data-ff-track>
   <a href="#s1"><img src="placeholders/after.svg" alt="Placeholder: the finished work" width="1600" height="1200" loading="lazy"><span>One</span></a><a href="#s2"><img src="placeholders/single.svg" alt="Placeholder: one thing, on its own" width="1500" height="1250" loading="lazy"><span>Two</span></a><a href="#s3"><img src="placeholders/object.svg" alt="Placeholder: the object, square on" width="1600" height="1067" loading="lazy"><span>Three</span></a>
   <a href="#s4"><img src="placeholders/detail.svg" alt="Placeholder: a detail, close" width="1500" height="1500" loading="lazy"><span>Four</span></a><a href="#s5"><img src="placeholders/in-place.svg" alt="Placeholder: the work in its place" width="1600" height="1280" loading="lazy"><span>Five</span></a><a href="#s6"><img src="placeholders/portrait.svg" alt="Placeholder: the maker’s hands at work" width="1200" height="1500" loading="lazy"><span>Six</span></a></div></section>
-<section class="treat"><figure class="ff-duotone"><img src="placeholders/material.svg" alt="Placeholder: the material, close up" width="1400" height="1050" loading="lazy"></figure><div class="ff-grain"><span>ff-duotone · ff-grain</span></div></section>
 <footer class="block" data-ff="page-transition" data-ff-opts='{"label":"Gallery"}'><span class="tag">page-transition</span><p>Links to other pages of this site wipe a panel over the page; this gallery has one page, so it only mounts.</p></footer>
 <script type="module" src="ff-kit.js"></script>
 </body>

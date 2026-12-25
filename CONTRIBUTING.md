@@ -27,19 +27,19 @@ On Windows, use `py` in place of `python3`.
 
 | You want to change | Edit | Notes |
 |---|---|---|
-| What Claude does | `skills/form-and-force/SKILL.md` | An operating manual, not an encyclopedia: a test fails if its body passes about 4,500 tokens. Move detail into a reference. Its frontmatter may use only portable keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) |
-| Deep guidance | `skills/form-and-force/references/*.md` | Link every reference from `SKILL.md`. Number its sections; over 100 lines it needs a `## Contents` list that matches them. No example palettes, typeface pairings or token values: examples become a house style |
-| The component atlas | `skills/form-and-force/references/component-atlas.md` | Every entry has the same fields in the same order, and the index at the top lists it. `tests/test_library.py` checks both |
+| What Claude does | `skills/form-and-force/SKILL.md` | The core, read in every session: a test fails if it grows past about 1,600 words. Move detail into a reference. Its frontmatter may use only portable keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) |
+| Guidance | `skills/form-and-force/references/*.md` | Every file has a question of its own and is linked. No example palettes, typeface pairings or token values: examples become a house style |
+| The reference library | `skills/form-and-force/library/index.json` | Words only, written with the picture open. Never commit a picture of somebody's site |
+| The kit | `skills/form-and-force/assets/kit/`, `scripts/catalog.json` | Hard things that have no look of their own. Play them with `kit.mjs check` |
+| The component atlas | `skills/form-and-force/references/component-atlas.md` | Every entry has the same fields in the same order, and the index at the top lists it. `tests/test_references.py` checks both |
 | The tools | `skills/form-and-force/scripts/*.mjs` | Node built-ins only (Playwright is resolved at run time, never imported statically). `--help` prints the header comment; usage errors exit 2. No network calls of their own; never read secret files. Keep the SPDX line |
-| The deck | `skills/form-and-force/scripts/deck.json` | Lenses are questions and structures are principles. A card never names a colour, typeface or size. Ids are stored in people's history files: never rename them |
-| Templates | `skills/form-and-force/assets/` | |
 | Documentation | `docs/`, listed in `site/nav.json` | Every page reads on GitHub and builds into the site. Generated tables sit between `<!-- generated:… -->` markers; run `python3 tooling/sync_docs.py` instead of editing them |
 | The site's look and behaviour | `site/theme/`, `site/build.py`, `site/landing.py`, `site/markdown.py` | Colours and fonts come from `brand/`, not from the theme |
 | The brand | `brand/source/`, `brand/build.mjs`, `brand/guidelines/` | Never edit a generated file by hand; rebuild it ([brand and site](docs/development/brand-and-site.md)) |
 | Research | `research/` | See below |
 | Repository tooling | `tooling/*.py` | Standard library only, Python 3.11 syntax |
 
-Everything under `skills/form-and-force/` ships to users. Keep development notes out of it. Step-by-step guides for adding a reference, an atlas entry, a card, a tool, a template, an eval case or a page are in [extending](docs/development/extending.md).
+Everything under `skills/form-and-force/` ships to users. Keep development notes out of it. Step-by-step guides for adding guidance, a screen, a part, a tool, a check, an eval case or a page are in [extending](docs/development/extending.md).
 
 ## Adding or updating research
 

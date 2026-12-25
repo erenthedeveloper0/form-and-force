@@ -103,11 +103,15 @@ class Build(unittest.TestCase):
             self.assertIn('href="docs/index.html"', landing, "the landing page leads to the documentation")
             self.assertIn(f'<link rel="canonical" href="{origin}">', landing)
             self.assertIn(f'<meta property="og:image" content="{origin}assets/social-preview.jpg">', landing)
-            # The landing page says only what the repository says: every script in SKILL.md's table is listed.
+            # The landing page says only what the repository says: every tool SKILL.md offers is listed, and every pair of the comparison shown.
             skill = Path(ROOT, "skills", "form-and-force", "SKILL.md").read_text(encoding="utf-8")
-            scripts = set(re.findall(r"`scripts/([a-z_]+\.mjs)", skill.split("\n## Scripts\n", 1)[1]))
+            scripts = set(re.findall(r"`([a-z_]+\.mjs)", skill.split("\n## What there is\n", 1)[1].split("| When the question is", 1)[0]))
             tools = {p.name for p in Path(ROOT, "skills", "form-and-force", "scripts").glob("*.mjs") if p.read_text(encoding="utf-8").startswith("#!")}
-            self.assertEqual(scripts, tools)
+            self.assertEqual(scripts, tools - {"activate.mjs", "contact_sheet.mjs"}, "the hook's script and the sheet the others draw with are not offered")
+            for brief in json.loads(Path(ROOT, "evals", "side-by-side", "results.json").read_text(encoding="utf-8"))["briefs"]:
+                self.assertIn(brief["verdict"].split(".")[0], landing.replace("&#x27;", "'").replace("&quot;", '"'))
+                for arm in ("alone", "with"):
+                    self.assertTrue(Path(out, "assets", "compare", f"{brief['id']}-{arm}.webp").is_file())
             for name in scripts:
                 self.assertRegex(landing, rf"<code>[^<]*\b{re.escape(name)}\b")
             docs_home = Path(out, "docs", "index.html").read_text(encoding="utf-8")

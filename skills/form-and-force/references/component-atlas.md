@@ -16,17 +16,17 @@ The **Generic** and **Stronger** lines in each entry describe common habits and 
 |---|---|
 | **Job** | What the component is really for |
 | **Generic** | The failure pattern: the common default |
-| **Why it fails** | Underlying cause (generic / timid / unresolved / incoherent / unverified: floor.md §4) |
+| **Why it fails** | Underlying cause (generic / timid / unresolved / incoherent / unverified: see [critique.md](critique.md)) |
 | **Stronger** | Ways out, to be re-derived from this project's content and device |
 | **Keep convention when** | Contexts where the familiar pattern is the right answer |
 | **Decide** | How to choose |
 | **Content · Motion · Responsive · A11y** | Requirements |
 | **States** | States and edge cases to build |
 | **Build** | Implementation considerations |
-| **Test · Severity · Evidence** | How to verify; A = review trigger, C = failure if violated (floor.md §5); research ledger IDs |
+| **Test · Severity** | How to verify; A = review trigger, C = failure if violated ([floor.md](floor.md)) |
 | **Example** | Generic → context-specific replacement |
 
-Where the kit has a tested implementation, the entry names it ("Kit part: `compare`."). `node scripts/kit.mjs show <id>` prints a part's markup, `node scripts/force.mjs show <id>` a layout. It is how to build the component once the direction asks for it, never a reason to have it ([kit.md](kit.md) §4).
+Where the kit has a tested implementation, the entry names it ("Kit part: `compare`."). `node scripts/kit.mjs show <id>` prints its markup. It is how to build the component once the direction asks for it, never a reason to have it ([kit.md](kit.md) §1).
 
 A few entries are **cross-references**: one line that points to the entry or reference that covers the component ("See …"), with its own severity and evidence, instead of repeating it.
 
@@ -62,7 +62,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Each template documents required and optional slots and their content limits. **Motion:** Route transitions per type relationship (parent → child forward, peer → cross-fade). **Responsive:** Each template defines its narrow order. **A11y:** Consistent landmarks and heading pattern per type.
 - **States:** Missing optional slots collapse cleanly; very long titles; no image.
 - **Build:** Layout components per type; slot props, not boolean flags. Kit part, for the move between pages: `page-transition`.
-- **Test:** Contact sheet of one page per type; second-screen coherence test. **Severity:** A. **Evidence:** B1 (second-screen drift).
+- **Test:** Contact sheet of one page per type; second-screen coherence test. **Severity:** A.
 - **Example:** Every page has a gradient hero → Story pages open on the first paragraph with a pulled figure; object pages open on the object; index pages open on the filters.
 
 ### Header and footer composition
@@ -74,7 +74,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Real routes only; no placeholder social links. **Motion:** Condense on scroll only if it frees meaningful space. **Responsive:** Header items collapse by priority, not all at once. **A11y:** `header`/`nav`/`footer` landmarks, a skip link, labelled multiple navs.
 - **States:** Logged in/out, cart count, current page, condensed, with consent bar present.
 - **Build:** One header component with explicit variants; sticky via `position: sticky` and `scroll-padding-top`.
-- **Test:** Focus never hidden under the sticky header (WCAG 2.4.11). **Severity:** A (C if focus is obscured). **Evidence:** E3, G6.
+- **Test:** Focus never hidden under the sticky header (WCAG 2.4.11). **Severity:** A (C if focus is obscured).
 - **Example:** Pill CTA "Get started" in the header of a museum → the header shows today's opening hours and a "Plan your visit" link, because that's the visitor's first question.
 
 ### Section sequencing
@@ -86,7 +86,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** One emphasis per section. **Motion:** Bridges between sections only where they show continuity. **Responsive:** Re-sequence for narrow screens if the first screen loses the key point. **A11y:** Heading levels reflect the sequence.
 - **States:** Sections that depend on missing proof become labelled slots or are cut.
 - **Build:** Sections as data-driven components so order can change without rewrites.
-- **Test:** `slop_scan` template-stack trigger; removal test per section. **Severity:** A. **Evidence:** B2, F1 taxonomy.
+- **Test:** `slop_scan` template-stack trigger; removal test per section. **Severity:** A.
 - **Example:** Template stack for a logistics OS → photo of the yard, then the same yard as a digital twin, then the metric that changes, then the integration path, then the demo (Terminal Industries principle).
 
 ### Grids and asymmetric layouts
@@ -97,8 +97,8 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Decide:** Can you state the grid rule in a sentence that relates to the subject?
 - **Content:** Long text stays within its measure even on wide grids. **Motion:** Elements move along grid axes, not arbitrary diagonals. **Responsive:** Define how asymmetry resolves on narrow screens (stack order, which column dominates). **A11y:** DOM order equals visual reading order.
 - **States:** Very long words, missing images, single-item rows.
-- **Build:** CSS Grid with named lines, `minmax(0,1fr)`, subgrid where supported, container queries. Kit layout: `swiss-axis`.
-- **Test:** Overflow check at 360 px; decoration-off test. **Severity:** A. **Evidence:** B1 (decoration-off), corpus §23.
+- **Build:** CSS Grid with named lines, `minmax(0,1fr)`, subgrid where supported, container queries.
+- **Test:** Overflow check at 360 px; decoration-off test. **Severity:** A.
 - **Example:** Centred 3-up cards → product notes hang from a left "index" column like a catalogue; images bleed to the right edge.
 
 ### Whitespace and information density
@@ -110,7 +110,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Real content volumes, not three tidy examples. **Motion:** None needed. **Responsive:** Density can increase on large screens for pro tools; never shrink text below legibility. **A11y:** Spacing survives text-spacing overrides (WCAG 1.4.12).
 - **States:** Compact/comfortable toggles in pro tools.
 - **Build:** A spacing scale plus density tokens (`--row-height`).
-- **Test:** Task timing on the dense view; text-spacing bookmarklet. **Severity:** A. **Evidence:** B2 (generous spacing everywhere).
+- **Test:** Task timing on the dense view; text-spacing bookmarklet. **Severity:** A.
 - **Example:** Admin table with 32 px row padding → 40 px rows with tabular figures, plus a density toggle.
 
 ### Editorial layouts
@@ -121,8 +121,8 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Decide:** Does each figure have a caption that says why it's there?
 - **Content:** Captions, credits, sources. **Motion:** Figures change with reading position only if they explain something (scrollytelling). **Responsive:** Margin notes become inline or collapsible. **A11y:** Figures with `figcaption`; charts with text alternatives.
 - **States:** Missing image, very long caption, footnotes.
-- **Build:** Named grid areas; `text-wrap: pretty`; `hanging-punctuation` where supported. Kit layouts: `margin-column`, `broadsheet`.
-- **Test:** Measure 45–75 characters; reading on a 390 px phone. **Severity:** A. **Evidence:** Corpus §18 (The Pudding).
+- **Build:** Named grid areas; `text-wrap: pretty`; `hanging-punctuation` where supported. Kit part: `broadsheet`.
+- **Test:** Measure 45–75 characters; reading on a 390 px phone. **Severity:** A.
 - **Example:** Stock photos between paragraphs → annotated archival documents in the margin, linked to the sentences they prove.
 
 ### Full-bleed content
@@ -134,7 +134,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Art-directed crops per breakpoint. **Motion:** Subtle scale or scrub only if the frame tells a story. **Responsive:** `<picture>` crops so the subject survives. **A11y:** Text on images meets contrast at the worst point.
 - **States:** Image fails to load (background colour plus caption).
 - **Build:** Grid `full` column; `object-fit`/`object-position` per crop. Kit part: `zoom-through`.
-- **Test:** Contact sheet at 360/768/1440. **Severity:** A. **Evidence:** Corpus §17, §23.
+- **Test:** Contact sheet at 360/768/1440. **Severity:** A.
 - **Example:** Five full-bleed photo sections → one full-bleed yard at dusk, then contained diagrams.
 
 ### Overlapping and layered compositions
@@ -145,8 +145,8 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Decide:** Name the relationship that each overlap expresses.
 - **Content:** Annotations are real (labels, measurements, notes). **Motion:** Layers can separate on interaction to reveal structure. **Responsive:** Overlaps resolve to stacked order on narrow screens. **A11y:** Reading order in DOM; nothing essential hidden under another layer.
 - **States:** Text length changes don't collide.
-- **Build:** Grid areas overlapping (`grid-area` on the same cells) instead of absolute positioning where possible. Kit layout: `overlap-pair`.
-- **Test:** Long text plus 200% zoom. **Severity:** A. **Evidence:** —
+- **Build:** Grid areas overlapping (`grid-area` on the same cells) instead of absolute positioning where possible.
+- **Test:** Long text plus 200% zoom. **Severity:** A.
 - **Example:** Floating screenshot collage → the product UI with callouts pinned to the real controls they describe.
 
 ### Background graphics
@@ -157,8 +157,8 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Decide:** Removal test: if nothing is lost, remove it.
 - **Content:** None of it carries information unless designed to. **Motion:** Ambient motion only if slow, pausable and reduced-motion aware. **Responsive:** Simplify or remove on mobile. **A11y:** Contrast for text over it; `prefers-reduced-transparency`.
 - **States:** —
-- **Build:** SVG patterns or CSS; avoid huge animated filters; `pointer-events: none`. Kit parts: `contour`, `noise-field`.
-- **Test:** Paint profiling on mobile; `slop_scan` orb/grain/glow triggers. **Severity:** A. **Evidence:** B3, B5, corpus §1 (contours).
+- **Build:** SVG patterns or CSS; avoid huge animated filters; `pointer-events: none`. Kit part: `contour`.
+- **Test:** Paint profiling on mobile; `slop_scan` orb/grain/glow triggers. **Severity:** A.
 - **Example:** Purple blur orbs → faint ledger rules that the content's baselines actually sit on.
 
 ### Responsive composition
@@ -170,7 +170,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Narrow-specific copy lengths where needed. **Motion:** Separate mobile timelines. **Responsive:** Container queries for components; intrinsic layouts first. **A11y:** Reflow at 320 px without two-dimensional scrolling.
 - **States:** Landscape phone; tablet with keyboard.
 - **Build:** `clamp()` scales, container queries, `svh` units.
-- **Test:** `audit_page` at 360, 390, 768, 1024, 1440 and landscape. **Severity:** C if broken (overflow, lost content); A otherwise. **Evidence:** G-section, corpus §12.
+- **Test:** `audit_page` at 360, 390, 768, 1024, 1440 and landscape. **Severity:** C if broken (overflow, lost content); A otherwise.
 - **Example:** Two-column hero squeezed to 390 px → the object first at full width, a headline overlaid at the bottom, notes in a horizontal strip.
 
 ### Long-form page flow
@@ -182,7 +182,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Chapter titles that work as a summary. **Motion:** Progress indicator scroll-linked; restrained section transitions. **Responsive:** The TOC collapses to a menu or chip. **A11y:** Headings structure; TOC as `nav` with `aria-current`.
 - **States:** Deep link into the middle; back-navigation restores position.
 - **Build:** IntersectionObserver for the active chapter; anchors with `scroll-margin-top`.
-- **Test:** Load a deep link; keyboard through the TOC. **Severity:** A. **Evidence:** Corpus §3.
+- **Test:** Load a deep link; keyboard through the TOC. **Severity:** A.
 - **Example:** A 50-screen feature page → five chapters with an index rail that doubles as progress.
 
 ---
@@ -198,7 +198,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Accurate, dated announcements. **Motion:** No marquees for essential info. **Responsive:** Collapses into the menu. **A11y:** `nav` with a label; marquee pausable (WCAG 2.2.2).
 - **States:** Dismissed (persisted), locale switched.
 - **Build:** Persist dismissal; don't cause CLS (reserve space or overlay).
-- **Test:** CLS on load. **Severity:** A. **Evidence:** F1.
+- **Test:** CLS on load. **Severity:** A.
 - **Example:** Scrolling promo marquee → a static line: "Orders placed after 2 pm ship Monday", with a link to the delivery page.
 
 ### Main navigation
@@ -210,7 +210,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** 4–7 top-level items; no "Solutions" without content. **Motion:** Submenus enter from their trigger; fast exits. **Responsive:** Priority+ pattern or a menu button. **A11y:** `nav` landmark; `aria-current="page"`; disclosure-button pattern for submenus (not `role="menu"` for site nav).
 - **States:** Current, hover, focus, expanded, with notification.
 - **Build:** Real links (crawlable), prefetch on intent.
-- **Test:** Keyboard: Tab through, Enter/Space opens submenus, Escape closes. **Severity:** C if not keyboard-operable. **Evidence:** E4.
+- **Test:** Keyboard: Tab through, Enter/Space opens submenus, Escape closes. **Severity:** C if not keyboard-operable.
 - **Example:** "Solutions ▾" → "For bookkeepers · For accountants · For small firms", matching how buyers self-identify.
 
 ### Transparent and sticky headers
@@ -222,7 +222,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** —. **Motion:** Short (≤ 200 ms) show/hide; no bouncing. **Responsive:** Shorter sticky height on mobile; never more than about 15% of the viewport. **A11y:** Focus not obscured (`scroll-padding-top`); the header reappears when an element inside receives focus.
 - **States:** Over hero, scrolled, hidden, focus-inside, menu open.
 - **Build:** `position: sticky`; IntersectionObserver for the hero boundary; no scroll-event-heavy logic.
-- **Test:** Tab to links under the header at 390 px; contrast over the worst hero frame. **Severity:** C for obscured focus. **Evidence:** E3, G6 (audit "obscured").
+- **Test:** Tab to links under the header at 390 px; contrast over the worst hero frame. **Severity:** C for obscured focus.
 - **Example:** Blurred glass bar always visible → a 48 px bar that hides on downward reading and returns on upward scroll or focus.
 
 ### Minimal navigation
@@ -234,7 +234,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** A text label ("Menu", "Index") with the icon. **Motion:** Menu reveal in the brand's motion language. **Responsive:** —. **A11y:** A button with a name and `aria-expanded`.
 - **States:** Open, closed, current page.
 - **Build:** See "Full-screen menus".
-- **Test:** First-time user finds "Contact" in under 5 s. **Severity:** A. **Evidence:** Corpus §11 (unlabeled buttons).
+- **Test:** First-time user finds "Contact" in under 5 s. **Severity:** A.
 - **Example:** Hamburger-only desktop nav → "Work · Studio · Contact" set small in the corner, with the index as a full-screen overlay.
 
 ### Full-screen menus
@@ -246,7 +246,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Real counts or descriptions if useful. **Motion:** ≤ 400 ms in; ≤ 200 ms out; stagger capped. **Responsive:** Same structure; previews dropped on touch. **A11y:** Modal dialog behaviour: focus in, trap, Escape, focus back to trigger, background inert.
 - **States:** Open, closing, nested level, current page.
 - **Build:** `<dialog>` or `inert` on the background; scroll lock without layout jump (`scrollbar-gutter: stable`). Kit part: `menu-overlay`.
-- **Test:** Keyboard trap check; open, then Tab cycles inside. **Severity:** C if focus escapes or hides behind. **Evidence:** G6 (focus on invisible elements).
+- **Test:** Keyboard trap check; open, then Tab cycles inside. **Severity:** C if focus escapes or hides behind.
 - **Example:** Giant fade-up words → a two-column index: project names with year and discipline, filterable by typing.
 
 ### Mega menus
@@ -258,7 +258,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Short labels with one-line descriptions only where ambiguous. **Motion:** Instant or ≤ 150 ms; hover intent delay (~100 ms) to avoid flicker. **Responsive:** Becomes a drill-down list on mobile. **A11y:** Disclosure buttons; Escape closes; focus moves logically.
 - **States:** Hover-intent, open, keyboard-open, nested.
 - **Build:** Avoid hover-only open; support click and keyboard; close on outside click.
-- **Test:** Diagonal mouse movement into the panel doesn't close it. **Severity:** A (C if hover-only). **Evidence:** E4.
+- **Test:** Diagonal mouse movement into the panel doesn't close it. **Severity:** A (C if hover-only).
 - **Example:** Icon grid of 24 products → three columns by job ("Get paid", "Pay others", "Report") with product names under each.
 
 ### Sidebars
@@ -270,7 +270,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Clear labels; avoid icon-only collapsed states without tooltips. **Motion:** Collapse animation ≤ 200 ms; content reflow without jank. **Responsive:** Becomes a drawer below about 1024 px. **A11y:** `nav` landmark; `aria-current`; collapsible groups as disclosures.
 - **States:** Collapsed, expanded, active, badge, loading items, permission-hidden.
 - **Build:** Persist collapse state; avoid layout shift on load.
-- **Test:** Keyboard through groups; collapsed state with tooltips on focus. **Severity:** A. **Evidence:** Corpus §21.
+- **Test:** Keyboard through groups; collapsed state with tooltips on focus. **Severity:** A.
 - **Example:** 20 flat items → "Today" (3 items), "Ledgers" (by client), "Reports", "Settings", with unmatched-transaction counts.
 
 ### Breadcrumbs
@@ -282,7 +282,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Short labels. **Motion:** None. **Responsive:** Collapse middle levels into a "…" disclosure. **A11y:** `nav aria-label="Breadcrumb"`, ordered list, `aria-current="page"`.
 - **States:** Long labels, deep paths.
 - **Build:** Structured data (`BreadcrumbList`) for SEO.
-- **Test:** Screen reader announces "Breadcrumb navigation". **Severity:** A. **Evidence:** E4.
+- **Test:** Screen reader announces "Breadcrumb navigation". **Severity:** A.
 - **Example:** Home / Page on a 2-level site → removed; a back link to the parent instead.
 
 ### Navigation drawers
@@ -294,7 +294,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Primary destinations first. **Motion:** Slide from the trigger side; ≤ 300 ms; reduced motion = fade. **Responsive:** Width ≤ 85% so the backdrop is visible. **A11y:** Modal: focus trap, Escape, inert background, return focus.
 - **States:** Open, closing, nested drill-down.
 - **Build:** `<dialog>` or Radix/Base UI Dialog; scroll lock.
-- **Test:** `audit_page` focus walk with the drawer closed (no focus on hidden links). **Severity:** C (focus on hidden links). **Evidence:** G6.
+- **Test:** `audit_page` focus walk with the drawer closed (no focus on hidden links). **Severity:** C (focus on hidden links).
 - **Example:** Springy drawer → a drawer that slides on the same axis as the page's chapter transitions.
 
 ### Tab bars
@@ -306,7 +306,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Labels of 1–2 words. **Motion:** Instant switch; subtle indicator movement. **Responsive:** Becomes a sidebar on larger screens. **A11y:** It's navigation, not ARIA tabs (unless it switches panels in place). `aria-current`.
 - **States:** Active, badge, disabled (avoid).
 - **Build:** `position: fixed` with `env(safe-area-inset-bottom)` padding.
-- **Test:** Doesn't overlap content or the software keyboard. **Severity:** A. **Evidence:** —
+- **Test:** Doesn't overlap content or the software keyboard. **Severity:** A.
 - **Example:** Unlabelled icons → "Today · Clients · Inbox · Reports" with labels.
 
 ### Floating navigation
@@ -318,7 +318,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** —. **Motion:** Minimal. **Responsive:** Must not cover thumbs' primary zone or content edges. **A11y:** Focus not obscured; `nav` landmark.
 - **States:** Over light/dark content (contrast adapts), menu open.
 - **Build:** Sticky with safe-area insets.
-- **Test:** Contrast on every section background. **Severity:** A. **Evidence:** B7.
+- **Test:** Contrast on every section background. **Severity:** A.
 - **Example:** Generic floating pill → a scrubber-shaped chapter control that shows reading position (for a long-form story).
 
 ### Mobile navigation
@@ -330,7 +330,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** Shorter labels if needed. **Motion:** Fast, brand-consistent. **Responsive:** —. **A11y:** Button name, `aria-expanded`, modal focus management, targets ≥ 24 px (44 px preferred).
 - **States:** Open, nested, current.
 - **Build:** Avoid body scroll lock bugs on iOS (use `<dialog>` or proven libraries).
-- **Test:** One-handed reachability; screen reader announcement. **Severity:** C if inaccessible. **Evidence:** E3.
+- **Test:** One-handed reachability; screen reader announcement. **Severity:** C if inaccessible.
 - **Example:** Hamburger with 14 links → "Menu" button opening search plus 4 primary destinations plus "More".
 
 ### Scroll-aware navigation
@@ -342,7 +342,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** The current section title in the condensed header for long docs. **Motion:** Threshold-based, not continuous. **Responsive:** Same logic. **A11y:** Changes don't move focus; hidden header returns on focus.
 - **States:** Above threshold, below, hidden, reduced motion (instant swap).
 - **Build:** IntersectionObserver sentinels, not scroll listeners.
-- **Test:** Performance trace during scroll; no layout shift. **Severity:** A. **Evidence:** D1.
+- **Test:** Performance trace during scroll; no layout shift. **Severity:** A.
 - **Example:** Shrinking-logo header → on an article, the header becomes a thin progress bar plus the chapter title.
 
 ### Active states and orientation cues
@@ -354,7 +354,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Content:** —. **Motion:** The indicator can glide between items (shared element) to show change. **Responsive:** Visible in collapsed menus. **A11y:** `aria-current="page"`; 3:1 contrast for the indicator.
 - **States:** Current, ancestor-of-current, hover, focus.
 - **Build:** Derived from the router, not hardcoded.
-- **Test:** Greyscale screenshot; screen reader announces "current page". **Severity:** C if location is invisible to assistive tech. **Evidence:** E4.
+- **Test:** Greyscale screenshot; screen reader announces "current page". **Severity:** C if location is invisible to assistive tech.
 - **Example:** Blue text for the current link → a 2 px ink underline that slides between items.
 
 ---
@@ -372,7 +372,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** The headline names the user, task or result; no "unlock", "seamless", "next-gen". **Motion:** One intro at most; content visible immediately (no JS-gated reveal of the LCP). **Responsive:** Narrow version leads with the key line; the visual is cropped intentionally. **A11y:** The `h1` is the headline; buttons are named.
 - **States:** Logged-in variant; locale with longer copy.
 - **Build:** LCP element server-rendered; `fetchpriority="high"` on the hero image.
-- **Test:** 5-second test (recall); lab LCP. **Severity:** A. **Evidence:** B1, B3, B5, F2.
+- **Test:** 5-second test (recall); lab LCP. **Severity:** A.
 - **Example:** "Unlock your financial potential" over a violet gradient → "Reconcile 40 client bank feeds before lunch" beside a live ledger reconciling a sample month.
 
 ### Split-screen compositions
@@ -384,19 +384,19 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Both halves earn their space. **Motion:** Interaction between halves (a slider, a hover link) only if it clarifies the relationship. **Responsive:** Stack in the order that preserves meaning (problem before solution). **A11y:** Reading order matches the visual order.
 - **States:** —
 - **Build:** Grid; avoid `order` hacks that desync DOM and visual order. Kit part, for two states of one thing: `compare`.
-- **Test:** Narrow reading order. **Severity:** A. **Evidence:** —
+- **Test:** Narrow reading order. **Severity:** A.
 - **Example:** Text plus stock laptop photo → left: a client's messy bank feed; right: the same rows reconciled; a draggable divider between.
 
 ### Asymmetric heroes
 - **Job:** Create tension and focus through imbalance.
 - **Generic:** Arbitrary off-centre placement plus oversized type. **Why it fails:** Incoherent. Asymmetry without a rule.
-- **Stronger:** Asymmetry that follows the grid rule (composition.md §4); a dominant element balanced by a precise small one.
+- **Stronger:** Asymmetry that follows the grid rule; a dominant element balanced by a precise small one.
 - **Keep convention when:** —
 - **Decide:** Can you explain where every element sits relative to the grid?
 - **Content:** —. **Motion:** Elements can enter along the asymmetry's axis. **Responsive:** Define which element stays dominant. **A11y:** —
 - **States:** Long headlines.
 - **Build:** Named grid lines.
-- **Test:** Overflow and wrapping at 360 px. **Severity:** A. **Evidence:** —
+- **Test:** Overflow and wrapping at 360 px. **Severity:** A.
 - **Example:** Random tilt → the headline hangs from the same left "index" column as every later section.
 
 ### Typography-led heroes
@@ -408,7 +408,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Copy worth that size. **Motion:** Kinetic only if the words' meaning moves; readable every frame. **Responsive:** `clamp()` with sensible minimums; `text-wrap: balance`. **A11y:** Real text (not images or canvas); split text keeps an accessible label.
 - **States:** Translation length; very narrow screens.
 - **Build:** Font loading with fallback metrics; avoid CLS on swap. Kit part: `lines-mask`.
-- **Test:** CLS on font swap; 320 px reflow. **Severity:** A. **Evidence:** B5, corpus §12.
+- **Test:** CLS on font swap; 320 px reflow. **Severity:** A.
 - **Example:** Giant caps with one italic word → the studio name set in its own credit-roll lettering, with the latest project listed beneath like a film credit.
 
 ### Image-led heroes
@@ -419,8 +419,8 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Is the photo specific enough that a competitor couldn't use it?
 - **Content:** Alt text describing the scene's relevance. **Motion:** A slow scrub only if the image hides a story; never Ken Burns by default. **Responsive:** `<picture>` crops. **A11y:** Contrast at the worst text position; no text baked into images.
 - **States:** Image loading (colour placeholder from the image's dominant colour).
-- **Build:** AVIF/WebP, `fetchpriority="high"`, dimensions, no lazy-load. Kit layout: `monolith-open`.
-- **Test:** Lab LCP; contrast check. **Severity:** A (C if fabricated imagery is presented as real). **Evidence:** F2, corpus §12.
+- **Build:** AVIF/WebP, `fetchpriority="high"`, dimensions, no lazy-load.
+- **Test:** Lab LCP; contrast check. **Severity:** A (C if fabricated imagery is presented as real).
 - **Example:** Stock mountain with overlay → the resort's own dusk render with the wordmark set in the sky area, cropped vertically on phones to keep the building.
 
 ### Product demonstrations
@@ -431,8 +431,8 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Is everything shown actually in the product?
 - **Content:** Sample data that looks like the user's world (labelled "sample"). **Motion:** Demonstrates causality; pausable; loops ≤ 10 s or user-driven. **Responsive:** Crop to the relevant part rather than shrinking a full UI. **A11y:** Text description of what the demo shows; a pause control; captions on video.
 - **States:** Poster frame; reduced motion = a static annotated screenshot.
-- **Build:** Live components share code with the real product when possible (prevents drift). Kit layout: `console-stage`.
-- **Test:** Product team verifies accuracy. **Severity:** C if fake. **Evidence:** Corpus §15, §16.
+- **Build:** Live components share code with the real product when possible (prevents drift).
+- **Test:** Product team verifies accuracy. **Severity:** C if fake.
 - **Example:** Glowing fake KPI cards → a 6-second loop of a real bank feed row being matched to an invoice, with a "sample data" label.
 
 ### Interactive canvases
@@ -444,7 +444,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** A first-frame instruction or a visible affordance. **Motion:** Responsive to input with no lag; idle state hints at interactivity. **Responsive:** Touch-equivalent gestures; simplified on mobile. **A11y:** Keyboard alternative; a "skip interaction" link; an HTML description of the result.
 - **States:** Idle, interacting, completed, no WebGL, reduced motion.
 - **Build:** Lazy init near the viewport; pause off-screen; dispose on unmount.
-- **Test:** Headed browser and a real phone; memory stable. **Severity:** A (C if it gates content without an alternative). **Evidence:** G7, G8.
+- **Test:** Headed browser and a real phone; memory stable. **Severity:** A (C if it gates content without an alternative).
 - **Example:** Cursor particles → a paint-chip canvas where dragging mixes the brand's actual pigment range and shows the product that uses it.
 
 ### Data-driven openings
@@ -456,7 +456,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Source and date. **Motion:** Count-ups only if they convey magnitude (and are skipped under reduced motion). **Responsive:** Chart simplifies on mobile (fewer ticks, direct labels). **A11y:** The number is text; the chart has a text summary.
 - **States:** Data unavailable (explain).
 - **Build:** Number formatting per locale; tabular figures.
-- **Test:** Source verified. **Severity:** C if unsourced or invented. **Evidence:** B5 (big-number default), security §8.
+- **Test:** Source verified. **Severity:** C if unsourced or invented.
 - **Example:** "99.9% uptime ✨" → "Median close time fell from 9 days to 3 for 212 firms in 2025 (method ↗)", with a small slope chart.
 
 ### Editorial introductions
@@ -467,8 +467,8 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Can the reader start reading without scrolling?
 - **Content:** Deck that states the argument. **Motion:** Minimal. **Responsive:** Title scales with `clamp()`; image below the deck on mobile. **A11y:** `h1`, byline and date as text; image alt or caption.
 - **States:** No lead image.
-- **Build:** Article schema metadata. Kit layout: `margin-column`.
-- **Test:** Reading-start time. **Severity:** A. **Evidence:** Corpus §18.
+- **Build:** Article schema metadata.
+- **Test:** Reading-start time. **Severity:** A.
 - **Example:** Full-bleed photo plus "scroll" hint → headline, a two-line deck, byline and the first paragraph, with an archival photo floated beside.
 
 ### Full-screen experiences
@@ -480,7 +480,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** An HTML layer with the same information. **Motion:** Orientation first, spectacle second. **Responsive:** Quality tiers; poster fallback. **A11y:** Keyboard paths, skip link, reduced-motion version, `h1` and landmarks.
 - **States:** Loading (real progress), ready, no WebGL, lost context, reduced motion.
 - **Build:** Poster as LCP; lazy scene; dispose.
-- **Test:** `audit_page` (h1, landmarks, focus) plus a headed browser. **Severity:** C if content is unreachable without the experience. **Evidence:** G1, G2, G7, corpus §2, §8, §13.
+- **Test:** `audit_page` (h1, landmarks, focus) plus a headed browser. **Severity:** C if content is unreachable without the experience.
 - **Example:** Black screen with "ENTER" → the exhibition's arch with the title, opening dates and a "Book" link visible while the scene streams in behind.
 
 ### Preloaders and entry transitions
@@ -491,8 +491,8 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Measure: does content exist before the loader would end? Then remove the loader.
 - **Content:** Useful information during the wait (title, date, instructions). **Motion:** The exit transition continues into the first scene. **Responsive:** The mobile budget is strict; never longer than the real load. **A11y:** `aria-busy`/status text; respects reduced motion.
 - **States:** Slow network, error (retry), cached revisit (skip entirely).
-- **Build:** `Promise.all` on real asset loads; LoadingManager for three.js. Kit part: `curtain-loader`.
-- **Test:** `slop_scan` fake-progress rule; throttled load. **Severity:** C (fake percentages); A otherwise. **Evidence:** G7, motion-direction.md §9.
+- **Build:** `Promise.all` on real asset loads; LoadingManager for three.js.
+- **Test:** `slop_scan` fake-progress rule; throttled load. **Severity:** C (fake percentages); A otherwise.
 - **Example:** Timer-based 0–100% counter → the poster frame with the title and a thin bar tied to glTF bytes loaded; skipped on revisit.
 
 ---
@@ -508,7 +508,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Short, specific. **Motion:** Minimal, or meaningful kinetic. **Responsive:** `clamp()`; `text-wrap: balance`. **A11y:** Correct heading level; no text in images.
 - **States:** Long translations; very narrow screens.
 - **Build:** Variable font axes; fallback metrics.
-- **Test:** Font-swap CLS. **Severity:** A. **Evidence:** B5, B6.
+- **Test:** Font-swap CLS. **Severity:** A.
 - **Example:** Space Grotesk 120 px caps → a condensed archival face (licence checked) at 72 px, set like the brand's historic shipping labels.
 
 ### Body text
@@ -520,7 +520,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Short paragraphs for screens. **Motion:** None. **Responsive:** Slightly larger on large screens; never below 16 px for body. **A11y:** 4.5:1 contrast; survives 200% zoom and spacing overrides.
 - **States:** RTL, long words.
 - **Build:** `max-inline-size: 65ch`; `text-wrap: pretty`; `hyphens: auto` with `lang`.
-- **Test:** Contrast; reflow. **Severity:** C if contrast fails. **Evidence:** E-section.
+- **Test:** Contrast; reflow. **Severity:** C if contrast fails.
 - **Example:** 15 px #9CA3AF body → 18 px ink at 1.6 leading, 64 ch measure.
 
 ### Captions and metadata
@@ -532,7 +532,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Accurate dates and credits. **Motion:** None. **Responsive:** May wrap to two lines. **A11y:** 4.5:1; `<time datetime>`.
 - **States:** Missing author or date.
 - **Build:** Semantic elements (`time`, `figcaption`, `cite`).
-- **Test:** Contrast. **Severity:** A (C if contrast fails). **Evidence:** B5.
+- **Test:** Contrast. **Severity:** A (C if contrast fails).
 - **Example:** "NEWS · 5 MIN READ · AI" in 10 px caps → "Published 3 March 2026 · 5-minute read", in 14 px muted ink.
 
 ### Labels
@@ -544,7 +544,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Domain nouns. **Motion:** —. **Responsive:** —. **A11y:** Programmatic association for form labels.
 - **States:** —
 - **Build:** —
-- **Test:** `slop_scan` eyebrow trigger. **Severity:** A. **Evidence:** B5.
+- **Test:** `slop_scan` eyebrow trigger. **Severity:** A.
 - **Example:** "WHY TIDYLEDGER" eyebrow → removed; the heading itself says "Why bookkeepers switch".
 
 ### Technical annotations
@@ -555,8 +555,8 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Could an engineer confirm every label?
 - **Content:** Units and tolerances. **Motion:** Callouts draw in on demand, not all at once. **Responsive:** Become a numbered legend on small screens. **A11y:** Text equivalents in a list; focusable callouts if interactive.
 - **States:** —
-- **Build:** SVG overlays aligned to image coordinates; responsive via viewBox. Kit layout: `specimen-sheet`.
-- **Test:** Accuracy review. **Severity:** C if specs are wrong. **Evidence:** Corpus §5.
+- **Build:** SVG overlays aligned to image coordinates; responsive via viewBox.
+- **Test:** Accuracy review. **Severity:** C if specs are wrong.
 - **Example:** "Precision engineered" callouts → "Cork density 220 kg/m³", "6 mm edge radius".
 
 ### Numeric displays
@@ -568,7 +568,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Units, precision fit for purpose. **Motion:** Animate value changes only to show change (live data), never on load by default. **Responsive:** Abbreviate (12.4k) with full value on demand. **A11y:** Don't rely on colour for positive/negative; screen-reader friendly formats.
 - **States:** Null vs zero, loading, stale.
 - **Build:** `Intl.NumberFormat`; `font-variant-numeric: tabular-nums`.
-- **Test:** Locale switch. **Severity:** A. **Evidence:** —
+- **Test:** Locale switch. **Severity:** A.
 - **Example:** Counting-up "10,000+" → "12,418 reconciled transactions this week, +8% vs last week".
 
 ### Variable fonts
@@ -580,7 +580,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** —. **Motion:** Width or weight changes can shift layout; reserve space or use `font-variation-settings` on fixed-width containers. **Responsive:** Width axis to fit narrow screens. **A11y:** Keep minimum weights legible.
 - **States:** Fallback when the variable font fails.
 - **Build:** Subset the axes you use; `font-optical-sizing: auto`. Kit part: `type-weight`.
-- **Test:** CLS during axis animation. **Severity:** A. **Evidence:** F2.
+- **Test:** CLS during axis animation. **Severity:** A.
 - **Example:** Bold-on-hover links → headline width tightens as the user scrolls into denser data chapters.
 
 ### Kinetic typography
@@ -591,8 +591,8 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Removal test: is meaning lost without the motion?
 - **Content:** Short phrases only. **Motion:** ≤ 1 s; interruptible; no re-play on every scroll. **Responsive:** Simplify on mobile. **A11y:** Accessible label on the parent and `aria-hidden` on the split pieces; reduced motion = static.
 - **States:** Fonts not yet loaded (split after `document.fonts.ready`).
-- **Build:** SplitText with accessibility handling or a manual `aria-label`; revert on cleanup. Kit parts: `scrub-type`, `scramble-text`, `marquee`.
-- **Test:** Screen-reader reading of the heading. **Severity:** A (C if text becomes unreadable to assistive tech). **Evidence:** motion-craft.md §6.
+- **Build:** SplitText with accessibility handling or a manual `aria-label`; revert on cleanup. Kit part: `scrub-type`.
+- **Test:** Screen-reader reading of the heading. **Severity:** A (C if text becomes unreadable to assistive tech).
 - **Example:** Every heading letter-staggered → only the closing line "Books closed." stamps in once, like the reconciliation stamp in the product.
 
 ### Text wrapping and measure
@@ -604,7 +604,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Write headlines that break well. **Motion:** —. **Responsive:** Check at every breakpoint. **A11y:** Reflow at 320 px.
 - **States:** Translations.
 - **Build:** —
-- **Test:** `audit_page` overflow; contact sheet. **Severity:** C if overflow; A otherwise. **Evidence:** G-section.
+- **Test:** `audit_page` overflow; contact sheet. **Severity:** C if overflow; A otherwise.
 - **Example:** A widowed "you." on a hero → balanced two-line headline.
 
 ### Editorial hierarchy
@@ -616,7 +616,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Subheads that summarise. **Motion:** —. **Responsive:** The scale compresses on mobile but keeps steps. **A11y:** Heading levels match visual levels.
 - **States:** —
 - **Build:** Type role tokens.
-- **Test:** Heading outline in the audit report. **Severity:** A. **Evidence:** G1.
+- **Test:** Heading outline in the audit report. **Severity:** A.
 - **Example:** Five visually similar heading sizes → title / deck / subhead / body with clear contrast steps.
 
 ### Rich text
@@ -628,7 +628,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Editors' real content. **Motion:** None. **Responsive:** Tables scroll horizontally inside a labelled container; images responsive. **A11y:** Semantic elements preserved; headings not skipped.
 - **States:** Very long tables, nested lists, embedded media.
 - **Build:** Sanitiser (DOMPurify or the framework's safe renderer); scoped prose styles.
-- **Test:** The kitchen-sink page in the contact sheet. **Severity:** C for unsanitised input. **Evidence:** security §3.
+- **Test:** The kitchen-sink page in the contact sheet. **Severity:** C for unsanitised input.
 - **Example:** Unstyled blockquotes → pull quotes set in the display face with a citation line.
 
 ### Microcopy
@@ -640,7 +640,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Sentence case; active voice. **Motion:** —. **Responsive:** Shorter variants if needed. **A11y:** Visible label matches the accessible name.
 - **States:** Every error and empty state has copy.
 - **Build:** Centralised strings for localisation.
-- **Test:** Read the flow's labels alone. Do they tell the story? **Severity:** A. **Evidence:** B1 (tacky buttons).
+- **Test:** Read the flow's labels alone. Do they tell the story? **Severity:** A.
 - **Example:** "Continue" → "Connect bank feed".
 
 ### Empty or missing copy
@@ -652,7 +652,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Draft labels (`[Draft]`) in review builds only. **Motion:** —. **Responsive:** Layouts survive missing optional text. **A11y:** —
 - **States:** Missing title, description or image.
 - **Build:** Content schema with required and optional fields.
-- **Test:** `slop_scan` placeholder rule. **Severity:** C. **Evidence:** B1.
+- **Test:** `slop_scan` placeholder rule. **Severity:** C.
 - **Example:** Lorem ipsum FAQ → three draft FAQs written from real support topics, flagged "needs client review" in the report.
 
 ### Content placeholders
@@ -664,7 +664,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Labels state what's needed. **Motion:** —. **Responsive:** Same aspect ratios as the planned assets. **A11y:** Alt text describes the placeholder honestly.
 - **States:** —
 - **Build:** A placeholder component that can't ship (lint or build check).
-- **Test:** `slop_scan` placeholder-media rule. **Severity:** C. **Evidence:** security §8.
+- **Test:** `slop_scan` placeholder-media rule. **Severity:** C.
 - **Example:** pravatar.cc faces → grey 1:1 frames labelled "Customer photo (pending permission)".
 
 ### Multilingual and localisation
@@ -676,7 +676,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Translators get context and length limits. **Motion:** Directional motion mirrors in RTL. **Responsive:** Wrapping tested per language. **A11y:** `lang` attributes; correct `dir`.
 - **States:** Missing translations (fallback without breaking).
 - **Build:** i18n library already in the project; `Intl` APIs; font coverage for scripts.
-- **Test:** Pseudo-locale contact sheet. **Severity:** A (C if a supported locale breaks). **Evidence:** B1 (translation states).
+- **Test:** Pseudo-locale contact sheet. **Severity:** A (C if a supported locale breaks).
 - **Example:** Flag dropdown → a language list ("Deutsch", "Français", "العربية") with RTL layout verified.
 
 ---
@@ -692,7 +692,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Verb plus object. **Motion:** Press ≤ 100 ms; pending state for async; no magnetic or jiggle by default. **Responsive:** ≥ 44 px height for primary touch actions. **A11y:** Native button; visible focus; `aria-busy` or status text while pending; disabled reason explained.
 - **States:** Default, hover, focus-visible, active, pending, success, error, disabled.
 - **Build:** A variant API (`variant`, `size`, `tone`); no `div` buttons.
-- **Test:** Keyboard (Enter/Space); `slop_scan` noop/glow triggers. **Severity:** C if non-functional or not keyboard-operable. **Evidence:** B1 (tacky buttons).
+- **Test:** Keyboard (Enter/Space); `slop_scan` noop/glow triggers. **Severity:** C if non-functional or not keyboard-operable.
 - **Example:** Glowing "Get started →" pill → a solid ink "Connect your first bank feed" button with a 2 px focus ring and a pending spinner.
 
 ### Button groups
@@ -704,7 +704,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Short labels. **Motion:** The selection indicator glides between segments. **Responsive:** Stack or overflow into a menu. **A11y:** Segmented control as `radiogroup`; toolbar pattern for many actions (arrow keys).
 - **States:** Selected, disabled item, overflow.
 - **Build:** Use the APG toolbar or radio patterns.
-- **Test:** Arrow-key behaviour. **Severity:** A. **Evidence:** E4.
+- **Test:** Arrow-key behaviour. **Severity:** A.
 - **Example:** [Daily][Weekly][Monthly] as buttons → a segmented radio group with a sliding indicator.
 
 ### Icon buttons
@@ -716,7 +716,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** —. **Motion:** Subtle press feedback. **Responsive:** Larger targets on touch. **A11y:** `aria-label`; icon `aria-hidden`; tooltip on focus and hover.
 - **States:** Toggled (`aria-pressed`), disabled.
 - **Build:** Padding to reach the target size without enlarging the icon.
-- **Test:** `audit_page` small targets and unnamed controls. **Severity:** C if unnamed. **Evidence:** G-section (unnamed controls on 8 sites).
+- **Test:** `audit_page` small targets and unnamed controls. **Severity:** C if unnamed.
 - **Example:** A 14 px "…" icon → a 40 px "More actions" button with a tooltip.
 
 ### Links
@@ -728,7 +728,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Describe the destination. **Motion:** Underline animation acceptable if fast. **Responsive:** Targets in lists ≥ 24 px tall. **A11y:** Not colour-only in body text (1.4.1); visible focus.
 - **States:** Visited (where useful), hover, focus, current.
 - **Build:** Real `<a href>`; no `href="#"`.
-- **Test:** `slop_scan` dead-link and arrow-suffix. **Severity:** C for dead links. **Evidence:** G (Son Daven 38–44 dead links).
+- **Test:** `slop_scan` dead-link and arrow-suffix. **Severity:** C for dead links.
 - **Example:** "Learn more →" ×6 → "Read how Harbor & Co. closed books in 3 days".
 
 ### Input fields
@@ -740,7 +740,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Label, hint, error. **Motion:** Focus transition ≤ 150 ms; error shake is optional and never the only signal. **Responsive:** Full-width on mobile; `font-size ≥ 16px` to prevent iOS zoom. **A11y:** `<label for>`; `aria-describedby` for hint and error; 3:1 border contrast.
 - **States:** Empty, focus, filled, invalid, valid, disabled, read-only, autofilled.
 - **Build:** Native inputs; `field-sizing: content` as an enhancement for textareas.
-- **Test:** Autofill; 200% zoom; screen reader announces label, hint and error. **Severity:** C if unlabelled. **Evidence:** E-section.
+- **Test:** Autofill; 200% zoom; screen reader announces label, hint and error. **Severity:** C if unlabelled.
 - **Example:** Placeholder "Email" → label "Work email", hint "We'll send the invoice copy here", `autocomplete="email"`.
 
 ### Search fields
@@ -752,7 +752,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Helpful no-results copy. **Motion:** Results appear without layout jumps. **Responsive:** Full-screen search on mobile. **A11y:** `role="search"` landmark; combobox pattern if suggesting; results count announced.
 - **States:** See experience-flow.md §5 (async search inventory).
 - **Build:** Debounce; abort stale requests; highlight matches.
-- **Test:** Keyboard-only search to result. **Severity:** C if fake. **Evidence:** F8 taxonomy.
+- **Test:** Keyboard-only search to result. **Severity:** C if fake.
 - **Example:** A decorative search icon → ⌘K search across clients, invoices and reports, with recent searches.
 
 ### Select menus
@@ -764,7 +764,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Clear option labels. **Motion:** Native. **Responsive:** Native pickers on mobile are a feature. **A11y:** Label; native semantics.
 - **States:** Default value, required, disabled options.
 - **Build:** Prefer native; custom only with the APG listbox/combobox pattern.
-- **Test:** Keyboard (arrows, type-ahead). **Severity:** C if inaccessible. **Evidence:** E4.
+- **Test:** Keyboard (arrows, type-ahead). **Severity:** C if inaccessible.
 - **Example:** A div-dropdown for "Plan" → three radio cards explaining each plan's limits.
 
 ### Comboboxes
@@ -776,7 +776,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Highlight the matched substring. **Motion:** List appears ≤ 150 ms. **Responsive:** Full-screen on mobile for long lists. **A11y:** `role="combobox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`.
 - **States:** Async inventory (experience-flow.md §5).
 - **Build:** Use an accessible primitive (React Aria, Radix/Base UI, Headless UI, Downshift) if present.
-- **Test:** Screen reader announces options and count. **Severity:** C if not operable. **Evidence:** E4.
+- **Test:** Screen reader announces options and count. **Severity:** C if not operable.
 - **Example:** Client picker that lists 2,000 names → a combobox with recent clients first and typo-tolerant matching.
 
 ### Checkboxes
@@ -788,7 +788,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Positive phrasing ("Email me…" not "Don't not…"). **Motion:** Check-mark draw ≤ 150 ms. **Responsive:** Label row as the target. **A11y:** Native semantics; group in a `fieldset`.
 - **States:** Checked, unchecked, indeterminate, disabled, invalid (required consent).
 - **Build:** `accent-color`, or appearance plus a pseudo-element; keep the input focusable.
-- **Test:** Space toggles; label click works. **Severity:** C for pre-checked consent. **Evidence:** security §9.
+- **Test:** Space toggles; label click works. **Severity:** C for pre-checked consent.
 - **Example:** A pre-checked "Subscribe to offers" → unchecked, with a plain description of frequency.
 
 ### Radio groups
@@ -800,7 +800,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Option consequences (price, time). **Motion:** The selection indicator moves. **Responsive:** Cards stack. **A11y:** `fieldset`/`legend`; arrow keys move selection.
 - **States:** Selected, disabled with reason, error (none chosen).
 - **Build:** Native inputs visually hidden but focusable, with the card as the label.
-- **Test:** Arrow-key navigation. **Severity:** C if inaccessible. **Evidence:** E4.
+- **Test:** Arrow-key navigation. **Severity:** C if inaccessible.
 - **Example:** Shipping buttons → radio cards: "Standard · Thu 14 May · Free", "Express · Tomorrow · €9".
 
 ### Switches
@@ -812,7 +812,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Label describes the "on" state. **Motion:** Thumb slides ≤ 150 ms. **Responsive:** ≥ 44 px wide on touch. **A11y:** `role="switch"` with `aria-checked`, or a native checkbox with switch styling.
 - **States:** On, off, pending (saving), error (reverted with message), disabled.
 - **Build:** Optimistic update with rollback.
-- **Test:** Failure path reverts and announces. **Severity:** A (C if decorative). **Evidence:** F8.
+- **Test:** Failure path reverts and announces. **Severity:** A (C if decorative).
 - **Example:** A decorative "Dark mode" switch that does nothing → removed, or wired to a real theme preference with persistence.
 
 ### Sliders
@@ -824,7 +824,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Units and current value visible. **Motion:** Thumb follows the pointer instantly. **Responsive:** Large thumb on touch. **A11y:** Native `<input type=range>` or the APG slider; arrow keys; `aria-valuetext` with units.
 - **States:** Min, max, disabled, two-thumb range.
 - **Build:** Native range styled; or an accessible primitive.
-- **Test:** Keyboard increments; screen reader reads the value with units. **Severity:** C if not operable. **Evidence:** E4.
+- **Test:** Keyboard increments; screen reader reads the value with units. **Severity:** C if not operable.
 - **Example:** A price slider alone → a slider with min/max inputs and a histogram of products per price band.
 
 ### File upload controls
@@ -836,7 +836,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Constraints before the user tries. **Motion:** Progress tied to real upload events. **Responsive:** Camera capture on mobile where useful (`capture`). **A11y:** Native `input type=file` focusable; status announced.
 - **States:** Idle, drag-over, uploading (real %), success, error (type/size/network), retry, removed.
 - **Build:** `XMLHttpRequest`/`fetch` with progress where supported; abort.
-- **Test:** Keyboard-only upload; over-size file. **Severity:** C if drag-only. **Evidence:** E3 (2.5.7).
+- **Test:** Keyboard-only upload; over-size file. **Severity:** C if drag-only.
 - **Example:** "Drag files here" only → a drop zone plus a button, "PDF or JPG, up to 10 MB", and per-receipt progress.
 
 ### Validation messages
@@ -848,7 +848,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** "Enter a date after 1 Jan 2026" rather than "Invalid date". **Motion:** No shaking as the only signal. **Responsive:** Messages don't shift layout unpredictably (reserve space or animate height). **A11y:** `aria-invalid`, `aria-describedby`; a focusable summary with links.
 - **States:** Field error, form error, server error mapped to a field.
 - **Build:** Schema validation shared between client and server where possible.
-- **Test:** Screen reader hears the error on focus. **Severity:** C if errors aren't perceivable. **Evidence:** E-section.
+- **Test:** Screen reader hears the error on focus. **Severity:** C if errors aren't perceivable.
 - **Example:** "Invalid IBAN" → "IBAN should start with 2 letters, e.g. DE89 3704…".
 
 ### Multi-step forms
@@ -860,7 +860,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Step titles as questions. **Motion:** Step transitions show direction; focus moves to the step heading. **Responsive:** Compact progress on mobile ("Step 2 of 4"). **A11y:** Focus management between steps; progress announced.
 - **States:** Draft saved, resumed, error on earlier step, timeout.
 - **Build:** URL per step (deep link, back button); state persisted.
-- **Test:** Browser back between steps keeps data. **Severity:** C if data loss. **Evidence:** E3 (3.3.7 Redundant Entry).
+- **Test:** Browser back between steps keeps data. **Severity:** C if data loss.
 - **Example:** A 5-dot wizard → "Business · Bank · Clients · Review" with drafts saved after each step.
 
 ### Submit states
@@ -872,7 +872,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** "Sending invoice…" → "Invoice sent to dana@harbor.co". **Motion:** Pending → success morph if it fits the language. **Responsive:** —. **A11y:** Status via a live region.
 - **States:** Pending, success, error, timeout, offline.
 - **Build:** Disable on submit with the state shown (not just disabled grey).
-- **Test:** Slow network throttle. **Severity:** C if double submission is possible on payments. **Evidence:** experience-flow §5.
+- **Test:** Slow network throttle. **Severity:** C if double submission is possible on payments.
 - **Example:** A greyed-out "Submit" → a "Sending…" spinner, then "Sent ✓ View invoice".
 
 ### Confirmation flows
@@ -884,7 +884,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** "Delete client Harbor & Co. and 214 transactions? This can't be undone." **Motion:** Dialog in from the trigger. **Responsive:** —. **A11y:** `alertdialog`; focus on the least destructive option.
 - **States:** Pending, success with undo, failure.
 - **Build:** Undo toasts with a timeout and a real reversal.
-- **Test:** Undo actually restores the data. **Severity:** A. **Evidence:** E4.
+- **Test:** Undo actually restores the data. **Severity:** A.
 - **Example:** "Are you sure?" on archive → archive immediately, with an "Undo" toast for 8 s.
 
 ### Destructive actions
@@ -896,7 +896,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Name the object and impact. **Motion:** No playful motion. **Responsive:** Not adjacent to the primary on mobile. **A11y:** Not colour-only; clear label.
 - **States:** —
 - **Build:** Server-side authorisation and soft-delete where appropriate.
-- **Test:** Can't trigger by accident with keyboard Enter on a form. **Severity:** C if no safeguard on irreversible data. **Evidence:** —
+- **Test:** Can't trigger by accident with keyboard Enter on a form. **Severity:** C if no safeguard on irreversible data.
 - **Example:** Red "Delete" beside "Save" → a "Danger zone" section at the end of settings with "Delete workspace…" requiring the workspace name.
 
 ### Disabled states
@@ -908,7 +908,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** "Add a bank account to send invoices". **Motion:** No hover effects. **Responsive:** —. **A11y:** Disabled controls aren't focusable by default; if the reason matters, use `aria-disabled` and a description.
 - **States:** —
 - **Build:** —
-- **Test:** A user can discover why. **Severity:** A. **Evidence:** B1.
+- **Test:** A user can discover why. **Severity:** A.
 - **Example:** A disabled "Send" → an enabled "Send", with a validation message explaining the missing recipient on click.
 
 ---
@@ -924,7 +924,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Feature → benefit → proof. **Motion:** Demonstrations, not fade-ups. **Responsive:** Flagship first on mobile. **A11y:** Heading per feature; icons decorative.
 - **States:** —
 - **Build:** Data-driven, so features can be reordered.
-- **Test:** `slop_scan` template-stack and stock-icon triggers. **Severity:** A. **Evidence:** B3, B5, F1.
+- **Test:** `slop_scan` template-stack and stock-icon triggers. **Severity:** A.
 - **Example:** "⚡ Lightning-fast sync / 🔒 Secure / 🚀 Scale" → one reconciliation sequence with three checkpoints: import, match, close.
 
 ### Cards
@@ -936,7 +936,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Real fields, realistic lengths. **Motion:** Hover lifts are not the default; use focus/hover that reveal information. **Responsive:** Container queries switch layouts. **A11y:** One link per card (stretched); no nested interactive conflicts; heading inside.
 - **States:** Missing image, long title, out of stock, new, selected.
 - **Build:** Card variants by content type, sharing tokens.
-- **Test:** `slop_scan` uniform-radius trigger. **Severity:** A. **Evidence:** B5 (SaaS card kit), corpus §18.
+- **Test:** `slop_scan` uniform-radius trigger. **Severity:** A.
 - **Example:** Identical cards for products and articles → products on a "shelf" with price and stock; articles as typographic list rows with date and reading time.
 
 ### List rows
@@ -948,7 +948,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Truncation with full text available. **Motion:** Row insert/remove animated to show change. **Responsive:** Secondary fields wrap under the primary. **A11y:** Lists or tables semantically; row actions keyboard reachable.
 - **States:** Selected, unread, error, loading more.
 - **Build:** Virtualise long lists.
-- **Test:** 1,000 rows performance. **Severity:** A. **Evidence:** —
+- **Test:** 1,000 rows performance. **Severity:** A.
 - **Example:** Card-per-transaction → 40 px rows: date · payee · amount (tabular) · status chip.
 
 ### Accordions
@@ -960,7 +960,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Questions in the user's words. **Motion:** Height via the grid technique; ≤ 250 ms; reduced = instant. **Responsive:** —. **A11y:** `<details>/<summary>` or the APG disclosure pattern; heading wrapping the button.
 - **States:** Open, closed, deep-linked open.
 - **Build:** Native `<details>` where styling allows; `name` attribute for exclusive groups where supported.
-- **Test:** Keyboard toggle; find-in-page finds hidden text (`hidden="until-found"` where supported). **Severity:** A. **Evidence:** —
+- **Test:** Keyboard toggle; find-in-page finds hidden text (`hidden="until-found"` where supported). **Severity:** A.
 - **Example:** Invented FAQs → five questions taken from the client's support inbox, linked from relevant sections.
 
 ### Tabs
@@ -972,7 +972,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Short tab labels. **Motion:** Indicator slides; panel cross-fades ≤ 200 ms. **Responsive:** Scrollable tab list or a select on small screens. **A11y:** APG tabs: `tablist`, `tab`, `tabpanel`, arrow keys, `aria-selected`.
 - **States:** Selected, focus, overflow, disabled tab.
 - **Build:** Accessible primitive if present.
-- **Test:** Arrow-key navigation. **Severity:** C if inaccessible. **Evidence:** E4.
+- **Test:** Arrow-key navigation. **Severity:** C if inaccessible.
 - **Example:** Monthly/Annual pricing as tabs → a segmented toggle (radio) controlling one pricing view.
 
 ### Carousels
@@ -984,7 +984,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Every slide stands alone. **Motion:** No auto-advance by default; if auto, pause on hover and focus, with a pause button. **Responsive:** Native swipe via scroll-snap. **A11y:** APG carousel: labelled region, slide labels, controls named.
 - **States:** First, last, loading images.
 - **Build:** CSS scroll-snap plus buttons; avoid heavy libraries if native suffices. Kit part: `drag-strip`.
-- **Test:** Keyboard; reduced motion. **Severity:** C if auto-moving without pause. **Evidence:** E1 (2.2.2).
+- **Test:** Keyboard; reduced motion. **Severity:** C if auto-moving without pause.
 - **Example:** Auto-rotating hero slides → one hero, and a scroll-snap row of "Recent firings" below.
 
 ### Galleries
@@ -996,7 +996,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Captions, credits, dates. **Motion:** Shared-element transition from thumbnail to view. **Responsive:** Swipe in the lightbox; pinch-zoom allowed. **A11y:** Alt text; dialog semantics for the lightbox; focus return.
 - **States:** Loading high-res, error, video items.
 - **Build:** Responsive images; preload the next image. Kit part: `shared-detail`.
-- **Test:** Keyboard through the lightbox. **Severity:** A (C if the lightbox traps or fails keyboard). **Evidence:** Corpus §10, §14.
+- **Test:** Keyboard through the lightbox. **Severity:** A (C if the lightbox traps or fails keyboard).
 - **Example:** Masonry with hover-zoom → a film-strip index for a production house, opening a full-frame viewer with credits.
 
 ### Content feeds
@@ -1008,7 +1008,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Timestamps, provenance. **Motion:** New items announced, not jumped in. **Responsive:** —. **A11y:** `role="feed"` pattern where suitable; new-items announcement.
 - **States:** Loading more, end of feed, error, new items available.
 - **Build:** Virtualisation for long feeds.
-- **Test:** Back navigation restores position. **Severity:** A. **Evidence:** E4 (feed).
+- **Test:** Back navigation restores position. **Severity:** A.
 - **Example:** Endless scroll → "Show 20 more" with the page in the URL.
 
 ### Timeline layouts
@@ -1020,7 +1020,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Dates precise. **Motion:** Scroll-linked progress through eras if narrative. **Responsive:** A vertical list on mobile. **A11y:** Ordered list semantics.
 - **States:** —
 - **Build:** Kit part: `time-rail`.
-- **Test:** Reading order. **Severity:** A. **Evidence:** —
+- **Test:** Reading order. **Severity:** A.
 - **Example:** Zigzag cards → a proportional timeline in which the 1970s gap is visibly long, with the reason annotated.
 
 ### Pricing tables
@@ -1032,7 +1032,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Real prices, taxes, billing period, limits. **Motion:** Toggle monthly/annual with a price morph; no confetti. **Responsive:** Plan cards plus a collapsible comparison on mobile. **A11y:** A table for the comparison (`th`, `scope`); prices readable by screen readers.
 - **States:** Currency, annual/monthly, current plan (logged in).
 - **Build:** Prices from config or API (no hardcoded duplicates).
-- **Test:** Totals correct; the "popular" claim sourced. **Severity:** C if the claim is fabricated. **Evidence:** B3, security §8.
+- **Test:** Totals correct; the "popular" claim sourced. **Severity:** C if the claim is fabricated.
 - **Example:** Three gradient cards → "Solo · up to 15 clients", "Practice · up to 80", "Firm · unlimited" with a usage calculator.
 
 ### Testimonials
@@ -1044,7 +1044,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Specific claims. **Motion:** No auto-rotating quote carousels. **Responsive:** One quote per view on mobile. **A11y:** `<blockquote>` with `<cite>`.
 - **States:** Missing (slot labelled "awaiting approval").
 - **Build:** From the CMS with a verification flag.
-- **Test:** `slop_scan` placeholder-media and unverified-claim. **Severity:** C if invented. **Evidence:** security §8.
+- **Test:** `slop_scan` placeholder-media and unverified-claim. **Severity:** C if invented.
 - **Example:** "Game changer! ★★★★★ — Jane D." → "We closed March in 3 days instead of 9." Priya Shah, Partner, Shah & Ortiz CPAs.
 
 ### Client logo displays
@@ -1055,8 +1055,8 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Permission plus relevance.
 - **Content:** —. **Motion:** Marquees need a pause; prefer static. **Responsive:** Wrap to a grid. **A11y:** Logos have alt text (company name), or the group is labelled.
 - **States:** —
-- **Build:** SVG logos, optimised. Kit part, only if the row has to run: `marquee`.
-- **Test:** Permission check. **Severity:** C if fabricated. **Evidence:** security §8.
+- **Build:** SVG logos, optimised.
+- **Test:** Permission check. **Severity:** C if fabricated.
 - **Example:** Marquee of Fortune 500 logos → four real client logos linking to their case studies.
 
 ### Metrics and statistics
@@ -1068,7 +1068,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** "Median", "n=212", period. **Motion:** No count-up by default. **Responsive:** —. **A11y:** Numbers as text.
 - **States:** —
 - **Build:** —
-- **Test:** `slop_scan` unverified-claim. **Severity:** C if unsourced. **Evidence:** security §8.
+- **Test:** `slop_scan` unverified-claim. **Severity:** C if unsourced.
 - **Example:** "10x faster" → "Month-end close: 9 → 3 days (median, 212 firms, 2025)".
 
 ### Case-study showcases
@@ -1079,8 +1079,8 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Does each case state an outcome?
 - **Content:** Real outcomes, permissions. **Motion:** Transition from index to case keeps the hero image (shared element). **Responsive:** Index filters into a sheet. **A11y:** Headings structure; captions.
 - **States:** —
-- **Build:** CMS model with required outcome fields. Kit layout: `split-case`.
-- **Test:** Find a relevant case in 2 taps on a phone. **Severity:** A. **Evidence:** project-modes §4.
+- **Build:** CMS model with required outcome fields.
+- **Test:** Find a relevant case in 2 taps on a phone. **Severity:** A.
 - **Example:** Image grid → index rows with client, discipline, year and outcome line; each opens with the same image morphing into the case header.
 
 ### Product comparisons
@@ -1092,7 +1092,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Accurate competitor data with dates. **Motion:** —. **Responsive:** Sticky first column; choose two to compare on mobile. **A11y:** Table semantics.
 - **States:** Missing data ("—" with meaning).
 - **Build:** —
-- **Test:** Data verified. **Severity:** C if false claims. **Evidence:** security §8.
+- **Test:** Data verified. **Severity:** C if false claims.
 - **Example:** 30 checkmark rows → 6 decision rows with a "Show only differences" toggle.
 
 ### Related content
@@ -1104,7 +1104,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Content:** Relationship labels. **Motion:** —. **Responsive:** Horizontal scroll row on mobile. **A11y:** A labelled section.
 - **States:** None available (hide the section).
 - **Build:** Derived from content relations, not random.
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** "More posts" → "Next in 'Closing the month' (part 3 of 5)".
 
 ---
@@ -1122,7 +1122,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Realistic data volumes and lengths. **Motion:** Sort and reorder transitions preserve object constancy. **Responsive:** Priority columns, horizontal scroll with a sticky first column, or a row → card transform. **A11y:** `<table>`, `<th scope>`, `<caption>`; sortable headers as buttons with `aria-sort`.
 - **States:** Loading (skeleton columns), empty, filtered-empty, error, partial.
 - **Build:** Native table for ≤ a few hundred rows; virtualise beyond that.
-- **Test:** 1k rows; keyboard sorting. **Severity:** A (C if inaccessible). **Evidence:** project-modes §8.
+- **Test:** 1k rows; keyboard sorting. **Severity:** A (C if inaccessible).
 - **Example:** Centred "$1200" → right-aligned "1,200.00" with the currency in the header.
 
 ### Data grids
@@ -1134,7 +1134,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Cell formats per type. **Motion:** Minimal. **Responsive:** Usually a desktop-first task; provide a mobile view-only mode. **A11y:** `role="grid"` only if fully implemented; otherwise a table plus edit dialogs.
 - **States:** Editing, invalid, saving, conflict, read-only cells.
 - **Build:** Proven grid libraries if present; virtualised.
-- **Test:** Keyboard-only edit cycle. **Severity:** C if broken keyboard. **Evidence:** E4.
+- **Test:** Keyboard-only edit cycle. **Severity:** C if broken keyboard.
 - **Example:** Inputs in every cell → a navigable grid with Enter-to-edit and per-cell validation.
 
 ### Charts
@@ -1146,7 +1146,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Units, source, period. **Motion:** Transitions between states keep marks consistent; no entrance animation on every load. **Responsive:** Fewer ticks, direct labels, simplified series on mobile. **A11y:** Text summary, a data table fallback, colour plus pattern or labels, sufficient contrast.
 - **States:** Loading (reserved size), no data, partial, error.
 - **Build:** The project's chart library; SVG for accessibility where feasible.
-- **Test:** Greyscale readability; screen-reader summary. **Severity:** C if the data is fake and presented as real. **Evidence:** B2, project-modes §8.
+- **Test:** Greyscale readability; screen-reader summary. **Severity:** C if the data is fake and presented as real.
 - **Example:** Glowing area chart "Revenue ↑" → "Unmatched transactions by week: dropped from 340 to 42 after bank sync (labelled sample data)".
 
 ### KPIs
@@ -1158,7 +1158,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Tooltip definitions. **Motion:** Value change animation only on live updates. **Responsive:** 2-up on mobile. **A11y:** Delta direction in text, not colour only.
 - **States:** Loading, stale, no data, target breached.
 - **Build:** Tabular figures; locale formatting.
-- **Test:** Definitions documented. **Severity:** A (C if fake). **Evidence:** B2.
+- **Test:** Definitions documented. **Severity:** A (C if fake).
 - **Example:** "Revenue $1.2M ↑12%" → "Collected this month €84,210 · vs €76,900 last month · target €90k", which opens the invoice list.
 
 ### Filters
@@ -1170,7 +1170,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Facet labels in user language. **Motion:** Results update without jumping; loading indicated. **Responsive:** A bottom sheet with apply and reset on mobile. **A11y:** Grouped checkboxes; result count announced.
 - **States:** Applied, no results, loading, error.
 - **Build:** URL search params as source of truth. Kit part, for an index of work: `flip-index`.
-- **Test:** Filters change results; back button restores them. **Severity:** C if they don't filter. **Evidence:** F8.
+- **Test:** Filters change results; back button restores them. **Severity:** C if they don't filter.
 - **Example:** Decorative "Filter" button → facets for Status (12) · Client (34) · Period, with chips and "Clear all".
 
 ### Sort controls
@@ -1182,7 +1182,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** "Newest first", "Amount: high to low". **Motion:** Reorder with FLIP. **Responsive:** Select on mobile. **A11y:** `aria-sort` on headers; announced change.
 - **States:** —
 - **Build:** URL state.
-- **Test:** Keyboard. **Severity:** A. **Evidence:** —
+- **Test:** Keyboard. **Severity:** A.
 - **Example:** A ↕ icon → "Sort: Oldest unmatched first".
 
 ### Search and query builders
@@ -1194,7 +1194,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Example queries. **Motion:** —. **Responsive:** Simplified builder on mobile. **A11y:** Combobox for tokens; the summary as live text.
 - **States:** Invalid query (explain), no results, slow query (cancel).
 - **Build:** Parser with errors that point to position.
-- **Test:** Error messages. **Severity:** A. **Evidence:** —
+- **Test:** Error messages. **Severity:** A.
 - **Example:** "status=unmatched AND amount>500" → tokens [Status: Unmatched] [Amount > €500], with "Showing unmatched transactions over €500".
 
 ### Pagination
@@ -1206,7 +1206,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** "Showing 21–40 of 312". **Motion:** —. **Responsive:** Prev/next plus current on mobile. **A11y:** `nav aria-label="Pagination"`, `aria-current="page"`.
 - **States:** First, last, loading.
 - **Build:** —
-- **Test:** Deep link to page 4. **Severity:** A. **Evidence:** —
+- **Test:** Deep link to page 4. **Severity:** A.
 - **Example:** "1 2 3 … 16" alone → plus "Showing 21–40 of 312 transactions".
 
 ### Activity feeds
@@ -1218,7 +1218,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Precise verbs. **Motion:** New items slide in with an announcement. **Responsive:** —. **A11y:** Live region for new events (polite).
 - **States:** Empty, loading older, error.
 - **Build:** Relative times with absolute tooltips.
-- **Test:** —. **Severity:** C if fake. **Evidence:** security §9.
+- **Test:** —. **Severity:** C if fake.
 - **Example:** Fake purchase popups → removed; in the app, "Dana matched 14 transactions in Harbor & Co. · 10:42".
 
 ### Command menus
@@ -1230,7 +1230,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Verb-first labels. **Motion:** Instant open (≤ 100 ms). **Responsive:** A search sheet on mobile. **A11y:** Dialog plus combobox/listbox pattern.
 - **States:** Empty query (recents), no results, executing.
 - **Build:** cmdk or the project's existing primitives.
-- **Test:** Keyboard-only flows. **Severity:** A. **Evidence:** —
+- **Test:** Keyboard-only flows. **Severity:** A.
 - **Example:** Pages-only palette → "Match transaction…", "New invoice for…", "Go to client…".
 
 ### Dashboard panels
@@ -1242,7 +1242,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Real definitions. **Motion:** No entrance animations; updates highlight changes subtly. **Responsive:** Priority stacking. **A11y:** Landmarks and headings per panel; keyboard to drill-down.
 - **States:** Loading with fixed size, error per panel, stale, partial.
 - **Build:** Reserve dimensions (lab CLS ~1.0 seen when panels resize); lazy-load below the fold.
-- **Test:** CLS in lab; error panel. **Severity:** A (C if fake data presented as real). **Evidence:** G9.
+- **Test:** CLS in lab; error panel. **Severity:** A (C if fake data presented as real).
 - **Example:** Bento of neon charts → a top row of "Needs attention" counts, then trend panels with drill-down links.
 
 ### Side-detail inspectors
@@ -1254,7 +1254,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Most-used fields first. **Motion:** Slides from the side; content cross-fades between items. **Responsive:** Becomes a full-screen view on mobile. **A11y:** Focus moves to the panel heading; Escape returns focus to the row.
 - **States:** Loading, editing, unsaved changes, error.
 - **Build:** —
-- **Test:** j/k or arrow navigation between items. **Severity:** A. **Evidence:** —
+- **Test:** j/k or arrow navigation between items. **Severity:** A.
 - **Example:** Modal per transaction → an inspector panel; ↑/↓ moves between transactions.
 
 ### Monitoring interfaces
@@ -1266,7 +1266,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Alert text with cause and action. **Motion:** Only for state changes. **Responsive:** Alerts list first on mobile. **A11y:** Alerts in live regions (assertive only for critical); no flashing.
 - **States:** Normal, warning, critical, acknowledged, data delayed.
 - **Build:** Efficient streaming updates; throttle re-render.
-- **Test:** Long-running memory. **Severity:** A. **Evidence:** E1.
+- **Test:** Long-running memory. **Severity:** A.
 - **Example:** Pulsing dots everywhere → a still screen until a threshold breaks, then one highlighted panel with "Acknowledge".
 
 ### Multi-step configuration
@@ -1278,7 +1278,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Explanations for consequences. **Motion:** The preview updates smoothly. **Responsive:** The summary collapses into a sticky footer. **A11y:** Step headings; focus management.
 - **States:** Draft, invalid combination, saving, applied.
 - **Build:** State machine for steps.
-- **Test:** Back and forth keeps state. **Severity:** A. **Evidence:** —
+- **Test:** Back and forth keeps state. **Severity:** A.
 - **Example:** A 40-field form → three steps with a live "What will sync" summary.
 
 ### Bulk actions
@@ -1290,7 +1290,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** "14 selected · Select all 312". **Motion:** The selection bar slides in. **Responsive:** Long-press to select on mobile, plus a visible "Select" mode. **A11y:** Announce the selection count; keyboard select (Space, Shift+click equivalent).
 - **States:** Partial failure ("12 of 14 archived").
 - **Build:** Background jobs with progress.
-- **Test:** Partial failure path. **Severity:** A. **Evidence:** —
+- **Test:** Partial failure path. **Severity:** A.
 - **Example:** Silent bulk delete → "Archive 14 transactions" with "Undo" and a partial failure report.
 
 ### Saved views
@@ -1302,7 +1302,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** A view selector as a menu or listbox.
 - **States:** Modified (unsaved), shared, default.
 - **Build:** Persisted server-side.
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** "Unmatched > €500 this quarter" saved, with a dot when modified.
 
 ### Data export
@@ -1314,7 +1314,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** File names with date and view. **Motion:** —. **Responsive:** —. **A11y:** Status announced.
 - **States:** Preparing, ready, failed.
 - **Build:** Server-side generation for large sets.
-- **Test:** Open the export in a spreadsheet. **Severity:** C if fake. **Evidence:** F8.
+- **Test:** Open the export in a spreadsheet. **Severity:** C if fake.
 - **Example:** "Export" → "Export 312 transactions (current filters) · CSV · XLSX".
 
 ### Notification systems
@@ -1326,7 +1326,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Actionable text. **Motion:** Subtle; no shaking bells. **Responsive:** —. **A11y:** Live region politeness by tier; focus not stolen.
 - **States:** Unread, read, snoozed, muted.
 - **Build:** Batching; de-duplication.
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** 87 badge count → "3 need action" plus a quiet activity log.
 
 ---
@@ -1342,7 +1342,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Explain long waits. **Motion:** Calm indicators; no fast spinners for long waits. **Responsive:** —. **A11y:** `aria-busy` on regions; status text.
 - **States:** Slow, timeout, error.
 - **Build:** Delay showing spinners (~300 ms) to avoid flashes.
-- **Test:** Throttled network. **Severity:** A. **Evidence:** —
+- **Test:** Throttled network. **Severity:** A.
 - **Example:** Full-screen spinner → the page shell renders and the ledger table shows "Loading March transactions…" in place.
 
 ### Skeletons
@@ -1354,7 +1354,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** Subtle pulse or none. **Responsive:** Matches each breakpoint. **A11y:** `aria-hidden` skeletons plus a status message.
 - **States:** —
 - **Build:** Shared dimensions with the real component.
-- **Test:** CLS when content arrives. **Severity:** A. **Evidence:** G9.
+- **Test:** CLS when content arrives. **Severity:** A.
 - **Example:** Generic grey bars → table rows with the exact column widths and row height.
 
 ### Progress indicators
@@ -1366,7 +1366,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** "Uploading 3 of 8 receipts". **Motion:** Smooth but truthful. **Responsive:** —. **A11y:** `<progress>` or `role="progressbar"` with values.
 - **States:** Paused, failed, completed.
 - **Build:** Tied to real events.
-- **Test:** `slop_scan` fake-progress. **Severity:** C if fake. **Evidence:** G7.
+- **Test:** `slop_scan` fake-progress. **Severity:** C if fake.
 - **Example:** A timer-driven 0–100% → "Importing 1,240 of 3,018 transactions".
 
 ### Empty states
@@ -1378,7 +1378,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Specific next step. **Motion:** —. **Responsive:** Compact on mobile. **A11y:** Heading plus action.
 - **States:** First-use, filtered, error-caused emptiness (distinct!).
 - **Build:** —
-- **Test:** Each empty case reachable. **Severity:** A. **Evidence:** B1.
+- **Test:** Each empty case reachable. **Severity:** A.
 - **Example:** "No data 🙁" → "No unmatched transactions in March. Next: review April (12 waiting) →".
 
 ### Errors
@@ -1390,7 +1390,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Specific. **Motion:** No playful motion on errors. **Responsive:** —. **A11y:** Announce (alert role for blocking errors); focus to the error summary.
 - **States:** Inline, page-level, global outage.
 - **Build:** Error boundaries per region (one failing panel doesn't kill the page).
-- **Test:** Simulate API failures. **Severity:** C if errors are silent. **Evidence:** experience-flow §5.
+- **Test:** Simulate API failures. **Severity:** C if errors are silent.
 - **Example:** "Something went wrong" → "The bank didn't respond. Your matches are saved. Retry now, or we'll try again in 5 minutes."
 
 ### Success messages
@@ -1402,7 +1402,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Name the object and outcome. **Motion:** Brief; reduced motion = static. **Responsive:** —. **A11y:** Polite live region.
 - **States:** —
 - **Build:** —
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** Confetti on save → "March closed for Harbor & Co. Report ready ↓", with a small stamp animation matching the brand.
 
 ### Warnings
@@ -1414,7 +1414,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Cause plus action. **Motion:** —. **Responsive:** —. **A11y:** Not colour-only; `role="status"` or alert as appropriate.
 - **States:** Dismissed, resolved.
 - **Build:** —
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** Global "Some features may not work" → "Bank feed for Harbor & Co. expires in 3 days · Reconnect".
 
 ### Toast notifications
@@ -1426,7 +1426,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Short plus an optional action. **Motion:** Enter from a consistent edge; reduced = fade. **Responsive:** Bottom on mobile, clear of navigation. **A11y:** Live region; actions reachable by keyboard; not auto-dismissed while focused.
 - **States:** Stacked, with action, dismissed.
 - **Build:** A single toast manager.
-- **Test:** Screen reader announces. **Severity:** A. **Evidence:** —
+- **Test:** Screen reader announces. **Severity:** A.
 - **Example:** A 2-second error toast → an inline field error; the toast is used only for "Archived · Undo".
 
 ### Dialogs
@@ -1438,11 +1438,11 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Title states the task. **Motion:** Emerges from the trigger; reduced = fade. **Responsive:** Full-screen sheet on mobile for longer content. **A11y:** `<dialog>`/APG: focus in, trap, Escape, return focus, `aria-labelledby`.
 - **States:** Open, submitting, error, dirty (confirm close).
 - **Build:** Native `<dialog>` or the project's primitive.
-- **Test:** Keyboard trap check. **Severity:** C if focus escapes. **Evidence:** E4.
+- **Test:** Keyboard trap check. **Severity:** C if focus escapes.
 - **Example:** A modal holding a 20-field form → a dedicated page with breadcrumbs.
 
 ### Confirmation modals
-- See "Confirmation flows" (§5). Use `alertdialog`; name the object and consequence; the default focus is the safe action. **Severity:** A. **Evidence:** E4.
+- See "Confirmation flows" (§5). Use `alertdialog`; name the object and consequence; the default focus is the safe action. **Severity:** A.
 
 ### Tooltips
 - **Job:** Brief supplementary hints.
@@ -1453,7 +1453,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** ≤ 1 sentence. **Motion:** ~100 ms delay in, instant out. **Responsive:** Tap to show for definitions. **A11y:** `aria-describedby`; dismissible with Escape; hoverable (1.4.13).
 - **States:** —
 - **Build:** Anchor positioning or a library.
-- **Test:** Keyboard focus shows the tooltip. **Severity:** C if essential info is hover-only. **Evidence:** E-section.
+- **Test:** Keyboard focus shows the tooltip. **Severity:** C if essential info is hover-only.
 - **Example:** Hover-only "Fees apply" → visible "€0.20 per transfer" text, with a tooltip for the fee definition.
 
 ### Popovers
@@ -1465,7 +1465,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** `@starting-style` entry. **Responsive:** Becomes a bottom sheet on small screens. **A11y:** `aria-expanded` on the trigger; menu pattern if it's a menu.
 - **States:** Open, closed, overflow.
 - **Build:** `popover` attribute plus anchor positioning with fallback.
-- **Test:** Escape and outside click. **Severity:** A. **Evidence:** D9.
+- **Test:** Escape and outside click. **Severity:** A.
 - **Example:** A div that never closes → a `popover` date picker that light-dismisses.
 
 ### Offline states
@@ -1477,7 +1477,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** "You're offline. 3 changes will sync when you reconnect." **Motion:** —. **Responsive:** —. **A11y:** Status announced.
 - **States:** Offline, reconnecting, sync conflict.
 - **Build:** `navigator.onLine` plus fetch failure detection; service worker if the app needs it.
-- **Test:** DevTools offline. **Severity:** A (C for data loss). **Evidence:** —
+- **Test:** DevTools offline. **Severity:** A (C for data loss).
 - **Example:** Silent failures → an offline banner and queued matches.
 
 ### Retry flows
@@ -1489,7 +1489,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** Announce the retry outcome.
 - **States:** Retrying (attempt n), gave up.
 - **Build:** Request IDs for idempotency.
-- **Test:** Simulated flaky API. **Severity:** A. **Evidence:** —
+- **Test:** Simulated flaky API. **Severity:** A.
 - **Example:** Double-charged retry → an idempotent payment retry with "Attempt 2 of 3".
 
 ### Permission failures
@@ -1501,7 +1501,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Names the role needed. **Motion:** —. **Responsive:** —. **A11y:** Heading plus action.
 - **States:** Requested, approved, denied.
 - **Build:** Permission-aware UI.
-- **Test:** Each role's view. **Severity:** A. **Evidence:** —
+- **Test:** Each role's view. **Severity:** A.
 - **Example:** "403 Forbidden" → "Only workspace admins can export payroll. Ask Dana (admin) for access."
 
 ### Authentication expiry
@@ -1513,7 +1513,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** "Your session expired. Sign in to continue. Your draft is saved." **Motion:** —. **Responsive:** —. **A11y:** WCAG 2.2.1 timing adjustable where applicable; 3.3.8 accessible authentication.
 - **States:** Expiring soon, expired, re-authenticated.
 - **Build:** Token refresh; draft persistence.
-- **Test:** Expire the session mid-form. **Severity:** C if work is lost. **Evidence:** E3.
+- **Test:** Expire the session mid-form. **Severity:** C if work is lost.
 - **Example:** A redirect to login that loses the invoice → an in-place re-auth dialog, then the invoice is still there.
 
 ### Unsaved changes
@@ -1525,7 +1525,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** "You have unsaved changes to 'March report'." **Motion:** —. **Responsive:** —. **A11y:** Dialog semantics.
 - **States:** Dirty, saving, saved, conflict.
 - **Build:** Router guard plus `beforeunload` only when dirty.
-- **Test:** Navigate away while dirty. **Severity:** A (C if silent data loss). **Evidence:** —
+- **Test:** Navigate away while dirty. **Severity:** A (C if silent data loss).
 - **Example:** No warning → a "Saved 2 s ago" indicator with autosave.
 
 ### Partial failures
@@ -1537,7 +1537,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Counts plus reasons. **Motion:** —. **Responsive:** —. **A11y:** Announce the summary.
 - **States:** —
 - **Build:** Per-item results from the API.
-- **Test:** Simulate mixed outcomes. **Severity:** C if misreported. **Evidence:** security §10.
+- **Test:** Simulate mixed outcomes. **Severity:** C if misreported.
 - **Example:** A generic success toast → a result panel listing the failures with a fix action.
 
 ---
@@ -1553,7 +1553,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Explain why each step is needed. **Motion:** Step transitions show progress; a celebration only at first value. **Responsive:** Mobile-first flows if sign-ups come from phones. **A11y:** Focus management per step; skip option.
 - **States:** Skipped, resumed later, partially complete.
 - **Build:** A persisted onboarding state machine.
-- **Test:** Time to first value. **Severity:** A. **Evidence:** project-modes §7.
+- **Test:** Time to first value. **Severity:** A.
 - **Example:** A feature carousel → "Connect one bank account" → see 30 days of transactions already matched.
 
 ### Sign-up and sign-in
@@ -1565,7 +1565,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Reassurance (what happens next, privacy). **Motion:** Minimal. **Responsive:** Single column. **A11y:** Labels, error summary, show-password toggle, no paste blocking.
 - **States:** Wrong password, locked, unverified email, SSO error, magic link sent.
 - **Build:** Never roll your own auth crypto; use the project's auth provider.
-- **Test:** Password manager autofill. **Severity:** C if inaccessible authentication. **Evidence:** E3.
+- **Test:** Password manager autofill. **Severity:** C if inaccessible authentication.
 - **Example:** 8-field sign-up → email plus password (or Google), with the rest asked later in context.
 
 ### First-run guidance
@@ -1577,7 +1577,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** Subtle highlight for the next step. **Responsive:** —. **A11y:** Coachmarks are dialogs with focus management, or avoid them.
 - **States:** Dismissed, completed.
 - **Build:** —
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** A 9-step tour → a "Get set up" checklist: connect bank · invite client · close first month.
 
 ### Settings
@@ -1589,7 +1589,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Consequence descriptions. **Motion:** Saved-state feedback. **Responsive:** Sections become a list → detail. **A11y:** Fieldsets, labels.
 - **States:** Saving, saved, error, permission-limited.
 - **Build:** —
-- **Test:** Every setting actually takes effect. **Severity:** C if settings do nothing. **Evidence:** F8.
+- **Test:** Every setting actually takes effect. **Severity:** C if settings do nothing.
 - **Example:** 40 unexplained toggles → sections (Notifications · Bank connections · Invoicing · Danger zone) with descriptions.
 
 ### Preferences
@@ -1601,7 +1601,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** The preference applies instantly. **Responsive:** —. **A11y:** The motion preference is a WCAG 2.3.3 technique; respects OS defaults.
 - **States:** —
 - **Build:** CSS custom properties and data attributes on `<html>`.
-- **Test:** Reload persists. **Severity:** A. **Evidence:** E1.
+- **Test:** Reload persists. **Severity:** A.
 - **Example:** Theme toggle only → theme plus density plus "Reduce motion" options.
 
 ### User profiles
@@ -1613,7 +1613,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** Alt text for the avatar is the name, or empty if redundant.
 - **States:** No photo, pending verification.
 - **Build:** —
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** A pravatar placeholder → a monogram tile using the brand's type.
 
 ### Permissions
@@ -1625,7 +1625,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Plain-language capabilities. **Motion:** —. **Responsive:** —. **A11y:** Table semantics for matrices.
 - **States:** Pending invite, conflicting rules.
 - **Build:** Server-enforced.
-- **Test:** Each role's actual capabilities. **Severity:** C if the UI misrepresents real permissions. **Evidence:** —
+- **Test:** Each role's actual capabilities. **Severity:** C if the UI misrepresents real permissions.
 - **Example:** A checkbox matrix → roles "Owner · Bookkeeper · Client (view only)" with "what they can do" lists.
 
 ### Billing
@@ -1637,7 +1637,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Exact amounts and dates. **Motion:** —. **Responsive:** —. **A11y:** Tables for invoices.
 - **States:** Payment failed, trial ending, over limit.
 - **Build:** Billing provider portal or equivalent.
-- **Test:** Cancellation path. **Severity:** C for roach-motel cancellation. **Evidence:** security §9.
+- **Test:** Cancellation path. **Severity:** C for roach-motel cancellation.
 - **Example:** "Contact us to cancel" → "Cancel plan" with the end date and what happens to data.
 
 ### Checkout
@@ -1649,7 +1649,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Delivery dates, return policy. **Motion:** Feedback only. **Responsive:** Mobile-first; summary collapsible. **A11y:** Forms rules; error summary; no time limits without extension.
 - **States:** Experience-flow §5 checkout inventory.
 - **Build:** Payment provider's hosted fields or elements; idempotent submit.
-- **Test:** End to end with test payments; failure paths. **Severity:** C for broken or deceptive steps. **Evidence:** project-modes §5.
+- **Test:** End to end with test payments; failure paths. **Severity:** C for broken or deceptive steps.
 - **Example:** A parallax checkout → a two-step checkout with the summary pinned and Apple Pay on top.
 
 ### Shopping carts
@@ -1661,7 +1661,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Real stock info. **Motion:** The item flies to the cart only if fast and meaningful (it shows where the item went). **Responsive:** Full-screen drawer on mobile. **A11y:** Quantity steppers labelled; updates announced.
 - **States:** Empty, item unavailable, price changed.
 - **Build:** Persist the cart.
-- **Test:** Out-of-stock path. **Severity:** C for fake urgency. **Evidence:** security §9.
+- **Test:** Out-of-stock path. **Severity:** C for fake urgency.
 - **Example:** "Reserved for 09:59" timer → "Only 2 left in stock" (when true), from the inventory API.
 
 ### Product configuration
@@ -1673,7 +1673,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Option descriptions and availability. **Motion:** Preview transitions keep orientation; reduced = cross-fade. **Responsive:** Preview on top, options in a sheet. **A11y:** Options as radio groups; preview changes described in text.
 - **States:** Loading a variant image, unavailable combination, out of stock.
 - **Build:** Preload likely variants; lazy 3D after the poster.
-- **Test:** Every option combination valid. **Severity:** A (C if the preview misrepresents the product). **Evidence:** —
+- **Test:** Every option combination valid. **Severity:** A (C if the preview misrepresents the product).
 - **Example:** Colour dots with a static photo → glaze chips that change the cup render and show "Ships in 3 weeks (hand-dipped)".
 
 ### Search and discovery
@@ -1685,11 +1685,11 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Real popular items (from data). **Motion:** —. **Responsive:** —. **A11y:** Search landmark; results count announced.
 - **States:** See the search inventory.
 - **Build:** —
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** "Trending: AI, Productivity" chips → "Browse by glaze · by firing · by maker".
 
 ### Filters and sorting
-- See "Filters" and "Sort controls" (§7) and "Mobile filters" (§11). Commerce-specific: show counts, keep filters across pagination, never return zero results without a recovery suggestion. **Severity:** C if non-functional. **Evidence:** F8.
+- See "Filters" and "Sort controls" (§7) and "Mobile filters" (§11). Commerce-specific: show counts, keep filters across pagination, never return zero results without a recovery suggestion. **Severity:** C if non-functional.
 
 ### Saved items
 - **Job:** Let users bookmark for later.
@@ -1700,7 +1700,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** Heart fill with a subtle scale ≤ 150 ms. **Responsive:** —. **A11y:** Toggle button with `aria-pressed` and a name ("Save Cup no. 14").
 - **States:** Saved, unsaved, syncing.
 - **Build:** —
-- **Test:** Logged-out save persists. **Severity:** A. **Evidence:** —
+- **Test:** Logged-out save persists. **Severity:** A.
 - **Example:** A decorative heart → a working "Save" with "Saved items (3)".
 
 ### Account management
@@ -1712,7 +1712,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** Forms rules.
 - **States:** Email change verification, 2FA setup.
 - **Build:** —
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** —
 
 ### AI-assisted interfaces
@@ -1724,7 +1724,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** Labels like "Suggested match (from invoice #4412)". **Motion:** Streaming text with a stop control; no magical shimmer by default. **Responsive:** —. **A11y:** Streaming updates announced politely and not character by character; controls keyboard accessible.
 - **States:** Thinking, streaming, done, error, refused, low confidence, rate-limited.
 - **Build:** Abortable requests; optimistic UI only for user actions.
-- **Test:** Failure and refusal paths. **Severity:** A (C if outputs are presented as verified fact). **Evidence:** B3 (sparkle icons).
+- **Test:** Failure and refusal paths. **Severity:** A (C if outputs are presented as verified fact).
 - **Example:** "✨ Ask AI" floating button → inline "3 suggested matches" in the ledger with sources and Accept/Reject.
 
 ### Conversational interfaces
@@ -1736,7 +1736,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** Streaming; scroll anchoring that doesn't fight the user. **Responsive:** The input stays above the keyboard. **A11y:** `role="log"`; new messages announced; focus management.
 - **States:** Typing, streaming, error, retry, long history.
 - **Build:** Virtualised history.
-- **Test:** Screen-reader reading of new messages. **Severity:** A. **Evidence:** —
+- **Test:** Screen-reader reading of new messages. **Severity:** A.
 - **Example:** A generic chat → an assistant whose answers render as reconciliations with "Apply" buttons.
 
 ### Code editors
@@ -1748,7 +1748,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** None. **Responsive:** Horizontal scroll in code blocks; no wrapping by default for code. **A11y:** The editor's a11y mode; a Tab-trapping escape (Esc then Tab).
 - **States:** Errors and diagnostics.
 - **Build:** Lazy-load the editor.
-- **Test:** Keyboard escape from the editor. **Severity:** A. **Evidence:** —
+- **Test:** Keyboard escape from the editor. **Severity:** A.
 - **Example:** —
 
 ### Visual workflow builders
@@ -1760,7 +1760,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Content:** —. **Motion:** Edges animate only to show data flow when running. **Responsive:** Read-only or list mode on mobile. **A11y:** A list or tree view equivalent; keyboard to connect nodes.
 - **States:** Invalid connection, running, error node.
 - **Build:** React Flow or similar; virtualise large graphs.
-- **Test:** Build a flow with the keyboard. **Severity:** C if drag is the only path. **Evidence:** E3.
+- **Test:** Build a flow with the keyboard. **Severity:** C if drag is the only path.
 - **Example:** —
 
 ---
@@ -1777,8 +1777,8 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** Interaction test: what does the cursor effect reveal?
 - **Content:** —. **Motion:** No lag on the actual pointer; effects may trail. **Responsive:** Disabled on `(pointer: coarse)`, with an alternative reveal. **A11y:** Keyboard equivalent for anything revealed; reduced motion = off.
 - **States:** Over interactive elements (system cursor), idle.
-- **Build:** rAF-throttled pointer tracking; transforms only. Kit parts: `cursor`, `ink-trail`, `lens`.
-- **Test:** `slop_scan` pointer-effects trigger. **Severity:** A. **Evidence:** B7, corpus §13.
+- **Build:** rAF-throttled pointer tracking; transforms only. Kit parts: `ink-trail`, `lens`.
+- **Test:** `slop_scan` pointer-effects trigger. **Severity:** A.
 - **Example:** A lagging cursor blob → in a ceramics gallery, the cursor becomes a raking light that shows glaze texture. On touch, a light slider does the same.
 
 ### Magnetic interaction
@@ -1789,8 +1789,8 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** Removal test.
 - **Content:** —. **Motion:** Spring back on leave. **Responsive:** Off on touch. **A11y:** Off under reduced motion; the hit area doesn't move away from the pointer.
 - **States:** —
-- **Build:** GSAP `quickTo` or a CSS variable; contextSafe cleanup. Kit part: `magnetic`.
-- **Test:** —. **Severity:** A. **Evidence:** B7.
+- **Build:** GSAP `quickTo` or a CSS variable; contextSafe cleanup.
+- **Test:** —. **Severity:** A.
 - **Example:** Magnetic nav links → static nav; the only magnetic element is the "drop the coin" target in a savings game.
 
 ### Hover reveals
@@ -1802,7 +1802,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** ≤ 200 ms. **Responsive:** `(hover: hover)` gating. **A11y:** Focus-visible triggers the same reveal.
 - **States:** —
 - **Build:** CSS `:hover, :focus-visible`. Kit part: `hover-preview`.
-- **Test:** Touch emulation contact sheet. **Severity:** C if essential info is hover-only. **Evidence:** E-section.
+- **Test:** Touch emulation contact sheet. **Severity:** C if essential info is hover-only.
 - **Example:** Hover-only titles → titles always set below; hover plays a 3-second clip.
 
 ### Drag interactions
@@ -1814,7 +1814,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** Follows the pointer exactly; inertia only if physical; snap feedback. **Responsive:** Touch handles larger. **A11y:** Keyboard or button alternative; announcements on move.
 - **States:** Dragging, over target, dropped, cancelled.
 - **Build:** Pointer events with capture; `touch-action` set correctly. Kit parts: `compare`, `drag-strip`, `time-rail`.
-- **Test:** Complete the task without dragging. **Severity:** C if drag-only. **Evidence:** E3.
+- **Test:** Complete the task without dragging. **Severity:** C if drag-only.
 - **Example:** A drag-to-explore gallery → a before/after reconciliation slider, also operable by arrow keys.
 
 ### Infinite canvases
@@ -1826,7 +1826,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** Spatial axes labelled. **Motion:** Inertial panning that can be stopped instantly. **Responsive:** Pinch and pan; a list mode. **A11y:** List or grid equivalent; keyboard panning.
 - **States:** Loading tiles, empty regions.
 - **Build:** Virtualised rendering; canvas or WebGL for large counts. Kit part: `open-plane`.
-- **Test:** Memory over long sessions. **Severity:** A (C without an accessible equivalent). **Evidence:** Corpus §14.
+- **Test:** Memory over long sessions. **Severity:** A (C without an accessible equivalent).
 - **Example:** A random image wall → works laid out by year (x) and medium (y), with an index view.
 
 ### Spatial navigation
@@ -1838,7 +1838,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** Camera moves short, eased and interruptible; reduced = cuts. **Responsive:** Simplified paths. **A11y:** An index or menu escape; keyboard controls; an HTML layer.
 - **States:** Loading areas, no WebGL.
 - **Build:** Preload adjacent spaces.
-- **Test:** Reach any destination in ≤ 2 actions via the index. **Severity:** C if content is unreachable without spatial navigation. **Evidence:** G7, corpus §11, §13.
+- **Test:** Reach any destination in ≤ 2 actions via the index. **Severity:** C if content is unreachable without spatial navigation.
 - **Example:** "Walk to the About room" → rooms mirror the real exhibition, and an "Index" lists all 18 installations.
 
 ### Interactive maps
@@ -1850,11 +1850,11 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** Addresses as text. **Motion:** Fly-to animations short; reduced = jump. **Responsive:** List-first on mobile with a map toggle. **A11y:** List equivalent; focusable markers.
 - **States:** Loading tiles, no results in view, geolocation denied.
 - **Build:** `data-lenis-prevent` if smooth scroll exists; lazy-load the map library. Kit part, for one route on a drawn map: `path-traveller`.
-- **Test:** Page scroll isn't trapped. **Severity:** A (C if scroll is trapped). **Evidence:** D5.
+- **Test:** Page scroll isn't trapped. **Severity:** A (C if scroll is trapped).
 - **Example:** Decorative pins → a store list with distances, synced with the map.
 
 ### Scroll-driven scenes
-- See motion-direction.md §7 for method and safeguards. **Job:** Explain mechanisms or tell stories in sequence. **Generic:** Pinned sections with unrelated parallax layers; fade-up everything. **Stronger:** Scrub that explains a mechanism (photo → digital twin); text leads; short pins; a static equivalent. Kit parts: `pinned-steps`, `horizontal-track`, `observer-slides`. **Severity:** A (C if content is unreachable or scroll is trapped). **Evidence:** corpus §6, §7.
+- See motion.md for method and safeguards. **Job:** Explain mechanisms or tell stories in sequence. **Generic:** Pinned sections with unrelated parallax layers; fade-up everything. **Stronger:** Scrub that explains a mechanism (photo → digital twin); text leads; short pins; a static equivalent. Kit parts: `pinned-steps`, `horizontal-track`, `observer-slides`. **Severity:** A (C if content is unreachable or scroll is trapped).
 
 ### 3D object manipulation
 - **Job:** Inspect a product or object from all sides.
@@ -1865,11 +1865,11 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** Real specs on hotspots. **Motion:** No auto-rotate by default (or stop on interaction); reduced = static views. **Responsive:** Lower-poly model on mobile. **A11y:** Buttons for preset views; text equivalents.
 - **States:** Loading (real progress), error, no WebGL.
 - **Build:** Compressed glTF; dispose on unmount.
-- **Test:** Memory stable on route changes. **Severity:** A. **Evidence:** D6.
+- **Test:** Memory stable on route changes. **Severity:** A.
 - **Example:** A spinning hero cube → a coaster model with hotspots on the cork grain and the edge radius, plus front/side/top views.
 
 ### WebGL environments
-- See project-modes.md §11 and creative-coding.md §7. Requirements: a reason (concept needs space, light or material), poster-first loading, quality tiers, fallback, HTML layer, reduced-motion version, disposal. **Severity:** C if no fallback hides essential content. **Evidence:** G8.
+- See creative-coding.md §7. Requirements: a reason (concept needs space, light or material), poster-first loading, quality tiers, fallback, HTML layer, reduced-motion version, disposal. **Severity:** C if no fallback hides essential content.
 
 ### Audio-reactive visuals
 - **Job:** Make sound visible or sound-led experiences expressive.
@@ -1880,7 +1880,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** No flashing over 3 per second. **Responsive:** —. **A11y:** Opt-in; mute; no flashing; reduced motion = gentle.
 - **States:** Muted, playing, permission blocked.
 - **Build:** Web Audio API; AnalyserNode; pause on hidden tab.
-- **Test:** Flash frequency. **Severity:** C if audio autoplays or flashes. **Evidence:** E1.
+- **Test:** Flash frequency. **Severity:** C if audio autoplays or flashes.
 - **Example:** —
 
 ### Generative patterns
@@ -1892,7 +1892,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** Optional slow evolution; pausable. **Responsive:** Deterministic at all sizes. **A11y:** Decorative = `aria-hidden`; if meaningful, describe it.
 - **States:** —
 - **Build:** Deterministic seeds; SVG or canvas.
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** Random gradient blobs → each ceramic piece's card shows a pattern drawn from its actual firing curve.
 
 ### Interactive storytelling
@@ -1904,7 +1904,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** Per the motion score. **Responsive:** —. **A11y:** Linear accessible version; keyboard choices.
 - **States:** —
 - **Build:** —
-- **Test:** —. **Severity:** A. **Evidence:** Corpus §18.
+- **Test:** —. **Severity:** A.
 - **Example:** —
 
 ### Custom mobile widgets
@@ -1916,7 +1916,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** Responsive to touch with no delay. **Responsive:** —. **A11y:** Gesture alternatives; screen-reader actions.
 - **States:** —
 - **Build:** Pointer events; `touch-action`.
-- **Test:** A real device. **Severity:** A. **Evidence:** —
+- **Test:** A real device. **Severity:** A.
 - **Example:** —
 
 ### Unconventional menus
@@ -1927,8 +1927,8 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** A first-time user finds any page in < 3 s.
 - **Content:** —. **Motion:** Per identity. **Responsive:** Has a conventional mobile form. **A11y:** Navigation semantics; keyboard.
 - **States:** —
-- **Build:** Kit layout: `plan-key`.
-- **Test:** Timed findability. **Severity:** A. **Evidence:** Corpus §4, §10.
+- **Build:** Kit part: `plan-key`.
+- **Test:** Timed findability. **Severity:** A.
 - **Example:** —
 
 ### Signature navigation systems
@@ -1939,8 +1939,8 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** Reference-distance test.
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** Full keyboard and screen-reader support.
 - **States:** —
-- **Build:** Kit layout: `index-table`.
-- **Test:** —. **Severity:** A. **Evidence:** Corpus §3, §4.
+- **Build:** Kit part: `index-table`.
+- **Test:** —. **Severity:** A.
 - **Example:** —
 
 ---
@@ -1956,7 +1956,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** Labels. **Motion:** Instant switches. **Responsive:** —. **A11y:** Targets ≥ 44 px; labels; `aria-current`.
 - **States:** —
 - **Build:** Safe-area insets.
-- **Test:** One-handed reach test. **Severity:** A. **Evidence:** responsive §5.
+- **Test:** One-handed reach test. **Severity:** A.
 - **Example:** —
 
 ### Mobile cards and lists
@@ -1968,7 +1968,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** Truncation rules. **Motion:** —. **Responsive:** Container queries. **A11y:** One tap target per item.
 - **States:** —
 - **Build:** —
-- **Test:** Contact sheet at 390 px. **Severity:** A. **Evidence:** —
+- **Test:** Contact sheet at 390 px. **Severity:** A.
 - **Example:** —
 
 ### Swipe interactions
@@ -1980,7 +1980,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** Follows the finger; snap with velocity. **Responsive:** —. **A11y:** Button alternatives; screen-reader actions.
 - **States:** Swiping, revealed, committed, undone.
 - **Build:** Pointer events; thresholds. Kit part: `drag-strip`.
-- **Test:** Real device. **Severity:** C if swipe is the only path. **Evidence:** E3 (2.5.1).
+- **Test:** Real device. **Severity:** C if swipe is the only path.
 - **Example:** —
 
 ### Bottom sheets
@@ -1992,7 +1992,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** Title. **Motion:** Spring only if it matches the identity; reduced = fade. **Responsive:** Becomes a side panel or popover on desktop. **A11y:** Dialog semantics when modal.
 - **States:** Partial, full, dragging, closing.
 - **Build:** `<dialog>` with custom styling or a proven library; `overscroll-behavior: contain`.
-- **Test:** Keyboard and screen reader. **Severity:** A (C if it traps). **Evidence:** E4.
+- **Test:** Keyboard and screen reader. **Severity:** A (C if it traps).
 - **Example:** —
 
 ### Mobile filters
@@ -2004,7 +2004,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** "Show 42 results". **Motion:** —. **Responsive:** —. **A11y:** Sheet semantics; count announced.
 - **States:** None selected, applied, zero results predicted.
 - **Build:** URL state.
-- **Test:** —. **Severity:** A. **Evidence:** responsive §5.
+- **Test:** —. **Severity:** A.
 - **Example:** —
 
 ### Expandable details
@@ -2016,7 +2016,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** Height animation via the grid technique. **Responsive:** —. **A11y:** Disclosure pattern.
 - **States:** —
 - **Build:** `<details>`.
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** —
 
 ### Sticky mobile actions
@@ -2028,7 +2028,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** Includes the key info (price, date). **Motion:** Slide ≤ 200 ms. **Responsive:** —. **A11y:** Focus not obscured; target sizes.
 - **States:** Hidden, visible, disabled (out of stock with reason).
 - **Build:** IntersectionObserver on the inline CTA.
-- **Test:** Form focus on mobile with the bar present. **Severity:** C if it obscures focus. **Evidence:** E3.
+- **Test:** Form focus on mobile with the bar present. **Severity:** C if it obscures focus.
 - **Example:** —
 
 ### Responsive media
@@ -2040,7 +2040,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** Autoplay muted and inline only if light; reduced = poster. **Responsive:** —. **A11y:** Alt text; captions.
 - **States:** Loading, error.
 - **Build:** An image CDN or framework image component.
-- **Test:** Transfer size at 390 px. **Severity:** A. **Evidence:** performance §6.
+- **Test:** Transfer size at 390 px. **Severity:** A.
 - **Example:** —
 
 ### Gesture alternatives
@@ -2052,7 +2052,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** Required.
 - **States:** —
 - **Build:** —
-- **Test:** Complete the tasks with taps only. **Severity:** C. **Evidence:** E3.
+- **Test:** Complete the tasks with taps only. **Severity:** C.
 - **Example:** —
 
 ### Touch-friendly data views
@@ -2064,19 +2064,19 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** Table semantics retained or a meaningful list structure.
 - **States:** —
 - **Build:** —
-- **Test:** Contact sheet at 360 px. **Severity:** A. **Evidence:** responsive §5.
+- **Test:** Contact sheet at 360 px. **Severity:** A.
 - **Example:** —
 
 ### Reduced-motion behaviour (mobile)
 - **Job:** Respect motion preferences on devices where vestibular effects are strongest (motion close to the eyes, while moving).
 - **Generic:** Same parallax and scroll effects on phones; OS settings ignored. **Why it fails:** C if large motion has no reduced path.
-- **Stronger:** Mobile defaults lighter than desktop; reduced = replacements (motion-direction.md §11); a visible motion toggle on motion-heavy sites.
+- **Stronger:** Mobile defaults lighter than desktop; reduced = replacements (motion.md); a visible motion toggle on motion-heavy sites.
 - **Keep convention when:** —
 - **Decide:** —
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** WCAG 2.3.3.
 - **States:** —
 - **Build:** `gsap.matchMedia`, CSS media queries, `MotionConfig reducedMotion="user"`.
-- **Test:** `audit_page` reduced capture at 390 px viewport (`--viewports 390x844` plus a reduced pass). **Severity:** C. **Evidence:** G5.
+- **Test:** `audit_page` reduced capture at 390 px viewport (`--viewports 390x844` plus a reduced pass). **Severity:** C.
 - **Example:** —
 
 ### Mobile-specific content hierarchy
@@ -2088,7 +2088,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Content:** Possibly shorter copy variants. **Motion:** —. **Responsive:** The narrow order is designed, not inherited from the wide one. **A11y:** DOM order should still make sense for screen readers (prefer reordering content, not CSS `order`).
 - **States:** —
 - **Build:** —
-- **Test:** First-screen capture review. **Severity:** A. **Evidence:** corpus §12, §17.
+- **Test:** First-screen capture review. **Severity:** A.
 - **Example:** —
 
 ---
@@ -2106,7 +2106,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** Real links. **Motion:** Minimal; a big footer reveal effect is an award-site default. **Responsive:** Link groups collapse into disclosures. **A11y:** `footer` landmark; link group headings.
 - **States:** —
 - **Build:** —
-- **Test:** Dead links. **Severity:** A (C if links are dead). **Evidence:** G (dead links).
+- **Test:** Dead links. **Severity:** A (C if links are dead).
 - **Example:** A generic link dump → "Close your next month in three days. Start a trial ·" plus a compact index, address and status page link.
 
 ### Legal navigation
@@ -2118,7 +2118,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** Client-provided legal text only; flag what's missing. **Motion:** —. **Responsive:** —. **A11y:** Contrast.
 - **States:** —
 - **Build:** —
-- **Test:** —. **Severity:** C if placeholder legal content ships. **Evidence:** security §8.
+- **Test:** —. **Severity:** C if placeholder legal content ships.
 - **Example:** —
 
 ### Contact information
@@ -2130,7 +2130,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** Real details. **Motion:** —. **Responsive:** Tap-to-call. **A11y:** Form rules.
 - **States:** Form success and failure.
 - **Build:** Spam protection without inaccessible CAPTCHAs.
-- **Test:** Form submits somewhere real (or a labelled demo). **Severity:** C if the form is fake. **Evidence:** F8.
+- **Test:** Form submits somewhere real (or a labelled demo). **Severity:** C if the form is fake.
 - **Example:** —
 
 ### Social links
@@ -2142,7 +2142,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** Accessible names ("Instagram (opens in new tab)" if new tab).
 - **States:** —
 - **Build:** —
-- **Test:** `slop_scan` dead-link. **Severity:** C if dead. **Evidence:** —
+- **Test:** `slop_scan` dead-link. **Severity:** C if dead.
 - **Example:** —
 
 ### Back-to-top actions
@@ -2154,7 +2154,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** —. **Motion:** Smooth scroll respects reduced motion. **Responsive:** Doesn't overlap sticky actions. **A11y:** Moves focus to the skip target or `h1`.
 - **States:** —
 - **Build:** `href="#top"` plus `scroll-behavior` behind a reduced-motion check.
-- **Test:** Focus moves to the top. **Severity:** A. **Evidence:** —
+- **Test:** Focus moves to the top. **Severity:** A.
 - **Example:** —
 
 ### Cookie preferences
@@ -2166,7 +2166,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** Plain-language purposes. **Motion:** Minimal. **Responsive:** Doesn't cover the primary content on mobile if avoidable. **A11y:** Focus management sensible; keyboard reachable; not a trap.
 - **States:** First visit, preferences open, saved, withdrawn.
 - **Build:** The consent tool's styling APIs; no tracking before consent.
-- **Test:** First-load contact sheet; keyboard walk. **Severity:** C for deceptive patterns. **Evidence:** G6.
+- **Test:** First-load contact sheet; keyboard walk. **Severity:** C for deceptive patterns.
 - **Example:** A full-screen grey modal → a compact bottom panel in brand type with "Accept all", "Reject all" and "Choose", equally weighted.
 
 ### Error pages
@@ -2178,7 +2178,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** Helpful plus on-brand. **Motion:** Optional small moment. **Responsive:** —. **A11y:** `h1` states the error; correct HTTP status.
 - **States:** 404, 410, 500, 503.
 - **Build:** Real status codes.
-- **Test:** Request a missing URL; check the status. **Severity:** A. **Evidence:** Corpus §3 (404 as a highlighted element).
+- **Test:** Request a missing URL; check the status. **Severity:** A.
 - **Example:** —
 
 ### Maintenance pages
@@ -2190,7 +2190,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** Real ETA. **Motion:** —. **Responsive:** —. **A11y:** —
 - **States:** —
 - **Build:** Static, no dependencies on the down system.
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** —
 
 ### Search results
@@ -2202,7 +2202,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** Snippets. **Motion:** —. **Responsive:** —. **A11y:** Results as a list; count announced; headings per result.
 - **States:** Loading, none, error, many.
 - **Build:** —
-- **Test:** —. **Severity:** A. **Evidence:** —
+- **Test:** —. **Severity:** A.
 - **Example:** —
 
 ### No-results states
@@ -2214,7 +2214,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** "No invoices match 'Harbr'. Did you mean Harbor & Co.?" **Motion:** —. **Responsive:** —. **A11y:** Announced.
 - **States:** —
 - **Build:** —
-- **Test:** —. **Severity:** A. **Evidence:** experience-flow §5.
+- **Test:** —. **Severity:** A.
 - **Example:** —
 
 ### Confirmation pages
@@ -2226,5 +2226,5 @@ The level of polish must stay consistent beyond the homepage.
 - **Content:** Real details. **Motion:** A small, meaningful moment is allowed (a stamp, a fold). **Responsive:** —. **A11y:** Focus on the `h1`; key details as text.
 - **States:** Email pending, payment pending.
 - **Build:** Idempotent (refresh doesn't re-submit).
-- **Test:** Refresh behaviour. **Severity:** A (C if refresh re-submits a payment). **Evidence:** —
+- **Test:** Refresh behaviour. **Severity:** A (C if refresh re-submits a payment).
 - **Example:** "Thanks!" → "Order 4412 confirmed. Cup no. 14 ships Tuesday from Porto. Tracking link by email."
