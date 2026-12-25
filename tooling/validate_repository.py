@@ -109,20 +109,10 @@ ALLOWED_MEDIA = {
     "brand/source/storyboard.png": "the Form & Force branding storyboard, supplied by the maintainer as the source of the brand",
     "brand/fonts/PlusJakartaSans.woff2": "Plus Jakarta Sans, SIL OFL 1.1 (brand/fonts/PlusJakartaSans-OFL.txt), subset by brand/source/type.py",
     "brand/fonts/JetBrainsMono.woff2": "JetBrains Mono, SIL OFL 1.1 (brand/fonts/JetBrainsMono-OFL.txt), subset by brand/source/type.py",
-    "examples/visionpilot/site/fonts/anton-400-normal-latin.woff2": "Anton, SIL OFL 1.1 (examples/visionpilot/site/fonts/Anton-OFL.txt), as served by Google Fonts",
-    "examples/visionpilot/site/fonts/anton-400-normal-latin-ext.woff2": "Anton, SIL OFL 1.1 (examples/visionpilot/site/fonts/Anton-OFL.txt), as served by Google Fonts",
-    "examples/visionpilot/site/fonts/public-sans-100-900-normal-latin.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
-    "examples/visionpilot/site/fonts/public-sans-100-900-normal-latin-ext.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
-    "examples/visionpilot/site/fonts/public-sans-100-900-italic-latin.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
-    "examples/visionpilot/site/fonts/public-sans-100-900-italic-latin-ext.woff2": "Public Sans, SIL OFL 1.1 (examples/visionpilot/site/fonts/PublicSans-OFL.txt), as served by Google Fonts",
-    "examples/harbour-road/site/fonts/atkinson-hyperlegible-next-200-800-italic-latin-ext.woff2": "Atkinson Hyperlegible Next, SIL OFL 1.1 (examples/harbour-road/site/fonts/AtkinsonHyperlegibleNext-OFL.txt), as served by Google Fonts",
-    "examples/harbour-road/site/fonts/atkinson-hyperlegible-next-200-800-italic-latin.woff2": "Atkinson Hyperlegible Next, SIL OFL 1.1 (examples/harbour-road/site/fonts/AtkinsonHyperlegibleNext-OFL.txt), as served by Google Fonts",
-    "examples/harbour-road/site/fonts/atkinson-hyperlegible-next-200-800-normal-latin-ext.woff2": "Atkinson Hyperlegible Next, SIL OFL 1.1 (examples/harbour-road/site/fonts/AtkinsonHyperlegibleNext-OFL.txt), as served by Google Fonts",
-    "examples/harbour-road/site/fonts/atkinson-hyperlegible-next-200-800-normal-latin.woff2": "Atkinson Hyperlegible Next, SIL OFL 1.1 (examples/harbour-road/site/fonts/AtkinsonHyperlegibleNext-OFL.txt), as served by Google Fonts",
-    "examples/harbour-road/site/fonts/castoro-400-italic-latin-ext.woff2": "Castoro, SIL OFL 1.1 (examples/harbour-road/site/fonts/Castoro-OFL.txt), as served by Google Fonts",
-    "examples/harbour-road/site/fonts/castoro-400-italic-latin.woff2": "Castoro, SIL OFL 1.1 (examples/harbour-road/site/fonts/Castoro-OFL.txt), as served by Google Fonts",
-    "examples/harbour-road/site/fonts/castoro-400-normal-latin-ext.woff2": "Castoro, SIL OFL 1.1 (examples/harbour-road/site/fonts/Castoro-OFL.txt), as served by Google Fonts",
-    "examples/harbour-road/site/fonts/castoro-400-normal-latin.woff2": "Castoro, SIL OFL 1.1 (examples/harbour-road/site/fonts/Castoro-OFL.txt), as served by Google Fonts",
+    **{f"evals/side-by-side/pictures/{brief}-{arm}.webp": "the first screen of a page built by tooling/side_by_side.py, photographed by look.mjs (evals/side-by-side/results.json)"
+       for brief in ("architecture", "developer", "ai") for arm in ("alone", "with")},
+    **{f"examples/pegs/site/fonts/{face}-{part}.woff2": f"{name}, SIL OFL 1.1 (examples/pegs/site/fonts/{face}-OFL.txt), as served by Google Fonts"
+       for face, name in (("AlbertSans", "Albert Sans"), ("Anybody", "Anybody")) for part in ("latin", "latin-ext")},
 }
 # Rendered brand files are original artwork. A rendered file is accepted when
 # this manifest, written by brand/build.mjs, records its exact SHA-256.
@@ -493,9 +483,11 @@ def check_links(root, files):
                 if frag not in anchor_cache[resolved]:
                     out.append(err(f"{rel}:{line_no}", f"anchor #{frag} not found in {resolved}"))
         # Backtick path references such as `tooling/package_skill.py`.
+        # The changelog and the studies are history: they name the files of the version they describe.
         in_skill = rel.startswith(skill_root)
+        past = rel == "CHANGELOG.md" or (rel.startswith("research/") and rel != "research/README.md")
         for i, line in enumerate(text.split("\n"), 1):
-            for token in re.findall(r"`([^`\s]+)`", line):
+            for token in [] if past else re.findall(r"`([^`\s]+)`", line):
                 token = token.rstrip(".,;:")
                 if re.search(r"[<>*{}$|]", token) or "://" in token:
                     continue
@@ -675,7 +667,7 @@ def check_evals(root, files):
     evals = os.path.join(root, "evals")
     if not os.path.isdir(evals):
         return [err("evals", "eval suite directory is missing")]
-    cases = [d for d in sorted(os.listdir(evals)) if os.path.isdir(os.path.join(evals, d)) and d not in {"fixtures", "results", "mocks"}]
+    cases = [d for d in sorted(os.listdir(evals)) if os.path.isdir(os.path.join(evals, d)) and d not in {"fixtures", "results", "mocks", "side-by-side"}]
     if len(cases) < 3:
         out.append(err("evals", f"{len(cases)} case(s); the skill authoring guidance asks for at least 3"))
     for case in cases:

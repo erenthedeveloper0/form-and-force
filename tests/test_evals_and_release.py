@@ -3,6 +3,7 @@
 import contextlib
 import io
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from support import GIT, ROOT, require
@@ -16,8 +17,8 @@ class EvalDiscovery(unittest.TestCase):
         cases = evals.load_cases(ROOT)
         self.assertEqual(len(cases), 13)
         text = evals.plan(cases)
-        self.assertIn("Total: 68 paid agent session(s)", text)
-        self.assertIn("Total: 34 paid agent session(s)", evals.plan(cases, ablation="none"))
+        self.assertIn("Total: 54 paid agent session(s)", text)
+        self.assertIn("Total: 27 paid agent session(s)", evals.plan(cases, ablation="none"))
 
     def test_command_keeps_report_local_and_sets_ceiling(self):
         args = mock.Mock(max_cost_usd=5.0, runs=1, case=None, ablation="none", scaffold=True, publish=False)
@@ -62,6 +63,12 @@ class ReleaseGate(unittest.TestCase):
         env = {"ANTHROPIC_API_KEY": "x", "CLAUDE_CODE_OAUTH_TOKEN": "x", "GH_TOKEN": "x", "PATH": "/bin"}
         with mock.patch.dict("os.environ", env, clear=True):
             self.assertEqual(release_check.scrubbed_env(), {"PATH": "/bin"})
+
+    def test_the_readme_has_the_sections_the_release_gate_asks_for(self):
+        headings = [line[3:].strip().lower() for line in Path(ROOT, "README.md").read_text(encoding="utf-8").splitlines()
+                    if line.startswith("## ")]
+        for section in release_check.README_SECTIONS:
+            self.assertTrue(any(h.startswith(section.lower()) for h in headings), section)
 
     @require(GIT, "git")
     def test_gitignore_probes_are_ignored(self):

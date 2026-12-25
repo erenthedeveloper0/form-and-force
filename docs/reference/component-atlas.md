@@ -38,7 +38,7 @@ Every entry answers the same fields in the same order, so a search returns a who
 | **Test · Severity · Evidence** | How to verify; **A** is a review trigger and **C** a failure if violated; research ledger IDs |
 | **Example** | A generic version and a context-specific replacement |
 
-A few entries are **cross-references**: one line pointing to the entry or reference that covers the component, with its own severity and evidence. [`tests/test_library.py`](../../tests/test_library.py) checks that every entry is complete or a cross-reference, that fields are in order, that severities are A or C, that cross-references point at real entries, and that the index at the top of the atlas lists every entry.
+A few entries are **cross-references**: one line pointing to the entry or reference that covers the component, with its own severity and evidence. [`tests/test_references.py`](../../tests/test_references.py) checks that every entry is complete or a cross-reference, that fields are in order, that severities are A or C, that cross-references point at real entries, and that the index at the top of the atlas lists every entry.
 
 ## Searching it
 
@@ -209,7 +209,7 @@ Generated from the atlas by `tooling/sync_docs.py`; do not edit by hand.
 | 10. Experimental and custom interactions | Infinite canvases | A (C without an accessible equivalent) | Explore large spatial collections. |
 | 10. Experimental and custom interactions | Spatial navigation | C if content is unreachable without spatial navigation | Navigate content as places. |
 | 10. Experimental and custom interactions | Interactive maps | A (C if scroll is trapped) | Explore location-based information. |
-| 10. Experimental and custom interactions | Scroll-driven scenes | A (C if content is unreachable or scroll is trapped) | Explain mechanisms or tell stories in sequence. **Generic:** Pinned sections with unrelated parallax layers; fade-up everything. **Stronger:** Scrub that explains a mechanism (photo → digital twin); text leads; short pins; a static equivalent. Kit parts: `pinned-steps`, `horizontal-track`, `observer-slides`. **Severity:** A (C if content is unreachable or scroll is trapped). **Evidence:** corpus §6, §7. |
+| 10. Experimental and custom interactions | Scroll-driven scenes | A (C if content is unreachable or scroll is trapped) | Explain mechanisms or tell stories in sequence. **Generic:** Pinned sections with unrelated parallax layers; fade-up everything. **Stronger:** Scrub that explains a mechanism (photo → digital twin); text leads; short pins; a static equivalent. Kit parts: `pinned-steps`, `horizontal-track`, `observer-slides`. **Severity:** A (C if content is unreachable or scroll is trapped). |
 | 10. Experimental and custom interactions | 3D object manipulation | A | Inspect a product or object from all sides. |
 | 10. Experimental and custom interactions | WebGL environments | C if no fallback hides essential content | See the entry |
 | 10. Experimental and custom interactions | Audio-reactive visuals | C if audio autoplays or flashes | Make sound visible or sound-led experiences expressive. |

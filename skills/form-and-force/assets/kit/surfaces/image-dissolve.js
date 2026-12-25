@@ -121,7 +121,7 @@ export default async function mount(el, o, { still, whileSeen }) {
     const plan = () => { clearTimeout(timer); timer = seen && !paused ? setTimeout(() => { if (!document.hidden) show(cur + 1); plan(); }, o.interval * 1000) : 0; };
     unwatch = whileSeen(el, (v) => { seen = v; plan(); });
     btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'ff-marquee-pause'; btn.textContent = 'Pause';
+    btn.type = 'button'; btn.className = 'ff-pause'; btn.textContent = 'Pause';
     btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; plan(); });
     el.append(btn);
   }

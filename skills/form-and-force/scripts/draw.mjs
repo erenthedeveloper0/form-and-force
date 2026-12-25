@@ -34,7 +34,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { record } from './evidence.mjs';
 import { optionError } from './input.mjs';
 
 const UA = 'form-and-force-assets/0.5 (open-source web design tool; Node.js)';
@@ -193,7 +192,6 @@ async function main() {
   }
   fs.mkdirSync(path.dirname(path.resolve(to)), { recursive: true }); fs.writeFileSync(to, svg);
   if (credit) { const f = path.join(path.dirname(to), 'credits.json'), all = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : [], id = `draw:${path.basename(to)}`, e = { id, files: [{ file: path.basename(to), width: 1600 }], title: 'Map', creator: 'OpenStreetMap contributors', licence: 'ODbL 1.0', licenceUrl: 'https://opendatacommons.org/licenses/odbl/1-0/', source: 'https://www.openstreetmap.org/copyright', credit, generated: false }; const i = all.findIndex((x) => x.id === id); if (i >= 0) all[i] = e; else all.push(e); fs.writeFileSync(f, JSON.stringify(all, null, 2) + '\n'); }
-  record('draw', { what: `${cmd}${cmd === 'place' ? '' : ` ${argv[1]}`}`, to: path.relative(process.cwd(), path.resolve(to)) });
   console.log(`${to}: ${Math.round(svg.length / 1024) || 1} KB. ${/aria-label="([^"]*)"/.exec(svg)[1]}.${svg.length > 400000 ? ' That is heavy for a page: draw fewer metres across, or save it as webp at the size it is shown.' : ''}${credit ? ' The credit stands in the drawing and has to stay readable.' : ''}`); return 0;
 }
 if (process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })()) process.exit(await main().catch((e) => { console.error('draw: ' + e.message); return 2; }));

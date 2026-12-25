@@ -22,6 +22,7 @@ Working document behind the `form-and-force` skill. Every row records what was r
 - J. Visual excellence and motion engineering (0.4)
 - K. Execution (0.5)
 - L. Taste and flow (0.5.1)
+- M. The kit and the benchmark (0.5.3)
 
 ---
 
@@ -186,7 +187,7 @@ Sources and measurements behind the activation hook, the start command, the kit,
 | K7 | Does retrieval choose what a person would? | `tests/fixtures/force/bench.json`, 32 briefs with hand-written acceptable sets | measured | 2026-12-18 | 32 of 32 as reviewed; precision 0.90; diversity 0.91; packet 793 tokens against 37,095 for the catalogue; 2.2 ms a query | Verified (measured) | `force.mjs`, `force.json`, `catalog.json` | The sets were written by the ranker's author while reading its output |
 | K8 | Do the layouts render the openings they declare? | `force.mjs check`: fifteen layouts and three experiences at 1440 and 390 | measured | 2026-12-18 | 18 of 18 measure as declared at 1440, with no overflow or text collision at either width | Verified (measured) | The layouts' `signature`, the sketch's declared structure | One experience measures as an offset opening at 390; only the wide width is compared |
 | K9 | Which mechanisms did the kit lack? | Eighteen public sites and demos, linked in the [execution study](EXECUTION_STUDY.md) §4 | primary (rendered headless, or source read) | 2026-12-18 | The effect is the subject's own process in the best of them; nine ideas were reimplemented and eight kept as leads | Verified (seen or read, as marked there) | The kit's later parts, [kit.md](../skills/form-and-force/references/kit.md) §3, §4 and §8 | Touch, reduced motion and frame rates of the sources were not tested |
-| K10 | Which parts of Taste's way through a build are better than ours? | [Taste Skill](https://github.com/Leonxlnx/taste-skill) source at commit `bada7b70` (2.6.0): `SKILL.md`, `copy.md`, `writing.md`, `copy-tells.md`, the headers of `copy-lint.mjs`, `style.mjs` and `look.mjs`; read, not run | primary (source) | 2026-12-22 | The copy is written from a fact sheet before any markup and linted as a draft; the skill file is 5.9 KB and tools load the rest; full sites have a floor of eight sections | Verified (source) | `copy.mjs`, `next.mjs`, [decisions](../docs/development/workflow-decisions.md) | Whether it makes better pages was not measured |
+| K10 | Which parts of Taste's way through a build are better than ours? | [Taste Skill](https://github.com/Leonxlnx/taste-skill) source at commit `bada7b70` (2.6.0): `SKILL.md`, `copy.md`, `writing.md`, `copy-tells.md`, the headers of `copy-lint.mjs`, `style.mjs` and `look.mjs`; read, not run | primary (source) | 2026-12-22 | The copy is written from a fact sheet before any markup and linted as a draft; the skill file is 5.9 KB and tools load the rest; full sites have a floor of eight sections | Verified (source) | `copy.mjs`, `next.mjs`, [decisions](https://github.com/erenthedeveloper0/form-and-force/blob/6835e4df8c8a/docs/development/workflow-decisions.md) | Whether it makes better pages was not measured |
 
 ## L. Taste and flow (0.5.1)
 
@@ -202,6 +203,17 @@ What taste and flow are made of, and which parts can be checked. The sources, ea
 | L6 | How do studios compose a page over time? | Seventeen studio pages, craft texts on pacing, previs and transitions ([FLOW_RESEARCH.md](FLOW_RESEARCH.md)) | studio case study, technical docs | read 2026-12-21 | A shape decided first, one peak, hand-offs that carry something, previs before final fidelity | Inferred | `references/flow.md`, `arcs.json`, `techniques.json` | Nobody measured it |
 | L7 | What did the first scored build show? | Own session: VisionPilot, five builders, the signature reviewed cold | measured | 2026-12 | 13, 14, 13 and 15 of 25 over four rounds. Material stayed at 2: drawn terrain and glows read as a prototype | Verified (one run) | The rule that material marked low twice changes its source | One build, one brief, jurors of the same model |
 | L8 | Which free sources of material can be fetched without an account? | [Poly Haven](https://api.polyhaven.com/) and [ambientCG](https://docs.ambientcg.com/) APIs, asked live | official, measured | 2026-12-21 | Both answer without a key. Both publish under CC0 | Verified (measured) | `assets.mjs material` | Services change; each file is checked against its published digest where there is one |
+
+## M. The kit and the benchmark (0.5.3)
+
+Why the kit was not used, what the official lists of winners say, and what the first builds with the kit as a stage showed. The reasons for each change are in [kit-first decisions](https://github.com/erenthedeveloper0/form-and-force/blob/516ed668b390/docs/development/kit-first-decisions.md).
+
+| # | Question | Source | Type | Date | Finding | Status | Informs | Caveats |
+|---|---|---|---|---|---|---|---|---|
+| M1 | Did the kit reach a page in the builds made with 0.5.0 to 0.5.2? | The two published example builds, their plans and their source | measured | 2026-12-24 | An empty list of kit parts in both plans and no `data-ff` attribute on either page | Verified (measured) | `foundation.mjs`, the gate's `foundation`, `assembled` and `kit use` | Two builds, by one person |
+| M2 | Where was it lost? | The request "Make me a portfolio site." followed through `activate.mjs`, `start.mjs`, `force.mjs`, `next.mjs` and `gate.mjs` of 0.5.2 | primary (source) | 2026-12-24 | The skill loads. The instructions then forbid starting from the kit, the engine is asked once for a whole page, and nothing asks whether an answer was used | Verified (read) | `SKILL.md`, `sections.mjs`, `references/foundation.md` | Read, not measured on a model |
+| M3 | Which sites won an annual award? | [Sites of the Year](https://www.awwwards.com/websites/sites_of_the_year/), the yearly [hall of fame](https://www.awwwards.com/annual-awards/hall-of-fame/2025) from 2020, and each site's award page | official | 2026-12-24 | 28 winners of 2017 to 2025 with their category, year and maker, and 24 more entries of the list. The hall of fame starts in 2020, so an earlier winner is only said to be listed | Verified | `benchmarks.json`, `benchmark.mjs verify` | The official list gives the year a site entered Awwwards, not always the year of its award |
+| M4 | Can those sites still be looked at? | Each address visited by an automated browser at 1440 and 390 | measured | 2026-12-24 | 14 of 28 answer as the winner, 2 may be a later version, 1 forwards, 4 show another site, 2 are gone, 5 did not answer an automated visit. 13 were looked at closely enough to write principles down | Verified (measured) | The `state` of each entry; only entries with principles are chosen without being asked for | One visit on one day |
 
 ## Open disputes recorded
 

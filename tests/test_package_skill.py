@@ -38,10 +38,10 @@ class Build(unittest.TestCase):
         with zipfile.ZipFile(self.zip_path) as zf:
             names = set(zf.namelist())
         self.assertEqual(names, skill | {"form-and-force/LICENSE"})
-        for required in ("form-and-force/SKILL.md", "form-and-force/scripts/slop_scan.mjs", "form-and-force/scripts/deal.mjs",
-                         "form-and-force/scripts/deck.json", "form-and-force/scripts/browser.mjs", "form-and-force/scripts/design_facts.mjs",
-                         "form-and-force/references/jury.md", "form-and-force/references/direction.md",
-                         "form-and-force/assets/jury-brief.md", "form-and-force/assets/report-template.md"):
+        for required in ("form-and-force/SKILL.md", "form-and-force/scripts/slop_scan.mjs", "form-and-force/scripts/look.mjs",
+                         "form-and-force/scripts/library.mjs", "form-and-force/library/index.json", "form-and-force/scripts/browser.mjs",
+                         "form-and-force/scripts/catalog.json", "form-and-force/references/critique.md",
+                         "form-and-force/references/direction.md", "form-and-force/assets/kit/surfaces/studio.js"):
             self.assertIn(required, names)
         self.assertFalse([n for n in names if n.split("/")[1] in {"research", "evals", "tests", "docs"}])
 

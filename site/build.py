@@ -59,8 +59,8 @@ ASSETS = {
     "brand/applications/github/form-and-force-social-preview.jpg": "assets/social-preview.jpg",
     "brand/graphics/form-and-force-fold-dark.webp": "assets/fold-dark.webp",
     "brand/graphics/form-and-force-fold-drift.webp": "assets/fold-drift.webp",
-    "skills/form-and-force/scripts/deck.json": "assets/deck.json",
 }
+COMPARISON = "evals/side-by-side/results.json"   # each pair it lists is shown on the landing page
 INSTALL = ("claude plugin marketplace add erenthedeveloper0/form-and-force\n"
            "claude plugin install form-and-force@form-and-force")
 
@@ -335,8 +335,8 @@ class Site:
         def inline(text, source):
             return Renderer(self.resolver(page, source), highlight).inline(text)
         main = Landing(self, read, inline).render(INSTALL)
-        desc = ("Form & Force is an open-source Agent Skill and Claude Code plugin that deals a design direction, draws it, "
-                "builds it in your stack and judges the rendered page.")
+        desc = ("Form & Force is an open-source Agent Skill and Claude Code plugin for websites people remember: the best screens to look at, "
+                "real pictures and 3D, a small kit, and sight of the page while it is built.")
         jsonld = json.dumps({
             "@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Form & Force",
             "description": desc, "url": self.origin, "codeRepository": self.repo, "version": self.version,
@@ -344,7 +344,7 @@ class Site:
         }, ensure_ascii=False)
         lockup = re.sub(r"<title>.*?</title>", "", read("brand/identity/lockup/form-and-force-horizontal-currentcolor.svg").strip())
         values = {
-            "title": "Form &amp; Force: creative direction, interface design and motion engineering for coding agents",
+            "title": "Form &amp; Force: art direction and frontend craft for coding agents",
             "description": esc(desc), "canonical": esc(self.origin), "og_image": esc(self.origin + "assets/social-preview.jpg"),
             "jsonld": f'<script type="application/ld+json">{jsonld}</script>', "repository": self.repo,
             "version": esc(self.version), "main": main, "logo": chrome["logo"], "lockup": lockup,
@@ -407,7 +407,10 @@ class Site:
         write(out, "assets/landing.css", read("site/theme/landing.css"))
         write(out, "assets/site.js", read("site/theme/site.js"))
         write(out, "assets/search-index.json", json.dumps(self.search, ensure_ascii=False, separators=(",", ":")))
-        for src, dst in {**ASSETS, **{k: v for k, v in ((s, d) for d, s in self.files.items())}}.items():
+        # A picture may be needed twice: by the landing page, and by the documentation page that shows it.
+        pairs = [(f"evals/side-by-side/pictures/{b['id']}-{arm}.webp", f"assets/compare/{b['id']}-{arm}.webp")
+                 for b in json.loads(read(COMPARISON))["briefs"] for arm in ("alone", "with")]
+        for src, dst in [*ASSETS.items(), *pairs, *((s, d) for d, s in self.files.items())]:
             target = os.path.join(out, dst)
             os.makedirs(os.path.dirname(target), exist_ok=True)
             shutil.copyfile(os.path.join(ROOT, src), target)
@@ -449,7 +452,7 @@ class Site:
         write(out, "assets/site.js", script.replace(index, f"assets/search-index.json?v={hashes['assets/search-index.json']}`"))
         hashes["assets/site.js"] = digest(os.path.join(out, "assets/site.js"))
         base = re.escape(self.nav.get("base", "/"))
-        ref = re.compile(r'((?:href|src|srcset|data-deck)=")((?:\.\./)*|' + base + r')((?:assets|files)/[^"?#\s]+)"')
+        ref = re.compile(r'((?:href|src|srcset)=")((?:\.\./)*|' + base + r')((?:assets|files)/[^"?#\s]+)"')
         for dirpath, _, names in os.walk(out):
             for n in names:
                 if n.endswith(".html"):
@@ -529,7 +532,7 @@ class Collector(HTMLParser):
             self.h1 += 1
         if a.get("id"):
             self.ids.append(a["id"])
-        for key in ("href", "src", "data-deck"):
+        for key in ("href", "src"):
             if a.get(key) is not None:
                 self.refs.append(a[key])
         if a.get("srcset"):

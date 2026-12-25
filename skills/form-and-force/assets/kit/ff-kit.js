@@ -34,6 +34,7 @@
 const HERE = import.meta.url;   // kit.mjs bundle puts the classic script's own address here
 const BASE = HERE ? new URL('./', HERE).href : '';   // none in a server's CommonJS bundle: the parts come from configure() there
 const CDN = { gsap: 'https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/', lenis: 'https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/' };
+const THREE_AT = 'https://cdn.jsdelivr.net/npm/three@0.188.0/';   // its module files are built on request, so they carry no hash: hand in your own copy with configure() to serve it yourself
 const HOLD = 2500;           // ms a part may keep its content hidden while it loads
 const html = () => document.documentElement;
 const injected = {}, parts = {}, bases = {};
@@ -179,6 +180,14 @@ async function loadGsap(needs = []) {
   return out;
 }
 
+// Three.js, for the parts that are places or things. One copy for the page: configure({ THREE, GLTFLoader }) from the
+// project's own packages, else the versioned module files.
+async function three(addons = []) {
+  const out = { THREE: injected.THREE || await import(/* webpackIgnore: true */ /* @vite-ignore */ `${THREE_AT}+esm`) };
+  for (const a of addons) out[a] = injected[a] || (await import(/* webpackIgnore: true */ /* @vite-ignore */ `${THREE_AT}examples/jsm/loaders/${a}.js/+esm`))[a];
+  return out;
+}
+
 // ---- pausing ---------------------------------------------------------------
 const paused = () => html().classList.contains('ff-paused');
 const said = () => document.dispatchEvent(new CustomEvent('ff:motion'));   // the parts and surfaces that run by themselves listen for it
@@ -216,8 +225,8 @@ function opts(el) {
   try { return JSON.parse(el.dataset.ffOpts || '{}'); } catch { console.warn(`ff-kit: bad data-ff-opts on ${el.dataset.ff}`); return {}; }
 }
 // Which folder a part lives in (scripts/catalog.json is the catalogue; this list only routes the import).
-const SURFACES = new Set(['noise-field', 'contour', 'dither', 'image-displace', 'image-dissolve', 'point-field', 'ink-trail', 'liquid-reveal', 'disperse', 'lens', 'material-seam', 'hung-prints', 'raking-light', 'cut-and-whole', 'set-in-words', 'unfold', 'growth-rings', 'woven-name',
-  'dot-terrain', 'engraving', 'halftone', 'reeded-glass', 'pool-light', 'window-light']);
+const SURFACES = new Set(['contour', 'dither', 'image-displace', 'image-dissolve', 'point-field', 'ink-trail', 'liquid-reveal', 'disperse', 'lens', 'material-seam', 'hung-prints', 'raking-light', 'cut-and-whole', 'set-in-words', 'unfold', 'growth-rings', 'woven-name',
+  'studio', 'dot-terrain', 'engraving', 'halftone', 'reeded-glass', 'pool-light', 'window-light']);
 const importPart = (id) => {
   if (!/^[a-z0-9-]+$/.test(id || '')) return Promise.reject(new Error(`bad part id "${id}"`));
   const bundled = parts[id] || (globalThis.__ffParts && globalThis.__ffParts[id]);   // handed to configure(), or inline in ff-kit.bundle.js
@@ -284,7 +293,7 @@ function start(el, ready, late) {
       if (gone()) return { destroy() {} };
       el.__ffMeta = meta;
       const why = stillReason(meta);
-      const lib = { ...libs, tokens: tokens(el), reduced, coarse, narrow, near, whileSeen, still: why, late: late(), kitBase: BASE };
+      const lib = { ...libs, tokens: tokens(el), reduced, coarse, narrow, near, whileSeen, three, still: why, late: late(), kitBase: BASE };
       if (why) el.dataset.ffStill = why;
       if (why && !meta.runsStill) { el.dataset.ffMounted = '1'; return { destroy() {} }; }
       if (meta.near) { el.dataset.ffWaiting = '1'; await near(el); delete el.dataset.ffWaiting; if (gone()) return { destroy() {} }; }

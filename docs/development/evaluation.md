@@ -1,0 +1,82 @@
+# Evaluation
+
+One question decides whether this project should exist: **does Claude make a better website with Form & Force than without it?** Up to 0.5.3 it was never asked in a fair way. This page says how it is asked now, what came out, what it cost, and what it does not show.
+
+## How it is asked
+
+`tooling/side_by_side.py` builds a one-line brief twice, in two real Claude Code sessions, and has the two pages compared by judges who do not know that a plugin exists.
+
+| | |
+|---|---|
+| **The brief** | One sentence, as a person types it ([briefs.json](../../evals/side-by-side/briefs.json)), followed by the same note for everybody: there is no material, mark samples as samples, decide everything yourself |
+| **The two arms** | The same words, model (Claude Opus 5.6), tools and limits, in an empty folder, without personal settings, MCP servers or other plugins. The only difference is `--plugin-dir` |
+| **The pictures** | Every page is photographed by the same `look.mjs`: all its screens at 1440, 834 and 390 px |
+| **The judges** | A fresh session of the same model for each vote. It gets the brief and two folders called A and B, opens all six pictures, marks both from 1 to 10 on eleven criteria, says how much each could belong to a thousand other sites, and names the one it would put forward |
+| **Two votes** | Each pair is judged twice, the second time with A and B exchanged. A preference that turns with the order counts as a draw |
+| **The cost** | Every session's limit is reserved before it starts, under one ceiling |
+
+```bash
+python3 tooling/side_by_side.py list                                                             # free
+python3 tooling/side_by_side.py build --arm vanilla --brief ai --confirm-paid --ceiling 10       # billed
+python3 tooling/side_by_side.py build --arm plugin  --brief ai --confirm-paid --ceiling 10       # billed
+python3 tooling/side_by_side.py shoot                                                            # free
+python3 tooling/side_by_side.py judge --brief ai --confirm-paid --ceiling 10                     # billed
+```
+
+## What came out
+
+On 2026-12-25, with version 0.6.0 as it was being finished, three of the eight briefs were built and judged. **The page made with the skill was put forward on all three, by both judges each time.**
+
+| Brief | Mark without | Mark with | "Could belong to a thousand others" without | with | Votes |
+|---|---|---|---|---|---|
+| "Build me a portfolio. I'm a creative developer." | 7.9 | 8.5 | 2, 2 | 1, 1 | 2 of 2 |
+| "Create a website for my AI company." | 6.6 | 8.3 | 4, 5 | 1, 2 | 2 of 2 |
+| "Build me a website for a creative architecture studio." | 7.6 | 8.2 | 4, 4 | 2, 2 | 2 of 2 |
+
+Marks are the mean of the eleven criteria over both votes, out of 10. The second pair of columns runs from 0 (only this subject) to 10. Everything the judges wrote is in [results.json](../../evals/side-by-side/results.json).
+
+| Claude | Claude with Form & Force |
+|---|---|
+| ![A pink portfolio page with a striped moving picture](../../evals/side-by-side/pictures/developer-alone.webp) | ![A name standing out of a bed of coral pegs](../../evals/side-by-side/pictures/developer-with.webp) |
+| ![A yellow page with an email and an order form as flat panels](../../evals/side-by-side/pictures/ai-alone.webp) | ![A sunlit heap of handwritten slips on a green table](../../evals/side-by-side/pictures/ai-with.webp) |
+| ![A green page with a model building and a slider for the sun](../../evals/side-by-side/pictures/architecture-alone.webp) | ![A solid yellow building cut open to show its rooms](../../evals/side-by-side/pictures/architecture-with.webp) |
+
+### What made the difference
+
+- **Pictures.** Imagery was marked 2, 5 and 1.5 points higher with the skill, the largest gain on two briefs of three. The pages with it have a world to look at: pegs, paper, plaster. The AI page made without it has no picture at all.
+- **One idea that lasts.** The judges' reason was the same each time: with the skill the idea carries the page to its end, without it the idea is spent after the first screens and the page falls back to a grid, a table, or the same device again.
+- **Not cleverness.** Twice the judges called the idea of the page made without the skill just as sharp. And not order: on the architecture page, composition and finish were marked one point higher without it.
+
+### What was worse with it
+
+- **Small, timid text beside large pictures**, named on all three pages.
+- **Slack stretches** and ragged edges in the architecture page's own renderings, soft-edged patches behind the words of the portfolio, one stock photograph that broke the world of the AI page.
+- **Time.** The architecture page took 39 minutes, because the session decided to write its own renderer and waited for its pictures.
+
+What could be said in a sentence went into the skill. The first two pairs were judged before the third was built, so the third had the benefit of their findings. The last changes, on small text, empty stretches and slow renderings, came after the third pair and have not been tested by another.
+
+## What it cost
+
+| | Without | With |
+|---|---|---|
+| Portfolio | $1.16, 5.9 min | $1.61, 6.9 min |
+| AI company | $0.99, 4.6 min | $1.73, 7.9 min |
+| Architecture studio | $1.90, 17.4 min | $2.10, 39.3 min |
+| Together | $4.05 | $5.44, a third more |
+
+The six votes cost $1.77. One session was lost when the program around it was closed, and its whole limit of $1.30 is booked. In total **$12.57**, under a ceiling of $15 set beforehand. Prices are what Claude Code reported.
+
+## What it does not show
+
+- **Three briefs, one run each.** Another run of the same brief gives another page. Six votes of six is encouraging and proves little.
+- **The judges are models**, of the same family that made the pages. They may like what it likes. No person has judged these pairs yet.
+- **The judges saw stills**, several screens on one sheet. They could not see movement, feel a control or read the code, and text looks smaller on such a sheet than on a screen.
+- **Every brief began in an empty folder**, in English, with no material. Nothing here is about redesigning an existing site, a team's design system, or a page whose content is given.
+- **Whoever wrote the skill chose the briefs.** The five that were not built are in the same file, and so are the commands: anybody can continue.
+- **Better pictures are not a better business.** Whether visitors understand, stay or buy was not measured.
+
+## Going on
+
+Give new builds of the same brief another `--tag`; nothing is overwritten. If a change to the skill is meant to improve pages, build a pair before and after it. When people judge, take the names off, exchange the sides, and write down each choice before talking about it.
+
+The other paid suite, `evals/`, asks whether the agent behaves, not whether the page is good ([testing](testing.md#3-model-evaluations-paid-opt-in)). It has not been run on this version.

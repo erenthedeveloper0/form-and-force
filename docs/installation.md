@@ -56,7 +56,7 @@ Each [GitHub release](https://github.com/erenthedeveloper0/form-and-force/releas
 python3 tooling/package_skill.py
 ```
 
-This validates the skill, then writes `dist/form-and-force-<version>.zip`. The archive contains one folder, `form-and-force/`, holding `SKILL.md`, `references/`, `scripts/`, `assets/` and `LICENSE`, and nothing from the rest of the repository. The command then reopens the archive and verifies that every linked reference and script is inside it.
+This validates the skill, then writes `dist/form-and-force-<version>.zip`. The archive contains one folder, `form-and-force/`, holding `SKILL.md`, `references/`, `library/`, `scripts/`, `assets/` and `LICENSE`, and nothing from the rest of the repository. The command then reopens the archive and verifies that every linked reference and script is inside it.
 
 Upload the ZIP in claude.ai under the skills settings, or through the Skills API. The upload itself has not been tested by the maintainers yet.
 
@@ -82,8 +82,8 @@ As a personal skill it is invoked as `/form-and-force`.
 | Need | For | Install |
 |---|---|---|
 | Claude Code | the plugin | see the Claude Code documentation |
-| Node 18 or newer | every bundled script and the plugin's two hooks | <https://nodejs.org> |
-| Playwright and a Chromium-family browser | the rendered tools only: `sketch_board`, `audit_page`, `motion_strip`, `interaction_check`, `contact_sheet`, `kit check`, `force check` | below |
+| Node 18 or newer | every bundled script and the plugin's hook | <https://nodejs.org> |
+| Playwright and a Chromium-family browser | the tools that open a page: `look`, `library look`, `audit_page`, `motion_strip`, `interaction_check`, `contact_sheet`, `kit check` | below |
 | Python 3.11 or newer | building the ZIP, the repository checks and the documentation site; not needed to use the skill | <https://www.python.org> |
 
 ## Optional: rendered tools
@@ -95,7 +95,7 @@ node skills/form-and-force/scripts/browser.mjs setup    # once; needs npm and th
 node skills/form-and-force/scripts/browser.mjs doctor   # what the tools will use
 ```
 
-The agent runs `setup` itself when a rendered tool finds nothing. Without a browser the skill still works: directions are compared from written frames, checks are static, and the report says which judgements had no rendered evidence. You can also install Playwright in the project (`npm i -D playwright && npx playwright install chromium`), or keep it in a directory of your own:
+The agent runs `setup` itself when a rendered tool finds nothing. Without a browser the skill still works, but nobody sees the page before you do, and the report says so. You can also install Playwright in the project (`npm i -D playwright && npx playwright install chromium`), or keep it in a directory of your own:
 
 ```bash
 mkdir -p ~/.cache/ffpw && cd ~/.cache/ffpw && npm i playwright && npx playwright install chromium
@@ -106,9 +106,8 @@ export FF_PLAYWRIGHT_DIR=~/.cache/ffpw
 
 ## What the skill writes on your machine
 
-- **The dealer's history:** `~/.form-and-force/history.json`. It holds the ids of dealt cards, and for each direction you record or choose, its idea in one line, typeface names, palette words and motion character, keyed by a hash of the project path. It is how consecutive projects are kept from resembling each other. Nothing is sent anywhere. Use `--no-history` to turn it off, or `FF_HISTORY` to move it.
-- **The build's working files:** `.ff/` in the project: the plan, one sketch per frame, the direction, the evidence the tools recorded and the finish gate's state. Add `.ff/` to the project's ignore file.
-- **Tool output:** inside a build the rendered tools write under `.ff/evidence/`; elsewhere under the system's temporary directory, unless given `--out`.
-- **The skill's cache:** `~/.cache/form-and-force/`, for the browser driver after `setup` and F.O.R.C.E.'s catalogue index.
+- **In your project:** `.ff/`, for pictures of the page and search results. Add it to the project's ignore file. Nothing in it is needed later.
+- **In your home folder:** `~/.form-and-force/library/`, pictures of reference sites and the references you add.
+- **A cache:** `~/.cache/form-and-force/`, for the browser driver after `setup`.
 
-Environment variables and the exact output locations are listed in [configuration](reference/configuration.md). If something does not work, see [troubleshooting](troubleshooting.md).
+Environment variables and exact locations are in [configuration](reference/configuration.md). If something does not work, see [troubleshooting](troubleshooting.md).

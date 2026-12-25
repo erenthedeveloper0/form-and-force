@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
-// Shared browser plumbing for the rendered tools (audit_page, sketch_board,
-// motion_strip, interaction_check, contact_sheet, gate, assets art), and a
+// Shared browser plumbing for the rendered tools (audit_page,
+// motion_strip, interaction_check, contact_sheet, library, look, assets), and a
 // command line that makes sure one exists.
 //
 // Why this matters: in 0.4.0 Playwright was looked for only in the current
@@ -113,6 +113,9 @@ export const glArgs = (gl = process.env.FF_GL, platform = process.platform) => (
   ? [`--use-angle=${ANGLE[platform]}`, '--enable-gpu', '--ignore-gpu-blocklist']
   : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']);
 export const GL_ARGS = glArgs();
+// For the tools that photograph and play real scenes: this computer's own graphics chip, except on Linux, where a server
+// often has none.
+export const SCENE_GL = glArgs(process.platform === 'linux' ? undefined : 'gpu');
 
 export async function launch(tool, executablePath = process.env.FF_CHROMIUM_PATH || null, { args = GL_ARGS } = {}) {
   const pw = loadPlaywright(tool);

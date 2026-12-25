@@ -45,13 +45,13 @@ Build A first, test it with the visuals stripped away, then dress it. A componen
 The visual layer answers to the direction, never to the library.
 
 - **From the device.** If the device is "the plan drawn to scale", the slider's track is a scale, its handle a vessel; if it is a type system, the navigation is set in it. A component that could be pasted into any site has not been constructed.
-- **From the language.** Its radii, rules, grounds and shadows are the system's tokens; its motion is the project's character ([motion-direction.md](motion-direction.md) §4), at the amplitude of its role.
+- **From the language.** Its radii, rules, grounds and shadows are the system's tokens; its motion is the project's character ([motion.md](motion.md)), at the amplitude of its role.
 - **From the composition.** It is placed and scaled as part of the scene, not dropped into a container. A gallery's rhythm is the page's rhythm.
 - **Premium is in the details that move.** How a state change is staged (what answers first, what follows), how an image is masked as it enters, how a hover anticipates without lag, how a drag feels at its edges: these are where a component reads as crafted. Decoration added on top is not.
 
 ## 4. Reasoning before building
 
-Answer these for each significant component before writing it, in the component spec ([assets/component-spec.md](../assets/component-spec.md)):
+Answer these for each significant component before writing it:
 
 1. **Purpose:** what the visitor needs to do or learn here.
 2. **The visual problem:** what is hard about showing it (too many items, unequal content, a sequence, a comparison).
@@ -77,7 +77,7 @@ Mega menus, overlay menus, drawers, sticky and scroll-aware headers, in-page ind
 
 Galleries, focus and collage cards, lightboxes, media that scales on scroll, video players.
 
-- **Premium means:** images enter with a reveal that belongs to the device (a crop that opens, a mask, a scale from slightly larger), focus states that let one image lead while others recede, and sequencing by distance and ratio ([colour-and-imagery.md](colour-and-imagery.md) §12–14).
+- **Premium means:** images enter with a reveal that belongs to the device (a crop that opens, a mask, a scale from slightly larger), focus states that let one image lead while others recede, and sequencing by distance and ratio.
 - **Foundation:** images are visible without the script; a lightbox is a dialog (focus inside, Escape, focus returns, arrows between items, the count stated); a hover preview has a tap equivalent; media that scales on scroll is scrubbed only where reduced motion is off and becomes a still image otherwise.
 - **Video:** muted and inline for autoplay, paused off screen and when the tab is hidden, a visible pause control past five seconds, a poster that holds the layout, captions for speech.
 - **Verify:** the audit's image facts (out of proportion, shown larger than the file) and the reveal probe; a hover-and-tap entry in the inventory.
@@ -106,7 +106,7 @@ Small components carry a large share of perceived quality and of defects.
 - **Buttons and hover:** an answer within 100 ms, a pressed state, a focus state as designed as the hover. Effects that stretch, ripple or fill run on transform and opacity, can be interrupted, and leave the label readable at every moment. A hover-only effect on a touch device does nothing; that is fine only when it carries no meaning.
 - **Custom cursors:** only where the pointer is a fine one; the system cursor stays for text and inputs; the follower runs on transform, stops when the pointer leaves the window, and is absent under reduced motion. A cursor that hides the real one or lags behind it is a defect.
 - **Text animation:** split text keeps an accessible copy (the original string on the parent, the pieces hidden from assistive technology), reflows on resize, and ends as plain text. Typing, scrambling and character-by-character reveals are short and once.
-- **Loaders:** only with a real wait (assets that must stream, a ritual that is the concept); honest progress or an honest indeterminate state; a skip; never on a return visit within the session ([motion-direction.md](motion-direction.md) §9).
+- **Loaders:** only with a real wait (assets that must stream, a ritual that is the concept); honest progress or an honest indeterminate state; a skip; never on a return visit within the session ([motion.md](motion.md)).
 
 ## 10. Finish checklist
 

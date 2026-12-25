@@ -1,6 +1,6 @@
 # Motion craft: values, recipes and lifecycles
 
-How to build the motion decided in [motion-direction.md](motion-direction.md). Every recipe uses the project's tokens from `motion_tokens.mjs`, ships with its reduced-motion version, and cleans up after itself. Check API details against the installed library versions.
+How to build the motion decided in [motion.md](motion.md). Every recipe uses the project's tokens from `motion_tokens.mjs`, ships with its reduced-motion version, and cleans up after itself. Check API details against the installed library versions.
 
 ## Contents
 1. Values by job
@@ -236,7 +236,7 @@ Trigger arrivals with one `IntersectionObserver` that adds a class and then stop
 ```
 Set `--i` per item (`style="--i: 0"`), from the lead outward. Where `pow()` is unsupported, write the delays printed by `motion_tokens.mjs`.
 
-- Cast first ([motion-direction.md](motion-direction.md) §6). Only leads and supports travel. Decoration fades in place.
+- Cast first. Only leads and supports travel. Decoration fades in place.
 - The whole group settles within roughly 300 to 400 ms in an interface; an Expressive arrival seen once may take longer.
 - Stagger the first handful of a long list and bring the rest in with the last.
 - Never stagger a container and its children, and never stagger anything opened often.
@@ -422,7 +422,7 @@ three.js and React Three Fiber lifecycles are in [creative-coding.md](creative-c
 
 ## 14. Testing motion
 
-- **See it:** `motion_strip.mjs` for the entrance, each designed interaction, an interruption (`--interrupt`), the way back (`--exit`), and the reduced version ([motion-direction.md](motion-direction.md) §12). Answer every question it raises, by changing the motion or by writing the reason it stays. When the note says the motion is shorter than the strip, re-run with the `--span` it suggests: easing cannot be read from two frames.
+- **See it:** `motion_strip.mjs` for the entrance, each designed interaction, an interruption (`--interrupt`), the way back (`--exit`), and the reduced version. Answer every question it raises, by changing the motion or by writing the reason it stays. When the note says the motion is shorter than the strip, re-run with the `--span` it suggests: easing cannot be read from two frames.
 - **Final state, not frames:** unit-test that a component reaches the right state and ARIA attributes after an interaction.
 - **Interruption:** trigger twice quickly, reverse midway, navigate away during a sequence.
 - **Reduced motion:** `audit_page.mjs` captures that frame; in Playwright tests use `browser.newContext({ reducedMotion: 'reduce' })`.
@@ -443,17 +443,17 @@ three.js and React Three Fiber lifecycles are in [creative-coding.md](creative-c
 | `late-response` | A declared delay before anything answers | A support hooked to the lead's landing, when the lead itself answers at once |
 | `keyframes-on-trigger` | A keyframe animation on something that can be triggered twice | A one-shot mark, such as a success tick, that cannot be re-triggered mid-flight |
 | `slow-exit` | The way back is longer than the way in | Almost never |
-| `long-entrance`, `long-sequence` | The interface performs while the person waits | A once-only arrival in the Expressive or Radical register |
+| `long-entrance`, `long-sequence` | The interface performs while the person waits | A once-only arrival that is the idea of the site |
 | `uniform-stagger` | Equal delays: a metronome | A mechanical rhythm the device calls for |
 | `too-many-movers` | Nothing was cast as still | A field whose marks are the content |
-| `nothing-moved` | No CSS or Web Animations ran | The gate said no; the motion is driven from script; or it is a touch viewport and the motion was hover-only |
+| `nothing-moved` | No CSS or Web Animations ran | Nothing was meant to move; the motion is driven from script; or it is a touch viewport and the motion was hover-only |
 | `reduced-still-moves` | Large travel survives reduced motion | Never |
 
 ## 15. Proving that every trigger fires
 
 A strip shows how one moment moves. It does not show that the moment happens every time: after a route change, on the third open, at 390 wide, under reduced motion, or when the visitor reverses halfway. Those are where motion breaks in practice, and they are checked by doing them.
 
-Write the **trigger inventory** while planning the motion ([assets/motion-score.md](../assets/motion-score.md)), and keep its executable half in `.ff/interactions.json`: for each designed interaction, the actions that start it, the state it must reach, the way back, and the state after that.
+Write the **trigger inventory** while planning the motion, and keep its executable half in `.ff/interactions.json`: for each designed interaction, the actions that start it, the state it must reach, the way back, and the state after that.
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/scripts/interaction_check.mjs" template > .ff/interactions.json   # then edit it
@@ -474,7 +474,7 @@ Without an inventory it still runs the generic probes: errors on load, the same 
 | Fails only when interrupted | A timeline that cannot reverse, a `transitionend` that never fires, a lock never released | Animate from the current value; treat `transitionend` as optional; release locks on cancel |
 | Hover works, a tap does nothing | The behaviour lives only in `:hover` or `mouseenter` | A tap or focus path, or the content visible without hover |
 
-A FAIL is a defect to fix, not a number to note. The jury reads the same report: a failure left open is recorded as `dead-interactions` or `broken-animation-states` ([jury.md](jury.md) §6). When the check itself is wrong (a selector in the plan that no longer exists, or a step that needs a `wait` because a hand-written animation loop is invisible to the settle check), correct the plan and run it again; never mark around it.
+A FAIL is a defect to fix, not a number to note. When the check itself is wrong (a selector in the plan that no longer exists, or a step that needs a `wait` because a hand-written animation loop is invisible to the settle check), correct the plan and run it again; never mark around it.
 
 ## 16. Route transitions and re-initialisation
 
@@ -493,7 +493,7 @@ Client-side routing turns one page into many, and every piece of motion code the
 - **Plain history or hash routing:** keep the current view's clean-up function and call it before rendering the next view.
 
 **Transitions themselves**
-- A page transition is a cut, a cover, a wipe or a shared element ([motion-direction.md](motion-direction.md) §9). It finishes, or can be skipped, within about 600 ms, and does not replay when the browser restores a page on back and forward.
+- A page transition is a cut, a cover, a wipe or a shared element. It finishes, or can be skipped, within about 600 ms, and does not replay when the browser restores a page on back and forward.
 - A second navigation during a transition wins: the first one's leave and enter are cancelled cleanly, and the page never rests between two views.
 - Under reduced motion the swap is a cut or a short fade, and every set-up still runs: reduced motion changes the movement, not the lifecycle.
 - A smooth-scroll library needs the same cycle: jump to the top without animation on swap, recompute its size after enter, and destroy it only when leaving the site's shell.

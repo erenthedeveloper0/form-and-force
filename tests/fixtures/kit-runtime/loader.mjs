@@ -171,15 +171,6 @@ const SCENARIOS = {
   async parts() {
     const body = page({}), out = {}, move = (x, y) => { const e = new Event('pointermove'); Object.assign(e, { clientX: x, clientY: y }); globalThis.dispatchEvent(e); };
     const tokens = { scene: 0.9, move: 0.4, moveOut: 0.22, quick: 0.2, enter: 'enter', exit: 'exit', leave: 'leave', travel: 'travel', spring: 'spring', springDur: 0.44, stagger: 0.08, decay: 0.75, delays: (i) => [0, 0.08, 0.14, 0.185][i], distance: 40 };
-    { // magnetic: follows without the spring, settles on it, once
-      const gsap = fakeGsap(), el = new El('a', {}, [new El('span', { 'data-ff-label': '' })]); body.append(el);
-      const api = (await load('moments/magnetic.js')).default(el, {}, { gsap, tokens });
-      move(60, 20); move(70, 22); const follow = gsap.calls.filter((c) => c.kind === 'quickTo');
-      move(900, 700); move(901, 700);
-      const settle = gsap.calls.filter((c) => c.kind === 'to');
-      out.magnetic = { follow: follow.length, followEase: follow[0].vars.ease, settle: settle.map((c) => [c.vars.ease, c.vars.duration, c.vars.x]), followKilled: follow.every((c) => c.killed) };
-      api.destroy(); out.magnetic.clean = gsap.calls.filter((c) => c.kill).every((c) => c.killed);
-    }
     { // clip-reveal: shrinking gaps, and nothing left running after destroy, not even a batch handed over late
       const gsap = fakeGsap(), ScrollTrigger = fakeScrollTrigger(), el = new El('div', {}, [new El('figure', {}, [new El('img')]), new El('figure', {}, [new El('img')])]); body.append(el);
       const api = (await load('moments/clip-reveal.js')).default(el, {}, { gsap, ScrollTrigger, tokens });

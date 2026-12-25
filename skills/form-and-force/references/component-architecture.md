@@ -26,7 +26,7 @@ Build a component system that is reusable without making everything look like a 
 
 ## 2. Custom component specification
 
-Write one per bespoke widget (template: assets/component-spec.md):
+Write one per bespoke widget:
 
 ```
 Name:
@@ -47,12 +47,12 @@ Testing strategy (unit for state, a11y checks, visual, interaction):
 
 ## 3. Token architecture
 
-Three tiers. Names carry meaning. Values come from the chosen key frame and are recorded with what they were derived from.
+Three tiers. Names carry meaning. Values come from the first screen you settled on and are recorded with what they were derived from.
 
 ```css
 :root {
-  /* 1. Primitives: raw values measured from the key frame. Never used directly in components. */
-  --ground-0: <value>;  --ink-0: <value>;  --signal-0: <value>;          /* colour-and-imagery.md §3 */
+  /* 1. Primitives: raw values measured from the first screen. Never used directly in components. */
+  --ground-0: <value>;  --ink-0: <value>;  --signal-0: <value>;
   --unit: <value>;                                                         /* the spacing unit, tied to the type's line-height */
 
   /* 2. Roles: what components reference */
@@ -61,18 +61,18 @@ Three tiers. Names carry meaning. Values come from the chosen key frame and are 
   --success: <value>; --warning: <value>; --danger: <value>; --info: <value>;
   --font-display: <family>; --font-text: <family>; --font-data: <family>;
   --text-display: clamp(<min>, <fluid>, <max>); --text-title: <value>; --text-body: <value>; --text-note: <value>;   /* typography.md §4 */
-  /* motion tokens are generated, not written: motion_tokens.mjs (motion-direction.md §4) */
+  /* motion tokens are generated, not written: motion_tokens.mjs */
 
   /* 3. Component tokens: only where one component needs a dial of its own */
   --<component>-<property>: <value>;
 }
 ```
 
-There are deliberately no example values here. A token block copied from documentation is a house style. Every value is a decision taken in the key frame.
+There are deliberately no example values here. A token block copied from documentation is a house style. Every value is a decision taken on the first screen.
 
 Coverage checklist: primitive colour · semantic colour (incl. states, data series, focus) · typography roles (family, size, weight, leading, tracking, features) · spacing scale · layout (columns, gutters, max widths, container sizes) · radius *logic* (by semantic role, not one value) · borders and separators · elevation (what is raised and why) · motion tokens · breakpoints and container rules · focus styles · interaction states (hover/press/selected/disabled) · z-index layers · theme variants (dark, high contrast, `forced-colors`).
 
-**Tokens encode the device.** Do not force every project into the same roundness, shadow, spacing scale or palette structure. Radius, elevation and line weight are material decisions ([colour-and-imagery.md](colour-and-imagery.md) §4).
+**Tokens encode the device.** Do not force every project into the same roundness, shadow, spacing scale or palette structure. Radius, elevation and line weight are material decisions.
 
 With Tailwind, map semantic tokens into the theme (v4: `@theme` in CSS; v3: `theme.extend` with CSS variables) so utilities use `bg-ground text-ink`, not raw palette classes.
 
@@ -87,7 +87,7 @@ Reuse should keep meaningful consistency without erasing individuality:
 ## 5. Building on existing libraries
 
 - If the project uses shadcn/ui, Radix, Base UI, React Aria, MUI, Mantine or similar, **keep the accessible behaviour and restyle through tokens and variants.** Don't fork every primitive.
-- Replace default theme tokens (`slop_scan` flags unchanged shadcn defaults) with tokens derived from the chosen key frame.
+- Replace default theme tokens (`slop_scan` flags unchanged shadcn defaults) with tokens derived from the design.
 - Wrap library primitives in project components with project naming and constrained props, so the library's whole API surface doesn't leak into product code.
 - Don't add a second component library to a project that already has one.
 

@@ -45,7 +45,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launch, parseViewports, sleep, slug, stamp, openTarget, toUrl } from './browser.mjs';
 import { ASSERT, LIFECYCLE, LIFECYCLE_READ, SETTLED, UNREVEALED, revealPass, waitSettled } from './page_probes.mjs';
-import { outDir, record } from './evidence.mjs';
+import { outDir } from './output.mjs';
 import { optionError } from './input.mjs';
 
 const argv = process.argv.slice(2);
@@ -498,5 +498,4 @@ else {
   console.log(`INTERACTIONS: ${report.status} · ${report.summary.passed} of ${report.summary.interactions} passed${report.summary.notRun ? `, ${report.summary.notRun} not run` : ''} · ${report.summary.probeFailures} probe failure(s)`);
   if (!inventory.length) console.log('No inventory was given: only the generic probes ran. Designed interactions need one (interaction_check.mjs template).');
 }
-record('interaction check', { target, pass: !failed, summary: report.summary });
 process.exit(failed ? 1 : 0);

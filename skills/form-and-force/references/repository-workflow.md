@@ -12,7 +12,6 @@ When the skill runs on an existing project, the first behaviour is investigation
 7. Running checks
 8. Greenfield projects
 9. Reporting
-10. Feedback between stages, and lessons kept
 
 ---
 
@@ -57,7 +56,7 @@ Before proposing changes, read:
 - Avoid lockfile churn: use the project's package manager and don't switch it.
 - No unreviewed dependency upgrades. If an upgrade is needed, say why and do it as a separate, explained step.
 - Make changes in coherent, reviewable steps rather than wholesale rewrites.
-- Keep sketches and tool output out of the source tree. Key frames go in a scratch folder such as `.ff/frames/` (add `.ff/` to the project's ignore file); the rendered tools write to the system's temporary directory unless given `--out`.
+- Keep sketches and tool output out of the source tree. They go in a scratch folder such as `.ff/` (add `.ff/` to the project's ignore file); the rendered tools write to the system's temporary directory unless given `--out`.
 - Commit or push only when the user asks.
 
 ## 4. Preserve architecture; choose tools by context
@@ -82,7 +81,7 @@ Never reinstall packages that are already present. Install locally (dev or prod 
 
 ## 6. Making changes
 
-1. Tokens and global foundations first (they change everything downstream). Extract them from the chosen key frame.
+1. Tokens and global foundations first (they change everything downstream). Extract them from the first screen you settled on.
 2. Then shared primitives and components.
 3. Then pages and sections, one coherent slice at a time.
 4. Then motion layered on the finished static composition.
@@ -111,15 +110,15 @@ Pre-existing failures are not yours to hide or silently fix. Report them separat
 ## 8. Greenfield projects
 
 With no existing project:
-- Choose the lightest stack that fits the mode (project-modes.md). A static marketing page may be plain HTML/CSS/JS or Astro. An app with routing and state may be React with Vite or Next.js. Say why.
+- Choose the lightest stack that fits the job. A static marketing page may be plain HTML/CSS/JS or Astro. An app with routing and state may be React with Vite or Next.js. Say why.
 - Set up typecheck, lint, a build, and Playwright (for `audit_page.mjs` and future tests) from the start.
 - Create tokens before components. Create an `.env.example`, not secrets.
 
 ## 9. Reporting
 
-Use assets/report-template.md. Include:
-- The direction: register, position, device, and the twin it had to beat. For a fix, one line saying no new direction was set.
-- The jury's marks with their evidence, the verdict, and the findings left open.
+Say, briefly:
+- The idea, in a sentence. For a fix, that nothing about the design was changed.
+- What you still find weak, and what is sample content.
 - Meaningful files changed (grouped by purpose), not a raw diff dump.
 - Commands run with their **actual** outcomes (pass, fail, not run, and why).
 - Evidence: audit summary lines, the paths to the first screen, flatplan, sheet and strips, scan counts before and after.
@@ -128,29 +127,3 @@ Use assets/report-template.md. Include:
 - Decisions that need the user (real proof assets, legal copy, brand approvals).
 
 Never claim a command passed unless it ran and passed.
-
-## 10. Feedback between stages, and lessons kept
-
-Work improves fastest when each stage hands the next what it learned, briefly. After each milestone of M work and above (the committed direction, the opening, each major section, a component, the motion and transitions, the narrow screens, the final inspection), write one checkpoint:
-
-```bash
-node "${CLAUDE_SKILL_DIR}/scripts/feedback.mjs" add --stage hero --source browser \
-  --keep "the plan reads at thumbnail size at 1440 and 390" \
-  --fix "headline wraps to four lines at 390; set it at 9vw" --next "carry the plan grid into the day sections"
-node "${CLAUDE_SKILL_DIR}/scripts/feedback.mjs" next --stage section     # before starting the next stage
-```
-
-- **Evidence only.** A checkpoint names its source: the browser, the audit, a strip, the interaction check, a test, the jury, a comparison or the user. An impression is not a source.
-- **Short.** At most five observations, about 120 tokens. Only what is new and actionable; the tool drops what was already recorded and says when an open fix has come back.
-- **Defects and suggestions apart.** `--fix` is an observed defect; `--suggest` is a matter of taste and is labelled as one. `--keep` records what works, so the next change does not undo it.
-- **Build on success.** A stage that worked is not restarted. Close fixes with `feedback.mjs done f2` once they are made and checked; `add --from .ff/jury.json` or `--from interactions.json` turns a record into a checkpoint without retyping it.
-
-**Lessons that outlast the project.** When a stage teaches something that would help the next project, record it as one sentence with its evidence and class (general, component, motion, technical, or project):
-
-```bash
-node "${CLAUDE_SKILL_DIR}/scripts/feedback.mjs" learn "Stagger reveals in reading order, not DOM order, when narrow layouts reorder" \
-  --class motion --evidence "jury finding at 390: captions arrived before their images"
-node "${CLAUDE_SKILL_DIR}/scripts/feedback.mjs" recall --stage motion --mode studio   # at the start of a stage
-```
-
-Project lessons (this client's preferences) stay in the project's `.ff/lessons.json`. The others go to a small store on this machine beside the history, as candidates; a candidate becomes a principle only when a second project confirms it or a person does (`--confirmed`). Similar lessons merge, candidates expire after six months, principles retire after eighteen without confirmation, the store keeps a fixed budget, and `retire <id>` removes one that proved wrong. Recall returns only principles and this project's lessons, at most five, chosen by stage and mode. Nothing leaves the machine, `--no-history` turns the store off, and a general lesson never names a client or holds an address.

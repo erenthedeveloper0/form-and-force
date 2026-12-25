@@ -46,8 +46,8 @@ Never rename the plugin (`form-and-force`): existing installs are recorded under
 
 | Surface | Built from | Contents |
 |---|---|---|
-| Claude Code plugin | The repository at the tag | `.claude-plugin/` and `skills/form-and-force/`; Claude Code reads the rest of the repository but uses only these |
-| Standalone ZIP | `tooling/package_skill.py` | One folder, `form-and-force/`: `SKILL.md`, `references/`, `scripts/`, `assets/` and `LICENSE`. No research, evals, tests, tooling, documentation or brand |
+| Claude Code plugin | The repository at the tag | `.claude-plugin/`, `hooks/` and `skills/form-and-force/`; Claude Code reads the rest of the repository but uses only these |
+| Standalone ZIP | `tooling/package_skill.py` | One folder, `form-and-force/`: `SKILL.md`, `references/`, `library/`, `scripts/`, `assets/` and `LICENSE`. No research, evals, tests, tooling, documentation or brand |
 | Documentation site | `site/build.py` | The pages in `site/nav.json`, built into `dist/site/` |
 
 ## Anthropic's plugin directory (optional)

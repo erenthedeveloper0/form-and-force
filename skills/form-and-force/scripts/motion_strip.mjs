@@ -32,7 +32,7 @@
 //                             so hover styles behind (hover: hover) correctly do not apply
 //   --reduced                 Add a second strip under prefers-reduced-motion: reduce
 //   --wait <ms>               Settle time after load before the trigger (default 1200)
-//   --out <dir>               Output directory (default: .ff/evidence/motion/… in a build, else <tmp>/ff-motion/<slug>-<time>)
+//   --out <dir>               Output directory (default: .ff/motion/… where there is a .ff folder, else <tmp>/ff-motion/…)
 //   --json                    Print the inventory as JSON
 //
 // Also measured: layout shift during the moment (something being pushed), and
@@ -48,7 +48,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SHEET_CSS, dataUri, esc, launch, parseViewports, renderHtml, sleep, slug, stamp, openTarget } from './browser.mjs';
 import { waitStill } from './page_probes.mjs';
-import { outDir, record } from './evidence.mjs';
+import { outDir } from './output.mjs';
 import { optionError } from './input.mjs';
 
 const args = process.argv.slice(2);
@@ -383,7 +383,7 @@ const hint = spanHint(runs[0]);
 
 const strip = (r) => `<h2>${r.tag === 'reduced' ? 'prefers-reduced-motion: reduce' : 'full motion'} · ${esc(opts.trigger)}${trigger.kind === 'scroll' ? '' : ` · slowed ×${opts.rate}`}</h2><div class="strip">${r.frames.map((f) => `<figure><img src="${dataUri(f.file)}"><figcaption>${esc(f.label)}</figcaption></figure>`).join('')}</div>`;
 const perRow = runs[0].frames.length <= 8 ? runs[0].frames.length : Math.ceil(runs[0].frames.length / Math.ceil(runs[0].frames.length / 8));
-// The picture does not say whose page it is: strips are what jurors choose between without being told. The report says it.
+// The picture does not say whose page it is: strips are compared without being told. The report says it.
 const html = `<!doctype html><meta charset="utf-8"><style>${SHEET_CSS} .strip{display:grid;grid-template-columns:repeat(${perRow},max-content);gap:6px} .strip img{height:${perRow > 6 ? 200 : 260}px}</style><h1>motion strip</h1>${runs.map(strip).join('')}`;
 const sheet = await renderHtml(browser, html, path.join(dir, 'strip.jpg'), { quality: 74 });
 await browser.close();
@@ -395,7 +395,6 @@ const report = { url, trigger: opts.trigger, before: opts.before, rate: opts.rat
     animations: r.animations.map((a) => ({ ...a, easing: easeName(a.easing) })), exitAnimations: r.exitAnimations.map((a) => ({ ...a, easing: easeName(a.easing) })),
     questions: r.questions, errors: r.errors })) };
 fs.writeFileSync(path.join(dir, 'motion.json'), JSON.stringify(report, null, 2));
-record('motion strip', { target: opts.target, trigger: opts.trigger, width: parseInt(opts.viewport, 10) || null, reduced: runs.length > 1, strip: sheet, file: path.join(dir, 'motion.json') });
 
 if (opts.json) console.log(JSON.stringify(report, null, 2));
 else {

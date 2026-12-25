@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
-// Deal a palette as tokens, not as adjectives. A palette is a strategy (how much
+// A palette as tokens, not as adjectives. A palette is a strategy (how much
 // of the page is colour and where it sits) and a hue (which colour), computed in
 // OKLCH so lightness means what it says, then corrected until every text pair
-// passes WCAG contrast. start.mjs deals one per frame; you can also run it alone.
+// passes WCAG contrast.
 //
-// Why a script: asked for colour, an agent picks the same few palettes every
-// time. Today that is cream paper with a terracotta accent, or near-black with a
-// violet glow. Hue is drawn away from those defaults and from your recent
-// projects, and each frame of a hand gets a different strategy.
+// Give it the hue the subject has. Without one it draws a hue away from the two
+// palettes generated pages keep returning to, cream with terracotta and near-black
+// with a violet glow: a way out of a habit, not a reason for a colour.
 //
 // Usage:
 //   node palette.mjs [--strategy <id>] [--hue <deg>] [--seed <text>] [--avoid 30,140] [--json]

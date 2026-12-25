@@ -1,17 +1,15 @@
 # SPDX-License-Identifier: MIT
-"""Regression tests for the tools that open a browser: the page audit, the
-sketch board, the motion strip and the interaction check, run on the fixture
-pages in tests/fixtures/pages.
+"""Regression tests for the tools that open a browser: the look at a page, the
+audit, the motion strip and the interaction check, run on the fixture pages in
+tests/fixtures/pages.
 
 They need Playwright with Chromium, which this repository never installs. Set
 FF_PLAYWRIGHT_DIR to a directory that has it (see docs/development/testing.md) and they
 run; otherwise every test here is reported as skipped, never as passed.
-
-FF_UPDATE_FACTS=1 also rewrites tests/fixtures/facts/*.json from this run, for
-the browser-free threshold tests in test_creative_method.py.
 """
 import http.server
 import json
+from concurrent.futures import ThreadPoolExecutor
 import os
 import shutil
 import subprocess
@@ -24,10 +22,7 @@ from support import NODE, ROOT, playwright_dir, run
 
 SCRIPTS = Path(ROOT, "skills", "form-and-force", "scripts")
 PAGES = Path(ROOT, "tests", "fixtures", "pages")
-FACTS = Path(ROOT, "tests", "fixtures", "facts")
 PW = playwright_dir()
-# Fixture pages whose structure the signature is tested on: two stock pages and four that are not.
-SIGNED = ("split-saas", "editorial", "dashboard", "portfolio-type", "product-artefact")
 needs_browser = unittest.skipUnless(PW, "set FF_PLAYWRIGHT_DIR to a Playwright install to run the rendered-tool tests")
 
 
@@ -72,90 +67,77 @@ class Rendered(unittest.TestCase):
 
 
 @needs_browser
+class LookAtAPage(Rendered):
+    """look.mjs: the pictures the agent works from, the faults a script can be sure of, and questions for the rest."""
+
+    def look(self, page, *args):
+        out = run([NODE, str(SCRIPTS / "look.mjs"), str(PAGES / page), "--out", str(Path(self.tmp, page)), *args], env={**os.environ, "FF_PLAYWRIGHT_DIR": PW or ""}, cwd=self.tmp)
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        return out.stdout
+
+    def test_three_widths_are_pictures_to_open_and_a_good_page_has_no_faults(self):
+        said = self.look("directed.html")
+        for name in ("desktop", "tablet", "phone"):
+            self.assertIn(f"{name}.jpg", said)
+            self.assertGreater(jpeg_size(Path(self.tmp, "directed.html", f"{name}.jpg"))[0], 380)
+        self.assertNotIn("\nFAULTS\n", said)
+
+    def test_what_is_broken_is_a_fault_and_what_is_common_is_a_question(self):
+        said = self.look("defects.html", "--only", "desktop,phone")
+        faults = said.split("\nFAULTS\n", 1)[1].split("\nASKS\n")[0]
+        self.assertIn("scrolls sideways", faults)
+        self.assertRegex(faults, r"did not load|broken")
+        habits = self.look("generic.html", "--only", "desktop")
+        self.assertIn("\nASKS\n", habits)
+        self.assertNotIn("score", habits.lower(), "a script does not judge beauty")
+
+    def test_one_section_can_be_seen_alone(self):
+        self.look("directed.html", "--only", "desktop", "--at", "footer")
+        self.assertEqual([p.name for p in Path(self.tmp, "directed.html").glob("desktop*.jpg")][:1], ["desktop.jpg"])
+
+
+@needs_browser
 class AuditPage(Rendered):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.reports = {}
-        for name in ("generic", "directed", "collision", "habits", *SIGNED):
-            out = tool("audit_page.mjs", PAGES / f"{name}.html", "--out", Path(cls.tmp, name), "--wait", "300",
-                       "--scroll-shots", "1", "--focus-steps", "5", "--plan-tiles", "8", "--json")
-            assert out.returncode == 0, out.stderr[-600:]
-            cls.reports[name] = json.loads(out.stdout)[0]
-        if os.environ.get("FF_UPDATE_FACTS") == "1":
-            FACTS.mkdir(parents=True, exist_ok=True)
-            for name in ("generic", "directed", *SIGNED):
-                design = dict(cls.view(name, "1440x900")["design"])
-                design.pop("read", None)
-                (FACTS / f"{name}.json").write_text(json.dumps(design, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        names = ("directed", "collision", "habits")
+        audit = lambda name: tool("audit_page.mjs", PAGES / f"{name}.html", "--out", Path(cls.tmp, name), "--wait", "300", "--viewports", "quick",
+                                  "--scroll-shots", "1", "--focus-steps", "5", "--plan-tiles", "8", "--json")
+        with ThreadPoolExecutor(3) as pool:
+            for name, out in zip(names, pool.map(audit, names)):
+                assert out.returncode == 0, out.stderr[-600:]
+                cls.reports[name] = json.loads(out.stdout)[0]
 
     @classmethod
     def view(cls, name, viewport):
         return next(v for v in cls.reports[name]["viewports"] if v["viewport"] == viewport)
 
-    def questions(self, name, viewport="1440x900"):
-        return {q["id"] for q in self.view(name, viewport)["design"]["read"]["questions"]}
-
     def test_evidence_files_are_written(self):
-        for name in ("generic", "directed"):
-            for image in ("first.jpg", "flatplan.jpg", "sheet.jpg", "report.json"):
-                path = Path(self.tmp, name, image)
-                self.assertTrue(path.is_file() and path.stat().st_size > 2000, f"{name}/{image}")
+        for image in ("first.jpg", "flatplan.jpg", "sheet.jpg", "report.json"):
+            path = Path(self.tmp, "directed", image)
+            self.assertTrue(path.is_file() and path.stat().st_size > 2000, image)
 
-    def test_default_page_raises_the_questions_a_jury_would_ask(self):
-        asked = self.questions("generic")
-        for expected in ("scale-contrast", "centred", "caps-labels", "even-pacing", "moulds", "one-surface",
-                         "transition-all", "one-duration", "default-easing"):
-            self.assertIn(expected, asked)
-
-    def test_directed_page_raises_none_and_clears_the_measurable_floor(self):
+    def test_a_sound_page_clears_the_floor(self):
         for viewport in ("1440x900", "390x844"):
-            self.assertEqual(self.questions("directed", viewport), set(), viewport)
             v = self.view("directed", viewport)
             self.assertLessEqual(v["horizontalOverflowPx"], 1, "the oversized numerals must not cause overflow")
-            self.assertEqual((v["h1Count"], v["deadLinks"], v["unnamedControls"]), (1, 0, []))
-        self.assertGreater(self.view("directed", "1440x900")["design"]["type"]["foldScaleRatio"], 8)
+            self.assertEqual((v["h1Count"], v["deadLinks"], v["unnamedControls"], v["textCollisions"]), (1, 0, [], []))
         self.assertGreaterEqual(self.reports["directed"]["viewports"][-1]["motion"]["reducedMotionCssRules"], 1)
 
-    def test_facts_are_reported_as_facts(self):
-        design = self.view("generic", "1440x900")["design"]
-        self.assertGreater(design["type"]["centredShare"], 0.9)
-        self.assertGreaterEqual(design["repetition"]["textCardGroups"], 3)
-        self.assertEqual(design["surfaces"]["distinctRadii"], 1)
-        self.assertEqual(design["type"]["bodyPx"], 16)
-        self.assertEqual(self.view("directed", "1440x900")["design"]["type"]["bodyPx"], 17)
-        self.assertEqual(self.view("directed", "1440x900")["design"]["repetition"]["textCardGroups"], 0, "table rows are not cards")
+    def test_the_report_judges_no_design(self):
+        text = json.dumps(self.reports["habits"])
+        for word in ('"design"', '"taste"', '"layout"', '"questions"'):
+            self.assertNotIn(word, text)
 
-    def test_the_signature_names_each_page_for_what_it_is(self):
-        heroes = {name: self.view(name, "1440x900")["design"]["read"]["signature"]["hero"] for name in ("generic", "directed", *SIGNED)}
-        self.assertEqual(heroes["generic"], "centred-stack")
-        self.assertEqual(heroes["split-saas"], "split")
-        self.assertEqual(heroes["directed"], "type-mass")
-        self.assertEqual(heroes["portfolio-type"], "type-mass")
-        self.assertEqual(heroes["dashboard"], "tool")
-        self.assertEqual(heroes["product-artefact"], "artefact")
-        self.assertIn("stock-sequence", self.questions("split-saas"), "the twin with a picture in it is seen")
-        for name in ("directed", "editorial", "dashboard", "portfolio-type", "product-artefact"):
-            self.assertNotIn("stock-sequence", self.questions(name), name)
-
-    def test_a_figure_larger_than_the_headline_does_not_stand_in_for_it(self):
-        # A £62 in the middle of the screen was read as the headline, and the page as a centred stack.
-        out = tool("audit_page.mjs", PAGES / "price-first.html", "--out", Path(self.tmp, "price-first"), "--wait", "200",
-                   "--viewports", "1440x900", "--scroll-shots", "1", "--focus-steps", "1", "--json")
-        self.assertEqual(out.returncode, 0, out.stderr[-600:])
-        hero = json.loads(out.stdout)[0]["viewports"][0]["design"]["hero"]
-        self.assertEqual(hero["headingPx"], 90, "the largest text is still a fact about scale")
-        self.assertGreater(hero["headingWidthShare"], 0.8, "the place is the headline's")
-
-    def test_words_under_a_drawing_are_read_and_a_form_is_not_a_row_of_empty_boxes(self):
+    def test_words_under_a_drawing_are_read(self):
         out = tool("audit_page.mjs", PAGES / "drawn-over.html", "--out", Path(self.tmp, "drawn-over"), "--wait", "200",
                    "--viewports", "1440x900", "--scroll-shots", "1", "--focus-steps", "1", "--json")
         self.assertEqual(out.returncode, 0, out.stderr[-600:])
-        design = json.loads(out.stdout)[0]["viewports"][0]["design"]
-        over = design["layering"]["unreadableOverPicture"]
+        over = json.loads(out.stdout)[0]["viewports"][0]["unreadableOverPicture"]
         self.assertEqual(len(over), 1, over)
         self.assertIn("These words stand under", over[0])
-        self.assertNotIn("empty-box", json.dumps(design), "a field is empty because it waits for an answer")
 
     def test_a_check_that_breaks_on_a_page_is_named_and_not_counted_as_clean(self):
         page = Path(self.tmp, "no-canvas.html")
@@ -165,27 +147,24 @@ class AuditPage(Rendered):
         self.assertEqual(out.returncode, 0, out.stderr[-600:])
         self.assertIn("not measured on this page, so check by hand: letters cut off", out.stdout)
 
-    def test_habits_of_generated_pages_are_questioned_on_the_drawn_page(self):
-        asked = self.questions("habits")
-        for expected in ("text-over-picture", "stat-row", "glow", "empty-box", "boxed-in", "split-run", "text-heavy", "no-second-scene"):
-            self.assertIn(expected, asked)
-        self.assertLessEqual({"heading-over-grid", "one-mould", "stock-actions"}, self.questions("generic"))
-        self.assertLessEqual({"icon-row", "stock-actions"}, self.questions("split-saas"))
-        habits = {"text-over-picture", "stat-row", "glow", "empty-box", "boxed-in", "split-run", "text-heavy", "no-second-scene",
-                  "heading-over-grid", "one-mould", "icon-row", "stock-actions"}
-        for name in ("directed", "editorial", "dashboard", "portfolio-type", "product-artefact"):
-            self.assertEqual(self.questions(name) & habits, set(), name)
-
     def test_only_the_words_that_cannot_be_read_are_named(self):
-        over = self.view("habits", "1440x900")["design"]["layering"]["unreadableOverPicture"]
+        over = self.view("habits", "1440x900")["unreadableOverPicture"]
         self.assertEqual(len(over), 1, over)
         self.assertIn("Pale words", over[0])
         self.assertNotIn("over", self.view("habits", "1440x900")["plan"], "the working pictures stay out of the report")
 
     def test_text_collision_is_seen_only_where_it_happens(self):
-        self.assertIn("text-collision", self.questions("collision", "390x844"))
-        self.assertNotIn("text-collision", self.questions("collision", "1440x900"))
-        self.assertEqual(self.view("directed", "390x844")["design"]["layering"]["textCollisions"], 0)
+        self.assertTrue(self.view("collision", "390x844")["textCollisions"])
+        self.assertEqual(self.view("collision", "1440x900")["textCollisions"], [])
+
+    def test_what_a_page_may_weigh_can_be_set_for_the_job(self):
+        folder = Path(self.tmp, "heavy")
+        folder.mkdir()
+        folder.joinpath("app.js").write_text("".join(f"const n{i} = '{i * 7919 % 104729:x}';\n" for i in range(2000)), encoding="utf-8")
+        folder.joinpath("index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Heavy</title><h1>One</h1><script src="app.js"></script></html>', encoding="utf-8")
+        out = tool("audit_page.mjs", folder / "index.html", "--out", Path(self.tmp, "weight"), "--wait", "100", "--viewports", "1440x900", "--scroll-shots", "1",
+                   "--focus-steps", "1", "--no-reduced", "--script-kb", "1")
+        self.assertRegex(out.stdout, r"FLOOR \(hard blockers\): FAIL.*scripts weigh \d+ KB compressed \(limit 1\)")
 
 
 @needs_browser
@@ -214,33 +193,6 @@ class RenderedDefects(Rendered):
         self.assertTrue(detail[0]["el"].startswith("div.too-wide"))
         self.assertEqual(detail[0]["excess"], detail[0]["right"] - 390)
         self.assertGreaterEqual(detail[0]["nested"], 1)
-
-
-@needs_browser
-class SketchBoard(Rendered):
-    def test_same_composition_with_new_words_is_caught(self):
-        reworded = Path(self.tmp, "reworded.html")
-        text = (PAGES / "generic.html").read_text(encoding="utf-8")
-        reworded.write_text(text.replace("Unlock seamless teamwork", "Payroll without the paperwork").replace("#6366f1", "#0f766e"), encoding="utf-8")
-        report = self.json(tool("sketch_board.mjs", PAGES / "directed.html", PAGES / "generic.html", reworded,
-                                "--out", Path(self.tmp, "board"), "--wait", "300", "--json"))
-        pairs = {p["pair"]: p for p in report["pairs"]}
-        self.assertTrue(pairs["B/C"]["tooClose"], "a reworded copy is the same composition")
-        self.assertFalse(pairs["A/B"]["tooClose"])
-        self.assertLess(pairs["A/B"]["layoutSimilarity"], 0.5)
-        self.assertTrue(Path(report["board"]).is_file())
-        self.assertEqual([f["label"] for f in report["frames"]], ["A", "B", "C"])
-        self.assertGreaterEqual(pairs["B/C"]["structureSimilarity"], 0.8)
-        self.assertTrue(pairs["B/C"]["sameStructure"])
-        self.assertLess(pairs["A/B"]["structureSimilarity"], 0.5)
-        board = Path(self.tmp, "board", "board.json")
-        gate = json.loads(tool("uniqueness.mjs", board, "--no-history", "--json").stdout)
-        self.assertEqual(next(c["status"] for c in gate["checks"] if c["id"] == "frames B/C"), "FAIL")
-
-    def test_refusals_need_no_browser_time(self):
-        self.assertEqual(tool("sketch_board.mjs").returncode, 2)
-        self.assertEqual(tool("sketch_board.mjs", "no-such-frame.html").returncode, 2)
-        self.assertEqual(tool("sketch_board.mjs", PAGES / "directed.html", "--viewports", "1440").returncode, 2)
 
 
 @needs_browser
@@ -305,7 +257,7 @@ class MotionStrip(Rendered):
     def test_a_moment_that_comes_after_a_while_is_waited_for(self):
         page = Path(self.tmp, "late.html")
         page.write_text("""<!doctype html><html lang="en"><title>x</title><style>body{margin:0;height:3000px}#go{position:absolute;top:1300px;left:40px;transition:transform 300ms ease-out}#go.gone{transform:translateX(200px)}</style><button id="go">Brake</button><script>
-let at=0;addEventListener('scroll',()=>{if(!at&&scrollY>800)at=setTimeout(()=>go.classList.add('here'),1500)});go.onclick=()=>go.classList.contains('here')&&go.classList.add('gone')</script>""", encoding="utf-8")
+let at=0;addEventListener('scroll',()=>{if(!at&&scrollY>800)at=setTimeout(()=>go.classList.add('here'),4000)});go.onclick=()=>go.classList.contains('here')&&go.classList.add('gone')</script>""", encoding="utf-8")
         film = lambda *more: self.strip(page, "--trigger", "click:#go", "--before", "scroll:1000", "--span", "400", *more)["runs"][0]["animations"]
         self.assertEqual([a["props"] for a in film("--until", "#go.here")], [["transform"]])
         self.assertEqual(film(), [], "without the wait the press comes before there is anything to press")
@@ -426,25 +378,33 @@ class HeldScenes(Rendered):
         self.assertEqual(view["clippedText"], [])
 
     def test_a_screen_is_photographed_when_it_has_come_to_rest(self):
+        late = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Late</title><meta name="viewport" content="width=device-width"><style>
+body{margin:0}h1{position:absolute;margin:0}section{height:100vh}#late{transition:background-color .4s .5s linear}#late.in{background:#101010}</style></head><body><main><h1>One</h1><section></section><section></section><section id="late"></section></main><script>
+new IntersectionObserver((e)=>late.classList.toggle('in',e.at(-1).intersectionRatio>.8),{threshold:[0,.8,.95]}).observe(late)</script></body></html>"""
+        plans = []
+        for name, source in (("late", late), ("always-dark", late.replace('id="late"', 'style="background:#101010"').split("<script>")[0] + "</body></html>")):
+            page = Path(self.tmp, f"{name}.html")
+            page.write_text(source, encoding="utf-8")
+            self.json(tool("audit_page.mjs", page, "--out", Path(self.tmp, name), "--wait", "200", "--viewports", "390x844", "--scroll-shots", "0", "--focus-steps", "0", "--no-reduced", "--json"))
+            plans.append(Path(self.tmp, name, "flatplan.jpg"))
+        self.assertEqual(self.seen_apart(*plans), 0, "the last screen goes dark half a second after one arrives, and is photographed dark")
         page = Path(self.tmp, "late.html")
-        page.write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Late</title><meta name="viewport" content="width=device-width"><style>
-body{margin:0}section{height:100vh}#late{transition:background-color .4s .5s linear}#late.in{background:#101010}</style></head><body><main><h1>One</h1><section></section><section></section><section id="late"></section></main><script>
-new IntersectionObserver((e)=>late.classList.toggle('in',e.at(-1).intersectionRatio>.8),{threshold:[0,.8,.95]}).observe(late)</script></body></html>""", encoding="utf-8")
-        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "late"), "--wait", "200", "--viewports", "390x844", "--scroll-shots", "0", "--focus-steps", "0", "--no-reduced", "--json")
-        self.assertEqual(self.json(out)[0]["viewports"][0]["design"]["pacing"]["groundChanges"], 1, "the last screen goes dark half a second after one arrives")
         film = tool("motion_strip.mjs", page, "--trigger", "scroll:0-2500", "--frames", "3", "--wait", "200", "--viewport", "390x844", "--out", Path(self.tmp, "late-film"), "--json")
         self.assertEqual(self.json(film)["runs"][0]["frames"][-1][-9:], ", at rest")
 
     def test_the_first_screen_is_the_top_of_a_page_that_still_glides(self):
-        page = Path(self.tmp, "glide.html")
-        page.write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Glide</title><meta name="viewport" content="width=device-width"><style>
+        glide = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Glide</title><meta name="viewport" content="width=device-width"><style>
 body{margin:0;background:#fff}section{height:100vh}#top{background:#101010}h1{margin:0;color:#fff}</style></head><body><main><section id="top"><h1>One</h1></section><section></section><section></section><section></section><section></section></main><script>
 let to=0,at=0,on=false;const step=()=>{at+=(to-at)*.04;scrollTo(0,at);if(Math.abs(to-at)>1)requestAnimationFrame(step);else on=false};
-addEventListener('wheel',(e)=>{e.preventDefault();if(!on)at=to=scrollY;to=Math.min(document.body.scrollHeight-innerHeight,to+e.deltaY);if(!on){on=true;requestAnimationFrame(step)}},{passive:false})</script></body></html>""", encoding="utf-8")
-        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "glide"), "--wait", "200", "--viewports", "1024x768", "--scroll-shots", "2", "--plan-tiles", "3", "--focus-steps", "0", "--no-reduced", "--json")
-        view = self.json(out)[0]["viewports"][0]
-        self.assertGreater(view["scrollYAfter"], 300, "the wheel moved it")
-        self.assertEqual(view["design"]["pacing"]["groundChanges"], 1, "dark first, light from there on: the first picture is the top, not where the glide had got to")
+addEventListener('wheel',(e)=>{e.preventDefault();if(!on)at=to=scrollY;to=Math.min(document.body.scrollHeight-innerHeight,to+e.deltaY);if(!on){on=true;requestAnimationFrame(step)}},{passive:false})</script></body></html>"""
+        plans = []
+        for name, source in (("glide", glide), ("plain", glide.split("<script>")[0] + "</body></html>")):
+            page = Path(self.tmp, f"{name}.html")
+            page.write_text(source, encoding="utf-8")
+            view = self.json(tool("audit_page.mjs", page, "--out", Path(self.tmp, name), "--wait", "200", "--viewports", "1024x768", "--scroll-shots", "2", "--plan-tiles", "3", "--focus-steps", "0", "--no-reduced", "--json"))[0]["viewports"][0]
+            self.assertGreater(view["scrollYAfter"], 300, "the wheel moved it")
+            plans.append(Path(self.tmp, name, "flatplan.jpg"))
+        self.assertEqual(self.seen_apart(*plans), 0, "dark first, light from there on: the first picture is the top, not where the glide had got to")
 
     def test_the_sheets_a_juror_gets_do_not_say_where_the_page_is(self):
         sheets = []
@@ -592,7 +552,7 @@ class WithoutABrowser(unittest.TestCase):
             # One with a global install has it on NODE_PATH, or in the ~/.node_modules Node also searches.
             env = {**{k: v for k, v in os.environ.items() if k not in ("FF_PLAYWRIGHT_DIR", "NODE_PATH")},
                    "XDG_CACHE_HOME": cache, "HOME": cache, "USERPROFILE": cache}
-            for script, args in (("audit_page.mjs", [PAGES / "directed.html"]), ("sketch_board.mjs", [PAGES / "directed.html"]),
+            for script, args in (("audit_page.mjs", [PAGES / "directed.html"]), ("look.mjs", [PAGES / "directed.html"]),
                                  ("motion_strip.mjs", [PAGES / "directed.html", "--trigger", "load"]), ("contact_sheet.mjs", [empty]),
                                  ("interaction_check.mjs", [PAGES / "directed.html"])):
                 out = run([NODE, str(SCRIPTS / script), *map(str, args)], env=env, cwd=empty)

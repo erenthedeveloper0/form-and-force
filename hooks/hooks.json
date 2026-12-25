@@ -1,5 +1,5 @@
 {
-  "description": "Form & Force: load the skill before design work starts, and keep a build open until its finish gate has run.",
+  "description": "Form & Force: load the skill before design work starts. It never blocks a prompt or a finish.",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -8,17 +8,6 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/form-and-force/scripts/activate.mjs\" --hook",
             "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/form-and-force/scripts/gate.mjs\" --hook",
-            "timeout": 90
           }
         ]
       }

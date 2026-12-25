@@ -64,18 +64,16 @@ const SCENARIOS = {
   },
   // What runs by itself stops off screen, and while the page is paused; the reader's own button still wins.
   async idle() {
-    html('idle.html', `<div class="gap"></div><div data-ff="marquee"><div data-ff-row><span>One&nbsp;</span><span>Two&nbsp;</span><span>Three&nbsp;</span></div></div>
+    html('idle.html', `${H1}<div class="gap"></div>
 <figure id="set" data-ff="image-dissolve" data-ff-opts='{"interval":0.25,"duration":0.1}' style="width:400px;height:260px;margin:0">${PICTURES.slice(0, 3).map((p) => `<img src="${p}" alt="">`).join('')}</figure>
-<div id="field" data-ff="noise-field" style="height:200px;--ff-c1:#fff;--ff-c2:#000"></div><div class="gap"></div>`);
+<div id="field" data-ff="contour" style="height:200px;--ff-c1:#fff;--ff-c2:#000"></div><div class="gap"></div>`);
     const page = await open('idle.html');
-    await until(page, () => ['marquee', 'image-dissolve', 'noise-field'].every((id) => document.querySelector(`[data-ff="${id}"]`).dataset.ffMounted === '1'));
-    const row = () => page.$eval('[data-ff-row]', (r) => new DOMMatrix(getComputedStyle(r).transform).m41);
-    const moves = async () => { const a = await row(); await sleep(350); return Math.abs((await row()) - a) > 0.5; };
+    await until(page, () => ['image-dissolve', 'contour'].every((id) => document.querySelector(`[data-ff="${id}"]`).dataset.ffMounted === '1'));
     const turns = () => page.evaluate(() => new Promise((res) => { let n = 0; const ob = new MutationObserver(() => { n++; }); ob.observe(document.querySelector('#set'), { subtree: true, attributes: true, attributeFilter: ['class'] }); setTimeout(() => { ob.disconnect(); res(n > 0); }, 900); }));
     const draws = () => page.evaluate(async () => { const s = document.querySelector('#field').ffPart.surface.state, a = s.t; await new Promise((r) => setTimeout(r, 300)); return s.t - a > 0.05; });
-    const look = async () => ({ marquee: await moves(), dissolve: await turns(), field: await draws() });
+    const look = async () => ({ dissolve: await turns(), field: await draws() });
     const to = async (y) => { await page.evaluate((v) => scrollTo(0, v), y); await sleep(250); };
-    const place = await page.$eval('[data-ff="marquee"]', (m) => m.getBoundingClientRect().top + scrollY - 200);
+    const place = await page.$eval('#set', (m) => m.getBoundingClientRect().top + scrollY - 200);
     const out = { away: await look() };
     await to(place); out.here = await look();
     const starts = await page.evaluate(() => ScrollTrigger.getAll().map((t) => [t.start, t.end]));
@@ -85,8 +83,8 @@ const SCENARIOS = {
     out.goesOn = await page.evaluate(async (was) => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); const now = document.querySelector('#field').ffPart.surface.state.t; return now >= was && now - was < 0.4; }, t);
     out.resumed = await look();
     out.samePlaces = JSON.stringify(starts) === JSON.stringify(await page.evaluate(() => ScrollTrigger.getAll().map((x) => [x.start, x.end])));
-    await page.evaluate(() => document.querySelector('[data-ff="marquee"] .ff-marquee-pause').click());
-    await to(0); await to(place); out.ownButton = await moves();
+    await page.evaluate(() => document.querySelector('#set .ff-pause').click());
+    await to(0); await to(place); out.ownButton = await turns();
     return out;
   },
   // ink-trail: transparent until the hand moves, rebuilt after a lost context, gone with its section, and no canvas without WebGL.

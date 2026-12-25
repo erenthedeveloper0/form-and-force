@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: notes-beside-the-line</title>
+<!-- Kit section "notes-beside-the-line". An essay whose notes stand beside the sentence they belong to, and whose pictures step out of the column to the edge of the page. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #fffdf8; --ff-surface: #ece6d8; --ff-ink: #1a1713; --ff-muted: #5d554a; --ff-line: #b9ae9c; --ff-accent: #b3260d; --ff-accent-text: #b3260d; --ff-on-accent: #fff; --font-display: 'Spectral', Georgia, serif; --font-text: 'Spectral', Georgia, serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="notes-beside-the-line"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px); --line: 33.4cqi; container-type: inline-size; padding: 11vh 0 12vh;
+    /* one line at a third carries everything: the text begins on it, the notes end before it */
+    & .nl-text { box-sizing: border-box; margin-left: var(--line); padding-right: var(--gut); max-width: 36em; font: 400 clamp(19px, 1.45vw, 24px)/1.52 var(--font-text); counter-reset: note; }
+    & h2 { margin: 0 0 0.5em -0.04em; max-width: 13ch; font: 300 clamp(40px, 5.4vw, 96px)/0.98 var(--font-display); letter-spacing: -0.035em; }
+    & p { margin: 0; text-wrap: pretty; } & p + p { text-indent: 1.6em; } & .nl-first { margin-bottom: 1.2em; font-size: 1.32em; line-height: 1.36; }
+    & .nl-first + p { text-indent: 0; }
+    /* a note floats out into the margin and stands at the height of its own sentence */
+    & small { float: left; clear: left; width: 21cqi; margin: 0.3em 0 1em calc(-21cqi - var(--gut)); font: italic 400 clamp(16px, 1.08vw, 18px)/1.38 var(--font-text); color: var(--ff-muted); text-align: right; text-indent: 0; } & small::before { counter-increment: note; content: counter(note) '. '; color: var(--ff-accent-text); font-style: normal; } & sup { color: var(--ff-accent-text); font-size: 0.7em; line-height: 0; }
+    & figure { margin: 1.6em 0 1.8em; width: calc(100cqi - var(--line)); max-width: none; clear: left; } & figure img { display: block; width: 100%; height: clamp(280px, 62vh, 720px); object-fit: cover; background: var(--ff-surface); } & figcaption { margin-top: 0.6em; font: 400 clamp(15px, 1.02vw, 17px)/1.4 var(--font-text); color: var(--ff-muted); }
+    @media (max-width: 760px) {
+      --line: 0px; & .nl-text { padding-left: var(--gut); } & h2 { font-size: 42px; } & small { float: none; display: block; width: auto; margin: 0.7em 0 0.9em; padding-left: 15vw; text-align: left; } & figure { margin-inline: calc(-1 * var(--gut)); width: 100cqi; } & figure img { height: 58vw; } & figcaption { padding: 0 var(--gut); }
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="notes-beside-the-line" aria-labelledby="nl-h">
+  <article class="nl-text">
+    <h2 id="nl-h">The man who measured puddles</h2>
+    <p class="nl-first">For nineteen years a postman in Ghent wrote down how deep the water stood on his round, and nobody asked him why until the winter it mattered.</p>
+    <p>He used a school ruler with the first centimetre sawn off, because the brass end had bent.<sup>1</sup><small>So every number in the first four books is one too small. He says so on the last page of the fourth.</small> The notebooks are the size of a shirt pocket. There are thirty-one of them, and the handwriting gets smaller as the round gets longer.</p>
+    <p>What he had, without meaning to, was a map of how the street had sunk. The city had levels for the canal and for the cathedral and none for the corner by the baker, where the pavement had gone down by the height of a loaf.<sup>2</sup><small>Eleven centimetres between 1987 and 2006, by the ruler. The city measured it again with a laser and got ten and a half.</small></p>
+    <figure><img src="../placeholders/wide.svg" data-sample="the corner by the baker after rain, the whole street in the water" alt="Placeholder: the corner after rain" width="1800" height="900"><figcaption>The corner by the baker, after an ordinary Tuesday.</figcaption></figure>
+    <p>When the drains were laid again they were laid to his numbers. He came to look once, in his uniform, on a dry day, and said there was nothing to see.<sup>3</sup><small>He retired that spring. The ruler is in a drawer at the water office, and people do still use it.</small> He was right, and it was the nicest thing anybody had said about a drain.</p>
+  </article>
+</section>
+</main>
+<p class="ff-credit">A sample essay; the postman, his numbers and his city’s corner are invented.</p>
+</body>
+</html>

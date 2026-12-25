@@ -1,70 +1,47 @@
 # Building
 
-Form & Force builds in your project's stack, with your conventions, and leaves your work intact. This guide covers how the agent treats an existing repository, how it builds components, and the engineering references behind the floor.
+What the skill does between the idea and a page that works. The agent's texts are [material.md](../../skills/form-and-force/references/material.md), [craft.md](../../skills/form-and-force/references/craft.md) and [kit.md](../../skills/form-and-force/references/kit.md).
 
-## Respect the project
+## Material before layout
 
-[repository-workflow.md](../../skills/form-and-force/references/repository-workflow.md)
+The layout is made for what there is to look at, so that comes first. Depending on the subject:
 
-- **Inspect before acting.** `inspect_repo.mjs` reads the stack, package manager, styling, component and motion libraries, routes, tokens, fonts, assets, scripts, test tooling and git state, read-only. It never opens `.env` or credential files; it only lists that they exist.
-- **Read the design-defining files** (tokens and global styles, the layout, two or three components, existing motion code) and note what must be preserved.
-- **Protect existing work.** Uncommitted changes are preserved; files are not reformatted wholesale.
-- **Keep working architecture.** Use the lowest tool that carries the idea. A dependency is added only for a stated need, never installed globally.
-- **Run what the project has**: its build, typecheck, lint and tests.
+| Kind | How |
+|---|---|
+| Photographs | Yours if you have them. Otherwise `assets.mjs search` looks in open collections, under CC0, public domain, CC BY and CC BY-SA, and writes the credits |
+| Surfaces, light, 3D models | `assets.mjs material`: scanned and free of rights, from Poly Haven and ambientCG |
+| An object | Modelled in code and lit well, on the kit's `studio` or in a scene of its own |
+| Drawings | `draw.mjs`: an object at its true size, a mark from letters, the real streets round an address |
+| Something computed | When the rule belongs to the subject: a tide table, a weave, a voice |
+| The interface | Built in HTML with believable content, for software |
 
-## Build rules
+If you have connected an image generator and agree to its use, it can be one of these; what it makes is labelled.
 
-From [SKILL.md §5](../../skills/form-and-force/SKILL.md#5-build):
+Pictures that are found are credited and never presented as your own work. Sample content says that it is a sample, once.
 
-- Real content, real routes, every state: loading, empty, error, success, disabled, long text.
-- Native elements first (`button`, `a`, `dialog`, `details`, form controls). ARIA patterns only where native elements cannot do the job.
-- Carry the device past the first screen, where the direction said to spend it, and keep the conventions it said to keep.
-- Compose each section from its content: the visitor's question it answers decides its layout, and no two neighbours share a composition by habit. For L and XL work [`compose`](../reference/tools.md#compose) offers three layouts for each section from what it holds, and the page is drawn as boxes before code is written; the page plan holds one row per image.
-- Images are directed, sourced lawfully and presented at their ratio and focal point; a missing photograph becomes a labelled slot, never a stock substitute or a fabricated screenshot.
-- Compose the narrow screen again. Hover is never the only way to learn or do anything.
-- Motion uses the generated tokens, one owner per animated property, the settled state as the base style, and cleanup for every listener, observer, loop, timeline and GPU resource.
-- No fabricated proof: missing testimonials, logos, metrics or screenshots become labelled slots.
+## Your stack
 
-## When several agents build one page
+In an existing project Claude reads before it writes: framework, components, tokens, routes, the state of the working tree. It uses what is there, adds no dependency without a reason, and leaves your uncommitted work alone. For a new page without wishes it writes plain HTML, CSS and JavaScript that opens from any static server.
 
-A page or a site is built act by act from its score. Each builder gets a folder with its acts, a contract, the taste brief and one page of rules; `assemble.mjs` checks and joins what comes back, and one hand finishes it. See [taste and flow](taste-and-flow.md#several-builders-one-hand).
+## The kit
 
-## Components and the atlas
-
-[component-atlas.md](../../skills/form-and-force/references/component-atlas.md) · [atlas reference](../reference/component-atlas.md)
-
-The component atlas holds 180 components in 12 sections, from page templates and navigation to data grids, checkout and bottom sheets. Each entry says what the component is really for, the common default and why it fails, ways out (to re-derive, never to copy), when to keep the convention, how to decide, its content, motion, responsive and accessibility requirements, the states and edge cases to build, implementation notes, how to test it, and whether a failure is a review trigger (A) or a hard failure (C).
-
-Where the kit has a tested implementation, the entry names it: `drag-strip` for a carousel, `compare` for a before-and-after slider, `menu-overlay` for a full-screen menu, `hover-preview` for pictures shown from a list, `cursor` for a pointer follower, `marquee` for a running line, `page-transition` for the move between pages. `kit.mjs show <id>` prints a part's markup ([kit.md §3](../../skills/form-and-force/references/kit.md#3-the-parts-by-job)).
-
-The agent searches it for the one component it is building, and never reads it whole or takes designs from it:
+111 entries: 81 parts that are installed (57 moments in GSAP and the DOM, 24 surfaces in WebGL and canvas) and 30 pages to read (19 sections, 11 openings). It assists and does not decide. Use it when a part does what the idea needs better than one would write it now.
 
 ```bash
-grep -n "^### " references/component-atlas.md | grep -i "pricing"
-grep -n -A 16 "^### Pricing tables" references/component-atlas.md
+kit.mjs find "one product, seen closer as it is explained"
+kit.mjs show studio
+kit.mjs add studio image-dissolve --to public/ff-kit
+kit.mjs check index.html
 ```
 
-For custom components it writes a spec first, with a state inventory and a typed contract ([template](../reference/templates.md#component-spec)).
+`add` copies the files into your project, where they are yours to change. Each part shows everything it hides after 2.5 seconds whatever fails, stands still under reduced motion, stops off screen, and cleans up after itself. The complete list is in [the kit](../reference/kit.md).
 
-## Components in two layers
+Examples of what is worth taking: `studio` for a lit object, `compare` and `lightbox` for pictures a visitor handles, `page-transition` and `menu-overlay` for a site with several pages, `pinned-steps` for a sequence that is explained as one scrolls.
 
-[component-craft.md](../../skills/form-and-force/references/component-craft.md)
+## Craft
 
-Every interactive component is built as two layers. The **interaction foundation** is the same quality bar on every project: one state written once and read by both the CSS and the ARIA, pointer events, focus that moves only when asked and returns, native elements first, hover never the only way, animations that start from the current value and never queue, clean-up when the view goes away, gestures with keyboard equivalents, and loading, empty and error states. The **visual construction** belongs to this project alone: its shape, material, type and motion come from the device and the design language, never from a library demo.
+[craft.md](../../skills/form-and-force/references/craft.md) holds what helps with composition, type, colour, words, interface and the phone. Its numbers were measured on 54 sites, its judgements are marked as such, and a direction may break any of it. It names no colour and no typeface, because those belong to your project.
 
-The foundation is built and tested first, with the visuals stripped away, then dressed. Before choosing a pattern the agent answers what the content is, what the visitor does with it, and what visual problem the component solves. Each component ends with a finish checklist, and the interaction check proves its states at every width ([quality](quality.md#the-interaction-check)).
+## Components
 
-## Engineering references
-
-| Reference | Covers |
-|---|---|
-| [accessibility.md](../../skills/form-and-force/references/accessibility.md) | WCAG 2.2 AA (plus 2.3.3 for large motion): semantics, names, keyboard and focus, overlays, forms, contrast, motion, touch, media, WebGL experiences, the testing protocol, honest reporting |
-| [responsive-engineering.md](../../skills/form-and-force/references/responsive-engineering.md) | Ranges to design and test, transforming instead of shrinking, layout techniques, input modes, mobile patterns, motion across devices, art direction |
-| [performance-engineering.md](../../skills/form-and-force/references/performance-engineering.md) | Budgets by mode, LCP, INP, CLS, bundles, fonts and images, motion and rendering cost, WebGL, memory, third-party scripts, measuring honestly |
-| [security-and-integrity.md](../../skills/form-and-force/references/security-and-integrity.md) | Secrets, client-side exposure, untrusted HTML, forms, third-party embeds, redirects, dependencies, content integrity, no dark patterns, honest reporting |
-
-These are the detail behind the floor's gates ([quality](quality.md)). Automated checks find candidates; the manual passes (keyboard only, 200 % zoom, reduced motion, touch) are done too.
-
-## Greenfield projects
-
-With no project to inspect, the agent chooses the lightest stack that fits the mode and says why: a static page may be plain HTML, CSS and JavaScript or Astro; an application with routing and state may be React with Vite or Next.js. It sets up typecheck, lint, a build and Playwright from the start, creates tokens before components, and writes an `.env.example`, never secrets ([repository-workflow.md §8](../../skills/form-and-force/references/repository-workflow.md#8-greenfield-projects)).
+For a control and its states the agent reads [component-craft.md](../../skills/form-and-force/references/component-craft.md), and searches the [component atlas](../reference/component-atlas.md) for one of its 180 patterns when it needs the keyboard behaviour of a combobox or the states of an upload.

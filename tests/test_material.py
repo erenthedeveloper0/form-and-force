@@ -10,8 +10,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from support import NODE, require, run
-from test_taste import SCRIPTS, load, module
+from support import NODE, SCRIPTS, load, module, require, run
 
 
 def packed(files):

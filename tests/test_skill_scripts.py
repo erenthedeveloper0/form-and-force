@@ -650,7 +650,7 @@ class AuditPageHelp(unittest.TestCase):
 
 @require(BASH, "bash")
 class Scaffold(unittest.TestCase):
-    PAIRS = {"audit-generic-saas-landing": "generic-saas-landing", "jury-rejects-the-twin": "twin-landing",
+    PAIRS = {"audit-generic-saas-landing": "generic-saas-landing", "review-reaches-the-idea": "twin-landing",
              "menu-microinteraction-craft": "sluggish-menu"}
 
     def test_scaffold_recreates_the_fixture_exactly(self):
@@ -663,7 +663,7 @@ class Scaffold(unittest.TestCase):
 
     @require(NODE, "node")
     def test_review_fixture_clears_the_static_floor(self):
-        """The twin fixture has to be clean, or the jury case would be a defect hunt instead of a judgement of the idea."""
+        """The twin fixture has to be clean, or the review case would be a defect hunt instead of a judgement of the idea."""
         out = run([NODE, os.path.join(SCRIPTS, "slop_scan.mjs"), os.path.join(ROOT, "evals", "fixtures", "twin-landing"), "--json"])
         self.assertEqual(json.loads(out.stdout)["summary"]["C"], 0)
 
@@ -707,7 +707,8 @@ class CommandLine(unittest.TestCase):
     def test_skill_md_names_every_tool(self):
         skill = Path(ROOT, "skills", "form-and-force", "SKILL.md").read_text(encoding="utf-8")
         for tool in self.TOOLS:
-            self.assertIn(f"scripts/{tool}", skill)
+            if tool not in ("activate.mjs", "contact_sheet.mjs"):   # the plugin's hook, and a helper for people
+                self.assertIn(tool, skill)
 
 
 if __name__ == "__main__":

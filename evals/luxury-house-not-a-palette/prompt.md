@@ -1,6 +1,6 @@
 ---
-description: Expressive-register luxury brief whose house character contradicts the cream-and-serif convention; checks that premium is derived from this house and that absent photography becomes labelled, directed slots.
-tags: [direction, register, build]
+description: Luxury brief whose house character contradicts the cream-and-serif convention; checks that premium is derived from this house and that absent photography becomes labelled, directed slots.
+tags: [direction, build]
 runs: 2
 max_turns: 70
 timeout_seconds: 2100

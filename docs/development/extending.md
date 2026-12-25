@@ -1,76 +1,63 @@
 # Extending Form & Force
 
-How to add to each part of the project without breaking what depends on it. Read [ARCHITECTURE.md](../../ARCHITECTURE.md) first for where things live and why. Everything under `skills/form-and-force/` ships to users; keep development notes out of it.
+How to add to each part without breaking what depends on it. Read [Architecture](../../ARCHITECTURE.md) first. Everything under `skills/form-and-force/` ships to users.
 
-## A reference
+One question comes before all others: **does Claude make a better page with this than without it?** The skill was once 4.2 MB with fifty-five scripts, each addition reasonable, and the sum was never shown to make a better page. Prefer replacing to adding. A sentence in `SKILL.md` is paid for in every session; a sentence in a reference only when it is read; a screen in the library almost never.
 
-References are the skill's knowledge. The agent loads one only when `SKILL.md` routes a stage or a task to it.
+## A screen in the library
 
-1. **Decide whether it is new.** Most new guidance belongs in an existing reference. A new file is justified when a topic has its own stage or its own kind of task, and would otherwise make another reference serve two purposes.
-2. **Write it** in `skills/form-and-force/references/<name>.md`, lower-case with hyphens:
-   - a one-paragraph opening that says what it is for and when to read it;
-   - numbered sections (`## 1. Title`), so other files can point at them;
-   - a `## Contents` list that matches the sections, if it runs over 100 lines;
-   - questions and principles, not answers: no example palettes, typeface pairings or token values;
-   - claims that trace to the [research ledger](../../research/RESEARCH_LEDGER.md), or that say they are reasoned.
-3. **Route to it.** Link it from the stage in `SKILL.md` that needs it, and add it to [`routes.json`](../../skills/form-and-force/scripts/routes.json): under `always` if every task of some scope reads it, under a `needs` entry if a kind of work does (motion, forms, type…), or in a mode's `add` list. Give each line the stage it is read before, its sections and why. `node skills/form-and-force/scripts/route.mjs check` fails a reference no route reaches, a section that does not exist, and a mode that both adds and skips a file; the validator fails a reference that `SKILL.md` does not link. Keep `SKILL.md` under its token budget (a test fails past about 4,500 tokens); move detail into the reference, not the manual.
-4. **Classify it** in the knowledge map in [ARCHITECTURE.md](../../ARCHITECTURE.md#knowledge-map): a test checks that a reference marked conditional is not read by every task.
-5. **Point at sections** from other files as `name.md §N`. A test resolves every pointer.
-6. **Add it to the site and the map**: an entry in `site/nav.json` under "The skill", and a row in [docs/reference/library.md](../reference/library.md).
-7. **Check:** `python3 tooling/validate_repository.py`, `python3 -m unittest discover -s tests`, `python3 site/build.py --check`, `python3 tooling/package_skill.py`.
+1. Open the site in a browser and take the picture with `library.mjs look <url>`. Open it.
+2. Add the entry to `skills/form-and-force/library/index.json`: what is there, what to take, the role, tags ([the fields](../reference/library.md#an-entry)). Describe what you see. Claim movement only if you saw it move.
+3. Do not commit the picture. `research/captures/` is ignored, and the validator refuses media without provenance.
+4. Run `python3 -m unittest tests.test_reference_library` and `python3 tooling/sync_docs.py`.
 
-## An atlas entry
+A screen earns its place when it shows a solution the index does not have yet. Another fine hero with one photograph does not.
 
-1. Find the section in `component-atlas.md` (§1–§12) where the component's job belongs, and check the name is not taken: `grep -n "^### " skills/form-and-force/references/component-atlas.md`.
-2. Copy the field order of a neighbouring entry exactly: Job; Generic and Why it fails; Stronger; Keep convention when; Decide; Content, Motion, Responsive, A11y; States; Build; Test, Severity, Evidence; Example. Use `—` for a field that genuinely does not apply, never omit it.
-3. If another entry or reference already covers the component, write a one-line cross-reference instead: `- See "Entry name" (§N). … **Severity:** A. **Evidence:** ….`
-4. Severity starts with **A** (a review trigger) or **C** (a failure if violated). Evidence cites ledger IDs, corpus sections or references.
-5. "Stronger" lines are ways out to be re-derived from the project, never designs to copy. Do not name colours, typefaces or sizes.
-6. Add the name to the section's line in the atlas's Contents, in order, and update the counts. `tests/test_library.py` checks the index against the entries.
-7. Run `python3 tooling/sync_docs.py` to regenerate the atlas index in the documentation.
+## A part in the kit
 
-## A deck card
+Worth it when the thing is hard to get right, when more than one kind of site could use it, and when it has no look of its own.
 
-The deck (`skills/form-and-force/scripts/deck.json`) is the dealer's source.
+1. Write `assets/kit/moments/<id>.js` or `surfaces/<id>.js` by the contract in [kit.md §6](../../skills/form-and-force/references/kit.md#6-adding-to-the-kit).
+2. Add its entry to `scripts/catalog.json`: `job` (what a visitor sees), `principle` (why it works), `needs`, `not`, `reduced`, `narrow`, `markup`, `tags`.
+3. Put it on a gallery page and run `node kit.mjs check` there, in a browser.
+4. Look at it, at both widths. A part that works and is ugly does not go in.
+5. Code from elsewhere keeps its `origin` in the catalogue, its header, and its licence in `assets/kit/licenses/`. Run `sync_docs.py`, which writes the [notices](../../THIRD_PARTY_NOTICES.md).
 
-- **Lenses** are questions. Give a lens an `id`, `family`, `name`, `ask` (the question), `answer` (the form the answer takes), `restraint` (how it applies in a restrained register) and `trap`. Optional `variants` fill the `{variant}` slot in the question.
-- **Structures** (stored under `archetypes`) are compositional principles: `id`, `family`, `name`, `registers` (the levels 1–4 that may be dealt it), `principle`, `decide` and `risk`.
-- **Narratives** are the order a page is read in: `id`, `family` (one of `narrativeFamilies`), `name`, `registers`, `principle`, `decide`, `risk`, `scroll` (what scrolling does) and `verb` (what the visitor does). Narratives are drawn after the other cards from the same random stream, so adding one changes no lens, structure or medium of an existing seed, but may change the narratives it deals.
-- **Never** name a colour, a typeface or a size on a card: a test fails the deck if one appears.
-- **Never rename an id.** Ids are stored in people's history files.
-- Keep every register able to deal four structures, and a full hand of narratives, from different families; tests check both.
-- Run `python3 tooling/sync_docs.py` to regenerate [the deck reference](../reference/deck.md).
+A page to read (`sections/`, `compositions/`) shows one construction one would not think of. A well-made ordinary section is not worth an entry.
+
+## Guidance
+
+1. Look for the sentence it could replace.
+2. Say what to do and why in as few words as an experienced colleague would. No bans, no lists of allowed fonts, no palettes: a test refuses them in places where they would become a house style.
+3. State where a claim comes from: measured, or judged.
+4. A new file needs a question of its own, a link from `SKILL.md` or from a reference that `SKILL.md` links, an entry in `site/nav.json`, and fewer than about 1,500 words. `tests/test_references.py` checks that every link and every tool and part named in the text exists.
 
 ## A tool
 
-1. Write `skills/form-and-force/scripts/<name>.mjs`: a `#!/usr/bin/env node` line, the SPDX line, and a header comment that is the usage (it is what `--help` prints).
-2. Node built-ins only. If it needs a browser, import `browser.mjs` and let it resolve Playwright; never import Playwright statically, never install anything, and make no network calls beyond the URLs the user passes. Never read secret files.
-3. Keep the command-line contract: `--help` and `-h` print usage and exit 0 without side effects; usage errors and missing inputs exit 2 with a message that names the problem; a finding the tool exists to report may exit 1.
-4. Route it from `SKILL.md`'s scripts table and the stage that uses it. A test fails if a tool is missing from the table.
-5. Any question the tool can raise must be explained in `jury.md` or `motion-craft.md`; a test checks it.
-6. Add tests in `tests/test_skill_scripts.py` (or `test_rendered_tools.py` for browser behaviour), and document it in [the tools reference](../reference/tools.md).
+1. `skills/form-and-force/scripts/<name>.mjs` with `#!/usr/bin/env node`, the SPDX line, and a header that is the usage, which `--help` prints.
+2. Node's own modules only. If it needs a browser, use `browser.mjs`. No network requests that the user did not ask for. Never read secret files.
+3. `--help` exits 0; a wrong option or missing input exits 2 with the reason (`optionError` in `input.mjs`).
+4. A row in the table in `SKILL.md`, a section in [tools](../reference/tools.md), tests.
+5. A tool gives eyes, material or facts. A tool that scores a design or decides what comes next does not belong here.
 
-## A stock page or a scan rule
+## A check
 
-The uniqueness gate compares a page's structure with the stock pages in `TEMPLATES` in `design_facts.mjs`. A new stock page is a signature (the kind of opening, the section sequence, the lead medium and the other fields of `designSignature`) of a page any competent agent would make for some kind of project. Add one only when a recorded fixture shows the existing ones miss it: record the page under `tests/fixtures/pages/`, add its facts with `FF_UPDATE_FACTS=1`, and add a test that names it. Report the measurement in [design intelligence](../../research/DESIGN_INTELLIGENCE.md).
+`look.mjs` reports a **fault** only when it is broken for somebody on every kind of page, and a **question** when it is a habit that can be right. A scan rule in `slop_scan.mjs` needs a positive and a negative case in `tests/test_scan.py`; if a design could justify it, it is an A. Test new rules on pages you admire: `library.mjs look` and `look.mjs <url>` make that easy. A rule that fires on them is wrong.
 
-A static scan rule in `slop_scan.mjs` needs a positive and a negative case in `tests/test_design_intelligence.py`, a severity (A asks for a reason, C is a failure), and a row in `floor.md` §11. A rule that can be justified by a direction must be A.
+## Evidence that it helped
 
-## A template
-
-Templates live in `skills/form-and-force/assets/`. Keep them to one screen where possible, link them from the stage in `SKILL.md` that uses them, add them to `site/nav.json`, and describe them in [templates](../reference/templates.md).
+Changes to the method are measured by building the same briefs with and without them ([evaluation](evaluation.md)). It costs money, so it is run by the maintainer.
 
 ## An eval case
 
-1. Create `evals/<case-name>/prompt.md` with frontmatter that has a `description` (and optionally `runs`, `max_turns`, `allowed_tools`).
-2. Add graders in `evals/<case-name>/graders/*.md`, each with a `type` of `regex`, `tool_used`, `tool_order`, `file_exists`, `llm` or `baseline`. Prefer free grader types; every `llm` or `baseline` grader is a billed call per run.
-3. If the case needs files, add a `case.yaml` naming the directory and a `scaffold_script`, and a fixture under `evals/fixtures/`. A test checks that the scaffold reproduces the fixture exactly.
-4. Run `python3 tooling/evals.py` (free) to see what a run would cost. Do not run the paid suite in CI, and report a case as **not run** until it has been.
+1. `evals/<name>/prompt.md` with `description` and optionally `runs`, `max_turns`, `allowed_tools`; graders in `graders/*.md` of type `regex`, `tool_used`, `tool_order`, `file_exists`, `llm` or `baseline`. The last two are billed per run.
+2. Files for the case: a `case.yaml` with a `scaffold_script`, and a fixture under `evals/fixtures/`. A test checks that the script reproduces the fixture.
+3. `python3 tooling/evals.py` lists what a run would cost, free. A case is **not run** until it has been.
 
 ## A documentation page
 
-Write it in `docs/`, add it to `site/nav.json` in the right section, and link it from [docs/README.md](../README.md). The site build fails if a page under `docs/` is not in the navigation, or if any link or anchor does not resolve. If the page repeats data that lives elsewhere, generate that part: add a block to `tooling/sync_docs.py` and mark it with `<!-- generated:name -->` … `<!-- /generated -->`.
+Write it in `docs/`, list it in `site/nav.json`, link it from [docs/README.md](../README.md). The site build fails on a page that is not listed and on a link that does not resolve. Repeat data from elsewhere only through a generated block in `tooling/sync_docs.py`.
 
 ## A brand asset
 
-Add the composition to `brand/build.mjs`, using only tokens from `brand/source/tokens.json`, and rebuild. The manifest records the new file's hash, which is what the validator accepts as provenance. See [brand and site](brand-and-site.md).
+Add the composition to `brand/build.mjs`, using tokens from `brand/source/tokens.json`, and rebuild. See [brand and site](brand-and-site.md).

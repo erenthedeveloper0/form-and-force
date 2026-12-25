@@ -3,11 +3,12 @@
 """Regenerate the documentation tables and counts that are copies of a source of truth.
 
 Some reference pages list what a data file or the skill already defines: the
-deck's registers, lenses, structures and media (scripts/deck.json), and the
-component atlas's index (references/component-atlas.md). Those tables sit
-between markers in the Markdown, so the prose around them stays hand-written:
+kit's parts (scripts/catalog.json), the sites in the reference library
+(library/index.json) and the component atlas's index
+(references/component-atlas.md). Those tables sit between markers in the
+Markdown, so the prose around them stays hand-written:
 
-    <!-- generated:deck-lenses -->  ...  <!-- /generated -->
+    <!-- generated:kit-moments -->  ...  <!-- /generated -->
 
 A number in a sentence (how many tools, references or kit parts there are) is
 counted from the files and sits in a span, which GitHub and the site both show
@@ -45,8 +46,8 @@ def table(head, rows):
     return "\n".join(out) + "\n"
 
 
-def deck():
-    with open(os.path.join(SKILL, "scripts", "deck.json"), encoding="utf-8") as fh:
+def data(*path):
+    with open(os.path.join(SKILL, *path), encoding="utf-8") as fh:
         return json.load(fh)
 
 
@@ -57,18 +58,20 @@ def atlas():
     for k in range(1, len(parts), 3):
         for chunk in re.split(r"^(?=### )", parts[k + 2], flags=re.M)[1:]:
             name, _, body = chunk.partition("\n")
-            sev = re.search(r"\*\*Severity:\*\*\s*(.+?)\.\s*\*\*Evidence", body)
+            sev = re.search(r"\*\*Severity:\*\*\s*([^.\n]+)", body)
             job = re.search(r"\*\*Job:\*\*\s*(.+)", body)
             yield int(parts[k]), parts[k + 1], name[4:].strip(), sev.group(1).strip() if sev else "", job.group(1).strip() if job else "See the entry"
 
 
 def ported(kit):
-    """What came from another kit, as the catalogue records it: a part, a layout or a helper, and what became of it."""
-    with open(os.path.join(SKILL, "scripts", "catalog.json"), encoding="utf-8") as fh:
-        catalog = json.load(fh)
+    """What came from another kit, as the catalogue records it: a part or a helper, and what became of it."""
+    catalog = data("scripts", "catalog.json")
     rows = [(e["source"], e["origin"]) for e in catalog["entries"] if e.get("origin", {}).get("kit") == kit]
     rows += [(x["file"], x) for x in catalog["origins"][kit].get("shared", [])]
     return rows
+
+
+KINDS = {"moments": "moment", "surfaces": "surface", "openings": "composition", "sections": "section"}
 
 
 def counts():
@@ -80,62 +83,38 @@ def counts():
         with open(os.path.join(SKILL, "scripts", name), encoding="utf-8") as fh:
             return fh.read(2) == "#!"   # a tool is run; a shared module is only imported
 
-    with open(os.path.join(SKILL, "scripts", "catalog.json"), encoding="utf-8") as fh:
-        kinds = [e["kind"] for e in json.load(fh)["entries"]]
+    kinds = [e["kind"] for e in data("scripts", "catalog.json")["entries"]]
     scripts = files("scripts", ".mjs")
     tools = [n for n in scripts if is_tool(n)]
+    sites = data("library", "index.json")["sites"]
     out = {
         "references": len(files("references", ".md")),
-        "templates": len(files("assets", ".md")),
         "tools": len(tools),
         "shared-modules": len(scripts) - len(tools),
-        "data-tables": len(files("scripts", ".json")),
+        "sites": len(sites),
+        "screens": sum(len(s["screens"]) for s in sites),
+        "patterns": len(list(atlas())),
+        "kit": len(kinds),
     }
-    out.update({f"{kind}s": kinds.count(kind) for kind in ("moment", "surface", "composition", "section", "treatment", "experience")})
-    out["parts"] = out["moments"] + out["surfaces"]
-    with open(os.path.join(SKILL, "scripts", "grammar.json"), encoding="utf-8") as fh:
-        grammar = json.load(fh)
-    out["layouts"], out["openings"] = len(grammar["layouts"]), len(grammar["openings"])
-    for name, file in (("moves", "moves"), ("measures", "measures"), ("arcs", "arcs"), ("handoffs", "techniques")):
-        with open(os.path.join(SKILL, "scripts", file + ".json"), encoding="utf-8") as fh:
-            out[name] = len(json.load(fh)[name])
+    out.update({name: kinds.count(kind) for name, kind in KINDS.items()})
     return {name: str(n) for name, n in out.items()}
 
 
 def generate(name):
-    d = deck()
-    levels = {r["level"]: r["name"] for r in d["registers"]}
-    if name == "deck-registers":
-        return table(["Register", "Motto", "For", "Timid looks like", "Overwrought looks like"],
-                     [[f"**{r['name']}** (`{r['id']}`)", r["motto"], r["for"], r["timid"], r["overwrought"]] for r in d["registers"]])
-    if name == "deck-lens-families":
-        return table(["Family", "What its lenses do"], [[f"`{k}`", v] for k, v in d["lensFamilies"].items()])
-    if name == "deck-lenses":
-        return table(["Lens", "Family", "The question"],
-                     [[f"**{l['name']}** (`{l['id']}`)" + (f", {len(l['variants'])} variants" if l.get("variants") else ""),
-                       f"`{l['family']}`", l["ask"]] for l in d["lenses"]])
-    if name == "deck-structure-families":
-        return table(["Family", "What its structures do"], [[f"`{k}`", v] for k, v in d["archetypeFamilies"].items()])
-    if name == "deck-structures":
-        return table(["Structure", "Family", "Registers", "Principle"],
-                     [[f"**{a['name']}** (`{a['id']}`)", f"`{a['family']}`", ", ".join(levels[n] for n in a["registers"]), a["principle"]]
-                      for a in d["archetypes"]])
-    if name == "deck-narrative-families":
-        return table(["Family", "What its narratives do"], [[f"`{k}`", v] for k, v in d["narrativeFamilies"].items()])
-    if name == "deck-narratives":
-        return table(["Narrative", "Family", "Registers", "Principle"],
-                     [[f"**{n['name']}** (`{n['id']}`)", f"`{n['family']}`", ", ".join(levels[k] for k in n["registers"]), n["principle"]]
-                      for n in d["narratives"]])
-    if name == "deck-media":
-        return table(["Lead medium", "Needs", "From register", "What carries the frame"],
-                     [[f"**{m['name']}** (`{m['id']}`)", ", ".join(f"`{n}`" for n in m["needs"]) or "nothing", levels[m["minRegister"]], m["note"]]
-                      for m in d["media"]])
+    if name.startswith("kit-") and name[4:] in KINDS:
+        def lives(e):
+            return ", ".join([f"WebGL {e['webgl']}" if isinstance(e.get("webgl"), int) else "WebGL"] * bool(e.get("webgl")) + (["Three.js"] if e["id"] == "studio" else ["GSAP"] * bool(e.get("gsap")))) or "none"
+        rows = [e for e in data("scripts", "catalog.json")["entries"] if e["kind"] == KINDS[name[4:]]]
+        return table(["Id", "What it does", "Not for", "Libraries"], [[f"`{e['id']}`", e["job"], e.get("not") or "", lives(e)] for e in rows])
+    if name == "library-sites":
+        sites = data("library", "index.json")["sites"]
+        return table(["Site", "Kind", "Screens", "What to look at"],
+                     [[f"[{s['name']}]({s['url']})", ", ".join(s["kind"]), len(s["screens"]), s["idea"]] for s in sites])
     if name == "atlas-index":
         rows = [[f"{n}. {section}", name_, sev, job] for n, section, name_, sev, job in atlas()]
         return f"{len(rows)} components.\n\n" + table(["Section", "Component", "Severity", "Job"], rows)
     if name == "ports-taste-skill":
-        with open(os.path.join(SKILL, "scripts", "catalog.json"), encoding="utf-8") as fh:
-            up = json.load(fh)["origins"]["taste-skill"]
+        up = data("scripts", "catalog.json")["origins"]["taste-skill"]
 
         def there(path):
             """The file as it was when it was read: a link to the commit, named by its last two folders."""

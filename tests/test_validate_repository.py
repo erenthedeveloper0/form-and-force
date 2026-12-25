@@ -113,7 +113,7 @@ class Mutations(unittest.TestCase):
         self.assertError("internal links and paths", "CONTRIBUTING.md:", "tooling/no_such_tool.py")
 
     def test_skill_mentions_missing_reference(self):
-        path = "skills/form-and-force/references/jury.md"
+        path = "skills/form-and-force/references/critique.md"
         write(self.root, path, read(self.root, path) + "\nSee `imaginary-guide.md`.\n")
         self.assertError("internal links and paths", "imaginary-guide.md")
 

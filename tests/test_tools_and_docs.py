@@ -42,7 +42,7 @@ class Temp(unittest.TestCase):
 # ---------------------------------------------------------------- eval graders
 
 PAGE_GRADERS = [(case, "reduced-motion") for case in (
-    "ceramics-landing-from-vague-brief", "direction-before-build", "luxury-house-not-a-palette",
+    "ceramics-landing-from-vague-brief", "saas-page-from-facts", "luxury-house-not-a-palette",
     "menu-microinteraction-craft", "studio-site-radical-with-a-way-out")] + [
     ("longform-editorial-reading-first", "reduced-motion-or-no-motion")]
 REACT = "gsap-react-scroll-section"
@@ -356,7 +356,7 @@ class PaletteOptions(unittest.TestCase):
 
 COUNTED = ("README.md", "docs/reference/tools.md")   # the pages that state how much the skill holds
 NUMBER = r"\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\w+teen|(?:twenty|thirty|forty|fifty|sixty)(?:-\w+)?"
-NOUN = r"(?:command-line |shared |complete |GSAP |WebGL )?(?:references|tools|modules|data tables|templates|parts|moments|surfaces|layouts|treatments|experiences)"
+NOUN = r"(?:command-line |shared |complete |GSAP |WebGL )?(?:references|tools|modules|screens|patterns|parts|moments|surfaces|openings|sections)"
 
 
 class Counts(Temp):
@@ -369,25 +369,23 @@ class Counts(Temp):
         before = {k: int(v) for k, v in sync_docs.counts().items()}
         self.assertEqual(self.sync(root, "--check").returncode, 0)
         write(root, f"{skill}/references/new-reference.md", "# New\n")
-        write(root, f"{skill}/assets/new-template.md", "# New\n")
         write(root, f"{skill}/scripts/new_tool.mjs", "#!/usr/bin/env node\n")
         write(root, f"{skill}/scripts/new_shared.mjs", "export const x = 1;\n")
         data = json.loads(read(root, f"{skill}/scripts/catalog.json"))
-        data["entries"] += [{"id": f"new-{kind}", "kind": kind} for kind in ("moment", "surface", "composition", "section", "treatment", "experience")]
+        data["entries"] += [{"id": f"new-{kind}", "kind": kind, "job": "New."} for kind in ("moment", "surface", "composition", "section")]
         write(root, f"{skill}/scripts/catalog.json", json.dumps(data))
-        for name, file in (("moves", "moves"), ("measures", "measures"), ("arcs", "arcs"), ("handoffs", "techniques"), ("layouts", "grammar"), ("openings", "grammar")):
-            data = json.loads(read(root, f"{skill}/scripts/{file}.json"))
-            data[name].append({"id": "new"})
-            write(root, f"{skill}/scripts/{file}.json", json.dumps(data))
+        data = json.loads(read(root, f"{skill}/library/index.json"))
+        data["sites"].append({**data["sites"][0], "id": "new", "screens": data["sites"][0]["screens"][:1]})
+        write(root, f"{skill}/library/index.json", json.dumps(data))
         stale = self.sync(root, "--check")
         self.assertEqual(stale.returncode, 1)
-        for name in ("references", "templates", "tools", "moments", "surfaces", "compositions", "treatments", "experiences", "parts"):
+        for name in ("references", "tools", "sites", "screens", "kit"):
             self.assertIn(f"STALE README.md: {name}\n", stale.stdout)
         self.assertIn("STALE docs/reference/tools.md: shared-modules\n", stale.stdout)
         self.assertEqual(self.sync(root).returncode, 0)
         self.assertEqual(self.sync(root, "--check").returncode, 0)
         shown = dict(re.findall(r'<span data-count="([a-z-]+)">(\d+)</span>', read(root, "README.md") + read(root, "docs/reference/tools.md")))
-        after = {**{k: n + 1 for k, n in before.items()}, "parts": before["parts"] + 2, "data-tables": before["data-tables"]}
+        after = {**{k: n + 1 for k, n in before.items()}, "kit": before["kit"] + 4, "patterns": before["patterns"]}
         self.assertEqual({k: int(v) for k, v in shown.items()}, {k: after[k] for k in shown})
 
     def test_a_number_changed_by_hand_or_an_unknown_count_fails_the_check(self):
@@ -403,8 +401,7 @@ class Counts(Temp):
     def test_no_count_is_written_by_hand(self):
         for rel in COUNTED:
             text = re.sub(r"<span data-count=[^>]*>[^<]*</span>", "#", read(ROOT, rel))
-            # Not a count of the skill: "at most three references" per frame, and the sites and templates a tool was calibrated on.
-            by_hand = re.findall(rf"(?i)(?<!at most )(?<!sites and )\b(?:{NUMBER})\s+{NOUN}\b", text)
+            by_hand = re.findall(rf"(?i)\b(?:{NUMBER})\s+{NOUN}\b", text)
             self.assertEqual(by_hand, [], f"{rel}: use <span data-count=\"…\"> (tooling/sync_docs.py)")
 
     def test_the_site_shows_the_number_and_not_the_marker(self):
@@ -414,7 +411,7 @@ class Counts(Temp):
         html = Path(out, "docs", "reference", "tools.html").read_text(encoding="utf-8")
         shown = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html))
         n = sync_docs.counts()
-        self.assertIn(f"The skill ships {n['tools']} command-line tools, {n['shared-modules']} shared modules and {n['data-tables']} data tables", shown)
+        self.assertIn(f"The skill ships {n['tools']} command-line tools and {n['shared-modules']} shared modules", shown)
         self.assertNotIn("data-count", shown)
 
 
@@ -428,21 +425,20 @@ class KitNames(unittest.TestCase):
         atlas = read(ROOT, "skills/form-and-force/references/component-atlas.md").split("\n## 1. ", 1)[1]
         for what, ids in self.SAID.findall(atlas):
             for part in re.findall(r"`([^`]+)`", ids):
-                self.assertIn(kinds.get(part), ("composition",) if what == "layout" else ("moment", "surface"), part)
+                self.assertIn(kinds.get(part), ("composition", "section") if what == "layout" else ("moment", "surface", "composition", "section"), part)
                 named.add(part)
         self.assertEqual(len(self.SAID.findall(atlas)), len(re.findall(r"\bKit (?:part|layout)", atlas)), "a clause the pattern cannot read")
-        self.assertLessEqual({"marquee", "page-transition", "compare", "cursor", "drag-strip", "menu-overlay", "hover-preview", "curtain-loader", "pinned-steps"}, named)
+        self.assertLessEqual({"page-transition", "compare", "drag-strip", "menu-overlay", "hover-preview", "time-rail"}, named)
 
     def test_the_guides_name_only_parts_the_kit_has(self):
-        kinds = catalog()
-        for rel, least in (("docs/guides/motion.md", {"pinned-steps", "page-transition", "menu-overlay", "compare"}),
-                           ("docs/guides/building.md", {"drag-strip", "compare", "menu-overlay", "cursor", "marquee", "page-transition"})):
-            named = set()
-            for sentence in re.split(r"(?<=\.)\s", read(ROOT, rel)):
-                if re.search(r"\bkit\b", sentence):
-                    named |= set(re.findall(r"`([a-z]+(?:-[a-z]+)*)`", sentence))
-            self.assertLessEqual(least, named, rel)
-            self.assertEqual(named - set(kinds), set(), rel)
+        """Every `kit.mjs show` and `kit.mjs add` in the documentation names a part that exists."""
+        kinds, named = catalog(), set()
+        for rel in ("README.md", "docs/quick-start.md", "docs/guides/building.md", "docs/reference/kit.md", "docs/reference/tools.md"):
+            for ids in re.findall(r"kit\.mjs (?:show|add) ([a-z][a-z -]*)", read(ROOT, rel)):
+                said = set(re.findall(r"(?<!-)\b[a-z]+(?:-[a-z]+)*", ids.split(" --")[0]))
+                self.assertEqual(said - set(kinds), set(), rel)
+                named |= said
+        self.assertTrue(named, "the documentation shows no example")
 
 
 if __name__ == "__main__":

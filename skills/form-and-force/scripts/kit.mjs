@@ -1,37 +1,32 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
-// The kit: tested motion and surface mechanisms (assets/kit/), mounted by data
-// attributes and art-directed by the project's own tokens, words and pictures.
+// The kit: hard parts that already work, for when one of them is better than what would be written by hand.
 //
-// Why it exists: in 0.4.0 every build wrote its GSAP and its shaders from
-// memory, under time pressure, and settled for a fade. A part here has been
-// played in a browser at two widths, with reduced motion and after destroy; it
-// has a still state, a narrow state and a clean-up. What it does not have is a
-// look: the direction gives it one.
+// Two kinds. A *part* (a moment or a surface: motion, WebGL, a held scene, a lit 3D stage) is a file that has been played
+// at two widths, with reduced motion and after destroy; `add` copies it into the project, which owns it from then on.
+// A *page to read* (a section or a first screen) shows one unusual way to put something, with its markup and styles in
+// one file: open it, look at it, take what serves. Nothing here has a look: words, pictures, type and colour are yours.
 //
 // Usage:
-//   node kit.mjs list [--kind moment|surface] [--site <type>] [--register <r>] [--json]
-//   node kit.mjs show <id> [--json]               markup, options, needs, still and narrow behaviour
-//   node kit.mjs add <id…> [--to <dir>]           copy the loader and these parts into the project
-//                                                  (default: public/ff-kit if public/ exists, else ff-kit)
-//   node kit.mjs check <url|file|dir> [--plan .ff/plan.json] [--widths 1440,390] [--json] [--out <dir>]
-//                                                  play the page: every part mounts, nothing fails, nothing
-//                                                  stays hidden (also under reduced motion), surfaces draw,
-//                                                  destroy leaves no triggers, canvases or listeners behind;
-//                                                  with --plan, every part the plan committed to is on the page
+//   node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section|composition] [--json]
+//   node kit.mjs show <id>                         what it does, markup, options, needs, still and narrow behaviour
+//   node kit.mjs add <part…> [--to <dir>]          copy the loader and these parts (default: public/ff-kit, else ff-kit)
+//   node kit.mjs check <url|file|dir> [--widths 1440,390] [--json] [--out <dir>]
+//                                                  play the page: every part mounts, nothing fails or stays hidden (also
+//                                                  under reduced motion), surfaces draw, destroy leaves nothing behind
+//   node kit.mjs list [--kind …] [--json]
 //
-// check exits 1 when a part failed, content stayed hidden, a surface drew
-// nothing, a planned part is missing or destroy leaked; 2 when it could not run.
+// check exits 1 when something failed, 2 when it could not run.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { outDir, record } from './evidence.mjs';
 import { optionError } from './input.mjs';
+import { find } from './library.mjs';
+import { outDir } from './output.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const KIT = path.join(HERE, '..', 'assets', 'kit');
-// catalog.json is the one catalogue (F.O.R.C.E. reads it too); the parts are its moments and surfaces.
 export const CATALOG = JSON.parse(fs.readFileSync(path.join(HERE, 'catalog.json'), 'utf8'));
 export const PARTS = CATALOG.entries.filter((e) => e.kind === 'moment' || e.kind === 'surface');
 
@@ -43,7 +38,8 @@ const die = (m, c = 2) => { console.error('kit: ' + m); process.exit(c); };
 const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json'].includes(all[i - 1])));
 
 export const part = (id) => PARTS.find((p) => p.id === id);
-const noPart = (id) => { const e = CATALOG.entries.find((x) => x.id === id); return e ? `${id} is a ${e.kind}: something to read and compose from, not to install. node force.mjs show ${id}${e.uses && e.uses.length ? `; the parts it mounts: node kit.mjs add ${e.uses.join(' ')}` : ''}` : `no part "${id}". node kit.mjs list`; };
+const FOLDER = { moment: 'moments', surface: 'surfaces' };
+const noPart = (id) => { const e = CATALOG.entries.find((x) => x.id === id); return e ? `${id} is a ${e.kind}: a page to read and take from, not a part to install. node kit.mjs show ${id}` : `nothing here is called "${id}". node kit.mjs find "<what is needed>"`; };
 // Files several parts share: copied beside them, and inlined once in the bundle.
 const SHARED = [{ file: 'surfaces/gl.js', name: '__gl' }, { file: 'surfaces/ground.js', name: '__ground' }, { file: 'moments/stage.js', name: '__stage' }];   // one that uses another comes after it
 const relOf = (p) => path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
@@ -54,37 +50,47 @@ const sharedBy = (p) => { const own = usedIn(relOf(p)); return SHARED.filter((s)
 const licencesOf = (ps) => [...new Set(ps.filter((p) => p.origin).map((p) => `licenses/${p.origin.kit}.txt`))];
 const fileOf = (p) => path.join(KIT, p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
 
+const line = (e) => `${e.id.padEnd(24)} ${e.kind.padEnd(12)}${e.job}`;
 function list() {
-  let ps = PARTS;
-  if (opt('kind')) ps = ps.filter((p) => p.kind === opt('kind'));
-  if (opt('site')) ps = ps.filter((p) => p.fits.includes(opt('site')));
-  if (opt('register')) ps = ps.filter((p) => p.registers.includes(opt('register')));
-  if (flag('json')) return console.log(JSON.stringify(ps, null, 1));
-  for (const p of ps) console.log(`${p.id.padEnd(16)} ${p.kind.padEnd(8)} ${p.family.padEnd(13)} ${p.cost.padEnd(4)} ${p.job}`);
-  console.log(`\n${ps.length} parts. node kit.mjs show <id> for markup and behaviour.`);
+  const all = CATALOG.entries.filter((e) => !opt('kind') || e.kind === opt('kind'));
+  if (flag('json')) return console.log(JSON.stringify(all, null, 1));
+  for (const e of all) console.log(line(e));
+  console.log(`\n${all.length} entries. node kit.mjs show <id>`);
+}
+
+function search() {
+  const need = positional().join(' '); if (!need) die('say what is needed: node kit.mjs find "one product, turned while it is explained"');
+  const from = CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, idea: e.job, use: e.principle, see: e.needs, e }));
+  const got = find(need, { role: opt('kind'), n: Number(opt('n', 6)), from, fields: [['name', 4], ['idea', 4], ['use', 2], ['see', 2], ['tags', 1.5]], spread: 0.1 }).map((x) => x.s.e);
+  if (flag('json')) return console.log(JSON.stringify(got, null, 1));
+  if (!got.length) return console.log('Nothing in the kit answers to that. Write it yourself: references/motion-craft.md, references/creative-coding.md.');
+  for (const e of got) console.log(`${e.id}  (${e.kind}${e.cost ? `, cost ${e.cost}` : ''})\n  ${e.job}\n  why it works: ${e.principle}\n  needs: ${e.needs}${e.not ? `\n  not: ${e.not}` : ''}\n`);
+  console.log('node kit.mjs show <id> for the markup. Take one only when it is better than what you would write for this page.');
 }
 
 function show() {
-  const id = positional()[0];
-  const p = part(id);
-  if (!p) die(noPart(id));
-  if (flag('json')) return console.log(JSON.stringify(p, null, 1));
-  const src = fs.readFileSync(fileOf(p), 'utf8');
-  const head = src.split('\n').filter((l) => l.startsWith('//') && !l.includes('SPDX')).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
-  console.log(`${p.id} (${p.kind}, ${p.family}; trigger ${p.triggers.join(' or ')}; cost ${p.cost}${p.webgl ? `; ${p.webgl} WebGL context` : ''})`);
-  console.log(`\n${head}\n`);
-  console.log(`Needs:    ${p.needs}`);
-  console.log(`Reduced:  ${p.reduced}`);
-  console.log(`Narrow:   ${p.narrow}`);
-  console.log(`Fits:     ${p.fits.join(', ')}; registers ${p.registers.join(', ')}`);
-  if (p.avoid?.length) console.log(`Not for:  ${p.avoid.join('; ')}`);
+  const id = positional()[0], e = CATALOG.entries.find((x) => x.id === id);
+  if (!e) die(noPart(id));
+  if (flag('json')) return console.log(JSON.stringify(e, null, 1));
+  const said = () => { console.log(`Needs:    ${e.needs}`); if (e.not) console.log(`Not:      ${e.not}`); console.log(`Reduced:  ${e.reduced}\nNarrow:   ${e.narrow}`); };
+  if (!FOLDER[e.kind]) {
+    const file = path.resolve(HERE, '..', e.source);
+    console.log(`${e.id} (${e.kind}): ${e.name}\n\n${e.job}\n${e.principle}\n`); said();
+    console.log(`\nRead it:  ${file}\nSee it:   node look.mjs "${file}" --out .ff/kit-${e.id}`);
+    if (e.uses?.length) console.log(`Parts:    node kit.mjs add ${e.uses.join(' ')}`);
+    return console.log('Take how it is put together. Its words, colours, faces and drawings belong to an example.');
+  }
+  const p = e, src = fs.readFileSync(fileOf(p), 'utf8');
+  const lines = src.split('\n'), first = lines.findIndex((l) => l.startsWith('//') && !l.includes('SPDX'));
+  const head = lines.slice(first, lines.findIndex((l, i) => i > first && !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
+  console.log(`${head}\n`); said();
   if (p.dpr) console.log(`Pixels:   ${p.dpr}`);
   if (p.avoidWith?.length) console.log(`Not with: ${p.avoidWith.join(', ')}`);
   if (p.origin) console.log(`From:     ${p.origin.path} in ${p.origin.kit} (${p.origin.licence}), ${p.origin.how}; keep licenses/${p.origin.kit}.txt beside it`);
-  console.log(`GSAP:     ${p.gsap.length ? p.gsap.join(', ') : p.kind === 'surface' ? 'none (WebGL or canvas)' : 'core only'}`);
-  console.log(`\nPlain HTML: <link rel="stylesheet" href="ff-kit/ff-kit.css"> and <script src="ff-kit/ff-kit.bundle.js" defer></script> (works opened from disk;\n  kit.mjs add writes it), or <script type="module" src="ff-kit/ff-kit.js"></script> when served. Then\n  ${p.markup}`);
-  const name = p.id.replace(/-(\w)/g, (_, c) => c.toUpperCase()), libs = ['gsap', ...p.gsap];
-  console.log(`React/Next: render the markup inside an element with a ref, then in a client component (kit.md §10)\n  import { configure, scope } from './ff-kit/ff-kit.js';\n  import * as ${name} from './ff-kit/${p.kind === 'surface' ? 'surfaces' : 'moments'}/${p.id}.js';\n  configure({ ${p.kind === 'surface' && !p.gsap.length ? '' : `${libs.join(', ')}, `}parts: { '${p.id}': ${name} } });${p.kind === 'surface' && !p.gsap.length ? '' : '   // gsap from your own npm import'}\n  useLayoutEffect(() => scope(ref.current), []);          // scope() returns the clean-up: leaving early leaves nothing behind`);
+  console.log(`Loads:    ${p.id === 'studio' ? 'Three.js' : p.gsap?.length ? `GSAP with ${p.gsap.join(', ')}` : p.kind === 'surface' ? 'nothing (WebGL or canvas)' : 'GSAP'}`);
+  console.log(`\nnode kit.mjs add ${p.id}, then in plain HTML\n  <link rel="stylesheet" href="ff-kit/ff-kit.css">  <script src="ff-kit/ff-kit.bundle.js" defer></script>\n  ${p.markup}`);
+  const name = p.id.replace(/-(\w)/g, (_, c) => c.toUpperCase()), libs = p.id === 'studio' ? ['THREE', 'GLTFLoader'] : p.kind === 'surface' && !p.gsap?.length ? [] : ['gsap', ...(p.gsap || [])];
+  console.log(`In React, Vue or Svelte, in a client component:\n  import { configure, scope } from './ff-kit/ff-kit.js';\n  import * as ${name} from './ff-kit/${FOLDER[p.kind]}/${p.id}.js';\n  configure({ ${libs.length ? `${libs.join(', ')}, ` : ''}parts: { '${p.id}': ${name} } });${libs.length ? '   // from your own packages' : ''}\n  useLayoutEffect(() => scope(ref.current), []);          // scope() returns the clean-up`);
 }
 
 // One classic script with the loader and the named parts inline, for pages
@@ -143,7 +149,7 @@ function add() {
   const web = rel.startsWith('public') ? '/' + rel.replace(/^public\/?/, '').split(path.sep).join('/') : rel.split(path.sep).join('/');
   console.log(`\nStatic HTML (also works opened from disk), in the head:\n  <link rel="stylesheet" href="${web}/ff-kit.css">\n  <script src="${web}/ff-kit.bundle.js" defer></script>`);
   console.log(`As ES modules: <script type="module" src="${web}/ff-kit.js"></script>. In an app: import { configure, scope } from '.../ff-kit.js' (node kit.mjs show <id> prints the component).`);
-  console.log(`\nGSAP loads from jsDelivr (gsap@3.15.1) unless the page has it. To serve it yourself: npm i gsap, copy node_modules/gsap/dist into the site,\nand add <meta name="ff-gsap" content="/vendor/gsap/">; or in a bundled app import gsap and call configure({ gsap, ScrollTrigger, SplitText, Flip }).`);
+  console.log(`\nGSAP (3.15.1) and Three.js (0.188.0) load from jsDelivr, only for parts that use them, unless the page has them. To serve it yourself: npm i gsap, copy node_modules/gsap/dist into the site,\nand add <meta name="ff-gsap" content="/vendor/gsap/">; or in a bundled app import gsap and call configure({ gsap, ScrollTrigger, SplitText, Flip }).`);
   for (const p of ps) console.log(`\n${p.id}: ${p.markup}`);
 }
 
@@ -176,7 +182,7 @@ const AFTER_DESTROY = () => {
   return {
     scrollTriggers: st && st.getAll ? st.getAll().length : 0,
     pinSpacers: document.querySelectorAll('.pin-spacer').length,
-    leftovers: document.querySelectorAll('.ff-canvas, .ff-ink-layer, .ff-hp-float, .ff-trail-layer, .ff-marquee-pause').length,
+    leftovers: document.querySelectorAll('.ff-canvas, .ff-ink-layer, .ff-hp-float, .ff-trail-layer, .ff-pause').length,
     repeating: window.gsap ? window.gsap.globalTimeline.getChildren(true, true, false).filter((t) => t.repeat() === -1).length : 0,
     mountedLeft: document.querySelectorAll('[data-ff][data-ff-mounted]').length,
   };
@@ -185,7 +191,7 @@ const AFTER_DESTROY = () => {
 async function check() {
   const target = positional()[0];
   if (!target) die('give a URL, an HTML file or a folder to check');
-  const { launch, serve, siteRoot, sleep, stamp } = await import('./browser.mjs');
+  const { launch, SCENE_GL, serve, siteRoot, sleep, stamp } = await import('./browser.mjs');
   const { CLIPPED_TEXT, LIFECYCLE, LIFECYCLE_READ, revealPass, waitSettled } = await import('./page_probes.mjs');
   let server = null, url = target;
   if (!/^https?:\/\//.test(target)) {
@@ -193,11 +199,8 @@ async function check() {
     server = await serve(target, { root: opt('root') || siteRoot(target) });
     url = server.url;
   }
-  let plan = null;
-  const planFile = opt('plan') || (flag('no-plan') ? null : fs.existsSync('.ff/plan.json') ? '.ff/plan.json' : null);   // a started build is checked against its plan by default
-  if (planFile) { try { plan = JSON.parse(fs.readFileSync(planFile, 'utf8')); } catch (e) { die(`cannot read --plan: ${e.message}`); } }
   const widths = (opt('widths') || '1440,390').split(',').map(Number).filter(Boolean);
-  const browser = await launch('kit');
+  const browser = await launch('kit', undefined, { args: SCENE_GL });
   const report = { url: target, checked: new Date().toISOString(), runs: [], failures: [], warnings: [] };
   const fail = (m) => report.failures.push(m), warn = (m) => report.warnings.push(m);
   const runs = [...widths.map((w) => ({ w, reduced: false })), { w: widths[0], reduced: true }];
@@ -241,18 +244,11 @@ async function check() {
     if (opt('out') && r === runs[0]) { fs.mkdirSync(opt('out'), { recursive: true }); }
     await ctx.close();
   }
-  if (plan) {
-    const want = [...new Set([...(plan.chosen?.moments || []), ...(plan.chosen?.surfaces || []), ...(plan.kit || [])].map((x) => (typeof x === 'string' ? x : x.id)).filter(Boolean))];
-    const have = new Set(report.runs[0]?.parts.map((p) => p.id) || []);
-    for (const id of want) if (!have.has(id)) fail(`plan: ${id} was committed to in ${planFile} but is not on the page`);
-    report.plan = { want, missing: want.filter((id) => !have.has(id)) };
-  }
   await browser.close();
   if (server) await server.close();
   const out = opt('out') || outDir('kit-check', stamp());
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'kit-check.json'), JSON.stringify(report, null, 1));
-  record('kit check', { target, pass: !report.failures.length, failures: report.failures.length, plan: !!plan, missing: report.plan ? report.plan.missing : null, report: path.join(out, 'kit-check.json') });
   if (flag('json')) console.log(JSON.stringify(report, null, 1));
   else {
     const first = report.runs[0];
@@ -271,9 +267,10 @@ async function check() {
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
 const isMain = !!process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 if (isMain) {
-  const wrong = optionError(argv, { values: ['kind', 'site', 'register', 'to', 'plan', 'widths', 'out', 'root'], flags: ['json', 'no-plan'] });
+  const wrong = optionError(argv, { values: ['kind', 'n', 'to', 'widths', 'out', 'root'], flags: ['json'] });
   if (wrong) die(wrong);
-  if (cmd === 'list') list();
+  if (cmd === 'find') search();
+  else if (cmd === 'list') list();
   else if (cmd === 'show') show();
   else if (cmd === 'add') add();
   else if (cmd === 'check') await check();

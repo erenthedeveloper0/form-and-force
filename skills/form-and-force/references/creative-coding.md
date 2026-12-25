@@ -29,11 +29,11 @@ A coded visual belongs when it does one of these jobs better than any still imag
 | **Responds** | It changes with the visitor's input in a way that teaches or reveals |
 | **Never repeats** | A system whose variety is the point: a pattern, a field, a weather |
 | **Is driven by something real** | Data, time, place or the content itself sets its parameters |
-| **Is the world** | In the Radical register, the scene is the site |
+| **Is the world** | The scene is the site |
 
-It does not belong when the honest reason is "to look advanced". Test it: replace the canvas with a well-chosen still frame of itself. If nothing is lost that the visitor would feel, ship the still. How a surface answers the hand (its weight, its give, the second state under it) is part of the meaning, and [flow.md](flow.md) §4 has it judged from film. WebGL is a medium. It is not a measure of creativity, and a page with none can outrank a page full of it.
+It does not belong when the honest reason is "to look advanced". Test it: replace the canvas with a well-chosen still frame of itself. If nothing is lost that the visitor would feel, ship the still. How a surface answers the hand (its weight, its give, the second state under it) is part of the meaning: judge it from a strip (`motion_strip.mjs`), not from a still. WebGL is a medium. It is not a measure of creativity, and a page with none can outrank a page full of it.
 
-Register sets the default expectation, not a limit: Quiet almost never needs it; Composed may use one purposeful piece; Expressive and Radical may be built on it. In every register it needs a job from the table.
+A quiet site almost never needs it; another may be built on it. Either way it needs a job from the table. For an object under good light, begin with the kit's `studio` ([kit.md](kit.md) §4).
 
 ## 2. The ladder of means
 
@@ -47,7 +47,7 @@ Use the lowest rung that carries the device. Each step up costs bytes, battery, 
 | **A fragment shader on one triangle** | Full-surface fields, noise, materials, image distortion and transitions | A few kilobytes with no library; GPU cost per pixel |
 | **A 3D library** (three.js, OGL) | Real geometry, models, cameras, lighting | Large bundle; lifecycle and fallbacks become real work |
 
-A single shader needs no library (§6). Reach for three.js when there is geometry or a model. The kit's surfaces (noise field, contour, dither, image displacement and dissolve, point field, ink) are this rung already built, with budgets, fallbacks and clean-up: use one when it carries the device, and write a shader only for what they do not ([kit.md](kit.md) §7).
+A single shader needs no library (§6). Reach for three.js when there is geometry or a model. The kit's surfaces (a lit stage, dissolves, relief under a moving light, contour, dither, point field, ink) are this rung already built, with budgets, fallbacks and clean-up: use one when it carries the device, and write a shader only for what they do not ([kit.md](kit.md)).
 
 ## 3. A rule from the subject
 
@@ -106,7 +106,7 @@ export function mountCanvas(canvas, draw) {
 }
 ```
 
-- The canvas is sized by CSS; the backing store follows it, capped at a device pixel ratio of 1.5; 2 only where fine text or hairlines need it (the one such surface in the kit is `set-in-words`, [kit.md](kit.md) §7).
+- The canvas is sized by CSS; the backing store follows it, capped at a device pixel ratio of 1.5; 2 only where fine text or hairlines need it (the one such surface in the kit is `set-in-words`).
 - The loop stops when the canvas is off screen, when the tab is hidden, and under reduced motion (one still frame is drawn).
 - Keep allocations out of `draw`. Batch by style: one `beginPath`, many segments, one `stroke`.
 - For a static result (a generated poster, a dithered image), draw once and stop. Most "generative" work does not need to move.
@@ -249,12 +249,12 @@ useEffect(() => {
 
 - Read scroll once per frame in the render loop, not in a scroll handler. Map the section's progress (0 to 1) to a uniform or a camera parameter.
 - Smooth the mapped value toward its target (`value += (target - value) * 0.12` per frame) so input stays responsive and the picture does not stutter. The page itself scrolls natively.
-- Hold the canvas with `position: sticky` inside a tall wrapper (the Stage structure, [composition.md](composition.md)). Text scrolls over or beside it as real DOM.
+- Hold the canvas with `position: sticky` inside a tall wrapper . Text scrolls over or beside it as real DOM.
 - Every state the scroll passes through is reachable without the canvas: the same content exists in order in the markup.
 - Under reduced motion, show the key states as stills in sequence.
 - Phones get a shorter range and a cheaper scene. Decide it; do not just let it run slowly.
 
-Direction of scroll scenes (beats, holds, cuts) is in [motion-direction.md](motion-direction.md).
+What a scroll scene is for, and how much of it a page can bear, is in [motion.md](motion.md).
 
 ## 10. Pointer and cursor systems
 
