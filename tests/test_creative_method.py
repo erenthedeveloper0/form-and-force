@@ -363,8 +363,8 @@ class Documents(unittest.TestCase):
     def test_skill_stays_an_operating_manual(self):
         body = self.md["SKILL.md"].split("\n---\n", 1)[1]
         self.assertLess(len(body) // 4, 4500, "SKILL.md is growing into an encyclopedia; move detail into a reference")
-        for stage in ("## 1. Size the job", "## 2. Read", "## 3. Direct", "## 4. Derive the language", "## 5. Build",
-                      "## 6. Clear the floor", "## 7. Sit the jury", "## 8. Report", "## Load only what the task needs"):
+        for stage in ("## 1. Size the job", "## 2. Read, and brief", "## 3. The kit, and the first page", "## 4. Make it theirs",
+                      "## 5. Look, and measure", "## 6. Sit the jury", "## 7. Report", "## Load only what the task needs"):
             self.assertIn(stage, body)
         for asset in ("direction-brief.md", "jury-brief.md", "motion-score.md", "component-spec.md", "report-template.md"):
             self.assertIn(f"(assets/{asset})", body)

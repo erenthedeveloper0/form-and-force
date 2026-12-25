@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: the-question-stays</title>
+<!-- F.O.R.C.E. section "the-question-stays". Questions and answers as a conversation across one line: the question stands right against it and stays while its answer passes; nothing is folded away. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..700&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #dce8ef; --ff-surface: #c8dae4; --ff-ink: #0d2230; --ff-muted: #3f5767; --ff-line: #8aa6b6; --ff-accent: #0d2230; --ff-accent-text: #8d1f3c; --ff-on-accent: #fff; --font-display: 'Literata', Georgia, serif; --font-text: 'Literata', Georgia, serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="the-question-stays"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px); padding: 10vh var(--gut) 12vh;
+    & h2 { margin: 0 0 9vh; margin-left: calc(41.6% + var(--gut)); max-width: 22ch; font: 400 clamp(19px, 1.5vw, 24px)/1.35 var(--font-text); color: var(--ff-muted); }
+    & dl { margin: 0; } & dl > div { display: grid; grid-template-columns: 41.6% 1fr; align-items: start; padding-bottom: 11vh; }
+    /* the line between them is made by the two edges of the text, not drawn */
+    & dt { position: sticky; top: 9vh; justify-self: end; max-width: 13ch; padding-right: var(--gut); text-align: right; font: 400 clamp(32px, 3.7vw, 66px)/1.02 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+    & dd { margin: 0; padding: 0.35em 0 0 var(--gut); max-width: 34ch; font: 400 clamp(20px, 1.75vw, 29px)/1.45 var(--font-text); text-wrap: pretty; }
+    & .qs-ask { margin: 0 0 0 calc(41.6% + var(--gut)); font: 400 clamp(20px, 1.75vw, 29px)/1.45 var(--font-text); } & .qs-ask a { color: var(--ff-accent-text); text-underline-offset: 0.2em; text-decoration-thickness: 1px; } & .qs-ask a:is(:hover, :focus-visible) { text-decoration-thickness: 3px; }
+    @media (max-width: 760px) {
+      & h2 { margin: 0 0 6vh; } & dl > div { grid-template-columns: 1fr; padding-bottom: 7vh; } & dt { position: static; justify-self: start; text-align: left; padding: 0 0 0.35em; max-width: 12ch; font-size: 34px; }
+      /* the answer steps in, so that two voices are still two */
+      & dd { padding: 0 0 0 15vw; font-size: 19px; } & .qs-ask { margin-left: 15vw; font-size: 19px; }
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="the-question-stays" aria-labelledby="qs-h">
+  <h2 id="qs-h">What people ask us on the telephone, before they give their name</h2>
+  <dl>
+    <div><dt>Will it hurt?</dt><dd>Less than you expect and more than nothing. We say what comes before it comes, and you hold the lamp switch: when it goes off, we stop. That is not a figure of speech, there is a switch.</dd></div>
+    <div><dt>What if I have not been for eleven years?</dt><dd>Then there is a lot to look at and nobody will say a word about it. The first visit is forty minutes, and no instrument is picked up. You leave with a list in the order we would do it, and what each line costs.</dd></div>
+    <div><dt>Can I pay in parts?</dt><dd>Yes, over ten months, without interest and without a bank. We write the amounts down on the first day and they do not change, even if the work takes longer.</dd></div>
+    <div><dt>Do you see children?</dt><dd>From the first tooth. Bring them along to your own visit before they need one: they sit in the chair, move it up and down, and go home.</dd></div>
+    <div><dt>What do you do at three in the morning?</dt><dd>The number on the door is ours, not a service. One of the three of us answers. If it has to be now, it is now; mostly it is a tablet and eight o’clock.</dd></div>
+  </dl>
+  <p class="qs-ask">Something else? <a href="tel:+000000000">00 00 00 00</a>, until four.</p>
+</section>
+</main>
+<p class="ff-credit">A sample dentist; the practice and its answers are invented.</p>
+</body>
+</html>

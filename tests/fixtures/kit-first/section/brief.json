@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "reading": {
+  "site": "brand",
+  "register": "expressive",
+  "scope": "M",
+  "audience": "People who live within a walk of the bakery and have not been in yet",
+  "language": "en",
+  "constraints": [],
+  "why": {}
+ },
+ "is": "A bakery at a harbour, with a page where regulars say what they take",
+ "for": "Neighbours who have not been in yet, and who should leave wanting one named loaf",
+ "idea": {
+  "line": "Every regular is introduced by the loaf they carry home, and the hour they come for it",
+  "fact": "F1",
+  "instead": "Three cards with portraits, five stars and praise",
+  "turnedDown": [
+   {
+    "line": "A wall of order slips in handwriting",
+    "why": "Nobody gave us slips, and faked handwriting would be a lie"
+   }
+  ]
+ },
+ "signature": {
+  "moment": "The hour beside each quote moves down the margin as the morning goes on",
+  "on": "scroll",
+  "phone": "The hour stands above each quote and changes in place",
+  "reduced": "Every hour stands beside its quote"
+ },
+ "voice": {
+  "sounds": "A regular talking to the next person in the queue, short and exact",
+  "person": "I",
+  "say": "The rye, sliced, before the ferry",
+  "neverSay": "Truly the most amazing bread experience",
+  "ban": [
+   "artisan",
+   "passion"
+  ],
+  "longest": 18
+ },
+ "type": {
+  "options": [
+   {
+    "display": "",
+    "text": "",
+    "mono": null,
+    "why": "<why this pair belongs to this idea>",
+    "use": "<how it is set: sizes, weights, spacing>"
+   },
+   {
+    "display": "",
+    "text": "",
+    "mono": null,
+    "why": "<why this pair belongs to this idea>",
+    "use": "<how it is set: sizes, weights, spacing>"
+   }
+  ],
+  "pick": 0
+ },
+ "palette": {
+  "from": "subject|brand",
+  "strategy": "",
+  "hue": 0,
+  "materials": [
+   "<the real thing this colour comes from>"
+  ],
+  "ground": null,
+  "accent": null,
+  "why": ""
+ },
+ "motion": {
+  "character": "<action>-<bound|free>",
+  "why": ""
+ },
+ "imagery": [],
+ "justified": {},
+ "look": "project",
+ "tokens": {
+  "ground": "var(--paper)",
+  "ink": "var(--ink)",
+  "accent": "var(--accent)",
+  "font-display": "var(--font-display)",
+  "font-text": "var(--font-body)"
+ }
+}

@@ -55,6 +55,7 @@ Requirements: Python 3.11 or newer. Node 18 or newer is strongly recommended. No
 | `test_material.py` | Scans, light and models from recorded answers of Poly Haven and ambientCG: licences, checksums, credits, paging and refusals. No network |
 | `test_variety.py` | Ten recorded runs of one brief against ten of 0.5.0: distinct type pairs, palettes, motion characters, lead parts and openings. No model runs |
 | `test_workflow.py` | The words before the markup: a draft that holds and the same draft with one thing changed; the page against its words; references by stage; the one next step; the three measures of one system |
+| `test_kit_first.py` | The kit first, on a recorded job: what a brief starts, the brief and the benchmark with one thing changed, a query for each section, choices that are reasons, the assembled page, the ledger's levels on a page left raw, dressed, adapted and written again, the jury's two questions (part of it in a browser) |
 | `test_compose.py` | How each section stands: the grammar, the offers and that they repeat with their seed, the plan of a job, a built page read in the same terms, the sections of the kit (part of it in a browser) |
 | `test_taste_kit.py` | Where each ported part comes from and its licence, the openings, the question about habit, the drawings from a recorded map, the icons and their checksums, the rules of craft, the thing that is cut open. No network |
 | `test_kit_runtime.py` | The kit's loader, clean-up, pause, ticker and libraries, without a browser and (with Playwright) on real pages |

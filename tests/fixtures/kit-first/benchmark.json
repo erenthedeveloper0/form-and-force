@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "source": "auto",
+ "card": {
+  "slug": "lando-norris",
+  "name": "Lando Norris",
+  "award": "Site of the Year 2025 and Users' Choice Site of the Year 2025",
+  "year": 2025,
+  "by": "OFF+BRAND.",
+  "official": "https://www.awwwards.com/sites/lando-norris",
+  "site": "https://landonorris.com",
+  "state": "answers, and is the site or a direct successor (checked 2026-12-24)",
+  "listedIn": "https://www.awwwards.com/websites/sites_of_the_year/",
+  "why": [
+   "made for the same kind of site (portfolio)",
+   "as expressive as this has to be",
+   "the main award of its year"
+  ],
+  "limits": [],
+  "strengths": [
+   "composition",
+   "typography",
+   "colour",
+   "motion"
+  ],
+  "leave": [
+   "the acid yellow on dark green",
+   "the wiped-in blocks of type",
+   "the helmet reveal over the face",
+   "the pairing of that serif with that sans"
+  ],
+  "verified": "2026-12-24",
+  "lookedAt": "2026-12-24"
+ },
+ "supporting": [],
+ "map": [
+  {
+   "says": "One accent does every job that matters, on grounds that change completely",
+   "seen": "White, dark green, grey-green and black screens follow each other; the same acid yellow marks the shop button, the wiped type and the closing frame",
+   "ask": "Name the one colour that carries the page. Does it appear only where something matters, while the ground changes around it?",
+   "here": "The tungsten amber appears only on what is lit by the current cue: the lantern, the cue number that is running, the button",
+   "where": "open",
+   "refine": "It behaves like a lamp on a dimmer: it comes up over the seconds the cue says, and it is never a background"
+  },
+  {
+   "says": "Two voices of type inside one sentence",
+   "seen": "A plain heavy sans and a decorative serif share a line; the serif takes the two or three words that carry the meaning",
+   "ask": "Which words of each large line would be missed first? Does the type say so?",
+   "here": "Half of the line about a cue stands in the condensed face at full size and the seconds beside it in the mono",
+   "where": "open",
+   "refine": "The second voice is the one the stage manager reads aloud, so it is only ever a number"
+  },
+  {
+   "says": "The object of the trade is treated as an exhibit",
+   "seen": "The helmets get a hall of their own: each one alone, same size, labelled with name and year",
+   "ask": "Is there one place where the trade's own thing is shown as carefully as a museum would?",
+   "here": "The cue of each show gets a screen of its own with its number, seconds and gel, instead of a poster in a row",
+   "where": "work",
+   "refine": "The exhibit is a moment in time, not an object"
+  },
+  {
+   "says": "Pictures are scattered at very different sizes, with empty ground between them",
+   "seen": "In the life story, one large photograph, two small ones and a short signed line hang far apart on a drawn contour ground",
+   "ask": "Is there a screen where the space between things is larger than the things, on purpose?",
+   "here": "Two stage pictures hang at very different sizes with dark stage between them, so the unlit part of the page counts as much",
+   "where": "work",
+   "refine": "The empty ground is the unlit stage, and it has a name on it"
+  }
+ ]
+}

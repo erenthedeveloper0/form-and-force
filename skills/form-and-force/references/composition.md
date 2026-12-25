@@ -190,7 +190,7 @@ Three checks cost nothing: blur it (is there a shape), shrink it to a thumbnail 
 
 The first screen gets the attention and the sections below get the template. The jury judges the whole site, so every section is composed, and composed from what it holds, not from the kind of section it resembles.
 
-Read the shape of the content first, then choose the composition (`compose.mjs`, §13, has 58 layouts by these shapes):
+Read the shape of the content first, then choose the composition (`compose.mjs`, §13, has 65 layouts by these shapes):
 
 | The content is | Compose it as | Not as |
 |---|---|---|

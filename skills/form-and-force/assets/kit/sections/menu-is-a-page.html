@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: menu-is-a-page</title>
+<!-- F.O.R.C.E. section "menu-is-a-page". The menu is a page of its own: a few large words, each with the one fact that would make somebody go there. Opened and closed by the browser (popover), so Escape works. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #1c2b4a; --ff-surface: #283a60; --ff-ink: #f2efe4; --ff-muted: #b3bcd0; --ff-line: #51638c; --ff-accent: #ffb35c; --ff-accent-text: #ffb35c; --ff-on-accent: #1c2b4a; --font-display: 'Bricolage Grotesque', system-ui, sans-serif; --font-text: 'Bricolage Grotesque', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .demo { box-sizing: border-box; min-height: 62vh; display: grid; align-content: end; padding: 0 clamp(16px, 2.4vw, 40px) 5vh; } .demo p { margin: 0; font: 600 clamp(44px, 8vw, 150px)/0.88 var(--font-display); letter-spacing: -0.045em; max-width: 11ch; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  html:has([data-ff-section="menu-is-a-page"] :popover-open) { overflow: hidden; }
+  [data-ff-section="menu-is-a-page"] {
+    --gut: clamp(16px, 2.4vw, 40px); --bar: 72px; box-sizing: border-box; height: var(--bar); padding: 0 var(--gut); display: flex; align-items: center; justify-content: space-between; font: 500 17px/1.2 var(--font-text);
+    & a { color: inherit; text-decoration: none; } & > a { padding: 12px 0; }
+    & button { appearance: none; border: 0; background: none; color: inherit; font: inherit; padding: 14px 0 14px 20px; cursor: pointer; } & button:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+    /* the page behind the word: the site's two colours, changed over */
+    & .mp-page { box-sizing: border-box; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0 var(--gut) var(--gut); overflow: auto; background: var(--ff-ink); color: var(--ff-ground); }
+    & .mp-page:popover-open { display: grid; grid-template-rows: var(--bar) 1fr auto; }
+    & .mp-top { display: flex; justify-content: space-between; align-items: center; }
+    & ul { list-style: none; margin: 0; padding: 0; align-self: center; }
+    & li a { display: grid; grid-template-columns: 7fr 5fr; column-gap: var(--gut); align-items: baseline; padding: 0.4vh 0; } & li b { font: 600 clamp(44px, min(8.6vw, 13.5vh), 170px)/0.98 var(--font-display); letter-spacing: -0.045em; } & li span { font: 400 clamp(17px, 1.45vw, 23px)/1.3 var(--font-text); max-width: 30ch; }
+    & ul:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) { color: color-mix(in oklab, currentColor 52%, var(--ff-ink)); } & li a[aria-current] b::after { content: ' ·'; }
+    & .mp-foot { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 32px; font-size: 17px; } & .mp-foot a { padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    @media (prefers-reduced-motion: no-preference) {
+      & .mp-page { clip-path: inset(0 0 100% 0); transition: clip-path 0.42s cubic-bezier(0.3, 0, 0.1, 1), display 0.42s allow-discrete, overlay 0.42s allow-discrete; } & .mp-page:popover-open { clip-path: inset(0); } @starting-style { & .mp-page:popover-open { clip-path: inset(0 0 100% 0); } }
+      & li a { transition: color 0.18s; }
+    }
+    @media (max-width: 760px) { --bar: 60px; & li a { grid-template-columns: 1fr; padding: 1.1vh 0; } & li b { font-size: min(15vw, 9.4vh); } & li span { font-size: 16px; max-width: none; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<header data-ff-section="menu-is-a-page">
+  <a href="#" rel="home">Nocturne Ferry</a>
+  <button type="button" popovertarget="mp-menu" aria-haspopup="dialog">Menu</button>
+  <div class="mp-page" id="mp-menu" popover role="dialog" aria-label="Menu">
+    <div class="mp-top"><span>Nocturne Ferry</span><button type="button" popovertarget="mp-menu" popovertargetaction="hide" autofocus>Close</button></div>
+    <nav aria-label="Main"><ul>
+      <li><a href="#crossings"><b>Crossings</b><span>Four a night; the next one leaves at 23.10</span></a></li>
+      <li><a href="#cabins"><b>Cabins</b><span>Nineteen, every one with a window that opens</span></a></li>
+      <li><a href="#kitchen"><b>Kitchen</b><span>One soup, one bread, until the harbour is in sight</span></a></li>
+      <li><a href="#harbours"><b>Harbours</b><span>How to find both of them in the dark</span></a></li>
+    </ul></nav>
+    <p class="mp-foot"><a href="tel:+000000000">00 00 00 00</a><a href="mailto:deck@example.com">deck@example.com</a></p>
+  </div>
+</header>
+<div class="demo"><p>Asleep on this side, awake on the other</p></div>
+</main>
+<p class="ff-credit">A sample ferry; its times and numbers are invented.</p>
+</body>
+</html>

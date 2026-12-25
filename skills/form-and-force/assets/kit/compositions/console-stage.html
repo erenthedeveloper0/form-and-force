@@ -22,7 +22,7 @@
   [data-ff-composition="console-stage"] {
     --gut: clamp(16px, 2vw, 32px);
     /* the window has its own paper: it is the product, not a panel of the page */
-    --app: var(--ff-surface); --app-ink: color-mix(in oklab, var(--ff-ground) 45%, black); --app-muted: color-mix(in oklab, var(--app-ink) 72%, var(--app)); --app-line: color-mix(in oklab, var(--app-ink) 16%, var(--app));
+    --app: color-mix(in oklab, var(--ff-ground) 4%, white); --app-ink: color-mix(in oklab, var(--ff-ground) 30%, black); --app-muted: color-mix(in oklab, var(--app-ink) 72%, var(--app)); --app-line: color-mix(in oklab, var(--app-ink) 16%, var(--app));
     display: grid; grid-template-columns: minmax(280px, 29%) 1fr; column-gap: calc(var(--gut) * 1.5); min-height: 100svh; padding-left: var(--gut); overflow-x: clip;
     & .cn-rail { display: grid; grid-template-rows: auto 1fr auto auto; row-gap: 3.4vh; padding: 20px 0 5vh; }
     & .cn-rail .cn-name { font: 700 16px/1 var(--font-text); color: inherit; text-decoration: none; }
@@ -42,9 +42,9 @@
     & table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } & col.k { width: 22%; }
     & th { text-align: left; font: 500 14px/1 var(--font-text); color: var(--app-muted); padding: 10px 8px; }
     & td { padding: 0 8px; height: 46px; border-top: 1px solid var(--app-line); } & td.m { font-family: var(--font-mono); color: var(--app-muted); }
-    & tr[aria-selected="true"] td { background: color-mix(in oklab, var(--ff-accent) 55%, var(--app)); }
+    & tr[aria-selected="true"] td { background: color-mix(in oklab, var(--ff-accent) 28%, var(--app)); }
     & caption { caption-side: bottom; text-align: left; padding-top: 12px; color: var(--app-muted); font-size: 14px; }
-    & .cn-log { margin: 0; align-self: stretch; padding: 16px 18px; background: var(--app-ink); color: var(--app); font: 400 14px/1.7 var(--font-mono); white-space: pre-wrap; } & .cn-log b { color: var(--ff-accent); font-weight: 400; }
+    & .cn-log { margin: 0; align-self: stretch; padding: 16px 18px; background: var(--app-ink); color: var(--app); font: 400 14px/1.7 var(--font-mono); white-space: pre-wrap; } & .cn-log b { color: color-mix(in oklab, var(--ff-accent) 50%, white); font-weight: 400; }
     @media (max-width: 860px) {
       grid-template-columns: 1fr; padding-right: var(--gut);
       & .cn-rail { row-gap: 3vh; padding-bottom: 3vh; }

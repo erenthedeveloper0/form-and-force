@@ -108,6 +108,9 @@ if (argv[0] === 'rubric') {
   }
   process.exit(0);
 }
+// A page begun from the kit is also held to its benchmark (.ff/benchmark.json, one question for each principle) and to the kit it came from.
+const readFf = (f) => { try { const d = JSON.parse(fs.readFileSync(path.join('.ff', f), 'utf8')); return d && typeof d === 'object' ? d : null; } catch { return null; } };
+const KIT_FIRST = !!(readFf('plan.json') || {}).kitFirst, BAR = KIT_FIRST && (readFf('benchmark.json') || {}).source !== 'none' ? ((readFf('benchmark.json') || {}).map || []).filter((m) => m && typeof m.ask === 'string' && !/^\s*</.test(m.ask)).map((m) => m.ask) : [];
 if (argv[0] === 'template') {
   const scope = (opt('scope') || 'L').toUpperCase();
   if (!ROUNDS[scope]) die('--scope takes M, L, XL or review');
@@ -121,6 +124,7 @@ if (argv[0] === 'template') {
     coldRead: { what: '', attitude: '', remember: '', blur: '', next: '', peak: '', swappable: '', phone: '', task: '' },
     conceptRead: { idea: '<the idea in one sentence, as you saw it, before reading the brief>', signature: '<the moment you would describe to a friend, and where it is>', carried: ['<where else on the page the idea is at work>'], quiet: '<where it steps back>' },
     twinTest: { outcome: 'structural | first-screen | finish | worse', differences: [''], competitorSwap: '<what breaks when a competitor\'s name is put on it>', fitsCompetitor: 'true | false' },
+    ...(BAR.length || KIT_FIRST ? { bar: BAR.map((ask) => ({ ask, held: 'yes | partly | no', seen: '<where on the page, or what is missing>' })), kitTest: { taken: 'true | false: would somebody who knows the kit take this page for its demo', where: '<which screen, or why not>' } } : {}),
     images: [{ where: '<the image, and the screen it is on>', shows: '<what is in it>', belongs: 'true | false: does it have a reason to be on this brand\'s site' }],
     uniqueness: { identity: '', memorable: '', interaction: '', mistakenFor: '' },
     scores: Object.fromEntries(RUBRIC.map((d) => [d.id, { band: BANDS.map((b) => b.id).join(' | '), points: 0, evidence: ['<what is seen, and where: first.jpg at 1440, screen 4 of the flatplan, the strip, a measured fact>'] }])),
@@ -268,6 +272,16 @@ for (const [i, f] of findings.entries()) {
   for (const k of ['seen', 'why', 'change']) if (VAGUE.test(f[k] || '')) errors.push(`${at}: "${String(f[k]).slice(0, 60)}" names no place, cause or change`);
 }
 
+// ---- the bar, and the kit it began as ----
+const bar = Array.isArray(j.bar) ? j.bar.filter((b) => b && filled(b.ask)) : [], held = (b) => String(b.held || '').toLowerCase(), under = bar.filter((b) => held(b) === 'no');
+if (KIT_FIRST && scope !== 'M' && scope !== 'review') {
+  if (bar.length < BAR.length) errors.push(`the page has a benchmark, and ${BAR.length - bar.length} of its ${BAR.length} questions are not answered (bar: benchmark.mjs ask prints them)`);
+  for (const b of bar) if (!['yes', 'partly', 'no'].includes(held(b)) || !filled(b.seen)) errors.push(`bar "${String(b.ask).slice(0, 50)}": held is yes, partly or no, and seen says where on the page`);
+  const kt = j.kitTest || {};
+  if (typeof kt.taken !== 'boolean' || !filled(kt.where)) errors.push('kitTest: would somebody who knows the kit take this page for its demo? taken: true or false, and where');
+  else if (kt.taken && !open.some((o) => o.id === 'generic-template')) errors.push('the page could be taken for the kit\'s demo (kitTest.taken): record critical.generic-template, with the screen');
+}
+
 // ---- the marks against the evidence ----
 const mark = (id) => (marks.find((m) => m.id === id) || {}).points;
 const minOf = (id) => RUBRIC.find((d) => d.id === id).min;
@@ -323,9 +337,9 @@ if ((serious('concept') || openAt('concept') || ['finish', 'worse'].includes(twi
   because = [serious('system') && 'a system-level finding', ...open.filter((o) => o.level === 'system').map((o) => o.name.toLowerCase()), twin.outcome === 'first-screen' && 'the device shapes the first screen only',
     ...SYSTEM_MINS.filter((id) => below.includes(id)).map(belowText),
     unoriginal && `originality ${mark('originality')}/${weightOf('originality')} is weak, from the mismatch`].filter(Boolean).join('; ');
-} else if (total < PASS_TOTAL || openAt('execution') || serious('execution') || below.length || weak.length || floorStatus !== 'PASS') {
+} else if (total < PASS_TOTAL || openAt('execution') || serious('execution') || below.length || weak.length || floorStatus !== 'PASS' || (bar.length && under.length * 2 >= bar.length)) {
   computed = 'REFINE';
-  because = [total < PASS_TOTAL && `${total}/100 is below ${PASS_TOTAL}`, ...below.map(belowText), weak.length && `${weak.join(', ')} marked weak`, ...open.filter((o) => o.level === 'execution').map((o) => o.name.toLowerCase()), serious('execution') && 'execution findings remain', floorStatus !== 'PASS' && `the floor is ${floorStatus}`].filter(Boolean).join('; ');
+  because = [total < PASS_TOTAL && `${total}/100 is below ${PASS_TOTAL}`, ...below.map(belowText), weak.length && `${weak.join(', ')} marked weak`, ...open.filter((o) => o.level === 'execution').map((o) => o.name.toLowerCase()), serious('execution') && 'execution findings remain', floorStatus !== 'PASS' && `the floor is ${floorStatus}`, bar.length && under.length * 2 >= bar.length && `${under.length} of ${bar.length} principles of its benchmark are not on the page`].filter(Boolean).join('; ');
 } else { computed = 'SHIP'; because = `${total}/100, every minimum met, nothing disqualifying open`; }
 
 // Taste and production, from the three jurors of the best round. They add nothing to the hundred; they can hold a SHIP back.
@@ -377,5 +391,5 @@ else {
   if (errors.length) console.log(`JURY: INVALID. The record cannot be scored until the ${errors.length} problem(s) above are fixed.`);
   else console.log(`JURY: ${blocked ? `BLOCKED (no rendered evidence). Provisional verdict: ${verdict}` : verdict} · ${total}/100 · ${because}`);
 }
-record('jury score', { file, verdict: errors.length ? null : verdict, computed, total, round, limit, invalid: errors.length, blocked: !!blocked });
+record('jury score', { juror: juror.context, file, verdict: errors.length ? null : verdict, computed, total, round, limit, invalid: errors.length, blocked: !!blocked });
 process.exit(errors.length ? 2 : blocked ? 3 : verdict === 'SHIP' ? 0 : 1);

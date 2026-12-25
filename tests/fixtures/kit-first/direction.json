@@ -1,0 +1,100 @@
+{
+ "version": 1,
+ "project": "cue-sheet",
+ "scope": "L",
+ "mode": "studio",
+ "register": "expressive",
+ "subject": {
+  "audience": "Theatre directors and producers looking for a lighting designer; they know what a cue is.",
+  "primaryAction": "Write about a show, with its dates",
+  "brand": {
+   "name": {
+    "text": "Ines Varga"
+   }
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "kind": "mechanism",
+    "text": "A lighting state is recorded as a numbered cue, and the deputy stage manager calls it with \"go\"",
+    "source": "trade practice (theatre lighting)",
+    "status": "fact"
+   },
+   {
+    "id": "F2",
+    "kind": "measures",
+    "text": "A cue has an up time and a down time, written in seconds: 5/8 means five up, eight down",
+    "source": "trade practice",
+    "status": "fact"
+   },
+   {
+    "id": "F3",
+    "kind": "artefacts",
+    "text": "The lighting plot is a plan of the rig at 1:25, seen from above, with every lantern numbered",
+    "source": "trade practice",
+    "status": "fact"
+   },
+   {
+    "id": "F4",
+    "kind": "vernacular",
+    "text": "\"Dark\" is what a theatre calls a week without a show; \"working light\" is the plain light the crew works under",
+    "source": "trade vocabulary",
+    "status": "fact"
+   },
+   {
+    "id": "F5",
+    "kind": "material",
+    "text": "Colour is a sheet of dyed polyester in a frame in front of the lantern, called gel, and it burns out",
+    "source": "trade practice",
+    "status": "fact"
+   },
+   {
+    "id": "F6",
+    "kind": "ritual",
+    "text": "At the focus, one person stands on the empty stage while each lantern is pointed at them in turn",
+    "source": "trade practice",
+    "status": "fact"
+   },
+   {
+    "id": "F7",
+    "kind": "tension",
+    "text": "The audience leaves talking about the actors; good lighting is not noticed until it goes",
+    "source": "assumption about the trade",
+    "status": "assumption"
+   },
+   {
+    "id": "F8",
+    "kind": "unsaid",
+    "text": "No name was given: Ines Varga is a sample name, and the six shows are samples",
+    "source": "the brief",
+    "status": "fact"
+   }
+  ],
+  "material": [
+   "photo"
+  ]
+ },
+ "twin": {
+  "lines": [
+   "Structure: name and role as a big left-aligned headline, a numbered list or two-column grid of four projects, an about paragraph, an email link.",
+   "Type: a light serif headline with one italic accent word, over Inter or a mono.",
+   "Palette: warm cream ground, near-black ink, terracotta accent.",
+   "Imagery: none, or grey boxes where project images would be.",
+   "Motion: fade-up on scroll, or none."
+  ],
+  "signature": {
+   "hero": "type-mass",
+   "lead": "type",
+   "alignment": "single-axis",
+   "sequence": [
+    "hero",
+    "index",
+    "text",
+    "cta"
+   ]
+  }
+ },
+ "frames": [],
+ "kitFirst": true,
+ "chosen": null
+}

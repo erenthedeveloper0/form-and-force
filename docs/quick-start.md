@@ -26,32 +26,34 @@ photography of twelve pieces and our kiln logs. Nothing else is decided.
 Audit the marketing site at https://example.com. Do not change anything yet.
 ```
 
-The skill scales the method to the job. A fix gets a short pass. A full site gets every stage, and Claude shows you the directions before building.
+The skill scales the method to the job. A fix gets a short pass. A full site gets every stage. To see directions before anything is built, ask for them: "Show me three directions first."
 
 ## 2. What you will see
 
 | Stage | What Claude does | What you might be asked |
 |---|---|---|
-| **Start** | Runs `start.mjs` on your words: a first reading of the kind of site, the register and the scope, the page any agent would make, and eight questions for this run | Nothing: your words and the repository decide, and what is assumed is marked as an assumption |
-| **Read** | Inventories the repository (stack, tokens, routes, motion code, uncommitted work), runs a baseline scan, and collects facts about the subject | Only for facts it cannot discover: real proof assets, legal constraints, brand rules |
-| **Direct** | Invents twelve or more ideas from facts about you, kills the obvious ones, works out three beat by beat, has them marked by a fresh reader, and sketches all three from nothing | For a whole site: which sketch on the board to build. Claude recommends one |
-| **Derive and build** | Extracts composition, type, colour and motion from the chosen sketch, then builds in your stack | Nothing, usually |
+| **Start** | Runs `start.mjs` on your words: a first reading of the kind of site, the register and the scope, and the page any agent would make | Nothing: your words and the repository decide, and what is assumed is marked as an assumption |
+| **Read and brief** | Inventories the repository, collects facts about the subject, and writes one creative brief: the idea, the one moment, the voice, type, colour, motion and pictures | Only for facts it cannot discover: real proof assets, legal constraints, brand rules |
+| **Benchmark** | Takes one Awwwards Site of the Year that fits, looks at it, and says what three to five of its principles become for you | Nothing. Name another site as your reference, or say you want none, and that is what happens |
+| **Words and screens** | Writes what every section holds, does and says, before there is a page | Nothing |
+| **The kit** | Asks the kit for every section, looks at the candidates in your colours, and assembles a first page from what fits | Nothing, usually |
+| **Make it yours** | Real words and pictures, then the opening, the signature and every other section, until nobody would name the kit | Nothing, usually |
 | **Floor** | Runs your build, typecheck, lint and tests, the static scan and the rendered audit, and checks the ten gates | Nothing |
 | **Jury** | Judges the rendered page from screenshots and filmstrips: a cold read, a test against the twin, ten dimensions out of 100 with evidence, and a verdict computed from them | Nothing; a "rework" or "redirect" verdict sends it back to work |
 | **Gate** | Keeps working until every check has run since the last change and the jury ships the page. If you are happy with the work as it is, say so: the gate records your words and lets the session end | Nothing |
-| **Report** | Hands over the direction, what changed, every command with its actual result, the jury's marks, open findings and anything unverified | Decisions only you can make |
+| **Report** | Hands over the idea, the benchmark, what came from the kit and what was made for you, what changed, every command with its actual result, the jury's marks, open findings and anything unverified | Decisions only you can make |
 
-The plan, the sketches and the evidence go in `.ff/` in your project. Add `.ff/` to your ignore file.
+The brief, the plan and the evidence go in `.ff/` in your project. Add `.ff/` to your ignore file.
 
 ## 3. Optional: the rendered tools
 
-The sketch board, the page audit, the motion strip, the interaction check and the kit check need Playwright and a browser. They use the Chrome, Edge, Chromium or Brave you have, and one command installs the driver into the skill's own cache, without adding anything to your project:
+The drawn candidates, the page audit, the motion strip, the interaction check and the kit check need Playwright and a browser. They use the Chrome, Edge, Chromium or Brave you have, and one command installs the driver into the skill's own cache, without adding anything to your project:
 
 ```bash
 node skills/form-and-force/scripts/browser.mjs setup
 ```
 
-Without a browser Claude compares written frames and runs static checks, and says so in the report.
+Without a browser Claude runs static checks, and says so in the report.
 
 Details are in [installation](installation.md#optional-rendered-tools).
 
@@ -62,7 +64,8 @@ The tools also run without Claude. They are free, offline and print their usage 
 ```bash
 node skills/form-and-force/scripts/inspect_repo.mjs path/to/project            # what the project is made of
 node skills/form-and-force/scripts/slop_scan.mjs path/to/project --strict      # failures and default patterns
-node skills/form-and-force/scripts/concept_check.mjs moves
+node skills/form-and-force/scripts/foundation.mjs ask "three plans, monthly and yearly" --as pricing   # what the kit has for one section
+node skills/form-and-force/scripts/benchmark.mjs list                          # the Sites of the Year it knows
 node skills/form-and-force/scripts/motion_tokens.mjs --action glide --flow bound
 ```
 
@@ -80,12 +83,13 @@ Every tool is described in the [tools reference](reference/tools.md).
 
 The report follows [a fixed template](reference/templates.md#handoff-report). Read it in this order:
 
-1. **The direction and the twin.** Is the idea specific to your project, and does the page do something the twin would not?
-2. **The floor.** Every gate with its evidence. A gate that did not pass is named, with the reason.
-3. **The jury.** Marks with one line of evidence each, the verdict, and the findings still open.
-4. **Not verified.** Anything that was not run or could not be checked. Nothing is reported as passing unless it ran.
+1. **The idea and the twin.** Is the idea specific to your project, and does the page do something the twin would not?
+2. **The kit.** What each section began as, and what was changed.
+3. **The floor.** Every gate with its evidence. A gate that did not pass is named, with the reason.
+4. **The jury.** Marks with one line of evidence each, the verdict, and the findings still open.
+5. **Not verified.** Anything that was not run or could not be checked. Nothing is reported as passing unless it ran.
 
 ## Next
 
 - [How it works](how-it-works.md): the method end to end.
-- [Creative direction](guides/creative-direction.md): how directions are found, and how to steer them.
+- [Creative direction](guides/creative-direction.md): how the idea is found, and how to steer it.

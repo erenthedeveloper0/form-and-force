@@ -28,7 +28,9 @@ Most generated pages have no pictures, and it is rarely a decision: the agent ha
 node assets.mjs search "raw concrete stair" --count 12 [--orientation landscape|portrait]
 ```
 
-It searches Openverse and Wikimedia Commons together and keeps only images at least 1200 px wide under the licences in §3. Search for **what is in the picture**, in two to four plain words, never for a mood: "letterpress type case", "loom warp threads", "salt flats aerial", not "creative energy". Search several times with different words for one page; the subject model's facts (direction.md §2) are the best source of words. Only the search words leave the machine.
+It searches Wikimedia Commons first and Openverse for what is missing, and keeps only images at least 1200 px wide under the licences in §3. Search for **what is in the picture**, in two to four plain words, never for a mood: "letterpress type case", "loom warp threads", "salt flats aerial", not "creative energy". Search several times with different words for one page; the subject model's facts (direction.md §2) are the best source of words. Only the search words leave the machine.
+
+Search one thing at a time. Commons is sometimes too busy for a minute, and Openverse allows ten searches a day without an account: the tool says which it is. Neither stops the page. Go on with the other sections, come back for the pictures, and say in the report which are still missing.
 
 A surface that is looked at closely, the light on it, or an object that turns is not a photograph's job: `node assets.mjs material search` finds scans, HDRIs and models, all CC0 ([flow.md](flow.md) §5).
 

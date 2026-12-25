@@ -1,6 +1,6 @@
 # Design language
 
-Once a key frame is chosen, it is the source of truth. The grid, the type, the colour, the imagery and the motion are extracted from it, not written beside it, and nothing is carried over from another project. This guide explains how each part is derived, and which reference the agent reads for it. The agent loads only what the chosen direction uses ([SKILL.md §4](../../skills/form-and-force/SKILL.md#4-derive-the-language)).
+Once the creative brief holds, it is the source of truth (in a build that explored its idea first, the chosen key frame is). The grid, the type, the colour, the imagery and the motion follow from it, and nothing is carried over from another project. This guide explains how each part is derived, and which reference the agent reads for it. The agent loads only what the chosen direction uses ([SKILL.md §4](../../skills/form-and-force/SKILL.md#4-make-it-theirs)).
 
 ## Composition
 

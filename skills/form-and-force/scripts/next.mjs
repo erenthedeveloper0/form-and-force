@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
-// The one next step. A build of a page has sixteen stages, and the gate at the end lists everything that is open from the
-// first minute on: an agent that reads the whole list at once skips to the part it likes, which is the markup. This reads
+// The one next step. A page has nine stages (a section seven, and sixteen where the idea is explored first: --explore), and
+// the gate at the end lists everything that is open from the first minute on: an agent that reads the whole list at once skips to the part it likes, which is the markup. This reads
 // the same files and the same evidence, finds the first stage that is not done, and prints that one: what it decides, what
 // to read for it, what to run, which references F.O.R.C.E. has for it, and what proves it.
 //
@@ -19,6 +19,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FACTS } from './brief.mjs';
 import { checkSubject, filled } from './concept.mjs';
 import { findBuild } from './evidence.mjs';
 import { optionError } from './input.mjs';
@@ -30,6 +31,7 @@ const list = (v) => (Array.isArray(v) ? v : []);
 const DEALT = { id: 'dealt', name: 'Answer the frames', does: 'What is true here, and what each dealt frame makes of it.', read: 'references/direction.md §2, §5, §7', run: ['fill in .ff/direction.json: the facts, and a position and a device for each frame', 'compose.mjs offer "<what the section holds>"   (three ways its content can stand)', 'direction_check.mjs .ff/direction.json'], gate: ['taste', 'concept', 'direction', 'copy'] };
 const CHOICE = { id: 'sketch', name: 'The choice', does: 'Which frame the section is built from.', read: 'references/direction.md §9', force: 'sketch', run: ['start.mjs choose <A|B> --css <styles folder>/ff-tokens.css'], gate: ['plan'] };
 function stagesFor(plan, checks) {
+  if (plan && plan.kitFirst) return KIT_FIRST.filter((s) => plan.scope !== 'M' || !['benchmark', 'judge'].includes(s.id));
   if (!plan || plan.source === 'proposed') return STAGES;
   const asked = (s) => list(s.gate).some((id) => checks.has(id)), sketch = STAGES.findIndex((s) => s.id === 'sketch');
   // No draft and no score: nothing to compare the words with, and no acts to join.
@@ -37,6 +39,19 @@ function stagesFor(plan, checks) {
   return [DEALT, checks.has('board') ? STAGES[sketch] : CHOICE, ...STAGES.slice(sketch + 1).filter(asked).map(without)];
 }
 const read = (f) => { try { const d = JSON.parse(fs.readFileSync(f, 'utf8')); return d && typeof d === 'object' ? d : null; } catch { return null; } };
+
+// The default path: the kit is the foundation, and the idea, the bar and the words say what it is asked for.
+export const KIT_FIRST = [
+  { id: 'read', name: 'Read the subject', does: 'What is true here. Everything later stands on these facts.', read: 'references/brief.md §1', run: ['inspect_repo.mjs .', 'fill in "subject" in .ff/direction.json: the name, and the facts with their sources'] },
+  { id: 'brief', name: 'The creative brief', does: 'What this is, its one idea and its one moment, what it always and never does, its voice and its look.', read: 'references/brief.md §2, §3', run: ['fill in .ff/brief.json', 'start.mjs brief --css <styles folder>/ff-tokens.css'], gate: ['plan'] },
+  { id: 'benchmark', name: 'The bar', does: 'One Site of the Year, for what it does well and not for how it looks: three to five principles, each made this client\'s own.', read: 'references/benchmark.md', run: ['benchmark.mjs show   (another: benchmark.mjs use <slug>)', 'benchmark.mjs look   (the site itself, once)', 'fill in "here", "where" and "refine" in .ff/benchmark.json', 'benchmark.mjs check'], gate: ['browser', 'benchmark'] },
+  { id: 'screens', name: 'Words and screens', does: 'Every section before there is a page: its one job, what the eye lands on, how loud it is, what moves, and its words.', read: 'references/brief.md §5, references/writing.md', run: ['copy.mjs init', 'fill in .ff/copy.json', 'copy.mjs check'], gate: ['copy'] },
+  { id: 'kit', name: 'The kit, section by section', does: 'Which piece of the kit begins each section. Every section asks; every answer is looked at and read.', read: 'references/foundation.md §1, §2', run: ['foundation.mjs plan', 'foundation.mjs look   (all candidates in this site\'s colours: .ff/kit-look.jpg)', 'foundation.mjs open <the pieces you mean to use>', 'fill in "take", "because", "change" (and "not") in .ff/kit.json', 'foundation.mjs check'], gate: ['foundation'] },
+  { id: 'assemble', name: 'The first page', does: 'The chosen pieces as one page, in the client\'s tokens. A foundation, not a finish.', read: 'references/foundation.md §3', run: ['foundation.mjs assemble --out <page.html>   (in an app: --as fragments --out <folder>)', 'open it and look: is it the right page, badly dressed?'], gate: ['assembled'] },
+  { id: 'direct', name: 'Make it theirs', does: 'The real words and pictures, then the idea: what leads, how large, where it stands, what moves. The opening and the signature first.', read: 'references/foundation.md §4, references/component-craft.md, references/motion-craft.md', run: ['assets.mjs search "<what is in the picture>"', 'foundation.mjs section   (the next one to change: its markup and styles with their lines, its words, and what you said you would change)', 'change those lines where they are, one section after the other; never write the page again beside the kit\'s. Mark the one moment data-beat="SIG"', 'foundation.mjs ledger   (how far each piece has come)', 'copy.mjs page'], gate: ['kit use', 'copy page', 'idea', 'brief'] },
+  { id: 'inspect', name: 'Look, and measure', does: 'What is broken, uneven, unreachable or slow, on the rendered page at every width.', read: 'references/floor.md, references/taste.md §13', run: ['slop_scan.mjs . --strict', 'kit.mjs check <url>', 'audit_page.mjs <url> --viewports jury --reduced', 'compose.mjs read <url>', 'taste.mjs measure', 'uniqueness.mjs <report.json> --direction .ff/direction.json --remember', 'interaction_check.mjs <url>'], gate: ['browser', 'slop', 'kit', 'sections', 'audit', 'measures', 'imagery', 'uniqueness', 'interactions'] },
+  { id: 'judge', name: 'The judgement', does: 'Whether it is good, said by somebody who did not make it: against the brief, against the bar, and against the kit it came from.', read: 'references/jury.md', run: ['benchmark.mjs ask   (goes into the juror\'s brief)', 'one fresh juror fills .ff/jury.json from the rendered evidence. No agent may be started unasked? Then do not wait: sit the cold review (cold-self, references/jury.md §3), and say so in the report', 'jury_score.mjs .ff/jury.json'], gate: ['jury'] },
+];
 
 // Each stage: what it decides, what to read, what to run, the F.O.R.C.E. packet that belongs to it. `gate` names the checks
 // of gate.mjs that prove it; `done` is for the stages before there is a plan, which the gate sees as one.
@@ -65,6 +80,14 @@ const slots = (v) => (typeof v === 'string' ? (/^<[\s\S]*>$/.test(v.trim()) ? 1 
 
 // Before there is a plan the gate has one line for six stages. These read the files themselves, and never call
 // check-proposal, which counts its tries.
+function beforeBrief(ff, scope) {
+  const subject = (read(path.join(ff, 'direction.json')) || {}).subject || {}, facts = list(subject.facts).filter((f) => f && filled(f.text)), [need, kinds] = FACTS[scope] || FACTS.L, missing = [];
+  if (!filled(((subject.brand || {}).name || {}).text)) missing.push('no name (subject.brand.name.text)');
+  if (facts.length < need) missing.push(`${facts.length} of ${need} facts, from ${kinds} kinds of source`);
+  if (missing.length) return ['read', missing];
+  const b = read(path.join(ff, 'brief.json')), left = b ? slots(b) : 0;
+  return ['brief', [!b ? '.ff/brief.json is not there' : left ? `${left} slot(s) of .ff/brief.json are still empty` : 'the brief is written and not checked: start.mjs brief checks it, and writes the plan, the tokens and the benchmark']];
+}
 function beforePlan(ff, cwd) {
   const direction = read(path.join(ff, 'direction.json')) || {}, subject = direction.subject || {}, facts = list(subject.facts).filter((f) => f && filled(f.text)), critic = read(path.join(ff, 'critic.json')), proposal = read(path.join(ff, 'proposal.json')), taste = read(path.join(ff, 'taste.json'));
   const say = (o) => (o ? list(o.issues).filter((i) => i.level === 'fail').map((i) => `${i.where}: ${i.text}`) : ['the check could not run: run it by hand']);
@@ -83,6 +106,7 @@ export async function nextStep(cwd) {
   const ff = path.join(cwd, '.ff'), plan = read(path.join(ff, 'plan.json')), request = read(path.join(ff, 'request.json'));
   if (!plan && !request) return null;
   const scope = (plan || (request.reading || {})).scope || 'L';
+  if (!plan && request.kitFirst) { const all = KIT_FIRST.filter((s) => scope !== 'M' || !['benchmark', 'judge'].includes(s.id)), [id, open] = beforeBrief(ff, scope), at = all.findIndex((s) => s.id === id); return { scope, all, at, stage: all[at], open: open.map((text) => ({ id, text, fix: null })), done: all.slice(0, at).map((s) => s.id), frame: null }; }
   if (!plan) { const [id, open] = beforePlan(ff, cwd); const at = STAGES.findIndex((s) => s.id === id); return { scope, all: STAGES, at, stage: STAGES[at], open: open.map((text) => ({ id, text, fix: null })), done: STAGES.slice(0, at).map((s) => s.id), frame: null }; }
   // The gate judges every stage from here on; its checks are asked for in the order of the work, not of its list.
   const { evaluate } = await import('./gate.mjs');

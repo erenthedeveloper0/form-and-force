@@ -296,6 +296,26 @@ class Assets(unittest.TestCase):
                 self.assertNotIn(not_says, out.stdout)
 
 
+    def test_a_limit_for_the_day_is_named_and_not_asked_again(self):
+        fast = "globalThis.setTimeout = ((f) => (g, ms, ...a) => f(g, Math.min(ms, 1), ...a))(globalThis.setTimeout);\nconst asked = {}; process.on('exit', () => console.error(JSON.stringify(asked)));\n"
+        page = "{ pageid: i, title: `File:Stair ${i}.jpg`, imageinfo: [{ mime: 'image/jpeg', width: 2000 + i, height: 1500, descriptionurl: 'https://commons.wikimedia.org/x', thumburl: 'https://commons.wikimedia.org/t', extmetadata: { LicenseShortName: { value: 'CC0' } } }] }"
+        with tempfile.TemporaryDirectory() as d:
+            def search(name, commons):
+                stub = Path(d, f"{name}.mjs")
+                stub.write_text(fast + "globalThis.fetch = async (u) => { const h = new URL(u).host; asked[h] = (asked[h] || 0) + 1;\n"
+                                "  if (h === 'api.openverse.org') return new Response('{}', { status: 429, headers: { 'retry-after': '84437' } });\n"
+                                f"  return new Response(JSON.stringify({{ query: {{ pages: {commons} }} }}), {{ status: 200 }}); }};\n", encoding="utf-8")
+                out = run([NODE, "--import", stub.as_uri(), str(SCRIPTS / "assets.mjs"), "search", "stair", "--count", "4"], cwd=d, env={**os.environ, "FF_CHROMIUM_PATH": "/nowhere"})
+                return out, json.loads(out.stderr.strip().splitlines()[-1])
+            out, asked = search("none", "{}")
+            self.assertEqual((out.returncode, asked["api.openverse.org"]), (1, 1), "one refusal that lasts for hours is enough")
+            self.assertIn("free again in 23 hours", out.stdout)
+            self.assertIn("The page does not have to wait", out.stdout)
+            out, asked = search("some", f"Object.fromEntries([1, 2, 3, 4, 5, 6].map((i) => [i, {page}]))")
+            self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+            self.assertNotIn("api.openverse.org", asked, "Commons had enough, so none of the day's searches is spent")
+
+
 # ---------------------------------------------------------------- evidence written by several tools at once
 
 @require(NODE, "node")

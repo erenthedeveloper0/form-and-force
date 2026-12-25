@@ -41,8 +41,11 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkBenchmark } from './benchmark.mjs';
+import { briefSha } from './brief.mjs';
 import { findPlaywright, systemBrowsers } from './browser.mjs';
 import { shapeDigest, signatureDigest } from './score.mjs';
+import { checkKit, runLedger, wantedParts } from './foundation.mjs';
 import { fileDigest, findBuild, loadEvidence, record, sourceFiles, sourceState } from './evidence.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
 import { staticClone } from './layout_signature.mjs';
@@ -55,6 +58,8 @@ const argv = process.argv.slice(2);
 const flag = (n) => argv.includes('--' + n);
 const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 
+const shaOf = (f) => { try { return createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 12); } catch { return null; } };
+const short = (t, n) => { const s = String(t || '').trim(); return s.length > n ? `${s.slice(0, n - 1)}…` : s; };
 const node = (script, args, cwd) => spawnSync(process.execPath, [path.join(HERE, script), ...args], { cwd, encoding: 'utf8', env: { ...process.env, FF_EVIDENCE: path.join(cwd, '.ff', 'evidence.json') }, timeout: 60000 });
 
 // What the brief ruled out, looked for in the page's own source. Each pattern is the thing itself, not its name in a sentence.
@@ -115,9 +120,13 @@ export function evaluate(cwd = process.cwd()) {
 
   // 1. A plan, and a frame chosen from it.
   const chosen = plan && plan.chosen, frame = chosen ? plan.frames.find((f) => f.label === chosen.label) || {} : {}, idea = frame.treatment || null;
-  if (!plan && request) add('plan', false, 'the proposal is not answered, or not checked', 'fill in .ff/concepts.json and .ff/proposal.json (references/concept.md), then node start.mjs check-proposal');
+  const kitFirst = !!(plan ? plan.kitFirst : request && request.kitFirst);
+  if (!plan && request && kitFirst) add('plan', false, 'the creative brief is not answered, or not checked', 'fill in "subject" in .ff/direction.json and .ff/brief.json (references/brief.md), then node start.mjs brief --css <styles>/ff-tokens.css');
+  else if (!plan && request) add('plan', false, 'the proposal is not answered, or not checked', 'fill in .ff/concepts.json and .ff/proposal.json (references/concept.md), then node start.mjs check-proposal');
   else if (!plan) add('plan', false, 'no plan: the build was not started with start.mjs', 'node start.mjs "<the brief>"');
+  else if (!chosen && kitFirst) add('plan', false, 'the brief holds and was never written into a plan', 'node start.mjs brief --css <styles>/ff-tokens.css');
   else if (!chosen) add('plan', false, `no frame chosen from ${plan.frames.length}`, `node start.mjs choose <${plan.frames.map((f) => f.label).join('|')}> --css <styles>/ff-tokens.css`);
+  else if (kitFirst) { const doc = readJson(path.join(ff, 'brief.json')), now = doc && briefSha(doc); add('plan', !plan.briefSha || now === plan.briefSha, !plan.briefSha || now === plan.briefSha ? `the brief holds: ${short(plan.frames[0].idea, 90)} (${chosen.type?.display || '?'} · ${frame.palette?.strategy || '?'})${(plan.fallbacks || []).length ? `; dealt after failed tries: ${plan.fallbacks.map((f) => f.step).join(', ')}` : ''}` : now ? 'the creative brief was changed after it was checked' : '.ff/brief.json is gone', 'node start.mjs brief   (what is assembled stays, and so does a tokens file you changed yourself)'); }
   else add('plan', true, `frame ${chosen.label} chosen (${idea ? `${idea.title || idea.id} · ` : ''}${chosen.type?.display || '?'} · ${frame.palette?.strategy || '?'})${(plan.fallbacks || []).length ? `; dealt after failed tries: ${plan.fallbacks.map((f) => f.step).join(', ')}` : ''}`);
 
   // 2. The idea and the direction, checked (M and up).
@@ -126,7 +135,7 @@ export function evaluate(cwd = process.cwd()) {
     let out = null; try { out = JSON.parse(c.stdout); } catch { /* reported below */ }
     add('concept', out && out.status === 'PASS', out ? (out.status === 'PASS' ? 'concept_check PASS' : `concept_check FAIL: ${out.issues.filter((i) => i.level === 'fail').slice(0, 3).map((i) => `${i.where}: ${i.text}`).join(' | ')}`) : `concept_check could not run: ${(c.stderr || '').trim().split('\n')[0]}`, 'fix .ff/concepts.json, then node concept_check.mjs');
   }
-  if (scope !== 'S') {
+  if (scope !== 'S' && !kitFirst) {
     const dirFile = path.join(ff, 'direction.json');
     if (!fs.existsSync(dirFile)) add('direction', false, 'no .ff/direction.json', 'node start.mjs "<brief>" writes one; fill in the subject and each frame\'s device');
     else {
@@ -138,12 +147,26 @@ export function evaluate(cwd = process.cwd()) {
   }
 
   // A plan made before 0.5.1, or one that was dealt, has no taste brief and no score, and is not held to them. That is said, never passed over.
-  if (big && plan && plan.chosen && !(plan.taste && plan.flow)) checks.push({ id: 'taste, flow', ok: true, skipped: true, fix: null, text: `not asked for: ${plan.source === 'dealt' ? 'the frames were dealt (--deal)' : 'the plan was made before 0.5.1'}, so there is no taste brief, no score, no storyboard and no review by jurors. Say so in the report` });
+  if (big && plan && plan.chosen && !kitFirst && !(plan.taste && plan.flow)) checks.push({ id: 'taste, flow', ok: true, skipped: true, fix: null, text: `not asked for: ${plan.source === 'dealt' ? 'the frames were dealt (--deal)' : 'the plan was made before 0.5.1'}, so there is no taste brief, no score, no storyboard and no review by jurors. Say so in the report` });
   // The taste brief, for the frame that was chosen.
   if (plan && plan.taste) {
     const c = node('taste.mjs', ['check', '--json', '--no-history'], cwd);
     let out = null; try { out = JSON.parse(c.stdout); } catch { /* reported below */ }
     add('taste', out && out.status === 'PASS', out ? (out.status === 'PASS' ? `the taste brief holds (${out.treatment})` : `taste brief: ${out.issues.filter((i) => i.level === 'fail').slice(0, 3).map((i) => `${i.where}: ${i.text}`).join(' | ')}`) : `no taste brief to hold the page to (${(c.stderr || '').trim().split('\n')[0]})`, 'answer again in .ff/taste.json (references/taste.md §1), then node taste.mjs check');
+  }
+
+  // A build that starts from the kit: the bar it is held to, the pieces it begins with, and what became of them.
+  if (kitFirst && plan) {
+    const wrong = (o) => o.filter((i) => i.level === 'fail'), few = (o) => `${wrong(o).slice(0, 3).map((i) => `${i.where}: ${i.text}`).join(' | ')}${wrong(o).length > 3 ? ` (+${wrong(o).length - 3})` : ''}`, copy = readJson(path.join(ff, 'copy.json')), kit = readJson(path.join(ff, 'kit.json'));
+    if (big) { const b = readJson(path.join(ff, 'benchmark.json')), facts = (((readJson(path.join(ff, 'direction.json')) || {}).subject || {}).facts || []).map((f) => f && f.text).filter(Boolean), o = checkBenchmark(b, { sections: kit && copy ? copy.sections.map((s) => s.id) : null, facts });
+      add('benchmark', !wrong(o).length, wrong(o).length ? `the benchmark: ${few(o)}` : b.source === 'none' ? 'no benchmark, as the user asked' : `${b.card.name}${b.card.award ? ` (${b.card.award})` : ', the user\'s reference'}: ${b.map.filter((m) => m.here && !/^</.test(m.here)).length} principles made this client's own${b.card.lookedAt ? '' : '; NOBODY LOOKED at the site itself: say so in the report'}`, 'node benchmark.mjs show, look; then "here", "where" and "refine" in .ff/benchmark.json (references/benchmark.md), then node benchmark.mjs check'); }
+    if (!kit) add('foundation', false, 'the kit has not been asked: no section has its candidates', 'node foundation.mjs plan   (needs the rows of .ff/copy.json)');
+    else {
+      const o = checkKit(kit, { plan, copy }); add('foundation', !wrong(o).length, wrong(o).length ? `the foundation: ${few(o)}` : `${kit.sections.filter((r) => r.take && !/^(?:bespoke|project|in:)/.test(r.take)).length} of ${kit.sections.length} sections begin from the kit, each piece read and chosen for a reason`, 'node foundation.mjs look, open <ids>; "take", "because" and "change" in .ff/kit.json; then node foundation.mjs check');
+      const use = src.files ? runLedger(cwd) : null, gone = use ? use.rows.filter((r) => r.level === 'missing') : [], open = use ? wrong(use.issues).filter((i) => !gone.some((g) => g.id === i.where)) : [];
+      add('assembled', use && !gone.length, !use ? 'no page yet' : gone.length ? `${gone.length} of ${use.rows.length} sections are not on the page: ${gone.map((r) => r.id).join(', ')}` : `every section is on the page (${use.rows.length})`, 'node foundation.mjs assemble --out <page>   (in an app: --as fragments; each section keeps its data-act)');
+      if (use && !gone.length) add('kit use', !open.length, open.length ? `the kit on the page: ${open.slice(0, 3).map((i) => `${i.where}: ${i.text}`).join(' | ')}${open.length > 3 ? ` (+${open.length - 3})` : ''}` : `${use.totals.integrated} sections built on the kit, ${use.totals.modified} of them changed, ${use.totals.bespoke} made here`, 'node foundation.mjs ledger names each section and how far it has come; then change what it names');
+    }
   }
 
   // The words, written before the markup and held to on the page (a plan made before 0.5.2 has none, and is not asked).
@@ -155,12 +178,14 @@ export function evaluate(cwd = process.cwd()) {
     if (src.files && plan.chosen && draft.status === 'PASS') { const page = ask(['page']); add('copy page', page.status === 'PASS', page.status === 'PASS' ? 'the page says what was written, and nothing nobody could have known' : `the page and its words: ${few(page)}`, 'node copy.mjs page, then put the draft\'s words on the page, or take out what has no source'); }
   }
 
+  // The sections of the built page, read in a browser as one sequence.
+  const sectionsRead = (file) => { const r = last('compose'); rendered('sections', good(r) && r.pass, !r ? 'nobody read how the sections of the built page stand' : r.pass ? `${r.sections} sections read on the page: they hold as a sequence${age(r)}` : `the sections as built: ${r.fails} thing(s) to change${age(r)}`, `node compose.mjs read <page or URL>, then change what it names, or answer it under "justified" in .ff/${file}.json`); };
   // How each section stands, decided before the markup (an earlier plan has no such file, and is not asked).
   if (plan && plan.layout && plan.chosen) {
     const c = node('compose.mjs', ['check', '--json', '--no-history'], cwd); let out = null; try { out = JSON.parse(c.stdout); } catch { /* said below */ }
     const wrong = out ? out.issues.filter((i) => i.level === 'fail') : [];
     add('layout', out && out.status === 'PASS', !out ? `how the sections stand is not decided (${(c.stderr || '').trim().split('\n')[0].replace(/^compose: /, '')})` : wrong.length ? `the sections: ${wrong.slice(0, 3).map((i) => `${i.where.join(' + ')}: ${i.text}`).join(' | ')}${wrong.length > 3 ? ` (+${wrong.length - 3})` : ''}` : `every section stands as its content asks (${out.sections} drawn)`, 'node compose.mjs init, draw --offers, answer .ff/layout.json (references/composition.md §13), then node compose.mjs check');
-    if (src.files && out && out.status === 'PASS') { const r = last('compose'); rendered('sections', good(r) && r.pass, !r ? 'nobody read how the sections of the built page stand' : r.pass ? `${r.sections} sections read on the page: they hold as a sequence${age(r)}` : `the sections as built: ${r.fails} thing(s) to change${age(r)}`, 'node compose.mjs read <page or URL>, then change what it names, or answer it under "justified" in .ff/layout.json'); }
+    if (src.files && out && out.status === 'PASS') sectionsRead('layout');
   }
 
   // The flow of the page: a score chosen cold, a signature that works alone, a storyboard, and what was handed out.
@@ -179,7 +204,7 @@ export function evaluate(cwd = process.cwd()) {
   }
 
   // 3. Sketches compared by looking (L, XL), none of them a layout of the kit's.
-  if (big) {
+  if (big && !kitFirst) {
     const b = last('sketch board', (r) => Date.parse(r.at) >= since);
     const clones = (b && b.clones) || [], open = (b && b.open) || [];
     const ok = b && b.frames >= 2 && !clones.length && !open.length && !proof(b);
@@ -199,6 +224,14 @@ export function evaluate(cwd = process.cwd()) {
       `build the beat, then mark its element: data-beat="${missing[0] || 'SIG'}" (beats: .ff/plan.json, frame ${chosen.label})`);
   }
 
+  // The same for a brief: its one moment is marked where it happens.
+  if (kitFirst && chosen && src.files) {
+    const there = sourceFiles(cwd).some((f) => { try { return /data-beat\s*=\s*\{?["'`][^"'`]*\bSIG\b/.test(fs.readFileSync(f, 'utf8')); } catch { return false; } }), sig = (plan.frames[0] || {}).signature || {};
+    add('idea', there, there ? `the signature is on the page: ${short(sig.moment, 90)}` : `no element carries the signature ("${short(sig.moment, 90)}")`, 'build it, then mark its element: data-beat="SIG"');
+  }
+
+  if (kitFirst && big && chosen && src.files) sectionsRead('brief');
+
   // 5. What the brief ruled out, and the static floor.
   if (plan) { const broken = briefBroken(cwd, plan); add('brief', !broken.length, broken.length ? `${broken.slice(0, 4).join('; ')}${broken.length > 4 ? ` (+${broken.length - 4})` : ''}` : `nothing the brief ruled out is on the page${(plan.constraints || []).length ? ` (${plan.constraints.join(', ')})` : ''}`, 'take it out: the brief decides this, not the design'); }
   const s = node('slop_scan.mjs', [cwd, '--strict', '--json'], cwd);
@@ -207,15 +240,16 @@ export function evaluate(cwd = process.cwd()) {
   if (C === null) add('slop', false, `slop_scan could not run: ${(s.stderr || '').trim().split('\n')[0]}`, 'node slop_scan.mjs . --strict');
   else add('slop', C === 0, C === 0 ? `slop_scan: no C findings${scan.summary ? `, ${scan.summary.A} A trigger(s) to justify or fix` : ''}` : `slop_scan: ${C} C finding(s) (defects)`, 'node slop_scan.mjs . --strict, fix every C finding');
 
-  // 6. Not a layout of the kit's: by where things stand when it was rendered, and by its source always.
-  if (scope !== 'S') {
+  // 6. Not a layout of the kit's: by where things stand when it was rendered, and by its source always. A page that begins from
+  // the kit is asked how far it was taken instead (kit use, above).
+  if (scope !== 'S' && !kitFirst) {
     const c = src.files ? staticClone(cwd) : { status: 'NOT RUN', text: 'no page yet' }, u = last('uniqueness');
     const worn = c.status === 'CLONE' ? c.text : u && u.clone ? u.clone : null;
     add('clone', !worn, worn || c.text || 'no page yet', 'draw this page\'s own structure from its idea; the kit\'s compositions are for study');
   }
 
   // 7. The kit parts the plan committed to are on the page and work.
-  const want = chosen ? chosen.kit || [] : [];
+  const kitDoc = kitFirst ? readJson(path.join(ff, 'kit.json')) : null, want = kitDoc && chosen ? wantedParts(kitDoc) : chosen ? chosen.kit || [] : [];
   if (want.length) {
     const k = last('kit check');
     rendered('kit', good(k) && k.pass && k.plan, k ? (k.pass ? (k.plan ? `kit check PASS with the plan${age(k)}` : 'kit check ran without the plan') : `kit check FAIL (${k.failures} failure(s)${k.missing?.length ? `; missing: ${k.missing.join(', ')}` : ''})${age(k)}`) : `no kit check (the plan commits to ${want.join(', ')})`, 'node kit.mjs check <page or URL>   (from the project folder: it reads .ff/plan.json)');
@@ -228,10 +262,10 @@ export function evaluate(cwd = process.cwd()) {
   rendered('audit', good(a) && a.pass && !gaps.length, a ? (!a.pass ? `audit_page blockers: ${a.blockers.slice(0, 4).join('; ')}${age(a)}` : gaps.length ? `audit_page: ${gaps.join('; ')}${age(a)}` : `audit_page: no hard blockers at ${a.widths.join(', ')}, reduced motion included${age(a)}`) : 'the page was never rendered and audited', `node audit_page.mjs <page or URL>${big ? ' --viewports jury' : ''}   (then look at first.jpg, flatplan.jpg and sheet.jpg)`);
 
   // What the audit measured of taste: each trigger is fixed, or answered with a fact.
-  if (plan && plan.taste && a && a.report) {
+  if (plan && (plan.taste || kitFirst) && a && a.report) {
     const m = node('taste.mjs', ['measure', path.resolve(cwd, a.report), '--json'], cwd);
     let out = null; try { out = JSON.parse(m.stdout); } catch { /* reported below */ }
-    rendered('measures', good(a) && out && out.status === 'PASS', out ? (out.status === 'PASS' ? `taste, measured: nothing open${out.triggers.length ? ` (${out.triggers.length} answered with a reason)` : ''}${age(a)}` : `taste, measured: ${out.open.join(', ')}`) : `taste.mjs measure could not run: ${(m.stderr || '').trim().split('\n')[0]}`, 'node taste.mjs measure, then fix each, or answer it in .ff/taste.json, "justified"');
+    rendered('measures', good(a) && out && out.status === 'PASS', out ? (out.status === 'PASS' ? `taste, measured: nothing open${out.triggers.length ? ` (${out.triggers.length} answered with a reason)` : ''}${age(a)}` : `taste, measured: ${out.open.join(', ')}`) : `taste.mjs measure could not run: ${(m.stderr || '').trim().split('\n')[0]}`, `node taste.mjs measure, then fix each, or answer it in .ff/${kitFirst ? 'brief' : 'taste'}.json, "justified"`);
   }
 
   // 9. The pictures the chosen frame planned: a page of type where pictures were promised was the measured failure of 0.4.0.
@@ -245,7 +279,7 @@ export function evaluate(cwd = process.cwd()) {
   // 10-12. L and XL: uniqueness, interactions, and a jury that ships it.
   if (big) {
     const u = last('uniqueness');
-    rendered('uniqueness', good(u) && u.status !== 'FAIL' && u.status !== 'BLOCKED', u ? `uniqueness ${u.status}${u.fails?.length ? ` (${u.fails.join(', ')})` : ''}${age(u)}` : 'uniqueness not run on the build', 'node uniqueness.mjs <the audit report.json> --direction .ff/direction.json --sketch <the board.json>');
+    rendered('uniqueness', good(u) && u.status !== 'FAIL' && u.status !== 'BLOCKED', u ? `uniqueness ${u.status}${u.fails?.length ? ` (${u.fails.join(', ')})` : ''}${age(u)}` : 'uniqueness not run on the build', `node uniqueness.mjs <the audit report.json> --direction .ff/direction.json${kitFirst ? ' --remember' : ' --sketch <the board.json>'}`);
     const i = last('interaction check');
     rendered('interactions', good(i) && i.pass, i ? `interaction check ${i.pass ? 'PASS' : 'FAIL'}${age(i)}` : 'interaction check not run', 'node interaction_check.mjs <page or URL>');
     // The references F.O.R.C.E. handed a dealt frame: each gets a verdict once the build is made, so the
@@ -274,7 +308,8 @@ export function evaluate(cwd = process.cwd()) {
     const j = last('jury score');
     const shipped = good(j) && j.verdict === 'SHIP';
     const spent = good(j) && j.verdict === 'REFINE' && j.round >= j.limit;
-    rendered('jury', shipped || spent, j ? (shipped ? `jury: SHIP (${j.total}/100)` : spent ? `jury: REFINE at the last round (${j.round}/${j.limit}); report what is still open` : `jury: ${j.verdict || 'invalid record'}${j.total != null ? ` (${j.total}/100)` : ''}, round ${j.round}/${j.limit}${age(j)}`) : 'no jury on the build', 'a separate juror fills .ff/jury.json from the rendered evidence (references/jury.md), then node jury_score.mjs .ff/jury.json');
+    const alone = j && j.juror === 'cold-self' ? '; the builder looked cold and nobody else has judged it: say so' : '';
+    rendered('jury', shipped || spent, j ? (shipped ? `jury: SHIP (${j.total}/100)${alone}` : spent ? `jury: REFINE at the last round (${j.round}/${j.limit})${alone}; report what is still open` : `jury: ${j.verdict || 'invalid record'}${j.total != null ? ` (${j.total}/100)` : ''}, round ${j.round}/${j.limit}${age(j)}`) : 'no jury on the build', 'a fresh juror fills .ff/jury.json from the rendered evidence; when no agent may be started unasked, sit the cold review yourself now (cold-self, references/jury.md §3) and say so in the report. Then node jury_score.mjs .ff/jury.json');
   }
   const failing = checks.filter((c) => !c.ok), notRun = checks.filter((c) => c.notRun).map((c) => c.id), skipped = checks.filter((c) => c.skipped).map((c) => c.id);
   return { status: failing.length ? 'OPEN' : 'PASS', scope, limits: limitsFor(cwd), seen: !notRun.length, checks, failing: failing.map((c) => c.id), notRun, skipped, newest: src.file, source: src.digest };
@@ -319,7 +354,7 @@ function hookReason(r) {
 // The build's own working files: the proposal, the plan and the sketches. Not its evidence, which every check rewrites.
 function buildDigest(cwd) {
   const ff = path.join(cwd, '.ff'); let t = 0; const parts = [];
-  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'taste.json', 'copy.json', 'layout.json', 'flow.json', 'integration.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
+  const files = ['request.json', 'concepts.json', 'critic.json', 'proposal.json', 'taste.json', 'brief.json', 'benchmark.json', 'copy.json', 'kit.json', 'layout.json', 'flow.json', 'integration.json', 'plan.json', 'direction.json', 'jury.json'].map((f) => path.join(ff, f));
   for (const d of ['sketches', 'scores', 'storyboard', 'review']) try { for (const f of fs.readdirSync(path.join(ff, d))) if (/\.(?:html|json)$/.test(f)) files.push(path.join(ff, d, f)); } catch { /* none yet */ }
   for (const f of files) { const d = fileDigest(f); if (d) { parts.push(d); t = Math.max(t, fs.statSync(f).mtimeMs); } }
   return { digest: createHash('sha256').update(parts.join('')).digest('hex'), t };

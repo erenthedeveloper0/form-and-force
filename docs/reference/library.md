@@ -1,6 +1,6 @@
 # Reference library
 
-The skill's knowledge lives in <span data-count="references">27</span> references and <span data-count="templates">7</span> templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
+The skill's knowledge lives in <span data-count="references">30</span> references and <span data-count="templates">7</span> templates in [`skills/form-and-force/`](../../skills/form-and-force/). `SKILL.md` is the operating manual. The reading routes are a table, `scripts/routes.json`, printed for a task by `route.mjs --scope <scope> --mode <mode>`: which references to read, which sections, before which stage, and why, so the agent never reads the library whole. `route.mjs check` fails when a reference is routed nowhere or a route points at a section that does not exist. This page maps the library for people.
 
 ## How it is organised
 
@@ -14,17 +14,21 @@ How the work is decided, gated and judged. These shape every engagement.
 |---|---|---|
 | [project-modes.md](../../skills/form-and-force/references/project-modes.md) | Fifteen modes, each with its usual register, key frame, budgets and the page a competent agent would make by default; and how to work from a design that arrives as a picture | At the start: one section, for the project's mode |
 | [repository-workflow.md](../../skills/form-and-force/references/repository-workflow.md) | Inspecting a project, protecting existing work, the dependency policy, running checks, greenfield setup, feedback between stages and the lessons kept | At the start of any build |
-| [taste.md](../../skills/form-and-force/references/taste.md) | The taste brief, twelve parts of a page each with a principle, tests, the usual fault and its repair, judging in rounds, borrowed relationships, and what is measured | L and XL: before the first sketch, while deriving, and before every review |
-| [concept.md](../../skills/form-and-force/references/concept.md) | From facts to ideas: reading the brand, twelve seeds, three treatments, the cold critic, the proposal, drawing a sketch from nothing | L and XL, before anything is drawn |
-| [flow.md](../../skills/form-and-force/references/flow.md) | The page as one piece: shapes, the score, the signature proven alone, material, the storyboard, the hand-off to builders, joining, and the one hand that finishes | L and XL: after a frame is chosen, and while building |
-| [direction.md](../../skills/form-and-force/references/direction.md) | The creative method: facts, register, the conventions to keep and where the device is spent, twin, hand, devices, sketches, the board, committing, being sent back | Required for M, L and XL work |
+| [brief.md](../../skills/form-and-force/references/brief.md) | What is true, one idea and one moment, how it looks, what the user decides, and every section before there is a page | M, L and XL: before the kit is opened |
+| [benchmark.md](../../skills/form-and-force/references/benchmark.md) | What a Site of the Year is for, which one and who decides, what may be called one, looking at it, from a principle to this page | L and XL, with the brief |
+| [foundation.md](../../skills/form-and-force/references/foundation.md) | Asking the kit for every section, choosing, the first page, making it theirs, what the ledger measures, one section in an existing project | M, L and XL: with the kit, and while the page is changed |
+| [writing.md](../../skills/form-and-force/references/writing.md) | The words of a page, before there is a page | M, L and XL, with the screens |
+| [taste.md](../../skills/form-and-force/references/taste.md) | The taste brief, twelve parts of a page each with a principle, tests, the usual fault and its repair, judging in rounds, borrowed relationships, and what is measured | M, L and XL: while the page is made theirs |
+| [concept.md](../../skills/form-and-force/references/concept.md) | From facts to ideas: reading the brand, twelve seeds, three treatments, the cold critic, the proposal, drawing a sketch from nothing | Only with `--explore` |
+| [flow.md](../../skills/form-and-force/references/flow.md) | The page as one piece: shapes, the score, the signature proven alone, material, the storyboard, the hand-off to builders, joining, and the one hand that finishes | Only with `--explore` |
+| [direction.md](../../skills/form-and-force/references/direction.md) | The creative method: facts, register, the conventions to keep and where the device is spent, twin, hand, devices, sketches, the board, committing, being sent back | §3 (the register) for M, L and XL; the rest with `--explore` and `--deal` |
 | [floor.md](../../skills/form-and-force/references/floor.md) | The ten hard gates, failures fixed without exception, the registry of defaults including the skill's own, running the scan | Before hand-over, and for audits |
 | [jury.md](../../skills/form-and-force/references/jury.md) | Judging the rendered work: evidence by scope, who judges, cold read, twin test and the uniqueness gate, ten dimensions out of 100 and the disqualifiers, reading the design facts, findings, computed verdicts | After the floor, and for critiques |
 | [craft-curriculum.md](../../skills/form-and-force/references/craft-curriculum.md) | How award juries judge and how this skill differs; twelve disciplines of a finished site (art direction, composition, typography, imagery, colour, motion, transitions, interaction, components, responsive, performance, content), each as a principle, why it works, when it applies, how to build it and how it fails; what not to learn from winners | When deriving the language for L and XL work |
 
 ### Design craft
 
-How the language is derived from the chosen frame. Only what the direction uses is loaded.
+How the language follows from the brief. Only what the direction uses is loaded.
 
 | Reference | What it is for |
 |---|---|
@@ -67,7 +71,7 @@ What turns a decision into a build: the site's playbook, the kit and its retriev
 | Reference | What it is for | Loaded |
 |---|---|---|
 | [site-types.md](../../skills/form-and-force/references/site-types.md) | How a brief becomes a site type; for portfolios, studios, software products, editorial, commerce, brand and campaign, place and service, and experimental sites: what visitors expect, what must be real, the twin to beat; sample content, honestly | At the start of M, L and XL work and reviews |
-| [kit.md](../../skills/form-and-force/references/kit.md) | Where the kit sits on the ladder of means, installing and loading, the parts by job, choosing parts for a frame, GSAP architecture, Lenis, WebGL surfaces, layouts, treatments and experiences, F.O.R.C.E., frameworks and route changes, writing an entry, checking | When motion, scroll, WebGL or transitions are needed, at the sections those need |
+| [kit.md](../../skills/form-and-force/references/kit.md) | Where the kit sits on the ladder of means, installing and loading, the parts by job, choosing parts, GSAP architecture, Lenis, WebGL surfaces, layouts, treatments and experiences, F.O.R.C.E., frameworks and route changes, writing an entry, checking | When motion, scroll, WebGL or transitions are needed, at the sections those need |
 | [imagery-sourcing.md](../../skills/form-and-force/references/imagery-sourcing.md) | The order of preference, searching, the licences that may be used, choosing by looking, preparing images, generated stills, what never to use, credits | When imagery is needed |
 
 ### Templates
@@ -80,6 +84,8 @@ From `SKILL.md`'s routing table:
 
 | Task | Read | Skip |
 |---|---|---|
+| A page or a site | brief · benchmark · writing · foundation · then what the design uses | concept, flow and the deck, unless ideas are explored |
+| One section in an existing page | brief · writing · foundation §6 | benchmark, jury |
 | Fix or add one interaction or animation | motion-direction §2, §5, §13 · motion-craft · kit §1–5 · `motion_strip` and `interaction_check` before and after | Direction, composition, colour |
 | A scroll scene, shader, canvas or 3D piece | motion-direction §7 · creative-coding · kit §3–7 · performance-engineering | The atlas |
 | A dashboard, application screen or admin tool | project-modes §8–9 · direction §11 · typography §4–6 · composition §8 · experience-flow | creative-coding, arrival and narrative motion |

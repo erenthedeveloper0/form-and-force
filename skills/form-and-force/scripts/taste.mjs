@@ -30,6 +30,7 @@ import { FACT_KINDS, filled, said, sameIdea, tiedTo, vocabulary } from './concep
 import { latest, loadEvidence } from './evidence.mjs';
 import { historyFile, loadHistory, projectId } from './history.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
+import { isKitFirst, tasteOf } from './ledger.mjs';
 import { hexToOklch } from './palette.mjs';
 import { MEASURES, readMeasures } from './taste_facts.mjs';
 
@@ -60,7 +61,7 @@ export const TEMPLATE = {
 // One row for each section of the treatment. The ids go on the page: data-act="J1".
 export const rowsOf = (t) => [{ id: 'open', section: 'hero' }, ...((t && t.journey) || []).map((j, i) => ({ id: `J${i + 1}`, section: j.section }))].map((r) => ({ ...r, job: '<its one job>', dominant: '<the one thing that leads it>', loud: LOUDNESS.join('|'), words: null, cut: '<what was left out of it>' }));
 
-const HOLLOW = /\b(?:premium|elegant|elegance|modern|clean|sleek|sophisticated|timeless|bold|minimal(?:ist)?|stunning|beautiful|refined|polished|immersive|seamless|world-class|high-end|luxurious|innovative|engaging|delightful|memorable|striking)\b/i;
+export const HOLLOW = /\b(?:premium|elegant|elegance|modern|clean|sleek|sophisticated|timeless|bold|minimal(?:ist)?|stunning|beautiful|refined|polished|immersive|seamless|world-class|high-end|luxurious|innovative|engaging|delightful|memorable|striking)\b/i;
 const SITE = /https?:\/\/|\bwww\.|\b[\w-]+\.(?:com|net|org|io|co|studio|design|inc|dev|art|agency)\b/i;
 const two = (t) => /\s(?:and|plus|&|\+)\s/i.test(String(t || '').replace(/\([^)]*\)/g, ''));
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -208,13 +209,13 @@ export function checkTaste(doc, ctx) {
 const FF = (dir) => path.join(dir, '.ff');
 export function readTaste(dir = process.cwd()) {
   const get = (f) => { try { const d = JSON.parse(fs.readFileSync(path.join(FF(dir), f), 'utf8')); return d && typeof d === 'object' && !Array.isArray(d) && !shapeError(d, SHAPES[path.basename(f, '.json')] || []) ? d : null; } catch { return null; } };
-  return { taste: get('taste.json'), plan: get('plan.json'), request: get('request.json'), direction: get('direction.json'), concepts: get('concepts.json'), proposal: get('proposal.json'), flow: get('flow.json') };
+  return { taste: isKitFirst(dir) ? tasteOf(dir) : get('taste.json'), plan: get('plan.json'), request: get('request.json'), direction: get('direction.json'), concepts: get('concepts.json'), proposal: get('proposal.json'), flow: get('flow.json') };
 }
 export function contextOf(b, { history, project } = {}) {
   const id = (b.plan && b.plan.chosen && b.plan.chosen.treatment) || (b.taste && b.taste.treatment);
   const treatments = list(b.concepts && b.concepts.treatments), treatment = treatments.find((t) => t.id === id) || null;
   const p = list(b.proposal && b.proposal.frames).find((f) => f.treatment === id), o = p && p.type && list(p.type.options)[p.type.pick || 0];
-  const frame = list(b.plan && b.plan.frames).find((f) => f.treatment && f.treatment.id === id) || (p ? { type: { display: o && o.display }, palette: { strategy: p.palette && p.palette.strategy, hue: p.palette && p.palette.hue }, motion: { character: p.motion && p.motion.character } } : null);
+  const frame = list(b.plan && b.plan.frames).find((f) => f.brief || (f.treatment && f.treatment.id === id)) || (p ? { type: { display: o && o.display }, palette: { strategy: p.palette && p.palette.strategy, hue: p.palette && p.palette.hue }, motion: { character: p.motion && p.motion.character } } : null);
   return { subject: (b.direction && b.direction.subject) || {}, treatment, treatments, frame, flow: b.flow, register: (b.plan && b.plan.register) || (b.proposal && b.proposal.fingerprint && b.proposal.fingerprint.register) || (b.request && b.request.reading.register), recent: history ? recentTaste(history, project) : [] };
 }
 // An empty brief for one treatment. What was already answered is kept, except the rows of sections that are gone.
@@ -281,6 +282,7 @@ function main() {
     else console.log(rows.length ? rows.map((c) => `${c.at}  ${Object.entries(c.taste).map(([k, v]) => `${SAID[k] || k} ${v}`).join(' · ')}`).join('\n') : 'No recent project has a taste brief on this machine.');
     return 0;
   }
+  if (['init', 'check', 'show'].includes(cmd) && b.plan && b.plan.kitFirst) return die('this build has a creative brief instead (.ff/brief.json), and node start.mjs brief checks it. measure, moves and recent work here', 1);
   if (cmd === 'init') {
     const id = opt('treatment') || (b.plan && b.plan.chosen && b.plan.chosen.treatment) || (b.taste && b.taste.treatment) || 'T1', t = ctx.treatments.find((x) => x.id === id);
     if (!t) return die(b.plan && b.plan.source === 'dealt' ? 'this plan was dealt (start.mjs --deal), so there is no treatment to write a taste brief for. The gate does not ask for one, and says so. For taste and flow, begin again without --deal' : `no treatment ${id} in .ff/concepts.json`);
@@ -296,7 +298,7 @@ function main() {
     const all = openTriggers(report, b), open = all.filter((m) => !m.answered);
     if (flag('json')) console.log(JSON.stringify({ status: open.length ? 'OPEN' : 'PASS', open: open.map((m) => m.id), triggers: all }, null, 2));
     else {
-      console.log(open.length ? `TASTE, MEASURED: ${open.length} trigger(s) to fix, or to answer in .ff/taste.json, "justified"` : `TASTE, MEASURED: nothing open${all.length ? ` (${all.length} answered)` : ''}`);
+      console.log(open.length ? `TASTE, MEASURED: ${open.length} trigger(s) to fix, or to answer in .ff/${b.taste && b.taste.kitFirst ? 'brief' : 'taste'}.json, "justified"` : `TASTE, MEASURED: nothing open${all.length ? ` (${all.length} answered)` : ''}`);
       for (const m of all) console.log(`  ${m.answered ? 'ok' : '? '} ${m.id} at ${m.widths.join(', ')}: ${m.text}${m.samples.length ? `\n     ${m.samples.join('\n     ')}` : ''}${m.answered ? `\n     answered: ${m.answered}` : `\n     → ${m.fix}${m.basis === 'default' ? ' (the number is a default)' : ''}`}`);
     }
     return open.length ? 1 : 0;

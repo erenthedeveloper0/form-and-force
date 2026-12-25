@@ -420,11 +420,18 @@
           ]
         },
         "roles": {
+          "structure": [
+            "menu-is-a-page",
+            "said-in-one-line",
+            "sign-on-the-door"
+          ],
           "motion": [
-            "menu-overlay"
+            "menu-overlay",
+            "thumb-index"
           ]
         },
         "relevant": [
+          "menu-overlay",
           "perimeter-frame"
         ]
       }
@@ -1161,7 +1168,8 @@
       "expect": {
         "roles": {
           "structure": [
-            "names-in-the-room"
+            "names-in-the-room",
+            "as-wide-as-their-years"
           ]
         }
       }

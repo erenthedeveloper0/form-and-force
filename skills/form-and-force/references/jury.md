@@ -72,7 +72,7 @@ The agent that built the page will find it convincing. Reduce that as far as the
 
 - **`fresh`: a fresh context** (a subagent, a second session). Give it only the evidence pack and the jury brief ([assets/jury-brief.md](../assets/jury-brief.md)). Do not give it the rationale until its cold read is written. Required for XL work, and for L work when the direction is new. **Never the critic of the concepts** ([concept.md](concept.md) §6): it has read the idea, so it cannot read the page cold. With one subagent to spend, keep it for the jury and mark the concepts `self-cold`.
 - **`user`: the user** is the best juror. Show `first.jpg` and `flatplan.jpg`, ask what they see first, and write their answers into the record.
-- **`cold-self`: a cold review by the builder**, when neither is available. It is a procedure, not a promise:
+- **`cold-self`: a cold review by the builder**, when neither is at hand: there are no subagents, or the environment lets you start one only when the user asks. That is the usual case for an ordinary request, so do it without asking, and offer the fresh juror in the report. It is a procedure, not a promise:
   1. Close the brief, the direction file and the code. Open only the evidence pack.
   2. Write the cold read (§4) into the record from `first.jpg`, then the flatplan read. Do not edit either afterwards.
   3. Write the twin test (§5) from the images, against the twin as written before design began.
@@ -121,12 +121,17 @@ Swap in a competitor's name and logo as a second check, and answer it in `twinTe
 
 **Every image answers one question**: why is this picture on this brand's site? List them in `images` with `belongs`. A beautiful picture of something else does not belong; a drawn or sample picture belongs when it stands for the real one and says so.
 
+**The bar.** When the build has a benchmark ([benchmark.md](benchmark.md)), `benchmark.mjs ask` gives the juror one question for each principle it was meant to learn. Each is answered in `bar` with `held` (yes, partly or no) and `seen` (where on the page, or what is missing). It asks whether the principle is there, and never whether the page looks like the winner: likeness is a fault. When half of the answers are no, the verdict is at best Refine.
+
+**The kit test.** A page begun from the kit is asked one more thing, in `kitTest`: would somebody who knows the kit take it for the kit's demo? `taken: true` is `critical.generic-template`, with the screen it is seen on. A quiet section that still stands as its piece did is no fault by itself.
+
 **The uniqueness gate** measures what the twin test judges by eye. `uniqueness.mjs` builds the page's structural signature from the audit (the kind of opening, where the picture sits, paired calls to action, alignment, the lead medium, the order of section kinds, surface, ground, motion habit) and compares it with:
 
 | Against | FAIL when | Becomes |
 |---|---|---|
 | The category's stock pages for the mode (centred landing, split-hero landing, banner over a card grid, metric-card dashboard) | 85% of a stock page's features match, in Composed, Expressive or Radical, with no justification in the direction file | `critical.generic-template` |
-| The kit's 15 compositions and 3 experiences, and your earlier projects, by where things stand | The similarity is 0.72 or more: the page wears a layout it should only have studied, and the layout is named | `critical.generic-template` |
+| The kit's openings and experiences, by where things stand | A page begun from the kit: 0.92 or more, its first screen has not moved from the layout it began as (a warning from 0.64). A build that explored its idea first: 0.72 or more. The layout is named | `critical.generic-template` |
+| Your earlier projects, by where things stand | The similarity is 0.72 or more | `critical.generic-template` |
 | The chosen sketch (`--sketch board.json`) | Less than a quarter of the first screen stands where the sketch had it | `critical.direction-mismatch` |
 | The chosen frame's declared structure | The opening is a different kind from the one the frame declared | `critical.direction-mismatch` |
 | The sections after the opening | 75% or more are stock kinds, in Expressive or Radical | A finding at system level: the idea stops at the first screen |

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: bar-with-its-drawers</title>
+<!-- F.O.R.C.E. section "bar-with-its-drawers". One bar that stays, and drawers under it that open the whole width: each names a job somebody has, and the part of the product that does it. Opened by the browser (popover), so Escape and a click beside it close them. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #fbfaf7; --ff-surface: #ecefe9; --ff-ink: #10201c; --ff-muted: #4b5a55; --ff-line: #b8c3bd; --ff-accent: #0b6b4f; --ff-accent-text: #0b6b4f; --ff-on-accent: #fff; --font-display: 'Schibsted Grotesk', system-ui, sans-serif; --font-text: 'Schibsted Grotesk', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .demo { box-sizing: border-box; min-height: 62vh; display: grid; align-content: end; padding: 0 clamp(16px, 2.4vw, 40px) 5vh; } .demo p { margin: 0; font: 600 clamp(40px, 6.6vw, 124px)/0.94 var(--font-display); letter-spacing: -0.04em; max-width: 14ch; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="bar-with-its-drawers"] {
+    --gut: clamp(16px, 2.4vw, 40px); --bar: 64px; box-sizing: border-box; position: sticky; top: 0; z-index: 20; height: var(--bar); padding: 0 var(--gut); display: flex; align-items: center; gap: clamp(14px, 2vw, 34px); background: var(--ff-ground); border-bottom: 1px solid var(--ff-line); font: 500 16px/1.25 var(--font-text);
+    & a { color: inherit; text-decoration: none; } & .bd-name { font: 700 19px/1 var(--font-display); letter-spacing: -0.02em; padding: 12px 0; margin-right: clamp(4px, 1.6vw, 28px); }
+    & button { appearance: none; border: 0; background: none; color: inherit; font: inherit; padding: 0; height: var(--bar); cursor: pointer; } & .bd-bar { display: flex; align-items: center; gap: inherit; flex: 1; } & .bd-bar > a { padding: 12px 0; }
+    & :is(.bd-bar > a, button):is(:hover, :focus-visible) { box-shadow: inset 0 -3px 0 var(--ff-ink); } & .bd-bar:has(#bd-does:popover-open) button[popovertarget="bd-does"], & .bd-bar:has(#bd-for:popover-open) button[popovertarget="bd-for"] { box-shadow: inset 0 -3px 0 var(--ff-accent); }
+    & .bd-in { margin-left: auto; } & .bd-bar > .bd-go { background: var(--ff-accent); color: var(--ff-on-accent); padding: 12px 18px; } & .bd-bar > .bd-go:is(:hover, :focus-visible) { background: var(--ff-ink); color: var(--ff-ground); } & .bd-menu { display: none; }
+    /* a drawer: the job in large, the part that does it beside it */
+    & .bd-drawer { box-sizing: border-box; position: fixed; inset: var(--bar) 0 auto 0; width: 100vw; max-width: none; max-height: calc(100dvh - var(--bar)); overflow: auto; margin: 0; border: 0; border-bottom: 1px solid var(--ff-ink); padding: clamp(20px, 2.6vw, 44px) var(--gut) clamp(24px, 3vw, 52px); background: var(--ff-surface); color: var(--ff-ink); }
+    & .bd-drawer:popover-open { display: grid; grid-template-columns: 4fr 8fr; column-gap: var(--gut); } & .bd-drawer > p { margin: 0; max-width: 24ch; color: var(--ff-muted); font-weight: 400; line-height: 1.4; }
+    & ul { list-style: none; margin: 0; padding: 0; } & li a { display: grid; grid-template-columns: 5fr 3fr; column-gap: var(--gut); align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--ff-line); } & li b { font: 600 clamp(21px, 1.9vw, 32px)/1.12 var(--font-display); letter-spacing: -0.02em; } & li span { font-weight: 400; color: var(--ff-muted); } & li a:is(:hover, :focus-visible) { border-color: var(--ff-ink); } & li a:is(:hover, :focus-visible) b { color: var(--ff-accent-text); }
+    @media (prefers-reduced-motion: no-preference) { & .bd-drawer:popover-open { transition: clip-path 0.22s ease-out; clip-path: inset(0 0 0 0); } @starting-style { & .bd-drawer:popover-open { clip-path: inset(0 0 100% 0); } } }
+    @media (max-width: 900px) { & .bd-bar > :not(.bd-go, .bd-menu, .bd-drawer) { display: none; } & .bd-bar { justify-content: flex-end; } & .bd-menu { display: block; order: 2; } & .bd-drawer:popover-open { grid-template-columns: 1fr; row-gap: 14px; } & li a { grid-template-columns: 1fr; row-gap: 3px; padding: 11px 0; } & .bd-bar > .bd-go { padding: 11px 14px; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<header data-ff-section="bar-with-its-drawers">
+  <a class="bd-name" href="#" rel="home">Rota</a>
+  <nav class="bd-bar" aria-label="Main">
+    <button type="button" popovertarget="bd-does">What it does</button>
+    <button type="button" popovertarget="bd-for">Who it is for</button>
+    <a href="#price">Price</a>
+    <a class="bd-in" href="#in">Sign in</a>
+    <a class="bd-go" href="#try">Plan one week</a>
+    <button type="button" class="bd-menu" popovertarget="bd-all">Menu</button>
+    <div class="bd-drawer" id="bd-does" popover><p>Four things go wrong with a rota. There is a part for each.</p><ul>
+      <li><a href="#swap"><b>Two people want to swap</b><span>Swaps, agreed by both</span></a></li>
+      <li><a href="#ill"><b>Somebody is ill at six in the morning</b><span>Calls, in a fair order</span></a></li>
+      <li><a href="#hours"><b>The hours do not add up</b><span>Hours, against the contract</span></a></li>
+      <li><a href="#leave"><b>Everybody wants August</b><span>Leave, with last year beside it</span></a></li>
+    </ul></div>
+    <div class="bd-drawer" id="bd-for" popover><p>It was written for places that never close.</p><ul>
+      <li><a href="#wards"><b>Wards</b><span>Forty people, three shifts</span></a></li>
+      <li><a href="#kitchens"><b>Kitchens</b><span>Nine people, split shifts</span></a></li>
+      <li><a href="#stations"><b>Fire stations</b><span>One day on, two days off</span></a></li>
+    </ul></div>
+    <div class="bd-drawer" id="bd-all" popover><p>Everything on this site</p><ul>
+      <li><a href="#does"><b>What it does</b><span>Swaps, calls, hours, leave</span></a></li>
+      <li><a href="#for"><b>Who it is for</b><span>Wards, kitchens, fire stations</span></a></li>
+      <li><a href="#price"><b>Price</b><span>By the person, by the month</span></a></li>
+      <li><a href="#in"><b>Sign in</b><span>For people with a rota already</span></a></li>
+    </ul></div>
+  </nav>
+</header>
+<div class="demo"><p>Who is on tonight is already settled</p></div>
+</main>
+<p class="ff-credit">A sample product; its name and its parts are invented.</p>
+</body>
+</html>

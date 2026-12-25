@@ -20,6 +20,7 @@ You are judging a piece of web work from what was actually rendered. You did not
 - Motion strips and what animated: <paths to each strip.jpg, with the printed inventory>
 - What was operated: <path to interactions.json from interaction_check.mjs, with its printed summary>
 - Floor results: <gates passed and failed, with the commands>
+- The questions of the benchmark: <what `benchmark.mjs ask` prints, or "none">
 - The record to fill: <path to .ff/jury.json, from jury_score.mjs template --scope <scope>>, with `juror.context` set to `fresh`
 
 **Do not open yet:** the direction brief at <path>. It is for step 3.
@@ -46,7 +47,9 @@ Do not edit these answers later.
 Answer each question the tools raised in one line: what the decision appears to be, or that there appears to be none. In each strip: what answered first, where movement comes from, what happens at the interruption mark, and whether content survives in the reduced strip. In the interaction report: which triggers failed, at which width, and whether anything stayed hidden or leaked after repeated use.
 
 ## 3. Now open the direction brief
-Compare what was intended with what you saw. Every gap is a finding. Then run the twin test: list what this page does that the twin in the brief does not, counting only differences you can point to in the evidence. Say whether they are structural, first-screen only, finish only, or worse than the twin. Put a competitor's name and logo on the page: does it still work (`fitsCompetitor`)?
+In a build that began from the kit it is `.ff/brief.json`. Compare what was intended with what you saw. Every gap is a finding. Then run the twin test: list what this page does that the twin in the brief does not, counting only differences you can point to in the evidence. Say whether they are structural, first-screen only, finish only, or worse than the twin. Put a competitor's name and logo on the page: does it still work (`fitsCompetitor`)?
+
+Answer each question of the benchmark (`bar`): is the principle on this page, yes, partly or no, and where? You are not asked whether the page resembles that site; if it does, that is a finding. If the page was begun from a kit (`kitTest`): would somebody who knows such kits take it for the demo of one, and on which screen?
 
 Read the uniqueness report and answer the four questions it leaves to you, from the images: what this subject's identity is, what is memorable, whether the interaction language is distinctive and right, and what other product's site it could be mistaken for.
 

@@ -105,10 +105,11 @@ class Build(unittest.TestCase):
             self.assertIn(f'<meta property="og:image" content="{origin}assets/social-preview.jpg">', landing)
             # The landing page says only what the repository says: every script in SKILL.md's table is listed.
             skill = Path(ROOT, "skills", "form-and-force", "SKILL.md").read_text(encoding="utf-8")
-            scripts = set(re.findall(r"^\| `scripts/(\S+?\.mjs)", skill, re.M))
-            self.assertEqual(len(scripts), 34)
+            scripts = set(re.findall(r"`scripts/([a-z_]+\.mjs)", skill.split("\n## Scripts\n", 1)[1]))
+            tools = {p.name for p in Path(ROOT, "skills", "form-and-force", "scripts").glob("*.mjs") if p.read_text(encoding="utf-8").startswith("#!")}
+            self.assertEqual(scripts, tools)
             for name in scripts:
-                self.assertIn(f"<code>{name}</code>", landing)
+                self.assertRegex(landing, rf"<code>[^<]*\b{re.escape(name)}\b")
             docs_home = Path(out, "docs", "index.html").read_text(encoding="utf-8")
             self.assertIn(f'<link rel="canonical" href="{origin}docs/">', docs_home)
             sitemap = Path(out, "sitemap.xml").read_text(encoding="utf-8")

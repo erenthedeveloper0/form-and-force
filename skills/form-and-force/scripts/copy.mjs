@@ -3,7 +3,8 @@
 // The words of the page, written before there is any markup and held to until it ships. An agent that writes copy while
 // it writes HTML writes to fill the boxes; this makes it write from the facts, section by section, first.
 // The draft is .ff/copy.json: what the thing is in one plain sentence, the one action, the limit the page admits, and for
-// each row of the taste brief's ledger a heading, a lead, the running text and what the visitor sees there.
+// each section a heading, a lead, the running text and what the visitor sees there. In a build that starts from the kit it is
+// the plan of the screens too: one purpose, what leads and where, how loud, what moves. The kit is asked with these rows.
 //
 //   check  reads the draft: does the opening tell a stranger what this is, does each heading say something only this
 //          subject can say, is every figure and every claim in a fact, do the words fit the voice and the ledger.
@@ -11,7 +12,8 @@
 //          of clients, a prize, a percentage), or a link that does not say where it goes.
 //
 // Usage (from the project folder):
-//   node copy.mjs init [--treatment T1]        writes the empty draft for the first-ranked idea, or keeps yours and adds rows
+//   node copy.mjs init [--treatment T1]        writes the empty draft with the sections this kind of site needs (yours to change),
+//                                              or keeps yours and adds rows; --explore: for the first-ranked idea
 //   node copy.mjs check [--json]               the draft
 //   node copy.mjs page [<file or folder>] [--json]   the page's source against the draft (default: this project)
 //   node copy.mjs show                         the draft as plain text, to read aloud
@@ -26,13 +28,15 @@ import { filled, said, stems, tiedTo, vocabulary } from './concept.mjs';
 import { sourceFiles } from './evidence.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
 import { CLAIM, CONTRAST_FRAME, COPY_CLICHES, COUNT, GENERIC_HEADINGS, RESIDUE, SLOP_WORDS, TRIPLET, VAGUE_LABEL, copyOf } from './lexicon.mjs';
+import { isKitFirst, tasteOf, tidyCopy } from './ledger.mjs';
+import { checkScreens, screensFor } from './sections.mjs';
 import { WORDS } from './taste.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const wordsIn = (t) => String(t || '').match(/[\p{L}\p{N}][\p{L}\p{N}'’.,-]*/gu) || [];
 const plain = (t) => String(t || '').toLowerCase().replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const short = (t, n = 70) => { const s = String(t || ''); return s.length > n ? `${s.slice(0, n - 1)}…` : s; };
-const PLAIN_SECTIONS = new Set(['form', 'faq', 'pricing', 'footer', 'cta', 'index', 'logos']);   // where a visitor scans for the plain word
+const PLAIN_SECTIONS = new Set(['form', 'faq', 'pricing', 'footer', 'cta', 'index', 'logos', 'navigation', 'contact', 'booking', 'specs', 'archive', 'docs', 'recognition']);   // where a visitor scans for the plain word
 
 // ---- the draft ----------------------------------------------------------------------
 const row = (r) => ({ id: r.id, section: r.section, job: r.job || '<its one job>', sees: '<what the visitor sees here: which picture, drawing, table or piece of the product>', heading: '<the point of this section, not its name>', lead: '<one sentence it adds; or leave it out>', body: [], action: null, facts: ['F?'], sample: false });
@@ -79,12 +83,14 @@ export function checkCopy(doc, ctx) {
     if (wordsIn(act.label).length > 6) warn('action', 'action', `${wordsIn(act.label).length} words on a button`);
     if (!filled(act.then)) fail('action', 'action', 'say what happens after it (action.then): the page and the button have to agree');
   }
+  if (taste.kitFirst) for (const i of checkScreens(sections, { scope: ctx.scope, register: ctx.register })) (i.level === 'fail' ? fail : warn)(i.where, i.rule, i.text);
   for (const id of rows.keys()) if (!sections.some((s) => s && s.id === id)) fail(id, 'draft', `the ledger has a section "${id}" and the draft has no words for it`);
 
   const heads = [];
   for (const s of sections) {
     const at = s.id || '?', silent = filled(s.silent), lines = [s.heading, s.lead, ...list(s.body), s.action].filter((x) => x !== null && x !== undefined && x !== '');
-    if (lines.some((l) => typeof l !== 'string' || !filled(l))) { if (!silent) { fail(at, 'draft', 'not written yet'); continue; } }
+    const bad = lines.find((l) => typeof l !== 'string' || !filled(l));
+    if (bad !== undefined && !silent) { fail(at, 'draft', typeof bad === 'string' ? `not written yet: "${bad.slice(0, 60)}" is still a slot` : `the words of a section are lines of text, and ${JSON.stringify(bad).slice(0, 60)} is not ("action": "Write to us")`); continue; }
     if (!filled(s.sees)) fail(at, 'sees', 'say what the visitor sees here (sees): words are written beside something');
     if (!filled(s.heading) && !silent) { fail(at, 'draft', 'no heading. A section that needs none says why ("silent": "…")'); continue; }
     const cited = list(s.facts).map((id) => facts.get(id)).filter(Boolean), said1 = `${s.heading || ''} ${s.lead || ''}`;
@@ -121,10 +127,10 @@ export function checkCopy(doc, ctx) {
     const slop = [...new Set([...text.matchAll(SLOP_WORDS)].map((m) => m[0].toLowerCase()))], cl = COPY_CLICHES.exec(text);
     if (slop.length || cl) fail(at, 'register', `"${slop[0] || cl[0]}" stands where a fact should: say what happens instead`);
     const ban = list(voice.ban).filter((w) => filled(w) && new RegExp(`(?<![\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu').test(text));
-    if (ban.length) fail(at, 'voice', `uses "${ban[0]}", which this site never says (taste.json, voice.ban)`);
+    if (ban.length) fail(at, 'voice', `uses "${ban[0]}", which this site never says (${taste.kitFirst ? 'brief' : 'taste'}.json, voice.ban)`);
     if (voice.longest) { const over = lines.flatMap((l) => l.split(/(?<=[.!?…])\s+/)).map((x) => [wordsIn(x).length, x]).filter(([c]) => c > voice.longest * 1.25); if (over.length) fail(at, 'voice', `a sentence of ${over[0][0]} words where the voice allows ${voice.longest}: "${short(over[0][1])}"`); }
     const plan = rows.get(at), cap = plan ? plan.words ?? WORDS[plan.loud] : null, count = wordsIn(text).length;
-    if (Number.isInteger(cap) && count > Math.max(cap * 1.25, cap + 4)) fail(at, 'room', `${count} words, ${cap} in the ledger: cut to the sentence the section is for, or give it the room in taste.json with a reason`);
+    if (Number.isInteger(cap) && count > Math.max(cap * 1.25, cap + 4)) fail(at, 'room', `${count} words, ${cap} in the ledger: cut to the sentence the section is for, or give it the room (${taste.kitFirst ? '"words" in its row' : 'taste.json, with a reason'})`);
     if (s.action && VAGUE_LABEL.test(s.action.trim())) fail(at, 'action', `"${s.action}" does not say where it goes`);
   }
 
@@ -173,7 +179,7 @@ export function checkPage(files, doc, ctx) {
 const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 export function contextFor(dir = process.cwd()) {
   const ff = path.join(dir, '.ff'), plan = read(path.join(ff, 'plan.json')), request = read(path.join(ff, 'request.json')), direction = read(path.join(ff, 'direction.json'));
-  return { subject: (direction && direction.subject) || {}, taste: read(path.join(ff, 'taste.json')), brief: (plan && plan.brief) || (request && request.brief) || '' };
+  return { subject: (direction && direction.subject) || {}, taste: tasteOf(dir), scope: (plan && plan.scope) || null, register: (plan && plan.register) || null, plan, brief: (plan && plan.brief) || (request && request.brief) || '' };
 }
 export function pageFiles(at) {
   const st = fs.statSync(at), files = st.isDirectory() ? sourceFiles(at) : [at];
@@ -198,6 +204,14 @@ function main() {
   if (wrong) return die(wrong);
   const file = path.join(process.cwd(), '.ff', 'copy.json'), there = fs.existsSync(file), doc = read(file), bent = doc && shapeError(doc, SHAPES.copy), ctx = contextFor();
   if (there && (!doc || bent)) return die(`cannot read .ff/copy.json${bent ? ` (${bent})` : ''}: mend it, or move it away and run init`);
+  tidyCopy(doc);
+  if (cmd === 'init' && isKitFirst()) {
+    if (!ctx.plan) return die('the creative brief comes first: node start.mjs brief', 1);
+    const rows = doc ? doc.sections : screensFor(ctx.plan);
+    fs.writeFileSync(file, `${JSON.stringify({ ...TEMPLATE, ...(doc || {}), treatment: 'A', sections: rows }, null, 2)}\n`);
+    console.log(`.ff/copy.json ${doc ? 'kept' : `written, empty, with the ${rows.length} section(s) this ${ctx.plan.scope === 'M' ? 'job asks for' : 'kind of site needs'}: ${rows.map((r) => r.id).join(', ')}. Take out, add and reorder: the idea decides`} (references/brief.md §5, references/writing.md). Write it, then node copy.mjs check. The kit is asked with these rows`);
+    return 0;
+  }
   if (cmd === 'init') {
     if (!ctx.taste || !list(ctx.taste.ledger).length) return die('no taste brief here, and its ledger says which sections need words: node start.mjs check-proposal asks for it (references/taste.md §1)', 1);
     const id = opt('treatment') || ctx.taste.treatment;

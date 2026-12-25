@@ -219,7 +219,7 @@ class Stages(Build):
 
     def test_a_section_is_not_sent_through_the_stages_of_a_site(self):
         with tempfile.TemporaryDirectory() as d:
-            out = node("start.mjs", "Redesign the pricing section of this page", "--scope", "M", "--no-history", cwd=d)
+            out = node("start.mjs", "Redesign the pricing section of this page", "--deal", "--scope", "M", "--no-history", cwd=d)
             self.assertEqual(out.returncode, 0, out.stderr)
             got = self.next(cwd=d)
             self.assertEqual(got["id"], "dealt")
@@ -229,7 +229,7 @@ class Stages(Build):
                 self.assertNotIn(stage, listed)
 
     def test_every_check_of_the_gate_has_a_stage_and_every_script_named_exists(self):
-        got = module("import { STAGES } from '@/next.mjs'; console.log(JSON.stringify(STAGES))")
+        got = module("import { KIT_FIRST, STAGES } from '@/next.mjs'; console.log(JSON.stringify([...KIT_FIRST, ...STAGES]))")
         source = (SCRIPTS / "gate.mjs").read_text(encoding="utf-8")
         ids = set(re.findall(r"(?:add|rendered)\('([\w ]+)'", source))
         self.assertEqual(ids, {g for s in got for g in s.get("gate", [])})

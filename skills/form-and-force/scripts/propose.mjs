@@ -154,15 +154,19 @@ export const PROPOSAL_TEMPLATE = {
     imagery: [{ what: '', source: SOURCES.join('|'), where: '<file, search words, or what draws it>', why: '<why this image for this brand>', licence: null, label: null, sizes: '' }] }],
 };
 
+// Ideas are explored for a page or a site. A job that starts from the kit is also one section.
+export const readingSchema = (kitFirst) => { const s = CONFIG.schemas.propose.fingerprint; return kitFirst ? { ...s, properties: { ...s.properties, scope: { ...s.properties.scope, enum: ['M', 'L', 'XL'] } } } : s; };
+
 // ---- checking the answer -------------------------------------------------------------------
 // Each returns { issues, value }: the value is what the plan uses when there is nothing to fail.
 export function checkFingerprint(fp, request) {
   const issues = [], fail = (text) => issues.push({ step: 'fingerprint', where: 'fingerprint', level: 'fail', text }), warn = (text) => issues.push({ step: 'fingerprint', where: 'fingerprint', level: 'warn', text });
   const r = request.reading, given = request.given || {};
-  if (!fp || typeof fp !== 'object') { fail('proposal.json has no fingerprint'); return { issues, value: null }; }
-  for (const e of validateAgainst(fp, CONFIG.schemas.propose.fingerprint, 'fingerprint')) fail(e);
+  const kit = !!request.kitFirst, doc = kit ? 'the brief' : 'the proposal';
+  if (!fp || typeof fp !== 'object') { fail(kit ? 'brief.json has no reading' : 'proposal.json has no fingerprint'); return { issues, value: null }; }
+  for (const e of validateAgainst(fp, readingSchema(kit), kit ? 'reading' : 'fingerprint')) fail(e);
   const value = { site: fp.site, register: fp.register, scope: fp.scope, audience: fp.audience, language: fp.language, constraints: [...new Set(fp.constraints || [])], notes: [] };
-  for (const k of ['site', 'register', 'scope']) if (given[k] && fp[k] !== given[k]) fail(`${k} was given on the command line as "${given[k]}" and the proposal says "${fp[k]}"`);
+  for (const k of ['site', 'register', 'scope']) if (given[k] && fp[k] !== given[k]) fail(`${k} was given on the command line as "${given[k]}" and ${doc} says "${fp[k]}"`);
   for (const k of ['site', 'register']) if (fp[k] !== r[k] && !given[k]) {
     if (!said(fp.why && fp.why[k], 4)) fail(`the keyword reading says ${k} "${r[k]}" and you say "${fp[k]}": that is yours to decide, with the words in the brief that decide it (why.${k})`);
     else value.notes.push(`${k}: ${fp[k]}, where the keywords read ${r[k]} (${fp.why[k]})`);
@@ -171,7 +175,7 @@ export function checkFingerprint(fp, request) {
   const dropped = (r.constraints || []).filter((c) => !value.constraints.includes(c));
   for (const c of dropped) {
     if (said(fp.dropped && fp.dropped[c], 4)) value.notes.push(`constraint ${c} read by the keywords was dropped: ${fp.dropped[c]}`);
-    else { fail(`the brief rules something out that the proposal leaves in: "${c}" (${(CONFIG.constraints.find((k) => k.id === c) || {}).say}). Add it to constraints, or say in dropped.${c} why the keywords misread it.`); }
+    else { fail(`the brief rules something out that ${kit ? '"reading" in brief.json' : 'the proposal'} leaves in: "${c}" (${(CONFIG.constraints.find((k) => k.id === c) || {}).say}). Add it to constraints, or say in dropped.${c} why the keywords misread it.`); }
   }
   if (issues.length === 0 && REGISTERS.indexOf(fp.register) - REGISTERS.indexOf(r.register) >= 2) warn(`register ${fp.register} is two steps above the keyword reading (${r.register})`);
   return { issues, value };

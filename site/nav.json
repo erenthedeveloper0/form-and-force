@@ -18,6 +18,7 @@
     {
       "title": "Guides",
       "pages": [
+        { "source": "docs/guides/kit-first.md", "url": "docs/guides/kit-first.html" },
         { "source": "docs/guides/creative-direction.md", "url": "docs/guides/creative-direction.html" },
         { "source": "docs/guides/visual-exploration.md", "url": "docs/guides/visual-exploration.html" },
         { "source": "docs/guides/taste-and-flow.md", "url": "docs/guides/taste-and-flow.html" },
@@ -50,6 +51,9 @@
         { "source": "skills/form-and-force/SKILL.md", "url": "docs/skill/index.html", "title": "SKILL.md" },
         { "source": "skills/form-and-force/references/project-modes.md", "url": "docs/skill/project-modes.html", "title": "project-modes.md" },
         { "source": "skills/form-and-force/references/repository-workflow.md", "url": "docs/skill/repository-workflow.html", "title": "repository-workflow.md" },
+        { "source": "skills/form-and-force/references/brief.md", "url": "docs/skill/brief.html", "title": "brief.md" },
+        { "source": "skills/form-and-force/references/benchmark.md", "url": "docs/skill/benchmark.html", "title": "benchmark.md" },
+        { "source": "skills/form-and-force/references/foundation.md", "url": "docs/skill/foundation.html", "title": "foundation.md" },
         { "source": "skills/form-and-force/references/taste.md", "url": "docs/skill/taste.html", "title": "taste.md" },
         { "source": "skills/form-and-force/references/flow.md", "url": "docs/skill/flow.html", "title": "flow.md" },
         { "source": "skills/form-and-force/references/direction.md", "url": "docs/skill/direction.html", "title": "direction.md" },
@@ -86,6 +90,7 @@
         { "source": "docs/development/limits.md", "url": "docs/development/limits.html" },
         { "source": "docs/development/testing.md", "url": "docs/development/testing.html" },
         { "source": "docs/development/extending.md", "url": "docs/development/extending.html" },
+        { "source": "docs/development/kit-first-decisions.md", "url": "docs/development/kit-first-decisions.html" },
         { "source": "docs/development/workflow-decisions.md", "url": "docs/development/workflow-decisions.html" },
         { "source": "docs/development/layout-decisions.md", "url": "docs/development/layout-decisions.html" },
         { "source": "docs/development/taste-kit.md", "url": "docs/development/taste-kit.html" },

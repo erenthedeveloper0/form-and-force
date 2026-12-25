@@ -61,13 +61,17 @@ class Routing(Temp):
             route = json.loads(out.stdout)
             return {r["ref"] for stage in route["stages"] for r in stage["read"]}, route
         big, _ = refs("--scope", "L", "--mode", "saas-marketing")
-        for ref in ("references/direction.md", "references/jury.md", "references/floor.md", "assets/jury-brief.md"):
+        for ref in ("references/brief.md", "references/benchmark.md", "references/foundation.md", "references/jury.md", "references/floor.md", "assets/jury-brief.md"):
             self.assertIn(ref, big)
-        # Taste is read before the first sketch, while the language is derived and before the jury; flow before and during the build.
+        # The brief, the bar and the kit are read before the page is made one's own; the long way to an idea only when it is asked for.
         _, route = refs("--scope", "L", "--mode", "saas-marketing")
-        read = {name: [s["id"] for s in route["stages"] if any(r["ref"] == f"references/{name}.md" for r in s["read"])] for name in ("taste", "flow")}
-        self.assertEqual(read, {"taste": ["direct", "derive", "jury"], "flow": ["direct", "build"]})
-        self.assertNotIn("references/flow.md", refs("--scope", "M", "--mode", "saas-marketing")[0], "a section is not composed as a page")
+        read = {name: [s["id"] for s in route["stages"] if any(r["ref"] == f"references/{name}.md" for r in s["read"])] for name in ("brief", "benchmark", "foundation", "taste", "flow", "concept")}
+        self.assertEqual(read, {"brief": ["brief"], "benchmark": ["brief"], "foundation": ["kit"], "taste": ["direct"], "flow": [], "concept": []})
+        explored, _ = refs("--scope", "L", "--mode", "saas-marketing", "--needs", "explore")
+        self.assertLessEqual({"references/concept.md", "references/flow.md"}, explored)
+        section, _ = refs("--scope", "M", "--mode", "saas-marketing")
+        self.assertIn("references/foundation.md", section, "a section asks the kit too")
+        self.assertNotIn("references/benchmark.md", section, "a section is held to its own page, not to a Site of the Year")
         fix, _ = refs("--scope", "S", "--mode", "saas-app", "--needs", "motion")
         self.assertNotIn("references/direction.md", fix, "a fix is not directed")
         self.assertIn("references/motion-craft.md", fix)

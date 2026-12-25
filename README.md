@@ -41,31 +41,24 @@ Our pricing page looks like every SaaS template. Redesign it around how
 accountants actually compare plans. Keep the existing Next.js stack.
 ```
 
-Before anything is designed, a script asks. The questions change from run to run, so the idea does
-not settle into the model's favourite. This is an excerpt of the real output for one brief:
+Before the page is written, the kit is asked for every section of it. This is an excerpt of the real output for
+one section of a lighting designer's site:
 
 ```text
-$ node skills/form-and-force/scripts/start.mjs \
-    "Make me a website for a small ceramics studio." --seed readme
-  …
-The twin to beat (what any agent makes for this):
-  Structure: a huge statement headline, a showreel or image grid, a services list in three columns, …
-  Type: a wide grotesk (Clash Display, Syne) in caps.
-  …
-Questions this run has to answer, one seed each (dealt; the rest of the twelve are yours):
-  raw-to-finished      What goes in at one end of this work and comes out at the other, and which
-                       step in between would surprise a customer? Let the page be the thing being made.
-  done-to-this-page    What would the product or the service do if this website were its client? …
-  one-light            Decide where the light is, what it is (a north window, a sodium lamp, a
-                       screen's glow, noon) and how it changes. …
-  …
+$ foundation.mjs ask "nine lighting designs for the stage, each with a photograph, a year and a house" \
+    --as work --register expressive --site portfolio --pictures 9
+It holds archive or sequence. From 60 a piece really fits.
+   77 sorted-by-the-question     made for work-index; holds an archive
+   72 parting-lines              made for work-index; holds an archive
+   72 strips-that-open           made for work-index; holds an archive
+   57 back-of-the-book           made for work-index; holds an archive; about year
+  parts: hung-prints 74 · flip-index 73 · hover-preview 73
 ```
 
-The agent answers with twelve or more ideas, each from a fact about your project, and kills every one
-that would also suit a rival. The three strongest are worked out beat by beat, marked by a fresh
-reader, sketched from nothing as real pages and compared side by side. Before the first sketch it
-writes down what this site will never do, and holds the page to it. Then it composes the chosen one as
-a score, proves its one moment alone, builds it, clears ten hard gates, and has it judged by fresh eyes.
+A piece that fits is looked at, read, and used or turned down with a reason. The chosen ones become a first page
+in the client's own type and colour, and then the work starts: the page is redesigned until nobody would name the
+kit, and a ledger measures how far each piece has come. A real [Awwwards Site of the Year](skills/form-and-force/references/benchmark.md)
+says how good it has to be, and never what it looks like.
 
 **Contents**: [The idea](#the-idea) · [How it works](#how-it-works) · [What is inside](#what-is-inside) ·
 [Tools](#tools) · [Install](#install) · [Quick start](#quick-start) · [Status](#status) ·
@@ -87,14 +80,13 @@ instruction:
 
 | Cause | Mechanism |
 | --- | --- |
-| Asked to choose, a model chooses the most typical thing, including the most typical "original" one | The idea comes **before the layout**: the questions change from run to run, twelve ideas are written, and every one a rival could use or another agent would reach is killed. A script refuses worn-out moves and repeats |
-| Directions described in prose sound different and render the same | An idea is **drawn** before it is chosen: three sketches written from nothing, rendered side by side, chosen by looking |
+| Given a library, an agent lists it, admires it, and writes everything itself. In the builds made with this skill up to 0.5.2 no kit section ever reached a page | The **kit comes first**: every section asks for a piece of its own, a first page is assembled from what fits, and the finished page is read for it. A piece that was opened and not used does not count |
+| Given a ready layout, every project becomes that layout | What was assembled is a beginning. The **ledger** compares each section with the piece it came from; an opening that still stands like the kit's is refused, and so is a page that stands like an earlier project |
+| Asked to choose, a model chooses the most typical thing, including the most typical "original" one | **One creative brief** before the kit is opened: an idea with the fact under it, the obvious one named, another turned down with a reason, one signature moment. A line that a rival could sign is refused |
+| "Good" has no meaning in a prompt | One **Site of the Year** from the official list is the bar: three to five principles, each turned into something of this client's and looked for on the finished page |
 | Whoever wrote the rationale finds the result convincing | The work is **judged cold**, from screenshots, against the page anyone would have made |
-| Different directions converge on the same page, project after project | The built page's **structure is measured** and compared with the stock pages and with recent projects, as a warning the jury must answer |
-| A description is a suggestion: the skill was loaded for none of twelve ordinary requests, and when loaded its deal was run and then ignored | A **hook** loads it before the first file, **one command** turns the brief into a plan, and a **gate** keeps the session open until the evidence says it is finished |
-| Nobody decides what to leave out, so every section is loud and the page is a stack | A **taste brief** comes before the first sketch: three things this site always does, three it never does, where it spends. One a rival could sign is refused. The page is then a **score** with one signature and a designed hand-off between every two sections |
-| A builder likes its own work, and a later round can be worse than an earlier one | **Fresh jurors**, each checked on pairs with a known answer, compare every round **blind** with the best so far. The page can only go up, and after three rounds you decide |
-| Given a ready layout, every project becomes that layout: 0.5.0 seeded its sketches, and dealt type, palette and motion from fixed tables | Sketches start **empty**, and one that stands like a kit layout or an earlier project is **refused**. The agent pairs type, colour and motion with the idea, within rules a script checks. The **tested kit** of GSAP and WebGL parts executes a beat; it never supplies the idea |
+| A description is a suggestion: the skill was loaded for none of twelve ordinary requests, and when loaded its first command was run and then ignored | A **hook** loads it before the first file, **one command** says what comes next, and a **gate** keeps the session open until the evidence says it is finished |
+| Copy fills boxes, and figures appear from nowhere | The **words come first**, each from a fact; a figure or a claim without a source is refused, in the draft and on the finished page |
 
 The skill has no look of its own. A public-service form, a trading dashboard and an immersive launch
 each get their own answer, and three projects made with it should not resemble one another.
@@ -107,41 +99,43 @@ carrying the force. A form is what a force leaves behind.
 ## How it works
 
 ```text
-start → read → register → twin → seeds → treatments → cold critic → check
-      → taste brief → the words → sketches on a board → commit → derive the language, imagery
-      → score → signature alone → storyboard → builders → one hand
-      → floor (hard gates) → uniqueness → interactions → taste review → jury (scored, cold) → gate → report
+start → read → brief → benchmark → words and screens
+      → the kit, section by section → first page → make it theirs
+      → look and measure → jury (scored, cold) → gate → report
 ```
 
-0. **Start** with one command: a first reading of the brief, the page to beat, and this run's questions, typefaces and rules.
-1. **Read** the repository and the subject: the stack, the real proof, the material in hand, fifteen or more concrete facts, each marked as a fact, an assumption or an unknown.
-2. **Set the register** (Quiet, Composed, Expressive or Radical) and write down **the twin**: the page any competent agent would make.
-3. **Find the idea**: twelve or more seeds, the obvious ones killed, the three strongest worked out beat by beat with a signature moment, marked by a fresh reader and **checked** before anything is drawn.
-4. **Write the taste brief**, one page: the idea, what this site always and never does, where it spends, a voice, one job for each section. Then **the words**, each from a fact, before any markup: a figure or a claim without a source is refused, here and on the finished page.
-5. **Sketch** all three from nothing, put them on one board, and **choose by looking**, or reject them all and go back to the seeds.
-6. **Derive** composition, type, colour, imagery and motion from the chosen sketch, and find real or honestly generated pictures and material.
-7. **Compose the page as a score.** Three are written and a fresh reader chooses. Its one signature is picked blind from three rough films, then proven alone. Every section and every hand-off is drawn as a storyboard before it is built.
-8. **Build** in the project's stack with the kit's parts, alone or with several builders who each get a contract. A tool joins what they made, and one hand finishes it.
-9. **Clear the floor**: ten pass-or-fail gates for accessibility, function, responsiveness, performance and honesty, then the **uniqueness gate**, which compares the built page's structure with the stock pages, the committed direction and recent projects.
-10. **Review its taste** in rounds that can only go up, with three fresh jurors whose eye was checked first.
-11. **Sit the jury** on the rendered page at five widths: a cold read, a test against the twin, ten dimensions marked out of 100 with evidence (motion, art direction and composition weigh most), and a verdict computed from the marks that can send the work back to the idea.
-12. **Pass the gate**: the work is finished when every check has run after the last change and the jury ships it, not when the agent says so.
+1. **Start** with one command: a first reading of the brief and the page to beat.
+2. **Read** the repository and the subject: the stack, the real proof, the material in hand, and concrete facts, each marked as a fact, an assumption or an unknown.
+3. **Brief**: one idea and the fact under it, one signature moment, what this site always and never does, its voice, type, colour, motion and pictures. It is checked before anything is made.
+4. **Benchmark**: one Awwwards Site of the Year, chosen by relevance from the official list, or your own reference, or none. It gives principles and never a layout, a colour or a line of code.
+5. **Words and screens**: for every section its one job, what the eye lands on, how loud it is, what moves, and its words, each from a fact.
+6. **Ask the kit** for every section, look at the candidates in this site's own colours, read the ones worth using, and take, or turn down with a reason.
+7. **Assemble** the first page from what was taken, in the client's tokens. It is a foundation.
+8. **Make it theirs**: the real words and pictures, then the opening and the signature, then every other section. Where the kit has nothing good enough, the section is made here.
+9. **Look, and measure**: ten hard gates for accessibility, function, responsiveness, performance and honesty; how the sections really stand; and the **uniqueness gate**, which compares the page with stock pages, with the kit and with recent projects.
+10. **Sit the jury** on the rendered page: a cold read, a test against the twin, ten dimensions marked out of 100 with evidence, whether the benchmark's principles are on the page, and whether it could be taken for the kit's demo. The verdict is computed and can send the work back to the idea.
+11. **Pass the gate**: the work is finished when every check has run after the last change and the jury ships it, not when the agent says so.
+
+A section takes seven of these steps, without a benchmark or a jury. A fix takes none. When the idea itself is the product, or
+you want to see directions first, `start.mjs --explore` goes the long way: twelve ideas, the best of them drawn as
+sketches, a score and a storyboard ([visual exploration](docs/guides/visual-exploration.md)).
 
 One command, `next.mjs`, prints the step that comes next, so an agent never has to hold this list in its head.
-The loop scales to the job: a one-line fix gets a short pass, a flagship site gets all of it. Every
+Every
 step and every word the method uses is explained in [How it works](docs/how-it-works.md).
 
 ## What is inside
 
 | Part | What it gives the agent | Read more |
 | --- | --- | --- |
-| Creative direction | A deck of 26 lenses, 17 structures and 12 narratives dealt away from recent projects; directions written as *a fact, therefore a rule you could see in a screenshot*, and checked before they are drawn | [Guide](docs/guides/creative-direction.md) |
-| Visual exploration | Key frames sketched as standalone pages and compared wide, narrow and blurred, with a measure of whether they really differ | [Guide](docs/guides/visual-exploration.md) |
-| Taste and flow | A taste brief before the first sketch; the page as a score with <span data-count="arcs">12</span> shapes and <span data-count="handoffs">20</span> hand-offs; a signature proven before the page is built; a contract for several builders; review in blind rounds that only go up | [Guide](docs/guides/taste-and-flow.md) |
-| Design language | Composition, typography, colour, imagery, coded visuals and design-system tokens, derived from the chosen frame | [Guide](docs/guides/design-language.md) |
+| Creative direction | One brief, checked: an idea with the fact under it, one signature, what the site never does, its voice, type, colour and motion | [Guide](docs/guides/creative-direction.md) |
+| The benchmark | The Awwwards Sites of the Year from the official list, with what each does well, what must not be copied, and a mapping from a principle to this client's page | [benchmark.md](skills/form-and-force/references/benchmark.md) |
+| Visual exploration, on request | Twelve ideas, the three best sketched as pages and compared wide, narrow and blurred; or frames dealt from a deck of 26 lenses, 17 structures and 12 narratives | [Guide](docs/guides/visual-exploration.md) |
+| Taste and flow | What good means for each part of a page; and, with `--explore`, the page as a score with <span data-count="arcs">12</span> shapes and <span data-count="handoffs">20</span> hand-offs, a signature proven alone, a contract for several builders, and blind rounds that only go up | [Guide](docs/guides/taste-and-flow.md) |
+| Design language | Composition, typography, colour, imagery, coded visuals and design-system tokens, derived from the brief | [Guide](docs/guides/design-language.md) |
 | Motion | A gate that can say no, one character that generates every duration and curve, a designed reduced-motion version, and a filmstrip of the result | [Guide](docs/guides/motion.md) |
-| The kit | <span data-count="moments">64</span> GSAP moments and <span data-count="surfaces">24</span> WebGL and canvas surfaces mounted by data attributes, <span data-count="compositions">23</span> layouts and <span data-count="sections">48</span> sections, <span data-count="treatments">2</span> treatments and <span data-count="experiences">5</span> complete experiences, each played in a browser at two widths, reduced and after clean-up | [kit.md](skills/form-and-force/references/kit.md) |
-| F.O.R.C.E. | Retrieval of at most three references per frame that fit the brief and complement each other: a structure, a motion and a visual direction, in a packet of about 800 tokens | [kit.md §9](skills/form-and-force/references/kit.md#9-force-retrieving-references) |
+| The kit | <span data-count="moments">64</span> GSAP moments and <span data-count="surfaces">24</span> WebGL and canvas surfaces mounted by data attributes, <span data-count="compositions">23</span> layouts and <span data-count="sections">55</span> sections, <span data-count="treatments">2</span> treatments and <span data-count="experiences">5</span> complete experiences, each played in a browser at two widths, reduced and after clean-up | [kit.md](skills/form-and-force/references/kit.md) |
+| F.O.R.C.E. | Retrieval for every section of a page, by its kind, what it holds, how loud it is and what stands beside it, with a fit out of 100 and the reason; and once for the page as a whole | [kit.md §9](skills/form-and-force/references/kit.md#9-force-retrieving-references) |
 | Imagery and material | Licensed photographs from open collections with their credits, CC0 scanned surfaces, light and models from Poly Haven and ambientCG, generated stills in the page's palette, labelled as sample, icons of one family, and drawings from real measures and real maps | [Imagery sourcing](skills/form-and-force/references/imagery-sourcing.md) |
 | Component atlas | 180 components with their job, states, behaviour and tests, searched one at a time, never copied | [Reference](docs/reference/component-atlas.md) |
 | The floor | Ten hard gates: WCAG 2.2 AA, no overflow, visible focus, reduced motion, real controls, no fabricated proof, performance budgets | [Guide](docs/guides/quality.md) |
@@ -155,42 +149,46 @@ report says what ran, what passed and what was not verified.
 
 ## Tools
 
-The skill ships with <span data-count="tools">34</span> command-line tools. They need nothing beyond Node and work offline,
+The skill ships with <span data-count="tools">36</span> command-line tools. They need nothing beyond Node and work offline,
 except `assets` (open collections of images, scans and icons), `draw place` (OpenStreetMap) and `browser setup`; the rendered tools also use Playwright,
 which `browser` finds or installs into the skill's own cache.
 
 | Tool | Stage | Browser | What it does |
 | --- | --- | --- | --- |
 | `activate` | Before the first file | No | Decides whether a prompt is design work and loads the skill (the plugin's prompt hook) |
-| `start` | Start, direct | No | Turns the brief into questions, checks the answers (`check-proposal`), writes the plan and three empty sketches, commits the chosen one, arms the gate |
-| `concept_check` | Direct | No | Checks the seeds and the treatments, writes the cold critic's brief, and ranks its marks |
-| `taste` | Direct, floor | No | Holds the taste brief to its rules before a sketch exists, lists studied relationships, reads the taste measures of the last audit |
-| `layout_signature` | Direct, floor | Optional | Says whether a page stands like one of the kit's layouts or an earlier project |
-| `force` | Direct, build | Only `check` | F.O.R.C.E.: retrieves the few references that fit a frame; validates, renders and benchmarks the catalogue; records verdicts |
+| `next` | Every stage | No | Prints the one step that comes next: what it decides, what to read, what to run and what is open |
+| `start` | Start, brief | No | Reads the brief, writes the two files to answer, checks them, and writes the plan, the tokens and the benchmark; arms the gate |
+| `benchmark` | Brief, jury | Only `look`, `verify` | One Site of the Year: chooses it, looks at it, holds the mapping to its rules, and asks the juror about each principle |
+| `copy` | Words, build | No | What every section holds, does and says, before there is a page; then the page against it |
+| `foundation` | The kit, build | Only `look`, `ledger` | The kit asked for every section, the candidates drawn in this site's colours, the first page put together from what was taken, and what became of each piece |
+| `concept_check` | `--explore` | No | Checks the seeds and the treatments, writes the cold critic's brief, and ranks its marks |
+| `taste` | Floor | No | Reads the taste measures of the last audit; with `--explore`, holds the taste brief to its rules before a sketch exists |
+| `layout_signature` | Sketch, floor | Optional | Says whether a page stands like one of the kit's layouts or an earlier project |
+| `force` | The kit, build | Only `check` | F.O.R.C.E.: retrieves what fits a page or one beat (`foundation` asks it for each section); validates, renders and benchmarks the catalogue; records verdicts |
 | `kit` | Build, floor | Only `check` | Lists, shows and copies the kit's parts, and plays a page to prove they mount, run and clean up |
-| `assets` | Derive, build | Optional | Finds licensed photographs with credits, fetches CC0 surfaces, light and models with their record, renders generated stills in the page's palette, or takes a few icons of one family |
-| `draw` | Derive, build | No | Draws objects from their real measures, a ground from the client's mark, and the real streets round a point, in the page's colours |
-| `palette` | Direct | No | Deals a palette as contrast-checked OKLCH tokens, away from the defaults |
+| `assets` | Build | Optional | Finds licensed photographs with credits, fetches CC0 surfaces, light and models with their record, renders generated stills in the page's palette, or takes a few icons of one family |
+| `draw` | Build | No | Draws objects from their real measures, a ground from the client's mark, and the real streets round a point, in the page's colours |
+| `palette` | Brief | No | Deals a palette as contrast-checked OKLCH tokens, away from the defaults |
 | `gate` | Finish | No | The finish gate: what has not run since the last change, in order, with the command for each (the plugin's stop hook) |
 | `browser` | Before rendering | Finds one | Says which browser the rendered tools will use, and installs the driver if there is none |
 | `route` | Size | No | Prints the references and sections a task should read, from the task's mode and scope |
 | `inspect_repo` | Read | No | Inventories the stack, tokens, routes, motion code and uncommitted work, without opening secret files |
 | `slop_scan` | Read, floor | No | Finds failures and default patterns in source and templates, in context, and states what it did not read |
-| `deal` | Direct (a section) | No | Deals lenses, structures, media and narratives, and remembers what recent projects committed to |
-| `direction_check` | Direct | No | Checks written directions before they are sketched: facts, distinct cards, a device you could see, history echoes |
-| `motion_tokens` | Derive | No | Generates durations, curves, a spring, travel and stagger from one motion character |
-| `sketch_board` | Direct | Yes | Renders sketches side by side, wide, narrow and blurred, and measures whether they differ |
-| `compose` | Direct, compose, finish | Only `read`; `draw` for its picture | Three ways to open, each with the reason that makes it true; how each section stands: three ways to set it, from what it holds, the page as boxes before any markup, and the built page read in the same terms, with what to do instead |
-| `flow` | Compose | Only `spike-brief` | Three scores and a cold choice, the signature's films and spike, the hand-off to builders with a contract read from the stage's code |
-| `storyboard` | Compose | Yes | Every act and every hand-off as a frame, wide and narrow, for one fresh juror |
-| `assemble` | Build | No | Checks each builder's acts against the contract and joins them in the order of the score |
-| `seams` | Build, finish | Yes | Measures every act's real length, lays every hand-off side by side, and checks what one hand did to finish |
+| `deal` | `--deal`, `--explore` | No | Deals lenses, structures, media and narratives, and remembers what recent projects committed to |
+| `direction_check` | `--deal`, `--explore` | No | Checks written directions before they are sketched: facts, distinct cards, a device you could see, history echoes |
+| `motion_tokens` | Brief | No | Generates durations, curves, a spring, travel and stagger from one motion character |
+| `sketch_board` | `--explore` | Yes | Renders sketches side by side, wide, narrow and blurred, and measures whether they differ |
+| `compose` | Build, floor | Only `read`; `draw` for its picture | The built page read by how each section stands, with what to do instead; three ways to open or to set a section, for one made here |
+| `flow` | `--explore` | Only `spike-brief` | Three scores and a cold choice, the signature's films and spike, the hand-off to builders with a contract read from the stage's code |
+| `storyboard` | `--explore` | Yes | Every act and every hand-off as a frame, wide and narrow, for one fresh juror |
+| `assemble` | `--explore` | No | Checks each builder's acts against the contract and joins them in the order of the score |
+| `seams` | `--explore` | Yes | Measures every act's real length, lays every hand-off side by side, and checks what one hand did to finish |
 | `audit_page` | Floor, jury | Yes | First screen, flatplan, design facts and structure, keyboard walk, reduced motion, overflow by element, broken images and fonts, LCP and CLS |
 | `uniqueness` | Floor | No | Compares a page's or a board's structure with the stock pages, the committed direction and recent projects |
 | `motion_strip` | Jury | Yes | A moment in slow motion as a filmstrip, interrupted and reversed, with what really animated |
 | `contact_sheet` | Jury | Yes | Any folder of screenshots as one labelled sheet |
 | `interaction_check` | Floor, jury | Yes | Plays every trigger once, repeated, interrupted, at every width and reduced, and counts what leaks |
-| `review` | Taste review | Yes | Rounds judged blind by jurors whose eye was checked, against the best round so far; also any blind pick between versions |
+| `review` | `--explore` | Yes | Rounds judged blind by jurors whose eye was checked, against the best round so far; also any blind pick between versions |
 | `jury_score` | Jury | No | Checks the jury's marks against the evidence and computes the verdict from them |
 | `feedback` | After each milestone | No | Short checkpoints between stages, and the lessons that outlast a project |
 
@@ -215,7 +213,7 @@ session without installing: `claude --plugin-dir ./form-and-force`.
 [latest release](https://github.com/erenthedeveloper0/form-and-force/releases/latest) and upload it
 in claude.ai or through the Skills API, or copy `skills/form-and-force` into `~/.claude/skills/`.
 
-**Rendered tools** (optional). The sketch board, the audit and the motion strip need Playwright with
+**Rendered tools** (optional). The kit look, the audit and the motion strip need Playwright with
 Chromium, installed in your project or a scratch directory, never globally:
 
 ```bash
@@ -223,7 +221,7 @@ mkdir -p ~/.cache/ffpw && cd ~/.cache/ffpw && npm i playwright && npx playwright
 export FF_PLAYWRIGHT_DIR=~/.cache/ffpw
 ```
 
-Without them the method runs on written frames and static checks, and its report says so. Updating,
+Without them the method runs on static checks, and its report says so. Updating,
 removing and Windows commands are in [Installation](docs/installation.md).
 
 ## Quick start
@@ -237,8 +235,8 @@ Design and build the launch site for our ceramics studio. We have photographs
 of twelve pieces and our kiln logs. Nothing else is decided.
 ```
 
-Claude inventories the repository, sets a register, deals and sketches directions, and shows you the
-board before building. After the build it clears the floor, judges the rendered page, and reports
+Claude inventories the repository, writes one creative brief, takes a Site of the Year as the bar, asks the kit
+for every section, and turns the first page into yours. After the build it clears the floor, judges the rendered page, and reports
 every command it ran with its actual result. A review works too: *"Audit this page. Change nothing
 yet."*
 
@@ -256,7 +254,7 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.5.2, pre-1.0.** The method, the references, the kit and the tools are complete and covered by
+**0.5.3, pre-1.0.** The method, the references, the kit and the tools are complete and covered by
 tests. What is missing is evidence that the method improves outcomes. Two sites built with
 0.5.1 were judged by an independent juror, and neither passed its first round.
 
@@ -264,11 +262,11 @@ tests. What is missing is evidence that the method improves outcomes. Two sites 
 
 - **The full method**, from reading the subject to the jury's verdict, routed by `SKILL.md` so a
   small fix reads little and a full site reads everything it needs.
-- **<span data-count="references">27</span> references** covering direction, composition, typography, colour and imagery, creative
+- **<span data-count="references">30</span> references** covering direction, composition, typography, colour and imagery, creative
   coding, motion, the kit, site types, imagery sourcing, experience flow, components, accessibility,
   responsive design, performance, security, taste and flow, and **<span data-count="templates">7</span> templates** the agent fills in.
-- **<span data-count="tools">34</span> tools** with one command-line contract; the rendered ones work in a real browser.
-- **The kit**: <span data-count="parts">88</span> parts, <span data-count="compositions">23</span> layouts, <span data-count="sections">48</span> sections, <span data-count="treatments">2</span> treatments and <span data-count="experiences">5</span> experiences, and **F.O.R.C.E.**, which
+- **<span data-count="tools">36</span> tools** with one command-line contract; the rendered ones work in a real browser.
+- **The kit**: <span data-count="parts">88</span> parts, <span data-count="compositions">23</span> layouts, <span data-count="sections">55</span> sections, <span data-count="treatments">2</span> treatments and <span data-count="experiences">5</span> experiences, and **F.O.R.C.E.**, which
   retrieves the few that fit, benchmarked on 53 reviewed briefs.
 - **Two hooks** in the plugin: activation before the first file, and the finish gate.
 - **A distribution** that installs as a Claude Code plugin from GitHub or a clone, and builds a
@@ -350,6 +348,7 @@ release checklist.
 | `test_inputs.py`, `test_limits.py` | Bad input is refused in one sentence by every tool; the budgets one job can change reach every check |
 | `test_execution_engine.py` | Activation on positive and negative prompts, `start`, the type and palette libraries, the kit, the evidence log, the gate that never traps a session, and the execution-default detectors |
 | `test_workflow.py` | The words before the markup and the page against them, references by stage, the one next step, and the measures of one system |
+| `test_kit_first.py` | The kit first: the brief, the benchmark and its sources, a query for each section, the assembled page, and the ledger that tells used from opened |
 | `test_compose.py` | The composition grammar: the shape of a content, offers that differ and repeat with their seed, each rule broken by one change, the built page read in a browser, and the sections of the kit |
 | `test_taste_kit.py` | Where each ported part comes from, the openings, the question about habit, the drawings, the icons and the rules of craft |
 | `test_force.py` | F.O.R.C.E.: fingerprint, filtering, ranking, limits, triangulation, caches, packets, validation against invented metadata, feedback that changes nothing, the reviewed benchmark, the copy rules, and the layouts and new parts in a browser |

@@ -177,7 +177,7 @@ class Retrieval(Temp):
         self.assertEqual([s["role"] for s in r["selected"]][:1], ["structure"], "but the playbook opens with a layout")
 
     def test_a_named_section_reaches_the_part_built_for_it(self):
-        self.assertIn("menu-overlay", [s["id"] for s in self.query("Make the navigation menu nicer")["selected"]])
+        self.assertIn("menu-is-a-page", [s["id"] for s in self.query("Make the navigation menu nicer")["selected"]])
         self.assertIn("compare", [s["id"] for s in self.query("Site for a builder that shows renovations before and after")["selected"]])
         self.assertIn("page-transition", [s["id"] for s in self.query("Add page transitions")["selected"]])
 
@@ -201,7 +201,9 @@ class Retrieval(Temp):
             "  const s = r.selected.find((x) => x.role === 'structure'); if (s) kinds.add(s.kind); }"
             "console.log(JSON.stringify([...kinds].sort()))")
         self.assertLessEqual(set(got), {"composition", "experience"})
-        self.assertIn("menu-overlay", [s["id"] for s in self.query("Make the navigation menu nicer")["selected"]])
+        # Asked for by name, a section stands on a layout made for it, and the part that plays it can come along.
+        nav = {s["role"]: s["kind"] for s in self.query("Make the navigation menu nicer")["selected"]}
+        self.assertEqual((nav["structure"], nav["motion"]), ("section", "moment"))
 
     def test_avoid_and_history_push_the_next_project_elsewhere(self):
         first = self.query("Make me a portfolio site.")
@@ -279,7 +281,7 @@ class Validate(Temp):
         self.assertEqual(out.returncode, 0, out.stdout)
         v = json.loads(out.stdout)
         self.assertTrue(v["ok"], v["errors"])
-        self.assertEqual(v["counts"], {"moment": 64, "surface": 24, "composition": 23, "section": 48, "treatment": 2, "experience": 5})
+        self.assertEqual(v["counts"], {"moment": 64, "surface": 24, "composition": 23, "section": 55, "treatment": 2, "experience": 5})
         self.assertFalse(v["warnings"], v["warnings"])
 
     def test_a_script_reached_through_a_symlink_still_runs(self):
@@ -474,7 +476,7 @@ class Rendered(Temp):
         self.assertEqual(out.returncode, 0, out.stdout[-2000:] + out.stderr)
         r = json.loads(out.stdout)
         self.assertTrue(r["pass"])
-        self.assertEqual(len(r["rows"]), 76, "23 openings, 48 sections and 5 experiences")
+        self.assertEqual(len(r["rows"]), 83, "23 openings, 55 sections and 5 experiences")
         self.assertEqual({row["id"]: row["problems"] for row in r["rows"] if row["problems"]}, {})
 
     def test_the_new_parts_respond_to_a_hand(self):

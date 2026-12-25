@@ -13511,6 +13511,553 @@
    ]
   },
   {
+   "id": "said-in-one-line",
+   "name": "The menu is a sentence",
+   "kind": "section",
+   "level": "section",
+   "categories": [
+    "layout",
+    "typography",
+    "component"
+   ],
+   "family": "navigation",
+   "job": "The way through the site is a sentence: who this is, what they do, and the places to go are words in it.",
+   "principle": "A small site introduces itself and points the way in one breath, so nobody has to read a menu first.",
+   "adapt": "Write the sentence the person would say, with the two to four places as words in it; the page that is open says so in the line.",
+   "dontCopy": "The sentence. Not for a shop, or more than five places to go.",
+   "fits": [
+    "portfolio",
+    "studio",
+    "service",
+    "editorial",
+    "experimental",
+    "place"
+   ],
+   "sections": [
+    "navigation",
+    "about"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "typographic",
+    "sparse"
+   ],
+   "structures": [
+    "document"
+   ],
+   "direction": [
+    "editorial",
+    "minimal",
+    "warm"
+   ],
+   "media": [
+    "type"
+   ],
+   "motion": [],
+   "narratives": [
+    "claim-evidence"
+   ],
+   "triggers": [
+    "hover",
+    "keyboard"
+   ],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Two to four places to go, and one plain sentence about who this is.",
+   "reduced": "The same: nothing moves.",
+   "narrow": "The sentence breaks over four lines; every link stays easy to hit.",
+   "pairs": [
+    "spine-name",
+    "monolith-open"
+   ],
+   "source": "assets/kit/sections/said-in-one-line.html",
+   "checkedIn": [
+    "assets/kit/sections/said-in-one-line.html"
+   ]
+  },
+  {
+   "id": "sign-on-the-door",
+   "name": "The sign on the door",
+   "kind": "section",
+   "level": "section",
+   "categories": [
+    "layout",
+    "typography",
+    "component"
+   ],
+   "family": "navigation",
+   "job": "The header as the sign on a door: who, what, where, when and the ways in, in one row of equal type standing on the lines of the page.",
+   "principle": "What a visitor needs before anything else is not behind a menu: it is the menu.",
+   "adapt": "Real address, hours and number in one size; the columns are the ones the page below uses; the open page is struck through.",
+   "dontCopy": "Not without an address, hours or a season to say.",
+   "fits": [
+    "place",
+    "studio",
+    "service",
+    "portfolio",
+    "brand",
+    "commerce"
+   ],
+   "sections": [
+    "navigation",
+    "visit",
+    "footer"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "columns",
+    "tabular",
+    "dense"
+   ],
+   "structures": [
+    "matrix",
+    "document"
+   ],
+   "direction": [
+    "severe",
+    "minimal",
+    "technical",
+    "editorial"
+   ],
+   "media": [
+    "type",
+    "data"
+   ],
+   "motion": [],
+   "narratives": [
+    "catalogue"
+   ],
+   "triggers": [
+    "hover",
+    "keyboard"
+   ],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Four or five plain facts besides the places to go: an address, hours, a telephone number, a season.",
+   "reduced": "The same: nothing moves.",
+   "narrow": "Two columns: the name over both, the places left, the facts right.",
+   "pairs": [
+    "swiss-axis",
+    "plan-key"
+   ],
+   "source": "assets/kit/sections/sign-on-the-door.html",
+   "checkedIn": [
+    "assets/kit/sections/sign-on-the-door.html"
+   ]
+  },
+  {
+   "id": "menu-is-a-page",
+   "name": "The menu is a page of its own",
+   "kind": "section",
+   "level": "section",
+   "categories": [
+    "layout",
+    "component",
+    "interaction",
+    "transition"
+   ],
+   "family": "navigation",
+   "job": "A quiet bar with one word in it, and behind the word a whole page: a few large names, each with the one fact that would make somebody go there. The browser opens and closes it, so Escape works.",
+   "principle": "A menu that takes the whole screen has to be worth it: every name brings a fact with it.",
+   "adapt": "Three to six names of one word, a fact that is true today beside each, and the page in the two colours of the site changed over.",
+   "dontCopy": "Not over a product somebody uses every day: there one more click is one too many.",
+   "fits": [
+    "studio",
+    "portfolio",
+    "brand",
+    "place",
+    "campaign",
+    "editorial",
+    "experimental",
+    "product"
+   ],
+   "sections": [
+    "navigation"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "oversized-type",
+    "full-bleed",
+    "typographic",
+    "layered"
+   ],
+   "structures": [
+    "monolith",
+    "index"
+   ],
+   "direction": [
+    "experimental",
+    "luxurious",
+    "cinematic",
+    "playful"
+   ],
+   "media": [
+    "type"
+   ],
+   "motion": [
+    "reveal"
+   ],
+   "narratives": [
+    "catalogue",
+    "reveal"
+   ],
+   "triggers": [
+    "click",
+    "hover",
+    "keyboard"
+   ],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Three to six places with one-word names, and something true to say about each.",
+   "reduced": "It is there at once, without the curtain.",
+   "narrow": "The fact stands under its name; names stay large.",
+   "pairs": [
+    "monolith-open",
+    "overlap-pair"
+   ],
+   "source": "assets/kit/sections/menu-is-a-page.html",
+   "checkedIn": [
+    "assets/kit/sections/menu-is-a-page.html"
+   ]
+  },
+  {
+   "id": "bar-with-its-drawers",
+   "name": "One bar, and drawers under it",
+   "kind": "section",
+   "level": "section",
+   "categories": [
+    "layout",
+    "component",
+    "interaction",
+    "transition"
+   ],
+   "family": "navigation",
+   "job": "One bar that stays, with drawers that open under it across the whole page: each row names a job somebody has, and the part of the product that does it. Escape and a click beside it close them.",
+   "principle": "People look for their own problem, not for the name of a feature: the menu is written from their side.",
+   "adapt": "Rows are jobs in the words of the people who have them, with the part that does it beside; one action in the bar, and it says what happens.",
+   "dontCopy": "Not three columns of icons. Not for a site with four pages.",
+   "fits": [
+    "saas",
+    "product",
+    "docs",
+    "commerce",
+    "dashboard",
+    "service"
+   ],
+   "sections": [
+    "navigation",
+    "product-tour"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "full-bleed",
+    "tabular",
+    "sticky"
+   ],
+   "structures": [
+    "console",
+    "index"
+   ],
+   "direction": [
+    "technical",
+    "minimal",
+    "soft"
+   ],
+   "media": [
+    "type",
+    "interface"
+   ],
+   "motion": [
+    "reveal",
+    "feedback"
+   ],
+   "narratives": [
+    "catalogue",
+    "procedure"
+   ],
+   "triggers": [
+    "click",
+    "hover",
+    "keyboard",
+    "scroll"
+   ],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Six or more places that fall into two or three groups, and one action.",
+   "reduced": "The drawer is there at once.",
+   "narrow": "One word opens one list of everything; the action stays in the bar.",
+   "pairs": [
+    "console-stage",
+    "first-question"
+   ],
+   "source": "assets/kit/sections/bar-with-its-drawers.html",
+   "checkedIn": [
+    "assets/kit/sections/bar-with-its-drawers.html"
+   ]
+  },
+  {
+   "id": "as-wide-as-their-years",
+   "name": "Everybody, as wide as their years",
+   "kind": "section",
+   "level": "section",
+   "categories": [
+    "layout",
+    "typography",
+    "visual"
+   ],
+   "family": "layout",
+   "job": "The people of a house in one row of portraits, all at one height, each picture as wide as the years that person has been there; the names hang from the row like a stair.",
+   "principle": "A team is shown as time, not as a grid of equal heads: the width of a face is a fact about the person.",
+   "adapt": "Real portraits taken for a crop that changes, the true years as --y, what each one does in the words of the house.",
+   "dontCopy": "The stair of names without the years: then it is decoration. Not for more than nine people.",
+   "fits": [
+    "studio",
+    "service",
+    "place",
+    "portfolio",
+    "brand",
+    "editorial"
+   ],
+   "sections": [
+    "team",
+    "about",
+    "story"
+   ],
+   "registers": [
+    "composed",
+    "expressive",
+    "radical"
+   ],
+   "composition": [
+    "full-bleed",
+    "image-first",
+    "edge"
+   ],
+   "structures": [
+    "strip",
+    "matrix"
+   ],
+   "direction": [
+    "editorial",
+    "warm",
+    "cinematic"
+   ],
+   "media": [
+    "photo",
+    "data"
+   ],
+   "motion": [],
+   "narratives": [
+    "catalogue",
+    "chronicle"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [
+    "photo"
+   ],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Three to nine people with a portrait each, and the year each one came.",
+   "reduced": "The same: nothing moves.",
+   "narrow": "The row turns on its side: one band for each person, as long as the years, with the name under it.",
+   "pairs": [
+    "a-ring-for-every-year",
+    "names-in-the-room"
+   ],
+   "source": "assets/kit/sections/as-wide-as-their-years.html",
+   "checkedIn": [
+    "assets/kit/sections/as-wide-as-their-years.html"
+   ]
+  },
+  {
+   "id": "the-question-stays",
+   "name": "The question stays while its answer passes",
+   "kind": "section",
+   "level": "section",
+   "categories": [
+    "layout",
+    "typography"
+   ],
+   "family": "layout",
+   "job": "Questions and answers as a conversation across one line: the question stands right against it at display size and stays there while its answer passes on the other side. Nothing is folded away.",
+   "principle": "An answer worth writing is worth showing: the reader sees which question they are in, and never has to open anything.",
+   "adapt": "The questions as people really ask them, four to nine, hardest first; the answer in full sentences, and a way to ask the one that is missing.",
+   "dontCopy": "Not for forty short facts: those are a table with a search.",
+   "fits": [
+    "service",
+    "saas",
+    "product",
+    "place",
+    "commerce",
+    "docs",
+    "studio",
+    "campaign"
+   ],
+   "sections": [
+    "faq",
+    "article",
+    "about"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "sticky",
+    "typographic",
+    "asymmetric",
+    "split-screen"
+   ],
+   "structures": [
+    "spine",
+    "document"
+   ],
+   "direction": [
+    "editorial",
+    "warm",
+    "minimal"
+   ],
+   "media": [
+    "type"
+   ],
+   "motion": [],
+   "narratives": [
+    "objection"
+   ],
+   "triggers": [
+    "scroll"
+   ],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Four to nine questions, each with an answer of two to five sentences.",
+   "reduced": "The same: the question is only held in place.",
+   "narrow": "The question stands over its answer, and the answer steps in, so that two voices are still two.",
+   "pairs": [
+    "signed-answer",
+    "first-question"
+   ],
+   "source": "assets/kit/sections/the-question-stays.html",
+   "checkedIn": [
+    "assets/kit/sections/the-question-stays.html"
+   ]
+  },
+  {
+   "id": "notes-beside-the-line",
+   "name": "The note stands beside its sentence",
+   "kind": "section",
+   "level": "section",
+   "categories": [
+    "layout",
+    "typography"
+   ],
+   "family": "layout",
+   "job": "An essay on a line at a third: the notes stand in the margin at the height of the sentence they belong to, and a picture steps out of the column to the edge of the page.",
+   "principle": "The margin is where a second voice speaks: a note is read beside its sentence and not at the foot of the page.",
+   "adapt": "A real text with two or more notes that add something; a picture where the text needs one, as wide as it deserves.",
+   "dontCopy": "Notes that only name a source: those go under the text.",
+   "fits": [
+    "editorial",
+    "portfolio",
+    "studio",
+    "docs",
+    "place",
+    "brand"
+   ],
+   "sections": [
+    "article",
+    "story",
+    "case-study",
+    "about"
+   ],
+   "registers": [
+    "quiet",
+    "composed",
+    "expressive"
+   ],
+   "composition": [
+    "asymmetric",
+    "columns",
+    "typographic"
+   ],
+   "structures": [
+    "spine",
+    "document"
+   ],
+   "direction": [
+    "editorial",
+    "minimal",
+    "warm"
+   ],
+   "media": [
+    "type",
+    "photo"
+   ],
+   "motion": [],
+   "narratives": [
+    "chronicle",
+    "examination"
+   ],
+   "triggers": [],
+   "tech": [
+    "css"
+   ],
+   "material": [],
+   "cost": "low",
+   "mobile": "full",
+   "needs": "Three hundred words or more, and notes worth reading.",
+   "reduced": "The same: nothing moves.",
+   "narrow": "Each note follows its sentence, set in from the left.",
+   "pairs": [
+    "margin-column",
+    "margin-longread"
+   ],
+   "source": "assets/kit/sections/notes-beside-the-line.html",
+   "checkedIn": [
+    "assets/kit/sections/notes-beside-the-line.html"
+   ]
+  },
+  {
    "id": "name-as-doors",
    "name": "A name whose letters are the doors",
    "kind": "composition",

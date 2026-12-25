@@ -2,7 +2,7 @@
 
 Two things separate a competent page from one that somebody made on purpose. **Taste** is the judgement that leaves things out: where a page spends, where it holds back, and when it is finished. **Flow** is how the page is composed as one piece: its order, its one moment, and how each section becomes the next. Form & Force treats both as work with steps, files and checks. Taste comes first, and what it decides sets what the flow may spend.
 
-Everything here applies to a page, a flow or a whole site (scopes L and XL). A section gets the taste reference and the measures. A fix gets neither.
+What good means for each part of a page, and the measures of it, apply to every page and section. The taste brief, the score, the storyboard and the blind rounds belong to the long way (`start.mjs --explore`); by default their questions are answered once, in the [creative brief](kit-first.md#before-the-kit-is-opened) and the page's rows. A fix gets neither.
 
 ## The taste brief
 

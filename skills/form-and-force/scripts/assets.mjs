@@ -71,13 +71,16 @@ async function get(url, { json = true, tries = 3 } = {}) {
   for (let i = 0; i < tries; i++) {
     try {
       const r = await fetch(url, { headers: { 'user-agent': UA, accept: json ? 'application/json' : '*/*' }, signal: AbortSignal.timeout(20000) });
+      // A limit that lasts for hours is not waited for, and not asked again: the next request would only be refused as well.
+      const wait = Number(r.headers?.get?.('retry-after')) || 0;
+      if (r.status === 429 && wait > 60) throw Object.assign(new Error(`HTTP 429, free again in ${wait >= 5400 ? `${Math.round(wait / 3600)} hours` : `${Math.ceil(wait / 60)} minutes`}`), { wait });
       if (r.status === 429 || r.status >= 500) { last = new Error(`HTTP ${r.status}`); await sleep(800 * (i + 1)); continue; }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       if (!json) return Buffer.from(await r.arrayBuffer());
       const d = await r.json();
       if (d && d.error) { last = new Error(d.error.info || d.error.code); await sleep(1200 * (i + 1)); continue; }   // Commons: "search is too busy"
       return d;
-    } catch (e) { last = e; await sleep(500 * (i + 1)); }
+    } catch (e) { if (e.wait) throw e; last = e; await sleep(500 * (i + 1)); }
   }
   throw last;
 }
@@ -136,10 +139,12 @@ async function search() {
   const n = Number(opt('count', 12));
   const src = opt('source', 'all');
   const orientation = opt('orientation');
-  const found = [], notes = [];
-  for (const [name, fn] of [['openverse', openverse], ['commons', commons]]) {
+  const found = [], notes = []; let spent = false;
+  // Commons first: without an account Openverse allows ten searches a day (its own header said so on 2026-12-24), so it is asked for what is missing.
+  for (const [name, fn] of [['commons', commons], ['openverse', openverse]]) {
     if (src !== 'all' && src !== name) continue;
-    try { found.push(...(await fn(q, n, orientation))); } catch (e) { notes.push(`${name}: ${e.message}`); }
+    if (src === 'all' && name === 'openverse' && found.length >= n) continue;
+    try { found.push(...(await fn(q, n, orientation))); } catch (e) { spent ||= !!e.wait; notes.push(`${name}: ${e.message}`); }
   }
   // The same file often comes back from both (Openverse indexes Commons): keep one.
   const seen = new Set();
@@ -154,10 +159,10 @@ async function search() {
   fs.writeFileSync(CANDIDATES, JSON.stringify(all, null, 2) + '\n');
   if (flag('json')) { console.log(JSON.stringify({ query: q, candidates: mixed, notes }, null, 2)); return mixed.length ? 0 : 1; }
   // A source that refused says nothing about the words: plainer ones would be refused as well.
-  const refused = notes.some((n) => /HTTP (?:401|403|429|5\d\d)/.test(n));
+  const refused = notes.some((n) => /HTTP (?:401|403|429|5\d\d)|too busy/i.test(n));
   if (!mixed.length) {
     console.log(`No licensed photographs for "${q}"${notes.length ? ' (' + notes.join('; ') + ')' : ''}. ${refused
-      ? 'A source refused the request (often too many searches at once): wait a minute and run the same search again, one at a time.'
+      ? `${spent ? 'Openverse has no searches left for today. ' : ''}${spent && !notes.some((x) => x.startsWith('commons')) ? 'Try plainer words, which Commons may know.' : 'A source refused the request (often too many searches at once): wait a minute and run the same search again, one at a time.'} The page does not have to wait: go on with its other sections and come back for the pictures; or use the user's own, a texture (assets.mjs material), or a drawing (draw.mjs).`
       : 'Try plainer words for what is in the picture, or draw the subject instead.'}`);
     return 1;
   }

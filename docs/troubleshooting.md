@@ -63,10 +63,26 @@ That is the history at work: the dealer steers away from the last two hands and 
 **A swap is refused.**
 A swap needs a reason of at least twelve characters that says why the card cannot apply to this project, and each frame may be swapped once.
 
-## Upgrading from 0.5.0
+## The kit first
 
-**`start.mjs` asks questions where it used to print three frames.**
-For a page or a site the idea now comes first: the request lists the questions, and `.ff/` holds the files to answer them in ([concept.md](../skills/form-and-force/references/concept.md)). `start.mjs "<brief>" --deal` still deals frames at once, and a section or a component always gets them that way. A dealt page has no treatment to write a taste brief or a score for, so those stages are skipped, and the gate says that it passed without them.
+**The gate says a section "was written again, not built from the piece".**
+The ledger compares the layout rules on the page with those of the piece the section began from, and almost none are left. Usually the page was rewritten in a new file beside the assembled one. `node foundation.mjs section <id>` prints the section's markup and styles with their lines, so they can be changed where they are. If the piece really was wrong for the content, set `"take": "bespoke"` in `.ff/kit.json` and say why.
+
+**`foundation.mjs assemble` stops because the page is there already.**
+It never writes over a page. Give `--out` another name and move the sections across, or add `--force` when the page may go.
+
+**A kit part is asked for that the page no longer needs.**
+Name it under `"not"` for its section in `.ff/kit.json` with the reason, and `kit.mjs check` and the gate stop asking for it.
+
+**The benchmark's site does not open.**
+Some winners are offline, replaced or refuse an automated visit. The card says which. `benchmark.mjs look` then has nothing to show: choose another with `node benchmark.mjs use <slug>`, or keep it and say in the report that nobody looked at it.
+
+## Upgrading from 0.5.2
+
+**`start.mjs` no longer asks for seeds, treatments and a taste brief.**
+A page, a site and a section begin from one creative brief and the kit ([kit first](guides/kit-first.md)). `node start.mjs "<brief>" --explore` is the way of 0.5.2, and `--deal` still deals frames at once. A build that an earlier version started keeps its own stages and checks.
+
+## Upgrading from 0.5.0
 
 **A job that 0.5.0 opened is stopped by the `clone` check.**
 Its frame can still be chosen. Its sketches began as a copy of a kit layout, though, and a page that stands like one is refused since 0.5.1. Draw the opening from the idea, or start again with `--force`.

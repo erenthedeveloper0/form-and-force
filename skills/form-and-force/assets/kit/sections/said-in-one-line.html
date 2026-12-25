@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: said-in-one-line</title>
+<!-- F.O.R.C.E. section "said-in-one-line". The way through the site is a sentence: who this is, what they do, and the three places to go are words in it. No script. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  /* Shown when the section is opened on its own; a page brings its own tokens. */
+  :root { --ff-ground: #e9ede6; --ff-surface: #dbe1d6; --ff-ink: #17201a; --ff-muted: #4c574f; --ff-line: #9aa79d; --ff-accent: #17201a; --ff-accent-text: #0b5a37; --ff-on-accent: #fff; --font-display: 'Newsreader', Georgia, serif; --font-text: 'Newsreader', Georgia, serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
+  body { margin: 0; }
+  .demo { box-sizing: border-box; min-height: 62vh; display: grid; align-content: end; padding: 0 clamp(16px, 2.4vw, 40px) 5vh; } .demo p { margin: 0; font: 300 clamp(44px, 9vw, 168px)/0.92 var(--font-display); letter-spacing: -0.03em; max-width: 12ch; }
+  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="said-in-one-line"] {
+    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px); padding: calc(var(--gut) * 0.7) var(--gut) var(--gut);
+    & p { margin: 0; max-width: 62ch; font: 400 clamp(19px, 1.55vw, 25px)/1.42 var(--font-text); text-wrap: pretty; color: var(--ff-muted); }
+    & a { color: var(--ff-ink); text-decoration: underline; text-decoration-color: var(--ff-line); text-decoration-thickness: 1px; text-underline-offset: 0.22em; padding: 0.35em 0; }
+    & a:is(:hover, :focus-visible) { color: var(--ff-accent-text); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+    & a[rel="home"] { text-decoration: none; } & a[aria-current] { text-decoration: none; background: linear-gradient(var(--ff-ink), var(--ff-ink)) 0 calc(100% - 0.42em) / 100% 2px no-repeat; }
+    /* where the reader is now is said, not coloured */
+    & a[aria-current]::after { content: ' (here)'; color: var(--ff-muted); font-style: italic; }
+    @media (max-width: 760px) { & p { font-size: 20px; line-height: 1.6; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<header data-ff-section="said-in-one-line">
+  <nav aria-label="Main"><p><a href="#" rel="home">Aldous Fenn</a> repairs clocks that stand in towers. See <a href="#towers" aria-current="page">the towers</a>, read <a href="#visit">what happens on a visit</a>, or <a href="#write">write to him</a> before noon.</p></nav>
+</header>
+<div class="demo"><p>Eleven towers, all on time</p></div>
+</main>
+<p class="ff-credit">A sample clock repairer; the person is invented.</p>
+</body>
+</html>

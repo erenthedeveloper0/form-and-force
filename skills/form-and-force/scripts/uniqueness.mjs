@@ -11,7 +11,8 @@
 //   3. the structures your recent projects were planned and built with (history);
 //   4. other pages you name (--against), such as the site before a redesign;
 //   5. the kit's own layouts and your earlier projects' (layout_signature.mjs):
-//      a page that wears one of them fails, and the layout is named;
+//      a page that wears one of them fails, and the layout is named. A page begun from the kit
+//      (.ff/plan.json kitFirst) fails when its first screen has not moved from where it began;
 //   6. the sketch that was chosen (--sketch board.json): the build keeps it;
 //   7. on a board, the other frames.
 // Then it prints the ten uniqueness questions, answered where a measure can
@@ -80,6 +81,7 @@ const register = (opt('register') || (direction && direction.register) || '').to
 const mode = opt('mode') || (direction && direction.mode) || null;
 const justified = (direction && direction.justified) || {};
 const strictRegister = ['composed', 'expressive', 'radical'].includes(register);
+const kitFirst = (() => { try { return JSON.parse(fs.readFileSync('.ff/plan.json', 'utf8')).kitFirst === true; } catch { return false; } })(), UNMOVED = 0.92;
 const checks = [];   // { id, status: PASS|WARN|FAIL|NOT RUN|JUSTIFIED, text }
 const add = (id, status, text) => checks.push({ id, status, text });
 
@@ -159,7 +161,7 @@ if (best) {
 }
 
 // 2. The direction it was built from.
-if (!direction) add('direction', 'NOT RUN', 'no --direction file: the build cannot be compared with the frame it was meant to carry');
+if (kitFirst) { /* no sketch was chosen here: brief.json is held by the gate, the pieces by the ledger */ } else if (!direction) add('direction', 'NOT RUN', 'no --direction file: the build cannot be compared with the frame it was meant to carry');
 else {
   const chosen = (direction.frames || []).find((f) => f.label === direction.chosen);
   if (!chosen || !chosen.signature) add('direction', 'NOT RUN', 'the direction file names no chosen frame with a declared signature');
@@ -230,6 +232,9 @@ const layout = layoutOf(raw);
   const c = renderedClone(layout, otherLayouts(history, project));
   if (!layout) add('clone', 'NOT RUN', 'the report has no layout facts (audit_page.mjs from 0.5.1 measures them)');
   else if (justified.clone) add('clone', 'JUSTIFIED', `${c.text} Justified in the direction: ${justified.clone}`);
+  // A page begun from the kit (plan.kitFirst) stands near the layout it began as, and the ledger measures how far it has come
+  // (foundation.mjs ledger). It fails here only when nothing has moved. An earlier project's layout is taken either way.
+  else if (kitFirst && c.status !== 'CLEAR' && c.best.kind !== 'project') add('clone', c.best.score >= UNMOVED ? 'FAIL' : 'WARN', c.best.score >= UNMOVED ? `the first screen stands exactly where the kit's "${c.best.id}" stands (similarity ${c.best.score}): the kit is where this page begins, not what it is. Change what leads, its scale, or the line it stands on` : `the first screen still stands much as the kit's "${c.best.id}" does (similarity ${c.best.score}). Would somebody who knows the kit name it?`);
   else add('clone', c.status === 'CLONE' ? 'FAIL' : c.status === 'CLOSE' ? 'WARN' : 'PASS', c.text);
   const boardFile = opt('sketch'), board = boardFile ? readJson(boardFile) : null;
   const sketch = board && (board.frames || []).find((f) => f.label === (direction && direction.chosen));

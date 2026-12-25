@@ -1,20 +1,20 @@
-# The kit: tested parts for motion and coded imagery
+# The kit: tested sections, motion and coded imagery
 
-The kit (`assets/kit/`) is the library of implementations the method builds with, catalogued in `scripts/catalog.json`:
+The kit (`assets/kit/`) is what a page is begun from, catalogued in `scripts/catalog.json`. How a page is put together from it and then made its own is in [foundation.md](foundation.md); this file is about the pieces.
 
 - **Parts** that each do one designed job: a heading revealed line by line inside its mask, a section that holds while steps change, an index that re-sorts with a continuous move, a field drawn by a shader in the page's palette. Each handles reduced motion, touch, narrow screens, resize, late fonts and its own clean-up, and `kit.mjs check` proves it on the rendered page.
-- **Layouts**: first screens composed as code, to study. No sketch or page starts from one.
-- **Sections**: what comes after the opening, each made for one kind of content, to study in the same way.
+- **Layouts**: first screens composed as code. An opening may begin as one and never stays one.
+- **Sections**: what stands above and under the opening (headers, work, prices, people, questions, footers), each made for one kind of content.
 - **Treatments**: CSS classes for pictures and grounds.
 - **Experiences**: complete pages that put a layout and its parts in the order a visitor meets them.
 
-F.O.R.C.E. (§9) retrieves the few that fit a frame. All of it is infrastructure for a direction, never the direction: the frame decides what moves and why, and the kit is how it moves without the defects hand-written motion usually has.
+F.O.R.C.E. (§9) finds the few that fit each section. The kit is where the work begins and not what it is: the brief decides what the page is about, and the ledger ([foundation.md](foundation.md) §5) measures how far each piece has come.
 
 ## Contents
 1. Where the kit sits on the ladder of means
 2. Installing and loading
 3. The parts by job
-4. Choosing parts for a frame
+4. Choosing parts
 5. GSAP architecture
 6. Smooth scrolling with Lenis
 7. WebGL surfaces: purpose, budget, fallback
@@ -77,16 +77,17 @@ The loader marks `<html class="ff-js">` at once, `ff-ready` when every part is m
 
 `kit.mjs list --json` has every part's cost, needs, fits and conflicts (`avoidWith`); `kit.mjs show <id>` its markup contract.
 
-## 4. Choosing parts for a frame
+## 4. Choosing parts
 
-For a page or a site the idea comes first: each beat of a treatment is given a part only when the part does that beat's job, and none is a valid answer ([concept.md](concept.md) §7). For a dealt frame, `start.mjs` deals parts from F.O.R.C.E. scores (§9), inside the brief's constraints, the register and the budget. Either way:
+`foundation.mjs plan` offers parts for each section by what its row says should move, and for the signature by what sets it off. They go into `with`, or into the page's own `take`. None is a valid answer: most sections stand still.
+
 
 - **One owner per moment.** A screen has one thing moving at a time; two pinned parts never share a screen, and Composed work has at most one pinned part per page.
 - **The narrative names the part.** *Procedure* holds and steps (`pinned-steps`); *chronicle* travels sideways or chapter by chapter (`horizontal-track`, `observer-slides`); *catalogue* re-sorts or opens in place (`flip-index`, `shared-detail`); *reveal* withholds (`zoom-through`, `clip-reveal`); *scale-shift* zooms (`zoom-through`, `aperture-pass`, `type-weight`); *before-after* compares (`compare`, `liquid-reveal`, `to-drawing`).
 - **Name the cause.** The spectacular parts (`liquid-reveal`, `disperse`, `material-seam`, `hung-prints`, `assemble`, `plate-register`) earn their place when the effect is something the subject really does: ink wicks, plates register, a hall is rebuilt. If no sentence about the subject explains it, cut it.
 - **The kit has more than one grammar.** Wipes and rises (`clip-reveal`, `lines-mask`, `pinned-steps`) are one; spatial moves (`observer-slides`, `shared-detail`, `aperture-pass`), reading-paced fills (`scrub-type`) and physical ones (`drag-strip`) are others. A page made only of wipes reads as the kit's default, not the frame's.
 - **The medium limits the surface.** A surface needs a reason in the subject: contour lines for terrain, plans or measurement; dither for print, screens or reproduction; a noise field for weather, material or time. A field behind a SaaS headline because it looks "techy" is a costume.
-- **Budget:** Quiet one part and no surface; Composed two parts and at most one surface; Expressive three and one; Radical four and two. `start.mjs --limits` changes it for one job when the user asks. A part the frame does not need is a cost.
+- **Budget:** Quiet one part and no surface; Composed two parts and at most one surface; Expressive three and one; Radical four and two. `start.mjs --limits` changes it for one job when the user asks. A part the page does not need is a cost.
 - **A scene is spent once.** Of the big scenes one is enough for a page, and none is usual. `drum`, `full-stop`, `through-type` and the like answer a sentence ("it ends here", "it goes through"); with no such sentence they are fireworks.
 - **Content-bound parts are not dealt.** `split-flap`, `growth-rings`, `page-facts`, `form-states` serve one kind of content. F.O.R.C.E. offers them when the brief holds that content, never as decoration.
 - **Conflicts:** `catalog.json` lists parts that fight (`avoidWith`: `hover-preview` with `image-trail`, `pinned-steps` with `zoom-through`, `observer-slides` with `pinned-steps`, `aperture-pass` with `zoom-through`, `scrub-type` with `lines-mask` on one statement). At most one thing follows the pointer (`cursor`, `image-trail`, `ink-trail`, `hover-preview`).
@@ -125,7 +126,7 @@ Every surface answers three questions before it ships: what it means here (§4),
 
 ## 8. Layouts, sections, treatments and experiences
 
-**Layouts** (`assets/kit/compositions/*.html`) are first screens composed as code: a grid, the slots it holds and how it re-composes at 390 px, in stand-in tokens with sample content that says it is sample. Each declares the opening kind it renders (its `signature.hero`, measured by `design_facts.mjs`), and `force.mjs check` renders it to prove it. **They are references, never markup to paste.** Read how one holds its proportions, then compose your own from the idea. `sketch_board.mjs` and `uniqueness.mjs` compare every sketch and every build with all of them, sections and experiences included, and one that stands like any of them fails with its name. Their pictures are drawn placeholders that say what belongs there, and `kit.mjs add` never copies one.
+**Layouts** (`assets/kit/compositions/*.html`) are first screens composed as code: a grid, the slots it holds and how it re-composes at 390 px, in stand-in tokens with sample content that says it is sample. Each declares the opening kind it renders (its `signature.hero`, measured by `design_facts.mjs`), and `force.mjs check` renders it to prove it. **They are a beginning.** `foundation.mjs assemble` puts one on the page in your tokens; what it becomes is your work. `uniqueness.mjs` compares the finished page with all of them, and one whose first screen has not moved from its layout fails with its name. In a build that explores the idea first (`--explore`), and in a sketch, they are studied and not copied: `sketch_board.mjs` refuses a frame that wears one. Their pictures are drawn placeholders that say what belongs there; the gate refuses a page that still shows one.
 
 | Opens with | Layouts |
 |---|---|
@@ -137,7 +138,7 @@ Every surface answers three questions before it ships: what it means here (§4),
 
 `compose.mjs openings "<the brief>" --has photo,data` offers three ways to open, each with the reason that earns it, out of these and eighteen more that exist only as a description ([composition.md](composition.md) §12). `force.mjs show <id>` prints one in full.
 
-**Sections** (`assets/kit/sections/*.html`) are layouts for what comes after the opening. `compose.mjs` offers them by the shape of the content ([composition.md](composition.md) §13), and `force.mjs` when a brief names the section: `force.mjs list --level section --section pricing`. The same rule holds: study how it stands, build your own from your content. Each works without its script, at 390 and with reduced motion, and says what it needs: real opening hours, two values for each work, a picture of 3000 px. Without that, take another.
+**Sections** (`assets/kit/sections/*.html`) are layouts for what comes after the opening. `foundation.mjs plan` asks for them section by section; `foundation.mjs ask "<what it holds>" --as pricing` asks for one anywhere, and `force.mjs list --level section --section pricing` lists them. Each works without its script, at 390 and with reduced motion, and says what it needs: real opening hours, two values for each work, a picture of 3000 px. Without that, take another.
 
 **Treatments** are classes in `ff-kit.css`: `ff-duotone` maps a photograph's darks and lights to two palette colours (`--ff-duo-dark`, `--ff-duo-light`) so pictures from different sources sit as one set; `ff-grain` is a still print grain for subjects that are paper, film or print. Neither moves.
 
@@ -145,7 +146,12 @@ Every surface answers three questions before it ships: what it means here (§4),
 
 ## 9. F.O.R.C.E.: retrieving references
 
-The Fit-Oriented Reference Curation Engine (`scripts/force.mjs`, configured by `scripts/force.json`) gives each frame at most three references that fit it and complement each other, to study for how they solve a problem; no one reads the whole library. An idea that was found ([concept.md](concept.md)) gets them after it holds and never before, so a reference shows how something is built and is not where the idea comes from. One more for a single beat: `force.mjs query "<the beat, in words>"`.
+The Fit-Oriented Reference Curation Engine (`scripts/force.mjs`, configured by `scripts/force.json`) finds what fits, so that no one reads the whole library. It is asked two ways:
+
+- **For a section** (`sections.mjs`, through `foundation.mjs plan` and `ask`). Each row of the page has a fingerprint of its own: its kind, the shape of what it holds, how many things and words, whether there are pictures, how loud it is, what stands beside it, what this page and your last projects use already. Up to four layouts and three parts come back with a fit out of 100 and the reason in words. From 60 a piece really fits, and leaving it is answered for.
+- **For a page or one beat** (`force.mjs query "<in words>"`): at most three references that complement each other. `foundation.mjs plan` asks this once, for the page. In `--explore` builds each treatment gets a packet after its idea holds, and never before.
+
+How the second one works:
 
 1. **Fingerprint.** The brief and the dealt frame become wants, each marked explicit (said in the brief), dealt (the frame's cards, or what a treatment says of its hero, its opening and its signature's trigger: `force.json`, `treatment`) or inferred (the site type's usual needs); a preference nobody stated is unknown and left out, never scored as a mismatch. `force.mjs fingerprint "<brief>"` prints it.
    A brief for one thing ("a footer for a studio", "a tabs component", "a background") is answered at that level: a section, a component, an effect, never a whole layout. Every entry has one: layout, section, effect, sequence, component, primitive, experience (`force.mjs list --level`).
@@ -153,7 +159,7 @@ The Fit-Oriented Reference Curation Engine (`scripts/force.mjs`, configured by `
 3. **Rank** on seven weighted dimensions (purpose 23, composition 18, visual direction 18, motion 18, trigger 8, technique and cost 8, quality 7), each scored only over what the query specifies, with profiles by site type (portfolio, editorial, SaaS, motion, shader).
 4. **Shortlist and triangulate:** at most five candidates, then one structural anchor (a layout or experience), one motion specialist and one visual direction, each chosen against what is already chosen (diversity by MMR, λ = 0.25) and against recent projects. A role is filled only if something clears the floor; when nothing fits well enough, one more pass relaxes the inferred wants, and the packet says so.
 5. **Packet:** for each reference, what it demonstrates, why it matched, the principle to take, how to adapt it, what it needs, its limits, what not to copy and its source (`force.mjs show <id> --source`), in about 800 tokens. `start.mjs` stores one per frame; `force.mjs packet --frame <X>` prints it. **By stage:** `--stage sketch` gives the principles of the structure and the visual reference and names no file, `--stage motion` the motion reference beside the signature it serves, `--stage build` all three with their needs, limits and sources.
-6. **Feedback:** after the build, a verdict on each reference: used, adapted, unused, redundant, failed or generic (`force.mjs feedback <id> --verdict …`). The gate asks for it at L and XL. `force.mjs review` reads the verdicts and proposes changes; it never changes a weight by itself.
+6. **Feedback:** what became of each piece: used, adapted, unused, redundant, failed or generic. `foundation.mjs ledger` records it from the built page; by hand it is `force.mjs feedback <id> --verdict …`, which the gate asks for in `--explore` builds. `force.mjs review` reads the verdicts and proposes changes; it never changes a weight by itself.
 
 Quality is computed, never typed in: tier 2 when the entry runs on a page a rendered check plays, tier 3 when an experience also uses it. Indexes and results are cached by the hash of the catalogue and the query. `force.mjs validate` checks the catalogue against its schema and its files; `force.mjs bench --file tests/fixtures/force/bench.json` runs the reviewed retrieval cases.
 

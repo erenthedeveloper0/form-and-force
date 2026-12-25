@@ -2,6 +2,42 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.3] - 2026-12-24
+
+The kit comes first. Up to 0.5.2 the kit was a shelf the method warned about: the instructions said to study it and never to start from it, the engine returned at most three references for a whole page, the gate refused a page that stood like the kit and never asked whether the kit had been used, and no section of it ever reached a page. Now every section asks the kit for itself, a first page is put together from what fits, and it is redesigned until nobody would name the kit.
+
+And there is a bar. One Awwwards Site of the Year, from the official list, says how good the page has to be: as three to five principles, each turned into something of this client's. It gives no layout, no colour and no code.
+
+The way through a build is shorter for it: nine stages for a site where there were sixteen, seven for a section. The stages of 0.5.1 and 0.5.2 are kept for a job where the idea is the product (`start.mjs --explore`). What was found, decided and seen in the first builds is in [kit-first decisions](docs/development/kit-first-decisions.md).
+
+### Added
+- **The kit, asked section by section** (`foundation.mjs`, `sections.mjs`, [foundation.md](skills/form-and-force/references/foundation.md)). Every row of the page has its own fingerprint: its kind, the shape of what it holds, how much there is, whether there are pictures, how loud it is, what stands beside it and what recent projects used. Up to four layouts and three parts come back with a fit out of 100 and the reason. `look` draws the candidates in the site's own colours on one sheet, `open` prints a piece to be read, `check` wants a piece or a reason for each section, and `ask` answers for one section outside a build.
+- **The first page** (`foundation.mjs assemble`). The chosen pieces as one page, or as a fragment for each section in an app: their markup and styles rewritten to the client's tokens and scoped to their section, the page's own headings and words where they fit, their parts, licences and clean-up.
+- **One section at a time, where it stands** (`foundation.mjs section`). It names the next section that is not finished, what was to change in it and what is still open, and prints its markup and styles with their lines. In the first run the agent read the assembled page, wrote a new one beside it and deleted the kit; this is the answer to that.
+- **The ledger** (`foundation.mjs ledger`). What was asked, what fitted, what was read, taken, turned down and why; and, measured on the built page, whether each section is still raw, only dressed, adapted, recomposed or made here. A piece that was opened and is not on the page does not count. The gate asks for all of it.
+- **The benchmark** (`benchmark.mjs`, `benchmarks.json`, [benchmark.md](skills/form-and-force/references/benchmark.md)). Sites of the Year from the official lists, each with its award, year, maker, source, what its address showed when it was checked, what it does well and what must not be copied. One is chosen by relevance; `use` takes the user's own reference and calls it what it is, `none` needs the user's words. `verify` asks the official lists again. A Site of the Month, a Site of the Day or an honourable mention is never called a Site of the Year.
+- **One creative brief** (`start.mjs brief`, [brief.md](skills/form-and-force/references/brief.md)) in place of seeds, treatments, critic, proposal and taste brief: the idea and the fact under it, what it was preferred to, one signature moment, what the site always and never does, its voice, type, colour, motion and pictures. A line that a rival could sign is refused.
+- **Screens with the words.** A row of `.ff/copy.json` also says what the section is for, what stands there and how many, what leads, how loud it is and what moves.
+- **Seven sections of our own** for kinds the kit had nothing for: four site headers (`said-in-one-line`, `sign-on-the-door`, `menu-is-a-page`, `bar-with-its-drawers`), a team (`as-wide-as-their-years`), questions (`the-question-stays`) and an article (`notes-beside-the-line`). The two menus are native popovers: they close with Escape and give the focus back.
+- **Two questions for the jury.** Whether each principle of the benchmark is on the page (`bar`), and whether somebody who knows the kit would take the page for its demo (`kitTest`), which is a disqualifier.
+
+### Changed
+- **`start.mjs "<brief>"` begins from the kit** for a page, a site and a section. `--explore` is the way of 0.5.2, and `--deal` (or `--frames`) deals frames. A build that was started by an earlier version keeps its own stages, checks and gate.
+- **`next.mjs` lists nine stages** for a site and seven for a section, with one juror instead of a critic, a score critic, a film juror, a storyboard juror, three reviewers and a jury.
+- **`SKILL.md` and the reading routes** follow the new path. A page reads `concept.md` and `flow.md` only when ideas are explored.
+- **The uniqueness check knows where a page began.** When it was begun from the kit, an opening fails when it has not moved from the layout it started as (0.92 alike) and warns from 0.64. For every other build, and for earlier projects, the limit is what it was.
+- **A section takes the look of the page it joins.** Its colours and faces are the names the project already uses, a name the project has is not written a second time, the project's stylesheet is never written over, and no rule reaches the rest of the page.
+- **The prompt hook** says what the first steps are, and reads "Add a testimonials section to my homepage" and "Redesign the pricing on our landing page" as one section. The first was not recognised at all, the second was sent through a whole redesign.
+- `foundation.mjs ledger` records the verdicts F.O.R.C.E. learns from; by hand they are asked for only in explored builds.
+- The composition grammar has a fourteenth shape of content, `ways` (where one can go), and 65 layouts.
+
+### Fixed
+- A brief about an architect made every section of the page look less fitting, because the word was read as a wish for architecture in each of them. A wish that is only inferred from the brief no longer counts against a section.
+- "Work" and "projects" are read as an index of works by the reader of content shapes, as they already were by the engine.
+- Four layouts were drawn for one ground and lost text on another: the sender in `letter-on-its-paper` on a light site and its letter on a dark one, the code in `code-and-result`, the window of `console-stage`, and a label in `house-of-rooms`. A test now measures every layout on a light and on a dark set of tokens.
+- The picture search asks Wikimedia Commons first and Openverse only for what is missing: Openverse now answers ten searches a day without an account. A limit that lasts for hours is named and not asked again, where the tool used to say "wait a minute".
+- `start.mjs` compares a section with what any agent makes of that section, where it named the usual home page.
+
 ## [0.5.2] - 2026-12-22
 
 The way through a build. 0.5.1 had the stages and no guide between them: the gate listed everything that was open from the first minute, the words were written while the markup was, and the reference engine did not run for an idea that was found, which is every page and site by default. Now one command says what comes next, the words come before the first sketch and hold the page, and each stage gets the references that belong to it.

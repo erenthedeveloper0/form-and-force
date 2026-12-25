@@ -50,7 +50,7 @@ class Limits(unittest.TestCase):
         self.assertIn("Limits set for this job, so name them in the report: surfaces 1, rounds 3", self.node("gate.mjs").stdout)
 
     def test_dealt_frames_keep_to_the_limits_of_the_job(self):
-        out = self.node("start.mjs", "A radical hero section for a light festival", "--scope", "M", "--register", "radical", "--seed", "a", "--limits", "moments=1,surfaces=0")
+        out = self.node("start.mjs", "A radical hero section for a light festival", "--deal", "--scope", "M", "--register", "radical", "--seed", "a", "--limits", "moments=1,surfaces=0")
         self.assertEqual(out.returncode, 0, out.stderr)
         plan = self.load("plan.json")
         self.assertEqual(plan["limits"], {"moments": 1, "surfaces": 0})

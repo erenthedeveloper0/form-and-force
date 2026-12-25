@@ -176,9 +176,9 @@ class Landing:
         struct = "".join(cell(s["name"], s["family"], s["principle"]) for _, _, s, _, _ in frames)
         narr = "".join(cell(n["name"], n["family"], n["principle"]) for _, _, _, n, _ in frames)
         media = "".join(cell(m["name"], "made in code", m["note"]) for _, _, _, _, m in frames)
-        lead = ("Each key frame is dealt a lens, a question that forces a position out of the subject, a structure, a compositional "
-                "principle for the first screen, a narrative, how the rest of the page unfolds, and a lead medium limited to "
-                "material the project really has. Frames in one hand never share a lens, structure or narrative family.")
+        lead = ("One creative brief comes before any layout: an idea with the fact under it, one signature moment, and what the site never "
+                "does. One Site of the Year says how good it has to be. To see directions first, have a hand dealt: each frame gets a lens, a "
+                "structure, a narrative and a lead medium limited to material the project really has.")
         return f'''<section class="phase decide" id="decide" data-n="01" aria-labelledby="decide-title">
   <div class="wrap">
     {self.phase_head("decide", "01", "Decide", steps, lead, '<a class="lit" href="docs/guides/creative-direction.html">Creative direction</a> <a class="lit" href="docs/reference/deck.html">The deck</a>')}
@@ -232,13 +232,19 @@ class Landing:
         rows = []
         for usage, purpose in table_rows(self.skill, "Scripts"):
             usage = plain(usage)
-            m = re.match(r"scripts/(\S+)\s*(.*)", usage)
-            name, args = m.group(1), m.group(2)
+            names = re.findall(r"scripts/([a-z_]+\.mjs)", usage)
+            # A row may hold several tools; one that begins with when they are used keeps that as its name.
+            if len(names) == 1:
+                name, args = names[0], usage.split(names[0], 1)[1].strip()
+            elif usage.startswith("scripts/"):
+                name, args = " · ".join(names), ""
+            else:
+                name, args = usage.split(":")[0], " ".join(names)
             rows.append(f'<li class="tool"><p class="tool-name"><code>{esc(name)}</code></p><p class="tool-args"><code>{esc(args)}</code></p>'
                         f'<p class="tool-what">{esc(plain(purpose))}</p></li>')
-        lead = ("The chosen frame is the source of truth: composition, type, colour and motion are extracted from it, and motion "
-                "values are generated from one decision about character. Then the work is built in the project's own stack, with "
-                "real content, real routes and every state.")
+        lead = ("The kit is asked for every section, and a first page is put together from what fits, in the client's own type and colour. "
+                "Then it is redesigned until nobody would name the kit, in the project's own stack, with real content, real routes and "
+                "every state.")
         return f'''<section class="phase build" id="build" data-n="02" aria-labelledby="build-title">
   <div class="wrap">
     {self.phase_head("build", "02", "Build", steps, lead, '<a class="lit" href="docs/guides/design-language.html">Design language</a> <a class="lit" href="docs/guides/building.html">Building</a>')}

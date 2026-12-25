@@ -36,6 +36,7 @@ import { contextFor } from './copy.mjs';
 import { findBuild, outDir, record } from './evidence.mjs';
 import { historyFile, loadHistory, projectId, rememberTaste } from './history.mjs';
 import { SHAPES as LISTS, optionError, shapeError } from './input.mjs';
+import { isKitFirst } from './ledger.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []), read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 const ASK = { seen: '<with the heading covered, what a stranger can still tell from how it stands>', how: '<how it stands here, with this content: the ratio, the line, the crop>', phone: '<the composition at 390, and what must not be lost>' };
@@ -168,11 +169,11 @@ async function main() {
     if (!arg) return die('which page? node compose.mjs read <file|url>');
     let rows; try { rows = await readPage(arg, { select: opt('select') }); } catch (e) { return die(`could not read ${arg}: ${String(e.message || e).split('\n')[0]}`); }
     if (!rows.length) return die('no sections found: name them with --select "<css>"', 1);
-    const pictures = rows.reduce((s, r) => s + r.pictures, 0), register = opt('register') || job.register, plan = new Map(list(doc && doc.sections).filter(Boolean).map((r) => [r.id, r]));
+    const pictures = rows.reduce((s, r) => s + r.pictures, 0), register = opt('register') || job.register, kitFirst = isKitFirst(dir), copy = kitFirst ? read(path.join(job.ff, 'copy.json')) : null, plan = new Map(list((copy || doc || {}).sections).filter(Boolean).map((r) => [r.id, kitFirst ? { id: r.id, loud: r.loud } : r])), why = kitFirst ? ((read(path.join(job.ff, 'brief.json')) || {}).justified || {}) : (doc && doc.justified) || {};
     // an act of the score is a row of the ledger under another name
     const acts = new Map(list((read(path.join(job.ff, 'flow.json')) || {}).acts).filter((a) => a && a.row).map((a) => [a.id, a.row])); for (const r of rows) if (!plan.has(r.id) && acts.has(r.id)) r.id = acts.get(r.id);
     for (const r of rows) { const p = plan.get(r.id); if (p) { r.loud = p.loud; r.series = p.series; if (filled(p.plain)) r.plain = p.plain; } }
-    const issues = answered(faultsOf(rows, { register, media: pictures > 0 }), (doc && doc.justified) || {});
+    const issues = answered(faultsOf(rows, { register, media: pictures > 0 }), why);
     for (const r of rows) { const p = plan.get(r.id); if (!p || filled(p.plain)) continue; const off = drift(grammarOf(p), r.g); if (off.length >= 3) issues.push({ level: 'warn', rule: 'drift', where: [r.id], text: `planned ${off.map((k) => `${k} ${grammarOf(p)[k]}`).join(', ')}; built ${off.map((k) => r.g[k]).join(', ')}. Build what was drawn, or change the row and say why` }); }
     const fails = issues.filter((i) => i.level === 'fail'), advice = advise(rows, issues, { register, seed: job.seed, pictures });
     const out = outDir('compose', new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19), dir), report = path.join(out, 'sections.json'); fs.mkdirSync(out, { recursive: true });
@@ -185,6 +186,7 @@ async function main() {
     console.log(`\nReport: ${path.relative(process.cwd(), report) || report}`);
     return fails.length ? 1 : 0;
   }
+  if (['init', 'check', 'draw'].includes(cmd) && isKitFirst(dir)) return die('in this build each section stands on a piece of the kit: node foundation.mjs plan, look, check. read, offer, openings, list and show work here', 1);
   if (cmd === 'init') {
     if (!job.ledger.length) return die('no taste brief here, and its ledger says which sections there are (references/taste.md §1). For one section on its own: node compose.mjs offer "<what it holds>"', 1);
     const next = skeleton(job, doc, { pictures: num('pictures') }); fs.writeFileSync(file, `${JSON.stringify(next, null, 2)}\n`);

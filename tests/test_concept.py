@@ -214,7 +214,7 @@ class Concepts(Job):
     def test_the_facts_to_look_at_change_from_run_to_run(self):
         looks = []
         for seed in "abcdefgh":
-            self.assertEqual(self.start("Make me a website for a ceramics studio.", "--seed", seed, "--force", "--json").returncode, 0)
+            self.assertEqual(self.start("Make me a website for a ceramics studio.", "--explore", "--seed", seed, "--force", "--json").returncode, 0)
             looks.append(tuple(sorted(load(self.ff / "request.json")["look"])))
         self.assertTrue(all(len(x) == 4 for x in looks))
         self.assertGreaterEqual(len(set(looks)), 6)
@@ -339,8 +339,8 @@ class Concepts(Job):
 class Propose(Job):
     BRIEF = "Make me a website for VisionPilot."
 
-    def test_a_site_starts_with_questions_and_remembers_nothing(self):
-        out = self.start(self.BRIEF, "--seed", "a")
+    def test_an_explored_site_starts_with_questions_and_remembers_nothing(self):
+        out = self.start(self.BRIEF, "--explore", "--seed", "a")
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual({p.name for p in self.ff.iterdir()}, {"request.json", "direction.json", "concepts.json", "proposal.json", "gate.json"})
         req = load(self.ff / "request.json")
@@ -424,13 +424,13 @@ const [scripts, dir] = process.argv.slice(1), load = (f) => JSON.parse(require('
         self.assertEqual(out.returncode, 0, out.stderr)
         r = json.loads(out.stdout)
         self.assertEqual((r["errors"], r["missing"], r["wrong"]), ([], [], 1))
-        self.start(self.BRIEF, "--seed", "a")
+        self.start(self.BRIEF, "--explore", "--seed", "a")
         self.assertEqual(set(load(self.ff / "request.json")["schemas"]), {"fingerprint", *r["named"]})
 
     def test_seeds_reproduce_a_run_and_differ_between_runs(self):
         asks, faces = {}, {}
         for seed in ("a", "a", "b", "c", "d"):
-            out = self.start(self.BRIEF, "--seed", seed, "--force", "--json")
+            out = self.start(self.BRIEF, "--explore", "--seed", seed, "--force", "--json")
             req = json.loads(out.stdout)
             key = tuple(p["id"] for p in req["prompts"] if p["must"])
             self.assertEqual(asks.setdefault(seed, key), key, "the same seed asks the same questions")

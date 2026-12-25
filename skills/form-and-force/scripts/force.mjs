@@ -715,6 +715,15 @@ function feedback() {
   console.log(`recorded: ${ids.map((id) => `${id} ${verdict}`).join(', ')}${gap ? `${ids.length ? '; ' : ''}gap "${gap}"` : ''}`);
   return 0;
 }
+// What a finished page did with what it was given, said by the ledger (foundation.mjs) and not by hand. Only what changed is logged.
+export function recordVerdicts(pairs, { args = [], dir = process.cwd() } = {}) {
+  if (!fs.existsSync(path.join(dir, '.ff'))) return 0;
+  const log = readJson(projectLog(dir), { version: 1, retrievals: [], verdicts: [], gaps: [] }), had = new Map((log.verdicts || []).map((v) => [v.id, v.verdict])), at = new Date().toISOString(), fresh = pairs.filter((p) => VERDICTS.includes(p.verdict) && had.get(p.id) !== p.verdict);
+  if (!fresh.length) return 0;
+  log.verdicts = [...(log.verdicts || []).filter((v) => !fresh.some((p) => p.id === v.id)), ...fresh.map((p) => ({ at, id: p.id, verdict: p.verdict, note: p.note || '', with: null, by: 'ledger' }))]; writeJson(projectLog(dir), log);
+  appendGlobal(args, fresh.map((p) => ({ at, kind: 'verdict', project: projectId(dir), id: p.id, verdict: p.verdict, with: null })));
+  return fresh.length;
+}
 export function reviewEvents(events) {
   const per = {};
   const get = (id) => (per[id] = per[id] || { retrieved: 0, ...Object.fromEntries(VERDICTS.map((v) => [v, 0])), redundantWith: {} });

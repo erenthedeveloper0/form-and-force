@@ -2,12 +2,21 @@
 
 ## Direction
 - **Register:** <and the evidence for it>
-- **Position:**
-- **Device:**
+- **The idea, and the fact under it:**
+- **Turned down:** <the other idea, one line>
 - **The twin it had to beat:** <one line>
-- **Chosen frame:** <path> · lens <name> · structure <name> · lead medium <name>
-- **What the alternatives would have given:** <one line each>
 - **Signature moment:** <or none, and why>
+- **Benchmark:** <name, award and year as the card gives them, official source · looked at / not looked at · each principle, and the section it is built in. Or: none, because the user asked for that>
+- **Assumed:** <what the brief left open and was decided here>
+
+## The kit
+<the first line `foundation.mjs ledger` prints: asked, fitted, read, used, changed, turned down>
+
+| Section | Began as | Now | Changed, or why it was made here |
+|---|---|---|---|
+| | | adapted / recomposed / dressed / bespoke | |
+
+Parts on the page: <ids>. Pieces that fitted and were left, with the reason:
 
 For a fix or a review with no new direction, replace this section with one line saying so.
 
@@ -28,6 +37,8 @@ Group by purpose. List meaningful files only.
 | Build | | |
 | Static scan, before → after | `slop_scan.mjs . --strict` | C: x→y · B: x→y · A: x→y · coverage: complete / partial / incomplete (files not read) |
 | Rendered audit | `audit_page.mjs <urls> --viewports jury` | flags raised and resolved (overflow, broken images, fonts, errors); paths to first, flatplan and sheet |
+| Kit use | `foundation.mjs ledger` | holds / what is open |
+| Benchmark | `benchmark.mjs check` | holds / none, at the user's request |
 | Uniqueness gate | `uniqueness.mjs <report.json> --direction .ff/direction.json` | PASS / PARTIAL / FAIL / BLOCKED, the closest stock page and its share, warnings answered |
 | Motion strips | `motion_strip.mjs <url> --trigger …` | questions raised and the answer to each |
 | Interaction check | `interaction_check.mjs <url> --plan .ff/interactions.json` | PASS / FAIL: n of m interactions passed at which widths, probe failures, listeners or observers that grew |
@@ -46,6 +57,8 @@ Judged by: fresh (subagent / second session) / the user / cold-self (independenc
 Evidence: widths · flatplan · states · reduced motion
 Cold read:
 Twin test: structural / first screen only / finish only / worse
+The bar: <principle: yes / partly / no>
+Taken for the kit's demo: yes / no
 Uniqueness:
 Interactions:
 

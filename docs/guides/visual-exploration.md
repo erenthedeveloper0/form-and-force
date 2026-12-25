@@ -1,6 +1,8 @@
 # Visual exploration
 
-Three directions written as paragraphs can sound different and render as the same page. So in Form & Force a direction is not chosen until it has been drawn: rough key frames, rendered side by side, chosen by looking. This guide covers that stage. The agent follows [direction.md §8](../../skills/form-and-force/references/direction.md#8-sketch-key-frames-and-choose-by-looking).
+This stage belongs to jobs where you want to see directions first, or where the idea itself is the product: say so ("Show me three directions first"), or start with `start.mjs --explore`. Other jobs begin [from the kit](kit-first.md).
+
+Three directions written as paragraphs can sound different and render as the same page. So a direction is not chosen until it has been drawn: rough key frames, rendered side by side, chosen by looking. This guide covers that stage. The agent follows [direction.md §8](../../skills/form-and-force/references/direction.md#8-sketch-key-frames-and-choose-by-looking).
 
 ## Sketching a key frame
 

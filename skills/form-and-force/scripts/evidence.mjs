@@ -74,6 +74,20 @@ export function sourceFiles(dir, depth = 0, out = []) {
   }
   return out;
 }
+// The look that is there already: the names its styles give to colours, faces and measures (the first value of each, which is
+// the page's default), its own typefaces, and the stylesheets it links for more. `but` marks a file of ours, which is left out.
+export function projectLook(dir = process.cwd(), { but = null } = {}) {
+  const props = new Map(), faces = [], links = new Set();
+  for (const f of sourceFiles(dir).filter((x) => /\.(?:css|scss|sass|less|html?|vue|svelte|astro|jsx|tsx)$/i.test(x))) {
+    let text = ''; try { text = fs.readFileSync(f, 'utf8'); } catch { continue; }
+    if (but && text.includes(but)) continue;
+    text = text.replace(/\/\*[\s\S]*?\*\//g, ' ');
+    for (const m of text.matchAll(/(?:^|[\s;{])(--[\w-]+)\s*:\s*([^;{}]+)(?=[;}])/g)) if (!props.has(m[1])) props.set(m[1], m[2].trim());
+    for (const m of text.matchAll(/@font-face\s*\{[^}]*\}/g)) faces.push(m[0].replace(/url\(\s*(["']?)(?!https?:|data:)([^"')]+)\1\s*\)/g, (all, q, u) => { const at = [path.resolve(path.dirname(f), u), path.join(dir, 'public', u), path.join(dir, u)].find((p) => fs.existsSync(p)); return at ? `url("file://${at}")` : all; }));
+    for (const m of text.matchAll(/https:\/\/(?:fonts\.googleapis\.com\/css|api\.fontshare\.com\/)[^"'\s)]+/g)) links.add(m[0].replace(/&amp;/g, '&'));
+  }
+  return { props, faces, links: [...links] };
+}
 export function sourceState(dir = process.cwd()) {
   const h = crypto.createHash('sha256');
   let t = 0, file = null, files = 0;

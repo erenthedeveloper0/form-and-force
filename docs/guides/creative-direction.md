@@ -1,6 +1,6 @@
 # Creative direction
 
-A direction is decided before anything is designed. This guide explains how Form & Force finds one, and where you can steer it. The agent follows [direction.md](../../skills/form-and-force/references/direction.md), which this summarises.
+A direction is decided before anything is designed. This guide explains how Form & Force finds one, and where you can steer it. By default it is one creative brief, checked by a script ([brief.md](../../skills/form-and-force/references/brief.md)); sections 1 to 3 apply to every job. Sections 4 to 6 are the longer ways, for when you ask to see directions: `start.mjs --deal` and `--explore` ([direction.md](../../skills/form-and-force/references/direction.md)).
 
 ## What a direction is
 
@@ -16,7 +16,7 @@ A direction has three parts. All three are required.
 
 ## 1. Facts before ideas
 
-The agent reads the subject before having ideas, and every later decision must cite what it found. It looks for fifteen or more concrete facts from at least six kinds of source: how the thing works, its true measures, the artefacts its practitioners handle, its vernacular, its material, its rituals, the shape of its content, what the organisation already owns, the tensions in it, and what its category avoids showing.
+The agent reads the subject before having ideas, and every later decision must cite what it found. It looks for eight or more concrete facts from at least four kinds of source (fifteen when ideas are explored): how the thing works, its true measures, the artefacts its practitioners handle, its vernacular, its material, its rituals, the shape of its content, what the organisation already owns, the tensions in it, and what its category avoids showing.
 
 "They value quality" is not a fact. "Each batch rests eleven days" is.
 
@@ -54,7 +54,7 @@ So the agent writes down the category's conventions a visitor expects (that the 
 
 Before any idea, the agent writes five lines describing the page any competent agent would produce from your brief: its structure, type, palette, imagery and motion. This is the **twin**. It is usually good, and that is the problem. It is not banned; it is the benchmark the work has to beat, and the jury checks it at the end.
 
-## 4. The hand
+## 4. The hand (on request)
 
 The choices that decide distinctiveness are dealt by a script, because a model asked to choose picks the most typical option.
 
@@ -93,7 +93,7 @@ It rejects a device with no fact behind it, a device that is a mood ("premium, c
 
 ## 6. Sketch, board, commit
 
-For a page or a site, the [taste brief](taste-and-flow.md#the-taste-brief) is written between the ideas and the sketches: what the site will always do, what it will never do, and where it spends.
+With `--explore`, the [taste brief](taste-and-flow.md#the-taste-brief) is written between the ideas and the sketches: what the site will always do, what it will never do, and where it spends.
 
 Each device is drawn as a rough key frame and compared with the others on one board. That stage has its own guide: [visual exploration](visual-exploration.md).
 
@@ -109,7 +109,7 @@ node scripts/deal.mjs record --frame 2 --direction .ff/direction.json --device "
 
 - **You bring a direction:** the agent does not deal against it. It tests your direction, sketches it, and boards it beside one dealt alternative, so you can see both.
 - **You have a brand:** owned marks, colours and typefaces are binding. The hand works on structure, scale, order and behaviour instead.
-- **A small job:** a fix (scope S) gets no hand. A component (scope M) uses two frames, and the device stays the project's.
+- **A small job:** a fix gets no direction. A section keeps the look of the page it goes into.
 
 ## When the jury sends it back
 

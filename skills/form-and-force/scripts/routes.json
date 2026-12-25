@@ -8,39 +8,34 @@
    "skill": "1. Size the job"
   },
   {
-   "id": "read",
-   "name": "Read",
-   "skill": "2. Read"
+   "id": "brief",
+   "name": "Read, and brief",
+   "skill": "2. Read, and brief"
+  },
+  {
+   "id": "kit",
+   "name": "The kit, and the first page",
+   "skill": "3. The kit, and the first page"
   },
   {
    "id": "direct",
-   "name": "Direct",
-   "skill": "3. Direct"
-  },
-  {
-   "id": "derive",
-   "name": "Derive the language",
-   "skill": "4. Derive the language"
-  },
-  {
-   "id": "build",
-   "name": "Build",
-   "skill": "5. Build"
+   "name": "Make it theirs",
+   "skill": "4. Make it theirs"
   },
   {
    "id": "floor",
-   "name": "Clear the floor",
-   "skill": "6. Clear the floor"
+   "name": "Look, and measure",
+   "skill": "5. Look, and measure"
   },
   {
    "id": "jury",
    "name": "Sit the jury",
-   "skill": "7. Sit the jury"
+   "skill": "6. Sit the jury"
   },
   {
    "id": "report",
    "name": "Report",
-   "skill": "8. Report"
+   "skill": "7. Report"
   }
  ],
  "always": [
@@ -69,7 +64,7 @@
    ]
   },
   {
-   "stage": "read",
+   "stage": "brief",
    "ref": "references/repository-workflow.md",
    "why": "What must be preserved, how to work inside the project, and what to report about it.",
    "scopes": [
@@ -81,10 +76,20 @@
    ]
   },
   {
-   "stage": "read",
+   "stage": "brief",
+   "ref": "references/brief.md",
+   "why": "What is true, the one creative brief, how it looks, and every section with its words before there is a page. The core of the method.",
+   "scopes": [
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "stage": "brief",
    "ref": "references/direction.md",
-   "sections": "§2",
-   "why": "How to read the subject: fifteen facts from six kinds of source, the truth inventory and the material in hand.",
+   "sections": "§3",
+   "why": "The register: what quiet, composed, expressive and radical each ask for, and how the brief shows which it is.",
    "scopes": [
     "M",
     "L",
@@ -93,47 +98,28 @@
    ]
   },
   {
-   "stage": "direct",
-   "ref": "references/taste.md",
-   "sections": "§1–2, §15",
-   "why": "The taste brief, written before the first sketch: the one idea, always and never, the spending, the second cliché, the voice and the ledger. A sketch is not handed out before it holds.",
+   "stage": "brief",
+   "ref": "references/benchmark.md",
+   "why": "The Site of the Year: how it is chosen, what may be called one, and how a principle becomes something of this client's.",
    "scopes": [
     "L",
     "XL"
    ]
   },
   {
-   "stage": "direct",
-   "ref": "references/concept.md",
-   "why": "How a page or site gets its one idea: the brand material, twelve seeds, what kills the obvious, three treatments, the cold critic, the execution map and the proposal. The core of the method.",
+   "stage": "brief",
+   "ref": "references/writing.md",
+   "sections": "§2–8",
+   "why": "The words, before any page: what this is, the one action, a point for each section, and no figure without a source.",
    "scopes": [
     "L",
     "XL"
    ]
   },
   {
-   "stage": "direct",
-   "ref": "references/direction.md",
-   "sections": "§3–4, §8–9",
-   "why": "The register, the twin, choosing from the board by looking, and the commitment.",
-   "scopes": [
-    "L",
-    "XL"
-   ]
-  },
-  {
-   "stage": "direct",
-   "ref": "references/direction.md",
-   "sections": "§3–9",
-   "why": "The register, the twin, the hand, devices, the tests before sketching, the board and the commitment. The core of the method.",
-   "scopes": [
-    "M"
-   ]
-  },
-  {
-   "stage": "direct",
-   "ref": "assets/direction-brief.md",
-   "why": "The one-screen brief written at commitment, read by the jury last.",
+   "stage": "kit",
+   "ref": "references/foundation.md",
+   "why": "Asking the kit for every section, choosing, assembling the first page, and what the ledger measures. The core of the method.",
    "scopes": [
     "M",
     "L",
@@ -142,29 +128,9 @@
   },
   {
    "stage": "direct",
-   "ref": "references/flow.md",
-   "sections": "§1–6",
-   "why": "After a frame is chosen: three scores from three arcs and one cold choice, the signature chosen by eye and proven alone, and the storyboard. No section is built before these hold.",
-   "scopes": [
-    "L",
-    "XL"
-   ]
-  },
-  {
-   "stage": "direct",
-   "ref": "references/writing.md",
-   "sections": "§1–8",
-   "why": "The words, before any sketch: what this is, the one action, a point for each section, and no figure without a source.",
-   "scopes": [
-    "L",
-    "XL"
-   ]
-  },
-  {
-   "stage": "derive",
    "ref": "references/taste.md",
    "sections": "§3–13",
-   "why": "What good means for type, colour, composition, pacing, motion, material, imagery, words, detail and fluency, each with tests, its usual fault and what to do instead.",
+   "why": "What good means for type, colour, composition, pacing, motion, material, imagery, words, detail and fluency, each with its usual fault and what to do instead.",
    "scopes": [
     "M",
     "L",
@@ -172,70 +138,58 @@
    ]
   },
   {
-   "stage": "derive",
+   "stage": "direct",
    "ref": "references/composition.md",
-   "why": "The grid, the forces, the page as a sequence of scenes, and the narrow screen as its own composition.",
+   "sections": "§1–2, §4–9, §12–13",
+   "why": "The forces, the page as a sequence of screens, the narrow screen as its own composition, and how a section stands when the kit has nothing for it.",
    "scopes": [
     "L",
     "XL"
    ]
   },
   {
-   "stage": "derive",
+   "stage": "direct",
    "ref": "references/typography.md",
-   "why": "The voice, the typeface, a type system small enough to recite.",
+   "sections": "§1–6, §10",
+   "why": "The voice, and a type system small enough to recite.",
    "scopes": [
     "L",
     "XL"
    ]
   },
   {
-   "stage": "derive",
+   "stage": "direct",
    "ref": "references/colour-and-imagery.md",
-   "why": "The colour strategy with proportions, material and light, the medium, and what to do with no assets.",
+   "sections": "§1, §4–8, §12–14",
+   "why": "How colour is spent, material and light, directing the pictures, and what to do with no assets.",
    "scopes": [
     "L",
     "XL"
    ]
   },
   {
-   "stage": "derive",
+   "stage": "direct",
    "ref": "references/motion-direction.md",
-   "why": "What moves at all, the motion character, choreography and the signature moment.",
+   "sections": "§1–8, §10–11",
+   "why": "What moves at all, the motion character, choreography, the signature moment and its reduced version.",
    "scopes": [
     "L",
     "XL"
    ]
   },
   {
-   "stage": "derive",
-   "ref": "references/experience-flow.md",
-   "why": "The journey, what each section answers, and the states every screen needs.",
+   "stage": "direct",
+   "ref": "references/component-craft.md",
+   "sections": "§1–4, §10",
+   "why": "The interaction foundation under a visual layer made for this project; the questions before building, and the finish.",
    "scopes": [
+    "M",
     "L",
     "XL"
    ]
   },
   {
-   "stage": "derive",
-   "ref": "references/craft-curriculum.md",
-   "why": "Twelve disciplines of award-level work as principles, each with how it fails. Read the ones this page touches.",
-   "scopes": [
-    "L",
-    "XL"
-   ]
-  },
-  {
-   "stage": "derive",
-   "ref": "assets/page-plan.md",
-   "why": "The conventions kept, the media plan, and how far the device and the motion reach down the page. How each section stands is in .ff/layout.json.",
-   "scopes": [
-    "L",
-    "XL"
-   ]
-  },
-  {
-   "stage": "build",
+   "stage": "direct",
    "ref": "references/component-atlas.md",
    "why": "Each component's job, states and tests. Search it by heading; never read it whole and never take designs from it.",
    "scopes": [
@@ -244,46 +198,6 @@
     "XL"
    ],
    "how": "grep -n \"^### \" references/component-atlas.md | grep -i \"<component>\""
-  },
-  {
-   "stage": "build",
-   "ref": "references/component-craft.md",
-   "sections": "§1–4, §10",
-   "why": "The interaction foundation under a visual layer made for this project; the questions before building; the finish checklist.",
-   "scopes": [
-    "M",
-    "L",
-    "XL"
-   ]
-  },
-  {
-   "stage": "build",
-   "ref": "references/flow.md",
-   "sections": "§7–10",
-   "why": "What each builder is handed, how the acts are joined, and the one hand that finishes: every seam and every length looked at, one finish, one motion, one type, and something taken out.",
-   "scopes": [
-    "L",
-    "XL"
-   ]
-  },
-  {
-   "stage": "build",
-   "ref": "assets/builder-rules.md",
-   "why": "Files, tests at every width, reduced motion and limits for whoever builds an act.",
-   "scopes": [
-    "L",
-    "XL"
-   ]
-  },
-  {
-   "stage": "build",
-   "ref": "references/writing.md",
-   "sections": "§6, §9",
-   "why": "What may be written while building, and how the page is held to its draft.",
-   "scopes": [
-    "L",
-    "XL"
-   ]
   },
   {
    "stage": "floor",
@@ -361,20 +275,9 @@
   },
   {
    "stage": "jury",
-   "ref": "references/taste.md",
-   "sections": "§13–14, §16",
-   "why": "When a page is finished, how a round is judged against the best so far by jurors whose eye was checked, and how a measured trigger is answered.",
-   "scopes": [
-    "L",
-    "XL"
-   ]
-  },
-  {
-   "stage": "jury",
    "ref": "references/jury.md",
    "why": "The evidence pack, who judges, the cold read, the twin test, the rubric, the disqualifiers and the verdicts.",
    "scopes": [
-    "M",
     "L",
     "XL",
     "review"
@@ -408,7 +311,7 @@
    "about": "The task adds or changes motion, transitions or scroll behaviour.",
    "refs": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/motion-direction.md",
      "sections": "§2, §5, §13",
      "why": "The gate (should this move at all), the life of one interaction, and the motion system with its trigger inventory.",
@@ -421,7 +324,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/motion-craft.md",
      "why": "Recipes, library lifecycles, cleanup and the reduced path.",
      "scopes": [
@@ -433,7 +336,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "assets/motion-score.md",
      "why": "Cast and time any sequence of two or more movers before coding it.",
      "scopes": [
@@ -445,7 +348,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/kit.md",
      "sections": "§1-5",
      "why": "The kit parts that carry the motion, how to load them, and the GSAP and Lenis architecture behind them.",
@@ -463,7 +366,7 @@
    "about": "A drawing, generated surface, canvas, shader or 3D scene carries part of the page.",
    "refs": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/creative-coding.md",
      "why": "When a coded visual is the right medium, the ladder of means, budgets and fallbacks.",
      "scopes": [
@@ -475,7 +378,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/performance-engineering.md",
      "sections": "§8–9",
      "why": "GPU memory, lifecycle and the poster that arrives first.",
@@ -501,7 +404,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/kit.md",
      "sections": "§3, §4, §7",
      "why": "The kit's WebGL surfaces: purpose, budget, fallback and clean-up.",
@@ -519,7 +422,7 @@
    "about": "A scroll-linked scene, pinned section or scroll narrative.",
    "refs": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/motion-direction.md",
      "sections": "§7",
      "why": "Directing scroll without taking it away from the visitor.",
@@ -532,7 +435,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/creative-coding.md",
      "sections": "§9",
      "why": "Scroll-linked scenes and their fallbacks.",
@@ -545,7 +448,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/motion-craft.md",
      "sections": "§10",
      "why": "Native scroll, sticky and ScrollTrigger.",
@@ -558,7 +461,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/kit.md",
      "sections": "§3-6",
      "why": "Pinned, scrubbed and horizontal parts, refresh order, matchMedia and smooth scrolling.",
@@ -576,7 +479,7 @@
    "about": "Page or route transitions, client-side routing, or motion that must be set up again for each view.",
    "refs": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/motion-direction.md",
      "sections": "§9",
      "why": "What a transition between two views should say about how they relate.",
@@ -589,7 +492,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/motion-craft.md",
      "sections": "§9, §15–16",
      "why": "View Transitions and FLIP, the set-up and clean-up cycle per route, and proving it with the interaction check.",
@@ -602,7 +505,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/kit.md",
      "sections": "§10",
      "why": "Mounting and destroying the kit on route changes.",
@@ -620,7 +523,7 @@
    "about": "A custom component, or a change to one.",
    "refs": [
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "assets/component-spec.md",
      "why": "The contract written before a custom component is built.",
      "scopes": [
@@ -632,7 +535,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/component-architecture.md",
      "sections": "§2, §6",
      "why": "Tokens in three tiers, behaviour primitives and contracts.",
@@ -645,7 +548,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/component-atlas.md",
      "why": "The component's job, states and tests, by search.",
      "scopes": [
@@ -658,7 +561,7 @@
      "how": "grep -n \"^### \" references/component-atlas.md | grep -i \"<component>\""
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/component-craft.md",
      "why": "Both layers of an interactive component, its family's premium version and foundation, and the finish checklist.",
      "scopes": [
@@ -675,7 +578,7 @@
    "about": "Forms, inputs, checkout or any data entry.",
    "refs": [
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/accessibility.md",
      "sections": "§6",
      "why": "Labels, errors and recovery.",
@@ -688,7 +591,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/security-and-integrity.md",
      "sections": "§4",
      "why": "Input handling and the integrity of what is asked.",
@@ -701,7 +604,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/experience-flow.md",
      "sections": "§5",
      "why": "States for every step: loading, empty, error, success.",
@@ -719,7 +622,7 @@
    "about": "The change is about type: a typeface, a scale, a heading, reading text.",
    "refs": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/typography.md",
      "sections": "§4–6, §11",
      "why": "The type system, display and text craft, loading and licences.",
@@ -737,7 +640,7 @@
    "about": "Photography, illustration, icons or the absence of assets.",
    "refs": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/colour-and-imagery.md",
      "sections": "§5–9, §12–14",
      "why": "Choosing the medium, art-directing photographs, and what to do with none; the media plan, sourcing and rights, and presenting images.",
@@ -750,7 +653,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/imagery-sourcing.md",
      "why": "Finding licensed photographs, generating sample stills, preparing and crediting them.",
      "scopes": [
@@ -767,10 +670,159 @@
    "about": "The design arrives as a picture: a screenshot, a mock-up or a generated image of a page to build.",
    "refs": [
     {
-     "stage": "direct",
+     "stage": "brief",
      "ref": "references/project-modes.md",
      "sections": "§18",
      "why": "How to measure a picture of a page, what it cannot tell, and how to compare the build with it.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    }
+   ]
+  },
+  "craft": {
+   "about": "The page has to stand beside award-level work: what each discipline asks, and how it fails.",
+   "refs": [
+    {
+     "stage": "direct",
+     "ref": "references/craft-curriculum.md",
+     "why": "Twelve disciplines of award-level work as principles. Read the ones this page leans on.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "direct",
+     "ref": "assets/page-plan.md",
+     "why": "The media plan, and how far the idea and the motion reach down the page.",
+     "scopes": [
+      "L",
+      "XL"
+     ]
+    }
+   ]
+  },
+  "flow": {
+   "about": "More than one page or a task with steps: a journey, states, errors.",
+   "refs": [
+    {
+     "stage": "direct",
+     "ref": "references/experience-flow.md",
+     "why": "The journey, what each screen answers, and the states every screen needs.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    }
+   ]
+  },
+  "explore": {
+   "about": "--explore: the idea is found the long way first, with treatments, sketches, a score and a storyboard.",
+   "refs": [
+    {
+     "stage": "brief",
+     "ref": "references/direction.md",
+     "sections": "§2–4, §8–10",
+     "why": "Fifteen facts, the register, the twin, the board and the commitment.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "brief",
+     "ref": "references/concept.md",
+     "why": "Twelve seeds, what kills the obvious, three treatments, the cold critic, the execution map and the proposal.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "brief",
+     "ref": "references/taste.md",
+     "sections": "§1–2, §15",
+     "why": "The taste brief, written before the first sketch, and what is borrowed from other work.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "brief",
+     "ref": "assets/direction-brief.md",
+     "why": "The one-screen brief written when a frame is chosen, read by the jury last.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "brief",
+     "ref": "references/flow.md",
+     "sections": "§1–6",
+     "why": "Three scores and one cold choice, the signature proven alone, and the storyboard.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "direct",
+     "ref": "references/flow.md",
+     "sections": "§7–10",
+     "why": "What each builder is handed, how the acts are joined, and the one hand that finishes.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "direct",
+     "ref": "assets/builder-rules.md",
+     "why": "Files, tests at every width, reduced motion and limits for whoever builds an act.",
+     "scopes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "review"
+     ]
+    },
+    {
+     "stage": "jury",
+     "ref": "references/taste.md",
+     "sections": "§14, §16",
+     "why": "How a round is judged against the best so far by jurors whose eye was checked first.",
      "scopes": [
       "S",
       "M",
@@ -796,7 +848,7 @@
    "name": "Campaign, microsite and launch",
    "add": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/creative-coding.md",
      "sections": "§1–2",
      "why": "Campaigns are where a coded medium is most often dealt; know its budget before choosing it.",
@@ -814,7 +866,7 @@
    "name": "Studio, agency and portfolio",
    "add": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/typography.md",
      "sections": "§8–9",
      "why": "Type as image and as interaction: portfolios are often carried by type.",
@@ -832,7 +884,7 @@
    "name": "Luxury and premium brand",
    "add": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/colour-and-imagery.md",
      "sections": "§4, §7",
      "why": "Material and light, and art-directing photographs: premium is made here, not by a palette.",
@@ -850,7 +902,7 @@
    "name": "E-commerce and product storytelling",
    "add": [
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/experience-flow.md",
      "sections": "§4–5",
      "why": "Checkout and catalogue states, and the Quiet register on transactional routes.",
@@ -861,7 +913,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/component-atlas.md",
      "sections": "§9",
      "why": "Product, cart and checkout components, by search.",
@@ -881,7 +933,7 @@
    "name": "SaaS marketing site, including AI products and developer tools",
    "add": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/colour-and-imagery.md",
      "sections": "§5",
      "why": "Showing the real interface at commanding scale instead of a screenshot in a browser frame.",
@@ -899,7 +951,7 @@
    "name": "SaaS and web application",
    "add": [
     {
-     "stage": "direct",
+     "stage": "brief",
      "ref": "references/direction.md",
      "sections": "§11",
      "why": "Applications: the key frame is the main working screen at real density.",
@@ -910,7 +962,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/typography.md",
      "sections": "§4–6",
      "why": "Type systems and text craft for daily use.",
@@ -921,7 +973,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/composition.md",
      "sections": "§8",
      "why": "Density: how much a working screen holds, and how it stays legible.",
@@ -942,7 +994,7 @@
    "name": "Dashboard, admin and data-heavy interface",
    "add": [
     {
-     "stage": "direct",
+     "stage": "brief",
      "ref": "references/direction.md",
      "sections": "§11",
      "why": "Applications and dashboards: the device lives in the interaction model, the data's shape and the typography of numbers.",
@@ -953,7 +1005,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/typography.md",
      "sections": "§4–6",
      "why": "Tabular figures and text craft.",
@@ -964,7 +1016,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/composition.md",
      "sections": "§8",
      "why": "Density: how much a working screen holds, and how it stays legible.",
@@ -975,7 +1027,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/component-atlas.md",
      "sections": "§7",
      "why": "Tables, filters and charts, by search.",
@@ -997,7 +1049,7 @@
    "name": "Editorial, publication and long-form story",
    "add": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/typography.md",
      "sections": "§6",
      "why": "Text craft: measure, leading, the reading column.",
@@ -1008,7 +1060,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/composition.md",
      "sections": "§5–6",
      "why": "The flatplan and image with text.",
@@ -1019,7 +1071,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/motion-direction.md",
      "sections": "§7",
      "why": "Directing scroll for a story.",
@@ -1038,7 +1090,7 @@
    "name": "Experimental, immersive and generative",
    "add": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/creative-coding.md",
      "why": "The coded medium is usually the work.",
      "scopes": [
@@ -1078,7 +1130,7 @@
    "name": "Design system and component library",
    "add": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/component-architecture.md",
      "why": "Tokens in three tiers, component contracts, documentation and tests.",
      "scopes": [
@@ -1088,7 +1140,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/typography.md",
      "sections": "§4",
      "why": "The type system.",
@@ -1099,7 +1151,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/colour-and-imagery.md",
      "sections": "§3",
      "why": "Building the colour system.",
@@ -1110,7 +1162,7 @@
      ]
     },
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "assets/component-spec.md",
      "why": "The contract for each component.",
      "scopes": [
@@ -1130,7 +1182,7 @@
    "name": "Redesign or audit of an existing product",
    "add": [
     {
-     "stage": "read",
+     "stage": "brief",
      "ref": "references/jury.md",
      "sections": "§2",
      "why": "Gather the before evidence with the same instrument the jury will use after.",
@@ -1143,7 +1195,7 @@
      ]
     },
     {
-     "stage": "read",
+     "stage": "brief",
      "ref": "references/floor.md",
      "sections": "§11",
      "why": "Run the floor on what exists before changing it.",
@@ -1164,7 +1216,7 @@
    "name": "Restrained business and service sites",
    "add": [
     {
-     "stage": "direct",
+     "stage": "brief",
      "ref": "references/direction.md",
      "sections": "§3",
      "why": "The Quiet register: one conviction held without exception.",
@@ -1185,7 +1237,7 @@
    "name": "Prototype and exploration",
    "add": [
     {
-     "stage": "build",
+     "stage": "direct",
      "ref": "references/experience-flow.md",
      "sections": "§8",
      "why": "Labelled sample content and placeholders.",
@@ -1206,7 +1258,7 @@
    "name": "Documentation and developer reference",
    "add": [
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/typography.md",
      "sections": "§4–6",
      "why": "Text craft and code setting for reading and scanning.",
@@ -1217,7 +1269,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/experience-flow.md",
      "sections": "§7",
      "why": "Orientation and wayfinding.",
@@ -1228,7 +1280,7 @@
      ]
     },
     {
-     "stage": "derive",
+     "stage": "direct",
      "ref": "references/composition.md",
      "sections": "§7–8",
      "why": "Navigation is part of the composition; density.",

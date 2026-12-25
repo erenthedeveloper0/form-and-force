@@ -1,8 +1,8 @@
 {
   "name": "form-and-force",
   "displayName": "Form & Force",
-  "version": "0.5.2",
-  "description": "Creative Engineering Intelligence: a method for deciding, building and judging web experiences. Directions are dealt from the subject, proved as rendered sketches and chosen by looking; motion is derived from a character; the built page is judged by a jury that can reject the idea, above hard accessibility and engineering gates.",
+  "version": "0.5.3",
+  "description": "Creative direction, interface design and motion engineering for websites. It writes one creative brief, takes a real Awwwards Site of the Year as the bar, asks its own kit of tested sections, motion and WebGL for every section, assembles a first page from what fits, redesigns it until it belongs to one client, and has the rendered page judged by a jury that can reject it, above hard accessibility and engineering gates.",
   "author": {
     "name": "Eren Sümer",
     "url": "https://github.com/erenthedeveloper0"

@@ -98,6 +98,18 @@ Numbers marked *default* are choices of this skill ([flow research](../../resear
 | Material marked low from one source | 2 rounds, then another source | `flow.mjs` | Four rounds of other shaders left it at 2 |
 | An act's files | 60 KB of script, 700 KB a picture, 4 ms a frame | `builder-rules.md` | *Default.* Told to builders. The audit measures the page |
 
+## The kit and the benchmark: new in 0.5.3
+
+| Limit | Value | Where | Why |
+|---|---|---|---|
+| A piece fits | 60 of 100 | `sections.mjs` | *Default.* Set by reading the answers for six sample briefs: from there the job of the piece is the job of the section. Under it, making the section is the normal case |
+| Candidates for a section | 4 layouts, 3 parts | `sections.mjs` | *Default.* Few enough to draw on one sheet and to read |
+| Sections that stand on the kit | 60% of those it fits, on a page or a site | `foundation.mjs` | *Default.* The rest can be made here, with a reason each. One is not counted: the opening or a loud section made here from the start, because it carries what the page is remembered for |
+| Only dressed, adapted, written again | 85%, 50% and 12% of the piece's layout rules still there | `foundation.mjs` | *Default.* Read off a recorded page at each stage |
+| Pieces that stay only dressed | Half, and never the opening or a loud section | `foundation.mjs` | *Default.* A quiet section may stay close to its piece |
+| An opening against the layout it began as | Fails at 0.92 alike, a question from 0.64 | `uniqueness.mjs` | It may begin there and may not end there |
+| Principles taken from the benchmark | 3 to 5 | `benchmark.mjs` | *Default.* More than that is a copy |
+
 ## Layout: new
 
 | Limit | Value | Where | Why |

@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "project": "harbour-bakery",
+  "scope": "M",
+  "mode": "brand",
+  "register": "expressive",
+  "subject": {
+    "audience": "People who live within a walk of the bakery and have not been in yet",
+    "primaryAction": "Order for tomorrow morning",
+    "brand": {
+      "name": {
+        "text": "Harbour Bakery"
+      }
+    },
+    "facts": [
+      {
+        "id": "F1",
+        "kind": "ritual",
+        "text": "The door opens at six in the morning, when the first tray comes out",
+        "source": "src/components/Hero.jsx",
+        "status": "fact"
+      },
+      {
+        "id": "F2",
+        "kind": "mechanism",
+        "text": "An order placed today is baked tonight and collected tomorrow",
+        "source": "src/components/Hero.jsx: Order for tomorrow",
+        "status": "fact"
+      },
+      {
+        "id": "F3",
+        "kind": "vernacular",
+        "text": "Regulars are known by what they take: the same loaf, the same day",
+        "source": "the trade",
+        "status": "assumption"
+      }
+    ],
+    "material": [
+      "photo"
+    ]
+  },
+  "twin": {
+    "lines": [
+      "A section (testimonial): three cards with a round portrait, five stars and a sentence nobody would say, rising and fading in one after another."
+    ],
+    "signature": {
+      "hero": "full-bleed-media",
+      "lead": "film",
+      "alignment": "centred",
+      "sequence": [
+        "hero",
+        "split",
+        "split",
+        "quote",
+        "cta"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "label": "A",
+      "kitFirst": true,
+      "idea": "Every regular is introduced by the loaf they carry home, and the hour they come for it",
+      "device": "The door opens at six in the morning, when the first tray comes out, therefore Every regular is introduced by the loaf they carry home, and the hour they come for it",
+      "facts": [
+        "F1"
+      ],
+      "firstOrder": "Three cards with portraits, five stars and praise",
+      "interaction": "scroll: The hour beside each quote moves down the margin as the morning goes on",
+      "forbids": [],
+      "always": [],
+      "execution": {
+        "type": "project",
+        "palette": "the project's",
+        "motion": "glide-bound"
+      }
+    }
+  ],
+  "kitFirst": true,
+  "chosen": "A"
+}

@@ -5,33 +5,46 @@ Form & Force is a method with tools attached. This page follows one job from req
 ## The loop
 
 ```text
-read → register → twin → questions → twelve seeds → three treatments → cold critic
-     → check → taste brief → words → sketches on a board → commit
-     → derive the language → how each section stands → score → signature alone → storyboard → builders → one hand
-     → floor (hard gates) → uniqueness → taste review → jury (scored, cold) → ship | refine | rework | redirect
+start → read → brief → benchmark → words and screens
+      → the kit, section by section → first page → make it theirs
+      → look and measure → jury (scored, cold) → ship | refine | rework | redirect
 ```
 
-1. **Read** the repository and the subject: the stack and its conventions, the design-defining files, and fifteen or more concrete facts about what the project is for.
-2. **Set the register** (Quiet, Composed, Expressive or Radical), and write down **the twin**: the page any competent agent would make from this brief.
-3. **Find the idea.** A script asks eight questions that change from run to run, such as "What does this business have many of?" The agent answers with twelve or more one-sentence seeds, tests each one (would it work with a rival's name on it? would any agent reach it?) and kills the obvious ones. The three strongest become treatments: beat by beat, with a signature moment, a phone version, a still version and a keyboard path. A fresh reader marks them cold, and a script checks everything before anything is drawn.
-4. **Write the taste brief**: what this site will always do, what it will never do, where it spends and where it holds back. A brief that a rival could sign is refused, and nothing is drawn before it holds. Then **write the words**, each from a fact, before any markup. A figure or a claim that nobody has supported is refused, and the finished page is compared with the draft.
-5. **Sketch** each treatment from nothing as a rough standalone page, put them on one **board**, and **choose by looking**. A sketch that stands like one of the kit's own layouts, or like an earlier project, is refused.
-6. **Derive** composition, typography, colour, imagery and motion from the chosen frame.
-7. **Decide how each section stands**, from the shape of its content, as boxes before any markup, then **compose the page as a score**: its shape, its one signature, the hand-off between every two sections. Three are written and a fresh reader chooses. The signature is proven alone, on film, and every act is drawn as a storyboard before any of it is built.
-8. **Build** in the project's stack, by one agent or several, each with a contract and its own acts. A tool joins them and one hand finishes the page.
-9. **Clear the floor**: ten hard gates for accessibility, function, responsiveness, performance and honesty.
-10. **Review its taste** in rounds that can only go up: three fresh jurors, each checked first, compare the round with the best so far without knowing which is which. After three without a pass, you decide.
-11. **Sit the jury** on the rendered page: a cold read, a test against the twin, the page's measured structure against the category's stock pages, ten dimensions marked out of 100 with evidence, and a verdict, computed by a script, that can send the work back to the idea.
-12. **Report** what changed, what ran and what was not verified.
+1. **Read** the repository and the subject: the stack and its conventions, the design-defining files, and eight or more concrete facts from at least four kinds of source about what the project is for. `start.mjs` also prints **the twin**: the page any competent agent would make from this brief.
+2. **Brief.** One page of decisions in `.ff/brief.json`: what this is, its one idea and the fact under it, the obvious idea and one that was turned down, the one signature moment, what the site always and never does, its voice, type, colour, motion and pictures. A brief that a rival could sign is refused, and only an accepted one becomes a plan and tokens.
+3. **Benchmark.** One Awwwards **Site of the Year** from the official list, chosen by relevance. The agent looks at the site and says what three to five of its principles become for this client, and where on the page. You can name another reference, or have none.
+4. **Words and screens.** For every section, before there is a page: its one job, what stands there and how many, what the eye lands on, how loud it is, what moves, and its words, each from a fact. A figure or a claim that nobody has supported is refused.
+5. **The kit, section by section.** F.O.R.C.E. is asked once for the page and once for every section. The candidates are drawn in this site's own colours, the agent looks at them, reads the ones worth using, and takes them or turns them down with a reason.
+6. **The first page** is put together from what was taken, in the client's tokens and with the page's own headings. It is a foundation, and it looks like one.
+7. **Make it theirs.** Real pictures and words first. Then the opening and the signature, then the loud sections, then the quiet ones: what leads, the scale, the line, the crop, what a visitor does. Where the kit has nothing good enough, the section is made here. The **ledger** compares each section with the piece it came from.
+8. **Look, and measure**: ten hard gates for accessibility, function, responsiveness, performance and honesty; how every section really stands; and the page's structure against the stock pages, the kit and earlier projects.
+9. **Sit the jury** on the rendered page: a cold read, a test against the twin, ten dimensions marked out of 100 with evidence, whether each principle of the benchmark is on the page, whether it could be taken for the kit's demo, and a verdict, computed by a script, that can send the work back to the idea.
+
+Then the gate, and a report of what changed, what ran and what was not verified. [From the kit to your page](guides/kit-first.md) follows steps 3 to 7 closely.
+
+### Four inputs, kept apart
+
+| | Input | What it decides |
+|---|---|---|
+| **A** | The client: brief, brand, wishes | The direction. It has the last word |
+| **B** | A Site of the Year | How good the page has to be, as principles. Never a layout, a colour or a line of code |
+| **C** | The kit | Working pieces to build from |
+| **D** | This design | What makes the page nobody else's |
+
+When they disagree, the higher one wins.
+
+### The long way to an idea
+
+When the idea itself is the product (a campaign, a launch), or when you ask to see directions first, `start.mjs --explore` replaces steps 2 to 7 with the method of 0.5.1: twelve ideas from questions that change from run to run, three treatments marked by a fresh reader, sketches drawn from nothing and chosen on a board, a score, a signature proven alone, a storyboard, and taste reviewed in blind rounds. It takes sixteen stages instead of nine. [Visual exploration](guides/visual-exploration.md) and [taste and flow](guides/taste-and-flow.md) describe it. `start.mjs --deal` deals frames from a deck instead.
 
 ## Scaled to the job
 
 | Scope | Examples | Path |
 |---|---|---|
-| **S: a fix** | A jittery animation, one state, an accessibility defect | Read, fix inside the existing language, floor checks for what changed, report. No hand |
-| **M: a component or section** | A pricing table, a navigation, one hero | Two frames; the device stays the project's; one jury round |
-| **L: a page or flow** | A landing page, a checkout, onboarding | Every stage; two or three frames; two jury rounds |
-| **XL: a site, product or launch** | A full site, a redesign, a design system | Every stage; three frames; you see the board; the jury sits in a fresh context; three rounds |
+| **S: a fix** | A jittery animation, one state, an accessibility defect | Read, fix inside the existing language, floor checks for what changed, report. No stages |
+| **M: a component or section** | A pricing table, a navigation, one hero | Seven stages: three facts, a short brief, one row of words, the kit, and the section in its place on the page. No benchmark and no jury |
+| **L: a page or flow** | A landing page, a checkout, onboarding | Nine stages; one juror; two rounds |
+| **XL: a site, product or launch** | A full site, a redesign, a design system | Nine stages; the juror sits in a fresh context; three rounds |
 | **Review only** | "Audit this", "critique this" | Evidence, floor and jury on what exists. Nothing is redesigned uninvited |
 
 The project's **mode** (brand site, SaaS application, dashboard, editorial, luxury, campaign and so on) sets the usual register, key frame and performance budget. The fifteen modes are in [project-modes.md](../skills/form-and-force/references/project-modes.md).
@@ -44,17 +57,22 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
 | **Twin** | Five lines describing the page any competent agent would produce from the brief. It is not banned; it is the benchmark |
 | **Truth inventory** | Which proof really exists: named customers, sourced numbers, permitted quotes, real screenshots. Missing proof becomes a labelled slot |
 | **Material in hand** | What the project actually has: photography, interface, data, objects, film. It limits what a treatment may rely on |
-| **Move** | A way to turn a brand fact into an idea, asked as a question, such as "Read the name as if it were a plain description". 15 moves; five are dealt to each run, with three lenses |
+| **Move** | With `--explore`. A way to turn a brand fact into an idea, asked as a question, such as "Read the name as if it were a plain description". 15 moves; five are dealt to each run, with three lenses |
 | **Seed** | One sentence with a verb: what the visitor sees happen, and to what. Kept, killed, or pushed into something better |
-| **Treatment** | A seed worked out beat by beat (`O1`…, `SIG`, `J1`…), with its rule, its signature moment, what carries it down the page and what builds each beat |
+| **Treatment** | With `--explore`. A seed worked out beat by beat (`O1`…, `SIG`, `J1`…), with its rule, its signature moment, what carries it down the page and what builds each beat |
 | **Cold critic** | A fresh context, or the user, that reads only the brief, the subject and the treatments, and marks each on six criteria. The bar is 70 of 100 |
-| **Taste brief** | One page of commitments, made before the first sketch: the idea, three always, three never, where the page spends, the sector's cliché and the one after it, a voice, and a ledger with one job and one leading thing for each section |
-| **Score** | The page composed as one piece: acts in an order, each with a job, a loudness and a length; one signature that comes back changed; one thread; a hand-off between every two acts |
+| **Benchmark** | One Awwwards Site of the Year from the official list, as the measure of quality. Three to five of its principles are turned into something of this client's; its layout, colours and code are never taken |
+| **Kit** | The library a page is begun from: sections, openings, motion, WebGL surfaces |
+| **Fit** | How well a piece suits one section, out of 100, by what the section is, what it holds, how loud it is and what stands beside it. From 60 a piece really fits, and leaving it needs a reason |
+| **Ledger** | For every section: what was asked, what fitted, what was read, taken or turned down, and how far the finished section has come from the piece it began as |
+| **Raw, dressed, adapted, recomposed, bespoke** | The ledger's words: as it came from the kit; only its words and colours are new; changed; stands in another way; made here |
+| **Taste brief** | With `--explore`. One page of commitments, made before the first sketch: the idea, three always, three never, where the page spends, the sector's cliché and the one after it, a voice, and a ledger with one job and one leading thing for each section |
+| **Score** | With `--explore`. The page composed as one piece: acts in an order, each with a job, a loudness and a length; one signature that comes back changed; one thread; a hand-off between every two acts |
 | **Arc** | The shape of a page, such as a countdown or a held breath, each with a rule a score can be checked against. <span data-count="arcs">12</span> of them; three are dealt, away from recent projects |
 | **Hand-off** | How one act becomes the next. <span data-count="handoffs">20</span> ways in six groups; a page made only of fades is refused |
 | **Spike** | The signature built alone at full finish and judged on film, before a page is built around it |
 | **Champion** | The best round of a review so far. The next round replaces it only when jurors choose it blind |
-| **Hand** | For one section or component (M), and when a step fails three times: key frames with four cards each, dealt by `deal.mjs`. No two frames share a lens, structure or narrative family |
+| **Hand** | With `--deal`, and when a step of an explored idea fails three times: key frames with four cards each, dealt by `deal.mjs`. No two frames share a lens, structure or narrative family |
 | **Lens** | A question that forces a position out of the subject, such as "What is the true size of the thing, unrounded?" 26 lenses in 8 families |
 | **Structure** | A compositional principle for the key frame, such as *spine* or *specimen*. 17 structures in 6 families |
 | **Narrative** | How the whole page unfolds after its first screen, such as *procedure*, *claim and evidence* or *atlas*. 12 narratives in 6 families |
@@ -74,52 +92,50 @@ The project's **mode** (brand site, SaaS application, dashboard, editorial, luxu
 ## Which tool serves which stage
 
 ```text
-            ┌──────────── the skill: SKILL.md + 26 references + 7 templates + the kit ───────────────────────┐
+            ┌──────────── the skill: SKILL.md + the references + the templates + the kit ─────────────────────┐
  prompt     activate ────── design work? load the skill first (the plugin's prompt hook)
- start      start ───────── the brief, the twin, this run's questions, faces and rules; empty answers
+ start      start ───────── the brief read once, the twin, the files to answer      next ── the one step that comes next
  size       route ───────── the references this job reads, by stage; check validates the routes
  read       inspect_repo ── stack, tokens, routes, git state        slop_scan ── the baseline
             audit_page ──── the existing site as "before" evidence
- direct     concept_check ─ the seeds, the treatments, the critic's brief and marks
-            start ───────── check-proposal: type, colour, motion, imagery; the plan and empty sketches
-            taste ───────── the taste brief, before anything is drawn; measures it on the page later
-            force ───────── the few references that fit one beat, when a part is needed
-            layout_signature ─ a sketch against the kit's layouts and your earlier projects
-            sketch_board ── the sketches side by side, measured                    (needs a browser)
-            deal ────────── for one section (M): hand │ swap │ record │ recent
-            direction_check ─ the subject model, and dealt frames before they are drawn
- derive     motion_tokens ─ durations, curves, spring, stagger from one character
- compose    compose ─────── each section from what it holds: three layouts, drawn; the built page read again
-            flow ────────── three scores, a cold choice; the signature filmed, picked and proven alone
-            storyboard ──── every act and every hand-off as a frame, judged before it is built (needs a browser)
-            flow handoff ── a folder for each builder, with a contract written from the stage's code
- build      kit ─────────── add │ show │ check ── tested GSAP and WebGL parts, played at two widths
+ brief      start brief ─── the creative brief checked; the plan, the tokens, the benchmark
+            benchmark ───── one Site of the Year: chosen, looked at, mapped to this client       (look: needs a browser)
+            copy ────────── what every section holds, does and says; the page against it later
+ kit        foundation ──── plan: the kit asked for every section     look: the candidates in this site's colours
+                            open: read them     check: the choices     assemble: the first page
+            force ───────── what fits a page, or one beat
+ build      foundation ──── ledger: what became of every piece                                   (needs a browser)
+            kit ─────────── add │ show │ check ── tested GSAP and WebGL parts, played at two widths
             assets ──────── licensed photographs with credits, scanned surfaces and light, or generated stills
+            draw ────────── things at their true size, a mark, real streets
+            compose ─────── the built page read section by section; other ways to stand
             component atlas ── jobs, states and tests for one component at a time (searched, not read)
-            assemble ────── what several builders made, checked and joined in the order of the score
-            seams ───────── every hand-off side by side, every act's real length (needs a browser)
  floor      slop_scan --strict ── failures; coverage stated     audit_page ── focus, overflow, LCP, CLS
- taste      review ──────── three checked jurors, blind, against the best round so far
+            taste measure ─ what can be measured of taste       interaction_check ── every trigger, played
+            uniqueness ──── the page's structure against stock pages, the kit, history
  jury       audit_page ──── first.jpg, flatplan.jpg, sheet.jpg, design facts      (needs a browser)
             motion_strip ── a moment in slow motion, interrupted and reversed      (needs a browser)
-            uniqueness ──── the page's structure against stock pages, the frame, history
             jury_score ──── the jury's record checked and totalled; the verdict computed
             contact_sheet ─ any folder of screenshots as one sheet                 (needs a browser)
- finish     gate ────────── every check run since the last change, a verdict per reference (the stop hook)
+ finish     gate ────────── every check run since the last change (the stop hook)
  report     report template ── commands with their actual results
+
+ --explore  concept_check │ start check-proposal, choose │ taste check │ sketch_board │ layout_signature │ flow │ storyboard
+            assemble │ seams │ review
+ --deal     deal │ direction_check
 ```
 
-`composition.mjs`, `concept.mjs`, `design_facts.mjs`, `evidence.mjs`, `history.mjs`, `input.mjs`, `jurors.mjs`, `limits.mjs`, `materials.mjs`, `page_probes.mjs`, `propose.mjs`, `score.mjs` and `taste_facts.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `arcs.json`, `catalog.json`, `concept.json`, `deck.json`, `force.json`, `grammar.json`, `layouts.json`, `measures.json`, `moves.json`, `routes.json`, `sites.json`, `techniques.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
+`brief.mjs`, `composition.mjs`, `concept.mjs`, `craft_rules.mjs`, `design_facts.mjs`, `evidence.mjs`, `history.mjs`, `icons.mjs`, `input.mjs`, `jurors.mjs`, `ledger.mjs`, `lexicon.mjs`, `limits.mjs`, `materials.mjs`, `page_probes.mjs`, `propose.mjs`, `score.mjs`, `sections.mjs` and `taste_facts.mjs` are modules shared by the tools, and `browser.mjs` finds the browser they use; `arcs.json`, `benchmarks.json`, `catalog.json`, `concept.json`, `deck.json`, `force.json`, `grammar.json`, `layouts.json`, `measures.json`, `moves.json`, `routes.json`, `sites.json`, `techniques.json` and `type.json` are their data. Every tool is described in the [tools reference](reference/tools.md).
 
-Where the taste brief, the score, the storyboard and the rounds fit together is told in [taste and flow](guides/taste-and-flow.md).
+What each stage of the kit's path does is told in [from the kit to your page](guides/kit-first.md); how the score, the storyboard and the rounds of an explored idea fit together, in [taste and flow](guides/taste-and-flow.md).
 
 ## How a build starts and ends
 
 In 0.4.0 the skill was loaded for none of twelve ordinary requests, and when it was loaded the agent ran the dealer and then built the page it would have built anyway ([execution study](../research/EXECUTION_STUDY.md)). Three things now carry the method from the request to the finished page without relying on the agent to remember it:
 
 1. **The prompt hook.** In the plugin, `activate.mjs` reads every prompt before Claude starts. A design request in ordinary words ("Make me a portfolio site.") gets one instruction: load the skill, with the scope. Anything else is left alone.
-2. **An idea before a layout.** In 0.5.0 one command dealt the layout, typeface, palette and motion of three frames from fixed tables, and different projects came out polished and alike. Now `start.mjs` asks and the agent answers: `.ff/request.json` holds the questions and a schema for each answer, and `start.mjs check-proposal` refuses answers that break the brief, repeat a recent project, lean on a worn-out move or leave a beat with nothing to build it. Only an accepted proposal becomes a plan, with three sketch files that hold fonts, tokens and curves and no layout. If one step fails three times it is dealt as before and the plan says so; the subject is never dealt.
-3. **The finish gate.** At every stop, `gate.mjs` reads the evidence the tools recorded and keeps the session working until every check has run after the last change, each reference has a verdict and the jury ships the page. It never traps a session: a stop that changes nothing, a question to the user, and the user's own word end it.
+2. **One step at a time.** `next.mjs` reads the job's files and evidence and prints the first stage that is not done. The kit is a stage: a page cannot be called assembled when it holds no piece of what was chosen, and no section is finished while it still stands as it came. Up to 0.5.2 the kit was a shelf the method warned about, and no section of it ever reached a page ([kit-first decisions](development/kit-first-decisions.md)).
+3. **The finish gate.** At every stop, `gate.mjs` reads the evidence the tools recorded and keeps the session working until every check has run after the last change and the jury ships the page. It never traps a session: a stop that changes nothing, a question to the user, and the user's own word end it.
 
 ## How the agent reads the skill
 
@@ -127,8 +143,8 @@ In 0.4.0 the skill was loaded for none of twelve ordinary requests, and when it 
 
 ## Without a browser
 
-`browser.mjs` uses any installed Chrome, Edge, Chromium or Brave, and `browser.mjs setup` installs the driver into the skill's own cache, so this is now rare. Without one, the method still runs: frames are compared as written descriptions, the floor uses static checks, and the jury works from the code and whatever the user can show it. The report then says which judgements were made without rendered evidence ([direction.md §13](../skills/form-and-force/references/direction.md#13-without-a-browser)).
+`browser.mjs` uses any installed Chrome, Edge, Chromium or Brave, and `browser.mjs setup` installs the driver into the skill's own cache, so this is now rare. Without one, the method still runs: the candidates are read instead of looked at, the floor uses static checks, and the jury works from the code and whatever the user can show it. The report then says which judgements were made without rendered evidence ([direction.md §13](../skills/form-and-force/references/direction.md#13-without-a-browser)).
 
 ## Next
 
-The [guides](README.md#guides) take each stage in turn, starting with [creative direction](guides/creative-direction.md).
+The [guides](README.md#guides) take each stage in turn, starting with [from the kit to your page](guides/kit-first.md).

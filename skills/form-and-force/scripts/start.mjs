@@ -1,13 +1,19 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
-// Start a design job, hold its ideas to the brief, and turn the chosen one into
-// tokens. For a page or a site the model is the source of the idea and this
-// script checks it:
+// Start a design job. A page, a site or a section is built from the kit: this reads the brief, asks for what is true
+// and for one creative brief, checks both, and turns them into a plan and tokens. The rest follows from there: a
+// benchmark (benchmark.mjs), the words and screens (copy.mjs), the kit section by section (foundation.mjs).
 //
-//   start           reads the brief by keyword (a second opinion), prints the twin (the page any agent
-//                   makes for this), deals the questions this run has to answer, and writes .ff/request.json
-//                   with the files to fill in: .ff/direction.json (the subject), .ff/concepts.json (twelve
-//                   seeds, three treatments) and .ff/proposal.json (type, palette, motion, imagery)
+//   start           reads the brief by keyword (a second opinion), prints the twin (the page any agent makes for this), and
+//                   writes .ff/request.json with the two files to fill in: .ff/direction.json (what is true) and .ff/brief.json
+//                   (the one idea, the one moment, the voice, type, colour, motion, pictures)
+//   brief           checks both (brief.mjs) and says what to answer again; then writes .ff/plan.json, a tokens file and the
+//                   benchmark. Type, colour or motion that fails three times is dealt from tables, and the plan says so
+//
+// --explore finds the idea the long way first: twelve seeds, three treatments, a cold critic, sketches drawn from nothing, a score
+// and a storyboard. For a job where the idea is the product, or when the user asks to see directions. It adds .ff/concepts.json
+// and .ff/proposal.json:
+//
 //   check-proposal  checks every step (concept.mjs, propose.mjs, direction_check.mjs), says what to answer
 //                   again. Once the ideas hold it asks for the taste brief of the critic's first (.ff/taste.json,
 //                   taste.mjs), and only then writes .ff/plan.json and one empty sketch shell per treatment. A
@@ -16,17 +22,18 @@
 //   choose          commits the frame that won on the board: tokens, fonts, and the history that keeps the
 //                   next project away from this one. Nothing is remembered before that
 //
-// For a section or a fix (scope S, M), and with --deal, frames are dealt at once from fixed tables: a
-// structure, a type pair, a palette, a motion character, and kit parts that fit the brief's constraints.
-// Neither way puts a layout in a sketch. The kit builds what an idea needs; it never decides what that is.
+// With --deal (and for a fix, scope S) frames are dealt at once from fixed tables: a structure, a type pair, a palette,
+// a motion character, and kit parts that fit the brief's constraints.
 //
 // Usage:
 //   node start.mjs "<the brief, in the user's words>" [--site <type>] [--register quiet|composed|expressive|radical]
 //        [--scope S|M|L|XL] [--has photo,ui,data,object,video|none] [--brand <tokens.json>] [--seed <text>]
-//        [--deal] [--frames 1-4] [--limits <name=n,…>] [--json] [--force] [--no-gate] [--history <file> | --no-history]
-//   node start.mjs check-proposal [--json]           check the answers; write the plan and the sketch shells
-//   node start.mjs choose <A|B|C|n> [--css <path>] [--fonts <folder>]   commit a frame: plan.chosen, a tokens file,
-//        history; --fonts downloads the typefaces into the project instead of linking them from a font service
+//        [--benchmark <winner|address|none>] [--explore | --deal [--frames 1-4]] [--limits <name=n,…>] [--json] [--force]
+//        [--no-gate] [--history <file> | --no-history]
+//   node start.mjs brief [--css <path>] [--fonts <folder>] [--json]     check the creative brief; write the plan and the tokens
+//   node start.mjs check-proposal [--json]           --explore: check the answers; write the plan and the sketch shells
+//   node start.mjs choose <A|B|C|n> [--css <path>] [--fonts <folder>]   --explore, --deal: commit a frame: plan.chosen, a
+//        tokens file, history; --fonts downloads the typefaces into the project instead of linking them from a font service
 //   node start.mjs show [--json]                     print the plan, or the request, again
 //   node start.mjs sites                             the site types and what each expects
 //
@@ -45,15 +52,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify } from './activate.mjs';
+import { cardOf, choose as chooseBenchmark, given as givenBenchmark, limitsOf, sayCard } from './benchmark.mjs';
+import { FACTS, briefSha, checkBrief, checkFacts, template as briefTemplate } from './brief.mjs';
 import { HERO_KINDS, SECTION_KINDS } from './design_facts.mjs';
 import { FACT_KINDS, MOVES, PINNED, POINTER_FOLLOWERS, TEMPLATE as CONCEPTS_TEMPLATE, beatsOf, budgetOf, checkCritic, checkSeeds, checkSubject, checkTreatments, filled, keepFirst, partsOf, promptOf } from './concept.mjs';
+import { askedSection, usualOf } from './sections.mjs';
 import { filterPool, fingerprint, loadIndex, query, recordRetrieval, refsOf, registerFor, rememberChoice, scoreEntry, siteFor, stagePacket, withFrame, withTreatment } from './force.mjs';
-import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, rememberTaste, today } from './history.mjs';
+import { projectLook } from './evidence.mjs';
+import { commitChoice, historyFile as resolveHistory, loadHistory, projectId, rememberTaste, saveHistory, today } from './history.mjs';
 import { SHAPES, optionError, shapeError } from './input.mjs';
 import { limitsError, parseLimits, sayLimits } from './limits.mjs';
 import { ACTIONS, derive, toCss } from './motion_tokens.mjs';
 import { css as paletteCss, hexToOklch, makePalette, STRATEGIES } from './palette.mjs';
-import { PROPOSAL_TEMPLATE, REGISTERS, STEPS, TRIES, TYPE, buildRequest, checkFingerprint, checkImagery, checkMotion, checkDealtStrategy, checkPalette, checkType, readBrand, recentChoices, rng } from './propose.mjs';
+import { PROPOSAL_TEMPLATE, REGISTERS, STEPS, TRIES, TYPE, buildRequest, checkFingerprint, checkImagery, checkMotion, checkDealtStrategy, checkPalette, checkType, readBrand, readingSchema, recentChoices, rng } from './propose.mjs';
 import { checkTaste, decisionsOf, readTaste, recentTaste, skeleton } from './taste.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -268,8 +279,10 @@ function dealImagery(frame, ctx) {
 
 // ---- writing ------------------------------------------------------------------
 const LEAD_FOR = { type: 'type', drawing: 'drawing', generative: 'canvas', interface: 'interface', data: 'drawing', photo: 'image', object: 'image', footage: 'film' };
+// The page any agent makes for this; for a part of a page, the part.
+const twinOf = (site, scope, brief) => (scope === 'M' ? { ...SITES[site].twin, lines: [usualOf(askedSection(fingerprint(brief, { site, scope })) || 'statement')] } : SITES[site].twin);
 function directionSkeleton(ctx, frames) {
-  const twin = SITES[ctx.site].twin;
+  const twin = ctx.twin || SITES[ctx.site].twin;
   return {
     version: 1,
     project: path.basename(ROOT),
@@ -316,6 +329,11 @@ function treatmentFrame(f, ctx) {
     signature: { hero: t.opens.hero, lead: t.opens.lead, ...(t.opens.alignment && !t.opens.alignment.includes('|') ? { alignment: t.opens.alignment } : {}), sequence: ['hero', ...t.journey.map((j) => j.section)] },
     execution: { type: f.type && f.type.pair, palette: f.palette && f.palette.strategy, motion: f.motion && f.motion.character, kit: kitIds(f) },
   };
+}
+// The one direction of a build that starts from the kit, as the jury and the later checks read it.
+function briefFrame(f, ctx) {
+  const b = readJson(path.join(FF, 'brief.json')) || {}, i = b.idea || {}, fact = (ctx.subject.facts || []).find((x) => x.id === i.fact);
+  return { label: 'A', kitFirst: true, idea: i.line, device: `${String(fact ? fact.text : i.fact).replace(/[.\s]+$/, '')}, therefore ${i.line}`, facts: [i.fact].filter(Boolean), firstOrder: i.instead, interaction: `${(b.signature || {}).on}: ${(b.signature || {}).moment}`, forbids: (b.never || []).map((x) => x.do).filter(filled), always: (b.always || []).map((x) => x.do).filter(filled), execution: { type: f.type.pair, palette: f.palette.strategy, motion: f.motion.character } };
 }
 const kitIds = (f) => [...f.kit.moments, ...f.kit.surfaces].map((k) => k.id);
 
@@ -378,7 +396,7 @@ ${ids.length ? `<script src="${kitHref}/ff-kit.bundle.js" defer></script>\n` : '
 `;
 }
 
-const SWITCHES = ['--json', '--force', '--no-gate', '--no-history', '--deal'];
+const SWITCHES = ['--json', '--force', '--no-gate', '--no-history', '--deal', '--explore'];
 const historyArgs = () => (flag('no-history') ? ['--no-history'] : opt('history') ? ['--history', opt('history')] : []);
 const writeJson = (f, d) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(d, null, 2) + '\n'); };
 const readJson = (f, must = true) => {
@@ -402,7 +420,7 @@ function startJob() {
   if ((fs.existsSync(PLAN) || fs.existsSync(REQUEST)) && !flag('force')) {
     const old = readJson(fs.existsSync(PLAN) ? PLAN : REQUEST);
     die(old.frames ? `a plan already exists (${rel(PLAN)}, ${old.site}, ${old.frames.length} frames${old.chosen ? `, frame ${old.chosen.label} chosen` : ''}). Use \`node start.mjs show\`, or --force to start again.`
-      : `a job is already open here (${rel(REQUEST)}: "${String(old.brief).slice(0, 80)}"). Fill in its files and run \`node start.mjs check-proposal\`, or --force to start again.`, 1);
+      : `a job is already open here (${rel(REQUEST)}: "${String(old.brief).slice(0, 80)}"). Fill in its files and run \`node start.mjs ${old.kitFirst ? 'brief' : 'check-proposal'}\`, or --force to start again.`, 1);
   }
   const s = siteFor(brief);
   const site = opt('site') || s.site;
@@ -410,7 +428,7 @@ function startJob() {
   const register = opt('register') || registerFor(site, brief, s.webgl);
   if (!REGISTERS.includes(register)) die(`unknown register "${register}"`);
   const c = classify(brief);
-  const scope = opt('scope') || (c.scope && c.scope !== 'review' ? c.scope : 'L');
+  const scope = opt('scope') || (c.scope && c.scope !== 'review' ? c.scope : (!c.kind || c.kind === 'none') && /\b(?:one|an?|new|this|the|another)\s+(?:[\w-]+\s+){0,2}section\b/i.test(brief) ? 'M' : 'L');
   if (!['S', 'M', 'L', 'XL'].includes(scope)) die('--scope takes S, M, L or XL');
   const frames = opt('frames');
   if (frames !== null && !(Number.isInteger(Number(frames)) && Number(frames) >= 1 && Number(frames) <= 4)) die(`--frames takes 1 to 4 (got "${frames}")`);
@@ -424,8 +442,115 @@ function startJob() {
     seed: opt('seed') || crypto.randomBytes(6).toString('hex'), brand, limits: set.limits, history, recent: recentChoices(history, projectId()), frames: frames === null ? null : Number(frames) };
   // What was judged in the last job says nothing about this one. It is kept beside the new log, not in it.
   if (flag('force')) { const log = path.join(FF, 'evidence.json'); if (fs.existsSync(log)) { let k = 1; while (fs.existsSync(path.join(FF, `evidence-before-${k}.json`))) k++; fs.renameSync(log, path.join(FF, `evidence-before-${k}.json`)); } }
-  if (flag('force')) for (const f of ['plan.json', 'request.json', 'concepts.json', 'critic.json', 'critic-brief.md', 'critic-treatments.md', 'proposal.json', 'taste.json', 'copy.json', 'layout.json', 'layout.html', 'layout.jpg', 'layout-offers.html', 'layout-offers.jpg', 'sketches', 'flow.json', 'scores', 'signature', 'spike', 'storyboard', 'handoff', 'acts', 'assembled', 'assembled.json', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
-  return (scope === 'L' || scope === 'XL') && !flag('deal') ? request(job) : deal(job);
+  if (flag('force')) for (const f of ['plan.json', 'request.json', 'brief.json', 'benchmark.json', 'kit.json', 'kit-use.json', 'kit-look', 'kit-look.jpg', 'concepts.json', 'critic.json', 'critic-brief.md', 'critic-treatments.md', 'proposal.json', 'taste.json', 'copy.json', 'layout.json', 'layout.html', 'layout.jpg', 'layout-offers.html', 'layout-offers.jpg', 'sketches', 'flow.json', 'scores', 'signature', 'spike', 'storyboard', 'handoff', 'acts', 'assembled', 'assembled.json', 'integration.json', 'review']) fs.rmSync(path.join(FF, f), { recursive: true, force: true });
+  if (flag('deal') && flag('explore')) die('--explore finds the idea, --deal deals it: one of the two');
+  // The kit is where a page begins. Frames are dealt for a fix, and where somebody asks for frames; an idea is explored where somebody asks for that.
+  if (scope === 'S' || flag('deal') || frames !== null) return deal(job);
+  if (flag('explore')) return scope === 'M' ? deal(job) : request(job);
+  return begin(job);
+}
+
+// ---- from the kit: what is true, and one creative brief --------------------------------------------
+const LOOKS = /\.(?:css|scss|sass|less)$/i;
+const hasLook = (dir = ROOT, depth = 0) => { let l = []; try { l = fs.readdirSync(dir, { withFileTypes: true }); } catch { return false; } return l.some((e) => !e.name.startsWith('.') && !['node_modules', 'dist', 'build', 'out', 'vendor', 'ff-kit'].includes(e.name) && (e.isDirectory() ? depth < 4 && hasLook(path.join(dir, e.name), depth + 1) : LOOKS.test(e.name))); };
+function begin(job) {
+  const fp = fingerprint(job.brief, { site: job.site, register: job.register, scope: job.scope, has: job.has });
+  const given = Object.fromEntries(['site', 'register', 'scope'].filter((k) => opt(k)).map((k) => [k, opt(k)]));
+  const { prompts, look, schemas, answers, ...req } = buildRequest({ brief: job.brief, seed: job.seed, given, site: job.site, webgl: job.webgl, has: job.has, own: job.own, sample: job.sample, recent: job.recent, brand: job.brand, limits: job.limits,
+    reading: { site: job.site, siteGuessed: job.guessed, register: job.register, scope: job.scope, kind: job.kind, constraints: fp.constraints, hasWhy: job.hasWhy } });
+  Object.assign(req, { kitFirst: true, benchmark: opt('benchmark'), answers: { '.ff/direction.json': 'subject: the name and the facts', '.ff/brief.json': 'the creative brief' }, schemas: schemas && schemas.fingerprint ? { fingerprint: readingSchema(true) } : {} });
+  if (job.scope === 'M') req.twin = { ...req.twin, lines: twinOf(job.site, job.scope, job.brief).lines };
+  if (req.benchmark && req.benchmark !== 'none' && !givenBenchmark(req.benchmark)) die(`--benchmark "${req.benchmark}" is neither a winner the list knows nor an address (node benchmark.mjs list --all)`);
+  writeJson(REQUEST, req);
+  const dirFile = path.join(FF, 'direction.json'), twin = twinOf(job.site, job.scope, job.brief), skeleton = directionSkeleton({ ...job, subject: {}, twin }, []);
+  if (!fs.existsSync(dirFile) || flag('force')) writeJson(dirFile, { ...skeleton, kitFirst: true, subject: { audience: skeleton.subject.audience, primaryAction: skeleton.subject.primaryAction, brand: { name: { text: job.brand && job.brand.name ? job.brand.name : '<the name; a sample name if the brief gives none, and it says so on the page>' } }, facts: [{ id: 'F1', kind: Object.keys(FACT_KINDS).join('|'), text: '<something concrete that is true of this subject or its trade: a number, a rule, a tool, a word people use>', source: '<where you have it from: the brief, a file, the trade>', status: 'fact|assumption|unknown' }], material: job.has } });
+  if (!fs.existsSync(path.join(FF, 'brief.json')) || flag('force')) writeJson(path.join(FF, 'brief.json'), briefTemplate(req));
+  arm(job.scope, job.kind);
+  if (flag('json')) console.log(JSON.stringify(req, null, 2)); else printBegin(req);
+  return 0;
+}
+function sayReading(req) {
+  const r = req.reading, L = [];
+  L.push(`FORM & FORCE · ${req.brief.length > 120 ? req.brief.slice(0, 117) + '…' : req.brief}`);
+  L.push(`Keywords read: ${SITES[r.site].name}${r.siteGuessed ? ' (a guess)' : ''} · ${r.register} · ${r.scope}${r.constraints.length ? ` · ruled out: ${r.constraints.join(', ')}` : ''}. A second opinion, in English only: you decide, in ${req.kitFirst ? 'brief.json ("reading")' : 'proposal.json'}.`);
+  L.push(`Material: ${req.material.has.join(', ') || 'none'} (${r.hasWhy})${req.material.sample ? ' · nothing real supplied: sample content, labelled' : ''}`);
+  if (sayLimits(req.limits)) L.push(`Limits set for this job: ${sayLimits(req.limits)}`);
+  if (req.brand) L.push(`Brand, binding: ${[req.brand.name, Object.entries(req.brand.colors).map(([k, v]) => `${k} ${v}`).join(', '), Object.entries(req.brand.type).map(([k, v]) => `${k} ${v.family}`).join(', '), req.brand.logo].filter(Boolean).join(' · ')}`);
+  L.push(`\nThe twin to beat (what any agent makes for this):\n  ${req.twin.lines.join('\n  ')}`);
+  return L;
+}
+const sayResting = (req) => `Set aside in this run, so leave them alone (they rest, so that runs differ): the movement of ${req.resting.actions.join(' and ')}${(req.resting.strategies[req.reading.register] || []).length ? `; colour spent as ${req.resting.strategies[req.reading.register].join(' or ')}` : ''}; and the faces listed in request.json.`;
+function printBegin(req) {
+  const L = sayReading(req), part = req.reading.scope === 'M', [need, kinds] = FACTS[req.reading.scope];
+  L.push(`\n${sayResting(req)}`);
+  if (req.recent.faces.length || req.recent.hues.length) L.push(`Taken by your recent projects: ${[req.recent.faces.length ? `faces ${req.recent.faces.join(', ')}` : '', req.recent.hues.length ? `hues ${req.recent.hues.join(', ')}` : '', req.recent.characters.length ? `motion ${req.recent.characters.join(', ')}` : ''].filter(Boolean).join(' · ')}`);
+  L.push(`Colour is spent in one of these ways: ${Object.entries(req.strategies).filter(([id, s]) => s.registers.includes(req.reading.register) && !(req.resting.strategies[req.reading.register] || []).includes(id)).map(([id, s]) => `${id} (${s.say})`).join('; ')}.`);
+  L.push('\nNext (references/brief.md):');
+  L.push(`  1. .ff/direction.json   the name, and ${need} facts from ${kinds} kinds of source: ${Object.keys(FACT_KINDS).join(', ')}`);
+  L.push(`  2. .ff/brief.json       ${part ? 'what this section is for, its one idea, its voice; and whether it takes the look of the page it joins' : 'what this is, the one idea and the one moment, what it always and never does, the voice; type (two pairs, one picked), colour, motion, pictures'}`);
+  L.push('  3. node start.mjs brief --css <styles folder>/ff-tokens.css   says what to answer again; then writes the plan, the tokens' + (part ? '' : ' and the benchmark'));
+  L.push(`Then ${part ? 'its words' : 'the benchmark, the words and screens'}, the kit asked for every section, and a first page assembled from it. node next.mjs prints each step as it comes.`);
+  console.log(L.join('\n'));
+}
+
+async function brief() {
+  if (!fs.existsSync(REQUEST)) die('no request here: run node start.mjs "<brief>" first', 1);
+  const req = readJson(REQUEST), badLimit = limitsError(req.limits || {});
+  if (!req.kitFirst) die('this job explores its idea first: node start.mjs check-proposal', 1);
+  if (badLimit) die(`${rel(REQUEST)}: ${badLimit}`);
+  const direction = readJson(path.join(FF, 'direction.json')), doc = readJson(path.join(FF, 'brief.json')), subject = direction.subject || {}, before = readJson(PLAN, false);
+  if (!(subject.facts || []).length) die('not ready to check: .ff/direction.json has no facts', 1);
+  if (!filled(doc.is) && !filled((doc.idea || {}).line)) die('not ready to check: .ff/brief.json is not written yet', 1);
+  const { issues, value } = checkBrief(doc, { req, subject, brand: req.brand, recent: req.recent, faces: req.faces, resting: req.resting || {}, own: req.material.own, exists: (p) => fs.existsSync(path.resolve(ROOT, p)), showsWork: (s) => SHOWS_WORK.has(s), hasLook: hasLook() });
+  // A section never writes over the look of the page it joins.
+  const to = opt('css') && (/\.css$/i.test(opt('css')) ? opt('css') : path.join(opt('css'), 'ff-tokens.css'));
+  if (value.joins && to && fs.existsSync(to) && !fs.readFileSync(to, 'utf8').includes(JOINED)) die(`${to} is there already and belongs to the page this section joins: give --css another name`, 1);
+  const all = [...checkFacts(subject, value.reading.scope), ...issues], failed = (step) => all.filter((i) => i.level === 'fail' && i.step === step), gone = new Set(), fallbacks = [];
+  // How it looks can be dealt after three tries. What is true and what the idea is cannot.
+  for (const step of value.joins ? [] : ['type', 'palette', 'motion']) if (failed(step).length) { req.tries[step] = (req.tries[step] || 0) + 1; if (req.tries[step] >= TRIES) { gone.add(step); fallbacks.push({ step, tries: req.tries[step], why: failed(step).slice(0, 3).map((i) => `${i.where}: ${i.text}`) }); } }
+  writeJson(REQUEST, req);
+  const left = all.filter((i) => i.level === 'fail' && !gone.has(i.step)), warnings = all.filter((i) => i.level === 'warn'), say = (i) => `${i.level === 'fail' ? '!' : '?'} ${i.where}: ${i.text}`;
+  if (left.length) {
+    if (flag('json')) console.log(JSON.stringify({ status: 'FAIL', issues: left, warnings, tries: req.tries }, null, 2));
+    else console.log([`THE BRIEF: not yet. ${left.length} thing(s) to answer again:`, ...[...left, ...warnings].map((i) => `  ${say(i)}`), ...(Object.keys(req.tries).length ? [`Type, colour and motion are dealt after ${TRIES} tries: ${Object.entries(req.tries).map(([k, n]) => `${k} ${n}/${TRIES}`).join(', ')}.`] : [])].join('\n'));
+    return 1;
+  }
+  const r = value.reading, history = flag('no-history') ? {} : loadHistory(resolveHistory(argv)), rand = rng(`${req.seed}:fallback`), dealt = { lens: { family: null }, archetype: {}, narrative: { family: null }, medium: { id: value.imagery && value.imagery.lead ? 'photo' : 'type' } };
+  const job = { brief: req.brief, site: r.site, guessed: false, register: r.register, scope: r.scope, kind: req.reading.kind, webgl: req.reading.webgl && !(r.constraints || []).includes('no-webgl'), has: req.material.has, hasWhy: req.reading.hasWhy, own: req.material.own, sample: req.material.sample, seed: req.seed, brand: req.brand, limits: req.limits || {}, history, recent: req.recent, constraints: r.constraints || [], notes: r.notes || [], audience: r.audience || null, language: r.language || 'en', fallbacks, subject };
+  const f = { label: 'A', brief: true, idea: doc.idea.line, signature: doc.signature };
+  f.type = value.joins ? joinedType(doc) : gone.has('type') ? dealType(dealt, job, rand, new Set()) : typeSpec(value.type, req.brand);
+  f.palette = value.joins ? { strategy: 'the project\'s', hue: 0, say: 'The colours of the page it joins.', tokens: doc.tokens, joined: true } : gone.has('palette') ? dealPalette(dealt, job, rand, new Set(), [], `${req.seed}:0`) : value.palette;
+  f.motion = value.joins || gone.has('motion') ? dealMotion(dealt, job) : { ...motionSpec(value.motion.action, value.motion.flow), why: value.motion.why };
+  const im = value.imagery || { items: [], pictures: 0, lead: false }; f.imagery = { items: im.items, owed: { pictures: im.pictures, lead: im.lead }, how: im.items.length ? im.items.map((x) => `${x.what} (${x.source}${x.label ? `, labelled "${x.label}"` : ''})`).join('; ') : 'No pictures: the idea stands without them.' };
+  f.kit = { moments: [], surfaces: [], add: null }; f.refs = null;
+  const quiet = console.log, json = flag('json'); if (json) console.log = () => {};
+  writePlan(job, [f], { warnings: [], copy: true, kitFirst: true, quiet: true });
+  const plan = readJson(PLAN); plan.briefSha = briefSha(doc);
+  if (before && before.kitFirst && before.chosen) plan.was = before.chosen;   // the page is already begun: what it is made of stays
+  await commit(plan, plan.frames[0]);
+  let bench = null;
+  if (r.scope !== 'M') bench = pickBenchmark(req, history);
+  if (json) { console.log = quiet; console.log(JSON.stringify(readJson(PLAN), null, 2)); return 0; }
+  for (const w of warnings) console.log(`  ${say(w)}`);
+  for (const x of fallbacks) console.log(`FELL BACK: ${x.step} was dealt from the tables after ${x.tries} tries (${x.why[0]}). Say so in the report.`);
+  if (bench) console.log(`\n${bench}`);
+  console.log(`\nNext: node next.mjs   (${r.scope === 'M' ? 'the words of the section, then the kit' : 'the benchmark, then the words and screens, then the kit for each of them'})`);
+  return 0;
+}
+// A section that joins a page: the kit's names for things, pointed at what the project already has.
+function joinedType(doc) { const t = doc.tokens || {}, v = (k, d) => t[k] || d; return { pair: 'project', display: 'the project\'s display face', text: 'the project\'s text face', mono: null, voice: [], use: JOINED, why: null, links: [], files: [], stacks: { display: v('font-display', 'inherit'), text: v('font-text', 'inherit'), mono: v('font-mono', 'ui-monospace, monospace') } }; }
+// What the project's own styles already name. A section that joins the page uses those names as they are: written again here they
+// would point at themselves, or change the rest of the page.
+const JOINED = 'As the page it joins sets it.';
+const without = (css, names) => css.replace(/[ \t]*(--[\w-]+):[^;{}]*;/g, (m, n) => (names.has(n) ? '' : m)).replace(/\n(?:[ \t]*\n)+/g, '\n');
+// The user's own choice stands; otherwise the closest winner. An answered benchmark is never written over.
+function pickBenchmark(req, history) {
+  const file = path.join(FF, 'benchmark.json'), old = readJson(file, false); if (old) return null;
+  if (req.benchmark === 'none') { writeJson(file, { version: 1, source: 'none', because: 'the user asked for no benchmark (--benchmark none)', map: [] }); return 'No benchmark, as the user asked.'; }
+  let doc = req.benchmark ? givenBenchmark(req.benchmark) : null;
+  if (!doc) { const { ctx, ranked } = chooseBenchmark(ROOT, { history: resolveHistory(argv) }), best = ranked[0]; if (!best) return null; doc = cardOf(best.winner, { why: best.why, limits: limitsOf(best.winner, ctx) }); }
+  writeJson(file, doc); if (doc.card.slug && !flag('no-history')) { const h = loadHistory(resolveHistory(argv)), me = projectId(); h.benchmarks = [...(h.benchmarks || []).filter((x) => x.project !== me), { project: me, slug: doc.card.slug }].slice(-20); saveHistory(resolveHistory(argv), h); }
+  void history; return sayCard(doc);
 }
 
 // ---- L and XL: ask for the idea ---------------------------------------------------
@@ -443,17 +568,11 @@ function request(job) {
   return 0;
 }
 function printRequest(req) {
-  const r = req.reading, L = [];
-  L.push(`FORM & FORCE · ${req.brief.length > 120 ? req.brief.slice(0, 117) + '…' : req.brief}`);
-  L.push(`Keywords read: ${SITES[r.site].name}${r.siteGuessed ? ' (a guess)' : ''} · ${r.register} · ${r.scope}${r.constraints.length ? ` · ruled out: ${r.constraints.join(', ')}` : ''}. A second opinion, in English only: you decide, in proposal.json.`);
-  L.push(`Material: ${req.material.has.join(', ') || 'none'} (${r.hasWhy})${req.material.sample ? ' · nothing real supplied: sample content, labelled' : ''}`);
-  if (sayLimits(req.limits)) L.push(`Limits set for this job: ${sayLimits(req.limits)}`);
-  if (req.brand) L.push(`Brand, binding: ${[req.brand.name, Object.entries(req.brand.colors).map(([k, v]) => `${k} ${v}`).join(', '), Object.entries(req.brand.type).map(([k, v]) => `${k} ${v.family}`).join(', '), req.brand.logo].filter(Boolean).join(' · ')}`);
-  L.push(`\nThe twin to beat (what any agent makes for this):\n  ${req.twin.lines.join('\n  ')}`);
+  const r = req.reading, L = sayReading(req);
   L.push('\nQuestions this run has to answer, one seed each (dealt; the rest of the twelve are yours):');
   for (const p of req.prompts.filter((x) => x.must)) L.push(`  ${p.id.padEnd(20)} ${p.ask}`);
   L.push(`\nFacts this run looks at first (two of the three treatments stand on one of these kinds):\n  ${req.look.map((k) => `${k}: ${FACT_KINDS[k]}`).join('\n  ')}`);
-  L.push(`\nSet aside in this run, so leave them alone (they rest, so that runs differ): the movement of ${req.resting.actions.join(' and ')}${(req.resting.strategies[r.register] || []).length ? `; colour spent as ${req.resting.strategies[r.register].join(' or ')}` : ''}; and the faces listed in request.json.`);
+  L.push(`\n${sayResting(req)}`);
   if (req.resting.dealt) L.push(`Dealt colour: one of the three treatments spends its colour as ${req.resting.dealt[r.register]}. ${req.strategies[req.resting.dealt[r.register]].say}`);
   if (req.recent.faces.length || req.recent.moves.length) L.push(`\nTaken by your recent projects: ${[req.recent.moves.length ? `ideas ${req.recent.moves.join(', ')}` : '', req.recent.faces.length ? `faces ${req.recent.faces.join(', ')}` : '', req.recent.hues.length ? `hues ${req.recent.hues.join(', ')}` : '', req.recent.characters.length ? `motion ${req.recent.characters.join(', ')}` : ''].filter(Boolean).join(' · ')}`);
   L.push('\nNext (references/concept.md):');
@@ -636,7 +755,7 @@ function deal(job) {
   return writePlan({ ...job, webgl: ctx.webgl, fp }, frames, { hand });
 }
 
-function writePlan(job, frames, { hand = null, ranking = null, round = null, belowBar = false, warnings = [], taste = false, flow = false, copy = false, layout = false } = {}) {
+function writePlan(job, frames, { hand = null, ranking = null, round = null, belowBar = false, warnings = [], taste = false, flow = false, copy = false, layout = false, kitFirst = false, quiet = false } = {}) {
   const { site, scope } = job;
   const fp = job.fp || { ...fingerprint(job.brief, { site, register: job.register, scope, has: job.has }), constraints: job.constraints || [] };
   const excluded = filterPool(KIT.parts, fp).excluded;
@@ -646,10 +765,10 @@ function writePlan(job, frames, { hand = null, ranking = null, round = null, bel
   try { reading = JSON.parse(route.stdout).stages.flatMap((st) => st.read.map((x) => ({ stage: st.id, ref: x.ref, sections: x.sections || null }))); } catch { /* route is advisory here */ }
   const fallbacks = job.fallbacks || [];
   const plan = {
-    version: 2, created: new Date().toISOString(), brief: job.brief, source: hand ? 'dealt' : 'proposed', site, siteName: SITES[site].name, siteGuessed: !!job.guessed, register: job.register, scope, mode: MODE[site],
+    version: 2, created: new Date().toISOString(), brief: job.brief, source: hand ? 'dealt' : kitFirst ? 'kit-first' : 'proposed', ...(kitFirst ? { kitFirst: true } : {}), site, siteName: SITES[site].name, siteGuessed: !!job.guessed, register: job.register, scope, mode: MODE[site],
     kind: job.kind, webgl: job.webgl, has: job.has, hasWhy: job.hasWhy, ownImages: job.own, sample: job.sample, seed: job.seed, ...(hand ? { dealt: { seed: hand.seed, hand: hand.raw || null } } : {}),
     audience: job.audience || null, language: job.language || 'en', brand: job.brand || null, notes: job.notes || [], fallbacks, constraints: fp.constraints, limits: job.limits || {}, excluded,
-    playbook: { expect: SITES[site].expect, proof: SITES[site].proof, imagery: SITES[site].imagery, sections: SITES[site].sections, twin: SITES[site].twin.lines },
+    playbook: { expect: SITES[site].expect, proof: SITES[site].proof, imagery: SITES[site].imagery, sections: SITES[site].sections, twin: twinOf(site, scope, job.brief).lines },
     fingerprint: fp, ...(ranking ? { ranking, round, belowBar } : {}), taste, flow, copy, layout, frames, chosen: null, reading,
   };
   fs.mkdirSync(FF, { recursive: true });
@@ -659,9 +778,9 @@ function writePlan(job, frames, { hand = null, ranking = null, round = null, bel
   const old = readJson(dirFile, false);
   const ctx = { ...job, subject: (old && old.subject) || {} };
   if (!old || (hand && flag('force') && !job.subject)) writeJson(dirFile, directionSkeleton(ctx, frames));
-  else writeJson(dirFile, { ...old, scope, mode: MODE[site], register: job.register, chosen: null, frames: frames.map((f) => (f.treatment ? treatmentFrame(f, ctx) : dealtFrame(f))) });
+  else writeJson(dirFile, { ...old, scope, mode: MODE[site], register: job.register, chosen: null, frames: frames.map((f) => (f.brief ? briefFrame(f, ctx) : f.treatment ? treatmentFrame(f, ctx) : dealtFrame(f))) });
   const sketches = [];
-  if (scope === 'L' || scope === 'XL') {
+  if ((scope === 'L' || scope === 'XL') && !kitFirst) {
     const dir = path.join(FF, 'sketches');
     fs.mkdirSync(dir, { recursive: true });
     // The sketches get their own copy of the parts their ideas call for, bundled as one classic script, so they
@@ -679,6 +798,7 @@ function writePlan(job, frames, { hand = null, ranking = null, round = null, bel
     }
   }
   if (!fs.existsSync(path.join(FF, 'gate.json')) || hand) arm(scope, job.kind);
+  if (quiet) return 0;
   if (flag('json')) { console.log(JSON.stringify(plan, null, 2)); return 0; }
   for (const w of warnings) console.log(`  ? ${w.step} ${w.where}: ${w.text}`);
   printPlan(plan, sketches);
@@ -687,7 +807,7 @@ function writePlan(job, frames, { hand = null, ranking = null, round = null, bel
 
 function printPlan(plan, sketches = []) {
   const L = [];
-  L.push(`FORM & FORCE · ${plan.siteName}${plan.siteGuessed ? ' (guessed: say --site to change it)' : ''} · register ${plan.register} · scope ${plan.scope}${plan.constraints && plan.constraints.length ? ` · ruled out: ${plan.constraints.join(', ')}` : ''}`);
+  L.push(`FORM & FORCE · ${plan.siteName}${plan.siteGuessed ? ' (guessed: say --site to change it)' : ''} · register ${plan.register} · scope ${plan.scope}${plan.kitFirst ? ' · from the kit' : ''}${plan.constraints && plan.constraints.length ? ` · ruled out: ${plan.constraints.join(', ')}` : ''}`);
   if (sayLimits(plan.limits)) L.push(`Limits set for this job: ${sayLimits(plan.limits)}`);
   L.push(`Material: ${plan.has.join(', ') || 'none'} (${plan.hasWhy})${plan.sample ? ' · nothing real supplied: sample content, labelled' : ''}`);
   for (const n of plan.notes || []) L.push(`Decided: ${n}`);
@@ -700,18 +820,21 @@ function printPlan(plan, sketches = []) {
       const mark = (plan.ranking || []).find((r) => r.id === t.id);
       L.push(`\n${f.label} · ${t.title || t.id} · hero: ${t.hero.kind}${mark ? ` · critic ${mark.total}/100${mark.passes ? '' : ' (below the bar)'}` : ''}`);
       L.push(`   idea      ${t.idea}`, `   rule      ${t.rule}`, `   signature ${t.signature.trigger}: ${t.signature.moment}`);
+    } else if (f.brief) {
+      L.push(`\nThe idea      ${f.idea}`, `   signature ${f.signature.on}: ${f.signature.moment}`);
     } else {
       L.push(`\n${f.label} · ${f.lens.name} × ${f.structure.name} × ${f.narrative.name} · lead medium ${f.medium.name}`);
       L.push(`   ask       ${f.lens.ask}`, `   structure ${f.structure.principle}`);
     }
     L.push(`   type      ${f.type.display}${f.type.text !== f.type.display ? ' / ' + f.type.text : ''}${f.type.mono && f.type.mono !== f.type.text ? ' / ' + f.type.mono : ''}: ${f.type.use}`);
-    L.push(`   palette   ${f.palette.strategy}, hue ${Math.round(f.palette.hue)}: ground ${f.palette.tokens.ground} · ink ${f.palette.tokens.ink} · accent ${f.palette.tokens.accent} (ink/ground ${f.palette.contrast['ink/ground']}:1)`);
+    L.push(`   palette   ${f.palette.joined ? 'the project\'s own: ' : `${f.palette.strategy}, hue ${Math.round(f.palette.hue)}: `}ground ${f.palette.tokens.ground} · ink ${f.palette.tokens.ink} · accent ${f.palette.tokens.accent}${f.palette.contrast ? ` (ink/ground ${f.palette.contrast['ink/ground']}:1)` : ''}`);
     L.push(`   motion    ${f.motion.character}: ${f.motion.feel}`);
-    L.push(`   kit       ${kitIds(f).join(', ') || 'none: nothing in it has a job here'}`);
+    L.push(`   kit       ${plan.kitFirst ? (plan.chosen && plan.chosen.layouts ? plan.chosen.layouts.map((x) => `${x.section} ${x.id}`).join(', ') : 'asked section by section: node foundation.mjs plan') : kitIds(f).join(', ') || 'none: nothing in it has a job here'}`);
     if (f.refs) L.push(`   study     ${f.refs.selected.map((x) => `${x.id} (${x.role} ${x.fit})`).join(' · ') || 'nothing fitted well enough'}`);
     L.push(`   imagery   ${f.imagery.how}${!t && f.imagery.owed?.pictures ? ` At least ${f.imagery.owed.pictures} pictures on the page${f.imagery.owed.lead ? ', one of them leading a screen' : ''}.` : ''}`);
   }
-  if (plan.chosen) L.push(`\nChosen: frame ${plan.chosen.label}.`);
+  if (plan.kitFirst) L.push('\nnode next.mjs prints the next step.');
+  else if (plan.chosen) L.push(`\nChosen: frame ${plan.chosen.label}.`);
   else {
     const big = plan.scope === 'L' || plan.scope === 'XL', steps = [];
     if (plan.source === 'dealt') steps.push(`Fill in .ff/direction.json: the subject's facts (references/direction.md §2), and for each frame its position and device. Then node direction_check.mjs .ff/direction.json --scope ${plan.scope}`);
@@ -761,36 +884,51 @@ async function choose() {
   const key = String(argv[1] || '').toUpperCase();
   const f = plan.frames.find((x) => x.label === key) || plan.frames[Number(key) - 1];
   if (!f) die(`no frame "${argv[1]}": choose one of ${plan.frames.map((x) => x.label).join(', ')}`);
+  return commit(plan, f);
+}
+async function commit(plan, f) {
   f.type.files ||= []; f.motion.character ||= f.motion.action;   // a plan written by 0.5.0 has neither
   const t = f.treatment || null, signatureParts = t ? [...new Set(t.execution.filter((x) => [].concat(x.beats).includes('SIG')).flatMap((x) => x.parts || []))] : kitIds(f).slice(0, 1);
   plan.chosen = { label: f.label, at: new Date().toISOString(), ...(t ? { treatment: t.id, idea: t.idea } : {}), moments: f.kit.moments.map((k) => k.id), surfaces: f.kit.surfaces.map((k) => k.id), kit: kitIds(f), type: f.type, palette: f.palette.tokens, motion: f.motion.action, character: f.motion.character,
-    pictures: f.imagery.owed || null, refs: f.refs ? f.refs.selected.map((x) => x.id) : [] };
+    pictures: f.imagery.owed || null, refs: f.refs ? f.refs.selected.map((x) => x.id) : [], ...(f.brief ? { idea: f.idea } : {}), ...(plan.was ? { css: plan.was.css, cssSha: plan.was.cssSha, fonts: plan.was.fonts, ...(plan.was.layouts ? { moments: plan.was.moments, surfaces: plan.was.surfaces, kit: plan.was.kit, layouts: plan.was.layouts } : {}) } : {}) };
+  delete plan.was;
+  const called = t ? t.title || t.id : f.brief ? f.idea : `${f.lens.name} × ${f.structure.name}`;
   // A folder is as good as a file name: the tokens go into it.
-  const cssAt = opt('css'), cssFile = cssAt && !/\.css$/i.test(cssAt) ? path.join(cssAt, 'ff-tokens.css') : cssAt;
+  const cssAt = opt('css') || plan.chosen.css || null, cssFile = cssAt && !/\.css$/i.test(cssAt) ? path.join(cssAt, 'ff-tokens.css') : cssAt;
   let hosted = null, note = null;
-  if (opt('fonts')) {
-    const folder = path.resolve(opt('fonts'));
+  const fontsAt = opt('fonts') || (plan.chosen.fonts ? path.resolve(ROOT, plan.chosen.fonts) : null);   // checked again, the typefaces stay in the project
+  if (fontsAt) {
+    const folder = path.resolve(fontsAt);
     try { hosted = await selfHost(f.type.links, folder); plan.chosen.fonts = rel(folder); } catch (e) { note = `fonts not downloaded (${e.message}): the tokens file links them instead`; }
   }
   // Fonts are linked from the page's head, not imported by the stylesheet: an @import is found late and delays the first text.
+  const theirs = f.palette.joined ? projectLook(ROOT, { but: JOINED }).props : new Map();
   const tokensFor = (file) => {
-    const base = hosted ? path.relative(path.dirname(path.resolve(file)), path.resolve(opt('fonts'))).split(path.sep).join('/') : '';
+    const base = hosted ? path.relative(path.dirname(path.resolve(file)), path.resolve(fontsAt)).split(path.sep).join('/') : '';
     const own = f.type.files.map((x) => ({ ...x, src: /^(?:https?:|\/|data:)/.test(x.src) ? x.src : path.relative(path.dirname(path.resolve(file)), path.resolve(ROOT, x.src)).split(path.sep).join('/') }));
-    return `/* Form & Force tokens: frame ${f.label} (${comment(t ? t.title || t.id : `${f.lens.name} × ${f.structure.name}`)}). Generated by start.mjs choose.
+    return `/* Form & Force tokens: ${f.brief ? comment(called) : `frame ${f.label} (${comment(called)})`}. Generated by start.mjs ${f.brief ? 'brief' : 'choose'}.
    ${hosted ? `Typefaces: ${plan.chosen.fonts}, under their own free licences (Google Fonts: OFL or Apache; Fontshare: ITF FFL).` : f.type.links.length ? `Typefaces: put these in the page's head:\n${f.type.links.map((l) => `     <link rel="stylesheet" href="${l}">`).join('\n')}` : 'Typefaces: the brand\'s own, below.'}
    Type: ${comment(f.type.use)} */
 ${[faceRules(own), hosted ? faceRules(hosted, base ? base + '/' : './') : ''].filter(Boolean).join('\n')}
-:root {
-${paletteCss(f.palette)}
+${without(`:root {
+${f.palette.joined ? joinedCss(f.palette.tokens) : paletteCss(f.palette)}
   --font-display: ${f.type.stacks.display};
   --font-text: ${f.type.stacks.text};
-  --font-mono: ${f.type.stacks.mono};
-  color-scheme: ${hexToOklch(f.palette.tokens.ground).L < 0.5 ? 'dark' : 'light'};
+  --font-mono: ${f.type.stacks.mono};${f.palette.joined ? '' : `
+  color-scheme: ${hexToOklch(f.palette.tokens.ground).L < 0.5 ? 'dark' : 'light'};`}
 }
-${f.motion.css}
+${f.motion.css}`, theirs)}
 `;
   };
-  if (cssFile) { fs.mkdirSync(path.dirname(path.resolve(cssFile)), { recursive: true }); fs.writeFileSync(cssFile, tokensFor(cssFile)); plan.chosen.css = rel(path.resolve(cssFile)); }
+  // The brief can be checked again with the page half built. What somebody changed by hand in the tokens file is theirs: it is
+  // written over only with --force, and what the brief says now is always in .ff/tokens.css.
+  let kept = null;
+  if (cssFile) {
+    const at = path.resolve(cssFile), css = tokensFor(cssFile), mark = (t) => crypto.createHash('sha1').update(t).digest('hex').slice(0, 12), there = plan.chosen.cssSha && fs.existsSync(at) ? mark(fs.readFileSync(at, 'utf8')) : null;
+    if (there && there !== plan.chosen.cssSha && !flag('force')) kept = mark(css) === plan.chosen.cssSha ? 'same' : 'moved';
+    else { fs.mkdirSync(path.dirname(at), { recursive: true }); fs.writeFileSync(at, css); plan.chosen.cssSha = mark(css); }
+    plan.chosen.css = rel(at);
+  }
   fs.writeFileSync(path.join(FF, 'tokens.css'), tokensFor(path.join(FF, 'tokens.css')));
   writeJson(PLAN, plan);
 
@@ -800,18 +938,23 @@ ${f.motion.css}
   if (doc) { doc.chosen = f.label; writeJson(dirFile, doc); }
   // Remembered now and not before: what was chosen is what the next project stays away from.
   const signature = df && df.signature && !String(df.signature.hero || '<').startsWith('<') ? df.signature : null;
+  if (f.palette.joined) return sayCommitted();   // the look is the project's: nothing of it is remembered as ours
   const device = df && filled(df.device) ? df.device : t ? `${t.title}. ${t.idea}` : `${f.lens.name} × ${f.structure.name} (${plan.site})`;
   const hue = hexToOklch(f.palette.tokens.accent);
   const saved = commitChoice(resolveHistory(argv), {
-    at: today(), project: projectId(), register: plan.register, device, ...(t ? { concept: { from: f.concept.from, hero: f.concept.hero } } : { lens: f.lens.id, archetype: f.structure.id, narrative: f.narrative.id }),
+    at: today(), project: projectId(), register: plan.register, device, ...(t ? { concept: { from: f.concept.from, hero: f.concept.hero } } : f.brief ? {} : { lens: f.lens.id, archetype: f.structure.id, narrative: f.narrative.id }),
     type: [f.type.display, f.type.text], palette: `${f.palette.strategy} ${f.palette.tokens.ground} ${f.palette.tokens.accent}`, strategy: f.palette.strategy, hue: Math.round(hue && hue.C > 0.05 ? hue.h : f.palette.hue),
     motion: f.motion.action, character: f.motion.character, signatureParts, ...(signature ? { signature } : {}),
   }, plan.dealt && plan.dealt.hand ? { ...plan.dealt.hand, draft: undefined } : null);
-  console.log(`Chosen: frame ${f.label}${t ? ` (${t.title || t.id})` : ''} · ${f.type.display} / ${f.type.text} · ${f.palette.strategy} · ${f.motion.character}`);
-  console.log(`Tokens: ${cssFile ? rel(path.resolve(cssFile)) + ' and ' : ''}.ff/tokens.css (load it before your own styles; use var(--ff-ground) etc., never new hex values)`);
+  return sayCommitted(saved);
+  function sayCommitted(saved = null) {
+  console.log(`${f.brief ? `THE BRIEF: holds. ${called}\nLook` : `Chosen: frame ${f.label}${t ? ` (${t.title || t.id})` : ''}`} · ${f.type.display} / ${f.type.text} · ${f.palette.strategy} · ${f.motion.character}`);
+  console.log(`Tokens: ${cssFile && !kept ? rel(path.resolve(cssFile)) + ' and ' : ''}.ff/tokens.css (load it before your own styles; use var(--ff-ground) etc., never new hex values)`);
+  if (kept) console.log(`${rel(path.resolve(cssFile))} was changed by hand and stays as it is. ${kept === 'same' ? 'Type, colour and motion are what they were.' : 'The brief says something else about type, colour or motion now: take what you want from .ff/tokens.css, or --force writes the file again.'}`);
   if (hosted) console.log(`Typefaces: ${hosted.length} files in ${plan.chosen.fonts}`);
   else if (f.type.links.length) console.log(`Typefaces, in the page's head:\n${f.type.links.map((l) => `  <link rel="stylesheet" href="${l}">`).join('\n')}`);
   if (note) console.log(`(${note})`);
+  if (f.brief) return 0;
   console.log(`Kit: ${f.kit.add ? `${f.kit.add} --to <public folder>` : 'none for this frame'}`);
   if (t) console.log(`The page is held to this frame's sketch and its idea: ${t.idea}`);
   if (f.refs) {
@@ -828,6 +971,12 @@ ${f.motion.css}
   }
   if (plan.flow) console.log('Next, before any section is built: node flow.mjs init (references/flow.md). Three shapes for the page, one chosen cold; then the signature, alone.');
   return 0;
+  }
+}
+// What the kit calls its colours, said in the project's own.
+function joinedCss(t) {
+  const mix = (a, b, n) => `color-mix(in oklab, ${a} ${n}%, ${b})`, all = { ground: t.ground, surface: t.surface || mix(t.ground, t.ink, 95), ink: t.ink, muted: t.muted || mix(t.ink, t.ground, 68), line: t.line || mix(t.ink, t.ground, 26), accent: t.accent, 'accent-text': t['accent-text'] || t.accent, 'on-accent': t['on-accent'] || t.ground };
+  return [...Object.entries(all).map(([k, v]) => `  --ff-${k}: ${v};`), '  --ff-c1: var(--ff-ground);', '  --ff-c2: var(--ff-accent);', '  --ff-c3: var(--ff-ink);', '  --ff-c4: var(--ff-surface);'].join('\n');
 }
 
 function sites() {
@@ -836,7 +985,7 @@ function sites() {
 }
 
 function main() {
-  const cmd = argv[0], wrong = optionError(argv, { values: ['brand', 'css', 'fonts', 'frames', 'has', 'history', 'limits', 'register', 'scope', 'seed', 'site'], flags: ['deal', 'force', 'json', 'no-gate', 'no-history'] });
+  const cmd = argv[0], wrong = optionError(argv, { values: ['benchmark', 'brand', 'css', 'fonts', 'frames', 'has', 'history', 'limits', 'register', 'scope', 'seed', 'site'], flags: ['deal', 'explore', 'force', 'json', 'no-gate', 'no-history'] });
   if (wrong) die(wrong);
   if (!cmd || ['-h', '--help', 'help'].includes(cmd)) {
     const head = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(2);
@@ -844,18 +993,19 @@ function main() {
     return cmd ? 0 : 2;
   }
   if (cmd === 'choose') return choose();
+  if (cmd === 'brief') return brief();
   if (cmd === 'check-proposal') return checkProposal();
   if (cmd === 'sites') return sites();
   if (cmd === 'show') {
     if (!fs.existsSync(PLAN) && !fs.existsSync(REQUEST)) die('no plan yet', 1);
-    if (!fs.existsSync(PLAN)) { const req = readJson(REQUEST); if (flag('json')) console.log(JSON.stringify(req, null, 2)); else printRequest(req); return 0; }
+    if (!fs.existsSync(PLAN)) { const req = readJson(REQUEST); if (flag('json')) console.log(JSON.stringify(req, null, 2)); else if (req.kitFirst) printBegin(req); else printRequest(req); return 0; }
     const plan = readJson(PLAN);
     if (flag('json')) console.log(JSON.stringify(plan, null, 2)); else printPlan(plan);
     return 0;
   }
   // A mistyped command ("chose A") must not open a job with itself as the brief.
   const said = argv.slice(0, (argv.findIndex((a) => a.startsWith('--')) + 1 || argv.length + 1) - 1);
-  if (/^[a-z-]+$/.test(cmd) && said.join(' ').split(/\s+/).length < 3) die(`"${cmd}" is not a command (choose, check-proposal, show, sites, help), and one word is not a brief. Give the brief in quotes: node start.mjs "Make me a portfolio website."`);
+  if (/^[a-z-]+$/.test(cmd) && said.join(' ').split(/\s+/).length < 3) die(`"${cmd}" is not a command (brief, choose, check-proposal, show, sites, help), and one word is not a brief. Give the brief in quotes: node start.mjs "Make me a portfolio website."`);
   return startJob();
 }
 

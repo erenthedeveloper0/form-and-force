@@ -14,7 +14,7 @@ Form & Force builds in your project's stack, with your conventions, and leaves y
 
 ## Build rules
 
-From [SKILL.md §5](../../skills/form-and-force/SKILL.md#5-build):
+From [SKILL.md §4](../../skills/form-and-force/SKILL.md#4-make-it-theirs):
 
 - Real content, real routes, every state: loading, empty, error, success, disabled, long text.
 - Native elements first (`button`, `a`, `dialog`, `details`, form controls). ARIA patterns only where native elements cannot do the job.

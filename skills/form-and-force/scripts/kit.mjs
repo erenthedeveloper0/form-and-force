@@ -242,9 +242,11 @@ async function check() {
     await ctx.close();
   }
   if (plan) {
-    const want = [...new Set([...(plan.chosen?.moments || []), ...(plan.chosen?.surfaces || []), ...(plan.kit || [])].map((x) => (typeof x === 'string' ? x : x.id)).filter(Boolean))];
+    // A page that begins with the kit owes the parts of the pieces its sections stand on now, not those of the first choice.
+    const choices = path.join(path.dirname(path.resolve(planFile)), 'kit.json'), now = plan.kitFirst && fs.existsSync(choices) ? (await import('./foundation.mjs')).wantedParts(JSON.parse(fs.readFileSync(choices, 'utf8'))) : null;
+    const want = now || [...new Set([...(plan.chosen?.moments || []), ...(plan.chosen?.surfaces || []), ...(plan.kit || [])].map((x) => (typeof x === 'string' ? x : x.id)).filter(Boolean))];
     const have = new Set(report.runs[0]?.parts.map((p) => p.id) || []);
-    for (const id of want) if (!have.has(id)) fail(`plan: ${id} was committed to in ${planFile} but is not on the page`);
+    for (const id of want) if (!have.has(id)) fail(`plan: ${id} was committed to in ${now ? choices.split(path.sep).slice(-2).join('/') : planFile} but is not on the page${now ? ' (or turn it down there, under "not", with the reason)' : ''}`);
     report.plan = { want, missing: want.filter((id) => !have.has(id)) };
   }
   await browser.close();
