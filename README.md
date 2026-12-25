@@ -53,7 +53,7 @@ Judges who saw only pictures and did not know about the skill put the page on th
 time. [How it was done, what it cost and what it does not show](docs/development/evaluation.md).
 
 **Contents**: [The idea](#the-idea) · [What it gives](#what-it-gives) · [Install](#install) ·
-[Use it](#use-it) · [Status](#status) · [Development](#development) · [Documentation](#documentation) ·
+[Quick start](#quick-start) · [Status](#status) · [Validate](#validate) · [Documentation](#documentation) ·
 [Contributing](#contributing) · [License](#license)
 
 ## The idea
@@ -112,7 +112,7 @@ node skills/form-and-force/scripts/browser.mjs setup
 
 Updating, removing and Windows commands are in [Installation](docs/installation.md).
 
-## Use it
+## Quick start
 
 ```text
 We're two people with one wood kiln, and we fire every six weeks. The glazes
@@ -177,7 +177,7 @@ Details are in [Compatibility](docs/reference/compatibility.md).
 
 What the tools cannot see is listed in the [known issues](docs/development/known-issues.md).
 
-## Development
+## Validate
 
 Every required check is free and offline and needs only Python 3.11; with Node 18 the tool tests run too.
 
@@ -189,14 +189,19 @@ python3 tooling/package_skill.py           # builds and verifies the skill ZIP
 python3 site/build.py --check              # builds the docs site, checks every link
 ```
 
-CI runs them on every pull request. Set `FF_PLAYWRIGHT_DIR` and the browser tests run as well. The two
-kinds of paid evaluation never run by themselves: `tooling/side_by_side.py` builds the same briefs with
-and without the skill and has them judged blind, and `tooling/evals.py` runs the cases in `evals/`. What
-each proves is in [Testing](docs/development/testing.md).
+CI runs them on every pull request. Set `FF_PLAYWRIGHT_DIR` and the browser tests run as well.
+
+## Optional model evaluations
+
+Two kinds, both billed, and neither ever runs by itself: `tooling/side_by_side.py` builds the same briefs
+with and without the skill and has them judged blind, and `tooling/evals.py` runs the cases in `evals/`.
+What each proves is in [Testing](docs/development/testing.md).
+
+## Layout
 
 ```text
 skills/form-and-force/   the skill: everything that ships to users
-  SKILL.md               the method, and where everything is
+  SKILL.md               the work in eight steps, and where everything is
   references/            read one at a time, when the question comes up
   library/               the index of reference screens
   scripts/               the tools
