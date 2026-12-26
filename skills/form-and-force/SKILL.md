@@ -4,7 +4,7 @@ description: Art direction and frontend craft for websites people remember. Use 
 license: MIT
 compatibility: Built for Claude Code (filesystem, shell, browser). Scripts need Node 18+. Those that render need Playwright and a Chromium-family browser; `scripts/browser.mjs setup` installs Playwright once into a user cache and uses the system's Chrome, Edge or Brave when there is one.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
 ---
 
 # Form & Force
@@ -43,7 +43,7 @@ Then **walk once through the workshop**: `kit.mjs look` says in a line each what
 assets.mjs search "fog over concrete" --count 12     # licensed photographs, with a contact sheet to look at
 ```
 
-**5. Give it a story.** Write the sequence of screens as one line each: what is there, what it does to the reader, how it differs from the one before, and **what goes on from it into the next** (a picture, an edge, a light, or a clean cut). Every section needs a reason that comes from this subject. Then ask the kit for the whole plan at once, screens *and* joins, in the words of what should *happen*, and read what the likely ones do before you decide:
+**5. Give it a story.** Write the sequence of screens as one line each: what is there, what it does to the reader, how it differs from the one before, and **what goes on from it into the next** (a picture, an edge, a light, or a clean cut). Every section needs a reason that comes from this subject. First settle what runs through the *whole* site, if anything does (the way round, the light, one mark): it changes every screen. Then ask the kit for the whole plan at once, screens *and* joins, in the words of what should *happen*, and read what the likely ones do before you decide:
 ```bash
 kit.mjs find "the wait becomes the name" "a list of works that answers the hand" "the hero picture goes on into the next section"
 kit.mjs look <id> <id>      # moving, as pictures.   show <id>: its limits, options and source file
@@ -77,7 +77,7 @@ A fix or a single component needs none of these stages: read the code, work in i
 |---|---|
 | See and rebuild great screens, and how they move | `library.mjs find · look · compare · add`; `moves · film`; `awwwards` |
 | Get pictures, surfaces, models, icons | `assets.mjs search · get · material · icons`; `draw.mjs` draws an object at true size, a mark, real streets |
-| Start from a hard part that already works | `kit.mjs look · find · show · add` → [kit](references/kit.md): openings that become the page, type with a body, galleries with weight, a lit 3D stage, whole screens to take apart. One loud thing to a page |
+| Start from a hard part that already works | `kit.mjs look · find · show · add` → [kit](references/kit.md): openings that become the page, type with a body, galleries with weight, a menu, a form, a lit 3D stage, whole screens to take apart. One loud thing to a page |
 | Set a palette or timings that hold | `palette.mjs`, `motion_tokens.mjs` |
 | See your page | `look.mjs`; only the joins: `--only scroll`; one section: `--at "<selector>"`; a movement as a filmstrip: `motion_strip.mjs` |
 | Test it deeply, before a launch or in a review | `audit_page.mjs`, `interaction_check.mjs`, `slop_scan.mjs`, `inspect_repo.mjs` |

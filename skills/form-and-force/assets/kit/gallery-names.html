@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: the names cross the middle and bring their pictures</title>
+<!-- One scene is the whole index: names wait, cross, and become titles; each picture has them in its own ink. The words are samples,
+     the photographs are CC0 (photographs/credits.json) and hold the place of yours. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&amp;family=Hanken+Grotesk:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #11201f; --ff-ink: #f2e9d6; --gut: clamp(16px, 2.4vw, 44px); --ff-cn-light: #fff6e4; --ff-cn-dark: #11201f; }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 450 clamp(17px, 1.25vw, 22px)/1.4 'Hanken Grotesk', system-ui, sans-serif; } body { margin: 0; overflow-x: clip; } h1, h2, p { margin: 0; } a { color: inherit; }
+  [data-ff="crossing-names"] { font: 760 clamp(2.4rem, 9vw, 9rem)/1 Anybody, system-ui, sans-serif; font-stretch: 78%; letter-spacing: -0.045em; } [data-ff="crossing-names"] a { text-decoration: none; }
+  .after { padding: 11vw var(--gut) 10vw; display: grid; grid-template-columns: 7fr 5fr; gap: 4vw var(--gut); } .after h1 { font: 560 clamp(2rem, 4.2vw, 5.2rem)/1.02 Anybody, sans-serif; font-stretch: 84%; letter-spacing: -0.035em; max-width: 13em; } .after p { max-width: 26em; align-self: end; }
+  @media (max-width: 700px) { .after { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<section data-ff="crossing-names" aria-label="Six films"><ol><li><a href="#ridge">Long Ridge</a><img src="photographs/sample-dusk.webp" alt="Dunes at dusk, a mountain range behind them"></li><li><a href="#skerry">Skerry</a><img src="photographs/sample-rock.webp" alt="A rock in a dark blue sea, from above"></li><li><a href="#walkers">Walkers</a><img src="photographs/sample-ember.webp" alt="People walking up an orange dune"></li><li><a href="#icefall">Icefall</a><img src="photographs/sample-ice.webp" alt="A glacier full of cracks, from above"></li><li><a href="#late">Late Shift</a><img src="photographs/sample-jagged-night.webp" alt="An office front at night with a few lit windows"></li><li><a href="#mist">No Wind</a><img src="photographs/sample-mist.webp" alt="Forest on a slope in fog"></li></ol><p data-ff-line><span>Tern</span><span>&amp;</span><span>Marrow</span></p></section>
+<section class="after" id="ridge"><h1>We film what does not move until somebody waits long enough</h1><p>Six films in nine years. Each was shot by two people with one tripod, and none of them has a word of commentary.</p></section>
+</main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

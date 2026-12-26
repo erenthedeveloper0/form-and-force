@@ -1,6 +1,6 @@
 # The kit
 
-<span data-count="kit">80</span> entries: <span data-count="moments">33</span> moments and <span data-count="surfaces">30</span> surfaces that are installed into a project, and <span data-count="sections">17</span> sections that are read. All of them at a glance, in four pictures: `kit.mjs look`. How and when to use them is in [Building](../guides/building.md#the-kit) and in the agent's [kit.md](../../skills/form-and-force/references/kit.md); `kit.mjs show <id>` prints markup, options, needs, and what happens on a phone and under reduced motion.
+<span data-count="kit">88</span> entries: <span data-count="moments">39</span> moments and <span data-count="surfaces">31</span> surfaces that are installed into a project, and <span data-count="sections">18</span> sections that are read. All of them at a glance, in four pictures: `kit.mjs look`. How and when to use them is in [Building](../guides/building.md#the-kit) and in the agent's [kit.md](../../skills/form-and-force/references/kit.md); `kit.mjs show <id>` prints markup, options, needs, and what happens on a phone and under reduced motion.
 
 This page is generated from the catalogue, `skills/form-and-force/scripts/catalog.json`, by `tooling/sync_docs.py`. Do not edit the tables by hand.
 
@@ -44,6 +44,12 @@ Motion in the DOM and type that is hard to set moving. **Asks for** says how muc
 | `hand-over` | scene | A sentence with real things standing among its words. As the reader goes on they leave it, each on its own arc, and drop into the tool below, where they are what it holds. Where they stood in the sentence a faint place is kept. | Not with icons, and not when the thing below does not truly hold what the sentence names | GSAP |
 | `bar-to-end` | scene | A small bar goes with the reader through the whole page: the name, the one thing to do, the menu. On the last screen it opens, and is the end of the page, with the name as large as the screen. Its button opens it anywhere, as the menu. | Not on a page with a full header as well, and not over a page whose foot needs the room for reading | GSAP |
 | `drawer` | loud | An archive is a drawer of coloured folders. One is chosen and the rest go; it turns a quarter, its front falls away, and it is the page one reads. Its tab is now at the side, with the others under it, so one pulls the next file in by its tab. Each file has an address and the way back works. | Not for teasers of two lines, and not for more than ten: a drawer that full wants a list | none |
+| `track-mark` | loud | The letters are drawn on columns and rows that have weights, so the name can take any proportion and its stems do not swell. It rises from the foot of the screen while the page loads, goes up to be the header, gives up its width as one scrolls until it is a rail down the side, and on the last screen it is the wall over the address. Letters make room under the hand. | Not for a firm whose existing logo has to stand; not beside a second heavy headline or a ghost letter in the background; not for a name of ten letters | none |
+| `live-covers` | scene | The page one is on shrinks to a tall cover and the others come in beside it, each showing its own real first screen at a size one can read. The cover under the hand widens and the others give way. Pressed, it grows to the edges and is the page. | Not for a site whose pages all begin alike, or with more than five; not to cover up weak first screens: it shows them side by side | none |
+| `ghost-answer-form` | scene | Every question is as large as a headline, and in its field an answer already lies there, blurred, as if somebody had been here before. With the first key the ghost goes like breath and one's own words stand in its place. A mistake is said on leaving the field, never while one writes. When it has been sent, the visitor's own words travel into the sentence that thanks them. | Not for a login, a checkout or a search, where speed is everything; not with instructions in place of answers | none |
+| `necked-tabs` | quiet | The header's links share one outline. Where one is, the shape has pulled apart and a neck joins the two halves; the link under the hand does the same and a light follows the pointer inside the shape. A search field grows out of its button on a neck of its own. The same shape serves as a choice in a form or over a product. | Not where three plain words in the text's own type are the better header; not with icons and labels in two lines | none |
+| `page-hours` | quiet | The page takes its colours from a day you mix: a few moods, each a ground and an ink at an hour. It shows the hour it is now, here or at the place it is about. A dial of one circle and one dot turns the day, by hand or by arrow keys, and every colour goes with it. The photographs do not change, so they glow in the evening. | Not over a brand colour that must not move; not for a tool people work in all day | none |
+| `crossing-names` | loud | One held screen is the whole index. The names still to come stand large below; the next gets small and crosses beside the firm's own name while its picture comes up from the foot of the screen; at the other side it is large again and names what one sees. Each picture has all the names in its own ink, so the letters change colour exactly at the edge of the picture, in the middle of a letter if need be. | Not for works that need a line of explanation each; not with small or upright pictures; not with names of five words | GSAP |
 <!-- /generated -->
 
 ## Surfaces
@@ -83,6 +89,7 @@ WebGL and canvas. The number is how many WebGL contexts one instance needs.
 | `wood-type` | loud | The page's own words as if they had been pulled from a press: the grain of the block runs through the line, the ink is thin where the packing was low, and every letter has the dark edge where it squeezed out. A cylinder goes over the lines when they are first seen. | Not for fine faces, small sizes or running text: there it is dirt | WebGL 1 |
 | `hanging-threads` | loud | The lower edge of a photograph does not stop: every point of it goes on down the page as a thread in its own colour, over the length of a screen or of the whole page. The words lie in clearings among them, and a hand passing through sets them swinging. | Not under long text, and not with a picture that is grey along the bottom | none |
 | `carved-bar` | loud | A thin bar grows as the page arrives. It is made of something: stone, ice, wood, a photograph. It thickens to a slab, and from one end to the other the name is cut out of it, while all that is not a letter breaks off and falls. | Not with a thin face or a long name, and not where nothing in the business is cut, cast or quarried | none |
+| `blind-relief` | scene | The page's plain ground becomes a wall. A mark of two or three letters is let into it inside a moulded frame, and the materials the business works in open one after another within the letters. The same moulding goes round a photograph. At the end the whole wall is tiled with the mark, blind, and the lamp comes round it as one scrolls and leans to the hand. | Not on a black or a white ground, where there is no room for light or shade; not with thin letters; not as buttons and cards: that is an old fashion, and it cannot be read | WebGL 1 |
 <!-- /generated -->
 
 ## Sections to read
@@ -109,6 +116,7 @@ Whole screens in single HTML files, each with one unusual way to put something, 
 | `lit-windows` | The page ends as a house at night: the front is dark, a window is lit for every place one can still go, and the lights come on one after another as it rises into view. The window under the hand or the focus opens wide. | Not with twenty links: keep those as text below it |
 | `test-strip` | One photograph across the screen in eight exposures, from bare paper to night, and each band is the way into one chapter. The band under the hand lets its light run over the whole picture. | Not with a portrait, whose face eight bands would cut up, or for a menu one needs on every page |
 | `tracing-sheets` | A place seen from above, and over it the sheets of tracing paper on which it was thought through: the heights, the wind, the walls, the red question at the end. Each sheet softens what is beneath it; the list takes them off again, down to the bare rock. | Not with invented drawings, and not as a decoration of paper: every sheet has to say something the one below did not know |
+| `beds-from-above` | An allotment garden from above is first screen, index and menu at once. Every edge meets another edge. Leeks, beans and hives are drawn as they look from the air, in two tones each; the hand takes the colour away and leaves the line. A pressed bed grows over the others and more of its rows come in, because the drawing keeps its size. | Not a grid of cards with an icon and two lines of text: one word and one drawing, square corners, almost no gap |
 <!-- /generated -->
 
 ## See them
@@ -138,7 +146,7 @@ Their photographs are samples, free for anybody (CC0 or public domain, credited 
 |---|---|---|
 | A collection along the axis of a question | `sorted-by-the-question` | Write it, or see light-table for an archive one looks through and the-hang for works at their own size. |
 | A cut through the thing at its true measures | `cut-through-the-wall` | Draw it to scale with the page's own type. cut-and-whole cuts a turned thing open. |
-| A form that answers | `form-states` | Write it for the form you have: sending, sent, wrong. |
+| A form that answers | `form-states` | Write it for the form you have: sending, sent, wrong. ghost-answer-form has them all for a form of a few large questions. |
 | A front page | `broadsheet` | Write it from the real words. |
 | A history to move through by hand | `time-rail` | Write it for your dates; as-long-as-you-have and regroup give time a form. |
 | A picture, large, and back | `lightbox` | Write it: <dialog> and a View Transition, references/motion-craft.md section 9. |
@@ -150,10 +158,10 @@ Their photographs are samples, free for anybody (CC0 or public domain, credited 
 | Begin inside, step back | `pull-back` | pass-through with {"back":true}. |
 | Chapters that change by intent | `observer-slides` | Write it with scroll snapping, references/motion-craft.md section 10: taking the wheel away costs more than it gives. |
 | Clip reveal for pictures | `clip-reveal` | Write it: one clip-path and one scale, references/motion-craft.md section 7. |
-| Contact, and whether somebody answers | `is-anybody-there` | Write it: an address one can press, set large. lit-windows ends a page with somebody at home. |
+| Contact, and whether somebody answers | `is-anybody-there` | Write it: an address one can press, set large. ghost-answer-form asks; lit-windows ends a page with somebody at home. |
 | Contour lines shader | `contour` | For a ground made of lines take engraving, with your own picture in it. |
 | Dither shader | `dither` | halftone and engraving print your own picture. |
-| Full-screen menu overlay | `menu-overlay` | menu-bands: the chapters share the screen. |
+| Full-screen menu overlay | `menu-overlay` | menu-bands: the chapters share the screen. live-covers: the pages themselves stand side by side. |
 | Horizontal track | `horizontal-track` | long-take does this as a camera move, with pictures at different distances. |
 | Image displacement under the pointer | `image-displace` | image-dissolve with {"mode":"ripple"} or "warp". |
 | Image trail | `image-trail` | Seen on too many pages, and it says nothing. hand-label or open-plane give the hand something to do. |
@@ -180,7 +188,7 @@ Their photographs are samples, free for anybody (CC0 or public domain, credited 
 | Pricing as one graph | `price-as-a-line` | Write the table and set it well. the-sentence-is-the-control does it when the price follows from two or three choices. |
 | Progress that becomes a floor | `rising-columns` | Write it: columns on different scrubs, references/motion-craft.md section 10. |
 | Row a mouse can throw | `drag-strip` | Write it: overflow-x with snapping, references/motion-craft.md section 11. |
-| Several panels, one place | `tabs` | Write it: buttons with aria-selected and one panel; the page has its own way. |
+| Several panels, one place | `tabs` | Write it: buttons with aria-selected and one panel; the page has its own way. necked-tabs can be the row of buttons. |
 | Statement that fills in as it is read | `scrub-type` | Write it: opacity per word on a scrub, references/motion-craft.md section 6. |
 | Strips that find their register | `slice-shift` | Seen on too many pages. For a picture that changes take image-dissolve (six ways). |
 | Strips that open under the hand | `strips-that-open` | menu-bands and parting-lines open more, with less. |
@@ -188,7 +196,7 @@ Their photographs are samples, free for anybody (CC0 or public domain, credited 
 | The grid is ruled, filled and withdrawn | `grid-entrance` | Write it: a stagger from the corner that matters, references/motion-craft.md section 8. |
 | The index as the first screen | `index-table` | Write the list your content needs. |
 | The index at the back of the book | `back-of-the-book` | Write it: a list in CSS columns at one small size, running letters above, a number that leads to each entry, and "see …" where a name lives elsewhere. |
-| The menu is a page of its own | `menu-is-a-page` | menu-bands. |
+| The menu is a page of its own | `menu-is-a-page` | menu-bands, or live-covers. |
 | The note stands beside its sentence | `notes-beside-the-line` | read-the-picture points from the words to the place. |
 | The page is put together in front of you | `assemble` | Write it: a Flip from a scattered state, references/motion-craft.md section 9. |
 | The plan is the menu | `plan-key` | Draw the true plan as SVG and link its rooms. camera-on-the-thing moves a view over one; folded-plan opens one. |

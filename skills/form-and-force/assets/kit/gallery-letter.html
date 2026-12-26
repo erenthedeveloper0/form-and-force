@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: a form somebody has already answered</title>
+<!-- The one page of a site that nobody designs: the form. Its header is one shape of tabs, its questions are as large as headlines.
+     The words are samples; the form has no address, so nothing is sent. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Schibsted+Grotesk:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #a9b77b; --ff-ink: #18200d; --ff-tab: #e4ebc6; --ff-tab-glow: #f7fbe4; --ff-wrong: #7d1a0c; --ff-ghost: 30%; --gut: clamp(16px, 2.4vw, 44px); --dur-scene: 900ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 450 clamp(16px, 1.1vw, 20px)/1.35 'Schibsted Grotesk', system-ui, sans-serif; } body { margin: 0; overflow-x: clip; } h1, h2, p { margin: 0; } a { color: inherit; }
+  header { position: sticky; top: 0; z-index: 5; padding: calc(var(--gut) * 0.6) var(--gut); display: flex; justify-content: space-between; align-items: center; gap: 1.4em; } header strong { font: 700 1.5rem/1 'Gowun Batang', serif; }
+  h1 { font: 400 clamp(2.6rem, 6.4vw, 8rem)/0.98 'Gowun Batang', serif; letter-spacing: -0.045em; max-width: 12em; padding: clamp(3rem, 9vw, 10rem) var(--gut) clamp(3rem, 7vw, 8rem); }
+  form { padding: 0 var(--gut) 10vw; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gut); row-gap: clamp(2.6rem, 5vw, 6rem); align-items: end; } form label { display: block; margin-bottom: 0.5em; } form :is(input, textarea) { font: 400 clamp(1.9rem, 4.1vw, 5.2rem)/1.12 'Gowun Batang', serif; letter-spacing: -0.045em; padding-bottom: 0.14em; } .ff-gf-thanks { max-width: 17em; }
+  .a { grid-column: 1 / 8; } .b { grid-column: 8 / 13; } .c { grid-column: 3 / 7; } .d { grid-column: 7 / 13; } .e { grid-column: 1 / 11; } .nights { grid-column: 1 / 8; } .nights > span { display: block; margin-bottom: 0.7em; } .nights [data-ff] { --ff-tab-high: 3.1em; }
+  .send { grid-column: 8 / 13; justify-self: end; font: 400 clamp(1.9rem, 4.1vw, 5.2rem)/1.1 'Gowun Batang', serif; letter-spacing: -0.045em; background: none; border: 0; padding: 0 0 0.1em; color: inherit; cursor: pointer; border-bottom: 3px solid; } .send:is(:hover, :focus-visible) { border-bottom-width: 9px; } .send[disabled] { opacity: 0.4; }
+  @media (max-width: 700px) { header { display: grid; position: relative; } form { row-gap: 3.8rem; } form > :is(p, div, button) { grid-column: 1 / 13 !important; } .send { justify-self: start; } header strong { font-size: 1.3rem; } header [data-ff] { --ff-tab-pad: 0.95em; } .find { display: none; } }
+</style>
+</head>
+<body>
+<header><strong>Withy</strong><nav data-ff="necked-tabs" data-ff-opts='{"hold":"end"}' aria-label="Main"><ul><li><a href="gallery-letter.html" aria-current="page">Weeks</a></li><li><a href="gallery-letter.html#beds">Willow beds</a></li><li><a href="gallery-letter.html#baskets">Baskets</a></li><li><a href="gallery-letter.html#way">The way here</a></li><li class="find"><button type="button" aria-expanded="false" data-ff-word="Close">Search</button></li><li class="find" data-ff-grows><input type="search" aria-label="Search the baskets" placeholder="A basket for eels"></li></ul></nav></header>
+<main><h1>Come for a week and go home with a basket that holds water.</h1>
+<form data-ff="ghost-answer-form" data-ff-thanks="Thank you, {name}. We will write to {email} when the willow is cut, and keep a stool for you by the {seat}.">
+<p class="a" data-ff-field><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required data-ff-ghost="Maud Ferrier"></p>
+<p class="b" data-ff-field><label for="age">Hands that have woven before?</label><input id="age" name="before" data-ff-ghost="Never, not once"></p>
+<p class="c" data-ff-field><label for="seat">Where would you sit?</label><input id="seat" name="seat" required data-ff-say="Anywhere will do: door, stove, window" data-ff-ghost="window"></p>
+<p class="d" data-ff-field><label for="email">Where do we write to?</label><input id="email" name="email" type="email" autocomplete="email" required data-ff-ghost="maud@ferrier.example"></p>
+<p class="e" data-ff-field><label for="what">What should the basket carry?</label><textarea id="what" name="what" rows="2" data-ff-ghost="Eggs on a bicycle, down a road that was never mended"></textarea></p>
+<div class="nights"><span id="n">How many days</span><div data-ff="necked-tabs" data-ff-opts='{"hold":"start"}' role="radiogroup" aria-labelledby="n"><ul><li><label><input type="radio" name="days" value="3"> Three</label></li><li><label><input type="radio" name="days" value="5" checked> Five</label></li><li><label><input type="radio" name="days" value="7"> Seven</label></li><li><label><input type="radio" name="days" value="14"> Fourteen</label></li></ul></div></div>
+<button class="send">Ask for a week</button></form></main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: a page that has a time of day, and a menu made of itself</title>
+<!-- The ground follows the clock of the place; the dial turns it. The menu steps back and shows the chapters as they stand, in the
+     same light. The words are samples, the photographs are CC0 (photographs/credits.json) and hold the place of yours. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&amp;family=Young+Serif&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #f1d7bd; --ff-ink: #35160e; --gut: clamp(16px, 2.6vw, 48px); --dur-scene: 950ms; --ease-travel: cubic-bezier(0.8, 0, 0.12, 1); --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 450 clamp(17px, 1.25vw, 22px)/1.4 'Instrument Sans', system-ui, sans-serif; } body { margin: 0; overflow-x: clip; } h1, h2, p { margin: 0; } a { color: inherit; } img { display: block; width: 100%; object-fit: cover; } h1, h2 { font: 400 clamp(2.4rem, 5.6vw, 7rem)/0.98 'Young Serif', serif; letter-spacing: -0.035em; }
+  .bar { position: absolute; z-index: 5; top: 0; left: 0; right: 0; padding: var(--gut); display: flex; justify-content: space-between; align-items: start; } button { font: inherit; color: inherit; background: none; border: 0; padding: 0.4em 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+  .clock { position: fixed; z-index: 6; right: var(--gut); bottom: var(--gut); display: flex; align-items: center; gap: 0.9em; padding: 0.7em; border-radius: 99px; background: var(--ff-ground); } .clock output { font-size: 1.1em; } .clock [data-ff-now] { padding-right: 1em; } .clock [hidden] { display: none; }
+  .first { min-height: 100svh; padding: 9.5rem var(--gut) var(--gut); display: grid; grid-template-columns: 7fr 5fr; gap: var(--gut); align-items: end; } .first h1 { max-width: 8.5em; align-self: start; } .first p { grid-area: 2 / 1; max-width: 21em; } .first img { grid-area: 1 / 2 / 3 / 3; height: calc(100svh - 9.5rem - var(--gut)); }
+  .rooms { padding: 9rem var(--gut) 8vw; } .rooms h2 { max-width: 11em; margin-bottom: 6vw; } .rooms div { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gut); align-items: end; } .rooms div img:first-child { aspect-ratio: 4 / 5; } .rooms div img { aspect-ratio: 3 / 2; } .rooms p { margin-top: 1.6em; max-width: 26em; }
+  .way { position: relative; min-height: 100svh; } .way img { position: absolute; inset: 0; height: 100%; } .way h2 { position: relative; color: #ffeedd; padding: 9rem var(--gut); max-width: 10em; }
+  .write { min-height: 100svh; padding: 9rem var(--gut) var(--gut); display: grid; align-content: space-between; } .write h2 { max-width: 12em; } .write a { font: 400 clamp(1.7rem, 3vw, 3.8rem)/1.1 'Young Serif', serif; letter-spacing: -0.03em; }
+  @media (max-width: 700px) { .first { grid-template-columns: 1fr; padding-top: 7rem; } .first img { grid-area: auto; height: 52svh; } .first p { grid-area: auto; } .rooms div { grid-template-columns: 1fr; } }
+</style>
+<script>(h=>{var d=new Date,m=sessionStorage.ffHour??d.getHours()*60+d.getMinutes(),t=x=>{var p=x[0].split(':');return p[0]*60+ +p[1]},s=h.filter(x=>t(x)<=m).pop()||h[h.length-1],r=document.documentElement.style;r.setProperty('--ff-ground',s[1]);r.setProperty('--ff-ink',s[2])})(window.ffHours=[["05:30","#c5a7ad","#2d1420"],["08:30","#f3dcc2","#35160e"],["12:30","#f7e6cd","#35160e"],["17:30","#eea878","#3a130c"],["20:00","#6b2a3a","#ffdcc0"],["23:30","#1b1729","#e8cdbb"]])</script>
+</head>
+<body>
+<header class="bar"><a href="#top">Behind the Dune</a><nav data-ff="live-covers" aria-label="Main"><button type="button" data-ff-menu-toggle>Menu</button><ul><li><a href="gallery-hours.html">Arrive</a></li><li><a href="#rooms">Rooms</a></li><li><a href="#way" data-ff-at="0.05">The way over</a></li><li><a href="#write">Write</a></li></ul></nav></header>
+<main id="top">
+<section class="first"><h1>Four rooms behind the last dune</h1><img src="photographs/sample-seadune.webp" alt="Dunes in low sun, running to the horizon"><p>There is no road for the last hour. We come and fetch you before the sand gets warm.</p></section>
+<section class="rooms" id="rooms"><h2>Every room has one chair, and it is the right one</h2><div><img src="photographs/sample-chair.webp" alt="A leather chair by tall windows with white curtains"><div><img src="photographs/sample-curve.webp" alt="A curved dune with two people walking at its foot"><p>The beds face east. One wakes at the hour the page has when it is palest, which in July is ten to five.</p></div></div></section>
+<section class="way" id="way"><img src="photographs/sample-ember.webp" alt="People walking up an orange dune under a blue sky"><h2>Two hours on foot, or one behind a camel that is called Doctor</h2></section>
+<section class="write" id="write"><h2>We read letters in the evening, when it is too dark to rake</h2><p><a href="mailto:rake@example.com">rake@example.com</a></p></section>
+</main>
+<aside class="clock" data-ff="page-hours" aria-label="Time of day"><div data-ff-dial aria-label="Time of day"></div><output data-ff-time></output><button type="button" data-ff-now>Back to now</button></aside>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

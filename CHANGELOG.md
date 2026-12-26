@@ -2,6 +2,31 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.7.3] - 2026-12-26
+
+What runs through a whole site. The kit was strong in single screens and had little for what every page of a site shares: the way round, the light, the mark, the letter at the end. A round of research among sites of 2025 and 2026 proposed parts for exactly that. Each proposal was held against the kit, most of what was taken was rebuilt, and three websites of different kinds were made with the result.
+
+What was proposed, what was taken, changed, put off or turned down, and why, is in [decisions](docs/development/decisions.md#073-what-runs-through-a-whole-site). **It has not been compared blind**, neither with 0.7.2 nor with Claude alone.
+
+### Added
+- **Six moments.** `track-mark`: a word drawn on tracks, so that it can be any width and height and keeps its strokes; it is the loader, the header, a rail beside the reading and the last screen. `live-covers`: the menu is made of the pages themselves, each with its own first screen. `ghost-answer-form`: large questions in which an example answer lies out of focus until one writes, and thanks made of the visitor's own words. `necked-tabs`: links or choices in one shape that parts where one is. `page-hours`: ground and ink follow the clock, and a dial turns it. `crossing-names`: a list of works whose names cross the screen while their pictures change.
+- **One surface.** `blind-relief`: letters let into the page's own ground, seen only by light and shade.
+- **One section.** `beds-from-above`: a plan of beds, plots or rooms, seen from above, that answers when one is chosen.
+- **Three things a part now says about itself**: that it goes through the whole site (`reach`), which neighbour is better and when (`rather`), and who can use it and how (`access`). `kit.mjs show` prints them. `kit.mjs look` begins with the parts that go through the whole site, because they are decided before its first screen.
+- **Three websites** made with this version ([examples](examples/README.md)): Low Light, a lighthouse to sleep in; Hester Rook, letters cut in stone; Foul Weather, films that need bad weather. Each says what it found in the kit, took, changed, turned down and made for itself, and what is weak in it.
+
+### Changed
+- **What runs through the whole site is settled in the plan**, before the first screen: a mark, a way round, a light, or nothing. It is one sentence in the fifth step and no step of its own.
+- **`kit.mjs find` knows the new parts by the words people use.** Of 26 new wishes, written before the entries were first asked, 20 found their part among the first three; after mending the words all 26 do. A wish that is nearly all ordinary ("sticky header that hides on scroll") is answered with the few lines it takes, also when a part shares a word with it.
+- **The film of a part shows it in use**: written into, sent, turned. Before, a form was filmed lying still.
+
+### Fixed
+- **`look.mjs` stopped when a page had a drawing (`<svg>`) as a section by itself**, and filmed no joins.
+- `kit.mjs show` says "nothing" for a moment that loads no library. It used to say GSAP.
+
+### Upgrading
+Nothing to do. Parts that a project already has are its own files.
+
 ## [0.7.2] - 2026-12-26
 
 Better use of what is there. No part was added to the kit. This release asks why sessions with a good kit so often went past it, and mends that; then it looks where pages still show how they were made: between their sections, and in the last few pixels. And it asks one question before a new site: a reference from Awwwards, or a direction of its own.

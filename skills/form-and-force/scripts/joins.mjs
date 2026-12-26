@@ -21,14 +21,14 @@ export const BLOCKS = () => {
     const next = list.flatMap((e) => {
       if (/^(section|article|header|footer)$/i.test(e.tagName) || e.dataset.ff || e.classList.contains('pin-spacer')) return [e];
       // A picture that sticks over several sections is not a section of its own.
-      const kids = [...e.children].filter((k) => flow(k) && !(getComputedStyle(k).position === 'sticky' && !k.innerText.trim())), h = box(e).h, large = kids.filter((k) => box(k).h > vh * 0.4);
+      const kids = [...e.children].filter((k) => flow(k) && !(getComputedStyle(k).position === 'sticky' && !(k.innerText || '').trim())), h = box(e).h, large = kids.filter((k) => box(k).h > vh * 0.4);
       if (h < vh * 1.3 || (holds(e) && large.length < 2)) return [e];
       return large.reduce((a, k) => a + box(k).h, 0) > h * 0.7 && (large.length > 1 || kids.length === 1) ? kids : [e];
     });
     if (next.length === list.length && next.every((e, i) => e === list[i])) break; list = next;
   }
   // Where a sticking section lives, and not where it sticks just now. A stage and the empty stretch it is held over are one scene.
-  const sticks = (e) => getComputedStyle(e).position === 'sticky', bare = (e) => !e.innerText.trim() && !e.querySelector('img,video,canvas,svg,iframe') && getComputedStyle(e).backgroundImage === 'none';
+  const sticks = (e) => getComputedStyle(e).position === 'sticky', bare = (e) => !(e.innerText || '').trim() && !e.matches('img,video,canvas,svg,iframe') && !e.querySelector('img,video,canvas,svg,iframe') && getComputedStyle(e).backgroundImage === 'none';
   const place = (e) => { if (!sticks(e)) return box(e); const was = e.style.position; e.style.position = 'static'; const b = box(e); e.style.position = was; return b; };
   const parts = [];
   for (const e of list.filter((x) => box(x).h > vh * 0.25)) { const last = parts.at(-1), b = place(e); if (last && bare(e) && sticks(last.e)) { last.h += b.h; last.held = last.h > vh * 1.5; } else parts.push({ e, top: b.top, h: b.h, held: holds(e) }); }

@@ -115,6 +115,12 @@ class LookAtAPage(Rendered):
         self.assertNotIn("way", " ".join(got), "an empty stretch is no section")
         self.assertGreater(jpeg_size(Path(self.tmp, "joins.html", "scroll-1.jpg"))[0], 1500, "five moments of each, side by side")
 
+    def test_a_drawing_that_is_a_section_by_itself_does_not_stop_the_film(self):
+        page = Path(tempfile.mkdtemp(dir=self.tmp), "drawn.html")
+        page.write_text('<!doctype html><title>Drawn</title><style>*{margin:0}section,main>svg{display:block;width:100%;height:100vh}</style><main><section id="one"><h1>One</h1></section>'
+                        '<svg viewBox="0 0 90 60" role="img" aria-label="A tower"><rect x="40" y="5" width="10" height="55"/></svg><section id="two"><h2>Two</h2></section></main>')
+        self.assertIn("\nJOINS\n", self.look(str(page), "--only", "scroll"))
+
     def test_what_is_nearly_right_is_measured(self):
         said = self.look("details.html", "--only", "desktop").split("\nDETAILS\n", 1)[1].split("\nASKS\n")[0]
         self.assertRegex(said, r'"Bread is slow work and we " begins at 100 px, "This paragraph starts six " at 106')

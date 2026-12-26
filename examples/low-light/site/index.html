@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Light, a lighthouse to sleep in</title>
+<meta name="description" content="Three beds in a lighthouse on Ytre Holme. The lamp still works, and the page keeps the hour of the island.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1324'/%3E%3Cpath d='M12 13 0 7v13l12-4z' fill='%23ffd98a'/%3E%3Cpath d='M11 30l2-17h6l2 17z' fill='%23f1dcbd'/%3E%3Cpath d='M12 11h8l-4-6z' fill='%23f1dcbd'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/RozhaOne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ff-kit/ff-kit.css"><link rel="stylesheet" href="low.css">
+<script>(h=>{var d=new Date,m=sessionStorage.ffHour??d.getHours()*60+d.getMinutes(),t=x=>{var p=x[0].split(':');return p[0]*60+ +p[1]},s=h.filter(x=>t(x)<=m).pop()||h[h.length-1],r=document.documentElement.style;r.setProperty('--ff-ground',s[1]);r.setProperty('--ff-ink',s[2])})(window.ffHours=[["04:40","#8f7f92","#171320"],["07:30","#d5b9b4","#2a1a20"],["10:00","#c6d6da","#12212b"],["14:00","#a9c4cf","#10202a"],["17:30","#e6b98f","#2b1712"],["19:30","#b4727a","#1a0a10"],["21:00","#2b3152","#f4dcbc"],["23:30","#0e1324","#f1dcbd"]])</script>
+</head>
+<body>
+<a class="skip" href="#main">To the page</a>
+<nav class="way" data-ff="live-covers" aria-label="Main"><button type="button" data-ff-menu-toggle>Menu</button><ul><li><a href="index.html" aria-current=page>Arrive</a></li> <li><a href="rooms.html" data-ff-at=0.42>Rooms</a></li> <li><a href="lamp.html">The lamp</a></li> <li><a href="ask.html">Ask</a></li></ul></nav>
+<main id="main">
+<section class="arrive"><div class="stay"><div class="first">
+<h1><span>Low</span><span>Light</span></h1>
+<div class="scene"><canvas aria-hidden="true"></canvas>
+<div class="house"><img src="img/house.webp" width="1800" height="1110" alt="A white lighthouse with a red gallery behind two low white houses"><img class="out" src="img/lamp-out.webp" width="75" height="88" alt=""></div>
+<svg class="lit" viewBox="0 0 1800 1110" aria-hidden="true"><path d="M1008 832H1081V906H1008ZM1318 780H1367V892H1318ZM1379 780H1437V893H1379ZM1452 780 1489 782V895L1452 896ZM1501 782 1514 783V892L1501 894ZM1612 455Q1616 444 1621 455V513H1612ZM1631 459Q1635 448 1640 459V516H1631Z"/><path d="M1008 786H1081V824H1008Z"/></svg>
+<canvas class="over" aria-hidden="true"></canvas></div>
+<p>A lighthouse on Ytre Holme with three beds in it. The lamp still works, and you may stay up with it.</p>
+</div>
+<div class="coast">
+<div class="say"><h2 id="which">One of these is us</h2><p>No two lights on a coast keep the same time, so that nobody takes one rock for another. Ours gives two short flashes, then thirteen seconds of dark. Press the one you would steer for.</p></div>
+<div class="sea" aria-hidden="true"></div>
+<ul class="lights"><li data-light="iso" style="--x:9%;--h:12px;--c:#ff7a63" data-say="That is Skarv, and red means shallow. The boat keeps well away from it."><button type="button" aria-label="Red, two seconds on and two seconds off"><b></b><i></i></button><span class="code" aria-hidden="true">Iso R 4s</span></li><li data-light="long" style="--x:26%;--h:20px;--c:#ffe9b8" data-say="That is Store Kalv, nine miles off. One long flash every ten seconds."><button type="button" aria-label="One long flash, every ten seconds"><b></b><i></i></button><span class="code" aria-hidden="true">LFl 10s</span></li><li data-light="us" style="--x:46%;--h:30px;--c:#ffe9b8" data-say="Yes. That is your bed: two flashes, and thirteen seconds to fall asleep in."><button type="button" aria-label="Two short flashes, every fifteen seconds"><b></b><i></i></button><span class="code" aria-hidden="true">Fl(2) 15s</span></li><li data-light="quick" style="--x:61%;--h:9px;--c:#9be3bb" data-say="That is only the harbour mole at Holme. Green, quick, impatient."><button type="button" aria-label="Green, quick and without a pause"><b></b><i></i></button><span class="code" aria-hidden="true">Q G</span></li><li data-light="three" style="--x:75%;--h:24px;--c:#ffe9b8" data-say="Close. That is Kjerka: three flashes, not two. People have rowed the wrong way for less."><button type="button" aria-label="Three short flashes, every fifteen seconds"><b></b><i></i></button><span class="code" aria-hidden="true">Fl(3) 15s</span></li><li data-light="dips" style="--x:90%;--h:15px;--c:#ffe9b8" data-say="That is Nordbåen. It is always lit and only blinks, once every six seconds."><button type="button" aria-label="Steady, with a short dark every six seconds"><b></b><i></i></button><span class="code" aria-hidden="true">Oc 6s</span></li></ul>
+<div class="answer" aria-live="polite"><p class="bynight"></p><p class="byday">By day they are only paint. <button type="button">Make it half past ten</button> and count.</p></div>
+</div></div></section>
+<section class="up"><img src="img/lens-wide.webp" width="1600" height="1067" loading="lazy" alt="Rings of cut glass in an iron frame, with small rainbows in their edges"><h2><a href="lamp.html">Stand beside it while it turns</a></h2></section>
+<section class="next"><h2>Then sleep one floor below</h2><p><a href="rooms.html">Three rooms, one on top of the other</a>, with a ladder between them. The boat goes over once a day, and <a href="ask.html">we answer letters on Sundays</a>.</p></section>
+</main>
+<footer class="foot"><p>Low Light is a sample: the house, the island and the other lights are invented. House cut out of “Cape Borda Lighthouse at Dusk” by <a href="https://commons.wikimedia.org/wiki/File:Cape_Borda_Lighthouse_at_Dusk.jpg">Gavin Anderson</a>, CC BY-SA 2.0, its sky and masts taken away. “Fresnel Lens Sankaty Lighthouse” by <a href="https://commons.wikimedia.org/wiki/File:Fresnel_Lens_Sankaty_Lighthouse.jpg">Asknha1894</a>, CC BY-SA 4.0, cropped.</p></footer>
+<aside class="hour" data-ff="page-hours" data-ff-opts='{"place":"Europe/Oslo"}' aria-label="The hour on the island"><div data-ff-dial aria-label="The hour on the island"></div><output data-ff-time></output><button type="button" data-ff-now>Now</button></aside>
+<script src="ff-kit/ff-kit.bundle.js" defer></script><script src="low.js" defer></script>
+</body>
+</html>

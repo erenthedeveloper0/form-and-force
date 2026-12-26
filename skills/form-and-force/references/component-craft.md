@@ -70,6 +70,7 @@ Mega menus, overlay menus, drawers, sticky and scroll-aware headers, in-page ind
 
 - **Premium means:** the menu reveals in a staged order (panel, then groups, then items), direction follows the pointer's travel between top-level items, the current location is always stated, and the narrow version is composed rather than a list in a drawer.
 - **Foundation:** a button with `aria-expanded` and `aria-controls`; Escape closes and returns focus; a short delay before opening on hover and a longer one before closing, so diagonal travel does not close it; arrow keys inside large menus; the page behind is inert while a full overlay is open; scroll is locked without a jump.
+- **Already made:** `live-covers` (the pages themselves as the menu), `menu-bands` (a band for each chapter), `necked-tabs` (links in sight, one shape), `track-mark` and `bar-to-end` (a header that becomes the ending), `thumb-index` (one long page). `kit.mjs show <id>` says which when.
 - **Narrow screens:** the trigger reachable by thumb, targets at 44 px, the overlay closing on route change.
 - **Verify:** `interaction_check.mjs` with an open, Escape and route entry at every width ([motion-craft.md](motion-craft.md) §15).
 
@@ -97,6 +98,7 @@ Accordions, tabs, dropdowns, tooltips, filters and sorting, multi-step and valid
 
 - **Premium means:** height that animates without layout thrash (a grid-rows transition or a measured transform), content that arrives after the container opens, filters whose results move to their new places instead of being replaced, validation that guides instead of scolding.
 - **Foundation:** disclosure buttons with `aria-expanded` that always agree with what is shown; tabs with one selected tab, arrow keys between tabs and panels labelled by their tab; filters that change the URL so a result can be shared, announce the count, and have an empty state; tooltips that open on focus as well as hover and never hold the only copy of information; form fields with visible labels, errors linked to their fields, and nothing lost on an error.
+- **Already made:** a few large questions as a scene of their own: `ghost-answer-form`, with sending, sent, wrong and failed. A login, a checkout, a settings page: write them plainly and fast.
 - **Verify:** the generic probes test disclosure, tabs and dialogs on every page; add the filter and form paths to the inventory.
 
 ## 9. Buttons, hover, cursors, text and loaders

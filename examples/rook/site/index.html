@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-stone="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hester Rook, letters cut in stone</title>
+<meta name="description" content="Hester Rook cuts letters in stone by hand. Write the word and see it cut.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23484d4e'/%3E%3Cpath d='M9 5h4l3 11 3-11h4l-7 22z' fill='%23d5dad6'/%3E%3Cpath d='M16 27V16l3-11h4z' fill='%23262a2b'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/slate.webp" as="image">
+<link rel="stylesheet" href="ff-kit/ff-kit.css">
+<style>
+@font-face { font-family: Marcellus; src: url(fonts/Marcellus-400.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Ysabeau; src: url(fonts/Ysabeau-1-1000.woff2) format('woff2'); font-weight: 1 1000; font-display: swap; }
+:root { --ink: #e9ece8; --edge: clamp(18px, 2.8vw, 48px); --pencil: color-mix(in srgb, var(--ink) 62%, transparent); }
+* { box-sizing: border-box; margin: 0; } html { overflow-x: clip; color: var(--ink); background: #4a4e4e url(img/slate.webp) 0 0 / 1500px; -webkit-text-size-adjust: 100%; } html[data-stone='limestone'] { background: #dfccac url(img/limestone.webp) 0 0 / 1350px; } html[data-stone='marble'] { background: #acaeb6 url(img/marble.webp) 0 0 / 1500px; } html[data-stone='granite'] { background: #a99685 url(img/granite.webp) 0 0 / 900px; }
+body { font: 600 clamp(1.14rem, 1rem + .5vw, 1.6rem)/1.36 Ysabeau, 'Gill Sans', sans-serif; font-variant-numeric: lining-nums; overflow-x: clip; transition: color .8s; } p { text-wrap: pretty; max-width: 25em; } a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; } .skip { position: absolute; left: -999px; } .skip:focus { left: var(--edge); top: 12px; z-index: 9; }
+.slab { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; } html:not(.is-stone) .slab { visibility: hidden; }
+[data-cut] { font-family: Marcellus, 'Times New Roman', serif; font-weight: 400; text-transform: uppercase; line-height: .86; } .is-stone [data-cut] { color: transparent; } .is-stone [data-cut]::selection { background: color-mix(in srgb, var(--ink) 24%, transparent); }
+header { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: calc(var(--edge) * .8) var(--edge); pointer-events: none; } header > * { pointer-events: auto; } header a { font: 400 1.25em/1 Marcellus, serif; text-decoration: none; padding: .4em 0; transition: opacity .3s, visibility .3s; } .is-down header a:not(:focus-visible) { opacity: 0; visibility: hidden; }
+.kinds { --ff-tab: color-mix(in srgb, #16181a 84%, transparent); --ff-tab-ink: #f1efe9; --ff-tab-glow: #ffffff26; --ff-tab-high: 2.4em; --ff-tab-pad: 1.15em; font-size: clamp(.98rem, .9rem + .2vw, 1.12rem); font-weight: 600; }
+section { position: relative; padding: 0 var(--edge); }
+.say { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: calc(var(--edge) * 1.1); } .say h1 { font-size: min(33vw, 48svh); letter-spacing: .005em; margin-left: -.03em; } .say h1 span { display: block; } .say p { position: absolute; right: var(--edge); bottom: calc(var(--edge) * 1.5); width: min(19.5em, 31vw); }
+.word { min-height: 112svh; display: flex; flex-direction: column; justify-content: center; } .word label { display: block; font-size: 1.24em; max-width: 24em; margin-bottom: 1.6em; }
+.rule { position: relative; border-block: 1px solid var(--pencil); height: clamp(5.4rem, 16.4vw, 17rem); } .rule::before { content: attr(data-drawn); position: absolute; inset: 0; display: flex; align-items: center; font: 400 clamp(4.4rem, 13.6vw, 14rem)/1 Marcellus, serif; color: transparent; -webkit-text-stroke: 1.2px var(--pencil); white-space: nowrap; overflow: hidden; pointer-events: none; } .rule:has(input:not(:placeholder-shown))::before, .rule:focus-within::before { visibility: hidden; }
+#word { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; font-size: clamp(4.4rem, 13.6vw, 14rem); line-height: 1; caret-color: var(--ink); outline: none; border-radius: 0; } .rule:has(:focus-visible) { border-block-width: 2px; border-color: var(--ink); }
+.bill { display: grid; grid-template-columns: 7fr 5fr; gap: 20px 5vw; margin-top: 1.7em; } .bill p { max-width: 30em; } .sum { font-size: 1.24em; } .slabs { margin-top: .5em; } .leaf { display: inline-flex; align-items: center; gap: .6em; cursor: pointer; min-height: 30px; } .leaf input { width: 24px; height: 24px; accent-color: #b98a2c; margin: 0; } .ask { display: inline-block; margin-top: .7em; font-size: 1.24em; } .ask[hidden] { display: none; }
+.hard { min-height: 135svh; display: grid; grid-template-columns: 5fr 7fr; align-items: center; } .hard .huge { font-size: min(124svh, 74vw); line-height: .8; justify-self: end; margin-right: -.04em; } .hard h2, .undo h2 + * , .words { max-width: 21em; } .hard h2 { font: 400 clamp(2.2rem, 4.2vw, 4.4rem)/1.04 Marcellus, serif; text-wrap: balance; } .hard p { margin-top: 1.1em; }
+.undo { min-height: 104svh; display: flex; flex-direction: column; justify-content: center; } .undo h2 { position: relative; align-self: flex-start; font-size: 21.6vw; line-height: .86; letter-spacing: .01em; white-space: nowrap; margin-left: -.03em; } .undo span { display: block; } .undo b { position: absolute; left: 52.4%; top: -.98em; font-size: .34em; } .undo div { display: flex; justify-content: flex-end; margin-top: 3em; }
+.wait { min-height: 78svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--edge); } .wait h2 { font-size: 14.5vw; margin-left: -.02em; white-space: nowrap; } .wait .words { margin: 2em 0 0; max-width: 27em; font-size: 1.24em; } footer { padding: 3.4em var(--edge) var(--edge); font-size: .82em; } footer p { max-width: 60em; }
+@media (max-width: 760px) { header { flex-wrap: wrap; gap: 10px; } .kinds { transition: translate .3s; } .is-down .kinds { translate: 0 calc(-1.65em - 10px); } .kinds { --ff-tab-pad: .95em; } .say h1 { font-size: min(51vw, 31svh); } .say p { position: static; width: auto; margin-top: 1.4em; } .word { min-height: 100svh; } .rule { height: 24vw; } .rule::before, #word { font-size: 15.4vw; } .bill { grid-template-columns: 1fr; } .hard { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; } .hard .huge { font-size: 132vw; margin: 0 -.08em .1em 0; align-self: center; } .undo { min-height: 90svh; } .wait h2 { font-size: 23.5vw; white-space: normal; } .undo div { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#say">To the page</a>
+<canvas class="slab" aria-hidden="true"></canvas>
+<header><a href="#say">Hester Rook</a>
+<div class="kinds" data-ff="necked-tabs" data-ff-opts='{"hold":"end"}' role="radiogroup" aria-label="Which stone"><ul><li><label><input type="radio" name="stone" value="slate" checked> Slate</label></li><li><label><input type="radio" name="stone" value="limestone"> Limestone</label></li><li><label><input type="radio" name="stone" value="marble"> Marble</label></li><li><label><input type="radio" name="stone" value="granite"> Granite</label></li></ul></div></header>
+<main>
+<section class="say" id="say"><h1 data-cut><span>Say</span> <span>less</span></h1><p>Hester Rook cuts letters in stone, by hand, one at a time. A letter takes the better part of an hour and is paid for singly, so people find out what they mean.</p></section>
+<section class="word"><label for="word">What must it say? Write slowly. She cuts as you go, and what is cut is cut.</label>
+<div class="rule" data-drawn="GOOD DOG"><input id="word" name="word" data-cut type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder=" "></div>
+<div class="bill"><div><p class="sum" aria-live="polite"></p><p class="slabs" aria-live="polite"></p></div><div><label class="leaf" for="leaf"><input type="checkbox" id="leaf"> Gold leaf, £9 a letter</label><br><a class="ask" href="mailto:hester@example.com" hidden>Ask Hester to cut it</a></div></div></section>
+<section class="hard"><div><h2>S is the hard one</h2><p>It has no straight line to hold on to. She draws it, turns the stone on its head, and if it looks right that way too she picks up the chisel.</p><p>It costs the same as an I. We have talked about this.</p></div><b class="huge" data-cut aria-hidden="true">S</b></section>
+<section class="undo"><h2 aria-label="Mistakes"><span data-cut>Mist&#8202;kes</span><b data-cut>a</b></h2><div><p>In 1998 she left one out, saw it at tea, and set it above the line as the scribes used to. The family was offered a new stone. They wanted this one.</p></div></section>
+<section class="wait"><h2 data-cut>Wait a&nbsp;week</h2><p class="words">If it still says what you mean, write to <a href="mailto:hester@example.com">hester@example.com</a>. The van goes as far as the sea in three directions.</p></section>
+</main>
+<footer><p>Hester Rook is a sample: the cutter, the prices and the mistake are invented. The stones are scans in the public domain: “granite_tile” from <a href="https://polyhaven.com/a/granite_tile">Poly Haven</a>, its joints taken away, for the slate; Travertine009, Marble012 and Granite001A from <a href="https://ambientcg.com">ambientCG</a>.</p></footer>
+<script src="ff-kit/ff-kit.bundle.js" defer></script><script type="module" src="stone.js"></script>
+</body>
+</html>

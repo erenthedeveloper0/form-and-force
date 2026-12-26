@@ -1,6 +1,6 @@
 {
- "about": "What people ask a kit for, in their own words, and what should come up. 'any' is enough when one of them is among the first three; 'none' means that the kit has no business there and has to say so; 'place' means the wish is wide and the answer is a place in the page with everything that works there. 'tuned' was looked at while the search was made. 'held' and 'fresh' were each written afterwards and measured once before anything was changed because of them; 'sites' holds what the three test websites of 0.7.1 asked for while they were made. 'first_look' keeps those numbers, which are the honest ones. Since then their faults have been mended, so all three sets now guard against getting worse. To know how good the search is, write a new set. 'scroll' and 'plans' are from 0.7.2 and are measured otherwise: the reader ranks, so what counts is that the right entry is *described* somewhere in the answer. 'scroll' was looked at while that was built, 'plans' was written afterwards; its words were not put into the catalogue. 'still_wrong' lists wishes that should be refused and are not: their words are the right ones and their meaning is another, which a word search cannot tell.",
- "first_look": {"held": {"wanted": 31, "in_first_three": 21, "first": 16, "refusals": 8, "refused": 5}, "fresh": {"wanted": 29, "in_first_three": 23, "first": 19, "refusals": 9, "refused": 9}, "sites": {"wanted": 13, "in_first_three": 8, "first": 8, "refusals": 3, "refused": 1}, "plans": {"wanted": 33, "in_first_three": 26, "first": 19, "described": 30, "refusals": 7, "refused": 6, "with_the_search_of_0.7.1": {"in_first_three": 21, "first": 16, "described": 23, "refused": 5}}},
+ "about": "What people ask a kit for, in their own words, and what should come up. 'any' is enough when one of them is among the first three; 'none' means that the kit has no business there and has to say so; 'place' means the wish is wide and the answer is a place in the page with everything that works there. 'tuned' was looked at while the search was made. 'held' and 'fresh' were each written afterwards and measured once before anything was changed because of them; 'sites' holds what the test websites of 0.7.1 and 0.7.3 asked for while they were made. 'first_look' keeps those numbers, which are the honest ones. Since then their faults have been mended, so all three sets now guard against getting worse. To know how good the search is, write a new set. 'scroll' and 'plans' are from 0.7.2 and are measured otherwise: the reader ranks, so what counts is that the right entry is *described* somewhere in the answer. 'scroll' was looked at while that was built, 'plans' was written afterwards; its words were not put into the catalogue. 'whole' is from 0.7.3, about its eight new entries and what lies near them; it was written before the entries were first asked. 'still_wrong' lists wishes that should be refused and are not: their words are the right ones and their meaning is another, which a word search cannot tell.",
+ "first_look": {"held": {"wanted": 31, "in_first_three": 21, "first": 16, "refusals": 8, "refused": 5}, "fresh": {"wanted": 29, "in_first_three": 23, "first": 19, "refusals": 9, "refused": 9}, "sites": {"wanted": 13, "in_first_three": 8, "first": 8, "refusals": 3, "refused": 1}, "plans": {"wanted": 33, "in_first_three": 26, "first": 19, "described": 30, "refusals": 7, "refused": 6, "with_the_search_of_0.7.1": {"in_first_three": 21, "first": 16, "described": 23, "refused": 5}}, "whole": {"wanted": 26, "in_first_three": 20, "first": 16, "described": 25, "refusals": 7, "refused": 6}},
  "tuned": [
   {"need": "an organic reveal where one photograph melts into another under the hand", "any": ["liquid-reveal", "image-dissolve"], "group": "surface"},
   {"need": "a loading screen that turns into the first screen instead of disappearing", "any": ["opening"], "group": "opening"},
@@ -150,7 +150,12 @@
   {"need": "pictures come out of the dark as the eyes get used to it", "any": ["darkroom"]},
   {"need": "windows of a house at night, each a different picture", "any": ["lit-windows"]},
   {"need": "the issue's photographs begin as lamps in the dark", "any": ["darkroom", "dots-to-works"]},
-  {"need": "an instrument the visitor can play against the software", "none": true}
+  {"need": "an instrument the visitor can play against the software", "none": true},
+  {"need": "a form to ask for a night that feels like a letter", "any": ["ghost-answer-form"]},
+  {"need": "choose between four stones, and the whole page follows", "any": ["necked-tabs"]},
+  {"need": "the whole site gets dark in the evening and light in the morning", "any": ["page-hours"]},
+  {"need": "letters cut into stone, seen by light only", "any": ["blind-relief"]},
+  {"need": "six films, each fills the screen and its name is huge", "any": ["crossing-names"]}
  ],
  "scroll": [
   {"need": "I need the hero image to transform into the visual anchor of the next section", "any": ["staged-subject", "pass-through", "one-of-many", "set-in-words"]},
@@ -230,8 +235,43 @@
   {"need": "map with store locator and search", "none": true},
   {"need": "pop-up that asks for the email address", "none": true}
  ],
+ "whole": [
+  {"need": "our name should be the header at the top and come back enormous at the very end", "any": ["track-mark", "bar-to-end"]},
+  {"need": "one logo that loads the site, sits at the side while you read and fills the last screen", "any": ["track-mark"]},
+  {"need": "a wordmark that can be squeezed into any shape without looking stretched", "any": ["track-mark"]},
+  {"need": "a festival identity built from one heavy word that is everywhere", "any": ["track-mark", "wood-type", "name-as-doors"]},
+  {"need": "open the menu and see little versions of the actual pages next to each other", "any": ["live-covers"]},
+  {"need": "the page steps back and I can pick another one like a magazine on a table", "any": ["live-covers"]},
+  {"need": "navigation for a site of four pages that shows where I am going before I click", "any": ["live-covers", "menu-bands"]},
+  {"need": "the enquiry form at the end of an architect's site, big and calm", "any": ["ghost-answer-form"]},
+  {"need": "people apply for a residency and should enjoy filling it in", "any": ["ghost-answer-form"]},
+  {"need": "contact form", "any": ["ghost-answer-form"]},
+  {"need": "after sending, thank them with their own words", "any": ["ghost-answer-form"]},
+  {"need": "a booking request for a small guest house", "any": ["ghost-answer-form"]},
+  {"need": "links in the header where the current page is obvious without a colour", "any": ["necked-tabs"]},
+  {"need": "pick a size: small, medium or large, as one nice control", "any": ["necked-tabs", "the-sentence-is-the-control"]},
+  {"need": "a top navigation with a search that unfolds", "any": ["necked-tabs"]},
+  {"need": "the website is morning in the morning and night at night", "any": ["page-hours"]},
+  {"need": "dark mode, but with an idea behind it", "any": ["page-hours"]},
+  {"need": "colours shift from dawn to dusk while somebody turns a dial", "any": ["page-hours"]},
+  {"need": "six films, one after another over the whole screen, and their titles do something clever", "any": ["crossing-names"]},
+  {"need": "an index of projects where the next title turns into the headline", "any": ["crossing-names"]},
+  {"need": "the lettering changes colour exactly where the photograph starts", "any": ["crossing-names"]},
+  {"need": "our initials pressed into plaster", "any": ["blind-relief"]},
+  {"need": "a preloader for an interior architect that shows oak, stone and brass", "any": ["blind-relief"]},
+  {"need": "a footer that is a wall with a barely visible pattern of the monogram", "any": ["blind-relief"]},
+  {"need": "an overview of everything the school offers that looks like a map and not like cards", "any": ["beds-from-above", "folded-plan"]},
+  {"need": "coloured fields with drawings, they close up like a puzzle", "any": ["beds-from-above"]},
+  {"need": "a way around the site that nobody has seen before", "place": "way"},
+  {"need": "a settings form for administrators", "none": true},
+  {"need": "sign up with email and password", "none": true},
+  {"need": "tabs that switch between the description and the reviews", "none": true},
+  {"need": "a mega menu with two hundred categories", "none": true},
+  {"need": "a search page with filters for used cars", "none": true},
+  {"need": "a time zone converter", "none": true},
+  {"need": "clock-in terminal for shift workers", "none": true}
+ ],
  "still_wrong": [
-  {"need": "a switch that turns the page from dark to light", "none": true, "answers": "engraving"},
   {"need": "a moth flies to the light", "none": true, "answers": "pass-through"}
  ]
 }

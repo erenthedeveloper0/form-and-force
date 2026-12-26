@@ -1,0 +1,78 @@
+[
+  {
+    "id": "polyhaven:granite_tile",
+    "files": [
+      {
+        "file": "slate.webp",
+        "width": 1800,
+        "height": 1800
+      }
+    ],
+    "title": "Granite Tile",
+    "creator": "Charlotte Baglioni",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://polyhaven.com/a/granite_tile",
+    "credit": "“Granite Tile” by Charlotte Baglioni, CC0 1.0, via Poly Haven",
+    "generated": false,
+    "query": "granite",
+    "changes": "The joints between the tiles taken away and a grain added, so that it reads as one piece of slate."
+  },
+  {
+    "id": "ambientcg:Travertine009",
+    "files": [
+      {
+        "file": "limestone.webp",
+        "width": 1800,
+        "height": 1800
+      }
+    ],
+    "title": "Travertine 009",
+    "creator": "ambientCG",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://ambientcg.com/a/Travertine009",
+    "credit": "“Travertine 009” by ambientCG, CC0 1.0, via ambientCG.com",
+    "generated": false,
+    "query": "marble",
+    "changes": "Made smaller."
+  },
+  {
+    "id": "ambientcg:Marble012",
+    "files": [
+      {
+        "file": "marble.webp",
+        "width": 1600,
+        "height": 1600
+      }
+    ],
+    "title": "Marble 012",
+    "creator": "ambientCG",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://ambientcg.com/a/Marble012",
+    "credit": "“Marble 012” by ambientCG, CC0 1.0, via ambientCG.com",
+    "generated": false,
+    "query": "marble",
+    "changes": "Made smaller."
+  },
+  {
+    "id": "ambientcg:Granite001A",
+    "files": [
+      {
+        "file": "granite.webp",
+        "width": 1500,
+        "height": 1500
+      }
+    ],
+    "title": "Granite 001 A",
+    "creator": "ambientCG",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://ambientcg.com/a/Granite001A",
+    "credit": "“Granite 001 A” by ambientCG, CC0 1.0, via ambientCG.com",
+    "generated": false,
+    "query": "granite",
+    "changes": "Made smaller."
+  }
+]

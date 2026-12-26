@@ -138,6 +138,16 @@ ALLOWED_MEDIA = {
     **{f"examples/foley/site/img/{file}.webp": "drawn for the page by a script: crumpled foil" for file in ("foil", "foil-tall")},
     **{f"examples/hark/site/img/{layer}{part}.webp": "CC0 1.0, a scanned surface from Poly Haven or ambientCG, made smaller; author and page in examples/hark/site/img/credits.json"
        for layer in ("road", "gravel", "sand", "clay", "rust") for part in ("", "-form")},
+    **{f"examples/{site}/first-screen.webp": f"the first screen of examples/{site}/site, photographed here; its photographs in examples/{site}/site/img/credits.json" for site in ("low-light", "rook", "foul-weather")},
+    **{f"examples/{site}/site/fonts/{file}.woff2": f"{name}, SIL OFL 1.1 (examples/{site}/site/fonts/{file.split('-')[0]}-OFL.txt), the Latin subset as served by Google Fonts"
+       for site, file, name in (("low-light", "RozhaOne-400", "Rozha One"), ("low-light", "RethinkSans-400-800", "Rethink Sans"), ("rook", "Ysabeau-1-1000", "Ysabeau"),
+                                ("foul-weather", "ClimateCrisis-YEAR", "Climate Crisis"), ("foul-weather", "SchibstedGrotesk-400-900", "Schibsted Grotesk"))},
+    "examples/rook/site/fonts/Marcellus-400.woff2": "Marcellus, SIL OFL 1.1 (examples/rook/site/fonts/Marcellus-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
+    **{f"examples/low-light/site/img/{file}.webp": "from a photograph on Wikimedia Commons under CC BY-SA and shared under the same licence; author, page and changes in examples/low-light/site/img/credits.json"
+       for file in ("house", "lamp-out", "lens-close", "lens-wide", "drive")},
+    **{f"examples/foul-weather/site/img/{file}.webp": "Wikimedia Commons (CC BY-SA, CC BY) or WordPress Photo Directory (CC0); author, page, licence and changes in examples/foul-weather/site/img/credits.json"
+       for file in ("force-nine", "burn-off", "swell", "thunder-later", "low-cloud", "standing-water")},
+    **{f"examples/rook/site/img/{file}.webp": "CC0 1.0, a scanned surface from Poly Haven or ambientCG; author, page and changes in examples/rook/site/img/credits.json" for file in ("slate", "limestone", "marble", "granite")},
     "examples/firn/site/fonts/MonaSans.woff2": "Mona Sans, SIL OFL 1.1 (examples/firn/site/fonts/MonaSans-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
     **{f"examples/firn/site/img/{file}.webp": "computed for the page: when the frost reaches each point (upper half) and how thick it is (lower half)" for file in ("frost", "frost-tall")},
     "examples/austre/site/img/stair.webp": "CC0 1.0, https://www.rawpixel.com/image/6049570/free-public-domain-cc0-photo",

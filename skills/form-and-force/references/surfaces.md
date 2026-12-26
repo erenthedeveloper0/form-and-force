@@ -49,12 +49,15 @@ Ask what the subject itself leaves on things: a press leaves ink, a loom leaves 
 | `carved-bar` | A bar, a slab, then the name cut out of it, and the waste falls | Letters and waste as separate pieces cut from one picture of the material | Stone, ice, wood, bread | Thin faces |
 | `written` | A pen writes it in the order of a hand | The middle line of each stroke found in the letters, a brush as wide as the stroke | Notes, signatures | Book faces |
 | `woven-name` | The cloth that this name makes | A weaver's draft read from the letters | Weavers, archives of names | It has to be read as a word |
+| `blind-relief` | Letters let into the page's own ground, seen only by light and shade; real materials inside them | One distance field gives every slope of the moulding; one lamp for the whole page; never more than a tenth of light added or taken | Interiors, stone, stationery, perfume | Thin letters; black or white grounds; used for buttons and cards |
 | A picture inside letters | The place seen through the name | `background-clip: text` on heavy type; `mask` when it must also move | One name, very large | The picture is busy, or the letters are thin |
 | A thing before and behind its name | A cut-out stands in the word | Two copies of the picture, the upper one cut out, the word between | A portrait, a product | The cut is not clean |
 
 ## 4. The page as a material
 
-`held-to-light` makes the page a sheet with a watermark and writing on its back. `marbled` makes the endpaper, a different one for each name. `hanging-threads` lets a photograph run on down the page in its own colours. `material-seam` lets the edge between picture and page tear, wick or crumble. `growth-rings` and `cut-and-whole` draw a true quantity as a cross-section.
+`held-to-light` makes the page a sheet with a watermark and writing on its back. `marbled` makes the endpaper, a different one for each name. `hanging-threads` lets a photograph run on down the page in its own colours. `material-seam` lets the edge between picture and page tear, wick or crumble. `blind-relief` makes it a wall with a mark pressed into it, frames of the same moulding, and a last screen tiled with the mark. `growth-rings` and `cut-and-whole` draw a true quantity as a cross-section.
+
+Light can be the material too: with `page-hours` ground and ink follow the clock, by moods you mix. Then every colour of the page has to come from these two, or one block stays behind in the afternoon.
 
 They set the ground of the site, so decide them before the palette: the ink, the paper and the accent come out of them. Everything above them is print and has to behave like print: no cards, no drop shadows, no glass.
 

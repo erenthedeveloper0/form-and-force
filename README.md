@@ -84,7 +84,7 @@ own: no palette, no typeface, no template.
 | Direction | Three sites imagined, one built: how to find an idea only this subject could have, and the one moment people will describe to a friend | [Guide](docs/guides/direction.md) |
 | The library | Each screen by what stands there and what it teaches. `find` costs a few hundred tokens; `look` photographs the live site on your machine, `film` shows it moving; `compare` lays it beside your page. Before a new site you are asked once: a reference from Awwwards, or a direction of its own | [Guide](docs/guides/references.md) |
 | Material | Photographs, surfaces, light, models and icons from open collections with their credits; drawings from real measures and real maps | [Guide](docs/guides/building.md) |
-| The kit | <span data-count="kit">80</span> pieces: <span data-count="moments">33</span> GSAP moments, <span data-count="surfaces">30</span> WebGL and canvas surfaces that give a picture, a word or a page a body (cast glass, wood type, marbled paper, a photograph in cut paper), and <span data-count="sections">17</span> unusual whole screens to take apart | [Reference](docs/reference/kit.md) |
+| The kit | <span data-count="kit">88</span> pieces: <span data-count="moments">39</span> GSAP moments, <span data-count="surfaces">31</span> WebGL and canvas surfaces that give a picture, a word or a page a body (cast glass, wood type, marbled paper, a photograph in cut paper), and <span data-count="sections">18</span> unusual whole screens to take apart | [Reference](docs/reference/kit.md) |
 | Motion | What moves, why, how heavy it is and in what order; openings that become the page; timings from one decision, GSAP without leaks, a filmstrip of a movement | [Guide](docs/guides/motion.md) |
 | Looking | Every screen as a picture and every join as film, then faults, details and questions; a scale that says what good looks like | [Guide](docs/guides/quality.md) |
 | Depth | <span data-count="references">22</span> references in all, among them typography, creative coding, accessibility, performance and an atlas of <span data-count="patterns">180</span> interface patterns | [Library](docs/reference/library.md) |
@@ -149,8 +149,9 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.7.2, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, 0.7.0 took away nearly half of the
-old kit, 0.7.1 gave screens a body, and 0.7.2 makes the kit easier to find and films what happens between the sections. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
+**0.7.3, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, 0.7.0 took away nearly half of the
+old kit, 0.7.1 gave screens a body, 0.7.2 made the kit easier to find and films what happens between the sections, and
+0.7.3 adds what runs through a whole site: a menu, a mark, a light, a form. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
 three of eight briefs, one run each, judged blind twice. The page made with the skill was preferred in six votes of six (mean marks 8.5, 8.3 and 8.2
 of 10, against 7.9, 6.6 and 7.6). The [evaluation](docs/development/evaluation.md) has everything the judges
 said, also about what was worse. **No version since has been compared**, only looked at by its maker.
@@ -213,7 +214,7 @@ skills/form-and-force/   the skill: everything that ships to users
   assets/kit/            the parts, with a page that shows each of them running
 .claude-plugin/ hooks/   plugin manifest, marketplace, and the one hook that loads the skill
 docs/ site/              the documentation, readable here and built into the site
-examples/                four pages, each with how it was made and what is weak in it
+examples/                thirteen pages, each with how it was made and what is weak in it
 tests/ evals/            free tests; paid evaluations and the published comparison
 research/                the sources and measurements behind the skill
 brand/ tooling/          the identity; validation, packaging, release

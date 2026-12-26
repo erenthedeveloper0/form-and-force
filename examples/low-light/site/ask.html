@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask for a night, Low Light</title>
+<meta name="description" content="Write to the lighthouse. We answer on Sundays.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1324'/%3E%3Cpath d='M12 13 0 7v13l12-4z' fill='%23ffd98a'/%3E%3Cpath d='M11 30l2-17h6l2 17z' fill='%23f1dcbd'/%3E%3Cpath d='M12 11h8l-4-6z' fill='%23f1dcbd'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/RozhaOne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ff-kit/ff-kit.css"><link rel="stylesheet" href="low.css">
+<script>(h=>{var d=new Date,m=sessionStorage.ffHour??d.getHours()*60+d.getMinutes(),t=x=>{var p=x[0].split(':');return p[0]*60+ +p[1]},s=h.filter(x=>t(x)<=m).pop()||h[h.length-1],r=document.documentElement.style;r.setProperty('--ff-ground',s[1]);r.setProperty('--ff-ink',s[2])})(window.ffHours=[["04:40","#8f7f92","#171320"],["07:30","#d5b9b4","#2a1a20"],["10:00","#c6d6da","#12212b"],["14:00","#a9c4cf","#10202a"],["17:30","#e6b98f","#2b1712"],["19:30","#b4727a","#1a0a10"],["21:00","#2b3152","#f4dcbc"],["23:30","#0e1324","#f1dcbd"]])</script>
+</head>
+<body>
+<a class="skip" href="#main">To the page</a>
+<a class="home" href="index.html">Low Light</a>
+<nav class="way" data-ff="live-covers" aria-label="Main"><button type="button" data-ff-menu-toggle>Menu</button><ul><li><a href="index.html">Arrive</a></li> <li><a href="rooms.html" data-ff-at=0.42>Rooms</a></li> <li><a href="lamp.html">The lamp</a></li> <li><a href="ask.html" aria-current=page>Ask</a></li></ul></nav>
+<main id="main">
+<section class="ask"><h1>Ask for a night, and say why</h1>
+<form data-ff="ghost-answer-form" data-ff-thanks="Thank you, {name}. We will light the stove for {nights} and write to {email} on Sunday.">
+<p class="a" data-ff-field><label for="name">Who is coming?</label><input id="name" name="name" autocomplete="name" required data-ff-ghost="Tove, and a very old dog"></p>
+<p class="b" data-ff-field><label for="nights">When, and for how long?</label><input id="nights" name="nights" required data-ff-ghost="two nights in March"></p>
+<p class="c" data-ff-field><label for="email">Where do we answer?</label><input id="email" name="email" type="email" autocomplete="email" required data-ff-ghost="tove@example.net"></p>
+<p class="e" data-ff-field><label for="sleep">What keeps you awake?</label><input id="sleep" name="sleep" data-ff-ghost="The neighbours, mostly"></p>
+<p class="f" data-ff-field><label for="why">Why a lighthouse?</label><textarea id="why" name="why" rows="2" data-ff-ghost="My grandmother could see yours from her kitchen and never found out who was in it"></textarea></p>
+<button class="send">Send it</button></form></section>
+<section class="boat"><h2>The boat waits for the tide and not for you</h2><p>It leaves Holme at half past five, in winter at three. Forty minutes, standing. If the wind is over fourteen metres a second you sleep at the harbour, and we are sorry.</p></section>
+</main>
+<footer class="foot"><p>Low Light is a sample: the house, the island and the other lights are invented. Nothing you write here is sent anywhere.</p></footer>
+<aside class="hour" data-ff="page-hours" data-ff-opts='{"place":"Europe/Oslo"}' aria-label="The hour on the island"><div data-ff-dial aria-label="The hour on the island"></div><output data-ff-time></output><button type="button" data-ff-now>Now</button></aside>
+<script src="ff-kit/ff-kit.bundle.js" defer></script><script src="low.js" defer></script>
+</body>
+</html>

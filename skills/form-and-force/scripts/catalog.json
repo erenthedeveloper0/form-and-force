@@ -1,6 +1,6 @@
 {
  "version": 3,
- "about": "The kit: hard parts that already work, and sections worth reading. A moment or a surface is a file the project takes over (kit.mjs add); a section is a page to read, to look at and to take from. voice says how much of a page a part asks for: loud is the one thing a page is remembered by, scene carries its section, quiet stands beside anything. place says where in a page it does its work. also is what people call it, asks is how a brief puts the need. retired says what left the kit and what to do instead. No entry carries a look.",
+ "about": "The kit: hard parts that already work, and sections worth reading. A moment or a surface is a file the project takes over (kit.mjs add); a section is a page to read, to look at and to take from. voice says how much of a page a part asks for: loud is the one thing a page is remembered by, scene carries its section, quiet stands beside anything. place says where in a page it does its work. reach says that a part goes through the whole site and is decided before its first screen. rather names a neighbour and when it is the better choice. also is what people call it, asks is how a brief puts the need. retired says what left the kit and what to do instead. No entry carries a look.",
  "origins": {
   "taste-skill": {
    "repo": "https://github.com/Leonxlnx/taste-skill",
@@ -81,7 +81,8 @@
     "gsap"
    ],
    "also": "route change, page change, curtain, wipe, barba, view transition, leaving a page, between two pages, from one page to the next, page transitions",
-   "asks": "the site feels like one continuous place; seamless navigation from page to page; no white flash between pages"
+   "asks": "the site feels like one continuous place; seamless navigation from page to page; no white flash between pages",
+   "reach": "site"
   },
   {
    "id": "pass-through",
@@ -197,7 +198,10 @@
     "scrolltrigger"
    ],
    "also": "horizontal scroll, sideways, horizontal project gallery, tracking shot, parallax gallery, dolly, timeline of a year, filmstrip, walk past the work, side scrolling",
-   "asks": "show projects in an unusual way; depth and camera movement between pictures; one continuous shot; not a grid; walk along the work"
+   "asks": "show projects in an unusual way; depth and camera movement between pictures; one continuous shot; not a grid; walk along the work",
+   "rather": {
+    "crossing-names": "there are few works, each with a picture that fills a screen, and the names matter"
+   }
   },
   {
    "id": "flow-round",
@@ -343,8 +347,13 @@
     "warm",
     "css"
    ],
-   "also": "menu overlay, fullscreen menu, full screen navigation, burger menu, hamburger, site navigation, mega menu, accordion menu",
-   "asks": "a menu that is an experience of its own; navigation with pictures; opening the menu is a moment"
+   "also": "menu overlay, fullscreen menu, full screen navigation, burger menu, hamburger, site navigation, accordion menu",
+   "asks": "a menu that is an experience of its own; navigation with pictures; opening the menu is a moment",
+   "reach": "site",
+   "rather": {
+    "live-covers": "the pages exist and each has a first screen worth showing",
+    "necked-tabs": "the links should stay in sight"
+   }
   },
   {
    "id": "staged-subject",
@@ -1041,7 +1050,11 @@
     "css"
    ],
    "also": "side navigation, chapters, table of contents, scroll progress, section markers",
-   "asks": "find one's way in a long page; chapters like a dictionary; reference, report, catalogue, handbook"
+   "asks": "find one's way in a long page; chapters like a dictionary; reference, report, catalogue, handbook",
+   "reach": "site",
+   "rather": {
+    "necked-tabs": "the site has pages and not chapters"
+   }
   },
   {
    "id": "live-sentence",
@@ -1091,7 +1104,10 @@
     "css"
    ],
    "also": "calculator, fill in the blanks, quote, estimate, mad libs, natural language form, price calculator, price for so many people and nights, booking request in a sentence",
-   "asks": "ask for a quote without a form; price that answers; conversational; booking a room, a crew, a van; a price or a saving that depends on how large it is"
+   "asks": "ask for a quote without a form; price that answers; conversational; booking a room, a crew, a van; a price or a saving that depends on how large it is",
+   "rather": {
+    "ghost-answer-form": "something has to be sent"
+   }
   },
   {
    "id": "opening",
@@ -1135,7 +1151,8 @@
     "reveal"
    ],
    "also": "intro, intro animation, first visit, splash screen, loading screen, page load, percent counter, logo reveal, entrance, start of the site, welcome screen, spinner, before the site appears",
-   "asks": "a loading screen that turns into the first screen; preloader that becomes the hero; the wait is part of the page; an entrance with a beginning and an end; fashion brand preloader with photographs"
+   "asks": "a loading screen that turns into the first screen; preloader that becomes the hero; the wait is part of the page; an entrance with a beginning and an end; fashion brand preloader with photographs",
+   "reach": "site"
   },
   {
    "id": "procession",
@@ -1657,7 +1674,11 @@
     "gsap"
    ],
    "also": "sticky bar, floating bar, pill navigation, dock, floating button, bottom bar, call to action, contact, closing screen, big footer, giant wordmark, mobile menu, expands into footer, booking bar, full screen menu",
-   "asks": "an ending people remember; the footer as a last scene; booking that is always at hand; navigation that does not cover the page; menu and footer are the same thing; close the page with one action"
+   "asks": "an ending people remember; the footer as a last scene; booking that is always at hand; navigation that does not cover the page; menu and footer are the same thing; close the page with one action",
+   "reach": "site",
+   "rather": {
+    "track-mark": "the name itself should become the ending"
+   }
   },
   {
    "id": "drawer",
@@ -2408,7 +2429,10 @@
     "organic"
    ],
    "also": "blinds, venetian blind, shadow on a wall, leaf shadows, shadow of a tree, dappled light, sun through a window, light and shadow, morning light, evening light, golden hour",
-   "asks": "sunlight falling into the page; an afternoon; warm, slow, domestic; time of the day; a wall as a stage for a few words"
+   "asks": "sunlight falling into the page; an afternoon; warm, slow, domestic; time of the day; a wall as a stage for a few words",
+   "rather": {
+    "page-hours": "the whole page, and not one wall, should have an hour"
+   }
   },
   {
    "id": "unfold",
@@ -2957,7 +2981,11 @@
     "layered"
    ],
    "also": "watermark, handmade paper, laid paper, backlit paper, hold to the light, translucent paper, banknote, authenticity, hidden drawing, see-through page, letterhead, secret message, paper texture",
-   "asks": "stationery, a paper mill, a notary, an archive, a letter; something hidden in the page; proof that it is genuine; an opening that is quiet and still a surprise; paper as the ground of a whole site; something only curious people find; an easter egg"
+   "asks": "stationery, a paper mill, a notary, an archive, a letter; something hidden in the page; proof that it is genuine; an opening that is quiet and still a surprise; paper as the ground of a whole site; something only curious people find; an easter egg",
+   "reach": "site",
+   "rather": {
+    "blind-relief": "the material is a wall and not a sheet"
+   }
   },
   {
    "id": "marbled",
@@ -3193,7 +3221,11 @@
    ],
    "also": "progress bar, loading bar, carving, sculpt, chisel, cut out letters, letters from stone, marble name, ice, slab, block, offcuts, debris, shatter, break off, wordmark reveal, material lettering, text filled with an image, masked text",
    "asks": "a preloader for a quarry, a stonemason, a joiner, an ice house, a chocolate maker; the loading bar turns into the logo; the name is made out of the material; an entrance with weight; something being made while one waits",
-   "dpr": "2 device pixels per CSS pixel, not 1.5: what stays is a word at display size, beside the type of the page"
+   "dpr": "2 device pixels per CSS pixel, not 1.5: what stays is a word at display size, beside the type of the page",
+   "rather": {
+    "blind-relief": "the name should be in the page and not in front of it",
+    "track-mark": "the letters should be flat and go through the whole site"
+   }
   },
   {
    "id": "parting-lines",
@@ -3510,7 +3542,10 @@
     "webgl"
    ],
    "also": "map, festival map, venue plan, city map, how to get there, directions",
-   "asks": "how to get there; a festival, an island, a campus, a trail; practical and beautiful; a sheet one is handed at the gate"
+   "asks": "how to get there; a festival, an island, a campus, a trail; practical and beautiful; a sheet one is handed at the gate",
+   "rather": {
+    "beds-from-above": "there is no real map and the way about should look like one"
+   }
   },
   {
    "id": "name-as-doors",
@@ -3555,7 +3590,11 @@
     "css"
    ],
    "also": "portfolio hero, navigation in the name, studio hero, first screen with links, image inside letters, text mask with photographs, letters as windows, interactive logo, hover reveals a picture",
-   "asks": "interactive brand identity; a studio whose name shows the work; navigation is the hero; layered images and type; experimental homepage"
+   "asks": "interactive brand identity; a studio whose name shows the work; navigation is the hero; layered images and type; experimental homepage",
+   "rather": {
+    "track-mark": "the name should go on through the whole page",
+    "beds-from-above": "the chapters can be drawn and there are more of them than letters"
+   }
   },
   {
    "id": "billing-block",
@@ -3861,7 +3900,10 @@
     "css"
    ],
    "also": "footer, big footer, unforgettable footer, closing section, contact, next pages, where to go next, house at night, facade, building, windows, hotel, neighbourhood, team",
-   "asks": "a footer people remember; a warm goodbye; say who is there; the way on is worth looking at; hotel, studio, housing, community, publisher; an end that is warm, coming home, good night"
+   "asks": "a footer people remember; a warm goodbye; say who is there; the way on is worth looking at; hotel, studio, housing, community, publisher; an end that is warm, coming home, good night",
+   "rather": {
+    "ghost-answer-form": "the page ends with a question to the visitor"
+   }
   },
   {
    "id": "test-strip",
@@ -3952,11 +3994,517 @@
    ],
    "also": "tracing paper, vellum, blueprint, site plan, architectural drawing, overlay, layers, sketch over a photo, how a project developed, iterations, design process, contour lines, floor plan, sketches over the site photo, sheets to lift off",
    "asks": "an architecture studio explains a project; the process of a design, step by step; one house told by its decisions; layers one can take off; landscape, engineering, town planning; the thinking behind it; how a building was designed"
+  },
+  {
+   "id": "track-mark",
+   "name": "One name for the whole frame",
+   "does": "A brand name of plain blocks is the loader, then the bar across the top, then a rail at the side while one reads, and fills the last screen",
+   "kind": "moment",
+   "voice": "loud",
+   "reach": "site",
+   "place": [
+    "way",
+    "end",
+    "opening",
+    "first"
+   ],
+   "job": "The letters are drawn on columns and rows that have weights, so the name can take any proportion and its stems do not swell. It rises from the foot of the screen while the page loads, goes up to be the header, gives up its width as one scrolls until it is a rail down the side, and on the last screen it is the wall over the address. Letters make room under the hand.",
+   "principle": "One thing does all the framing, so the page needs no other ornament and the ending has been there since the first second.",
+   "needs": "A name of three to seven letters that may be drawn in plain blocks, one flat ground under the text, and a page that keeps every other headline light.",
+   "not": "Not for a firm whose existing logo has to stand; not beside a second heavy headline or a ghost letter in the background; not for a name of ten letters",
+   "reduced": "A plain header that scrolls away, and the wall drawn at the end.",
+   "narrow": "Stays a strip across the top, no rail, and opens into the last screen.",
+   "gsap": [],
+   "markup": "<header data-ff=\"track-mark\"><a href=\"/\">Silo</a></header> … <footer data-ff-mark-end>…</footer>",
+   "source": "assets/kit/moments/track-mark.js",
+   "rather": {
+    "bar-to-end": "the bar has links in it, or the logo is given",
+    "carved-bar": "the name is to be an object with depth",
+    "liquid-mark": "the mark is a drawing and not letters",
+    "name-as-doors": "the letters are to be the way into the chapters"
+   },
+   "tags": [
+    "brand",
+    "studio",
+    "agency",
+    "portfolio",
+    "culture",
+    "event",
+    "campaign",
+    "architecture",
+    "music",
+    "footer",
+    "ending",
+    "opening",
+    "loader",
+    "preloader",
+    "scroll",
+    "hover",
+    "pointer",
+    "typographic",
+    "oversized-type",
+    "graphic",
+    "bold",
+    "flat",
+    "swiss",
+    "css"
+   ],
+   "also": "stretching logo, logo that stretches, kinetic logo, responsive logo, elastic wordmark, squeezed letters, wordmark that takes any shape, header logo, giant footer logo, giant footer wordmark, full-width wordmark, logo header, sidebar logo, block letters, modular type, wordmark preloader",
+   "asks": "the logo is the header and the footer; the name fills the whole width; one mark that goes through the whole site; the brand name as architecture; a footer with a gigantic name; an identity made of one heavy word for a festival, a label or a studio",
+   "webgl": 0,
+   "cost": "low",
+   "access": "One link with the name as its text; the drawing is hidden from screen readers."
+  },
+  {
+   "id": "live-covers",
+   "name": "A menu made of the pages themselves",
+   "does": "Pressing Menu makes the page step back; it and the site's other pages stand side by side as tall cropped covers, and the pressed one grows into the page",
+   "kind": "moment",
+   "voice": "scene",
+   "reach": "site",
+   "place": [
+    "way",
+    "between"
+   ],
+   "job": "The page one is on shrinks to a tall cover and the others come in beside it, each showing its own real first screen at a size one can read. The cover under the hand widens and the others give way. Pressed, it grows to the edges and is the page.",
+   "principle": "The menu shows where one would go and not a word for it, and it never has to be drawn or kept up to date.",
+   "needs": "Two to five pages or chapters whose first screens differ from each other; a first screen that stands without script.",
+   "not": "Not for a site whose pages all begin alike, or with more than five; not to cover up weak first screens: it shows them side by side",
+   "reduced": "The covers are there at once and a press is a plain link.",
+   "narrow": "One cover at a time, pulled sideways, the next one showing at the edge.",
+   "gsap": [],
+   "markup": "<nav data-ff=\"live-covers\" aria-label=\"Main\"><button type=\"button\" data-ff-menu-toggle>Menu</button><ul><li><a href=\"/\" aria-current=\"page\">Places</a></li> <li><a href=\"/rooms.html\">Rooms</a></li> <li><a href=\"#letter\">Write</a></li></ul></nav>",
+   "source": "assets/kit/moments/live-covers.js",
+   "rather": {
+    "menu-bands": "the chapters have one fact or one picture each and their pages look alike",
+    "necked-tabs": "the links should simply stay in sight",
+    "thumb-index": "it is one long page with chapters",
+    "open-plane": "there are twenty places to go and wandering is the point"
+   },
+   "tags": [
+    "navigation",
+    "interface",
+    "portfolio",
+    "studio",
+    "agency",
+    "place",
+    "hospitality",
+    "culture",
+    "editorial",
+    "architecture",
+    "brand",
+    "click",
+    "hover",
+    "keyboard",
+    "full-bleed",
+    "image-first",
+    "layered",
+    "cinematic",
+    "minimal",
+    "css"
+   ],
+   "also": "menu overlay, fullscreen menu, page previews, live preview menu, menu with thumbnails, page thumbnails, mission control, app switcher, card view of pages, zoom out menu, hamburger menu, menu with screenshots",
+   "asks": "a menu that shows the pages; navigation that previews where it leads; step back and see the whole site; opening the menu should feel like leaving the page and seeing all of them; pick a page like a magazine on a table",
+   "webgl": 0,
+   "cost": "low",
+   "access": "A button with aria-expanded, real links, Escape and arrow keys, the page behind is inert, the covers are hidden from screen readers."
+  },
+  {
+   "id": "ghost-answer-form",
+   "name": "A form somebody has already answered",
+   "does": "Large form fields in which an example answer lies out of focus until one writes; once sent, the answers leave their lines and form one sentence of thanks",
+   "kind": "moment",
+   "voice": "scene",
+   "place": [
+    "end",
+    "words"
+   ],
+   "job": "Every question is as large as a headline, and in its field an answer already lies there, blurred, as if somebody had been here before. With the first key the ghost goes like breath and one's own words stand in its place. A mistake is said on leaving the field, never while one writes. When it has been sent, the visitor's own words travel into the sentence that thanks them.",
+   "principle": "An example answer says how much and in what tone to write, which no label and no asterisk does.",
+   "needs": "Three to eight questions with a true example answer for each, an address that receives the form, and a sentence of thanks that uses one or two answers.",
+   "not": "Not for a login, a checkout or a search, where speed is everything; not with instructions in place of answers",
+   "reduced": "The ghost is there or it is not, and the thanks stand at once.",
+   "narrow": "The same, one field below the other, with room between them for a remark.",
+   "gsap": [],
+   "markup": "<form data-ff=\"ghost-answer-form\" action=\"/apply\" method=\"post\" data-ff-thanks=\"Thank you, {name}. …\"><p data-ff-field><label for=\"name\">Full name</label> <input id=\"name\" name=\"name\" required data-ff-ghost=\"Ines Aurell\"></p> … <button>Send it</button></form>",
+   "source": "assets/kit/moments/ghost-answer-form.js",
+   "rather": {
+    "live-sentence": "the visitor should play with one sentence and send nothing",
+    "the-sentence-is-the-control": "the answers are choices that change a product and its price"
+   },
+   "tags": [
+    "brand",
+    "studio",
+    "agency",
+    "portfolio",
+    "hospitality",
+    "education",
+    "culture",
+    "event",
+    "food",
+    "service",
+    "footer",
+    "ending",
+    "contact",
+    "form",
+    "input",
+    "keyboard",
+    "typographic",
+    "oversized-type",
+    "quiet",
+    "minimal",
+    "editorial",
+    "css"
+   ],
+   "also": "contact form, inquiry form, enquiry form, application form, booking request, rsvp, reservation request, apply form, project brief form, contact page, large inputs, typographic form, form with big type, floating placeholder",
+   "asks": "a contact page that is not boring; people should apply for a residency or a place, enquire, invite themselves or tell us about their project; a form that belongs to the design, or that feels like writing a letter; ask for a night, a room or a week; the last screen asks something; a thank-you that remembers what one wrote",
+   "webgl": 0,
+   "cost": "low",
+   "access": "Every field keeps its label; the ghost is hidden from screen readers; what is wrong is tied to its field and spoken; the thanks take the focus.",
+   "play": [
+    [
+     "click",
+     "[name=name]"
+    ],
+    [
+     "type",
+     "[name=name]",
+     "Ida Holm"
+    ],
+    [
+     "type",
+     "[name=before]",
+     "Twice, badly"
+    ],
+    [
+     "type",
+     "[name=seat]",
+     "stove"
+    ],
+    [
+     "type",
+     "[name=email]",
+     "ida@holm.example"
+    ],
+    [
+     "click",
+     "button.send"
+    ],
+    [
+     "wait"
+    ]
+   ]
+  },
+  {
+   "id": "necked-tabs",
+   "name": "One shape that parts where one is",
+   "does": "A row of links or choices drawn as a single shape; the chosen one stands apart, held by a thin neck, and the one under the hand makes the same room",
+   "kind": "moment",
+   "voice": "quiet",
+   "reach": "site",
+   "place": [
+    "way",
+    "product"
+   ],
+   "job": "The header's links share one outline. Where one is, the shape has pulled apart and a neck joins the two halves; the link under the hand does the same and a light follows the pointer inside the shape. A search field grows out of its button on a neck of its own. The same shape serves as a choice in a form or over a product.",
+   "principle": "The state is a distance and not a colour, so it can be seen by everybody and belongs to no style but the page's.",
+   "needs": "Two to seven short words of one line, and a ground the shape stands out from.",
+   "not": "Not where three plain words in the text's own type are the better header; not with icons and labels in two lines",
+   "reduced": "The gaps jump.",
+   "narrow": "The row can be pulled sideways, with the chosen one in sight.",
+   "gsap": [],
+   "markup": "<nav data-ff=\"necked-tabs\" aria-label=\"Main\"><ul><li><a href=\"/\" aria-current=\"page\">Baskets</a></li> <li><a href=\"/beds\">Willow beds</a></li> …</ul></nav>",
+   "source": "assets/kit/moments/necked-tabs.js",
+   "rather": {
+    "menu-bands": "opening the menu should be a moment",
+    "live-covers": "the pages are few and each looks different",
+    "bar-to-end": "the header should go somewhere in the end"
+   },
+   "tags": [
+    "navigation",
+    "interface",
+    "header",
+    "product",
+    "commerce",
+    "brand",
+    "studio",
+    "culture",
+    "food",
+    "service",
+    "saas",
+    "hover",
+    "pointer",
+    "click",
+    "keyboard",
+    "graphic",
+    "playful",
+    "soft",
+    "shape",
+    "css"
+   ],
+   "also": "header navigation, nav bar, navbar, pill navigation, pill nav, segmented control, tab bar, toggle group, switcher, gooey menu, metaball menu, liquid tabs, navigation with search, expanding search",
+   "asks": "a header navigation with a character of its own; which page am I on, without colouring the link; pick a size, small, medium or large, or a number of nights, in one control; choose between a few materials, stones or kinds, and the page follows; a small interface detail people notice; a search field that opens out of the header",
+   "webgl": 0,
+   "cost": "low",
+   "access": "The page's own links, buttons or radios with aria-current, aria-pressed or checked; the shape is decoration.",
+   "play": [
+    [
+     "top"
+    ],
+    [
+     "hover",
+     "header li:nth-child(3) a"
+    ],
+    [
+     "click",
+     "header li:nth-child(4) a"
+    ],
+    [
+     "click",
+     "header button"
+    ]
+   ]
+  },
+  {
+   "id": "page-hours",
+   "name": "A page that has a time of day",
+   "does": "Ground and ink of the whole page follow the clock from dawn to night, and a small dial lets the visitor turn the hour",
+   "kind": "moment",
+   "voice": "quiet",
+   "reach": "site",
+   "place": [
+    "ground",
+    "way",
+    "first"
+   ],
+   "job": "The page takes its colours from a day you mix: a few moods, each a ground and an ink at an hour. It shows the hour it is now, here or at the place it is about. A dial of one circle and one dot turns the day, by hand or by arrow keys, and every colour goes with it. The photographs do not change, so they glow in the evening.",
+   "principle": "Light says more about a place than an adjective, and the page is never quite the same twice.",
+   "needs": "Four to six moods mixed out of the subject's own colours, a page whose colours all come from one ground and one ink, and a reason why the hour matters here.",
+   "not": "Not over a brand colour that must not move; not for a tool people work in all day",
+   "reduced": "The colours are those of the hour and jump when the dial is turned.",
+   "narrow": "The same dial, at the size of a thumb.",
+   "gsap": [],
+   "markup": "<div data-ff=\"page-hours\"><div data-ff-dial aria-label=\"Time of day\"></div> <output data-ff-time></output> <button type=\"button\" data-ff-now>Back to now</button></div>",
+   "source": "assets/kit/moments/page-hours.js",
+   "rather": {
+    "window-light": "the light should fall through a window and move over the page",
+    "lit-windows": "only the end of the page is to be evening",
+    "engraving": "one picture is to go from day to night"
+   },
+   "tags": [
+    "place",
+    "hospitality",
+    "culture",
+    "food",
+    "brand",
+    "portfolio",
+    "music",
+    "editorial",
+    "clock",
+    "light",
+    "colour",
+    "background",
+    "ambient",
+    "drag",
+    "keyboard",
+    "quiet",
+    "warm",
+    "atmospheric",
+    "cinematic",
+    "css"
+   ],
+   "also": "time of day theme, day and night, sunrise and sunset, dawn to dusk, light and dark mode, dark mode, theme switch, dark mode switch, theme toggle, light and dark theme, local time, colour of the hour, ambient colour, clock dial, golden hour",
+   "asks": "the site changes with the time of day; the page should feel like evening; it is always the hour of that place; a hotel, a bar, a lighthouse; morning in the morning and night at night; dark mode that is more than a switch; the background colour follows the sun",
+   "webgl": 0,
+   "cost": "low",
+   "access": "The dial is a range input: arrow keys, spoken as a time. Ink and ground are kept at 4.5 to 1 at every minute.",
+   "play": [
+    [
+     "top"
+    ],
+    [
+     "set",
+     "[data-ff-dial] input",
+     420
+    ],
+    [
+     "set",
+     "[data-ff-dial] input",
+     1170
+    ],
+    [
+     "set",
+     "[data-ff-dial] input",
+     1380
+    ]
+   ]
+  },
+  {
+   "id": "crossing-names",
+   "name": "Names that cross and become titles",
+   "does": "Large names wait at the lower right; each in turn shrinks, crosses the middle line while its picture rises, and is the title at the upper left",
+   "kind": "moment",
+   "voice": "loud",
+   "place": [
+    "work",
+    "first",
+    "story"
+   ],
+   "job": "One held screen is the whole index. The names still to come stand large below; the next gets small and crosses beside the firm's own name while its picture comes up from the foot of the screen; at the other side it is large again and names what one sees. Each picture has all the names in its own ink, so the letters change colour exactly at the edge of the picture, in the middle of a letter if need be.",
+   "principle": "List, progress and title are the same words, so one always knows what comes next and nothing has to be explained.",
+   "needs": "Four to ten works with short names, and for each a picture or a silent film that fills a screen and is calm where the names stand.",
+   "not": "Not for works that need a line of explanation each; not with small or upright pictures; not with names of five words",
+   "reduced": "A list of links, each with its picture.",
+   "narrow": "The same, with the names at an eighth of the width.",
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "cost": "mid",
+   "markup": "<section data-ff=\"crossing-names\"><ol><li><a href=\"/red-ridge\">Red Ridge</a><img src=\"…\" alt=\"…\"></li> …</ol><p data-ff-line><span>North</span><span>&amp;</span><span>Salt</span></p></section>",
+   "source": "assets/kit/moments/crossing-names.js",
+   "rather": {
+    "long-take": "the pictures are of many sizes and the walk past them is the point",
+    "staged-subject": "it is one subject and not a set",
+    "pass-through": "there are two pictures and not six",
+    "coil": "the pictures are small and there are many",
+    "the-hang": "the works have a true size"
+   },
+   "tags": [
+    "portfolio",
+    "film",
+    "studio",
+    "agency",
+    "architecture",
+    "music",
+    "culture",
+    "project-index",
+    "scroll",
+    "pinned",
+    "video",
+    "full-bleed",
+    "image-first",
+    "oversized-type",
+    "typographic",
+    "cinematic"
+   ],
+   "also": "project index, project list, full screen project list, project scroller, scrolling titles, film index, film showreel, showreel index, films full screen, title sequence, credits, clip-path wipe, colour changing text, text changes colour over images",
+   "asks": "show our films or projects one after another, full screen; the list of works is the experience; a portfolio of six projects with strong photographs; the titles of the films do something; the next title turns into the headline; a director, a production company, an architect; the next project comes up from below",
+   "webgl": 0,
+   "access": "The list of links stays in the page and has the focus; a focused name is scrolled to. The drawn names are hidden from screen readers."
+  },
+  {
+   "id": "blind-relief",
+   "name": "Pressed into the wall, with no ink",
+   "does": "Letters let into the page's own ground like plaster, seen only by light and shade; inside them the firm's own materials follow one another as the page loads",
+   "kind": "surface",
+   "voice": "scene",
+   "reach": "site",
+   "place": [
+    "opening",
+    "end",
+    "ground",
+    "first"
+   ],
+   "job": "The page's plain ground becomes a wall. A mark of two or three letters is let into it inside a moulded frame, and the materials the business works in open one after another within the letters. The same moulding goes round a photograph. At the end the whole wall is tiled with the mark, blind, and the lamp comes round it as one scrolls and leans to the hand.",
+   "principle": "No line and no colour is added: it is the page itself that has a depth, which is how printed matter shows that it cost something.",
+   "needs": "Two or three bold wide letters or a solid drawing, a mid-toned or pale plain ground, and for the loader two to four close photographs of real materials.",
+   "not": "Not on a black or a white ground, where there is no room for light or shade; not with thin letters; not as buttons and cards: that is an old fashion, and it cannot be read",
+   "reduced": "The lamp stands still and the last sheet is in.",
+   "narrow": "The same, with larger rows on the wall.",
+   "cost": "mid",
+   "webgl": 1,
+   "dpr": "a mark has 2 device pixels per CSS pixel, not 1.5: its moulding is a few pixels wide and lies round the edges of letters. Walls and frames stay at 1.5",
+   "markup": "<span class=\"wordmark\" data-ff=\"blind-relief\">HB <img data-ff-sheet src=\"stone.webp\" alt=\"\"> <img data-ff-sheet src=\"walnut.webp\" alt=\"\"></span>",
+   "source": "assets/kit/surfaces/blind-relief.js",
+   "rather": {
+    "carved-bar": "the name should be a solid thing one can walk round",
+    "held-to-light": "the material is paper and something is hidden in it",
+    "raking-light": "a photograph or a drawing is to become the surface",
+    "wood-type": "the letters are inked and printed"
+   },
+   "tags": [
+    "brand",
+    "architecture",
+    "interior",
+    "craft",
+    "studio",
+    "opening",
+    "loader",
+    "preloader",
+    "footer",
+    "ending",
+    "background",
+    "light",
+    "pointer",
+    "scroll",
+    "texture",
+    "material",
+    "relief",
+    "quiet",
+    "minimal",
+    "tactile",
+    "layered",
+    "webgl"
+   ],
+   "also": "emboss, embossed, deboss, debossed logo, letterpress, blind stamp, blind embossing, plaster, stucco, moulding, bas-relief, engraved in stone, pressed paper, tone on tone, monogram pattern, monogram wallpaper, material samples, swatches, logo mask with images",
+   "asks": "a preloader for an interior architect, a stonemason, a stationer or a perfume; the footer is a wall; quiet luxury without gold; show the materials we work with inside the logo; the background should feel like a real wall; tactile, but without a texture picture",
+   "access": "The letters stay text; sheets are decoration. Words on the wall keep their contrast: it adds or takes a tenth of the light at most."
+  },
+  {
+   "id": "beds-from-above",
+   "name": "The plan is the menu",
+   "does": "A sentence in a square shrinks to a small gate while eight coloured fields of unequal size close in round it, each drawn in two tones as its subject; pressed, one grows over the plan",
+   "kind": "section",
+   "place": [
+    "way",
+    "first"
+   ],
+   "job": "An allotment garden from above is first screen, index and menu at once. Every edge meets another edge. Leeks, beans and hives are drawn as they look from the air, in two tones each; the hand takes the colour away and leaves the line. A pressed bed grows over the others and more of its rows come in, because the drawing keeps its size.",
+   "principle": "The drawings are made for one subject, so each field shows what it is about before one has read its name, and the middle is always the way back.",
+   "needs": "Six to ten subjects that can each be drawn in two tones from two to five shapes, and somebody who draws them.",
+   "not": "Not a grid of cards with an icon and two lines of text: one word and one drawing, square corners, almost no gap",
+   "reduced": "The plan stands closed from the start.",
+   "narrow": "Two columns of unequal widths, the gate a lane between them.",
+   "uses": [],
+   "source": "assets/kit/sections/beds-from-above.html",
+   "rather": {
+    "menu-bands": "there is a photograph for each chapter and nothing drawn",
+    "name-as-doors": "the name has as many letters as there are chapters",
+    "folded-plan": "there is a real map or programme"
+   },
+   "tags": [
+    "layout",
+    "navigation",
+    "brand",
+    "education",
+    "food",
+    "community",
+    "culture",
+    "place",
+    "event",
+    "index",
+    "first-screen",
+    "illustration",
+    "drawing",
+    "pattern",
+    "graphic",
+    "playful",
+    "bold",
+    "colourful",
+    "scroll",
+    "hover",
+    "click",
+    "css"
+   ],
+   "also": "tile map, bento grid, mosaic, coloured tiles, brand guidelines index, illustrated grid, patterns, map of sections, block grid, tiles that close in, colour blocks, puzzle, jigsaw",
+   "asks": "an index that is a picture; brand guidelines with eight chapters; sections shown as illustrations; an overview of everything we do, without cards; a garden, a market, a school, a neighbourhood; the home page is a map of the site",
+   "cost": "low",
+   "access": "Eight buttons with aria-expanded, Escape and the gate lead back."
   }
  ],
  "ordinary": {
   "was": "An ordinary part of a site",
-  "words": "contact form, order form, form with validation, newsletter, signup, sign up form, login, log in, sign in, password, checkout, shopping cart, search field, search with filters, filters and results, sortable table, invoices, pricing table, pricing plans, three plans, date picker, book an appointment, cookie banner, consent, faq, accordion, dropdown, modal, toast, chat widget, testimonials, customer quotes, logo wall, blog post, code block, dashboard, settings page, breadcrumbs, pagination, star rating, dark mode, theme switch, light and dark mode, switch from dark to light, team page, team members, about the team, staff portraits, user profile, account settings, sticky header, header that hides, back to top, tabs, tabbed content, comparison table, data table, client logos, partner logos, file upload, drag and drop upload, progress steps, blog index, article list, store locator, pop-up, notification, dark mode switch, language switcher, video player, social links, share buttons, product filter, wishlist, reviews",
+  "words": "order form, form with validation, newsletter, signup, sign up form, login, log in, sign in, password, checkout, shopping cart, search field, search with filters, filters and results, sortable table, invoices, pricing table, pricing plans, three plans, date picker, book an appointment, cookie banner, consent, faq, accordion, dropdown, modal, toast, chat widget, testimonials, customer quotes, logo wall, blog post, code block, dashboard, settings page, breadcrumbs, mega menu, category menu, time zone converter, pagination, star rating, team page, team members, about the team, staff portraits, user profile, account settings, sticky header, header that hides, back to top, tabs, tabbed content, comparison table, data table, client logos, partner logos, file upload, drag and drop upload, progress steps, blog index, article list, store locator, pop-up, notification, language switcher, video player, social links, share buttons, product filter, wishlist, reviews",
   "now": "It has to work before it is beautiful, and it is beautiful when it speaks the page's own type, line and colour: write it by hand (references/component-craft.md)."
  },
  "retired": {
@@ -4043,7 +4591,7 @@
   "menu-overlay": {
    "was": "Full-screen menu overlay",
    "words": "fullscreen menu, hamburger menu, big navigation, mobile menu",
-   "now": "menu-bands: the chapters share the screen."
+   "now": "menu-bands: the chapters share the screen. live-covers: the pages themselves stand side by side."
   },
   "index-table": {
    "was": "The index as the first screen",
@@ -4172,13 +4720,13 @@
   },
   "tabs": {
    "was": "Several panels, one place",
-   "words": "tab panel, switcher, segmented",
-   "now": "Write it: buttons with aria-selected and one panel; the page has its own way."
+   "words": "tab panel, tabs with panels, tabbed description",
+   "now": "Write it: buttons with aria-selected and one panel; the page has its own way. necked-tabs can be the row of buttons."
   },
   "form-states": {
    "was": "A form that answers",
-   "words": "validation, error messages, contact form, sign up, input",
-   "now": "Write it for the form you have: sending, sent, wrong."
+   "words": "validation, error messages, input states",
+   "now": "Write it for the form you have: sending, sent, wrong. ghost-answer-form has them all for a form of a few large questions."
   },
   "lightbox": {
    "was": "A picture, large, and back",
@@ -4213,7 +4761,7 @@
   "menu-is-a-page": {
    "was": "The menu is a page of its own",
    "words": "menu page, navigation page",
-   "now": "menu-bands."
+   "now": "menu-bands, or live-covers."
   },
   "notes-beside-the-line": {
    "was": "The note stands beside its sentence",
@@ -4267,8 +4815,8 @@
   },
   "is-anybody-there": {
    "was": "Contact, and whether somebody answers",
-   "words": "contact section, contact page, call us, when are you open",
-   "now": "Write it: an address one can press, set large. lit-windows ends a page with somebody at home."
+   "words": "contact section, call us, when are you open",
+   "now": "Write it: an address one can press, set large. ghost-answer-form asks; lit-windows ends a page with somebody at home."
   },
   "cut-through-the-wall": {
    "was": "A cut through the thing at its true measures",

@@ -29,7 +29,7 @@ The OFL allows the fonts to be used, embedded in documents such as the documenta
 
 ### Typefaces of the other examples
 
-Used only by the [example pages](examples/README.md); the skill package does not contain them. Federo and Mona Sans are the complete fonts from google/fonts, compressed to WOFF2 and otherwise unchanged, because their names are reserved. Schibsted Grotesk, Archivo, Shrikhand, Familjen Grotesk, Darker Grotesque, Ysabeau and Overpass are the Latin subsets as [Fontsource](https://fontsource.org) packages them, and those of Sofia Sans and Hedvig Letters as Google Fonts serves them; none of them reserves its name. Licence of all: SIL Open Font License 1.1, with the full text beside the files.
+Used only by the [example pages](examples/README.md); the skill package does not contain them. Federo, Mona Sans and Marcellus are the complete fonts from google/fonts, compressed to WOFF2 and otherwise unchanged, because their names are reserved. Schibsted Grotesk, Archivo, Shrikhand, Familjen Grotesk, Darker Grotesque, Ysabeau and Overpass are the Latin subsets as [Fontsource](https://fontsource.org) packages them, and those of Sofia Sans, Hedvig Letters, Rozha One, Rethink Sans and Climate Crisis, and the Ysabeau and Schibsted Grotesk of the examples of 0.7.3, as Google Fonts serves them; none of them reserves its name. Licence of all: SIL Open Font License 1.1, with the full text beside the files.
 
 | Typeface | Files | Copyright | Full text |
 |---|---|---|---|
@@ -46,6 +46,12 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | Darker Grotesque | `examples/foley/site/fonts/DarkerGrotesque.woff2` | 2019 The Darker Grotesque Project Authors | [`DarkerGrotesque-OFL.txt`](examples/foley/site/fonts/DarkerGrotesque-OFL.txt) |
 | Ysabeau | `examples/halden-row/site/fonts/Ysabeau.woff2` | 2023 The Ysabeau Project Authors | [`Ysabeau-OFL.txt`](examples/halden-row/site/fonts/Ysabeau-OFL.txt) |
 | Overpass | `examples/hark/site/fonts/Overpass.woff2` | 2021 The Overpass Project Authors | [`Overpass-OFL.txt`](examples/hark/site/fonts/Overpass-OFL.txt) |
+| Rozha One | `examples/low-light/site/fonts/RozhaOne-400.woff2` | 2014 Indian Type Foundry | [`RozhaOne-OFL.txt`](examples/low-light/site/fonts/RozhaOne-OFL.txt) |
+| Rethink Sans | `examples/low-light/site/fonts/RethinkSans-400-800.woff2` | 2022 The Rethink Sans Project Authors | [`RethinkSans-OFL.txt`](examples/low-light/site/fonts/RethinkSans-OFL.txt) |
+| Marcellus | `examples/rook/site/fonts/Marcellus-400.woff2` | 2012 Brian J. Bonislawsky DBA Astigmatic, with Reserved Font Name "Marcellus" | [`Marcellus-OFL.txt`](examples/rook/site/fonts/Marcellus-OFL.txt) |
+| Ysabeau | `examples/rook/site/fonts/Ysabeau-1-1000.woff2` | 2023 The Ysabeau Project Authors | [`Ysabeau-OFL.txt`](examples/rook/site/fonts/Ysabeau-OFL.txt) |
+| Climate Crisis | `examples/foul-weather/site/fonts/ClimateCrisis-YEAR.woff2` | 2020 The Climate Crisis Project Authors | [`ClimateCrisis-OFL.txt`](examples/foul-weather/site/fonts/ClimateCrisis-OFL.txt) |
+| Schibsted Grotesk | `examples/foul-weather/site/fonts/SchibstedGrotesk-400-900.woff2` | 2023 The Schibsted-Grotesk Project Authors | [`SchibstedGrotesk-OFL.txt`](examples/foul-weather/site/fonts/SchibstedGrotesk-OFL.txt) |
 
 ### Photographs in the kit
 
@@ -53,7 +59,7 @@ The kit's own pages play its parts with 33 photographs, `skills/form-and-force/a
 
 ### Photographs and scanned surfaces in the examples
 
-Used only by the [example pages](examples/README.md); the skill package does not contain them. All were made smaller and saved as WebP. `examples/skur/first-screen.webp`, the picture of the page, shows the second one, and the first screens of Stilt, Firn, Small Hours, Tilde Marsh, Halden Row and Hark show theirs. The surfaces of Hark are scans from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com). The MIT licence of this repository does not cover them.
+Used only by the [example pages](examples/README.md); the skill package does not contain them. All were made smaller and saved as WebP. `examples/skur/first-screen.webp`, the picture of the page, shows the second one, and the first screens of the other examples show theirs. Where a photograph is under CC BY-SA, what was made from it stays under the same licence: the copies in `img/`, and `examples/low-light/first-screen.webp` and `examples/foul-weather/first-screen.webp`. The surfaces of Hark and of Hester Rook are scans from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com). The MIT licence of this repository does not cover them.
 
 | File | Work | Licence |
 |---|---|---|
@@ -94,6 +100,19 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | `sand.webp`, `sand-form.webp` in `examples/hark/site/img/` | [Ground 025](<https://ambientcg.com/a/Ground025>), ambientCG | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `clay.webp`, `clay-form.webp` in `examples/hark/site/img/` | [Cracked Red Ground](<https://polyhaven.com/a/cracked_red_ground>), Amal Kumar | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `rust.webp`, `rust-form.webp` in `examples/hark/site/img/` | [Rust Coarse 01](<https://polyhaven.com/a/rust_coarse_01>), Dimitrios Savva, Rico Cilliers | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `house.webp`, `lamp-out.webp` in `examples/low-light/site/img/` | [Cape Borda Lighthouse at Dusk](<https://commons.wikimedia.org/wiki/File:Cape_Borda_Lighthouse_at_Dusk.jpg>), Gavin Anderson; the house cut out of its sky, the masts taken away; the lamp darkened for the day | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `lens-close.webp`, `lens-wide.webp` in `examples/low-light/site/img/` | [Fresnel Lens Sankaty Lighthouse](<https://commons.wikimedia.org/wiki/File:Fresnel_Lens_Sankaty_Lighthouse.jpg>), Asknha1894; cropped | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `drive.webp` in `examples/low-light/site/img/` | [Fresnel lens from Farallon lighthouse gearing.agr](<https://commons.wikimedia.org/wiki/File:Fresnel_lens_from_Farallon_lighthouse_gearing.agr.jpg>), ArnoldReinhold; cropped | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `slate.webp` in `examples/rook/site/img/` | [Granite Tile](<https://polyhaven.com/a/granite_tile>), Charlotte Baglioni; the joints between the tiles taken away and a grain added, so that it reads as one piece of slate | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `limestone.webp` in `examples/rook/site/img/` | [Travertine 009](<https://ambientcg.com/a/Travertine009>), ambientCG; made smaller | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `marble.webp` in `examples/rook/site/img/` | [Marble 012](<https://ambientcg.com/a/Marble012>), ambientCG; made smaller | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `granite.webp` in `examples/rook/site/img/` | [Granite 001 A](<https://ambientcg.com/a/Granite001A>), ambientCG; made smaller | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `force-nine.webp` in `examples/foul-weather/site/img/` | [Another Storm IMG 5907 (15400495333)](<https://commons.wikimedia.org/wiki/File:Another_Storm_IMG_5907_(15400495333).jpg>), Ronnie Robertson; cropped | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `burn-off.webp` in `examples/foul-weather/site/img/` | [Dülmen, Umland, Sonnenaufgang -- 2012 -- 8069](<https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Umland,_Sonnenaufgang_--_2012_--_8069.jpg>), Dietmar Rabich; cropped | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `swell.webp` in `examples/foul-weather/site/img/` | [December 80 mtr waves Fortaleza de Sagres - Atlantic Storm - Magic Portugal Photography ](<https://commons.wikimedia.org/wiki/File:December_80_mtr_waves_Fortaleza_de_Sagres_-_Atlantic_Storm_-_Magic_Portugal_Photography_1990_on_top_60_mtr_cliffs_people_and_cars_-_panoramio.jpg>), pictures Jettcom; cropped, with grain added | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `thunder-later.webp` in `examples/foul-weather/site/img/` | [Nighttime rooftop view of Kathmandu city, showing densely packed buildings and glowing c](<https://wordpress.org/photos/photo/5756aacbeb/>), poudelaman4; cropped | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `low-cloud.webp` in `examples/foul-weather/site/img/` | [A foggy forest with tall pine trees lines a winding road.](<https://wordpress.org/photos/photo/266a532f5b/>), niku1141; cropped | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `standing-water.webp` in `examples/foul-weather/site/img/` | [Flooded paddy fields separated by a narrow earthen path beneath dark storm clouds, with ](<https://wordpress.org/photos/photo/1196ad1b59/>), Md. Meahadi Hasan; cropped | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ### Taste Skill
 

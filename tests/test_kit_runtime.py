@@ -169,7 +169,7 @@ class Loader(unittest.TestCase):
     def test_one_rule_for_resolution_in_the_code_and_the_documents(self):
         self.assertEqual(self.play("dpr"), {"at3": [1.5, 2, 0.5], "at1": 1})
         fine = [f.stem for f in sorted(KIT.glob("*/*.js")) if f.stem != "gl" and re.search(r"\bFINE\b", f.read_text(encoding="utf-8"))]
-        self.assertEqual(fine, ["carved-bar", "hanging-threads", "set-in-words", "written"], "letters and hairlines are the only reasons for 2")
+        self.assertEqual(fine, ["blind-relief", "carved-bar", "hanging-threads", "set-in-words", "written"], "letters and hairlines are the only reasons for 2")
         for f in sorted(KIT.glob("*/*.js")):
             if f.stem not in ("gl", "studio"):      # the stage draws solid edges, so it goes to 2, and never beyond 4.6 million pixels
                 source = f.read_text(encoding="utf-8").replace("Math.min(devicePixelRatio || 1, 1.5)", "")      # a flat canvas keeps the same limit without WebGL

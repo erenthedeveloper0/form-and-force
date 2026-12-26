@@ -1,0 +1,69 @@
+[
+  {
+    "id": "wc-30864662",
+    "files": [
+      {
+        "file": "house.webp",
+        "width": 1800,
+        "height": 1110
+      },
+      {
+        "file": "lamp-out.webp",
+        "width": 75,
+        "height": 88
+      }
+    ],
+    "title": "Cape Borda Lighthouse at Dusk",
+    "creator": "Gavin Anderson",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cape_Borda_Lighthouse_at_Dusk.jpg",
+    "credit": "“Cape Borda Lighthouse at Dusk” by Gavin Anderson, CC BY-SA 2.0, via Wikimedia Commons",
+    "generated": false,
+    "query": "lighthouse island dusk",
+    "changes": "The house cut out of its sky, the masts taken away; the lamp darkened for the day. Shared under the same licence."
+  },
+  {
+    "id": "wc-74873921",
+    "files": [
+      {
+        "file": "lens-close.webp",
+        "width": 2000,
+        "height": 1286
+      },
+      {
+        "file": "lens-wide.webp",
+        "width": 1600,
+        "height": 1066
+      }
+    ],
+    "title": "Fresnel Lens Sankaty Lighthouse",
+    "creator": "Asknha1894",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fresnel_Lens_Sankaty_Lighthouse.jpg",
+    "credit": "“Fresnel Lens Sankaty Lighthouse” by Asknha1894, CC BY-SA 4.0, via Wikimedia Commons",
+    "generated": false,
+    "query": "fresnel lens lighthouse",
+    "changes": "Cropped. Shared under the same licence."
+  },
+  {
+    "id": "wc-76903749",
+    "files": [
+      {
+        "file": "drive.webp",
+        "width": 1300,
+        "height": 1500
+      }
+    ],
+    "title": "Fresnel lens from Farallon lighthouse gearing.agr",
+    "creator": "ArnoldReinhold",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fresnel_lens_from_Farallon_lighthouse_gearing.agr.jpg",
+    "credit": "“Fresnel lens from Farallon lighthouse gearing.agr” by ArnoldReinhold, CC BY-SA 4.0, via Wikimedia Commons",
+    "generated": false,
+    "query": "fresnel lens lighthouse",
+    "changes": "Cropped. Shared under the same licence."
+  }
+]
