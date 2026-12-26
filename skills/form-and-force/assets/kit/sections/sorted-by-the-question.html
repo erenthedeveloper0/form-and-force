@@ -27,7 +27,7 @@
     & [data-ff-questions] button:hover { color: var(--ff-ink); } & [data-ff-questions] [aria-pressed="true"] { color: var(--ff-ink); border-color: var(--ff-accent); }
     & [data-ff-questions] button:focus-visible, & li a:focus-visible { outline: 3px solid var(--ff-accent); outline-offset: 3px; }
     & [data-ff-field] { align-self: end; margin-top: 40px; }
-    & li a { color: var(--ff-ink); text-decoration: none; }
+    & li a { color: var(--ff-ink); text-decoration: none; } & li.is-cut img { object-fit: contain; padding: 12%; box-sizing: border-box; background: #fff; }
     & li span { position: absolute; left: 0; bottom: 0; width: max-content; padding: 7px 10px 8px; font: 500 14px/1.3 var(--font-text); background: var(--ff-ink); color: var(--ff-ground); opacity: 0; transition: opacity var(--dur-quick, 180ms); pointer-events: none; }
     & li:nth-last-child(-n+4) span { left: auto; right: 0; }
     & li:has(a:hover), & li:has(a:focus-visible) { z-index: 5 !important; } & li a:hover span, & li a:focus-visible span { opacity: 1; }
@@ -43,35 +43,35 @@
 <body>
 <main>
 <section data-ff-section="sorted-by-the-question" aria-labelledby="sq-h">
-  <h2 id="sq-h">Twenty houses</h2>
+  <h2 id="sq-h">Twenty drawings</h2>
   <div data-ff="regroup" data-ff-opts='{"size":200,"tall":0.74}'>
-    <div data-ff-questions role="group" aria-label="Sort the houses by"><button type="button" data-ff-by="year">When</button><button type="button" data-ff-by="area" data-ff-unit=" m²" data-ff-scale="log">How large</button><button type="button" data-ff-by="town">Where</button></div>
+    <div data-ff-questions role="group" aria-label="Sort the drawings by"><button type="button" data-ff-by="year">When</button><button type="button" data-ff-by="wide" data-ff-unit=" cm" data-ff-scale="log">How large</button><button type="button" data-ff-by="place">Where</button></div>
     <ul data-ff-field>
-    <li data-year="1998" data-area="64" data-town="Porto"><a href="#work-1"><img src="../placeholders/above.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 1, Porto<br>1998, 64 m²</span></a></li>
-    <li data-year="2001" data-area="120" data-town="Porto"><a href="#work-2"><img src="../placeholders/in-place.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 2, Porto<br>2001, 120 m²</span></a></li>
-    <li data-year="2003" data-area="85" data-town="Leiria"><a href="#work-3"><img src="../placeholders/portrait.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 3, Leiria<br>2003, 85 m²</span></a></li>
-    <li data-year="2004" data-area="410" data-town="Porto"><a href="#work-4"><img src="../placeholders/after.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 4, Porto<br>2004, 410 m²</span></a></li>
-    <li data-year="2007" data-area="96" data-town="Leiria"><a href="#work-5"><img src="../placeholders/material.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 5, Leiria<br>2007, 96 m²</span></a></li>
-    <li data-year="2007" data-area="1850" data-town="Lisbon"><a href="#work-6"><img src="../placeholders/process.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 6, Lisbon<br>2007, 1850 m²</span></a></li>
-    <li data-year="2008" data-area="230" data-town="Lisbon"><a href="#work-7"><img src="../placeholders/before.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 7, Lisbon<br>2008, 230 m²</span></a></li>
-    <li data-year="2009" data-area="140" data-town="Porto"><a href="#work-8"><img src="../placeholders/night.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 8, Porto<br>2009, 140 m²</span></a></li>
-    <li data-year="2013" data-area="72" data-town="Évora"><a href="#work-9"><img src="../placeholders/single.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 9, Évora<br>2013, 72 m²</span></a></li>
-    <li data-year="2014" data-area="320" data-town="Lisbon"><a href="#work-10"><img src="../placeholders/colour.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 10, Lisbon<br>2014, 320 m²</span></a></li>
-    <li data-year="2014" data-area="45" data-town="Évora"><a href="#work-11"><img src="../placeholders/object.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 11, Évora<br>2014, 45 m²</span></a></li>
-    <li data-year="2014" data-area="980" data-town="Porto"><a href="#work-12"><img src="../placeholders/wide.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 12, Porto<br>2014, 980 m²</span></a></li>
-    <li data-year="2016" data-area="150" data-town="Leiria"><a href="#work-13"><img src="../placeholders/detail.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 13, Leiria<br>2016, 150 m²</span></a></li>
-    <li data-year="2018" data-area="210" data-town="Lisbon"><a href="#work-14"><img src="../placeholders/parts.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 14, Lisbon<br>2018, 210 m²</span></a></li>
-    <li data-year="2019" data-area="3400" data-town="Lisbon"><a href="#work-15"><img src="../placeholders/above.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 15, Lisbon<br>2019, 3400 m²</span></a></li>
-    <li data-year="2021" data-area="58" data-town="Évora"><a href="#work-16"><img src="../placeholders/in-place.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 16, Évora<br>2021, 58 m²</span></a></li>
-    <li data-year="2022" data-area="175" data-town="Porto"><a href="#work-17"><img src="../placeholders/portrait.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 17, Porto<br>2022, 175 m²</span></a></li>
-    <li data-year="2023" data-area="620" data-town="Leiria"><a href="#work-18"><img src="../placeholders/after.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 18, Leiria<br>2023, 620 m²</span></a></li>
-    <li data-year="2023" data-area="110" data-town="Évora"><a href="#work-19"><img src="../placeholders/material.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 19, Évora<br>2023, 110 m²</span></a></li>
-    <li data-year="2024" data-area="88" data-town="Porto"><a href="#work-20"><img src="../placeholders/process.svg" alt="" width="1200" height="1500" loading="lazy"><span>House 20, Porto<br>2024, 88 m²</span></a></li>
+    <li data-year="1998" data-wide="24" data-place="Harbour"><a href="#work-1"><img src="../placeholders/boats.svg" alt="" width="1200" height="1500" loading="lazy"><span>Everybody is in<br>1998, 24 cm wide</span></a></li>
+    <li data-year="2001" data-wide="60" data-place="Hill"><a href="#work-2"><img src="../placeholders/fields.svg" alt="" width="1200" height="1500" loading="lazy"><span>Barley<br>2001, 60 cm wide</span></a></li>
+    <li data-year="2003" data-wide="30" data-place="Hill" class="is-cut"><a href="#work-3"><img src="../placeholders/thing-lamp.svg" alt="" width="1200" height="1500" loading="lazy"><span>Lamp, found<br>2003, 30 cm wide</span></a></li>
+    <li data-year="2004" data-wide="140" data-place="North shore"><a href="#work-4"><img src="../placeholders/swell.svg" alt="" width="1200" height="1500" loading="lazy"><span>Swell<br>2004, 140 cm wide</span></a></li>
+    <li data-year="2007" data-wide="42" data-place="Hill"><a href="#work-5"><img src="../placeholders/pines.svg" alt="" width="1200" height="1500" loading="lazy"><span>No wind<br>2007, 42 cm wide</span></a></li>
+    <li data-year="2007" data-wide="300" data-place="Tower"><a href="#work-6"><img src="../placeholders/coast.svg" alt="" width="1200" height="1500" loading="lazy"><span>The headland<br>2007, 300 cm wide</span></a></li>
+    <li data-year="2008" data-wide="86" data-place="Tower"><a href="#work-7"><img src="../placeholders/stair.svg" alt="" width="1200" height="1500" loading="lazy"><span>214 steps<br>2008, 86 cm wide</span></a></li>
+    <li data-year="2009" data-wide="52" data-place="Tower"><a href="#work-8"><img src="../placeholders/coast-night.svg" alt="" width="1200" height="1500" loading="lazy"><span>Sundown plus eight<br>2009, 52 cm wide</span></a></li>
+    <li data-year="2013" data-wide="28" data-place="Harbour" class="is-cut"><a href="#work-9"><img src="../placeholders/thing-chair.svg" alt="" width="1200" height="1500" loading="lazy"><span>Chair, not found<br>2013, 28 cm wide</span></a></li>
+    <li data-year="2014" data-wide="110" data-place="Harbour"><a href="#work-10"><img src="../placeholders/chart.svg" alt="" width="1200" height="1500" loading="lazy"><span>Soundings<br>2014, 110 cm wide</span></a></li>
+    <li data-year="2014" data-wide="18" data-place="Hill" class="is-cut"><a href="#work-11"><img src="../placeholders/thing-keys.svg" alt="" width="1200" height="1500" loading="lazy"><span>Keys<br>2014, 18 cm wide</span></a></li>
+    <li data-year="2014" data-wide="220" data-place="North shore"><a href="#work-12"><img src="../placeholders/dunes.svg" alt="" width="1200" height="1500" loading="lazy"><span>Low water<br>2014, 220 cm wide</span></a></li>
+    <li data-year="2016" data-wide="56" data-place="Hill"><a href="#work-13"><img src="../placeholders/room.svg" alt="" width="1200" height="1500" loading="lazy"><span>The good room<br>2016, 56 cm wide</span></a></li>
+    <li data-year="2018" data-wide="70" data-place="Tower"><a href="#work-14"><img src="../placeholders/coast-drawn.svg" alt="" width="1200" height="1500" loading="lazy"><span>Survey<br>2018, 70 cm wide</span></a></li>
+    <li data-year="2019" data-wide="480" data-place="Hill"><a href="#work-15"><img src="../placeholders/slope.svg" alt="" width="1200" height="1500" loading="lazy"><span>The mainland, from memory<br>2019, 480 cm wide</span></a></li>
+    <li data-year="2021" data-wide="21" data-place="Harbour" class="is-cut"><a href="#work-16"><img src="../placeholders/thing-cup.svg" alt="" width="1200" height="1500" loading="lazy"><span>Cup<br>2021, 21 cm wide</span></a></li>
+    <li data-year="2022" data-wide="64" data-place="Harbour"><a href="#work-17"><img src="../placeholders/vessels.svg" alt="" width="1200" height="1500" loading="lazy"><span>Second firing<br>2022, 64 cm wide</span></a></li>
+    <li data-year="2023" data-wide="180" data-place="Harbour"><a href="#work-18"><img src="../placeholders/house-lit.svg" alt="" width="1200" height="1500" loading="lazy"><span>Everybody is up<br>2023, 180 cm wide</span></a></li>
+    <li data-year="2023" data-wide="36" data-place="North shore" class="is-cut"><a href="#work-19"><img src="../placeholders/thing-tape.svg" alt="" width="1200" height="1500" loading="lazy"><span>Choir<br>2023, 36 cm wide</span></a></li>
+    <li data-year="2024" data-wide="32" data-place="Tower" class="is-cut"><a href="#work-20"><img src="../placeholders/thing-book.svg" alt="" width="1200" height="1500" loading="lazy"><span>The book of finds<br>2024, 32 cm wide</span></a></li>
     </ul>
   </div>
 </section>
 </main>
-<p class="ff-credit">A sample practice: the houses, years and areas are invented to show the layout. Drawn placeholders stand where photographs go.</p>
+<p class="ff-credit">Twenty drawings from an invented place; the years, widths and places are samples. Your own collection stands here.</p>
 <script type="module" src="../ff-kit.js"></script>
 </body>
 </html>

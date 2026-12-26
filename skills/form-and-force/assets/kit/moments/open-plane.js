@@ -8,7 +8,7 @@
 //     <button type="button" data-ff-list>Show as a list</button>        optional: the way out
 //     <ul data-ff-plane> <li style="--x:4;--y:10;--w:22"><a href="…"><img …><span>…</span></a></li> … </ul>
 //   </section>
-// --x, --y and --w place a thing in hundredths of the host's width; without
+// --x, --y and --w place a thing in hundredths of the host's width (of 760 px on a phone, so that things stay worth looking at); without
 // them they are set out from the middle in a loose spiral. Tab goes through the
 // things in order and brings each to the middle; arrow keys go to the nearest
 // one in that direction. The wheel keeps scrolling the page. On touch screens
@@ -31,7 +31,7 @@ export default function mount(el, o, { gsap, Flip, tokens, coarse }) {
   let at = { x: 0, y: 0, z: 1 }, box = null, W = 0, H = 0, glide = null, live = false;
   const measure = () => {
     W = el.clientWidth; H = el.clientHeight;
-    const u = W / 100, m = 6;
+    const u = Math.max(W, 760) / 100, m = 6;                       // on a phone the table keeps its size and is pushed about, instead of shrinking to thumbnails
     const x0 = Math.min(...put.map((p) => p.x)) - m, y0 = Math.min(...put.map((p) => p.y)) - m;
     put.forEach((p) => { p.px = (p.x - x0) * u; p.py = (p.y - y0) * u; p.pw = p.w * u; p.n.style.width = `${p.pw}px`; p.n.style.left = `${p.px}px`; p.n.style.top = `${p.py}px`; });
     put.forEach((p) => { p.ph = p.n.offsetHeight; });

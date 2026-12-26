@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: the reading room</title>
+<!-- The parts that let somebody find their own way: through an archive, along a route, into a picture, down a page.
+     An invented island; names, times and numbers are samples, the pictures are the kit's own drawings. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #10307a; --ff-surface: #1a3f98; --ff-ink: #fff; --ff-muted: #c4d2f4; --ff-accent: #ffd21f; --ff-on-accent: #0b1f4b; --font-display: 'Overpass', system-ui, sans-serif; --gut: clamp(18px, 4vw, 72px); --ff-gut: var(--gut);
+          --dur-scene: 800ms; --dur-move: 420ms; --dur-quick: 180ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-move: cubic-bezier(0.65, 0, 0.2, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 500 19px/1.45 var(--font-display); } body { margin: 0; overflow-x: clip; }
+  h1, h2, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul, ol { list-style: none; } img { display: block; max-width: 100%; height: auto; } a { color: inherit; } :focus-visible { outline: 3px solid var(--ff-accent); outline-offset: 3px; }
+  h1, h2 { font-weight: 900; font-size: clamp(2.8rem, 7.4vw, 8.4rem); line-height: 0.88; letter-spacing: -0.05em; text-wrap: balance; }
+  #boats { min-height: 100svh; padding: var(--gut); padding-right: calc(var(--gut) + 3rem); display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; } #boats h1 { max-width: 8ch; }
+  #boats dl { display: grid; gap: 0.7rem; } #boats dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; border-top: 2px solid rgb(255 255 255 / 0.35); padding-top: 0.7rem; } #boats dt { font-size: clamp(1.1rem, 2.1vw, 2rem); font-weight: 700; line-height: 1.1; } #boats dd { font-size: clamp(2.2rem, 5.6vw, 5.6rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; --ff-tile: #0b1f4b; --ff-ink: #ffd21f; color: #ffd21f; }
+  #over { background: #dfe9e2; color: #10307a; --ff-ink: #10307a; --ff-accent: #d6331f; } #over svg { background: #dfe9e2; } #over [data-ff-route] { stroke: #d6331f; stroke-width: 9; } #over ol { font-weight: 800; font-size: clamp(1.4rem, 2.3vw, 2.4rem); line-height: 1.08; letter-spacing: -0.02em; } #over.is-live ol { display: grid; } #over.is-live li { grid-area: 1 / 1; align-self: end; width: fit-content; max-width: 17ch; padding: 1rem 1.2rem 0.8rem; background: #ffd21f; color: #0b1f4b; font-size: clamp(1.8rem, 3.4vw, 3.6rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.035em; opacity: 0; } #over.is-live li.is-here { opacity: 1; }
+  #drawer { background: #0b1f4b; color: #fff; } #drawer a { text-decoration: none; } #drawer li span { display: block; padding-top: 0.55em; font-size: 0.95rem; line-height: 1.2; } #drawer li h2 { font-size: 6.4vw; color: #ffd21f; } #drawer li p { font-size: 1.05rem; } #drawer.is-live { height: 100svh; } #drawer button { font: inherit; font-weight: 700; }
+  #say { background: #ffd21f; color: #0b1f4b; --ff-ink: #0b1f4b; --ff-ground: #ffd21f; --ff-accent: #10307a; padding: 14vh calc(var(--gut) + 3rem) 14vh var(--gut); } #say figure { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr); gap: 4vw; align-items: center; } #say figcaption { font-size: clamp(1.3rem, 2vw, 2rem); font-weight: 600; line-height: 1.34; letter-spacing: -0.015em; }
+  .is-live[data-ff="thumb-index"] { --ff-ink: #0b1f4b; --ff-surface: #fff; }
+  @media (max-width: 760px) { html { font-size: 17px; } #boats { padding-right: var(--gut); } #boats dl > div { grid-template-columns: 1fr; gap: 0.4rem; } #boats dd { font-size: 9vw; } #say { padding-right: var(--gut); } #say figure { grid-template-columns: 1fr; } #drawer li h2 { font-size: 2.6rem; } }
+</style>
+</head>
+<body>
+<nav data-ff="thumb-index" aria-label="On this page"><a href="#boats">Boats today</a> <a href="#over">The way over</a> <a href="#drawer">The drawer</a> <a href="#say">What the keeper says</a></nav>
+<main>
+<section id="boats"><h1>Boats today</h1><dl data-ff="split-flap"><div><dt>Next one over</dt><dd data-ff-flaps>14:20 HOLME</dd></div><div><dt>Next one back</dt><dd data-ff-flaps>17:05 QUAY 2</dd></div><div><dt>Seats on it</dt><dd data-ff-flaps>9 OF 140 FREE</dd></div></dl></section>
+
+<section id="over" data-ff="path-traveller" data-ff-opts='{"camera":2.3,"length":3}'><svg viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The way from the ferry to the lighthouse, on a chart of the island"><image href="placeholders/chart.svg" width="1600" height="1200"/><path data-ff-route fill="none" stroke-linecap="round" d="M1590 604C1500 640 1420 720 1300 712C1250 708 1215 706 1186 706C1157 702 1129 701 1100 690C1071 679 1038 651 1010 640C982 629 958 621 930 622C902 623 872 637 840 648C808 659 773 680 740 690C707 700 677 709 640 706C603 703 555 686 520 672C485 658 445 628 412 608"/><g data-ff-mover><circle r="19" fill="#fff" stroke="#0b1f4b" stroke-width="6"/><path d="M-10 -8L12 0L-10 8L-5 0Z" fill="#d6331f"/></g></svg>
+<ol><li data-ff-stop="0.04">Forty minutes by ferry, sit on the left</li><li data-ff-stop="0.33">Ashore. The shop is the house with the bench</li><li data-ff-stop="0.62">Turn at the well, do not ask the goose</li><li data-ff-stop="0.93">The lighthouse. Ring twice, he is upstairs</li></ol></section>
+
+<section id="drawer" data-ff="open-plane" aria-label="What is in the drawer"><button type="button" data-ff-list>Show as a list</button><ul data-ff-plane>
+<li style="--x:8;--y:9;--w:35"><a href="#drawer"><img src="placeholders/boats.svg" alt="Four boats at the quay" width="1600" height="900"><span>The regatta, all of it</span></a></li>
+<li style="--x:47;--y:4;--w:18"><a href="#drawer"><img src="placeholders/vessels.svg" alt="Five vessels" width="1200" height="1500"><span>From the kiln, second firing</span></a></li>
+<li style="--x:69;--y:14;--w:30"><h2>Nobody has ever sorted this</h2></li>
+<li style="--x:104;--y:3;--w:24"><a href="#drawer"><img src="placeholders/pines.svg" alt="Pines in the mist" width="1200" height="1500"><span>North wood, no date</span></a></li>
+<li style="--x:-14;--y:33;--w:17"><a href="#drawer"><img src="placeholders/thing-keys.svg" alt="Two keys" width="640" height="560"><span>Keys. To what?</span></a></li>
+<li style="--x:7;--y:39;--w:21"><a href="#drawer"><img src="placeholders/stair.svg" alt="The stair from above" width="1200" height="1500"><span>The stair, before the paint</span></a></li>
+<li style="--x:32;--y:42;--w:42"><a href="#drawer"><img src="placeholders/chart.svg" alt="The chart of 1911" width="1600" height="1200"><span>Chart of 1911, the good copy</span></a></li>
+<li style="--x:79;--y:40;--w:20"><a href="#drawer"><img src="placeholders/thing-tape.svg" alt="A cassette" width="760" height="500"><span>Choir, one side only</span></a></li>
+<li style="--x:102;--y:42;--w:33"><a href="#drawer"><img src="placeholders/dunes.svg" alt="The dunes" width="1600" height="1000"><span>Somebody walking, August</span></a></li>
+<li style="--x:80;--y:62;--w:18"><p>If you know who is walking there, please write it on the back.</p></li>
+<li style="--x:-6;--y:74;--w:32"><a href="#drawer"><img src="placeholders/room.svg" alt="The good room" width="1600" height="1200"><span>The good room, at four</span></a></li>
+<li style="--x:31;--y:79;--w:16"><a href="#drawer"><img src="placeholders/thing-book.svg" alt="A clothbound book" width="640" height="820"><span>The book of finds</span></a></li>
+<li style="--x:53;--y:80;--w:36"><a href="#drawer"><img src="placeholders/coast-night.svg" alt="The headland at night" width="1600" height="1000"><span>The longest night</span></a></li>
+<li style="--x:95;--y:72;--w:24"><a href="#drawer"><img src="placeholders/swell.svg" alt="The swell" width="1200" height="1200"><span>North shore, from a chair</span></a></li></ul></section>
+
+<section id="say"><figure data-ff="read-the-picture"><div data-ff-picture><img src="placeholders/coast.svg" alt="The headland with its lighthouse in the evening" width="1600" height="1000"></div>
+<figcaption><p>People photograph <a href="#say" data-ff-region="35.6,34.4 36.8,14 36,10 38.4,7.6 41,10 40.2,14 40.6,34.4">the tower</a>, and it is a good tower. But look at <a href="#say" data-ff-region="26,31 26.8,26 30,26 31,28 32,26.4 35.6,26.4 36.4,32 31,32.4">the two houses</a> beside it, which are older, and lean. They were built with what was in the cliff, and you can still see <a href="#say" data-ff-region="16,33 25,31 21,60 11,64">where it was taken out</a>. We go down by <a href="#say" data-ff-region="77,100 78.5,93 86,87 84.6,79 87.5,74.5 93.5,72.4 94.5,74 89.6,78.6 91.8,85 88,93 85,100">the path on this side</a>. It has a fence now. It did not have a fence for a hundred years, and we lost two hats.</p></figcaption></figure></section>
+</main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

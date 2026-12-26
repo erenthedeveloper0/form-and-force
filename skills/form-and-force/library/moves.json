@@ -3,70 +3,6 @@
  "seen": "2026-12-25",
  "moves": [
   {
-   "id": "studio-loop-opening",
-   "site": "studio-loop",
-   "name": "Studio Loop",
-   "url": "https://www.studioloop.com.br/",
-   "moment": "opening",
-   "tags": [
-    "liquid",
-    "mark",
-    "type",
-    "loader",
-    "blob",
-    "playful"
-   ],
-   "does": "A blob swells into a wobbling bar, holes open in it and it comes apart into the letters of the name, very large; then it shrinks to the place it keeps in the first screen, and the words at its sides arrive.",
-   "build": "A drawn film of the outline (vector frames). Live it can be one distance field that is grown and pulled apart.",
-   "use": "The loader is the name being born, so nothing that was watched is taken away.",
-   "kit": [
-    "opening",
-    "liquid-mark"
-   ]
-  },
-  {
-   "id": "studio-loop-gallery",
-   "site": "studio-loop",
-   "name": "Studio Loop",
-   "url": "https://www.studioloop.com.br/",
-   "moment": "gallery",
-   "tags": [
-    "cut-out",
-    "objects",
-    "path",
-    "carousel",
-    "procession",
-    "playful"
-   ],
-   "does": "Books, keys, a chair, a shirt and a lamp, cut out and with shadows, come in one behind another and step down a slanting way across the name, one place at a time, tilting as the way tilts, with a rest between steps.",
-   "build": "Items placed by their distance along one curve; the step eases in and out, the tilt is the curve's own direction.",
-   "use": "Different things on one path at one rhythm read as one family; the rest is when they are looked at.",
-   "kit": [
-    "procession"
-   ]
-  },
-  {
-   "id": "studio-loop-navigation",
-   "site": "studio-loop",
-   "name": "Studio Loop",
-   "url": "https://www.studioloop.com.br/",
-   "moment": "navigation",
-   "tags": [
-    "list",
-    "index",
-    "picture",
-    "scroll",
-    "names"
-   ],
-   "does": "Client names stand upright in a row; one tall picture slides along the row to the name it belongs to, and the pointer carries a small sticker that says View.",
-   "build": "One picture element moved to the active name; its image is changed while it moves.",
-   "use": "One picture travels instead of many appearing, so the eye never loses its place.",
-   "kit": [
-    "hover-preview",
-    "hand-label"
-   ]
-  },
-  {
    "id": "exo-ape-opening",
    "site": "exo-ape",
    "name": "Exo Ape",
@@ -103,7 +39,7 @@
    "build": "One pinned scene: the gap between the words is the width of the clip on the film.",
    "use": "The words make the room the picture needs, so the picture is part of the sentence.",
    "kit": [
-    "through-type",
+    "pass-through",
     "part-lines"
    ]
   },
@@ -125,7 +61,7 @@
    "use": "The measure of the waiting is the material of the mark.",
    "kit": [
     "opening",
-    "into-the-mark"
+    "pass-through"
    ]
   },
   {
@@ -184,7 +120,7 @@
    "use": "The mark is a tool: the shape learned while waiting is the one that is used afterwards.",
    "kit": [
     "opening",
-    "into-the-mark"
+    "pass-through"
    ]
   },
   {
@@ -224,10 +160,7 @@
    ],
    "does": "Upright ink lines grow from the foot of one section until they are the ground of the next.",
    "build": "A row of thin rectangles scaled from their feet, each with its own delay.",
-   "use": "The seam is drawn in the same line as the illustrations, so even the gap between sections belongs to the world.",
-   "kit": [
-    "rising-columns"
-   ]
+   "use": "The seam is drawn in the same line as the illustrations, so even the gap between sections belongs to the world."
   },
   {
    "id": "dennis-opening",
@@ -266,7 +199,7 @@
    "build": "An endless row whose speed takes its sign from the scroll's.",
    "use": "The reader's own direction is answered at the largest size on the page.",
    "kit": [
-    "title-river"
+    "long-take"
    ]
   },
   {
@@ -388,8 +321,7 @@
    "build": "Letters of the full name parked behind the letters of the monogram, moved out on one timeline.",
    "use": "Short form and long form are shown to be one thing; then the pace changes from smooth to cut.",
    "kit": [
-    "opening",
-    "assemble"
+    "opening"
    ]
   },
   {
@@ -407,10 +339,7 @@
    ],
    "does": "Objects with weight stand between the letters of the headline; in each section a word is held, an object stands in front of it on a plinth, and the word sinks back, tilting, when its time is over.",
    "build": "A scene with a camera where the words are objects too.",
-   "use": "The words are in the room with the things, so they can be stood behind.",
-   "kit": [
-    "depth-type"
-   ]
+   "use": "The words are in the room with the things, so they can be stood behind."
   },
   {
    "id": "locomotive-gallery",
@@ -430,7 +359,7 @@
    "use": "The list stays type; the picture is a word in it.",
    "kit": [
     "live-sentence",
-    "through-type"
+    "pass-through"
    ]
   },
   {
@@ -450,7 +379,7 @@
    "build": "Three or four flat layers, or one picture with a depth map, moved by a few pixels each.",
    "use": "A small move of the head is enough to be in a place.",
    "kit": [
-    "two-windows",
+    "pass-through",
     "window-light"
    ]
   }

@@ -25,7 +25,7 @@ In an existing project Claude reads before it writes: framework, components, tok
 
 ## The kit
 
-<span data-count="kit">119</span> entries: <span data-count="moments">62</span> moments in GSAP and the DOM and <span data-count="surfaces">27</span> surfaces in WebGL and canvas, which are installed, and <span data-count="sections">19</span> sections and <span data-count="openings">11</span> openings, which are read. It assists and does not decide.
+<span data-count="kit">70</span> entries: <span data-count="moments">29</span> moments in GSAP and the DOM and <span data-count="surfaces">21</span> surfaces in WebGL and canvas, which are installed, and <span data-count="sections">13</span> sections and <span data-count="openings">7</span> openings, which are read. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. It assists and does not decide.
 
 ```bash
 kit.mjs find "a gallery one can turn"     # what answers a need, in words
@@ -34,6 +34,8 @@ kit.mjs show coil                         # markup, options, what it is not for
 kit.mjs add coil --to public/ff-kit
 kit.mjs check index.html
 ```
+
+`find` names few, and says so when the kit has nothing for a need. Behind each part it prints how much of a page it asks for: `loud` parts are what a page is remembered by, so one of them is enough; a `scene` fills a section; `quiet` ones can stand anywhere.
 
 `add` copies the files into your project, where they are yours to change. Each part shows everything it hides after 2.5 seconds whatever fails, stands still under reduced motion, stops off screen, and cleans up after itself. The complete list is in [the kit](../reference/kit.md).
 
@@ -46,9 +48,9 @@ What to do with a part is a decision of its own:
 | **Put two together** | A `liquid-mark` in an `opening` grows as the page loads. A `waterline` lets one section run into the next |
 | **Take the idea** | The reason is right and the form is not |
 | **Make your own** | The moment comes from this subject. Often the best answer for the one thing a page is remembered by |
-| **Leave it out** | The still screen is stronger |
+| **Leave it out** | The still screen is stronger, or another part is already loud |
 
-Examples of what is worth a look: `liquid-mark`, `written` and `tall-lines` for a name or a headline that lives, `coil` and `procession` for work and products, `opening` for a page that has to load something, `studio` for a lit object, `compare` and `lightbox` for pictures a visitor handles, `page-transition` for a site with several pages, `pinned-steps` for a sequence that is explained as one scrolls. The [examples](../../examples/README.md) show one page that joins five parts and two that use none.
+Examples of what is worth a look: `liquid-mark`, `written` and `tall-lines` for a name or a headline that lives, `coil` and `procession` for work and products, `opening` for a page that has to load something, `studio` for a lit object, `pass-through` and `long-take` for a place one goes into or along, `raking-light` and `window-light` for a surface or a room, `live-sentence` for a price that depends on the visitor, `page-transition` for a site with several pages. The [examples](../../examples/README.md) show one page that joins five parts and two that use none.
 
 ## Craft
 

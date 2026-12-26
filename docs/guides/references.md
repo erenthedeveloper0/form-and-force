@@ -4,7 +4,7 @@ The skill can look at the best before it designs, and it can rebuild a screen yo
 
 ## What the library is
 
-An index of <span data-count="screens">129</span> screens from <span data-count="sites">55</span> award-level sites, and of <span data-count="moves">22</span> movements watched on them. Each entry was written by somebody who had the picture open, and says what is there, what to take from it, what role the screen has, and a few tags. The index is words only and ships with the skill. Pictures of other people's sites are never distributed: they are taken from the live page when you ask for one, and stay in `~/.form-and-force/library` on your machine.
+An index of <span data-count="screens">125</span> screens from <span data-count="sites">54</span> award-level sites, and of <span data-count="moves">19</span> movements watched on them. Each entry was written by somebody who had the picture open, and says what is there, what to take from it, what role the screen has, and a few tags. The index is words only and ships with the skill. Pictures of other people's sites are never distributed: they are taken from the live page when you ask for one, and stay in `~/.form-and-force/library` on your machine.
 
 The screens were written from still pictures and say nothing about how a site moves. The movements are a list of their own.
 
@@ -26,7 +26,7 @@ This prints where each picture is and how the screen is built: every large line 
 
 ```bash
 library.mjs moves "a loader that becomes the name"
-library.mjs film studio-loop            # or any address: library.mjs film https://example.com
+library.mjs film norm                   # or any address: library.mjs film https://example.com
 ```
 
 `moves` answers in words: what one sees, why it works, when it does not, and which kit part comes near it. What was *seen* is kept apart from how it was *perhaps* built, because nobody read the sites' code. `film` opens the live site and lays its first seconds and its way down the page out as one sheet. It takes about half a minute.

@@ -10,7 +10,7 @@
 // Usage:
 //   node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section|composition] [--json]
 //   node kit.mjs show <id>                         what it does, markup, options, needs, still and narrow behaviour
-//   node kit.mjs look <part…> [--fresh]            the part moving, as a row of pictures from the kit's own page: look before you take
+//   node kit.mjs look <id…> [--fresh]              it moving, as a row of pictures from the kit's own page: look before you take
 //   node kit.mjs add <part…> [--to <dir>]          copy the loader and these parts (default: public/ff-kit, else ff-kit)
 //   node kit.mjs check <url|file|dir> [--widths 1440,390] [--json] [--out <dir>]
 //                                                  play the page: every part mounts, nothing fails or stays hidden (also
@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { optionError } from './input.mjs';
-import { find } from './library.mjs';
+import { find, words } from './library.mjs';
 import { outDir } from './output.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -39,14 +39,16 @@ const die = (m, c = 2) => { console.error('kit: ' + m); process.exit(c); };
 const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json', '--fresh'].includes(all[i - 1])));
 
 export const part = (id) => PARTS.find((p) => p.id === id);
+const entry = (id) => CATALOG.entries.find((x) => x.id === id);
+const VOICE = { loud: "loud: the one thing a page is remembered by", scene: 'carries its own section', quiet: 'quiet: stands beside anything' };
 const FOLDER = { moment: 'moments', surface: 'surfaces' };
-const noPart = (id) => { const e = CATALOG.entries.find((x) => x.id === id); return e ? `${id} is a ${e.kind}: a page to read and take from, not a part to install. node kit.mjs show ${id}` : `nothing here is called "${id}". node kit.mjs find "<what is needed>"`; };
+const noPart = (id) => { const e = entry(id), was = CATALOG.retired[id]; return was ? `${id} left the kit: Claude writes it as well by hand, or something here does it better. ${was.now}` : e ? `${id} is a ${e.kind}: a page to read and take from, not a part to install. node kit.mjs show ${id}` : `nothing here is called "${id}". node kit.mjs find "<what is needed>"`; };
 // Files several parts share: copied beside them, and inlined once in the bundle.
-const SHARED = [{ file: 'surfaces/gl.js', name: '__gl' }, { file: 'surfaces/ground.js', name: '__ground' }, { file: 'moments/stage.js', name: '__stage' }, { file: 'moments/shapes.js', name: '__shapes' }];   // one that uses another comes after it
+const SHARED = [{ file: 'surfaces/gl.js', name: '__gl' }, { file: 'surfaces/ground.js', name: '__ground' }, { file: 'moments/stage.js', name: '__stage' }, { file: 'moments/shapes.js', name: '__shapes' }, { file: 'moments/outline.js', name: '__outline' }];   // one that uses another comes after it
 const relOf = (p) => path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
 const importOf = (file) => new RegExp(`^import \\{([^}]+)\\} from '\\./${path.basename(file).replace('.', '\\.')}';$`, 'm');
-const usedIn = (rel) => { const src = fs.readFileSync(path.join(KIT, rel), 'utf8'); return SHARED.filter((s) => path.dirname(s.file) === path.dirname(rel) && importOf(s.file).test(src)); };
-const sharedBy = (p) => { const own = usedIn(relOf(p)); return SHARED.filter((s) => own.includes(s) || own.some((o) => usedIn(o.file).includes(s))); };
+const usedIn = (rel, from = KIT) => { const src = fs.readFileSync(path.join(from, rel), 'utf8'); return SHARED.filter((s) => path.dirname(s.file) === path.dirname(rel) && importOf(s.file).test(src)); };
+const sharedBy = (p) => { const own = usedIn(relOf(p), p.from); return SHARED.filter((s) => own.includes(s) || own.some((o) => usedIn(o.file).includes(s))); };
 // Parts that came from another kit carry its notice with them into the project.
 const licencesOf = (ps) => [...new Set(ps.filter((p) => p.origin).map((p) => `licenses/${p.origin.kit}.txt`))];
 const fileOf = (p) => path.join(KIT, p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
@@ -59,38 +61,66 @@ function list() {
   console.log(`\n${all.length} entries. node kit.mjs show <id>`);
 }
 
+// A word search always finds something. An answer is only given when it covers enough of what was asked (by the weight of
+// the words, so that "gallery" counts less than "conveyor") and comes near the best one; the rest is named, not offered.
+const FIELDS = [['id', 4], ['name', 4], ['idea', 4], ['use', 2], ['see', 2], ['also', 3.5], ['tags', 1.5]];
+// What people call a thing is worth more than its words one by one: "page transitions", "image trail".
+const say = (t) => ` ${String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map((w) => (w.length > 3 ? w.replace(/s$/, '') : w)).join(' ')} `;
+// Where and how many says nothing about what: "water seen from above" is about water.
+const LOOSE = /\b(above|below|between|through|into|under|over|behind|beside|seen|see|itself|one|two|three|while|every)\b/gi;
+export function answers(need, { kind = null, n = 5 } = {}) {
+  const from = [...CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also, idea: e.job, use: e.principle, see: e.needs, e })),
+    ...(kind ? [] : Object.entries(CATALOG.retired).map(([id, r]) => ({ id, name: r.was, role: 'retired', tags: [], also: r.words, idea: '', use: '', see: '', r })))];
+  const asked = say(need), called = (s) => [s.id, s.name, ...s.also.split(',')].some((t) => { const own = say(t); return own === asked || (own.trim().includes(' ') && asked.includes(own)) || (asked.trim().includes(' ') && own.includes(asked)); });
+  const bare = need.replace(LOOSE, ' '), core = words(bare).length ? bare : need, said = core.split(/\s+/).map((w) => words(w)).filter((w) => w.length);
+  // One word of three is a coincidence: an entry has to meet at least two of them, unless it goes by the name that was said.
+  const got = find(core, { role: kind, n: from.length, from, fields: FIELDS, spread: 0 }).map((x) => { const named = called(x.s); return { ...x, score: x.score + (named ? x.full * 0.8 : 0), meets: named || said.length < 3 || said.filter((w) => w.some((k) => x.hit.includes(k))).length > 1 }; }).sort((a, b) => b.score - a.score);
+  const full = got.length ? got[0].full : 1, here = got.filter((x) => x.s.e), plain = got.find((x) => x.s.r), byHand = !!plain && plain.meets && plain.score >= full * 0.6 && plain.score >= (here[0]?.score || 0);
+  const top = byHand ? plain.score : here[0]?.score || 0, good = here.filter((x) => x.meets && x.score >= full * 0.36 && x.score >= top * 0.6), near = here.filter((x) => !good.includes(x));
+  return { good: good.slice(0, n).map((x) => x.s.e), near: [...good.slice(n), ...near].slice(0, 12).map((x) => x.s.e), byHand: byHand ? { id: plain.s.id, ...plain.s.r } : null };
+}
 function search() {
   const need = positional().join(' '); if (!need) die('say what is needed: node kit.mjs find "one product, turned while it is explained"');
-  const from = CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also || '', idea: e.job, use: e.principle, see: e.needs, e }));
-  const n = Number(opt('n', 6)), all = find(need, { role: opt('kind'), n: n + 14, from, fields: [['id', 4], ['name', 4], ['idea', 4], ['use', 2], ['see', 2], ['also', 3.5], ['tags', 1.5]], spread: 0.1 }).map((x) => x.s.e), got = all.slice(0, n), more = all.slice(n);
-  if (flag('json')) return console.log(JSON.stringify(got, null, 1));
-  if (!got.length) return console.log('Nothing in the kit answers to that. Write it yourself: references/motion-craft.md, references/creative-coding.md.');
-  for (const e of got) console.log(`${e.id}  (${e.kind}${e.cost ? `, cost ${e.cost}` : ''})\n  ${e.job}\n  why it works: ${e.principle}\n  needs: ${e.needs}${e.not ? `\n  not: ${e.not}` : ''}\n`);
+  const { good, near, byHand } = answers(need, { kind: opt('kind'), n: Number(opt('n', 5)) });
+  if (flag('json')) return console.log(JSON.stringify(good, null, 1));
+  if (byHand) console.log(`What this says most plainly (${byHand.was.toLowerCase()}) is not kept here on purpose. ${byHand.now}\n`);
+  if (!good.length) console.log(`Nothing in the kit is made for that. Write it yourself: references/motion-craft.md, references/creative-coding.md.${byHand ? '' : ' That is often the better page. (Ask for what should happen or be shown, not for the trade: "see a glaze up close", not "pottery".)'}`);
+  for (const e of good) console.log(`${e.id}  (${e.kind}${e.voice ? `, ${VOICE[e.voice]}` : ''}${e.cost ? `, cost ${e.cost}` : ''})\n  ${e.job}\n  why it works: ${e.principle}\n  needs: ${e.needs}${e.not ? `\n  not: ${e.not}` : ''}${e.known ? `\n  ${e.known}` : ''}\n`);
   // The search knows words, the reader knows what is meant: the next ones by name alone.
-  if (more.length) console.log(`Further off, by name: ${more.map((e) => `${e.id} (${e.name})`).join('; ')}\n`);
-  console.log('See one move before choosing: node kit.mjs look <id>. Then show <id> for the markup. Take it, change it, put two together, take only its idea, or make your own: whichever serves this page best.');
+  if (near.length) console.log(`Further off, by name: ${near.map((e) => `${e.id} (${e.name})`).join('; ')}\n`);
+  if (good.length) console.log('See it move before choosing: node kit.mjs look <id>. Then show <id> for the markup. Take it, change it, put two together, take only its idea, or make your own: whichever serves this page best.');
 }
 
 // What a part does cannot be read from a sentence. Its page in the kit is played once and filmed: as it arrives, as the page
 // is scrolled past it, and under a hand, whichever of these it answers to. Kept beside the library's own pictures.
 const PAGES = () => [...fs.readdirSync(KIT).filter((f) => /^gallery.*\.html$/.test(f)).sort((a, b) => b.length - a.length).map((f) => path.join(KIT, f)), ...CATALOG.entries.filter((e) => !FOLDER[e.kind]).map((e) => path.join(HERE, '..', e.source))];
 async function look() {
-  const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) die('which part? node kit.mjs look <id>');
-  ids.forEach((id) => part(id) || die(noPart(id)));
+  const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) die('which one? node kit.mjs look <id>');
+  ids.forEach((id) => entry(id) || die(noPart(id)));
   const { HOME } = await import('./library.mjs'), home = path.join(HOME, '..', 'kit'), outOf = (id) => path.join(home, `${id}.jpg`);
-  const todo = ids.filter((id) => flag('fresh') || !fs.existsSync(outOf(id)) || fs.statSync(outOf(id)).mtimeMs < fs.statSync(fileOf(part(id))).mtimeMs);   // a part that has changed is played again
+  const pageOf = (id) => (FOLDER[entry(id).kind] ? PAGES().find((f) => fs.readFileSync(f, 'utf8').includes(`data-ff="${id}"`)) : path.join(HERE, '..', entry(id).source));
+  const made = (id) => Math.max(...[path.join(HERE, '..', entry(id).source), pageOf(id)].map((f) => fs.statSync(f).mtimeMs));
+  const todo = ids.filter((id) => flag('fresh') || !fs.existsSync(outOf(id)) || fs.statSync(outOf(id)).mtimeMs < made(id));   // a part that has changed, or whose page has, is played again
   if (todo.length) {
     const { launch, SCENE_GL, serve, sleep } = await import('./browser.mjs'), { filmHand, filmScroll, filmTime, sheet } = await import('./film.mjs');
     fs.mkdirSync(home, { recursive: true }); const server = await serve(KIT), base = new URL('.', server.url).href, browser = await launch('kit', undefined, { args: SCENE_GL });
     const one = async (id) => {
-      const p = part(id), file = PAGES().find((f) => fs.readFileSync(f, 'utf8').includes(`data-ff="${id}"`)), dir = path.join(home, `.${id}`), tags = new Set(p.tags), ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage();
+      const p = entry(id), own = !FOLDER[p.kind], file = pageOf(id), dir = path.join(home, `.${id}`), tags = new Set(p.tags), ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage();
       fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
       try {
         const url = new URL(path.relative(KIT, file).split(path.sep).join('/'), base).href, strips = [];
         if (tags.has('loader') && p.kind === 'moment') { await page.goto(url, { waitUntil: 'commit' }); strips.push({ label: 'as the page loads', frames: await filmTime(page, { dir, name: 'load', frames: 18, gap: 200 }) }); }
-        else {
+        else if (own) {                                        // a layout to read: the screen as it stands, what a hand changes in it, the rest of it, and the same on a phone
+          await page.goto(url, { waitUntil: 'load' }); await page.waitForFunction(() => !document.querySelector('[data-ff]') || document.documentElement.classList.contains('ff-ready'), null, { timeout: 15000 }).catch(() => null); await sleep(500);
+          strips.push({ label: 'as it stands', frames: await filmTime(page, { dir, name: 'time', frames: 3, gap: 500 }) });
+          strips.push({ label: 'under a hand', frames: await filmHand(page, { x: 0, y: 0, width: 1280, height: 800 }, { dir, name: 'hand', frames: 6 }) });
+          const long = await page.evaluate(() => document.documentElement.scrollHeight); if (long > 1100) strips.push({ label: 'scrolled', frames: await filmScroll(page, { dir, name: 'scroll', frames: 6, from: 0, to: long - 800 }) });
+          await page.setViewportSize({ width: 390, height: 800 }); await page.reload({ waitUntil: 'load' }); await sleep(1200); const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+          strips.push({ label: 'on a phone', frames: await filmScroll(page, { dir, name: 'phone', frames: 6, from: 0, to: Math.max(0, tall - 800) }) });
+        } else {
           await page.goto(url, { waitUntil: 'load' }); await page.waitForFunction(() => document.documentElement.classList.contains('ff-ready') && !document.documentElement.classList.contains('ff-opening'), null, { timeout: 15000 }).catch(() => null);
-          const place = () => page.evaluate((x) => { const all = [...document.querySelectorAll(`[data-ff="${x}"]`)].filter((n) => !n.closest('[data-ff="opening"]') && n.getClientRects().length), n = all.sort((a, b) => b.getBoundingClientRect().height * b.offsetWidth - a.getBoundingClientRect().height * a.offsetWidth)[0]; if (!n) return null; const r = n.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height, left: r.left, w: r.width }; }, id);
+          // Measured by what is in it: a host that is display: contents has no box, and its children stand where they stand.
+          const place = () => page.evaluate((x) => { const box = (n) => { const r = n.getBoundingClientRect(); if (r.height) return r; const all = document.createRange(); all.selectNodeContents(n); return all.getBoundingClientRect(); }, all = [...document.querySelectorAll(`[data-ff="${x}"]`)].filter((n) => !n.closest('[data-ff="opening"]')).map(box).filter((r) => r.height && r.width), r = all.sort((a, b) => b.height * b.width - a.height * a.width)[0]; return r ? { top: r.top + scrollY, h: r.height, left: r.left, w: r.width } : null; }, id);
           const at = await place(); if (!at) throw new Error('it is not on its page');
           const go = async () => { const b = await place(); await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), Math.max(0, b.h > 760 ? b.top : b.top - (800 - b.h) / 2)); };
           await go(); if (p.kind === 'surface') await page.waitForFunction(() => !document.querySelector('[data-ff-waiting]'), null, { timeout: 2500 }).catch(() => null);
@@ -99,26 +129,26 @@ async function look() {
           if (['hover', 'pointer', 'drag'].some((t) => tags.has(t))) { await go(); await sleep(700); const r = await place(), y0 = await page.evaluate(() => scrollY), top = Math.max(0, r.top - y0), box = { x: r.left, y: top, width: r.w, height: Math.min(r.top - y0 + r.h, 800) - top }; strips.push({ label: tags.has('drag') ? 'pulled by a hand' : 'under a hand', frames: await filmHand(page, box, { dir, name: 'hand', frames: 6, drag: tags.has('drag') }) }); }
           const turns = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), f = n && n.ffPart && n.ffPart.turn; if (f) f(() => new Promise((r) => setTimeout(r, 60))); return !!f; }, id);
           if (turns) strips.push({ label: 'between two pages', frames: await filmTime(page, { dir, name: 'turn', frames: 12, gap: 110 }) });
-          else if (tags.has('click')) { await go(); await sleep(400); const key = await page.evaluate((x) => { const n = [...document.querySelectorAll(`[data-ff="${x}"]`)].find((k) => k.getClientRects().length), all = n ? [...n.querySelectorAll('button, a[href], summary, [role="button"]')].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 4 && r.bottom > 0 && r.top < innerHeight && !k.classList.contains('ff-pause'); }) : [], b = all[Math.min(1, all.length - 1)]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, id); if (key) { await page.mouse.click(key.x, key.y); strips.push({ label: 'pressed', frames: await filmTime(page, { dir, name: 'press', frames: 6, gap: 240 }) }); } }
+          else if (tags.has('click')) { await go(); await sleep(400); const key = await page.evaluate((x) => { const n = [...document.querySelectorAll(`[data-ff="${x}"]`)].find((k) => k.getClientRects().length || k.querySelector('button, a[href]')?.getClientRects().length), all = n ? [...n.querySelectorAll('button, a[href], summary, [role="button"]')].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 4 && r.bottom > 0 && r.top < innerHeight && !k.classList.contains('ff-pause'); }) : [], b = all[Math.min(1, all.length - 1)]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, id); if (key) { await page.mouse.click(key.x, key.y); strips.push({ label: 'pressed', frames: await filmTime(page, { dir, name: 'press', frames: 6, gap: 240 }) }); } }
         }
         await sheet(browser, strips, outOf(id), { cols: 6, width: 320, title: `${id}: ${p.name}` });
       } catch (e) { console.error(`kit: ${id} could not be filmed: ${String(e.message).split('\n')[0]}`); process.exitCode = 1; } finally { await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); }
     };
     try { while (todo.length) await Promise.all(todo.splice(0, 3).map(one)); } finally { await browser.close(); await server.close(); }
   }
-  for (const id of ids) if (fs.existsSync(outOf(id))) console.log(`OPEN WITH READ: ${outOf(id)}\n  ${id}: ${part(id).principle}`);
+  for (const id of ids) if (fs.existsSync(outOf(id))) console.log(`OPEN WITH READ: ${outOf(id)}\n  ${id}: ${entry(id).principle}`);
   console.log("The words, pictures, type and colours are the kit's example. Judge the movement: would it do this page's work better than what you would make?");
 }
 
 function show() {
-  const id = positional()[0], e = CATALOG.entries.find((x) => x.id === id);
+  const id = positional()[0], e = entry(id);
   if (!e) die(noPart(id));
   if (flag('json')) return console.log(JSON.stringify(e, null, 1));
-  const said = () => { console.log(`Needs:    ${e.needs}`); if (e.not) console.log(`Not:      ${e.not}`); console.log(`Reduced:  ${e.reduced}\nNarrow:   ${e.narrow}`); };
+  const said = () => { console.log(`Needs:    ${e.needs}`); if (e.not) console.log(`Not:      ${e.not}`); if (e.voice) console.log(`Voice:    ${VOICE[e.voice]}${e.known ? `. ${e.known}` : ''}`); console.log(`Reduced:  ${e.reduced}\nNarrow:   ${e.narrow}`); };
   if (!FOLDER[e.kind]) {
     const file = path.resolve(HERE, '..', e.source);
     console.log(`${e.id} (${e.kind}): ${e.name}\n\n${e.job}\n${e.principle}\n`); said();
-    console.log(`\nRead it:  ${file}\nSee it:   node look.mjs "${file}" --out .ff/kit-${e.id}`);
+    console.log(`\nRead it:  ${file}\nSee it:   node kit.mjs look ${e.id}`);
     if (e.uses?.length) console.log(`Parts:    node kit.mjs add ${e.uses.join(' ')}`);
     return console.log('Take how it is put together. Its words, colours, faces and drawings belong to an example.');
   }
@@ -140,12 +170,13 @@ function show() {
 // with no build step. The kit's files are written in one plain form (named
 // exports, one default mount, imports only from the SHARED files), which is what lets a
 // few textual rewrites stand in for a bundler; check() proves the result runs.
-export function bundle(ids) {
-  const ps = ids.map((id) => part(id) || die(noPart(id)));
+export function bundle(ids, kept = [], notices = []) {
+  const ps = [...ids.map((id) => part(id) || die(noPart(id))), ...kept];
   const strip = (src) => src.replace(/^export default (async )?function mount/m, '$1function mount').replace(/^export (async function|function|const|let) /gm, '$1 ');
-  const src = (rel) => fs.readFileSync(path.join(KIT, rel), 'utf8');
-  const out = ['/* Form & Force kit, bundled by kit.mjs for: ' + ids.join(', ') + '. SPDX-License-Identifier: MIT */', '(function () {', "'use strict';", 'const __ffSrc = (document.currentScript && document.currentScript.src) || location.href;', 'const __ffParts = (globalThis.__ffParts = globalThis.__ffParts || {});'];
+  const src = (rel, from = KIT) => fs.readFileSync(path.join(from, rel), 'utf8');
+  const out = ['/* Form & Force kit, bundled by kit.mjs for: ' + ps.map((p) => p.id).join(', ') + '. SPDX-License-Identifier: MIT */', '(function () {', "'use strict';", 'const __ffSrc = (document.currentScript && document.currentScript.src) || location.href;', 'const __ffParts = (globalThis.__ffParts = globalThis.__ffParts || {});'];
   for (const f of licencesOf(ps)) out.push(`/* Some of these parts are adapted from another kit:\n${src(f).trim()}\n*/`);
+  for (const text of notices) out.push(`/* Some of these parts are adapted from another kit:\n${text.trim()}\n*/`);
   for (const sh of SHARED.filter((x) => ps.some((p) => sharedBy(p).includes(x)))) {
     const names = [...src(sh.file).matchAll(/^export (?:async function|function|const|let) ([A-Za-z_$][\w$]*)/gm)].map((m) => m[1]);
     let code = src(sh.file);
@@ -153,8 +184,8 @@ export function bundle(ids) {
     out.push(`const ${sh.name} = (function () {\n${strip(code)}\nreturn { ${names.join(', ')} };\n})();`);
   }
   for (const p of ps) {
-    let code = src(path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`));
-    for (const sh of usedIn(relOf(p))) code = code.replace(importOf(sh.file), `const {$1} = ${sh.name};`);
+    let code = src(relOf(p), p.from);
+    for (const sh of usedIn(relOf(p), p.from)) code = code.replace(importOf(sh.file), `const {$1} = ${sh.name};`);
     if (/^import /m.test(code)) die(`${p.id}: an import kit.mjs cannot bundle`);
     out.push(`__ffParts[${JSON.stringify(p.id)}] = (function () {\n${strip(code)}\nreturn { meta, default: mount };\n})();`);
   }
@@ -165,16 +196,37 @@ export function bundle(ids) {
   return out.join('\n');
 }
 
+// What a project took from an earlier kit and this one no longer ships. An update must not break a site, so its copies,
+// their styles and their place in the bundle stay.
+function keptIn(to) {
+  const kept = ['moments', 'surfaces'].flatMap((dir) => (fs.existsSync(path.join(to, dir)) ? fs.readdirSync(path.join(to, dir)) : []).filter((f) => f.endsWith('.js') && CATALOG.retired[f.slice(0, -3)]).map((f) => ({ id: f.slice(0, -3), kind: dir.slice(0, -1), from: to })));
+  const css = path.join(to, 'ff-kit.css'), notices = path.join(to, 'licenses');
+  return { kept, css: kept.length && fs.existsSync(css) ? fs.readFileSync(css, 'utf8') : '', notices: kept.length && fs.existsSync(notices) ? fs.readdirSync(notices) : [] };
+}
+// A stylesheet as its top-level rules, comments left out.
+function rules(css) {
+  const out = []; let depth = 0, from = 0; css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (let i = 0; i < css.length; i++) { if (css[i] === '{') depth++; else if ((css[i] === '}' && --depth === 0) || (css[i] === ';' && depth === 0)) { out.push(css.slice(from, i + 1).trim()); from = i + 1; } }
+  return out;
+}
+
 function add() {
   const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))];   // zsh hands a list in one variable over as one word
-  if (!ids.length) die('name the parts to add: node kit.mjs add lines-mask clip-reveal');
+  if (!ids.length) die('name the parts to add: node kit.mjs add waterline lens');
   const ps = ids.map((id) => part(id) || die(noPart(id)));
   const to = path.resolve(opt('to') || (fs.existsSync('public') ? 'public/ff-kit' : 'ff-kit'));
   fs.mkdirSync(path.join(to, 'moments'), { recursive: true });
   fs.mkdirSync(path.join(to, 'surfaces'), { recursive: true });
-  const copied = [];
+  const copied = [], old = keptIn(to), kept = old.kept.map((p) => p.id);
   const copy = (rel) => { fs.copyFileSync(path.join(KIT, rel), path.join(to, rel)); copied.push(rel); };
   copy('ff-kit.js'); copy('ff-kit.css');
+  if (kept.length) {
+    const css = path.join(to, 'ff-kit.css'), js = path.join(to, 'ff-kit.js'), now = fs.readFileSync(css, 'utf8'), have = new Set(rules(now)), ours = new Set(PARTS.map((p) => p.id));
+    const stay = rules(old.css).filter((r) => { const names = [...r.matchAll(/data-ff="([\w-]+)"/g)].map((m) => m[1]); return !have.has(r) && !(names.length && names.every((n) => ours.has(n))); });
+    fs.writeFileSync(css, `/* Kept for ${kept.join(', ')}: this project has them, the kit no longer does. */\n${stay.join('\n')}\n\n${now}`);
+    const surfaces = old.kept.filter((p) => p.kind === 'surface').map((p) => `'${p.id}', `).join('');
+    fs.writeFileSync(js, fs.readFileSync(js, 'utf8').replace('const SURFACES = new Set([', (m) => m + surfaces));
+  }
   for (const p of ps) {
     copy(path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`));
     for (const sh of sharedBy(p)) copy(sh.file);
@@ -184,15 +236,19 @@ function add() {
   notices.forEach(copy);
   // The bundle holds every part in the folder, not only the ones named this time.
   const present = PARTS.filter((p) => fs.existsSync(path.join(to, p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`))).map((p) => p.id);
-  fs.writeFileSync(path.join(to, 'ff-kit.bundle.js'), bundle(present));
+  const theirs = old.notices.filter((f) => !licencesOf(present.map(part)).includes(`licenses/${f}`)).map((f) => fs.readFileSync(path.join(to, 'licenses', f), 'utf8'));
+  fs.writeFileSync(path.join(to, 'ff-kit.bundle.js'), bundle(present, old.kept, theirs));
   copied.push('ff-kit.bundle.js');
   const rel = path.relative(process.cwd(), to) || '.';
-  console.log(`copied ${[...new Set(copied)].length} files to ${rel}/ (the project now owns them; edit freely). Bundle: ${present.join(', ')}`);
+  console.log(`copied ${[...new Set(copied)].length} files to ${rel}/ (the project now owns them; edit freely). Bundle: ${[...present, ...kept].join(', ')}`);
+  if (kept.length) console.log(`kept from before: ${kept.join(', ')}. The kit no longer has ${kept.length > 1 ? 'them; your copies, their' : 'it; your copy, its'} styles and ${kept.length > 1 ? 'their' : 'its'} place in the bundle stay.`);
   const web = rel.startsWith('public') ? '/' + rel.replace(/^public\/?/, '').split(path.sep).join('/') : rel.split(path.sep).join('/');
   console.log(`\nStatic HTML (also works opened from disk), in the head:\n  <link rel="stylesheet" href="${web}/ff-kit.css">\n  <script src="${web}/ff-kit.bundle.js" defer></script>`);
   console.log(`As ES modules: <script type="module" src="${web}/ff-kit.js"></script>. In an app: import { configure, scope } from '.../ff-kit.js' (node kit.mjs show <id> prints the component).`);
   console.log(`\nGSAP (3.15.1) and Three.js (0.188.0) load from jsDelivr, only for parts that use them, unless the page has them. To serve it yourself: npm i gsap, copy node_modules/gsap/dist into the site,\nand add <meta name="ff-gsap" content="/vendor/gsap/">; or in a bundled app import gsap and call configure({ gsap, ScrollTrigger, SplitText, Flip }).`);
   for (const p of ps) console.log(`\n${p.id}: ${p.markup}`);
+  const loud = PARTS.filter((p) => present.includes(p.id) && p.voice === 'loud').map((p) => p.id);
+  if (loud.length > 1) console.log(`\n${loud.join(' and ')} each ask to be what the page is remembered by. On one page that is one of them; elsewhere on the site, the other.`);
 }
 
 // ---- check -------------------------------------------------------------------
@@ -207,7 +263,7 @@ const CANVAS_DRAWN = () => {
   const probe = document.createElement('canvas'); probe.width = 24; probe.height = 24;
   const ctx = probe.getContext('2d', { willReadFrequently: true });
   for (const c of document.querySelectorAll('canvas.ff-canvas')) {
-    const host = c.closest('.ff-ink-layer') ? document.querySelector('[data-ff="ink-trail"]') : c.parentElement && c.parentElement.closest('[data-ff]');   // the ink lies over the page, not in its host
+    const host = c.parentElement && c.parentElement.closest('[data-ff]');
     let back = null;   // a surface that is transparent at rest shows its working state for the reading (probe), then goes back
     try { const p = host && host.ffPart; back = p && p.probe ? p.probe() : null; p && p.surface && p.surface.render(); } catch { /* reported below as blank */ }
     ctx.clearRect(0, 0, 24, 24);
@@ -219,13 +275,15 @@ const CANVAS_DRAWN = () => {
   }
   return out;
 };
+// The kit's own drawings hold the place of a picture. One of them on a real page is a picture that nobody chose.
+const STAND_INS = async () => { const own = [...new Set([...document.images].map((i) => i.currentSrc || i.src).filter((u) => /\.svg(\?|$)/.test(u)))]; return (await Promise.all(own.map((u) => fetch(u).then((r) => r.text()).then((t) => (t.slice(0, 900).includes('<title>Placeholder: ') ? u.split('/').pop() : null), () => null)))).filter(Boolean); };
 const AFTER_DESTROY = () => {
   window.ffKit && window.ffKit.destroyAll();
   const st = window.ScrollTrigger;
   return {
     scrollTriggers: st && st.getAll ? st.getAll().length : 0,
     pinSpacers: document.querySelectorAll('.pin-spacer').length,
-    leftovers: document.querySelectorAll('.ff-canvas, .ff-ink-layer, .ff-hp-float, .ff-trail-layer, .ff-pause').length,
+    leftovers: document.querySelectorAll('.ff-canvas, .ff-flow, .ff-pause').length,
     repeating: window.gsap ? window.gsap.globalTimeline.getChildren(true, true, false).filter((t) => t.repeat() === -1).length : 0,
     mountedLeft: document.querySelectorAll('[data-ff][data-ff-mounted]').length,
   };
@@ -276,6 +334,7 @@ async function check() {
     for (const c of await page.evaluate(CLIPPED_TEXT)) fail(`${label}: letters cut off in ${c.el} (${c.cut}px ${c.way}, by ${c.by}): "${c.text}"`);
     const canvases = await page.evaluate(CANVAS_DRAWN);
     for (const c of canvases) if (!c.drawn) fail(`${label}: the ${c.part} surface drew nothing`);
+    if (r === runs[0] && !path.resolve(target).startsWith(path.resolve(KIT))) for (const f of await page.evaluate(STAND_INS)) fail(`${f} is a drawing of the kit's own, holding the place of a picture: put the page's picture there`);
     const life = await page.evaluate(LIFECYCLE_READ, { idleMs: 0 });
     const after = await page.evaluate(AFTER_DESTROY);
     if (after.scrollTriggers) fail(`${label}: ${after.scrollTriggers} ScrollTrigger(s) left after destroyAll()`);

@@ -47,7 +47,7 @@ Use the lowest rung that carries the device. Each step up costs bytes, battery, 
 | **A fragment shader on one triangle** | Full-surface fields, noise, materials, image distortion and transitions | A few kilobytes with no library; GPU cost per pixel |
 | **A 3D library** (three.js, OGL) | Real geometry, models, cameras, lighting | Large bundle; lifecycle and fallbacks become real work |
 
-A single shader needs no library (§6). Reach for three.js when there is geometry or a model. The kit's surfaces (a lit stage, dissolves, relief under a moving light, contour, dither, point field, ink) are this rung already built, with budgets, fallbacks and clean-up: use one when it carries the device, and write a shader only for what they do not ([kit.md](kit.md)).
+A single shader needs no library (§6). Reach for three.js when there is geometry or a model. The kit's surfaces (a lit stage, dissolves, relief under a moving light, engraved and screened pictures, reeded glass, folded paper) are this rung already built, with budgets, fallbacks and clean-up: use one when it carries the device, and write a shader only for what they do not ([kit.md](kit.md)).
 
 ## 3. A rule from the subject
 

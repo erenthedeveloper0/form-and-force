@@ -21,7 +21,7 @@ Instructions do not fix this. This skill tried: its [execution study](../researc
 | Cause | Answer |
 |---|---|
 | **There is nothing to look at** | **Material**: tools that find or make it. Licensed photographs, scanned surfaces, 3D models, a lit stage for an object, drawings at true size |
-| **The best was never seen** | A **library** of <span data-count="screens">129</span> screens from <span data-count="sites">55</span> sites, found in words in a second, opened as pictures, measured so that one can be rebuilt; and <span data-count="moves">22</span> movements, with a command that films a live site |
+| **The best was never seen** | A **library** of <span data-count="screens">125</span> screens from <span data-count="sites">54</span> sites, found in words in a second, opened as pictures, measured so that one can be rebuilt; and <span data-count="moves">19</span> movements, with a command that films a live site |
 | **Hard things are avoided** | A small **kit** of parts that already work: liquid and handwritten type, galleries with weight, openings that become the page, a lit stage. One looks at a part moving, then takes it, changes it, joins two, keeps only its idea, or makes something else |
 | **Nobody looked** | **Eyes**: one command photographs every screen at three widths, for the agent to open and judge |
 | **It stops early** | A **second look**: a short text says what a jury would say, and asks for another round |

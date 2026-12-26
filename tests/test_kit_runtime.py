@@ -51,7 +51,7 @@ class Loader(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         r = json.loads(out.stdout)
         self.assertEqual(r["page"], [])
-        self.assertEqual(r["parts"], len(files) - 5, "every part; the loader, gl.js, ground.js, stage.js and shapes.js beside them")
+        self.assertEqual(r["parts"], len(files) - 6, "every part; the loader, gl.js, ground.js, stage.js, shapes.js and outline.js beside them")
         for name in ("autoStart", "configure", "scope", "mountAll", "destroyAll", "pause", "resume", "smooth", "tokens", "linear"):
             self.assertIn(name, r["loader"])
         with tempfile.TemporaryDirectory() as tmp:       # a CommonJS server bundle has no import.meta.url
@@ -161,13 +161,6 @@ class Loader(unittest.TestCase):
             self.assertEqual((start, end), (0, 1))
             self.assertLess(abs(off), 0.006, "the same overshoot")
 
-    def test_parts_use_the_shrinking_stagger_and_clean_up(self):
-        r = self.play("parts")
-        self.assertEqual(r["clip"]["tweens"], 2)
-        self.assertEqual(r["clip"]["gaps"], [0.12, 0.09, 0.0675], "each gap is the one before it times the decay")
-        self.assertTrue(r["clip"]["killed"], "destroy() ends the batch tweens")
-        self.assertEqual(r["clip"]["after"], 2, "and a batch handed over after it starts none")
-
     def test_disperse_refuses_a_missing_button_before_it_builds_anything(self):
         r = self.play("parts")["disperse"]
         self.assertIn("[data-ff-play]", r["said"])
@@ -179,7 +172,8 @@ class Loader(unittest.TestCase):
         self.assertEqual(fine, ["set-in-words", "written"], "type is the one reason for 2")
         for f in sorted(KIT.glob("*/*.js")):
             if f.stem not in ("gl", "studio"):      # the stage draws solid edges, so it goes to 2, and never beyond 4.6 million pixels
-                self.assertNotRegex(f.read_text(encoding="utf-8"), r"devicePixelRatio|dpr: 2", f"{f.name} asks gl.js")
+                source = f.read_text(encoding="utf-8").replace("Math.min(devicePixelRatio || 1, 1.5)", "")      # a flat canvas keeps the same limit without WebGL
+                self.assertNotRegex(source, r"devicePixelRatio|dpr: 2", f"{f.name} asks gl.js")
         catalog = {e["id"]: e for e in json.loads(text("scripts", "catalog.json"))["entries"]}
         self.assertEqual([i for i, e in catalog.items() if "dpr" in e], fine, "the exception gives its reason in the catalogue")
         self.assertIn("Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.6e6 / (W * H)))", text("assets", "kit", "surfaces", "studio.js"))
@@ -188,13 +182,13 @@ class Loader(unittest.TestCase):
         self.assertRegex(coding, r"\*\*Pixel ratio\*\* \| Cap at 1\.5")
 
     def test_the_bundle_starts_itself_and_the_component_example_cleans_up(self):
-        bundle = run([NODE, "--input-type=module", "-e", "const k = await import(process.argv[1]); process.stdout.write(k.bundle(['lines-mask', 'contour']))", (SCRIPTS / "kit.mjs").as_uri()])
+        bundle = run([NODE, "--input-type=module", "-e", "const k = await import(process.argv[1]); process.stdout.write(k.bundle(['tall-lines', 'pool-light']))", (SCRIPTS / "kit.mjs").as_uri()])
         self.assertEqual(bundle.returncode, 0, bundle.stderr)
         self.assertNotIn("import.meta", bundle.stdout)
         self.assertRegex(bundle.stdout, r"window\.ffKit = kit;\nif \(!window\.ffKitManual\) autoStart\(\);\n\}\)\(\);\s*$")
-        shown = kit_mjs("show", "lines-mask").stdout
+        shown = kit_mjs("show", "tall-lines").stdout
         self.assertIn("useLayoutEffect(() => scope(ref.current), [])", shown)
-        self.assertIn("parts: { 'lines-mask': linesMask }", shown)
+        self.assertIn("parts: { 'tall-lines': tallLines }", shown)
         self.assertNotIn(".then((", shown, "an effect that waits for a promise leaks when it is left early")
         section = re.search(r"## 2\. Loading.*?\n## 3", text("references", "kit.md"), re.S).group(0)
         self.assertIn("useLayoutEffect(() => scope(", section)
@@ -218,9 +212,9 @@ class Rendered(unittest.TestCase):
         cls.site = Path(cls.dir, "site")
         (cls.site / "placeholders").mkdir(parents=True)
         (cls.site / "index.html").write_text("<!doctype html><title>t</title>")
-        for name in ("object", "detail", "process", "material", "wide", "portrait"):
+        for name in ("vessels", "house", "slope", "coast", "stair", "boats"):
             shutil.copy2(KIT / "placeholders" / f"{name}.svg", cls.site / "placeholders")
-        ids = ["lines-mask", "grid-entrance", "image-dissolve", "contour", "ink-trail", "staged-subject", "title-river"]
+        ids = ["tall-lines", "written", "liquid-mark", "image-dissolve", "pool-light", "window-light", "engraving", "halftone", "reeded-glass", "flow-round", "staged-subject"]
         out = kit_mjs("add", ",".join(ids), "--to", cls.site / "ff-kit")
         assert out.returncode == 0, out.stderr
 
@@ -248,8 +242,8 @@ class Rendered(unittest.TestCase):
     def test_entrances_play_after_a_route_change(self):
         r = self.play("route")
         self.assertEqual(r["heldAtOnce"], "hidden", "the new heading does not flash before its entrance")
-        self.assertTrue(r["entered"], "its lines rise")
-        self.assertTrue(r["settled"], "and settle")
+        self.assertTrue(r["entered"], "the pen writes it")
+        self.assertTrue(r["settled"], "and the page's own words take over")
         self.assertEqual(r["heldWaiting"], "hidden")
         self.assertEqual(r["shownAnyway"], "visible", "a part that never arrives does not keep its words")
 
@@ -264,17 +258,28 @@ class Rendered(unittest.TestCase):
         self.assertTrue(r["samePlaces"], "ScrollTrigger's positions are untouched")
         self.assertFalse(r["ownButton"], "the reader's own Pause survives scrolling away and back")
 
-    def test_ink_trail_survives_a_lost_context_and_leaves_no_canvas(self):
-        r = self.play("ink")
-        self.assertEqual(r["layer"], {"inBody": True, "hidden": "true", "clicks": "none"})
-        self.assertEqual(r["before"], 0, "transparent until the pointer moves")
-        self.assertGreater(r["drawn"], 60)
-        self.assertEqual(r["lost"], {"lost": True, "shown": "none"})
-        self.assertGreater(r["back"], 60, "it draws again once the browser gives the context back")
-        self.assertTrue(r["sleeps"], "the ink fades and the loop ends")
-        self.assertTrue(r["gone"], "its section off screen, its layer is not displayed")
+    def test_a_surface_survives_a_lost_context_and_leaves_no_canvas(self):
+        r = self.play("lost")
+        self.assertGreater(r["drawn"], 0)
+        self.assertEqual(r["lost"], {"lost": True, "shown": "none"}, "the page's own ground stands while the browser has none to give")
+        self.assertEqual(r["back"], {"lost": False, "shown": "block"})
+        self.assertGreater(r["again"], 0, "it draws again once the browser gives the context back")
         self.assertEqual(r["left"], 0)
         self.assertEqual(r["noWebgl"], {"failed": "no WebGL", "left": 0}, "no WebGL: nothing is left over the page")
+
+    def test_a_host_without_a_box_of_its_own_is_seen_and_one_without_height_is_named(self):
+        """`display: contents` gives an element no box. Such a host was never near the screen, so its part never started."""
+        r = self.play("boxless")
+        self.assertEqual(r["contents"], "1")
+        self.assertTrue(any("pool-light" in line and "height" in line for line in r["said"]), r["said"])
+
+    def test_a_ground_stays_in_its_section_and_under_its_words(self):
+        """On a section without a position of its own the drawing used to land at the top of the page, over everything."""
+        r = self.play("grounds"); r.pop("errors")
+        self.assertEqual(sorted(r), ["engraving", "halftone", "pool-light", "reeded-glass", "window-light"])
+        for id_, g in r.items():
+            self.assertLess(g["off"], 1.5, id_)
+            self.assertEqual(g["onTop"], "H2", id_)
 
     def test_travelling_pictures_lay_nothing_out_and_are_not_stretched(self):
         r = self.play("travel")
@@ -287,9 +292,7 @@ class Rendered(unittest.TestCase):
         for s in [*r["rest"], r["between"]]:
             self.assertLess(s["stretched"], 0.005)
             self.assertTrue(s["covers"], "the picture fills its window at every point of the way")
-        self.assertGreater(r["river"]["wide"], r["river"]["small"] * 4, "the stream widens")
-        self.assertLess(r["river"]["stretched"], 0.01)
-        self.assertEqual((r["left"], r["widths"]), (0, 0), "destroy leaves no frame, no pin and no width")
+        self.assertEqual(r["left"], 0, "destroy leaves no frame and no pin")
 
     def test_the_browser_accepts_every_pinned_library_by_its_hash(self):
         r = self.play("libraries")

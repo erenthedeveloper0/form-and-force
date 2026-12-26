@@ -106,7 +106,12 @@ def generate(name):
         def lives(e):
             return ", ".join([f"WebGL {e['webgl']}" if isinstance(e.get("webgl"), int) else "WebGL"] * bool(e.get("webgl")) + (["Three.js"] if e["id"] == "studio" else ["GSAP"] * bool(e.get("gsap")))) or "none"
         rows = [e for e in data("scripts", "catalog.json")["entries"] if e["kind"] == KINDS[name[4:]]]
-        return table(["Id", "What it does", "Not for", "Libraries"], [[f"`{e['id']}`", e["job"], e.get("not") or "", lives(e)] for e in rows])
+        if any("voice" in e for e in rows):
+            return table(["Id", "Asks for", "What it does", "Not for", "Libraries"], [[f"`{e['id']}`", e.get("voice", ""), e["job"], e.get("not") or "", lives(e)] for e in rows])
+        return table(["Id", "What it does", "Not for"], [[f"`{e['id']}`", e["job"], e.get("not") or ""] for e in rows])
+    if name == "kit-retired":
+        gone = data("scripts", "catalog.json")["retired"]
+        return table(["Was", "Id", "Instead"], [[v["was"], f"`{i}`", v["now"]] for i, v in sorted(gone.items(), key=lambda x: x[1]["was"].lower())])
     if name == "library-sites":
         sites = data("library", "index.json")["sites"]
         return table(["Site", "Kind", "Screens", "What to look at"],

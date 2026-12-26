@@ -1,10 +1,12 @@
 # The kit
 
-Parts that are hard to get right, and already are: type made of liquid, words written by a pen, galleries with weight, openings that become the page, lit stages, pinned scenes. It is here so that the hard thing can be excellent today. It does not decide what the page is.
+Parts that are hard to get right, and already are: type made of liquid, words written by a pen, a paragraph that runs round a thing's outline, a wall one goes through, galleries with weight, openings that become the page, lit stages. It is here so that the hard thing can be excellent today. It does not decide what the page is.
+
+It is small on purpose. Whatever you can write well in twenty lines is not in it: a headline from behind a mask, a picture that opens, tabs, a slider, a before and after, a drawer. For those, [motion-craft](motion-craft.md) has the technique, and the page has the reason.
 
 ## 1. When the hard thing comes up
 
-You have an idea and a moment for it. Before writing something difficult from nothing, spend a minute here:
+You have an idea and a moment for it. Before writing something difficult from nothing, spend a minute here. Ask for what should *happen*, in the words of this subject:
 
 ```bash
 kit.mjs find "a gallery one can turn"          # what answers, why it works, what it needs, what it is not for
@@ -14,7 +16,9 @@ kit.mjs add coil --to public/ff-kit            # copies it; the project owns it 
 kit.mjs check index.html                       # plays the page: mounts, reduced motion, clean-up
 ```
 
-A sentence cannot show a movement, so **look before you choose, and before you say no**. Then do whichever makes the better page:
+`find` says how much each part asks for. **loud**: the one thing the page is remembered by. **scene**: it carries its section. **quiet**: it stands beside anything. When nothing fits it says that, and lists the nearest only by name. That is an answer: the moment is yours to make. Do not ask again with looser words until something comes.
+
+A sentence cannot show a movement, so **look before you choose, and before you say no**. Then do whichever makes the better page. The rows are equals; none is the default:
 
 | | When |
 |---|---|
@@ -30,6 +34,8 @@ A part is never used because it is here, and never refused because it is here. O
 - **Parts** (`moment`: GSAP and the DOM; `surface`: WebGL and canvas) are installed.
 - **Pages to read** (`section`, `composition`) are single HTML files with one unusual way to put something: a price as a line, a menu that is a page, a building cut open. Look at them, take the construction, leave the words, colours, faces and drawings. They belong to an example.
 
+Every drawing in the kit is a stand-in for the picture this subject deserves. `kit.mjs check` fails on a page where one is left. A part shown with a poor picture is a poor part, so get the picture first ([material](material.md)).
+
 ## 2. Loading
 
 `add` writes the loader (`ff-kit.js`, a module), its stylesheet, the parts, and `ff-kit.bundle.js`, one classic script with everything in it.
@@ -41,8 +47,8 @@ A part is never used because it is here, and never refused because it is here. O
 'use client';
 import { gsap } from 'gsap';                 // and ScrollTrigger, SplitText from their own files
 import { configure, scope } from '../ff-kit/ff-kit.js';
-import * as linesMask from '../ff-kit/moments/lines-mask.js';
-configure({ gsap, ScrollTrigger, SplitText, parts: { 'lines-mask': linesMask } });
+import * as passThrough from '../ff-kit/moments/pass-through.js';
+configure({ gsap, ScrollTrigger, SplitText, parts: { 'pass-through': passThrough } });
 
 export function Kit({ children }) {          // children that do not re-render: the parts change their markup
   const root = useRef(null);
@@ -83,4 +89,4 @@ For a scene no part does: [motion](motion.md) for the score, [motion-craft](moti
 
 ## 6. Adding to the kit
 
-A part is one file with `export const meta = { gsap: [...], minWidth, pointer, runsStill, near, holds }` and `export default function mount(el, opts, { gsap, tokens, still, whileSeen, three, gone })` that returns `{ destroy() }`; one that waits for something asks `gone()` afterwards, because its element may have left in the meantime. It takes its timing from `tokens`, does nothing narrow or reduced that it does not say, and leaves the element as it found it. Write its entry in `scripts/catalog.json`, with the words somebody would use who does not know its name (`also`), put it on a gallery page (`assets/kit/gallery*.html`), run `kit.mjs check` there, and judge it with `kit.mjs look`. Code from elsewhere keeps its `origin`, its header and its licence in `assets/kit/licenses/`; pictures and fonts are never covered by the licence of the code around them.
+A part is one file with `export const meta = { gsap: [...], minWidth, pointer, runsStill, near, holds }` and `export default function mount(el, opts, { gsap, tokens, still, whileSeen, three, gone })` that returns `{ destroy() }`; one that waits for something asks `gone()` afterwards, because its element may have left in the meantime. It takes its timing from `tokens`, does nothing narrow or reduced that it does not say, and leaves the element as it found it. Write its entry in `scripts/catalog.json`, with the words somebody would use who does not know its name (`also`), say how loud it is (`voice`), put it on a gallery page (`assets/kit/gallery*.html`), run `kit.mjs check` there, and judge it with `kit.mjs look`. It stays only if a strong page would be poorer without it and nobody would write it well in twenty lines; otherwise its id goes under `retired`, with what to do instead, and `find` stops offering it. Code from elsewhere keeps its `origin`, its header and its licence in `assets/kit/licenses/`; pictures and fonts are never covered by the licence of the code around them.

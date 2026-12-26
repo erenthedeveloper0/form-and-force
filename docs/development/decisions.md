@@ -1,6 +1,6 @@
 # Decisions
 
-Why Form & Force is built the way it is since 0.6.0, what was taken out to get there, and [what 0.6.1 changed](#061-movement-and-the-moment). Everything named here can be found in the history: the last commit before the change is `516ed66`.
+Why Form & Force is built the way it is since 0.6.0, what was taken out to get there, what [0.6.1](#061-movement-and-the-moment) added, and what [0.7.0](#070-less-and-better) took away again. Everything named here can be found in the history: the last commit before the change is `516ed66`.
 
 ## The finding
 
@@ -27,7 +27,7 @@ What Claude does well without help is also clear from its own pages: ideas, stru
 | **The idea is thought, not filed** | Three directions in the head cost seconds. Twelve written into files, checked and scored, were a stage of their own | A record of rejected ideas. Ask for directions and they are written down |
 | **A library of screens, in words, with pictures on demand** | Words cost little to search. A picture is what teaches | The pictures are not in the package, for copyright, so the first look at a site needs the network |
 | **Material comes before layout, with tools that get it** | It was the largest difference between Claude's pages and the best: the share of the first screen that is a picture, 100% at the median on 54 sites | |
-| **The kit is smaller and comes last** | It holds what is hard to write (81 parts) and what one would not think of (30 pages to read). Ordinary sections were removed: Claude writes better ones for the case at hand | Speed, when a plain section would have done |
+| **The kit is smaller and comes last** | It holds what is hard to write (81 parts then) and what one would not think of (30 pages to read). Ordinary sections were removed: Claude writes better ones for the case at hand | Speed, when a plain section would have done |
 | **A lit 3D stage was added** | An object in good light was the thing pages needed most and got least | It loads Three.js |
 | **`look.mjs`: pictures first, then faults, then questions** | The agent judges what it sees. A script says what is broken, and asks about habits | |
 | **Habits of generated pages are questions, never bans** | Every one of them is right somewhere | |
@@ -74,9 +74,37 @@ Before anything was built, the skill was followed as an agent would follow it, t
 | **A transition starts from what both sides share** | Effects between sections are the easiest way to look generated | |
 | **Three pages were built by hand while the release was made** | They found many of the faults it fixes. One uses no part, one a piece of a part's source, one joins five ([examples](../../examples/README.md)) | They are the maker's own work, and prove nothing about a one-line prompt |
 
+## 0.7.0: less, and better
+
+0.7.0 began as a request to purge the kit: judge every old part by what it looks like today, keep what is excellent, build better ones where a better one is worth having, and take the leftovers out of the search. The kit had 119 entries. All of them were played in a browser and looked at, moving.
+
+| What was found | What was done |
+|---|---|
+| Many of the parts were things Claude writes as well by itself in twenty lines: lines that slide up, a strip that scrolls sideways, tabs, a lightbox. They cost attention and gave back nothing | Removed. A retired part answers with how to write it |
+| Others were good once and are now on every site: the mark one zooms through, the picture trail, the noise displacement on hover | Removed, or replaced by one that does the same thing with a reason: `pass-through`, `long-take`, `menu-bands` |
+| The kit's own pages listed parts in rows, with grey placeholders that said "your picture here". Nobody could tell a strong part from a weak one, and `kit.mjs look` photographed exactly that | Five pages, each about one invented thing, with pictures drawn for them. Several parts looked better at once, and some that had seemed fine no longer did |
+| `kit.mjs find` always answered with six parts. A request for hospital software got printed dots and liquid type | Two shared words at least, and "nothing" as an answer. On sixteen new needs it printed 10 suggestions where there had been 85, and the right part came first in 8 of 12 where it had been 6 |
+| Two loud parts on one page fight, and nothing said which parts are loud | `loud`, `scene`, `quiet`, printed by `find`, questioned by `add` |
+| One reference, Studio Loop, had become a habit. It stood in the library, in three movements and in a guide's example | Taken out everywhere. Nothing replaces it |
+
+| Decision | Because | Given up |
+|---|---|---|
+| **An entry stays when a page would be better for having it, not when it works** | Every one of the 54 worked. A part that is merely correct is worse than an empty answer, because it is taken | Choice, and some afternoons of work |
+| **No quota for kinds of parts** | The request named some twenty fields to cover. Filling them would have rebuilt the catalogue that had just been cleared. A kind of part that nobody can do excellently stays empty | A tidy table |
+| **No marks for quality** | The request asked for quality in the metadata. A number would be the maker's opinion with a decimal point, and a part of three stars has no business in the kit. What helps to choose is what a part asks of a page (`voice`) and whether visitors have met it before (`known`) | A sort order |
+| **Retired parts keep a line in the catalogue** | Otherwise somebody asks for the lightbox, finds nothing, and builds it again | Fifty-four short entries |
+| **The three ways are equal: use it, change it, make your own** | Written into the kit's text, and into the empty answer. A page is often remembered for what was made for it alone | |
+| **References begin with what is there** | A picture the user gave says more than any search. The web is for one open question, and no reference is a right number too | |
+| **No stage was added for any of it** | The owner allowed changes to the workflow. The best change was to make two steps shorter | |
+| **A site keeps the parts it has** | `kit.mjs add` brings a new loader and a new stylesheet, and would have taken the styles of removed parts with it | Some care in `kit.mjs` |
+
+**Tried on three sites.** Before the release, one agent built three pages with the new text and kit, from three different briefs: a mountain hut (photographs), a public pool (graphic, playful) and night rotas for a hospital ward (an interface). The hut took `pass-through`, changed it so that its own window is the hole, and `live-sentence`. The pool invented its moment, words that swim in lanes at true speed, and took two quiet parts. The rota took none: its headline stands in the gap of the week. None used a retired part. Four faults of the kit came to light this way and by looking at every part again at full size, among them the drawings that covered the page. The pages were made by whoever made the release, so they show that the parts can be found and combined, not that the pages are better than those of 0.6.1.
+
+
 ## Open questions
 
-- 0.6.1 has not been compared, neither with Claude alone nor with 0.6.0. Whether it makes better pages is an expectation.
+- Neither 0.6.1 nor 0.7.0 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
+- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?
 - The library is one reviewer's reading, most of it studios and products. Shops, public services and long texts are thin.

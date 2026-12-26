@@ -7,7 +7,7 @@ What Form & Force runs on, and exactly what has been verified in each environmen
 | Surface | Status |
 |---|---|
 | **Claude Code plugin, from GitHub** | Installing was verified with Claude Code 2.1.322 at 0.2.1 (2026-11-12). Not repeated since |
-| **Claude Code plugin, from a local clone** | Verified at 0.6.0 with Claude Code 2.1.357 (2026-12-25): the skill was loaded from a folder with `--plugin-dir` in live sessions, by its hook, and built the pages of the [comparison](../development/evaluation.md). At 0.6.1 the same version loads the plugin with `--plugin-dir` and accepts its manifest; no session was run with it |
+| **Claude Code plugin, from a local clone** | Verified at 0.6.0 with Claude Code 2.1.357 (2026-12-25): the skill was loaded from a folder with `--plugin-dir` in live sessions, by its hook, and built the pages of the [comparison](../development/evaluation.md). No session was run with 0.6.1 or 0.7.0; `claude plugin validate --strict` accepts their manifest |
 | **Personal or project skill** (a copy of `skills/form-and-force`) | Structure validated by this repository's checks. Loading in a session not tested |
 | **claude.ai upload or the Skills API** (the ZIP) | The ZIP is built and verified by this repository's tooling, and is byte-for-byte reproducible. The reference validator `agentskills validate` (skills-ref 0.1.1) was run on 0.1.0 and not repeated. Upload not tested |
 | **Other agents that read Agent Skills** | Not tested. The frontmatter uses only portable fields, and the instructions assume a filesystem and a shell |

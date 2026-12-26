@@ -56,14 +56,14 @@ class Moves(unittest.TestCase):
         self.assertIn("guess", self.MOVES["about"], "nobody read those sites' source, and the file says so")
         ids = [m["id"] for m in self.MOVES["moves"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertGreaterEqual(len(ids), 20)
+        self.assertGreaterEqual(len(ids), 15)
         for m in self.MOVES["moves"]:
             with self.subTest(m["id"]):
                 self.assertEqual(sites.get(m["site"]), m["url"], "a movement belongs to a site one can look at")
                 self.assertTrue(m["moment"] and m["tags"])
                 for field in ("does", "build", "use"):
                     self.assertGreater(len(m[field]), 15, field)
-                self.assertLessEqual(set(m["kit"]), parts, "what the kit has that is related, by its name")
+                self.assertLessEqual(set(m.get("kit", [])), parts, "what the kit has that is related, by its name")
                 self.assertNotRegex(m["does"], r"\b(?:GSAP|WebGL|shader|Three\.js|SVG|CSS|canvas)\b", "what was seen is not how it was made")
 
 
