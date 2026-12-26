@@ -2,6 +2,40 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-26
+
+A smaller kit, and a better one. The kit had grown to 119 entries, and many of them were things Claude writes well by itself in twenty lines, or ideas that every site had in the year they were made. Offered beside the strong parts they were taken as often, and pages came out more ordinary with the kit than without it. This release looked at every entry moving, in a browser, and asked one question: would a page be better for having it? 54 left. 65 stayed, five were made new, and the search says so when it has nothing.
+
+No stage, gate or file to fill in was added. What was found, what was decided against the brief behind this release, and why, is in [decisions](docs/development/decisions.md#070-less-and-better). **It has not been compared blind**, neither with 0.6.1 nor with Claude alone.
+
+### Added
+- **Five parts.** `pass-through`: the camera goes through an opening in the first picture, a word, a window or a gap, into the next. `long-take`: one sideways shot past everything there is, near things faster than far ones. `flow-round`: text that makes room for a thing as it moves. `hung-line`: a line of type hangs on a rope and swings. `menu-bands`: the menu comes across the screen as broad bands.
+- **How loud a part is.** Every part is marked `loud`, `scene` or `quiet`, `kit.mjs find` prints it, and `kit.mjs add` asks when a page is given two loud ones.
+- **An answer for what was taken out.** Asking for a retired part, by name or in words, tells how to write it or what does it better. `show` and `add` refuse it, and a test keeps it from coming back.
+- **Galleries that are pages.** Five pages, each about one invented thing, take the place of the eight that listed parts one under another. Their pictures were drawn for them, most by `tooling/draw_kit_pictures.py`: an island, a house asleep and with its lamps on, a carved panel. No command copies a picture into a project.
+
+### Changed
+- **`kit.mjs find` answers with less.** A part has to meet the need in at least two of its words, small words no longer count, and when nothing fits it says so and leaves the moment to Claude. On sixteen new needs that nothing was tuned for, the right part came first in 8 of 12 (0.6.1: 6), and the four things the kit does not have were answered with "nothing" (0.6.1: one of four). It printed 10 suggestions where 0.6.1 printed 85.
+- **References begin with what is there**: the pictures and addresses the user gave, the project's own references, the screens on this machine. The library is for the questions they leave open, and the web for one question at a time. None at all is a right answer too.
+- **`window-light` was written new.** It was a few blurred bars. Now a window lies on the wall the way the sun throws it, with panes or a blind, edges that soften with the distance, and the moving shadow of leaves.
+- **`house-of-rooms`** is a drawn house whose lamps go on, no longer a diagram, and `profile-horizon` stands on a drawn mountain. `engraving`, `halftone` and `reeded-glass` work on the page's own picture.
+- **The ground of a section keeps clear of the lines as they are set**, not of the whole width of the column.
+- `library.mjs find` marks what is the user's own and what is already on this machine.
+
+### Removed
+- **54 entries of the kit**: 38 moments, 6 surfaces, 6 sections and 4 openings. The list, with what to do instead, is in [the kit](docs/reference/kit.md#what-left-the-kit).
+- **Studio Loop**: its four screens, its three movements and the guide's example. No other site takes its place as the one to be consulted.
+- Styles that no part used any more, and the drawn placeholders with words on them.
+
+### Fixed
+- **Five grounds covered the page when their section had no position of its own**, which is how `kit.mjs show` hands them out: the drawing landed at the top of the page, over everything, and the picture behind it pushed the words out of the section.
+- A part whose element is `display: contents` never started, because the loader waited for a box that does not exist. A part without height is named in the console and no longer stays silently empty.
+- An opening whose page took the kit away before the part had loaded kept its cover for up to seven seconds.
+- `kit.mjs find` offered parts for needs that shared only a word like "one", "between" or "through" with them.
+
+### Upgrading
+Nothing to do. Parts that a project already has are its own files. When `kit.mjs add` brings another part with the newer loader, it now keeps the removed ones working: their files, their styles and their place in the bundle. Whoever wants a removed part for a new project finds it in the tag `form-and-force--v0.6.1`.
+
 ## [0.6.1] - 2026-12-25
 
 Movement, and the one moment people remember. 0.6.0 gave Claude eyes, material and hard parts, all of them for the still picture: the library said nothing about how a site moves, a part of the kit could be read about but not seen, and `look` found no fault in words nobody could read on a canvas. This release puts that right, adds eight parts, and gives the invention of a page's own signature as much room as the use of a ready one.

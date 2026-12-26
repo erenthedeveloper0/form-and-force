@@ -1,6 +1,10 @@
 # The library: looking, and rebuilding
 
-129 screens from 55 award-level sites, described by somebody who looked at them. The words ship with the skill; the pictures are taken from the live site when you ask, and stay on this machine. A description tells you which picture to open. It is never a substitute for opening it.
+125 screens from 54 award-level sites, described by somebody who looked at them. The words ship with the skill; the pictures are taken from the live site when you ask, and stay on this machine. A description tells you which picture to open. It is never a substitute for opening it.
+
+## Before searching
+
+What the user gave comes first: attached screenshots, addresses, an existing project's own pages. Take them in ([below](#the-users-own-references)) and open them before anything else. If they answer the question, there is no need for the library, and still less for the web. The library is for what they leave open; `find` marks the screens that are on this machine already, which cost nothing to open. No site has to be visited, and no one site is the measure.
 
 ## Finding
 
@@ -21,7 +25,7 @@ What to take: the relation of sizes, where the weight lies, how picture and type
 
 A still says nothing about the second that made somebody remember the site. Two commands do:
 
-- `library.mjs moves "<what should happen>"`: twenty-odd movements watched on these sites and written down: how a loader turns into the page, what joins two sections, how a list answers the hand. What was *seen* is kept apart from how it was *perhaps* built, because nobody read their source.
+- `library.mjs moves "<what should happen>"`: nineteen movements watched on these sites and written down: how a loader turns into the page, what joins two sections, how a list answers the hand. What was *seen* is kept apart from how it was *perhaps* built, because nobody read their source.
 - `library.mjs film <id | url>`: the live site from its first moment and then down the page, as one sheet to open with Read. It takes about half a minute and works for any site the user names. Look for what stays from one picture to the next, what is late, and where it rests.
 
 Take the reason and find another form for it: what would do the same work for *this* subject? A movement copied with its form is somebody else's signature.

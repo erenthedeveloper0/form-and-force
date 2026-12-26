@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067" viewBox="0 0 1600 1067">
-<title>Placeholder: a cloth, close up and evenly lit, 3:2</title>
-<!-- SPDX-License-Identifier: MIT. A drawn study that holds a picture's place: a plain weave whose tones are its heights. Replace it with the picture. -->
-<defs><linearGradient id="v" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6d675b"/><stop offset=".5" stop-color="#e9e0cd"/><stop offset="1" stop-color="#6d675b"/></linearGradient><linearGradient id="h" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6d675b"/><stop offset=".5" stop-color="#ddd3bf"/><stop offset="1" stop-color="#6d675b"/></linearGradient>
-<pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="#5a554b" d="M0 0H24V24H0Z"/><g fill="url(#v)"><rect x=".6" y="-1.5" width="10.8" height="15" rx="4"/><rect x="12.6" y="10.5" width="10.8" height="15" rx="4"/></g><g fill="url(#h)"><rect x="10.5" y=".6" width="15" height="10.8" rx="4"/><rect x="-1.5" y="12.6" width="15" height="10.8" rx="4"/></g></pattern>
-<pattern id="q" width="312" height="24" patternUnits="userSpaceOnUse"><path fill="#fff6e2" fill-opacity=".2" d="M48 0h12v24h-12zM180 0h12v24h-12z"/><path fill="#1d1a14" fill-opacity=".16" d="M96 0h12v24h-12zM252 0h12v24h-12z"/></pattern>
-<pattern id="r" width="24" height="264" patternUnits="userSpaceOnUse"><path fill="#fff6e2" fill-opacity=".18" d="M0 36h24v12h-24zM0 204h24v12h-24z"/><path fill="#1d1a14" fill-opacity=".14" d="M0 108h24v12h-24z"/></pattern></defs>
-<path fill="url(#p)" d="M0 0H1600V1067H0Z"/><path fill="url(#q)" d="M0 0H1600V1067H0Z"/><path fill="url(#r)" d="M0 0H1600V1067H0Z"/>
-</svg>

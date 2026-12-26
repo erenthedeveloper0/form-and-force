@@ -3,112 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Form &amp; Force kit: every part, mounted</title>
-<!-- The kit's own test page: each part on neutral styling, with drawn placeholders
-     (placeholders/) where a project puts its pictures. It shows how the parts behave, never how a project should look. -->
-<style>
-  :root { --dur-scene: 900ms; --dur-move: 420ms; --dur-quick: 200ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-move: cubic-bezier(0.65, 0, 0.35, 1); --stagger-step: 70ms; --travel-lg: 40px;
-          --ff-c1: #ecebe6; --ff-c2: #1c1c1a; --ff-c3: #8d8a80; --ff-c4: #d2471f; color-scheme: light; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 17px/1.5 system-ui, sans-serif; background: #f4f3ef; color: #1c1c1a; }
-  section, .block { min-height: 60vh; padding: 8vh 6vw; border-top: 1px solid #ccc; }
-  h1, h2 { font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.4em; }
-  h1 { font-size: clamp(48px, 9vw, 140px); line-height: 0.95; }
-  h2 { font-size: clamp(28px, 4vw, 56px); line-height: 1; }
-  .tag { font: 12px/1 ui-monospace, monospace; color: #666; margin-bottom: 1em; display: block; }
-  img { display: block; max-width: 100%; height: auto; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
-  .grid3 figure { margin: 0; aspect-ratio: 4 / 5; }
-  .grid3 img { width: 100%; height: 100%; object-fit: cover; }
-  [data-ff="pinned-steps"] { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: start; }
-  [data-ff="pinned-steps"] [data-ff-visuals] { aspect-ratio: 4 / 3; background: #ddd; order: 2; }
-  [data-ff="pinned-steps"].is-live { height: 100vh; }
-  [data-ff="pinned-steps"] ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 3vh; }
-  [data-ff="pinned-steps"]:not(.is-live) [data-ff-step-visual] img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
-  [data-ff="horizontal-track"] article { width: 34vw; }
-  [data-ff="horizontal-track"] article > div { aspect-ratio: 4 / 5; overflow: hidden; }
-  [data-ff="horizontal-track"] img { width: 100%; height: 100%; object-fit: cover; }
-  [data-ff="zoom-through"] [data-ff-window] { aspect-ratio: 16 / 9; }
-  [data-ff="zoom-through"] [data-ff-after] { position: relative; z-index: 2; color: #fff; padding: 6vh 6vw; }
-  [data-ff="zoom-through"].is-live [data-ff-after] { position: absolute; left: 0; bottom: 0; }
-  [data-ff="flip-index"] [data-ff-controls] { gap: 0.5em; margin-bottom: 1em; }
-  [data-ff="flip-index"] [aria-pressed="true"] { background: #1c1c1a; color: #fff; }
-  [data-ff-items] { list-style: none; padding: 0; margin: 0; }
-  [data-ff-items].is-list li { display: flex; justify-content: space-between; border-bottom: 1px solid #bbb; padding: 0.6em 0; }
-  [data-ff-items].is-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1vw; }
-  [data-ff-items].is-grid li { aspect-ratio: 1; background: #e3e1da; padding: 0.8em; }
-  [data-ff="hover-preview"] { list-style: none; padding: 0; margin: 0; }
-  [data-ff="hover-preview"] a { display: block; font-size: clamp(28px, 5vw, 72px); color: inherit; text-decoration: none; border-bottom: 1px solid #bbb; padding: 0.15em 0; }
-  [data-ff="image-trail"] { min-height: 80vh; display: grid; place-items: center; }
-  [data-ff="draw-line"] svg { width: 100%; height: auto; stroke: #1c1c1a; fill: none; stroke-width: 2; }
-  [data-ff="contour"] { min-height: 80vh; color: #fff; display: grid; align-content: end; }
-  [data-ff="contour"] { color: #1c1c1a; }
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
-  .duo figure, .duo a { margin: 0; aspect-ratio: 4 / 3; display: block; }
-  .duo img { width: 100%; height: 100%; object-fit: cover; }
-  [data-ff="point-field"] { font-size: clamp(80px, 16vw, 260px); line-height: 1; font-weight: 800; margin: 0; }
-  [data-ff="type-weight"] { font-family: "Roboto Flex", system-ui, sans-serif; font-size: clamp(60px, 12vw, 200px); line-height: 1; }
-  [data-ff="observer-slides"] [data-ff-slide] { min-height: 70vh; display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center; padding: 8vh 6vw; background: #f4f3ef; }
-  [data-ff="observer-slides"] [data-ff-slide]:nth-child(2) { background: #e3e1da; } [data-ff="observer-slides"] [data-ff-slide]:nth-child(3) { background: #1c1c1a; color: #f4f3ef; }
-  [data-ff="observer-slides"] figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; } [data-ff="observer-slides"] figure img { width: 100%; height: 100%; object-fit: cover; }
-  [data-ff="observer-slides"] [data-ff-slides-count] { right: 6vw; bottom: 4vh; font: 12px/1 ui-monospace, monospace; margin: 0; }
-  [data-ff="shared-detail"] { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5vw; }
-  [data-ff="shared-detail"] a { color: inherit; text-decoration: none; display: grid; gap: 0.5em; } [data-ff="shared-detail"] img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-  [data-ff="aperture-pass"] h2 { font-size: clamp(64px, 14vw, 220px); font-weight: 800; } [data-ff="aperture-pass"] [data-ff-aperture-media] { aspect-ratio: 16 / 9; }
-  [data-ff="aperture-pass"] [data-ff-after] { padding: 6vh 6vw; color: #fff; }
-  [data-ff="compare"] { max-width: 1100px; }
-  [data-ff="drag-strip"] [data-ff-track] a { width: 26vw; color: inherit; text-decoration: none; } [data-ff="drag-strip"] img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-  [data-ff="scrub-type"] { font-size: clamp(28px, 3.6vw, 52px); line-height: 1.15; max-width: 22ch; --ff-muted: #6b6960; }
-  @media (max-width: 899px) { [data-ff="shared-detail"] { grid-template-columns: repeat(2, 1fr); } [data-ff="drag-strip"] [data-ff-track] a { width: 64vw; } .treat, [data-ff="observer-slides"] [data-ff-slide] { grid-template-columns: 1fr; } }
-  @media (max-width: 899px) { .grid3, .duo, [data-ff="pinned-steps"] { grid-template-columns: 1fr; } [data-ff="horizontal-track"] article { width: 72vw; } [data-ff-items].is-grid { grid-template-columns: repeat(2, 1fr); } }
-</style>
+<title>Kit gallery: ways through a page</title>
+<!-- The parts that carry a reader from one place to the next, seen at work on the page of one invented island.
+     Words and names are samples, the pictures are the kit's own drawings. How the parts behave is theirs; how this page looks is this page's. -->
+<script>try{sessionStorage.getItem('ff-veil')&&document.documentElement.classList.add('ff-arrive')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&amp;display=swap">
 <link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #f2e6cf; --ff-surface: #e6d5b4; --ff-ink: #14303a; --ff-muted: #4b626a; --ff-accent: #c9402c; --ff-on-accent: #fff6e4; --font-display: 'Archivo', system-ui, sans-serif; --font-text: 'Newsreader', Georgia, serif; --gut: clamp(18px, 3.2vw, 56px); --ff-gut: var(--gut);
+          --dur-scene: 860ms; --dur-move: 460ms; --dur-quick: 200ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-move: cubic-bezier(0.7, 0, 0.2, 1); --stagger-step: 60ms; --travel-lg: 36px; }
+  * { box-sizing: border-box; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font: 400 20px/1.45 var(--font-text); }
+  body { margin: 0; overflow-x: clip; } h1, h2, h3, p, figure, ul, ol { margin: 0; padding: 0; } img { display: block; max-width: 100%; }
+  h1, h2, h3, .wide { font: 820 clamp(2.6rem, 7vw, 8rem)/0.9 var(--font-display); font-stretch: 118%; letter-spacing: -0.045em; text-wrap: balance; }
+  .bar { position: absolute; z-index: 60; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem var(--gut); font: 700 1rem/1 var(--font-display); }
+  .bar button { min-height: 44px; padding: 0 1.2em; border: 0; background: var(--ff-ink); color: var(--ff-ground); font: inherit; cursor: pointer; } .bar button:focus-visible, a:focus-visible { outline: 3px solid var(--ff-accent); outline-offset: 3px; }
+  .bar li { --ff-band: #f2e6cf; } .bar li:nth-child(2) { --ff-band: #c9402c; color: #fff6e4; } .bar li:nth-child(3) { --ff-band: #14303a; color: #f2e6cf; } .bar li:nth-child(4) { --ff-band: #e2a33c; }
+  .bar li a > span { font: 820 min(7.4vw, 12svh)/1 var(--font-display); font-stretch: 118%; letter-spacing: -0.045em; } .bar li a > small { font: 400 1.15rem/1.3 var(--font-text); }
+  .bar .is-live li:first-child a > span { padding-inline-end: 1em; }
+  #light { font-weight: 400; } #light h1 { font-size: 24vw; font-weight: 900; padding: 22vh var(--gut) 0; } #light [data-ff-on-wall] { left: var(--gut); bottom: 6svh; max-width: 27ch; font-size: 1.3rem; line-height: 1.32; } #light:not(.is-live) [data-ff-on-wall], #light:not(.is-live) [data-ff-after] { padding: 1.4rem var(--gut); }
+  #light [data-ff-after] { left: var(--gut); bottom: 7svh; color: #fff6e4; font: 820 clamp(2.4rem, 5.4vw, 6rem)/0.92 var(--font-display); font-stretch: 118%; letter-spacing: -0.04em; max-width: 12ch; } #light:not(.is-live) [data-ff-after] { color: var(--ff-ink); }
+  #days { background: #14303a; color: #f2e6cf; } #days .said { font: 820 clamp(3rem, 13vw, 15rem)/0.82 var(--font-display); font-stretch: 118%; letter-spacing: -0.05em; white-space: nowrap; color: #e2a33c; } #days li span { display: block; padding-top: 0.5em; font-size: 1.05rem; } #days:not(.is-live) { padding: 9vh 0; } #days .cut img { filter: drop-shadow(0 2.2vh 1.6vh rgb(0 0 0 / 0.45)); }
+  #lamp { background: #f7f1e3; padding: 10svh var(--gut); } #lamp > div { height: 80svh; } #lamp p { font: 500 clamp(1.3rem, 3vw, 3.1rem)/1.16 var(--font-text); letter-spacing: -0.02em; } #lamp figure { width: clamp(9rem, 25vw, 27rem); } #lamp img { filter: drop-shadow(0 1.6rem 1.2rem rgb(20 48 58 / 0.3)); }
+  #wash { background: #7fb9bd; padding: 7svh 0 12svh; overflow: clip; } #wash p { word-spacing: 0.14em; font: 860 6rem/1 var(--font-display); font-stretch: 100%; letter-spacing: -0.03em; } #wash p + p { margin-top: -19svh; color: #f7f1e3; } #wash p:last-child { color: #c9402c; margin-top: -24svh; }
+  #down .card { padding: 1.3rem var(--gut) 1.5rem; max-width: 40rem; background: var(--ff-ground); } #down .card h2 { font-size: clamp(2rem, 3.6vw, 4rem); } #down [data-ff-inside] { padding: 0 var(--gut); font: italic 400 clamp(1.7rem, 3.4vw, 3.6rem)/1.15 var(--font-text); } #down:not(.is-live) figure { aspect-ratio: 16 / 9; } #down:not(.is-live) img { width: 100%; height: 100%; object-fit: cover; }
+  #house { background: #e2a33c; color: #14303a; } #house [data-ff-scene] { min-height: 100svh; display: grid; } #house h3 { font-size: clamp(2.6rem, 6.4vw, 7.4rem); } #house p { max-width: 30ch; margin-top: 1rem; font-size: 1.25rem; }
+  #house .s1 { grid-template: 1fr / 5fr 4fr; } #house .s1 [data-ff-seat] { height: 100svh; } #house .s1 [data-ff-words] { padding: 0 var(--gut) 8svh; align-self: end; }
+  #house .s2 { grid-template: 1fr / 6fr 5fr; } #house .s2 [data-ff-seat] { grid-column: 2; grid-row: 1; height: 72svh; align-self: start; } #house .s2 [data-ff-words] { grid-row: 1; padding: 12svh 0 0 var(--gut); }
+  #house .s3 { grid-template: 58svh 1fr / 1fr; } #house .s3 [data-ff-seat] { height: 58svh; } #house .s3 [data-ff-words] { padding: 3svh var(--gut); display: flex; gap: 4vw; align-items: baseline; }
+  #kitchen { --ff-ground: #a8624e; background: #a8624e; color: #fdf1da; } #kitchen [data-ff-after] { right: var(--gut); top: 0; bottom: 0; width: 36vw; display: grid; align-content: center; gap: 1.2rem; } #kitchen h2 { font-size: clamp(2.4rem, 5vw, 5.6rem); } #kitchen:not(.is-live) [data-ff-after] { position: static; width: auto; padding: 2rem var(--gut); } #kitchen:not(.is-live) figure { aspect-ratio: 16 / 9; }
+  #wall [data-ff-wall] { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 26svh; gap: 10px; padding: 10px; background: #14303a; align-content: center; } #wall figure:nth-child(3n + 1) { grid-column: span 2; } #wall figure:nth-child(4n + 2) { grid-row: span 2; } #wall { --ff-ground: #14303a; } #wall [data-ff-after] { padding: 1.4rem var(--gut) 3rem; color: #fff6e4; } #wall [data-ff-after] h2 { font-size: clamp(2.4rem, 6vw, 7rem); }
+  #still h2 { font-size: clamp(3rem, 13vw, 14rem); font-stretch: 100%; } #still:not(.is-live) h2 { padding: 10vh var(--gut); } #still [data-ff-flood] { background: #c9402c; color: #fff6e4; } #still [data-ff-flood] p { font: 820 clamp(2rem, 5.2vw, 6rem)/0.95 var(--font-display); font-stretch: 118%; letter-spacing: -0.04em; } #still:not(.is-live) [data-ff-flood] { padding: 14vh var(--gut); }
+  footer { background: #c9402c; color: #fff6e4; padding: 6vh var(--gut); display: flex; justify-content: space-between; gap: 2rem; } footer a { color: inherit; }
+  @media (max-width: 760px) { html { font-size: 18px; } .bar li a > span { font-size: 1.85rem; } #house :is(.s1, .s2, .s3) { grid-template: auto auto / 1fr; min-height: 0; } #house [data-ff-seat] { grid-column: 1 !important; grid-row: 1 !important; height: 62svh !important; } #house [data-ff-words] { grid-row: 2 !important; display: block !important; padding: 1.4rem var(--gut) 3rem !important; }
+    #wall [data-ff-wall] { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 17svh; } #wash p { font-size: 3rem; --ff-rope-h: 34svh; } #lamp > div { height: 118svh; } #lamp figure { width: 44vw; } footer { flex-direction: column; } #kitchen.is-live [data-ff-after] { width: auto; left: var(--gut); top: auto; bottom: 6svh; } }
+</style>
 </head>
-<body>
-<nav data-ff="menu-overlay" aria-label="Gallery" class="block" data-ff-opts='{"close":"Close"}'><button type="button" data-ff-menu-toggle>Menu</button><div data-ff-menu-panel><ul><li><a href="#top">Top of the gallery</a></li><li><a href="#index">The index</a></li><li><a href="#points">The points</a></li></ul><p>menu-overlay · a sample navigation</p></div></nav>
-<header class="block"><span class="tag">lines-mask · load</span><h1 data-ff="lines-mask" data-ff-opts='{"trigger":"load"}'>Every part of the kit, mounted on one page</h1></header>
-<section><span class="tag">clip-reveal · frame-drift</span><div class="grid3" data-ff="clip-reveal"><figure><img src="placeholders/after.svg" alt="Placeholder: the finished work" width="1600" height="1200" loading="lazy"></figure><figure><img src="placeholders/single.svg" alt="Placeholder: one thing, on its own" width="1500" height="1250" loading="lazy"></figure><figure><img src="placeholders/object.svg" alt="Placeholder: the object, square on" width="1600" height="1067" loading="lazy"></figure></div>
-  <div class="grid3" data-ff="frame-drift" style="margin-top:4vh"><figure><img src="placeholders/detail.svg" alt="Placeholder: a detail, close" width="1500" height="1500" loading="lazy"></figure><figure><img src="placeholders/in-place.svg" alt="Placeholder: the work in its place" width="1600" height="1280" loading="lazy"></figure><figure><img src="placeholders/portrait.svg" alt="Placeholder: the maker’s hands at work" width="1200" height="1500" loading="lazy"></figure></div></section>
-<section data-ff="pinned-steps"><div data-ff-visuals></div><ol>
-  <li data-ff-step><h2>Measure</h2><p>Two lines about the first step of a real process.</p><figure data-ff-step-visual><img src="placeholders/process.svg" alt="Placeholder: the work being made" width="1600" height="1200" loading="lazy"></figure></li>
-  <li data-ff-step><h2>Draw</h2><p>Two lines about the second step.</p><figure data-ff-step-visual><img src="placeholders/material.svg" alt="Placeholder: the material, close up" width="1400" height="1050" loading="lazy"></figure></li>
-  <li data-ff-step><h2>Build</h2><p>Two lines about the third step.</p><figure data-ff-step-visual><img src="placeholders/wide.svg" alt="Placeholder: the whole place, wide" width="1600" height="1000" loading="lazy"></figure></li></ol></section>
-<section data-ff="horizontal-track" aria-label="Horizontal track"><div data-ff-track>
-  <article><div><img data-ff-drift src="placeholders/after.svg" alt="Placeholder: the finished work" width="1600" height="1200" loading="lazy"></div><h3>One</h3></article><article><div><img data-ff-drift src="placeholders/single.svg" alt="Placeholder: one thing, on its own" width="1500" height="1250" loading="lazy"></div><h3>Two</h3></article>
-  <article><div><img data-ff-drift src="placeholders/object.svg" alt="Placeholder: the object, square on" width="1600" height="1067" loading="lazy"></div><h3>Three</h3></article><article><div><img data-ff-drift src="placeholders/detail.svg" alt="Placeholder: a detail, close" width="1500" height="1500" loading="lazy"></div><h3>Four</h3></article>
-  <article><div><img data-ff-drift src="placeholders/in-place.svg" alt="Placeholder: the work in its place" width="1600" height="1280" loading="lazy"></div><h3>Five</h3></article></div></section>
-<section data-ff="zoom-through"><div data-ff-window><img src="placeholders/single.svg" alt="Placeholder: one thing, on its own" width="1500" height="1250" loading="lazy"></div><div data-ff-after><h2>The detail becomes the world</h2></div></section>
-<section data-ff="flip-index"><span class="tag">flip-index</span><div data-ff-controls><button data-ff-layout="list">List</button><button data-ff-layout="grid">Grid</button><button data-ff-filter="*">All</button><button data-ff-filter="type">Type</button><button data-ff-filter="web">Web</button></div>
-  <ul data-ff-items class="is-list"><li data-ff-item data-tags="type">Specimen<span>2026</span></li><li data-ff-item data-tags="web">Archive<span>2025</span></li><li data-ff-item data-tags="type web">Index<span>2025</span></li><li data-ff-item data-tags="web">Atlas<span>2024</span></li><li data-ff-item data-tags="type">Grotesk<span>2024</span></li><li data-ff-item data-tags="web">Tide<span>2023</span></li></ul></section>
-<section id="index"><span class="tag">hover-preview</span><ul data-ff="hover-preview"><li><a href="#one" data-ff-src="placeholders/after.svg" data-ff-alt="Placeholder: the finished work">First project</a></li><li><a href="#two" data-ff-src="placeholders/single.svg" data-ff-alt="Placeholder: one thing, on its own">Second project</a></li><li><a href="#three" data-ff-src="placeholders/object.svg" data-ff-alt="Placeholder: the object, square on">Third project</a></li></ul></section>
-<section data-ff="image-trail"><h2>Move across this section</h2><template data-ff-images><img src="placeholders/after.svg" alt="" width="1600" height="1200" loading="lazy"><img src="placeholders/single.svg" alt="" width="1500" height="1250" loading="lazy"><img src="placeholders/object.svg" alt="" width="1600" height="1067" loading="lazy"><img src="placeholders/detail.svg" alt="" width="1500" height="1500" loading="lazy"></template></section>
-<figure class="block" data-ff="draw-line"><svg viewBox="0 0 800 200" role="img" aria-label="A route"><path d="M10 150 C 150 10, 250 190, 400 100 S 650 20, 790 120"/><line x1="10" y1="180" x2="790" y2="180"/></svg></figure>
-<section data-ff="contour"><h2>contour</h2></section>
-<section class="duo"><figure data-ff="dither"><img src="placeholders/process.svg" alt="Placeholder: the work being made" width="1600" height="1200" loading="lazy"></figure><a data-ff="image-displace" href="#d"><img src="placeholders/material.svg" alt="Placeholder: the material, close up" width="1400" height="1050" loading="lazy"></a></section>
-<section class="duo"><figure data-ff="image-dissolve" id="dissolve"><img src="placeholders/before.svg" alt="Placeholder: the same view, before the work" width="1600" height="1200" loading="lazy"><img src="placeholders/after.svg" alt="Placeholder: the finished work" width="1600" height="1200" loading="lazy"><img src="placeholders/object.svg" alt="Placeholder: the object, square on" width="1600" height="1067" loading="lazy"></figure>
-  <ul><li><a data-ff-show="0" data-ff-for="dissolve" href="#a">Show A</a></li><li><a data-ff-show="1" data-ff-for="dissolve" href="#b">Show B</a></li><li><a data-ff-show="2" data-ff-for="dissolve" href="#c">Show C</a></li></ul></section>
-<section data-ff="ink-trail" id="points" style="--ff-c2:#d2471f"><h2 data-ff="point-field">Points</h2></section>
-<section><h2 data-ff="type-weight" data-ff-opts='{"min":150,"max":950,"width":[60,140]}'>Weight</h2></section>
-<section><span class="tag">scrub-type</span>
-  <p data-ff="scrub-type">A statement that fills in as it is read: the reader's own scroll is the tempo, so nothing plays at them and the words arrive at the pace they are taken in.</p></section>
-<section data-ff="observer-slides" aria-label="Chapters" style="padding:0">
-  <article data-ff-slide><div><span class="tag">observer-slides · 1</span><h2>One gesture, one chapter</h2><p>The page still scrolls; a flick only chooses where it lands.</p></div><figure><img src="placeholders/detail.svg" alt="Placeholder: a detail, close" width="1500" height="1500" loading="lazy"></figure></article>
-  <article data-ff-slide><div><span class="tag">observer-slides · 2</span><h2>The next one slides over</h2><p>The last chapter sinks back rather than wiping away.</p></div><figure><img src="placeholders/in-place.svg" alt="Placeholder: the work in its place" width="1600" height="1280" loading="lazy"></figure></article>
-  <article data-ff-slide><div><span class="tag">observer-slides · 3</span><h2>Past the last, the page goes on</h2><p>Keys, the scrollbar and anchors work throughout.</p></div><figure><img src="placeholders/portrait.svg" alt="Placeholder: the maker’s hands at work" width="1200" height="1500" loading="lazy"></figure></article>
-  <p data-ff-slides-count></p></section>
-<section><span class="tag">shared-detail</span><ul data-ff="shared-detail" data-ff-opts='{"more":"Open the sample"}'>
-  <li><a href="#atlas" data-ff-detail-item><img src="placeholders/after.svg" alt="Placeholder: the finished work" width="1600" height="1200" loading="lazy"><span>Atlas</span><template data-ff-detail><h2>Atlas</h2><p>Two lines on what the project was, in the studio's own words.</p></template></a></li>
-  <li><a href="#tide" data-ff-detail-item><img src="placeholders/single.svg" alt="Placeholder: one thing, on its own" width="1500" height="1250" loading="lazy"><span>Tide</span><template data-ff-detail><h2>Tide</h2><p>The second project's two lines.</p></template></a></li>
-  <li><a href="#grotesk" data-ff-detail-item><img src="placeholders/object.svg" alt="Placeholder: the object, square on" width="1600" height="1067" loading="lazy"><span>Grotesk</span></a></li>
-  <li><a href="#archive" data-ff-detail-item><img src="placeholders/material.svg" alt="Placeholder: the material, close up" width="1400" height="1050" loading="lazy"><span>Archive</span></a></li></ul></section>
-<section data-ff="aperture-pass" style="padding:0"><h2 data-ff-aperture-word>Atlas</h2><figure data-ff-aperture-media><img src="placeholders/night.svg" alt="Placeholder: the place after dark" width="1600" height="1067" loading="lazy"></figure><div data-ff-after><p>aperture-pass: through the letter, into the picture.</p></div></section>
-<section><span class="tag">compare</span><figure data-ff="compare" data-ff-opts='{"before":"Before","after":"After"}'><img src="placeholders/before.svg" alt="Placeholder: the same view, before the work" width="1600" height="1200" loading="lazy"><img src="placeholders/after.svg" alt="Placeholder: the finished work" width="1600" height="1200" loading="lazy"></figure></section>
-<section data-ff="drag-strip" aria-label="Drag strip"><span class="tag">drag-strip</span><div data-ff-track>
-  <a href="#s1"><img src="placeholders/after.svg" alt="Placeholder: the finished work" width="1600" height="1200" loading="lazy"><span>One</span></a><a href="#s2"><img src="placeholders/single.svg" alt="Placeholder: one thing, on its own" width="1500" height="1250" loading="lazy"><span>Two</span></a><a href="#s3"><img src="placeholders/object.svg" alt="Placeholder: the object, square on" width="1600" height="1067" loading="lazy"><span>Three</span></a>
-  <a href="#s4"><img src="placeholders/detail.svg" alt="Placeholder: a detail, close" width="1500" height="1500" loading="lazy"><span>Four</span></a><a href="#s5"><img src="placeholders/in-place.svg" alt="Placeholder: the work in its place" width="1600" height="1280" loading="lazy"><span>Five</span></a><a href="#s6"><img src="placeholders/portrait.svg" alt="Placeholder: the maker’s hands at work" width="1200" height="1500" loading="lazy"><span>Six</span></a></div></section>
-<footer class="block" data-ff="page-transition" data-ff-opts='{"way":"bow","label":"Gallery"}'><span class="tag">page-transition</span><p>Links to other pages of this site wipe a panel over the page; this gallery has one page, so it only mounts.</p></footer>
+<body data-ff="page-transition" data-ff-opts='{"way":"tide"}'>
+<header class="bar"><span>Holme, sample island</span>
+<nav data-ff="menu-bands" aria-label="Main"><button type="button" data-ff-menu-toggle>Menu</button><div data-ff-menu-panel><ul>
+<li><a href="#light"><span>The light</span> <small>Lit since 1868, and never once late</small><img src="placeholders/coast.svg" alt="" width="1600" height="1000"></a></li>
+<li><a href="#days"><span>The days</span> <small>Seven of them, one after the other</small><img src="placeholders/boats.svg" alt="" width="1600" height="900"></a></li>
+<li><a href="#house"><span>The house</span> <small>Four beds, no lock</small><img src="placeholders/room.svg" alt="" width="1600" height="1200"></a></li>
+<li><a href="#still"><span>Come over</span> <small>The ferry waits for nobody but you</small><img src="placeholders/swell.svg" alt="" width="1200" height="1200"></a></li></ul></div></nav></header>
+<main>
+<section id="light" data-ff="pass-through" data-ff-opts='{"length":2}'><h1 data-ff-word>Holme</h1><figure data-ff-world><img src="placeholders/coast.svg" alt="A red and white lighthouse on a cliff, the sun low over the sea" width="1600" height="1000"></figure><p data-ff-on-wall>Two hundred and fourteen people, one shop, and a light that can be seen from Norway.</p><div data-ff-after>The door is open. Mind the third stair.</div></section>
+
+<section id="days" data-ff="long-take" aria-label="Seven days on the island"><ol data-ff-take>
+<li data-ff-depth="0" style="--h:76;--y:9"><a href="#days"><img src="placeholders/boats.svg" alt="Boats in the harbour" width="1600" height="900"><span>Monday. Everybody is out by five</span></a></li>
+<li data-ff-depth="0.9" style="--y:28"><h2 class="said">A week is long here</h2></li>
+<li data-ff-depth="0.35" style="--h:58;--y:12"><a href="#days"><img src="placeholders/vessels.svg" alt="Five vessels on a table" width="1200" height="1500"><span>Tuesday. The kiln is opened</span></a></li>
+<li class="cut" data-ff-depth="-0.3" style="--h:52;--y:44"><img src="placeholders/thing-chair.svg" alt="A green chair" width="680" height="860"></li>
+<li data-ff-depth="1.2" style="--h:34;--y:10"><a href="#days"><img src="placeholders/fields.svg" alt="Ploughed fields and a red barn" width="1500" height="1000"><span>Wednesday. Barley</span></a></li>
+<li data-ff-depth="0" style="--h:84;--y:8"><a href="#days"><img src="placeholders/pines.svg" alt="Pines in the morning mist" width="1200" height="1500"><span>Thursday. No wind at all</span></a></li>
+<li class="cut" data-ff-depth="-0.35" style="--h:36;--y:58"><img src="placeholders/thing-cup.svg" alt="A striped cup" width="760" height="620"></li>
+<li data-ff-depth="0.55" style="--h:50;--y:18"><a href="#days"><img src="placeholders/dunes.svg" alt="Somebody walking over the dunes" width="1600" height="1000"><span>Friday. Low water at noon</span></a></li>
+<li data-ff-depth="0.1" style="--h:72;--y:12"><a href="#days"><img src="placeholders/stair.svg" alt="The lighthouse stair from above" width="1200" height="1500"><span>Saturday. 214 steps, one for each of us</span></a></li>
+<li data-ff-depth="0" style="--h:76;--y:9"><a href="#days"><img src="placeholders/room.svg" alt="A room with the sun in it" width="1600" height="1200"><span>Sunday. Nothing. That is the point</span></a></li>
+</ol></section>
+
+<section id="lamp"><div data-ff="flow-round"><figure data-ff-thing><img src="placeholders/thing-lamp.svg" alt="A yellow lamp" width="760" height="820"></figure><p data-ff-text>The lamp came ashore on a Sunday in March, without a bulb and without an owner. Whoever finds a thing here writes it into the book and keeps it for a year. If nobody asks, it is theirs. Most of what stands in our houses has come that way: the chairs, the good cups, a piano once, with a crab in it. We do not buy much. We wait. You learn to say that you have no table yet, and to mean it kindly, because the sea is slow but it has not forgotten anybody so far.</p></div></section>
+
+<section id="wash" aria-label="What hangs outside"><p data-ff="hung-line" data-ff-opts='{"from":0.2,"to":0.44,"sag":0.34}'>Shirts on Tuesday</p><p data-ff="hung-line" data-ff-opts='{"from":0.5,"to":0.14,"sag":0.26,"under":true}'>nets the rest of the week</p><p data-ff="hung-line" data-ff-opts='{"from":0.36,"to":0.4,"sag":0.3}'>wind every day</p></section>
+
+<section id="down" data-ff="through-cloud"><figure data-ff-above><img src="placeholders/chart.svg" alt="The island from above, with its fields and its harbour" width="1600" height="1200"></figure><div class="card" data-ff-before><h2>From nine hundred metres</h2></div><p data-ff-inside>Then nothing at all, for about a minute</p><figure data-ff-below><img src="placeholders/coast-night.svg" alt="The lighthouse at night, its beam over the water" width="1600" height="1000"></figure><div class="card" data-ff-after><h2>Then somebody has left a light on</h2></div></section>
+
+<section id="house" data-ff="staged-subject" aria-label="The keeper's house">
+<div class="s1" data-ff-scene><figure data-ff-seat><img src="placeholders/stair.svg" alt="A stair, seen from the top" width="1200" height="1500"></figure><div data-ff-words><h3>Up first</h3><p>The stair was built from the inside. There was nowhere to stand outside.</p></div></div>
+<div class="s2" data-ff-scene><figure data-ff-seat><img src="placeholders/vessels.svg" alt="Vessels on a table" width="1200" height="1500"></figure><div data-ff-words><h3>Then the kitchen</h3><p>Everything in it was made on the island, except the kettle, which arrived.</p></div></div>
+<div class="s3" data-ff-scene><figure data-ff-seat><img src="placeholders/room.svg" alt="The room with the window to the sea" width="1600" height="1200"></figure><div data-ff-words><h3>The good room</h3><p>From four in the afternoon the window is on the other wall as well.</p></div></div></section>
+
+<section id="kitchen" data-ff="pass-through" data-ff-opts='{"back":true,"path":"M6 4H46V96H6zM54 4H94V96H54z","at":[0.27,0.5],"fill":0.4,"wall":0.14}'><figure data-ff-world><img src="placeholders/coast.svg" alt="The headland, seen from a window" width="1600" height="1000"></figure><div data-ff-after><h2>All that, from the sink</h2><p>Which is why the washing up here takes as long as it does.</p></div></section>
+
+<section id="wall" data-ff="one-of-many"><div data-ff-wall>
+<figure><img src="placeholders/fields.svg" alt="" width="1500" height="1000"></figure><figure><img src="placeholders/pines.svg" alt="" width="1200" height="1500"></figure><figure><img src="placeholders/swell.svg" alt="" width="1200" height="1200"></figure><figure><img src="placeholders/dunes.svg" alt="" width="1600" height="1000"></figure><figure><img src="placeholders/vessels.svg" alt="" width="1200" height="1500"></figure><figure><img src="placeholders/room.svg" alt="" width="1600" height="1200"></figure><figure data-ff-one><img src="placeholders/boats.svg" alt="Four boats at the quay" width="1600" height="900"></figure><figure><img src="placeholders/coast.svg" alt="" width="1600" height="1000"></figure><figure><img src="placeholders/stair.svg" alt="" width="1200" height="1500"></figure><figure><img src="placeholders/chart.svg" alt="" width="1600" height="1200"></figure><figure><img src="placeholders/coast-night.svg" alt="" width="1600" height="1000"></figure><figure><img src="placeholders/town.svg" alt="" width="1600" height="1200"></figure></div>
+<div data-ff-after><h2>The red one is yours</h2></div></section>
+
+<section id="still" data-ff="letter-flood"><h2 data-ff-line>Stil<span data-ff-letter>l</span> lit</h2><div data-ff-flood><p>The ferry leaves when you are on it</p></div></section>
+</main>
+<footer><p>An invented island. The pictures are drawings.</p><a href="gallery-pictures.html">The print room</a></footer>
 <script type="module" src="ff-kit.js"></script>
 </body>
 </html>

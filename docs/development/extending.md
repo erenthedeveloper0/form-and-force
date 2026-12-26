@@ -22,16 +22,18 @@ A screen earns its place when it shows a solution the index does not have yet. A
 
 ## A part in the kit
 
-Worth it when the thing is hard to get right, when more than one kind of site could use it, and when it has no look of its own.
+Worth it when the thing is hard to get right, when more than one kind of site could use it, and when it has no look of its own. The question is not whether it works, but whether a page would be better for having it than for what Claude writes without it. One in, and look whether one can go out.
 
 1. Write `assets/kit/moments/<id>.js` or `surfaces/<id>.js` by the contract in [kit.md §6](../../skills/form-and-force/references/kit.md#6-adding-to-the-kit).
-2. Add its entry to `scripts/catalog.json`: `job` (what a visitor sees), `principle` (why it works), `needs`, `not`, `reduced`, `narrow`, `markup`, `tags`, and `also`: the words somebody would use who has never seen the part. Try them with `kit.mjs find`.
-3. Put it on a gallery page and run `node kit.mjs check` there, in a browser.
+2. Add its entry to `scripts/catalog.json`: `job` (what a visitor sees), `principle` (why it works), `needs`, `not`, `reduced`, `narrow`, `markup`, `tags`, `voice` (`loud`, `scene` or `quiet`: how much of a page it asks for), `known` when visitors have met it on other sites, and `also`: the words somebody would use who has never seen the part. Try them with `kit.mjs find`, and try needs it should *not* answer.
+3. Put it on the gallery page it fits, as a piece of that page and not as a sample, and run `node kit.mjs check` there, in a browser. A picture it needs is drawn in `tooling/draw_kit_pictures.py`; the kit holds no photographs.
 4. Look at it, at both widths, and moving: `kit.mjs look <id>`. A part that works and is ugly does not go in.
    Put it in a real page as well: several faults of the parts made for 0.6.1 showed only there.
 5. Code from elsewhere keeps its `origin` in the catalogue, its header, and its licence in `assets/kit/licenses/`. Run `sync_docs.py`, which writes the [notices](../../THIRD_PARTY_NOTICES.md).
 
 A page to read (`sections/`, `compositions/`) shows one construction one would not think of. A well-made ordinary section is not worth an entry.
+
+To take a part out, move it from `entries` to `retired` in the catalogue: what it `was`, the `words` people ask for it with, and what to do `now`. Delete its files, its styles and its place on the gallery page. `test_kit.py` finds what is left of it.
 
 ## Guidance
 

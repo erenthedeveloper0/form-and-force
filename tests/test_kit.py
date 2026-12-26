@@ -10,7 +10,8 @@ from pathlib import Path
 
 from support import KIT, NODE, SCRIPTS, SKILL, load, node, require, run
 
-CATALOG = load(SCRIPTS / "catalog.json")["entries"]
+BOOK = load(SCRIPTS / "catalog.json")
+CATALOG, RETIRED = BOOK["entries"], BOOK["retired"]
 PARTS = [e for e in CATALOG if e["kind"] in ("moment", "surface")]
 PAGES = [e for e in CATALOG if e["kind"] in ("section", "composition")]
 
@@ -25,7 +26,7 @@ class Catalogue(unittest.TestCase):
                     self.assertTrue(e[field].strip(), field)
                 self.assertTrue((SKILL / e["source"]).is_file(), e["source"])
                 self.assertLessEqual(set(e.get("uses", []) + e.get("avoidWith", [])), set(ids))
-        on_disk = {f.stem for d in ("moments", "surfaces", "sections", "compositions") for f in (KIT / d).iterdir()} - {"gl", "ground", "stage", "shapes"}
+        on_disk = {f.stem for d in ("moments", "surfaces", "sections", "compositions") for f in (KIT / d).iterdir()} - {"gl", "ground", "stage", "shapes", "outline"}
         self.assertEqual(on_disk, set(ids), "nothing lies in the kit that cannot be found, and nothing is promised that is not there")
 
     def test_the_loader_knows_the_surfaces_and_a_page_plays_every_part(self):
@@ -41,7 +42,7 @@ class Catalogue(unittest.TestCase):
             with self.subTest(p["id"]):
                 self.assertIn("export const meta", src)
                 self.assertRegex(src, r"export default (?:async )?function mount")
-                for helper, made in (("stage", "hold(el, lib"), ("ground", "return ground(el, o, lib")):      # the shared stage and grounds clean up for the parts on them
+                for helper, made in (("stage", "hold(el, lib"), ("ground", "ground(el, ")):      # the shared stage and grounds clean up for the parts on them
                     if f"from './{helper}.js'" in src and made in src:
                         src = ((SKILL / p["source"]).parent / f"{helper}.js").read_text(encoding="utf-8")
                 self.assertRegex(src, r"destroy(?:\(\)|\s*:)")
@@ -57,9 +58,39 @@ class Catalogue(unittest.TestCase):
                     self.assertEqual(css.count("{"), css.count("}"), "every rule is closed")
                     self.assertEqual(re.findall(r".{0,60},\s*[@{}]", css), [], "no list of selectors ends in a comma")
         held = re.search(r"([^{}]*)\{ visibility: hidden; \}", (KIT / "ff-kit.css").read_text(encoding="utf-8")).group(1)
-        for part in ("lines-mask", "clip-reveal", "assemble", "grid-entrance", "liquid-mark", "written"):
+        for part in ("liquid-mark", "written"):
             self.assertIn(f'[data-ff="{part}"]', held, "hidden until its entrance")
             self.assertRegex(held, rf'\[data-ff="{part}"\][^,]*\[data-ff-held\]|:is\([^)]*\[data-ff="{part}"\][^)]*\)\[data-ff-held\]', "and in a view that is mounted later")
+
+    def test_what_left_the_kit_is_gone_and_says_where_to_go(self):
+        """A part that was taken out must not come back by a file, a style, a pairing or a sentence in the skill."""
+        ids, atlas = {e["id"] for e in CATALOG}, "\n".join(p.read_text(encoding="utf-8") for p in (SKILL / "references").glob("*.md"))
+        self.assertGreater(len(RETIRED), 50)
+        self.assertFalse(ids & set(RETIRED))
+        files = {f.stem for f in KIT.rglob("*") if f.is_file()}
+        source = "\n".join(f.read_text(encoding="utf-8") for f in KIT.rglob("*") if f.suffix in (".html", ".css", ".js"))
+        for gone, why in RETIRED.items():
+            with self.subTest(gone):
+                self.assertNotIn(gone, files)
+                self.assertNotRegex(source, rf'data-ff="{gone}"')
+                self.assertNotIn(f"`{gone}`", atlas)
+                self.assertTrue(why["was"] and why["words"] and why["now"])
+                for section in re.findall(r"references/([a-z-]+)\.md section (\d+)", why["now"]):
+                    self.assertRegex((SKILL / "references" / f"{section[0]}.md").read_text(encoding="utf-8"), rf"(?m)^## {section[1]}\. ")
+        for page in [*(KIT / "sections").glob("*.html"), *(KIT / "compositions").glob("*.html")]:
+            for names in re.findall(r"Pairs with ([^.]*)\.", page.read_text(encoding="utf-8")):
+                self.assertLessEqual(set(re.split(r",\s*", names)), ids, page.name)
+
+    def test_every_stand_in_picture_is_used_and_can_be_told_from_a_real_one(self):
+        pages = "".join(p.read_text(encoding="utf-8") for p in KIT.rglob("*.html"))
+        for f in (KIT / "placeholders").glob("*.svg"):
+            with self.subTest(f.name):
+                self.assertIn(f"placeholders/{f.name}", pages, "a picture nobody shows is left over")
+                self.assertIn("<title>Placeholder: ", f.read_text(encoding="utf-8")[:600], "kit.mjs check knows it by its title")
+
+    def test_every_part_says_how_much_of_a_page_it_asks_for(self):
+        self.assertEqual({p["voice"] for p in PARTS}, {"loud", "scene", "quiet"})
+        self.assertFalse([e["id"] for e in PAGES if "voice" in e], "a page to read is not mounted")
 
     def test_the_kit_has_no_look_to_hand_on(self):
         self.assertFalse(list(SKILL.glob("assets/kit/experiences/*")), "whole pages are not shipped: they get copied")
@@ -79,11 +110,12 @@ class Command(unittest.TestCase):
         return [e["id"] for e in json.loads(out.stdout or "[]")] if out.stdout.startswith("[") else []
 
     def test_a_need_in_plain_words_finds_its_part(self):
-        for need, wanted in (("dissolve between pictures", "image-dissolve"), ("horizontal project gallery", "horizontal-track"), ("3d object", "studio"),
-                             ("headline arrives by line", "lines-mask"), ("map", "folded-plan"), ("archive of works sorted by year", "sorted-by-the-question"),
+        for need, wanted in (("dissolve between pictures", "image-dissolve"), ("horizontal project gallery", "long-take"), ("3d object", "studio"),
+                             ("text that runs round an object", "flow-round"), ("walk through the wall into the room", "pass-through"), ("page transitions", "page-transition"), ("map", "folded-plan"), ("archive of works sorted by year", "sorted-by-the-question"),
                              ("a preloader that turns into the hero", "opening"), ("liquid logo", "liquid-mark"), ("handwritten signature", "written"), ("carousel of cut-out objects", "procession"),
                              ("3d carousel of photographs", "coil"), ("custom cursor with a label", "hand-label"), ("wave between two sections", "waterline"), ("kinetic poster type", "tall-lines"),
-                             ("a loader where water gathers into the brand name", "liquid-mark"), ("autograph of the founder", "written"), ("cylinder gallery", "coil"), ("cutlery moving on a conveyor belt", "procession")):
+                             ("a loader where water gathers into the brand name", "liquid-mark"), ("autograph of the founder", "written"), ("cylinder gallery", "coil"), ("cutlery moving on a conveyor belt", "procession"),
+                             ("water seen from above", "pool-light"), ("the shadow of a tree on a wall", "window-light"), ("a stone carving under a lamp", "raking-light"), ("are you open now", "open-hours"), ("price depends on people and nights", "live-sentence")):
             self.assertIn(wanted, self.found(need, "--n", "5"), need)
         self.assertTrue(all(i in {e["id"] for e in PAGES if e["kind"] == "section"} for i in self.found("price", "--kind", "section")))
 
@@ -101,10 +133,29 @@ class Command(unittest.TestCase):
         self.assertEqual(out.returncode, 2)
         self.assertIn("kit.mjs find", out.stderr)
 
+    def test_a_need_the_kit_does_not_meet_is_not_padded_with_neighbours(self):
+        for need in ("a pricing table with three plans", "testimonials", "newsletter signup form", "software for hospital rotas", "words swimming in lanes at their real speed", "a gap in a night shift"):
+            out = node("kit.mjs", "find", need).stdout
+            self.assertNotIn("(moment", out, need)
+            self.assertNotIn("(surface", out, need)
+
+    def test_an_idea_that_was_taken_out_is_answered_with_what_to_do_instead(self):
+        for need in ("headline arrives by line", "before and after", "image trail"):
+            self.assertIn("is not kept here on purpose", node("kit.mjs", "find", need).stdout, need)
+        for command in ("show", "add"):
+            out = node("kit.mjs", command, "pinned-steps", cwd=self.dir)
+            self.assertEqual(out.returncode, 2)
+            self.assertIn("motion-craft.md section 10", out.stderr)
+        self.assertFalse((self.dir / "ff-kit").exists())
+
+    def test_two_loud_parts_on_one_page_are_questioned(self):
+        self.assertIn("On one page that is one of them", node("kit.mjs", "add", "coil", "pass-through", cwd=self.dir).stdout)
+        self.assertNotIn("On one page that is one of them", node("kit.mjs", "add", "coil", "waterline", "hand-label", "--to", self.dir / "other", cwd=self.dir).stdout)
+
     def test_a_page_to_read_is_shown_with_its_file_and_a_way_to_look(self):
         out = node("kit.mjs", "show", "cut-through-the-wall").stdout
         self.assertIn("cut-through-the-wall.html", out)
-        self.assertIn("look.mjs", out)
+        self.assertIn("kit.mjs look cut-through-the-wall", out)
         self.assertIn("belong to an example", out)
 
     def test_add_copies_the_parts_and_a_bundle_that_parses(self):
@@ -119,14 +170,35 @@ class Command(unittest.TestCase):
             self.assertIn(f'__ffParts["{i}"]', text)
         self.assertNotRegex(text, r"(?m)^import ", "a classic script cannot import")
 
+    def test_an_update_keeps_the_parts_a_project_already_has(self):
+        """`add` brings a newer loader and stylesheet. What the kit no longer ships must go on working in a site that has it."""
+        to = self.dir / "older"
+        (to / "moments").mkdir(parents=True); (to / "surfaces").mkdir()
+        old = "export const meta = {};\nexport default function mount(el) { el.dataset.old = '1'; return { destroy() {} }; }\n"
+        (to / "moments/compare.js").write_text(old); (to / "surfaces/dither.js").write_text(old)
+        (to / "ff-kit.css").write_text('/* a { b } */\n[data-ff="compare"] { position: relative; }\n.ff-compare-grip { width: 44px; }\n@media (width > 1px) { [data-ff="dither"] { margin: 0; } }\n[data-ff="coil"] { color: red; }\n')
+        for _ in range(2):                                 # and again: nothing is written twice
+            out = node("kit.mjs", "add", "tall-lines", "--to", str(to))
+            self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("kept from before: compare, dither", out.stdout)
+        css, bundle = (to / "ff-kit.css").read_text(), (to / "ff-kit.bundle.js").read_text()
+        for rule in ('[data-ff="compare"] { position: relative; }', ".ff-compare-grip { width: 44px; }", '@media (width > 1px) { [data-ff="dither"] { margin: 0; } }'):
+            self.assertEqual(css.count(rule), 1, rule)
+        self.assertNotIn("color: red", css, "a part the kit still has takes the kit's newer rules")
+        self.assertTrue(css.endswith((KIT / "ff-kit.css").read_text()), "and they come last")
+        for id_ in ("compare", "dither", "tall-lines"):
+            self.assertEqual(bundle.count(f'__ffParts["{id_}"] = '), 1, id_)
+        self.assertIn("new Set(['dither', ", (to / "ff-kit.js").read_text(), "as a module it is still looked for among the surfaces")
+        self.assertEqual((to / "moments/compare.js").read_text(), old)
+
     def test_add_takes_a_list_however_the_shell_passes_it(self):
-        out = node("kit.mjs", "add", "lines-mask clip-reveal,compare", "compare", cwd=self.dir)
+        out = node("kit.mjs", "add", "hand-label waterline,procession", "procession", cwd=self.dir)
         self.assertEqual(out.returncode, 0, out.stderr)
-        self.assertEqual({p.stem for p in (self.dir / "ff-kit" / "moments").glob("*.js")}, {"lines-mask", "clip-reveal", "compare"})
+        self.assertEqual({p.stem for p in (self.dir / "ff-kit" / "moments").glob("*.js")}, {"hand-label", "waterline", "procession"})
         self.assertFalse((self.dir / "ff-kit" / "placeholders").exists(), "no stand-in picture goes into a project")
 
     def test_show_gives_markup_that_works_from_disk_and_in_an_app(self):
-        out = node("kit.mjs", "show", "menu-overlay").stdout
+        out = node("kit.mjs", "show", "menu-bands").stdout
         for needed in ("ff-kit.bundle.js", "data-ff-menu-toggle", "scope(ref.current)"):
             self.assertIn(needed, out)
 

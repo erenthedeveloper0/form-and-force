@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: the print room</title>
+<!-- Everything the kit does to a picture, hung in one room. The pictures are the kit's own drawings of an invented island,
+     and hold the place of yours. Each part keeps the real <img> underneath. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&amp;family=Young+Serif&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #e4e6dc; --ff-surface: #d3d7c9; --ff-ink: #1d1b16; --ff-muted: #55564b; --ff-accent: #1f46c8; --ff-on-accent: #fff; --font-display: 'Young Serif', Georgia, serif; --font-text: 'Hanken Grotesk', system-ui, sans-serif; --gut: clamp(18px, 4vw, 72px); --ff-gut: var(--gut);
+          --dur-scene: 900ms; --dur-move: 480ms; --dur-quick: 200ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-move: cubic-bezier(0.65, 0, 0.2, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 400 18px/1.5 var(--font-text); } body { margin: 0; overflow-x: clip; }
+  h1, h2, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; } ul, ol { list-style: none; } img { display: block; max-width: 100%; height: auto; } a { color: inherit; }
+  h1, h2 { font: 400 clamp(2.4rem, 5vw, 5.4rem)/0.98 var(--font-display); letter-spacing: -0.025em; text-wrap: balance; } :focus-visible { outline: 3px solid var(--ff-accent); outline-offset: 3px; }
+  .full { position: relative; height: 100svh; overflow: clip; } .full > img, .full figure, .full figure > img { width: 100%; height: 100%; object-fit: cover; } .full figure { position: absolute; inset: 0; }
+  .label { max-width: 24rem; } .label p { margin-top: 0.7rem; } .full#tide { overflow: visible; } .hang { padding: 16vh var(--gut); display: grid; align-items: end; gap: 2rem 4vw; }
+  /* the door: four pictures in one frame, changed from the list */
+  #room { height: 100svh; min-height: 600px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } #room figure { grid-column: 2; grid-row: 1; height: 100%; } #room > div { grid-column: 1; grid-row: 1; padding: var(--gut) 0 var(--gut) var(--gut); display: flex; flex-direction: column; justify-content: space-between; } #room h1 { font-size: clamp(3.4rem, 8.6vw, 10rem); line-height: 0.86; margin-right: -2.4em; position: relative; z-index: 4; mix-blend-mode: normal; }
+  #room li a { display: flex; gap: 1em; align-items: baseline; padding: 0.42em 0; font: 400 clamp(1.25rem, 2vw, 1.9rem)/1.1 var(--font-display); text-decoration: none; } #room li small { font: 400 0.95rem/1.2 var(--font-text); color: var(--ff-muted); margin-left: auto; padding-right: 2rem; } #room li a:is(:hover, :focus-visible, [aria-current]) { color: var(--ff-accent); }
+  #night .label { position: absolute; z-index: 3; left: var(--gut); top: var(--gut); color: #10272f; } #night button { min-height: 44px; }
+  #glass { grid-template-columns: 1fr minmax(0, 2.6fr); padding-right: 0; } #glass figure { aspect-ratio: 4 / 3; max-height: 92svh; } #glass img { width: 100%; height: 100%; object-fit: cover; }
+  #survey { background: #efe9da; } #survey [data-ff-sheet] { background: #efe9da; } #survey svg { color: #17405a; } #survey svg text { font: 500 24px var(--font-text); fill: #b23a26; stroke: none; } #survey [data-ff-dim] { stroke: #b23a26; } #survey dl { display: flex; gap: 2.6rem; padding: 1rem var(--gut); } #survey dt { color: var(--ff-muted); } #survey dd { font: 400 1.7rem/1 var(--font-display); }
+  #broken { height: 100svh; background: #24303a; color: #f2ecdf; }
+  #tide h2 { padding: 0; } #tide-after { padding: 30vh var(--gut) 14vh; } #tide-after h2 { max-width: 13ch; margin-left: auto; font-size: clamp(2.6rem, 7vw, 8rem); }
+  #line ul { display: flex; align-items: flex-start; gap: 5.5vw; padding: 6vh var(--gut) 12vh; } #line li { flex: 1 1 0; } #line li:nth-child(2) { margin-top: 12vh; flex-grow: 1.35; } #line li:nth-child(3) { margin-top: 3vh; flex-grow: 0.8; } #line li:nth-child(4) { margin-top: 17vh; } #line a { text-decoration: none; } #line li img { width: 100%; } #line li span { display: block; padding-top: 1.7rem; }
+  #log { background: #f7f3e6; } #log figure { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(16rem, 1fr); gap: 2rem 4vw; align-items: end; } #log figure > img { width: 100%; } #log figcaption { font: 400 1.05rem/1.55 var(--font-text); }
+  #cloth { background: #1d1b16; color: #efeadb; } #cloth figure { position: absolute; inset: 0; } #cloth .label { position: absolute; z-index: 3; left: var(--gut); bottom: var(--gut); padding: 1.3rem 1.5rem 1.5rem; background: #1d1b16; } #cloth h2 { font-size: clamp(2rem, 4vw, 4.4rem); }
+  #proof { grid-template-columns: minmax(0, 3fr) minmax(14rem, 1fr); background: #fff; } #proof figure { aspect-ratio: 16 / 9; } #proof img { width: 100%; height: 100%; object-fit: cover; }
+  .plate { position: relative; min-height: 100svh; display: grid; padding: var(--gut); background: var(--ff-c1); color: var(--ff-c2); } .plate > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .plate [data-ff-calm] { position: relative; width: fit-content; max-width: 25rem; } .sw { align-items: end; } .se { align-items: end; justify-items: end; } .nw { align-items: start; }
+  #cut [data-ff-calm], #dots [data-ff-calm], #pane [data-ff-calm] { padding: 1.3rem 1.5rem 1.5rem; background: var(--ff-c1); margin: calc(var(--gut) * -1); }
+  .pair { display: grid; grid-template-columns: 1.5fr 1fr; } .pair h2 { font-size: clamp(2.2rem, 4vw, 4.4rem); }
+  @media (max-width: 760px) { #room { grid-template: minmax(0, 1fr) auto / 1fr; } #room figure { grid-area: 1 / 1; } #room > div { grid-area: 1 / 1 / 3 / 2; padding: var(--gut); justify-content: space-between; } #room h1 { margin: 0; color: #fff6e4; } #room ul { background: var(--ff-ground); margin: 0 calc(var(--gut) * -1) calc(var(--gut) * -1); padding: 1rem var(--gut); position: relative; z-index: 4; } #room li small { padding: 0; }
+    #glass, #log figure, #proof, .pair { grid-template-columns: 1fr; } .hang { padding: 11vh var(--gut); } #glass { padding-right: var(--gut); } #glass figure { margin: 0 calc(var(--gut) * -1); } #line ul { flex-wrap: wrap; gap: 3.4rem 2.4rem; } #line li { flex: 1 1 38%; margin-top: 0 !important; } .pair .plate { min-height: 74svh; } #survey dl { flex-wrap: wrap; gap: 1rem 2rem; } }
+</style>
+</head>
+<body>
+<main>
+<section id="room"><div><h1>The print room</h1><ul>
+<li><a href="#proof" data-ff-show="0" data-ff-for="door">Everybody is in <small>Room 1</small></a></li><li><a href="#line" data-ff-show="1" data-ff-for="door">No wind at all <small>Room 2</small></a></li><li><a href="#glass" data-ff-show="2" data-ff-for="door">The good room <small>Room 3</small></a></li><li><a href="#pane" data-ff-show="3" data-ff-for="door">Low water <small>Room 4</small></a></li></ul></div>
+<figure id="door" data-ff="image-dissolve" data-ff-opts='{"mode":"tone","duration":1.5}'><img src="placeholders/boats.svg" alt="Boats in the harbour" width="1600" height="900"><img src="placeholders/pines.svg" alt="Pines in the mist" width="1200" height="1500"><img src="placeholders/room.svg" alt="The good room at four" width="1600" height="1200"><img src="placeholders/dunes.svg" alt="The dunes at low water" width="1600" height="1000"></figure></section>
+
+<section id="night" class="full"><div class="label"><h2>The same place, eleven hours later</h2></div><figure data-ff="liquid-reveal" data-ff-opts='{"label":"Turn it to night","labelBack":"Back to the evening"}'><img src="placeholders/coast.svg" alt="The headland in the evening" width="1600" height="1000"><img src="placeholders/coast-night.svg" alt="The headland at night, the lamp lit" width="1600" height="1000" data-ff-under></figure></section>
+
+<section id="glass" class="hang"><div class="label"><h2>Every sounding was let down by hand</h2><p>1,140 of them, in fathoms. Take the glass to the harbour.</p></div><figure data-ff="lens" data-ff-opts='{"zoom":2.4,"rest":[0.66,0.56],"size":0.42}'><img src="placeholders/chart.svg" alt="A sea chart of the island with its soundings" width="1600" height="1200"></figure></section>
+
+<section id="survey"><figure data-ff="to-drawing"><div data-ff-sheet><img src="placeholders/coast.svg" alt="The headland with its lighthouse" width="1600" height="1000">
+<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><g data-ff-outline><path d="M0 286L90 262L190 270L300 292L400 300L500 322L590 330L668 352L716 392L748 520L700 560L640 548L560 590L470 584L380 640L260 652L120 720L0 736"/><path d="M0 307L90 291L190 302L300 316L400 322L500 340L590 354L668 376L716 413"/><path d="M580 340L591 144L629 144L640 340Z"/><path d="M583 144h54v-7h-54zM597 137v-32h26v32M592 105h36l-18 -22z"/><path d="M588.8 184H631.2M586.6 222H633.4M584.4 262H635.6M582.2 300H637.8"/><path d="M500 318v-30h74v30M495 288l12 -19h60l12 19z"/><path d="M430 306v-22h46v22M425 284l12 -19h32l12 19z"/><path d="M748 470H1600"/><path d="M1240 1010C1248 997 1265 952 1290 930S1368 897 1390 880S1423 845 1420 830S1373 803 1370 790S1382 762 1400 752S1467 732 1480 728"/></g>
+<g data-ff-detail stroke-width="1.2" opacity="0.7"><path d="M610 60V360M0 470H748M60 330L20 700M140 330L90 690M220 335L170 670M300 345L250 640M380 350L330 640M460 360L420 600M540 370L510 580M620 380L600 550M690 410L680 545"/></g>
+<g data-ff-dim stroke-width="2"><path d="M690 340V83M682 340h16M682 83h16"/><text x="706" y="220">25.7 m</text><path d="M0 800H748M748 790v20M4 790v20"/><text x="330" y="786">74.8 m</text><path d="M860 470V286M852 286h16M852 470h16M720 286H850"/><text x="876" y="386">18.4 m</text></g></svg></div>
+<dl><div><dt>Tower</dt><dd>25.7 m</dd></div><div><dt>Cliff</dt><dd>18.4 m</dd></div><div><dt>Edge to tower</dt><dd>74.8 m</dd></div></dl></figure></section>
+
+<section id="broken" data-ff="disperse" data-ff-opts='{"as":"shard","drive":"scroll","from":"left"}' aria-label="Five vessels, and what the sea made of them"><img src="placeholders/vessels.svg" alt="Five vessels on a table" width="1200" height="1500"><img src="placeholders/swell.svg" alt="The swell off the north shore" width="1200" height="1200" data-ff-to></section>
+
+<header id="tide" class="full" data-ff="material-seam" data-ff-opts='{"as":"ink"}'><img src="placeholders/swell.svg" alt="Rows of waves, each drawn as one line" width="1200" height="1200"></header>
+<div id="tide-after"><h2>It has never once stayed where it was drawn</h2></div>
+
+<section id="line"><div data-ff="hung-prints"><ul><li><a href="#line"><img src="placeholders/pines.svg" alt="Pines in the mist" width="1200" height="1500"><span>No wind at all</span></a></li><li><a href="#line"><img src="placeholders/room.svg" alt="The good room at four" width="1600" height="1200"><span>The good room, at four</span></a></li><li><a href="#line"><img src="placeholders/stair.svg" alt="The lighthouse stair" width="1200" height="1500"><span>214 steps</span></a></li><li><a href="#line"><img src="placeholders/fields.svg" alt="Fields and a red barn" width="1500" height="1000"><span>Barley</span></a></li></ul></div></section>
+
+<section id="log" class="hang"><figure data-ff="set-in-words"><img src="placeholders/fields.svg" alt="Ploughed fields, a red barn and one large cloud" width="1500" height="1000"><figcaption data-ff-passage>Ploughed the long strip from six until the horse sat down. One cloud, the same one as yesterday. Barley in the four south fields, oats by the barn, nothing on the hill, where nothing has ever wanted to grow. Eleven rows before breakfast and thirty after. The barn is red because the boat was, and there was paint left. My neighbour says a straight furrow is vanity. My neighbour has crooked barley. Rain would be welcome by Thursday. It has been told.</figcaption></figure></section>
+
+<section id="cloth" class="full"><figure data-ff="raking-light" data-ff-opts='{"depth":0.8}'><img src="placeholders/carving.svg" alt="A panel of carved limewood: one great compass flower among small wheels" width="1800" height="1200"></figure><div class="label"><h2>Take the lamp round</h2></div></section>
+
+<section id="proof" class="hang"><figure data-ff="plate-register"><img src="placeholders/boats.svg" alt="Four boats in front of a row of painted houses" width="1600" height="900"></figure><div class="label"><h2>Three passes, then it is Monday</h2></div></section>
+
+<section id="cut" class="plate sw" data-ff="engraving" style="--ff-c1:#ecead9;--ff-c2:#14342b" data-ff-opts='{"pitch":7,"angle":16,"depth":1.35,"glass":130}'><img data-ff-behind src="placeholders/coast.svg" alt="The headland, engraved" width="1600" height="1000"><div data-ff-calm><h2>Cut in one ink</h2><p>There is colour under the glass.</p></div></section>
+
+<section id="dots" class="plate se" data-ff="halftone" style="--ff-c1:#f6e7c4;--ff-c2:#1a2a5c;--ff-c4:#ef5a3a" data-ff-opts='{"cell":13,"contrast":1.5}'><img data-ff-behind src="placeholders/room.svg" alt="The good room, printed in two inks" width="1600" height="1200"><div data-ff-calm><h2>Two inks, Saturday edition</h2></div></section>
+
+<section id="pane" class="plate nw" data-ff="reeded-glass" style="--ff-c1:#f1e2cb;--ff-c2:#3a1f2b" data-ff-opts='{"rib":44,"frost":0.05,"clear":0.36}'><img data-ff-behind src="placeholders/dunes.svg" alt="The dunes through ribbed glass" width="1600" height="1000"><div data-ff-calm><h2>Seen from the porch</h2></div></section>
+
+<div class="pair"><section class="plate se" data-ff="pool-light" style="--ff-c1:#0e7f8c;--ff-c2:#f2fbf8;--ff-c4:#f7ffe4"><div data-ff-calm><h2>Open at six, before the wind</h2></div></section>
+<section class="plate sw" data-ff="window-light" style="--ff-c1:#1c1420;--ff-c2:#f4e9e2;--ff-c4:#ff8a4c" data-ff-opts='{"seed":3}'><div data-ff-calm><h2>The lamp in the street comes in too</h2></div></section></div>
+</main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

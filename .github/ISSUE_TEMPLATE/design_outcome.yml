@@ -46,4 +46,4 @@ body:
     id: version
     attributes:
       label: Form & Force version
-      placeholder: "0.6.1"
+      placeholder: "0.7.0"

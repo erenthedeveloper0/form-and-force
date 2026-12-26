@@ -67,7 +67,7 @@ export function find(query, { role = null, n = 5, from = screens().all, fields =
   const rare = want.map((q) => Math.log(1 + from.length / (1 + from.filter((s) => bags.get(s).some(([b]) => b.includes(q))).length)));
   const pool = from.filter((s) => !role || s.role === role).map((s) => {
     const hits = want.map((q, i) => rare[i] * Math.max(0, ...bags.get(s).map(([b, w]) => (b.includes(q) ? w : 0))));
-    return { s, score: hits.reduce((a, b) => a + b, 0) + (s.mine ? 1 : 0), hit: want.filter((_, i) => hits[i]) };
+    return { s, score: hits.reduce((a, b) => a + b, 0) + (s.mine ? 1 : 0), full: rare.reduce((a, b) => a + b, 0) * fields[0][1], hit: want.filter((_, i) => hits[i]) };
   }).filter((x) => x.score > 0 || !want.length);
   const out = [];
   while (out.length < n && pool.length) {
@@ -184,14 +184,14 @@ async function main() {
     const { all } = screens(), roles = [...new Set(all.map((s) => s.role))], role = val('role'); if (role && !roles.includes(role)) { console.error(`library: no role "${role}". There are: ${roles.filter(Boolean).join(', ')}`); process.exit(1); }
     const got = find(args.join(' '), { role, n: +val('n', 5) }); if (argv.includes('--json')) { console.log(JSON.stringify(got.map((x) => x.s))); return; }
     if (!got.length) { console.log('Nothing in the library answers to that. Describe what the screen does (a list of works, one object, a place), or go without a reference.'); return; }
-    for (const { s } of got) console.log(`${s.id}  ${s.role || ''}  ${s.name}\n  ${s.see || '(not described yet)'}\n  ${s.use || ''}`); console.log('\nWords are not enough: node library.mjs look <id> <id>, then open the pictures with Read.');
+    for (const { s } of got) console.log(`${s.id}  ${s.role || ''}  ${s.name}${s.mine ? '  (yours)' : facts(s.site) ? '  (on this machine)' : ''}\n  ${s.see || '(not described yet)'}\n  ${s.use || ''}`); console.log('\nWords are not enough: node library.mjs look <id> <id>, then open the pictures with Read.');
   } else if (cmd === 'look') { if (!args.length) { console.error('library: which one? node library.mjs look <id>'); process.exit(1); } for (const a of args) await look(a, { fresh: argv.includes('--fresh') });
   } else if (cmd === 'film') { if (!args.length) { console.error('library: which one? node library.mjs film <site | url>'); process.exit(1); } for (const a of args) await film(a, { fresh: argv.includes('--fresh') });
   } else if (cmd === 'moves') {
     const { moves: all, seen } = moves(), got = find(args.join(' '), { n: +val('n', 4), from: all.map((m) => ({ ...m, role: m.moment })), fields: [['moment', 4], ['tags', 3.5], ['does', 2], ['use', 1.5], ['name', 4]], spread: 0.4 }).map((x) => x.s);
     if (argv.includes('--json')) { console.log(JSON.stringify(got)); return; }
     if (!got.length) { console.log(`Nothing seen answers to that. The moments there are: ${[...new Set(all.map((m) => m.moment))].join(', ')}.`); return; }
-    for (const m of got) console.log(`${m.name}, ${m.moment}  (node library.mjs film ${m.site})\n  seen:    ${m.does}\n  take:    ${m.use}\n  perhaps: ${m.build}\n  the kit has: ${m.kit.join(', ')}\n`);
+    for (const m of got) console.log(`${m.name}, ${m.moment}  (node library.mjs film ${m.site})\n  seen:    ${m.does}\n  take:    ${m.use}\n  perhaps: ${m.build}${m.kit?.length ? `\n  the kit has: ${m.kit.join(', ')}` : ''}\n`);
     console.log(`Watched ${seen}. Take the reason, not the movement: what would do the same work for this subject?`);
   } else if (cmd === 'compare') { if (args.length < 2) { console.error('library: compare <reference> <page>'); process.exit(1); } await compare(args[0], args[1], val('at'));
   } else if (cmd === 'add') { if (!args[0] || !fs.existsSync(args[0])) { console.error('library: add <picture | folder>'); process.exit(1); } add(args[0]);

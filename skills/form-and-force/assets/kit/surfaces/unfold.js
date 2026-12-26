@@ -19,7 +19,7 @@ const FRAG = `precision highp float; varying vec2 vUv; varying vec3 vN; uniform 
 float crease(float x, float n, float px){ float d = abs(fract(x * n + 0.5) - 0.5) / n / px, inside = step(0.5 / n, x) * step(x, 1.0 - 0.5 / n); return inside * exp(-d * d * 0.5); }
 void main(){ if (uTint.a > 0.0) { gl_FragColor = vec4(uTint.rgb * uTint.a, uTint.a); return; }
   vec3 n = normalize(vN); n *= sign(n.z + 1e-4); vec3 c = texture2D(uTex, vUv).rgb; float flat_ = uLight.z, d = dot(n, uLight);
-  float shade = 1.0 + (d - flat_) * (d > flat_ ? 0.5 : 1.05);
+  float shade = d > flat_ ? 1.0 + (d - flat_) * 0.5 : 1.0 - 0.52 * (1.0 - exp((d - flat_) * 1.9));   // paper lights itself: a face turned away is dim, never black
   float worn = max(crease(vUv.x, uGrid.x, uPx.x), crease(vUv.y, uGrid.y, uPx.y));   // the ink is rubbed off where it was folded
   c = mix(c, uPaper, worn * 0.5); gl_FragColor = vec4(clamp(c * shade, 0.0, 1.0), 1.0); }`;
 const ease = (t) => t * t * (3 - 2 * t), clamp = (v) => Math.max(0, Math.min(1, v));

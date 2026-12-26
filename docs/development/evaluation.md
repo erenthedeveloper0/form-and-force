@@ -75,18 +75,18 @@ The six votes cost $1.77. One session was lost when the program around it was cl
 - **Whoever wrote the skill chose the briefs.** The five that were not built are in the same file, and so are the commands: anybody can continue.
 - **Better pictures are not a better business.** Whether visitors understand, stay or buy was not measured.
 
-## 0.6.1
+## 0.6.1 and 0.7.0
 
-**Not run.** The changes of 0.6.1 (movement, the moment, the new parts, the stronger `look`) were judged by their maker from pictures and filmstrips, while three pages were built by hand ([examples](../../examples/README.md)). That finds faults. It is not evidence that a one-line prompt gives a better page than before. These commands would say:
+**Not run.** The changes of 0.6.1 (movement, the moment, the new parts, the stronger `look`) and of 0.7.0 (a kit of 70 entries where there were 119, a search that can say "nothing", references that begin with what is there) were judged by their maker from pictures and filmstrips, while pages were built by hand: three for 0.6.1 ([examples](../../examples/README.md)) and three for 0.7.0 ([decisions](decisions.md#070-less-and-better)). That finds faults. It is not evidence that a one-line prompt gives a better page than before. These commands would say:
 
 ```bash
 python3 tooling/side_by_side.py build --arm vanilla --brief agency --confirm-paid --ceiling 10                # billed
-python3 tooling/side_by_side.py build --arm plugin --tag 0.6.1 --brief agency --confirm-paid --ceiling 10     # billed
+python3 tooling/side_by_side.py build --arm plugin --tag 0.7.0 --brief agency --confirm-paid --ceiling 10     # billed
 python3 tooling/side_by_side.py shoot --brief agency                                                          # free
-python3 tooling/side_by_side.py judge --pair vanilla 0.6.1 --brief agency --confirm-paid --ceiling 10         # billed
+python3 tooling/side_by_side.py judge --pair vanilla 0.7.0 --brief agency --confirm-paid --ceiling 10         # billed
 ```
 
-For 0.6.1 against 0.6.0, build the second page with `--plugin <a copy of 0.6.0> --tag 0.6.0` and judge that pair.
+For 0.7.0 against an older version, build the second page with `--plugin <a copy of 0.6.0> --tag 0.6.0` and judge that pair. Whether the smaller kit helps is asked by a copy of 0.6.1 in the same way.
 
 ## Going on
 

@@ -169,17 +169,8 @@ const SCENARIOS = {
   },
   // Parts with a page and a GSAP that only write down what they are asked.
   async parts() {
-    const body = page({}), out = {}, move = (x, y) => { const e = new Event('pointermove'); Object.assign(e, { clientX: x, clientY: y }); globalThis.dispatchEvent(e); };
+    const body = page({}), out = {};
     const tokens = { scene: 0.9, move: 0.4, moveOut: 0.22, quick: 0.2, enter: 'enter', exit: 'exit', leave: 'leave', travel: 'travel', spring: 'spring', springDur: 0.44, stagger: 0.08, decay: 0.75, delays: (i) => [0, 0.08, 0.14, 0.185][i], distance: 40 };
-    { // clip-reveal: shrinking gaps, and nothing left running after destroy, not even a batch handed over late
-      const gsap = fakeGsap(), ScrollTrigger = fakeScrollTrigger(), el = new El('div', {}, [new El('figure', {}, [new El('img')]), new El('figure', {}, [new El('img')])]); body.append(el);
-      const api = (await load('moments/clip-reveal.js')).default(el, {}, { gsap, ScrollTrigger, tokens });
-      const enter = ScrollTrigger.batches[0].vars.onEnter; enter(el.children);
-      const tweens = gsap.calls.filter((c) => c.kind === 'to'), s = tweens[0].vars.stagger;
-      out.clip = { tweens: tweens.length, gaps: typeof s === 'function' ? [1, 2, 3].map((i) => +(s(i) - s(i - 1)).toFixed(4)) : s };
-      api.destroy(); enter(el.children);
-      out.clip.killed = tweens.every((t) => t.killed); out.clip.after = gsap.calls.filter((c) => c.kind === 'to').length;
-    }
     { // disperse: a press without its button is refused before anything is built
       const el = new El('section', {}, [new El('img', { src: 'a.jpg' }), new El('img', { src: 'b.jpg', 'data-ff-to': '' })]); body.append(el);
       let said = '';

@@ -25,10 +25,11 @@ const open = async (name, { init = null, ready = true, ...ctx } = {}) => {
 };
 const classes = (page) => page.evaluate(() => [...document.documentElement.classList].sort());
 const until = (page, fn, arg = null, timeout = 8000) => page.waitForFunction(fn, arg, { timeout, polling: 30 }).then(() => true, () => false);
-const PICTURES = ['object', 'detail', 'process', 'material', 'wide', 'portrait'].map((n) => `placeholders/${n}.svg`);
+const PICTURES = ['vessels', 'house', 'slope', 'coast', 'stair', 'boats'].map((n) => `placeholders/${n}.svg`);
 // Wait for that much played animation, not for the clock: without a GPU the first paint of a new drawing can hold the frames for over a second, and GSAP counts such a gap as one frame.
 const played = (page, ms) => page.evaluate((ms) => new Promise((done) => { let left = ms, last = 0; const step = (t) => { if (last) left -= Math.min(t - last, 34); last = t; left > 0 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); }), ms);
-const H1 = '<h1 data-ff="lines-mask" data-ff-opts=\'{"trigger":"load"}\'>A heading that takes two lines at this very large size, and more</h1>';
+const H1 = '<h1 data-ff="tall-lines" style="height:300px;margin:0"><span data-ff-line>Every piece</span> <span data-ff-line>is fired once</span></h1>';
+const HAND = '<h1 data-ff="written" data-ff-opts=\'{"seconds":0.8}\' style="font:italic 90px cursive">Ada Brandt</h1>';
 
 const SCENARIOS = {
   // The script tag starts the kit; the same file imported by the page's own module does nothing until it is called.
@@ -49,26 +50,26 @@ const SCENARIOS = {
   },
   // Client-side navigation: the next view's heading is held, then makes its entrance; a part that never comes shows its content.
   async route() {
-    html('route.html', `<main>${H1}</main>`);
+    html('route.html', `<main>${HAND}</main>`);
     const page = await open('route.html');
-    await page.route('**/moments/grid-entrance.js', () => {});       // asked for, and never answered
+    await page.route('**/surfaces/liquid-mark.js', () => {});       // asked for, and never answered
     await sleep(1500);
-    const go = (view) => page.evaluate((v) => { const m = document.querySelector('main'); window.ffKit.destroyAll(); m.innerHTML = v; window.ffKit.mountAll(m); const n = m.querySelector('[data-ff-cell]') || m.firstElementChild; return getComputedStyle(n).visibility; }, view);
-    const out = { heldAtOnce: await go(H1.replace('A heading', 'The second view')) };
-    out.entered = await until(page, () => { const l = document.querySelector('h1 .ff-line'); return !!l && new DOMMatrix(getComputedStyle(l).transform).m42 > 20; }, null, 4000);
-    out.settled = await until(page, () => !document.querySelector('h1 .ff-line') && getComputedStyle(document.querySelector('h1')).visibility === 'visible');
-    out.heldWaiting = await go('<section data-ff="grid-entrance"><p data-ff-cell>Words that must be read</p></section>');
+    const go = (view) => page.evaluate((v) => { const m = document.querySelector('main'); window.ffKit.destroyAll(); m.innerHTML = v; window.ffKit.mountAll(m); return getComputedStyle(m.firstElementChild).visibility; }, view);
+    const out = { heldAtOnce: await go(HAND.replace('Ada Brandt', 'The next view')) };
+    out.entered = await until(page, () => document.querySelector('h1').classList.contains('is-live'), null, 4000);
+    out.settled = await until(page, () => !document.querySelector('h1').classList.contains('is-live') && getComputedStyle(document.querySelector('h1')).visibility === 'visible');
+    out.heldWaiting = await go('<p data-ff="liquid-mark">Words that must be read</p>');
     await sleep(2800);
-    out.shownAnyway = await page.$eval('[data-ff-cell]', (n) => getComputedStyle(n).visibility);
+    out.shownAnyway = await page.$eval('[data-ff]', (n) => getComputedStyle(n).visibility);
     return out;
   },
   // What runs by itself stops off screen, and while the page is paused; the reader's own button still wins.
   async idle() {
     html('idle.html', `${H1}<div class="gap"></div>
 <figure id="set" data-ff="image-dissolve" data-ff-opts='{"interval":0.25,"duration":0.1}' style="width:400px;height:260px;margin:0">${PICTURES.slice(0, 3).map((p) => `<img src="${p}" alt="">`).join('')}</figure>
-<div id="field" data-ff="contour" style="height:200px;--ff-c1:#fff;--ff-c2:#000"></div><div class="gap"></div>`);
+<div id="field" data-ff="pool-light" style="height:200px;--ff-c1:#0b3a4a;--ff-c2:#fff"></div><div class="gap"></div>`);
     const page = await open('idle.html');
-    await until(page, () => ['image-dissolve', 'contour'].every((id) => document.querySelector(`[data-ff="${id}"]`).dataset.ffMounted === '1'));
+    await until(page, () => ['image-dissolve', 'pool-light'].every((id) => document.querySelector(`[data-ff="${id}"]`).dataset.ffMounted === '1'));
     const turns = () => page.evaluate(() => new Promise((res) => { let n = 0; const ob = new MutationObserver(() => { n++; }); ob.observe(document.querySelector('#set'), { subtree: true, attributes: true, attributeFilter: ['class'] }); setTimeout(() => { ob.disconnect(); res(n > 0); }, 900); }));
     const draws = () => page.evaluate(async () => { const s = document.querySelector('#field').ffPart.surface.state, a = s.t; await new Promise((r) => setTimeout(r, 300)); return s.t - a > 0.05; });
     const look = async () => ({ dissolve: await turns(), field: await draws() });
@@ -87,36 +88,47 @@ const SCENARIOS = {
     await to(0); await to(place); out.ownButton = await turns();
     return out;
   },
-  // ink-trail: transparent until the hand moves, rebuilt after a lost context, gone with its section, and no canvas without WebGL.
-  async ink() {
-    html('ink.html', '<section data-ff="ink-trail" style="height:90vh;--ff-c2:#d2471f"><h1>Ink</h1></section><div class="gap"></div>');
-    const page = await open('ink.html');
-    const alpha = () => page.evaluate(() => { const s = document.querySelector('[data-ff="ink-trail"]').ffPart.surface; s.render(); const c = document.createElement('canvas'); c.width = 64; c.height = 40; const x = c.getContext('2d'); x.drawImage(s.canvas, 0, 0, 64, 40); return x.getImageData(0, 0, 64, 40).data.reduce((m, v, i) => (i % 4 === 3 ? Math.max(m, v) : m), 0); });
-    const stroke = async () => { await page.mouse.move(300, 300); await page.mouse.move(700, 360, { steps: 8 }); };
-    const out = { layer: await page.evaluate(() => { const l = document.querySelector('.ff-ink-layer'); return { inBody: l.parentElement === document.body, hidden: l.getAttribute('aria-hidden'), clicks: getComputedStyle(l).pointerEvents }; }) };
-    out.before = await alpha(); await stroke(); out.drawn = await alpha();
-    out.lost = await page.evaluate(async () => { const s = document.querySelector('[data-ff="ink-trail"]').ffPart.surface; window.ext = s.gl.getExtension('WEBGL_lose_context'); window.ext.loseContext(); await new Promise((r) => setTimeout(r, 200)); return { lost: s.state.lost, shown: getComputedStyle(s.canvas).display }; });
-    await page.evaluate(async () => { window.ext.restoreContext(); await new Promise((r) => setTimeout(r, 300)); });
-    await stroke(); out.back = await alpha();
-    out.sleeps = await until(page, () => document.querySelector('[data-ff="ink-trail"]').ffPart.surface.state.raf === 0, null, 6000);
-    await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); out.gone = await until(page, () => document.querySelector('.ff-ink-layer').hidden);
-    await page.evaluate(() => window.ffKit.destroyAll()); out.left = await page.$$eval('.ff-ink-layer, .ff-canvas', (l) => l.length);
-    const bare = await open('ink.html', { init: () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : get.call(this, k, ...a); }; } });
-    out.noWebgl = await bare.evaluate(() => ({ failed: document.querySelector('[data-ff="ink-trail"]').dataset.ffFailed, left: document.querySelectorAll('.ff-ink-layer, canvas').length }));
+  // A surface whose drawing context is taken away: the page's own ground shows, then it draws again; without WebGL nothing is left behind.
+  async lost() {
+    html('lost.html', '<section data-ff="pool-light" style="height:90vh;--ff-c1:#0b3a4a;--ff-c2:#fff"><h1>Pool</h1></section>');
+    const page = await open('lost.html'); await until(page, () => document.querySelector('[data-ff]').ffPart?.surface);
+    const spread = () => page.evaluate(() => { const s = document.querySelector('[data-ff]').ffPart.surface; s.render(); const c = document.createElement('canvas'); c.width = 64; c.height = 40; const x = c.getContext('2d'); x.drawImage(s.canvas, 0, 0, 64, 40); const v = [...x.getImageData(0, 0, 64, 40).data].filter((_, i) => i % 4 === 1); return Math.max(...v) - Math.min(...v); });
+    const now = () => page.evaluate(() => { const s = document.querySelector('[data-ff]').ffPart.surface; return { lost: s.state.lost, shown: getComputedStyle(s.canvas).display }; });
+    const out = { drawn: await spread() };
+    await page.evaluate(async () => { const s = document.querySelector('[data-ff]').ffPart.surface; window.ext = s.gl.getExtension('WEBGL_lose_context'); window.ext.loseContext(); await new Promise((r) => setTimeout(r, 200)); }); out.lost = await now();
+    await page.evaluate(async () => { window.ext.restoreContext(); await new Promise((r) => setTimeout(r, 300)); }); out.back = await now(); out.again = await spread();
+    await page.evaluate(() => window.ffKit.destroyAll()); out.left = await page.$$eval('canvas', (l) => l.length);
+    const bare = await open('lost.html', { init: () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : get.call(this, k, ...a); }; } });
+    out.noWebgl = await bare.evaluate(() => ({ failed: document.querySelector('[data-ff]').dataset.ffFailed, left: document.querySelectorAll('canvas').length }));
     return out;
   },
-  // The travelling picture and the stream: no width or height is written while the reader scrolls, and nothing is stretched.
+  // A host that is display: contents has no box, one that nothing gives a height has no room: the first runs, the second is named.
+  async boxless() {
+    html('boxless.html', `<div data-ff="flow-round" style="display:contents"><figure data-ff-thing style="margin:0;width:200px"><img src="${PICTURES[0]}" alt=""></figure><p data-ff-text>${'Words that run round the thing. '.repeat(20)}</p></div><div data-ff="pool-light"></div>`);
+    const said = [], context = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await context.newPage(); page.on('console', (m) => { if (m.type() === 'warning') said.push(m.text()); });
+    await page.goto(`${srv.origin}/boxless.html`, { waitUntil: 'load' }); await until(page, () => document.querySelector('[data-ff="flow-round"]').dataset.ffMounted === '1'); await sleep(400);
+    return { contents: await page.$eval('[data-ff="flow-round"]', (n) => n.dataset.ffMounted || n.dataset.ffFailed || ''), said };
+  },
+  // Grounds on plain sections, which give them no position: each drawing stays under its own section's words.
+  async grounds() {
+    const ids = ['engraving', 'halftone', 'reeded-glass', 'pool-light', 'window-light'];
+    html('grounds.html', ids.map((id) => `<section data-ff="${id}" style="height:70vh;padding:2rem;--ff-c1:#23404a;--ff-c2:#fff;--ff-c4:#ffd9a0">${/light/.test(id) ? '' : `<img data-ff-behind src="${PICTURES[0]}" alt="">`}<div data-ff-calm><h2>Words</h2></div></section>`).join(''));
+    const page = await open('grounds.html'), out = {};
+    for (const id of ids) { const host = `[data-ff="${id}"]`; await page.$eval(host, (n) => n.scrollIntoView()); await until(page, (q) => document.querySelector(q).ffPart?.surface || document.querySelector(q).dataset.ffFailed, host);
+      out[id] = await page.$eval(host, (n) => { const h = n.getBoundingClientRect(), c = n.querySelector('canvas').getBoundingClientRect(), w = n.querySelector('h2').getBoundingClientRect(); n.querySelector('canvas').style.pointerEvents = 'auto'; return { off: Math.max(...['left', 'top', 'right', 'bottom'].map((k) => Math.abs(h[k] - c[k]))), onTop: document.elementFromPoint(w.left + 8, w.top + w.height / 2).tagName }; }); }
+    return out;
+  },
+  // The travelling picture: no width or height is written while the reader scrolls, and nothing is stretched.
   async travel() {
     const seats = ['left:5%;top:10%;width:38%;height:70%', 'left:52%;top:30%;width:42%;height:34%', 'left:0;top:0;width:100%;height:100%'];
-    html('travel.html', `<div style="height:50vh"></div><section id="stage" data-ff="staged-subject">${seats.map((s, i) => `<div data-ff-scene><figure data-ff-seat style="position:absolute;${s}"><img src="${PICTURES[i]}" alt="" style="object-position:${i === 1 ? '20% 80%' : '50% 50%'}"></figure><div data-ff-words><h3>Scene ${i}</h3></div></div>`).join('')}</section>
-<section id="river" data-ff="title-river"><h1><span data-ff-bank>Forty</span> <span data-ff-bank>by eighty</span></h1><ul data-ff-stream>${PICTURES.map((p) => `<li><img src="${p}" alt=""></li>`).join('')}</ul></section><div class="gap"></div>`);
+    html('travel.html', `<div style="height:50vh"></div><section id="stage" data-ff="staged-subject">${seats.map((s, i) => `<div data-ff-scene><figure data-ff-seat style="position:absolute;${s}"><img src="${PICTURES[i]}" alt="" style="object-position:${i === 1 ? '20% 80%' : '50% 50%'}"></figure><div data-ff-words><h3>Scene ${i}</h3></div></div>`).join('')}</section><div class="gap"></div>`);
     const page = await open('travel.html');
     await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => 0))));
     await sleep(1400);
     await page.evaluate(() => {
       window.sizes = 0; window.frames = 0;
       const was = new WeakMap(), size = (n) => `${n.style.width}|${n.style.height}`;
-      const all = [...document.querySelectorAll('.ff-subject, .ff-subject *, [data-ff-stream] > *')]; all.forEach((n) => was.set(n, size(n)));
+      const all = [...document.querySelectorAll('.ff-subject, .ff-subject *')]; all.forEach((n) => was.set(n, size(n)));
       new MutationObserver((ms) => { for (const m of ms) { if (!was.has(m.target)) continue; window.frames++; if (size(m.target) !== was.get(m.target)) { window.sizes++; was.set(m.target, size(m.target)); } } }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['style'] });
     });
     const [a, b] = await page.evaluate(() => { const t = ScrollTrigger.getAll().find((x) => x.pin && x.pin.id === 'stage'); return [t.start, t.end]; });
@@ -136,15 +148,8 @@ const SCENARIOS = {
       });
     };
     const out = { rest: [await look(0.35), await look(1.85), await look(3.35)], between: await look(1.12) };
-    const [c, d] = await page.evaluate(() => { const t = ScrollTrigger.getAll().find((x) => x.pin && x.pin.id === 'river'); return [t.start, t.end]; });
-    const river = () => page.evaluate(() => [...document.querySelectorAll('[data-ff-stream] > *')].map((n) => { const r = n.getBoundingClientRect(), i = n.querySelector('img'); return { w: r.width, stretched: Math.abs(r.width / r.height / (i.naturalWidth / i.naturalHeight) - 1) }; }));
-    await page.evaluate((y) => scrollTo(0, y), c + 5); await sleep(900); const small = await river();
-    for (let k = 1; k <= 6; k++) { await page.evaluate((y) => scrollTo(0, y), c + ((d - c) * k) / 6 - 5); await sleep(150); }
-    await sleep(900); const wide = await river();
-    out.river = { small: Math.max(...small.map((r) => r.w)), wide: Math.max(...wide.map((r) => r.w)), stretched: Math.max(...small.concat(wide).map((r) => r.stretched)) };
     Object.assign(out, await page.evaluate(() => ({ frames: window.frames, sizes: window.sizes })));
     await page.evaluate(() => window.ffKit.destroyAll()); out.left = await page.$$eval('.ff-subject, .pin-spacer', (l) => l.length);
-    out.widths = await page.$$eval('[data-ff-stream] > *', (l) => l.filter((n) => n.style.width).length);
     return out;
   },
   // Every pinned file is the one its hash names: the browser runs all of them, Lenis with its CSS included.
@@ -180,6 +185,7 @@ window.destroyAll = destroyAll; mountAll();</script>` });
     make('alone.html', {}, ''); page = await open('waits.html', { ready: false, init: () => {} });
     out.css = await page.evaluate(async () => { const t = await (await fetch('ff-kit/ff-kit.css')).text(); return /ff-opening-over 0s linear [\d.]+s forwards/.test(t); });
     page = await open('key.html', { ready: false }); await sleep(400); await page.evaluate(() => window.ffKit.destroyAll()); await sleep(100);
+    out.early = await page.evaluate(() => { document.documentElement.classList.add('ff-opening'); window.ffKit.destroyAll(); return document.documentElement.classList.contains('ff-opening'); });   // the head's class is there, the part is not yet
     out.destroyed = { ...(await state(page)), left: await page.evaluate(() => document.querySelectorAll('.ff-op-ground,.ff-op-fly,.ff-op-pale').length) };
     return out;
   },
