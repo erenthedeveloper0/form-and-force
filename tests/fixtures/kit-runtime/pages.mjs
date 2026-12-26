@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Plays one kit scenario in a browser and prints what happened as JSON:
-//   node pages.mjs <scenario> <browser.mjs> <site folder with ff-kit/ and placeholders/>
+//   node pages.mjs <scenario> <browser.mjs> <site folder with ff-kit/ and pictures/>
 // The kit is the site's own copy (kit.mjs add); GSAP and Lenis come from jsDelivr, as on a page that names no other place.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,7 +25,7 @@ const open = async (name, { init = null, ready = true, ...ctx } = {}) => {
 };
 const classes = (page) => page.evaluate(() => [...document.documentElement.classList].sort());
 const until = (page, fn, arg = null, timeout = 8000) => page.waitForFunction(fn, arg, { timeout, polling: 30 }).then(() => true, () => false);
-const PICTURES = ['vessels', 'house', 'slope', 'coast', 'stair', 'boats'].map((n) => `placeholders/${n}.svg`);
+const PICTURES = ['glass-vase', 'jagged', 'crest', 'ember', 'spiral', 'rock'].map((n) => `pictures/${n}.webp`);
 // Wait for that much played animation, not for the clock: without a GPU the first paint of a new drawing can hold the frames for over a second, and GSAP counts such a gap as one frame.
 const played = (page, ms) => page.evaluate((ms) => new Promise((done) => { let left = ms, last = 0; const step = (t) => { if (last) left -= Math.min(t - last, 34); last = t; left > 0 ? requestAnimationFrame(step) : done(); }; requestAnimationFrame(step); }), ms);
 const H1 = '<h1 data-ff="tall-lines" style="height:300px;margin:0"><span data-ff-line>Every piece</span> <span data-ff-line>is fired once</span></h1>';
@@ -168,7 +168,7 @@ window.destroyAll = destroyAll; mountAll();</script>` });
   async opening() {
     const HEAD = `<script>try{sessionStorage.ffOpened||matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('ff-opening')}catch(e){}</script>`;
     const make = (name, opts, wait, more = '') => html(name, `<style>[data-ff="opening"]{background:#102030;color:#fff}</style><div data-ff="opening" data-ff-opts='${JSON.stringify(opts)}'><span id="piece" style="font-size:120px" data-ff-into="#name" data-ff-load="fill">Mareel</span></div>
-<header><a id="name" href="#x" style="font-size:30px">Mareel</a></header>${H1}<img src="placeholders/none-such.svg" alt="" width="40" height="40" style="opacity:0">${more}<div class="gap"></div>`, { script: `${HEAD}<script>window.t0=performance.now();window.ffWaits=[${wait}];document.addEventListener('ff:open',()=>{window.left=performance.now()-window.t0});document.addEventListener('ff:opened',()=>{window.gone=performance.now()-window.t0})</script><script type="module" src="ff-kit/ff-kit.js"></script>` });
+<header><a id="name" href="#x" style="font-size:30px">Mareel</a></header>${H1}<img src="pictures/none-such.webp" alt="" width="40" height="40" style="opacity:0">${more}<div class="gap"></div>`, { script: `${HEAD}<script>window.t0=performance.now();window.ffWaits=[${wait}];document.addEventListener('ff:open',()=>{window.left=performance.now()-window.t0});document.addEventListener('ff:opened',()=>{window.gone=performance.now()-window.t0})</script><script type="module" src="ff-kit/ff-kit.js"></script>` });
     const gone = (page, ms = 9000) => until(page, () => window.gone > 0, null, ms), state = (page) => page.evaluate(() => { const h = document.querySelector('[data-ff="opening"]'); return { shown: getComputedStyle(h).display !== 'none' && !h.hidden, name: getComputedStyle(document.querySelector('#name')).opacity, h1: document.querySelector('h1').dataset.ffMounted || '', cls: [...document.documentElement.classList].filter((c) => c.startsWith('ff-opening')), piece: document.querySelector('#piece').innerHTML, at: Math.round(window.left || 0) }; });
     const out = {};
     make('waits.html', { least: 0.2, most: 8 }, 'new Promise((r)=>setTimeout(r,1500))');
@@ -223,6 +223,17 @@ window.destroyAll = destroyAll; mountAll();</script>` });
     const page = await open('plain.html', { ready: false }), out = { moves: await moving(page) };
     await page.evaluate(() => { document.documentElement.dataset.motion = 'reduce'; }); out.own = await moving(page);
     out.system = await moving(await open('plain.html', { ready: false, reducedMotion: 'reduce' }));
+    return out;
+  },
+  // A text that makes room is set at its full size without motion too, and what goes through it never widens a phone's page.
+  async flow() {
+    const words = 'The words make room for whatever comes through them and close again behind it, line by line. '.repeat(5);
+    html('flow.html', `<div style="padding:0 16px"><div data-ff="flow-round" data-ff-opts='{"path":[[0.98,0.2,40],[0.98,0.8,-40]]}' style="height:700px"><figure data-ff-thing style="width:300px"><img src="pictures/thing.svg" alt="A disc"></figure><p data-ff-text>${words}</p></div></div><div class="gap"></div>`);
+    fs.writeFileSync(path.join(site, 'pictures/thing.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200"><ellipse cx="150" cy="100" rx="148" ry="98" fill="#c33"/></svg>');
+    const read = (page) => page.evaluate(() => { const r = document.querySelector('[data-ff]').getBoundingClientRect(), l = [...document.querySelectorAll('.ff-flow span')].filter((s) => s.textContent && s.style.display !== 'none').map((s) => s.getBoundingClientRect()); return { still: document.querySelector('[data-ff]').dataset.ffStill || '', filled: (Math.max(...l.map((b) => b.bottom)) - r.top) / r.height, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+    const calm = await open('flow.html', { reducedMotion: 'reduce' }), out = { calm: await read(calm) }, was = await calm.$eval('[data-ff-thing]', (t) => t.style.transform);
+    await calm.evaluate(() => scrollTo(0, 500)); await sleep(500); out.rests = (await calm.$eval('[data-ff-thing]', (t) => t.style.transform)) === was;
+    out.phone = await read(await open('flow.html', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }));
     return out;
   },
 };

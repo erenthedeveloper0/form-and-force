@@ -1,0 +1,41 @@
+[
+  {
+    "id": "wp-32541",
+    "files": [
+      {
+        "file": "hill.webp",
+        "width": 2000,
+        "height": 1320
+      },
+      {
+        "file": "hill-soft.webp",
+        "width": 320,
+        "height": 211
+      }
+    ],
+    "title": "Snow on the mountain, pink sky, pylons and wind turbines",
+    "creator": "Sadie-Michaela Harris",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://wordpress.org/photos/photo/25664c78cf/",
+    "credit": "“Snow on the mountain, pink sky, pylons and wind turbines” by Sadie-Michaela Harris, CC0 1.0, via WordPress Photo Directory",
+    "generated": false
+  },
+  {
+    "id": "wp-104524",
+    "files": [
+      {
+        "file": "wind.webp",
+        "width": 2000,
+        "height": 1333
+      }
+    ],
+    "title": "Wind turbines, standing in a misty, mountainous landscape in the Scottish Highlands",
+    "creator": "Sadie-Michaela Harris",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://wordpress.org/photos/photo/2626777ebe/",
+    "credit": "“Wind turbines, standing in a misty, mountainous landscape in the Scottish Highlands” by Sadie-Michaela Harris, CC0 1.0, via WordPress Photo Directory",
+    "generated": false
+  }
+]

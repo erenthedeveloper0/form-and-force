@@ -29,7 +29,7 @@ The OFL allows the fonts to be used, embedded in documents such as the documenta
 
 ### Typefaces of the other examples
 
-Used only by the [example pages](examples/README.md); the skill package does not contain them. Federo is the complete font from google/fonts, compressed to WOFF2 and otherwise unchanged, because its name is reserved. The others are the Latin subsets as [Fontsource](https://fontsource.org) packages them; none of them reserves its name. Licence of all five: SIL Open Font License 1.1, with the full text beside the files.
+Used only by the [example pages](examples/README.md); the skill package does not contain them. Federo and Mona Sans are the complete fonts from google/fonts, compressed to WOFF2 and otherwise unchanged, because their names are reserved. The next four are the Latin subsets as [Fontsource](https://fontsource.org) packages them, and those of Sofia Sans and Hedvig Letters as Google Fonts serves them; none of them reserves its name. Licence of all five: SIL Open Font License 1.1, with the full text beside the files.
 
 | Typeface | Files | Copyright | Full text |
 |---|---|---|---|
@@ -38,10 +38,19 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | Archivo | `examples/vakt/site/fonts/archivo.woff2` | 2020 The Archivo Project Authors | [`Archivo-OFL.txt`](examples/vakt/site/fonts/Archivo-OFL.txt) |
 | Shrikhand | `examples/skur/site/fonts/shrikhand-400.woff2` | 2015 Jonny Pinhorn | [`Shrikhand-OFL.txt`](examples/skur/site/fonts/Shrikhand-OFL.txt) |
 | Familjen Grotesk | `examples/skur/site/fonts/familjen-grotesk-*.woff2` | 2021 The Familjen Grotesk Project Authors | [`FamiljenGrotesk-OFL.txt`](examples/skur/site/fonts/FamiljenGrotesk-OFL.txt) |
+| Sofia Sans | `examples/stilt/site/fonts/SofiaSans-*.woff2` | 2019 The Sofia Sans Project Authors | [`SofiaSans-OFL.txt`](examples/stilt/site/fonts/SofiaSans-OFL.txt) |
+| Sofia Sans Extra Condensed | `examples/stilt/site/fonts/SofiaSansExtraCondensed-*.woff2` | 2019 The Sofia Sans Project Authors | [`SofiaSansExtraCondensed-OFL.txt`](examples/stilt/site/fonts/SofiaSansExtraCondensed-OFL.txt) |
+| Mona Sans | `examples/firn/site/fonts/MonaSans.woff2` | 2022 The Mona Sans Project Authors, with Reserved Font Name "Mona" | [`MonaSans-OFL.txt`](examples/firn/site/fonts/MonaSans-OFL.txt) |
+| Hedvig Letters Serif | `examples/small-hours/site/fonts/HedvigLettersSerif-*.woff2` | 2023 The Hedvig Letters Project Authors | [`HedvigLettersSerif-OFL.txt`](examples/small-hours/site/fonts/HedvigLettersSerif-OFL.txt) |
+| Hedvig Letters Sans | `examples/small-hours/site/fonts/HedvigLettersSans-*.woff2` | 2023 The Hedvig Letters Project Authors | [`HedvigLettersSans-OFL.txt`](examples/small-hours/site/fonts/HedvigLettersSans-OFL.txt) |
+
+### Photographs in the kit
+
+The kit's own pages play its parts with 33 photographs, `skills/form-and-force/assets/kit/photographs/sample-*.webp`. All are CC0 or in the public domain; [`credits.json`](skills/form-and-force/assets/kit/photographs/credits.json) beside them names each one's author, source and licence. The pictures in `assets/kit/overview/` show those pages. No command copies them into a project. The MIT licence of this repository does not cover them.
 
 ### Photographs in the examples
 
-Used only by the [example pages](examples/README.md); the skill package does not contain them. All were made smaller and saved as WebP. `examples/skur/first-screen.webp`, the picture of the page, shows the second one. The MIT licence of this repository does not cover them.
+Used only by the [example pages](examples/README.md); the skill package does not contain them. All were made smaller and saved as WebP. `examples/skur/first-screen.webp`, the picture of the page, shows the second one, and the first screens of Stilt, Firn and Small Hours show theirs. The MIT licence of this repository does not cover them.
 
 | File | Work | Licence |
 |---|---|---|
@@ -50,6 +59,22 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | `examples/austre/site/img/steps.webp` | [A set of concrete steps](https://wordpress.org/photos/photo/476695e5be/), Manjil Aryal | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `examples/austre/site/img/stair.webp` | [Untitled](https://www.rawpixel.com/image/6049570/free-public-domain-cc0-photo), creator not named | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `examples/austre/site/img/walls.webp` | [Abstract polygon shapes formed walls](https://www.rawpixel.com/image/3287689/free-photo-image-automobile-abies-architecture), creator not named | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `hill.webp`, `hill-tall.webp`, `ground.webp`, `road.webp` in `examples/stilt/site/img/` | [Dry scrubland and a steep mountain slope beyond an asphalt road under a partly cloudy sky](https://wordpress.org/photos/photo/5826a98f11/), ashimkarki | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `fog.webp` in `examples/stilt/site/img/` | [Rocky mountain gorge with green vegetation and a distant waterfall, upper slopes covered i](https://wordpress.org/photos/photo/5526a4918a/), Uttkrista Chhetri | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `green.webp` in `examples/stilt/site/img/` | [Cable car in the Swiss mountains, natural landscape, and surrounding mountains](https://wordpress.org/photos/photo/40869e4bd9/), Juan Vargas | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `scree.webp` in `examples/stilt/site/img/` | [Snowy mountain peaks under a clear blue sky, with rocky slopes and a winding trail below](https://wordpress.org/photos/photo/1386a1db32/), Roman Khadka | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `hill.webp`, `hill-soft.webp` in `examples/firn/site/img/` | [Snow on the mountain, pink sky, pylons and wind turbines](https://wordpress.org/photos/photo/25664c78cf/), Sadie-Michaela Harris | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `wind.webp` in `examples/firn/site/img/` | [Wind turbines, standing in a misty, mountainous landscape in the Scottish Highlands](https://wordpress.org/photos/photo/2626777ebe/), Sadie-Michaela Harris | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `fog.webp` in `examples/small-hours/site/img/` | [Foggy winter night light effect](https://wordpress.org/photos/photo/95363af419/), Keramot UL Islam | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `street.webp` in `examples/small-hours/site/img/` | [Cobbled street illuminated by historic street lamps between old buildings at night in Prag](https://wordpress.org/photos/photo/7306a5ee57/), Rita Robles Loaiza | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `bus.webp` in `examples/small-hours/site/img/` | [Empty public transport vehicle driving up to the Vilnius train station at night time](https://wordpress.org/photos/photo/47565c1f19/), vatoyiit | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `crossing.webp` in `examples/small-hours/site/img/` | [A busy city street at night with vibrant neon signage illuminating the scene under a rainy](https://wordpress.org/photos/photo/84865f32cc/), Mohammad Adil Morshed | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `train.webp` in `examples/small-hours/site/img/` | [A night view of subway train tracks stretching across a railway bridge in Tokyo, with trai](https://wordpress.org/photos/photo/950685956e/), Masaki Endo | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `moon-a.webp` in `examples/small-hours/site/img/` | [A night sky filled with dark, textured clouds, partially illuminated by a bright, glowing ](https://wordpress.org/photos/photo/23769eacbe/), marcongass | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `moon-b.webp` in `examples/small-hours/site/img/` | [A full moon glowing through swirling clouds over a quiet lake at night, with bare reeds an](https://wordpress.org/photos/photo/5856af2a45/), Clickflame Rank Any Site | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `stars.webp` in `examples/small-hours/site/img/` | [Milky Way galaxy stretching across a clear night sky above silhouetted trees, filled with ](https://wordpress.org/photos/photo/512693d15a/), Natcha Boonroj | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `ferry.webp` in `examples/small-hours/site/img/` | [A white ferry sailing on calm blue-gray water under a clear blue sky, with a harbor breakw](https://wordpress.org/photos/photo/3266a1d8eb/), Junko Nukaga | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `moth.webp`, `moth-small.webp` in `examples/small-hours/site/img/` | [A large luna moth sitting on the back of black gate, wings spread wide](https://wordpress.org/photos/photo/296aacff6d/), aashrayapokhrel | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ### Taste Skill
 
@@ -60,12 +85,11 @@ Used only by the [example pages](examples/README.md); the skill package does not
 <!-- generated:ports-taste-skill -->
 | File in `skills/form-and-force/` | Comes from | How | Changed |
 |---|---|---|---|
-| `assets/kit/compositions/billing-block.html` | [layout / hero-keyart-lockup.html](https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/layout/hero-keyart-lockup.html) | ported | the title as large as the calm part of the art, a real billing block instead of a platform line, a drawing of our own, own type, copy and tokens. |
-| `assets/kit/compositions/object-between.html` | [layout / hero-object-flank.html](https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/layout/hero-object-flank.html) | ported | name and price at the same size as equal weights, the object cut by nothing and standing on the foot of the screen, a drawn object of our own, own type, copy and tokens. |
 | `assets/kit/moments/letter-flood.js` | [scenes / letter-bar-floods-the-ground](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/scenes/letter-bar-floods-the-ground) | ported | our stage, markup and tokens; the stem is found in the drawn glyph. |
 | `assets/kit/moments/split-flap.js` | [sections / sec-figures-split-flap-board.html](https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/sections/sec-figures-split-flap-board.html) | ported | the tiles are made from the text instead of written by hand, two real halves with letters as well as digits, it follows a text that changes, a destroy. |
 | `assets/kit/moments/stage.js` | [scenes / lib.js](https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/scenes/lib.js) | adapted | The measure, update and rest contract, seg() and the eases; the pin, the scrub and the clean-up are ScrollTrigger's. |
 | `assets/kit/moments/through-cloud.js` | [scenes / descend-through-weather](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/scenes/descend-through-weather) | ported | our stage and tokens, one noise for billow and body, smaller canvases. |
+| `assets/kit/sections/billing-block.html` | [layout / hero-keyart-lockup.html](https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/layout/hero-keyart-lockup.html) | ported | a photograph as key art, a title that burns out of it, a real billing block in place of a platform line; layout, type, copy and tokens our own. |
 | `assets/kit/surfaces/engraving.js` | [effects / line-engraving](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/effects/line-engraving) | ported | our surface and palette, the quiet place measured from the words, the rosette left out, a picture as the plate and a loupe over it. |
 | `assets/kit/surfaces/halftone.js` | [effects / halftone-screen](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/effects/halftone-screen) | ported | a picture as the plate, a second ink for it, our surface and palette, the quiet place measured from the words. |
 | `assets/kit/surfaces/pool-light.js` | [effects / caustics](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/assets/effects/caustics) | ported | our surface and palette, the quiet place measured from the words. |
@@ -95,7 +119,7 @@ The site's landing page links to the repository with the GitHub mark in its top 
 | Three.js | MIT | Loaded from jsDelivr (0.188.0) by the kit's `studio` part in the visitor's browser. Not bundled. A project can serve its own copy instead |
 | Typefaces | Each face's own licence | The skill distributes no font file and names none. An agent that uses it chooses faces for the project and brings their licence along |
 | Websites in the reference library | Their owners' | `library/index.json` names and links each site and describes in our words what a reviewer saw. No picture, text or code of theirs is in this repository. `library.mjs look` photographs a public page on the user's machine, for the user's own study |
-| Photographs from Openverse and Wikimedia Commons | Each image's own licence: CC0, public domain, CC BY or CC BY-SA only | Found and downloaded by `assets.mjs` into the user's project, at the user's request, with the credit line each licence requires written to `credits.json`. None of them is in this repository |
+| Photographs from Wikimedia Commons, the WordPress Photo Directory and Openverse | Each image's own licence: CC0, public domain, CC BY or CC BY-SA only | Found and downloaded by `assets.mjs` into the user's project, at the user's request, with the credit line each licence requires written to `credits.json`. The only ones in this repository are those of the kit's own pages and the [examples](#photographs-in-the-examples) |
 | Icons from Lucide, Tabler and Phosphor | ISC (Lucide, with some icons MIT), MIT, MIT | Fetched by `assets.mjs icons` from jsDelivr at pinned versions into the user's project, with the licence text beside them. None is in this repository |
 | Brand marks from Simple Icons | CC0-1.0 for the drawings; the marks belong to their owners | The same command with `--set marks`, for things a product really works with. None is in this repository |
 | Map data from OpenStreetMap, through the Overpass API | ODbL 1.0, © OpenStreetMap contributors | Asked by `draw.mjs place` for one point the user names; the credit is written into the drawing and into `credits.json`. None is in this repository |

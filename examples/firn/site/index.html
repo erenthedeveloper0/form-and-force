@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firn, your freezer is a battery</title>
+<meta name="description" content="Firn runs the compressors of cold stores when power is cheap, and leaves them off when it is not.">
+<link rel="preload" as="image" href="img/hill.webp">
+<link rel="stylesheet" href="ff-kit/ff-kit.css"><link rel="stylesheet" href="fonts.css">
+<style>
+:root { --ink: #2c1420; --deep: #1d0e17; --rose: #e9b7bd; --ice: #f1f4fa; --hot: #d2381f; --edge: clamp(18px, 3.2vw, 56px); --sill: 168px; --lead: clamp(1.1rem, 1rem + .5vw, 1.5rem); --huge: clamp(3.3rem, 8.5vw, 10rem); --big: clamp(2.6rem, 6vw, 7rem); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ice); -webkit-text-size-adjust: 100%; }
+body { font: 420 clamp(1.05rem, .98rem + .3vw, 1.3rem)/1.42 'Mona Sans', 'Helvetica Neue', sans-serif; color: var(--ink); overflow-x: clip; }
+a { color: inherit; text-underline-offset: .16em; text-decoration-thickness: 1.5px; } :focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+h1, h2 { font-weight: 560; line-height: .93; letter-spacing: -.045em; text-wrap: balance; }
+h1 { font-size: var(--huge); } h2 { font-size: var(--big); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.window { position: relative; height: 100svh; min-height: 620px; display: flex; flex-direction: column; }
+.pane { position: relative; flex: 1; overflow: hidden; background: #c79aa6 url(img/hill.webp) 50% 100% / cover; }
+.pane .in { position: absolute; inset: 0 var(--edge) 34%; display: grid; place-content: center; justify-items: center; text-align: center; padding-top: 5svh; }
+.pane h1 { font-stretch: var(--wide, 100%); } .pane p { margin-top: 1.05em; max-width: 27em; text-wrap: balance; font-size: var(--lead); line-height: 1.34; font-weight: 480; }
+.brand { position: absolute; left: 0; right: 0; top: clamp(16px, 2.6svh, 28px); text-align: center; font-weight: 640; font-size: var(--lead); letter-spacing: -.03em; }
+.sill { position: relative; height: var(--sill); background: var(--deep); color: #fff; display: grid; grid-template-columns: 13.5rem 1fr 13.5rem; align-items: end; gap: 2rem; padding: 18px var(--edge) 22px; box-shadow: 0 -14px 26px -10px rgb(29 14 23 / .5); }
+.sill b { display: block; white-space: nowrap; font-weight: 500; font-size: 3.1rem; line-height: 1; letter-spacing: -.045em; } .sill span { display: block; color: var(--rose); font-size: 1rem; margin-top: .25em; } .sill div:last-child { text-align: right; }
+.day { position: relative; height: 100%; } .bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(24, 1fr); align-items: end; gap: 3px; } .bars i { height: max(3px, var(--h)); background: rgb(255 255 255 / .26); transition: background .2s; } .bars i.on { background: var(--rose); } .bars i.now { background: #fff; }
+.day input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; } .day:focus-within { outline: 3px solid var(--rose); outline-offset: 6px; }
+.day::after { content: ''; position: absolute; top: -8px; bottom: -8px; left: calc(var(--at) * 100%); width: 2px; background: #fff; pointer-events: none; }
+
+.wind { position: relative; height: 108svh; min-height: 640px; color: #fff; background: #0b0c12; overflow: hidden; } .wind img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; display: block; }
+.wind .in { position: absolute; left: var(--edge); right: var(--edge); bottom: clamp(26px, 6svh, 70px); display: flex; justify-content: space-between; align-items: end; gap: 4vw; } .wind h2 { max-width: 10.5em; } .wind p { max-width: 21em; }
+
+.plan { padding: clamp(80px, 11vw, 190px) var(--edge) clamp(70px, 9vw, 150px); }
+.plan .head { display: flex; justify-content: space-between; align-items: end; gap: 4vw; } .plan .head p { max-width: 23em; }
+.desk { position: relative; margin-top: clamp(0px, 1vw, 14px); } .line { display: block; width: 100%; height: clamp(170px, 24vw, 360px); overflow: visible; } .line rect { fill: #dfe6f3; } .line path { fill: none; vector-effect: non-scaling-stroke; } .line .t { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; } .bad .line .t { stroke: var(--hot); } .bad .word { color: var(--hot); }
+.band { position: relative; } .band span { position: absolute; left: .7em; font-size: 1rem; } .band .hi { top: calc(20% + .5em); } .band .lo { bottom: .5em; }
+.cells { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; margin-top: 10px; touch-action: pan-y; } .cells button { font: inherit; font-size: 1rem; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; display: grid; gap: 7px; } .cells b { display: flex; align-items: end; height: clamp(90px, 11vw, 170px); background: #e2e6ef; position: relative; } .cells b::before { content: ''; width: 100%; height: max(3px, calc(var(--p) * 100%)); background: #b9a5b2; transition: background .16s; } .cells button:hover b { background: #d3d9e6; } .cells [aria-pressed=true] b { background: var(--rose); } .cells [aria-pressed=true] b::before { background: var(--hot); }
+.out { display: grid; grid-template-columns: auto 1fr auto; gap: 1.4rem 3vw; align-items: end; margin-top: clamp(26px, 3vw, 48px); } .sum { font-size: var(--huge); line-height: .78; letter-spacing: -.06em; font-weight: 560; min-width: 2.15em; } .word { max-width: 20em; min-height: 2.8em; font-size: var(--lead); line-height: 1.3; }
+.out div { display: grid; gap: 8px; } .out button { font: inherit; font-weight: 560; padding: .72em 1.3em; border: 0; background: var(--ink); color: #fff; cursor: pointer; } .out .do-usual { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px; } .out button:hover { background: var(--hot); color: #fff; box-shadow: none; }
+
+.worth { background: var(--rose); padding: clamp(90px, 12vw, 200px) var(--edge); }
+.worth p { font-size: clamp(2.1rem, 6vw, 7rem); line-height: 1.07; letter-spacing: -.04em; font-weight: 540; max-width: 16.5em; text-wrap: pretty; } .worth output { font-variant-numeric: normal !important; } .worth input, .worth select, .worth output { font: inherit; letter-spacing: inherit; color: #8f1606; } .worth input { width: 3.05em; } .worth input[name=r] { width: 1.75em; } .worth small { display: block; margin-top: 2.2em; max-width: 40em; font-size: 1rem; line-height: 1.45; }
+
+.last { position: relative; height: 100svh; min-height: 640px; display: flex; flex-direction: column; } .last .pane { cursor: grab; touch-action: pan-y; } .last .in { inset: 0 var(--edge) 22%; pointer-events: none; }
+.foot { background: var(--deep); color: #fff; min-height: var(--sill); display: flex; justify-content: space-between; align-items: end; gap: 2rem 4vw; padding: 22px var(--edge) 24px; position: relative; box-shadow: 0 -14px 26px -10px rgb(29 14 23 / .5); } .foot p { font-size: clamp(1.6rem, 1.1rem + 2.3vw, 3.1rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 520; } .foot small { font-size: 1rem; line-height: 1.4; color: var(--rose); max-width: 27em; }
+
+@media (max-width: 760px) {
+  :root { --sill: 190px; } .pane .in { inset: 0 var(--edge) 26%; padding-top: 9svh; } h1 { font-size: 15.6vw; } .pane p { font-size: 1.08rem; }
+  .sill { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 10px; padding: 14px var(--edge) 18px; } .sill b { font-size: 2.1rem; } .day { grid-row: 2; grid-column: 1 / -1; height: 100px; } .bars { gap: 2px; }
+  .wind .in, .plan .head { display: block; } .wind p, .plan .head p { margin-top: 1rem; } .wind img { object-position: 58% 40%; }
+  .cells { grid-template-columns: repeat(12, 1fr); gap: 10px 2px; } .cells b { height: 74px; } .out { grid-template-columns: 1fr; } .out div { grid-template-columns: 1fr 1fr; } .out button { padding: .8em .4em; }
+  .foot { display: grid; } .last .in { inset: 0 var(--edge) 30%; }
+}
+</style>
+</head>
+<body>
+<header class="window" aria-label="A day in a cold store">
+  <div class="pane"><canvas aria-hidden="true"></canvas>
+    <div class="brand">Firn</div>
+    <div class="in"><h1>Your freezer <br>is a battery.</h1><p>Firn runs the compressors of cold stores while power is cheap, and leaves them off while it is not. The frost on this glass is the charge.</p></div>
+  </div>
+  <div class="sill"><div><b class="clock">21:00</b><span class="price">21 ct</span></div>
+    <div class="day"><div class="bars" aria-hidden="true"></div><label class="ff-said" for="hour">Hour of the day</label><input id="hour" type="range" min="0" max="23.95" step="0.05" value="21"></div>
+    <div><b class="temp">−20.9°</b><span class="does">making cold</span></div></div>
+</header>
+<main>
+<section class="wind"><img src="img/wind.webp" alt="Wind turbines in front of a snow-covered mountain at dusk" loading="lazy" width="2000" height="1333"><div class="in"><h2>At four in the morning nobody wants the wind.</h2><p>It blows all the same. Some nights the price goes to nothing, and turbines are switched off because there is no place to put the power. There is: behind an insulated door, in nine thousand tonnes of peas.</p></div></section>
+
+<section class="plan" aria-labelledby="p-h"><div class="head"><h2 id="p-h">Try to run it cheaper.</h2><p>Room 2, peas. It has to stay between −26 and −18 degrees. Press the hours in which the compressor should run.</p></div>
+  <div class="desk"><div class="band"><svg class="line" viewBox="0 0 2400 400" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="80" width="2400" height="320"/><path class="t"/></svg><span class="hi">−18°, no warmer</span><span class="lo">−26°, no colder</span></div><div class="cells" role="group" aria-label="Hours in which the compressor runs"></div></div>
+  <div class="out"><output class="sum">€0</output><p class="word" aria-live="polite"></p><div><button type="button" class="do-firn">Let Firn do it</button><button type="button" class="do-usual">Thermostat</button></div></div>
+</section>
+
+<section class="worth"><div data-ff="live-sentence" data-ff-opts='{"sum":[[11.6,"p","r"]],"round":1000,"format":{"style":"currency","currency":"EUR","maximumFractionDigits":0}}'><p>With <input type="number" name="p" value="6000" min="500" max="60000" step="500" aria-label="Pallet places"> pallet places at <select name="r" aria-label="Temperature"><option value="1">−22°</option><option value="1.35">−25°</option><option value="0.7">−18°</option></select>, a year on Firn costs about <output data-ff-sum aria-live="polite">€70,000</output> less.</p></div><small>Worked out from 11.60 euros for each place and year, for a store that runs on hourly prices. A sample figure, like everything here. You need the compressors you have, a meter that counts hours, and a door that shuts.</small></section>
+</main>
+<footer class="last"><div class="pane"><canvas aria-hidden="true"></canvas><div class="in"><h2>Wipe the window. <br>We are up.</h2></div></div><div class="foot"><p><a href="tel:+470000000">00 00 00 00</a><br><a href="mailto:night@firn.example">night@firn.example</a></p><small>A sample site: the company and its figures are invented. Photographs: WordPress Photo Directory, CC0. The frost is computed.</small></div></footer>
+<script src="ff-kit/ff-kit.bundle.js" defer></script>
+<script type="module" src="firn.js"></script>
+</body>
+</html>

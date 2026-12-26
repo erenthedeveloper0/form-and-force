@@ -84,10 +84,10 @@ own: no palette, no typeface, no template.
 | Direction | Three sites imagined, one built: how to find an idea only this subject could have, and the one moment people will describe to a friend | [Guide](docs/guides/direction.md) |
 | The library | Each screen by what stands there and what it teaches. `find` costs a few hundred tokens; `look` photographs the live site on your machine, `film` shows it moving; `compare` lays it beside your page | [Guide](docs/guides/references.md) |
 | Material | Photographs, surfaces, light, models and icons from open collections with their credits; drawings from real measures and real maps | [Guide](docs/guides/building.md) |
-| The kit | <span data-count="kit">70</span> pieces: <span data-count="moments">29</span> GSAP moments, <span data-count="surfaces">21</span> WebGL and canvas surfaces, among them liquid and handwritten type and a lit 3D stage, <span data-count="openings">7</span> unusual openings and <span data-count="sections">13</span> unusual sections | [Reference](docs/reference/kit.md) |
+| The kit | <span data-count="kit">80</span> pieces: <span data-count="moments">33</span> GSAP moments, <span data-count="surfaces">30</span> WebGL and canvas surfaces that give a picture, a word or a page a body (cast glass, wood type, marbled paper, a photograph in cut paper), and <span data-count="sections">17</span> unusual whole screens to take apart | [Reference](docs/reference/kit.md) |
 | Motion | What moves, why, how heavy it is and in what order; openings that become the page; timings from one decision, GSAP without leaks, a filmstrip of a movement | [Guide](docs/guides/motion.md) |
 | Looking | Every screen as a picture, then faults, then questions; a scale that says what good looks like | [Guide](docs/guides/quality.md) |
-| Depth | <span data-count="references">21</span> references in all, among them typography, creative coding, accessibility, performance and an atlas of <span data-count="patterns">180</span> interface patterns | [Library](docs/reference/library.md) |
+| Depth | <span data-count="references">22</span> references in all, among them typography, creative coding, accessibility, performance and an atlas of <span data-count="patterns">180</span> interface patterns | [Library](docs/reference/library.md) |
 | Tools | <span data-count="tools">15</span> commands in Node without packages, each usable without an agent | [Reference](docs/reference/tools.md) |
 
 ## Install
@@ -148,17 +148,17 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.7.0, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, and 0.7.0 takes away: nearly
-half of the old kit is gone, and what stayed was looked at part by part. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
+**0.7.1, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, 0.7.0 took away nearly half of the
+old kit, and 0.7.1 gives screens a body: ink, glass, paper and light, and openings that turn into the page. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
 three of eight briefs, one run each, judged blind twice. The page made with the skill was preferred in six votes of six (mean marks 8.5, 8.3 and 8.2
 of 10, against 7.9, 6.6 and 7.6). The [evaluation](docs/development/evaluation.md) has everything the judges
-said, also about what was worse. **0.6.1 and 0.7.0 have not been compared yet**, only looked at by their maker.
+said, also about what was worse. **0.6.1, 0.7.0 and 0.7.1 have not been compared yet**, only looked at by their maker.
 
 ### Verified
 
 | Surface | Status |
 | --- | --- |
-| Claude Code plugin, from a local clone | Loaded by its hook in live sessions with `--plugin-dir`, at 0.6.0 with Claude Code 2.1.357 (2026-12-25). No session was run with 0.6.1 or 0.7.0 |
+| Claude Code plugin, from a local clone | Loaded by its hook in live sessions with `--plugin-dir`, at 0.6.0 with Claude Code 2.1.357 (2026-12-25). No session was run with a later version |
 | Claude Code plugin, from GitHub | Install verified at 0.2.1 (2026-11-12); not repeated since |
 | Personal or project skill | Structure validated |
 | claude.ai upload or Skills API | The ZIP builds, verifies and reproduces; upload not tested |

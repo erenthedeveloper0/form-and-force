@@ -76,14 +76,23 @@ Judge by the last third: how a thing comes to rest says what it is made of.
 
 ## 5. The opening, and waiting
 
-A loader is worth having when something really has to arrive: a scene, a film, faces the first screen stands on. Then it is **the first form of something that stays**. On the best sites we watched, the thing that waits is the thing that is used afterwards: a drop becomes the name, an outline becomes the product lying on it, brackets become the frame of the active project.
+A loader is worth having when something really has to arrive: a scene, a film, large pictures, faces the first screen stands on. Then it is **the first form of something that stays**. Say in one sentence what each mark of the loader turns into: *the bar is the stone, the stone is the name; the name goes to its place.* If a mark turns into nothing, it is only in the way.
 
-- Ask what on the first screen can carry the visitor over: the mark, the headline already in its place, the picture small and then large, the horizon, a line that becomes the edge of the first section.
-- Its state is true: it follows what has arrived, a failure counts as done, there is a longest time, and a key or a click ends it.
-- It leaves in the direction the page begins, and the page begins to move before the cover has gone.
-- Once in a session, and not at all when the page is ready.
+**Find it on the first screen**, not in a list of loaders. What there could have begun as something smaller, flatter, blanker or seen from its side? The mark, the headline already in its place, the picture as a blank sheet, the horizon, a thing one takes for a line until it turns, a dot for every work.
 
-`kit.mjs look opening` shows one built this way, with seven shapes to leave in and room for a form of your own (`--ff-loaded` runs from 0 to 1 for whatever you draw).
+What strong ones have in common:
+
+- **It begins nearly empty**, with one thing, and adds nothing that is not needed later.
+- **One object, no cut.** It changes state two or three times (line, slab, name) and is never swapped for another.
+- **One change of direction or of dimension** carries the surprise: a row that turns into a column, a line that opens to a disc. A second one weakens it.
+- **A rest before the turn**, a tenth to a third of a second, so that the eye has taken the thing for what it seems to be.
+- **The words come last**, when the thing has landed, and the page has begun to move before the cover has gone.
+- **It comes back.** The gesture of the opening is used once more in the page: in a list, in a hover, at the end.
+- **A number only if it means something** where it stops: the weight, the year, the pieces that have arrived.
+
+**It is honest and short.** Its state follows what has truly arrived, a failure counts as done, there is a longest time, and a key or a click ends it. From the first movement to a page one can use: about two and a half seconds when everything is there at once, three and a half as a rule. Once in a session, and not at all when the page is ready anyway or people come back daily.
+
+`opening` in the kit does the honest part and the way to the place; what stands inside it is yours. `carved-bar`, `from-the-edge`, `liquid-mark`, `marbled`, `darkroom`, `held-to-light` and `slit-sheet` can stand there and are finished when the page is; `dots-to-works` is an opening by itself. `kit.mjs look opening carved-bar from-the-edge dots-to-works` shows them as the page loads. `--ff-loaded` runs from 0 to 1 for whatever you draw yourself.
 
 ## 6. From one thing to the next
 

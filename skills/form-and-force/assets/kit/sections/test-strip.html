@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: test-strip</title>
+<!-- Kit section "test-strip". One photograph across the whole screen in eight exposures, the way a printer finds the right one: two seconds are bare paper, twenty-two are night. The eight bands are the eight chapters, and each says its line on its own grey. The band under the hand or the focus lets its light run over the whole picture. About thirty lines of script bake the tones as paper answers light; without it the photograph stands there with the links on it. Pairs with darkroom, opening. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&amp;display=swap">
+<style data-ff-demo>
+  :root { --ff-paper: #fffaee; --ff-black: #131110; --font-display: 'Libre Franklin', system-ui, sans-serif; }
+  html { background: var(--ff-black); font-family: var(--font-display); } body { margin: 0; }
+  .ff-credit { margin: 0; padding: 20px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-display); color: var(--ff-paper); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="test-strip"] {
+    --n: 8; position: relative; height: 100svh; min-height: 560px; overflow: clip; isolation: isolate; background: var(--ff-black);
+    & h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & > img, & canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } & > img { z-index: -3; filter: grayscale(1); }
+    & .ts-strip { z-index: -2; } & .ts-whole { z-index: -1; clip-path: inset(0 var(--r, 50%) 0 var(--l, 50%)); } & .ts-whole.is-on { clip-path: inset(0); transition: clip-path var(--dur-scene, 900ms) cubic-bezier(.2, .8, .2, 1); }
+    & ol { list-style: none; margin: 0; padding: 0; height: 100%; display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+    & a { position: relative; box-sizing: border-box; display: grid; grid-template-rows: auto 1fr; gap: 2.4vh; height: 100%; padding: 2.4vh 0 2.4vh clamp(8px, 1vw, 18px); color: var(--ff-black); text-decoration: none; }
+    /* The line hangs along its band from the top, as a printer writes on the edge. */
+    & a span { justify-self: start; align-self: start; writing-mode: vertical-rl; font: 500 clamp(28px, 3.9vw, 76px)/.94 var(--font-display); letter-spacing: -.045em; max-height: 48vh; text-wrap: balance; } & a b { font: 500 clamp(15px, 1.15vw, 20px)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+    & li.is-deep a { color: var(--ff-paper); }
+    & a:focus-visible { outline: 3px solid currentColor; outline-offset: -8px; } & a:is(:hover, :focus-visible) span { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .16em; }
+    & a { transition: color var(--dur-move, 450ms); }
+    @media (max-width: 760px) { & ol { grid-template-columns: none; grid-template-rows: repeat(var(--n), 1fr); } & a { grid-template: 1fr / 3.4em 1fr; gap: 0; align-items: center; padding: 0 16px; } & a span { grid-area: 1 / 2; align-self: center; writing-mode: horizontal-tb; font-size: 25px; } & a b { grid-area: 1 / 1; } & .ts-whole:not(.is-on) { clip-path: inset(var(--l, 50%) 0 var(--r, 50%) 0); } }
+    @media (prefers-reduced-motion: reduce) { & .ts-whole.is-on, & a { transition: none; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="test-strip" aria-labelledby="ts-h">
+  <h2 id="ts-h">Printing for other people</h2>
+  <img src="../photographs/sample-mist.webp" alt="Mist lying in a wooded valley" width="1500" height="844">
+  <ol>
+    <li><a href="#bring" data-s="2"><b>2 s</b><span>What to bring me</span></a></li>
+    <li><a href="#paper" data-s="3"><b>3 s</b><span>Papers, and which I refuse</span></a></li>
+    <li><a href="#look" data-s="4"><b>4 s</b><span>We look at it</span></a></li>
+    <li><a href="#work" data-s="6"><b>6 s</b><span>Nineteen prints</span></a></li>
+    <li><a href="#print" data-s="8"><b>8 s</b><span>The print itself</span></a></li>
+    <li><a href="#price" data-s="11"><b>11 s</b><span>What it costs</span></a></li>
+    <li><a href="#wait" data-s="16"><b>16 s</b><span>How long you wait</span></a></li>
+    <li><a href="#lost" data-s="22"><b>22 s</b><span>What nobody can save</span></a></li>
+  </ol>
+</section>
+</main>
+<p class="ff-credit">A sample. Photograph: CC0, see photographs/credits.json.</p>
+<script>
+(() => {
+  const el = document.querySelector('[data-ff-section="test-strip"]'), img = el.querySelector('img'), links = [...el.querySelectorAll('a')], secs = links.map((a) => +a.dataset.s);
+  const css = (n) => getComputedStyle(el).getPropertyValue(n).trim(), hex = (s) => s.match(/\w\w/g).map((v) => parseInt(v, 16)), paper = hex(css('--ff-paper')), black = hex(css('--ff-black'));
+  const make = (c) => { const n = document.createElement('canvas'); n.className = c; n.setAttribute('aria-hidden', 'true'); img.after(n); return n; }, whole = make('ts-whole'), strip = make('ts-strip');
+  let light, behind, W, H, right, tall, out = 0; const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), enc = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+  // Paper under an enlarger: density climbs in an S with the logarithm of the light, so more seconds close the darks first and the lights last.
+  const tone = (t, l) => enc(10 ** -(2.1 / (1 + Math.exp(-4.4 * (Math.log10(t / right) - 0.72 * Math.log10(lin(l / 255) + 0.008) - 0.62)))));
+  const table = (t) => { const a = new Uint8ClampedArray(768); for (let l = 0; l < 256; l++) { const v = tone(t, l); for (let k = 0; k < 3; k++) a[l * 3 + k] = black[k] + (paper[k] - black[k]) * v; } return a; };
+  const bake = (canvas, at) => { canvas.width = W; canvas.height = H; const x = canvas.getContext('2d'), g = x.createImageData(W, H), p = g.data; for (let y = 0, i = 0, j = 0; y < H; y++) for (let c = 0; c < W; c++, i += 4, j++) { const a = at(tall ? y / H : c / W), l = light[j] * 3; p[i] = a[l]; p[i + 1] = a[l + 1]; p[i + 2] = a[l + 2]; p[i + 3] = 255; } x.putImageData(g, 0, 0); };
+  const draw = () => {
+    const r = el.getBoundingClientRect(), k = Math.min(1.5, devicePixelRatio, 1800 / r.width); tall = innerWidth <= 760; W = Math.round(r.width * k); H = Math.round(r.height * k);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }), s = Math.max(W / img.naturalWidth, H / img.naturalHeight); x.drawImage(img, (W - img.naturalWidth * s) / 2, (H - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s);
+    const d = x.getImageData(0, 0, W, H).data; light = new Uint8Array(W * H); let sum = 0; for (let i = 0; i < light.length; i++) sum += light[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 151 + d[i * 4 + 2] * 28) >> 8;
+    right = 7 * (120 / Math.max(20, sum / light.length)) ** 0.8;                       // the fifth band is the good one, whatever the picture is like
+    const t = secs.map(table); bake(strip, (u) => t[Math.min(t.length - 1, Math.floor(u * t.length))]);
+    // The grey each line really stands on decides whether it is written in black or in white.
+    behind = links.map((a) => { const b = a.querySelector('span').getBoundingClientRect(), x0 = Math.max(0, Math.floor((b.left - r.left) * k)), x1 = Math.min(W, Math.ceil((b.right - r.left) * k)), y0 = Math.max(0, Math.floor((b.top - r.top) * k)), y1 = Math.min(H, Math.ceil((b.bottom - r.top) * k)); let t = 0, n = 0; for (let y = y0; y < y1; y += 4) for (let c = x0; c < x1; c += 4) { t += light[y * W + c]; n++; } return n ? t / n : 128; });
+    ink();
+  };
+  const ink = (t) => links.forEach((a, i) => a.parentNode.classList.toggle('is-deep', tone(t ?? secs[i], behind[i]) < 0.52));
+  const on = (i) => { clearTimeout(out); const t = table(secs[i]); whole.classList.remove('is-on'); whole.style.setProperty('--l', `${i / secs.length * 100}%`); whole.style.setProperty('--r', `${(1 - (i + 1) / secs.length) * 100}%`); bake(whole, () => t); whole.offsetWidth; whole.classList.add('is-on'); ink(secs[i]); };
+  const off = () => { out = setTimeout(() => { whole.classList.remove('is-on'); whole.style.setProperty('--l', '50%'); whole.style.setProperty('--r', '50%'); ink(); }, 80); };
+  img.decode().then(() => { draw(); links.forEach((a, i) => { a.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && on(i)); a.addEventListener('focus', () => a.matches(':focus-visible') && on(i)); a.addEventListener('blur', off); }); el.addEventListener('pointerleave', off); let later; addEventListener('resize', () => { clearTimeout(later); later = setTimeout(draw, 150); }); }, () => {});
+})();
+</script>
+</body>
+</html>

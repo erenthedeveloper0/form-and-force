@@ -13,13 +13,13 @@
 // opts: length (1.5), width (share of the screen the line spans at the start, 0.68), minWidth (700).
 // Ported from Taste Skill 2.6 (MIT, Copyright (c) 2026 Leonxlnx), assets/scenes/letter-bar-floods-the-ground at
 // bada7b70eb0c; see licenses/taste-skill.txt. Changed: our stage, markup and tokens; the stem is found in the drawn glyph.
-import { hold, seg, ease, lerp, box, show, wipe, fit } from './stage.js';
+import { hold, seg, ease, lerp, box, show, wipe, fit, canvasFont } from './stage.js';
 export const meta = { gsap: ['ScrollTrigger'], minWidth: 700 };
 
 // Where the ink of a letter lies in its own advance and line box: a row through its middle gives the stem without its serifs.
 function stemOf(node) {
   const cs = getComputedStyle(node), F = 200, c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
-  const font = `${cs.fontStyle} ${cs.fontWeight} ${F}px ${cs.fontFamily}`;
+  const font = canvasFont(cs, F);
   x.font = font;
   const ch = node.textContent, m = x.measureText(ch), adv = Math.max(1, m.width), asc = m.actualBoundingBoxAscent, pad = 40;
   c.width = Math.ceil(adv + pad * 2); c.height = F * 2;

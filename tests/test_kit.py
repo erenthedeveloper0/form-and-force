@@ -12,8 +12,9 @@ from support import KIT, NODE, SCRIPTS, SKILL, load, node, require, run
 
 BOOK = load(SCRIPTS / "catalog.json")
 CATALOG, RETIRED = BOOK["entries"], BOOK["retired"]
+PLACES = set("opening first work story product words data way between end ground".split())
 PARTS = [e for e in CATALOG if e["kind"] in ("moment", "surface")]
-PAGES = [e for e in CATALOG if e["kind"] in ("section", "composition")]
+PAGES = [e for e in CATALOG if e["kind"] == "section"]
 
 
 class Catalogue(unittest.TestCase):
@@ -24,9 +25,12 @@ class Catalogue(unittest.TestCase):
             with self.subTest(e["id"]):
                 for field in ("name", "job", "principle", "needs", "not", "reduced", "narrow"):
                     self.assertTrue(e[field].strip(), field)
+                for field, least in (("also", 5), ("asks", 2)):      # the words of somebody who does not know its name, and what they want it for
+                    self.assertGreaterEqual(len(re.split("[,;]", e[field])), least, field)
+                self.assertTrue(e["place"] and set(e["place"]) <= PLACES, "where in a page it does its work")
                 self.assertTrue((SKILL / e["source"]).is_file(), e["source"])
                 self.assertLessEqual(set(e.get("uses", []) + e.get("avoidWith", [])), set(ids))
-        on_disk = {f.stem for d in ("moments", "surfaces", "sections", "compositions") for f in (KIT / d).iterdir()} - {"gl", "ground", "stage", "shapes", "outline"}
+        on_disk = {f.stem for d in ("moments", "surfaces", "sections") for f in (KIT / d).iterdir()} - {"gl", "ground", "stage", "shapes", "outline", "loading"}
         self.assertEqual(on_disk, set(ids), "nothing lies in the kit that cannot be found, and nothing is promised that is not there")
 
     def test_the_loader_knows_the_surfaces_and_a_page_plays_every_part(self):
@@ -77,7 +81,7 @@ class Catalogue(unittest.TestCase):
                 self.assertTrue(why["was"] and why["words"] and why["now"])
                 for section in re.findall(r"references/([a-z-]+)\.md section (\d+)", why["now"]):
                     self.assertRegex((SKILL / "references" / f"{section[0]}.md").read_text(encoding="utf-8"), rf"(?m)^## {section[1]}\. ")
-        for page in [*(KIT / "sections").glob("*.html"), *(KIT / "compositions").glob("*.html")]:
+        for page in (KIT / "sections").glob("*.html"):
             for names in re.findall(r"Pairs with ([^.]*)\.", page.read_text(encoding="utf-8")):
                 self.assertLessEqual(set(re.split(r",\s*", names)), ids, page.name)
 
@@ -88,6 +92,25 @@ class Catalogue(unittest.TestCase):
                 self.assertIn(f"placeholders/{f.name}", pages, "a picture nobody shows is left over")
                 self.assertIn("<title>Placeholder: ", f.read_text(encoding="utf-8")[:600], "kit.mjs check knows it by its title")
 
+    def test_every_photograph_is_used_credited_and_free(self):
+        """The examples are played with real photographs. Each may be used by anybody, and none is there for nothing."""
+        pages = "".join(p.read_text(encoding="utf-8") for p in KIT.rglob("*.html"))
+        credits = {p["file"]: p for p in load(KIT / "photographs" / "credits.json")["photographs"]}
+        self.assertEqual({f.name for f in (KIT / "photographs").glob("*.webp")}, set(credits))
+        for name, c in credits.items():
+            with self.subTest(name):
+                self.assertRegex(name, r"^sample-", "kit.mjs check knows it by its name")
+                self.assertIn(name, pages, "a picture nobody shows is left over")
+                self.assertIn(c["licence"], ("CC0 1.0", "Public domain"))
+                self.assertTrue(c["by"].strip() and c["page"].startswith("https://") and c["shows"].strip())
+                self.assertEqual(webp_size((KIT / "photographs" / name).read_bytes()), (c["width"], c["height"]))
+
+    def test_the_overview_shows_the_whole_kit(self):
+        """What is looked at first has to be complete: node tooling/kit_overview.mjs makes it again."""
+        index = load(KIT / "overview" / "index.json")
+        self.assertEqual(sorted(i for ids in index.values() for i in ids), sorted(e["id"] for e in CATALOG))
+        self.assertEqual(set(index), {f.name for f in (KIT / "overview").glob("*.jpg")})
+
     def test_every_part_says_how_much_of_a_page_it_asks_for(self):
         self.assertEqual({p["voice"] for p in PARTS}, {"loud", "scene", "quiet"})
         self.assertFalse([e["id"] for e in PAGES if "voice" in e], "a page to read is not mounted")
@@ -96,6 +119,15 @@ class Catalogue(unittest.TestCase):
         self.assertFalse(list(SKILL.glob("assets/kit/experiences/*")), "whole pages are not shipped: they get copied")
         for e in CATALOG:
             self.assertNotIn("registers", e, "nothing here ranks a part by the taste of a page")
+
+
+def webp_size(b):
+    if b[12:16] == b"VP8 ":
+        return (int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF)
+    if b[12:16] == b"VP8L":
+        n = int.from_bytes(b[21:25], "little")
+        return ((n & 0x3FFF) + 1, ((n >> 14) & 0x3FFF) + 1)
+    return (int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1)
 
 
 @require(NODE, "node")
@@ -110,20 +142,34 @@ class Command(unittest.TestCase):
         return [e["id"] for e in json.loads(out.stdout or "[]")] if out.stdout.startswith("[") else []
 
     def test_a_need_in_plain_words_finds_its_part(self):
+        """A few by the command itself; tests/test_kit_search.py measures the search with many more."""
         for need, wanted in (("dissolve between pictures", "image-dissolve"), ("horizontal project gallery", "long-take"), ("3d object", "studio"),
-                             ("text that runs round an object", "flow-round"), ("walk through the wall into the room", "pass-through"), ("page transitions", "page-transition"), ("map", "folded-plan"), ("archive of works sorted by year", "sorted-by-the-question"),
+                             ("text that runs round an object", "flow-round"), ("walk through the wall into the room", "pass-through"), ("page transitions", "page-transition"), ("map", "folded-plan"), ("archive of works, one opens a file", "drawer"),
                              ("a preloader that turns into the hero", "opening"), ("liquid logo", "liquid-mark"), ("handwritten signature", "written"), ("carousel of cut-out objects", "procession"),
                              ("3d carousel of photographs", "coil"), ("custom cursor with a label", "hand-label"), ("wave between two sections", "waterline"), ("kinetic poster type", "tall-lines"),
                              ("a loader where water gathers into the brand name", "liquid-mark"), ("autograph of the founder", "written"), ("cylinder gallery", "coil"), ("cutlery moving on a conveyor belt", "procession"),
-                             ("water seen from above", "pool-light"), ("the shadow of a tree on a wall", "window-light"), ("a stone carving under a lamp", "raking-light"), ("are you open now", "open-hours"), ("price depends on people and nights", "live-sentence")):
+                             ("water seen from above", "pool-light"), ("the shadow of a tree on a wall", "window-light"), ("a stone carving under a lamp", "raking-light"), ("price depends on people and nights", "live-sentence")):
             self.assertIn(wanted, self.found(need, "--n", "5"), need)
         self.assertTrue(all(i in {e["id"] for e in PAGES if e["kind"] == "section"} for i in self.found("price", "--kind", "section")))
 
     def test_every_part_is_known_by_the_words_people_use(self):
         for e in PARTS:
             self.assertGreaterEqual(len(e.get("also", "").split(",")), 3, e["id"])
-        said = node("kit.mjs", "find", "let people look closely at a painting", "--n", "2").stdout
+        said = node("kit.mjs", "find", "show how our app organises groceries", "--n", "2").stdout
         self.assertIn("Further off, by name:", said, "a word search misses meanings; the names let the reader find them")
+
+    def test_a_place_in_the_page_brings_what_does_its_work_there(self):
+        said = node("kit.mjs", "find", "what could the last screen of the site be").stdout
+        self.assertIn("The end of the page", said)
+        for i in ("bar-to-end", "lit-windows"):
+            self.assertIn(i, said)
+
+    def test_the_whole_kit_can_be_seen_at_once(self):
+        out = node("kit.mjs", "look")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        for e in CATALOG:
+            self.assertIn(f"  {e['id']}: ", out.stdout)
+        self.assertEqual(out.stdout.count("OPEN WITH READ: "), len(list((KIT / "overview").glob("*.jpg"))))
 
     def test_what_the_kit_cannot_do_is_said(self):
         out = node("kit.mjs", "find", "zzzz qqqq")
@@ -153,9 +199,9 @@ class Command(unittest.TestCase):
         self.assertNotIn("On one page that is one of them", node("kit.mjs", "add", "coil", "waterline", "hand-label", "--to", self.dir / "other", cwd=self.dir).stdout)
 
     def test_a_page_to_read_is_shown_with_its_file_and_a_way_to_look(self):
-        out = node("kit.mjs", "show", "cut-through-the-wall").stdout
-        self.assertIn("cut-through-the-wall.html", out)
-        self.assertIn("kit.mjs look cut-through-the-wall", out)
+        out = node("kit.mjs", "show", "sky-from-elsewhere").stdout
+        self.assertIn("sky-from-elsewhere.html", out)
+        self.assertIn("kit.mjs look sky-from-elsewhere", out)
         self.assertIn("belong to an example", out)
 
     def test_add_copies_the_parts_and_a_bundle_that_parses(self):
@@ -195,7 +241,8 @@ class Command(unittest.TestCase):
         out = node("kit.mjs", "add", "hand-label waterline,procession", "procession", cwd=self.dir)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual({p.stem for p in (self.dir / "ff-kit" / "moments").glob("*.js")}, {"hand-label", "waterline", "procession"})
-        self.assertFalse((self.dir / "ff-kit" / "placeholders").exists(), "no stand-in picture goes into a project")
+        for folder in ("placeholders", "photographs", "overview", "sections"):
+            self.assertFalse((self.dir / "ff-kit" / folder).exists(), "no picture of an example goes into a project")
 
     def test_show_gives_markup_that_works_from_disk_and_in_an_app(self):
         out = node("kit.mjs", "show", "menu-bands").stdout

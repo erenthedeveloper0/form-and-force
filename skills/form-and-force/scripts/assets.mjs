@@ -3,9 +3,9 @@
 // Get real imagery for a page, honestly. A page with no pictures is not a
 // style; it is usually an agent that had none and did not look for any.
 //
-//   search  Licensed photographs from Openverse and Wikimedia Commons, only
-//           licences that allow commercial use and changes (CC0, public domain,
-//           CC BY, CC BY-SA). Writes the candidates and a numbered contact sheet
+//   search  Licensed photographs from Wikimedia Commons, the WordPress Photo
+//           Directory (all CC0, large, of today) and Openverse, only licences
+//           that allow commercial use and changes (CC0, public domain, CC BY, CC BY-SA). Writes the candidates and a numbered contact sheet
 //           to look at before choosing (Read the .jpg).
 //   get     Downloads the chosen ones at page sizes (webp at 1200 and 2400 px wide
 //           when a browser is available, never upscaled) and writes credits.json:
@@ -19,7 +19,7 @@
 //
 // Usage:
 //   node assets.mjs search "<2-4 words: the subject's material, place or process>" [--count 12]
-//                   [--source openverse|commons|all] [--orientation landscape|portrait] [--json]
+//                   [--source commons|wordpress|openverse|all] [--orientation landscape|portrait] [--json]
 //   node assets.mjs get <id> [<id> ...] --to <image folder> [--widths 1200,2400] [--image-kb 700]
 //   node assets.mjs material search "<what it is made of>" [--kind surface|light|model] [--count 8]
 //                   [--source polyhaven|ambientcg|all] [--json]
@@ -32,7 +32,7 @@
 // stair", "letterpress type case", "loom warp threads"), and avoid people: an
 // identifiable person in a sample is a person who did not agree to it.
 // Data: .ff/assets/ (candidates.json, sheets). Network: api.openverse.org,
-// commons.wikimedia.org, api.polyhaven.com, ambientcg.com and cdn.jsdelivr.net (and the hosts they keep
+// commons.wikimedia.org, wordpress.org, api.polyhaven.com, ambientcg.com and cdn.jsdelivr.net (and the hosts they keep
 // their files on), with a generic User-Agent; nothing about the project is sent but
 // the search words. Browser (optional): Playwright, as browser.mjs finds it.
 // Zero dependencies; Node 18+.
@@ -128,6 +128,23 @@ async function commons(q, n, orientation) {
   }).filter(Boolean);
 }
 
+// The WordPress Photo Directory: everything CC0, sent in by the people who took it. It finds a picture only when all the words
+// are in its line, so a search that finds little goes on with fewer of them, the last ones first: "wet cobbled street", "cobbled street", "street".
+async function wordpress(q, n, orientation) {
+  const words = q.split(/\s+/), out = [], text = (v) => stripHtml(v).replace(/&#(\d+);/g, (_, c) => String.fromCodePoint(+c));
+  for (let from = 0; from < Math.min(words.length, 3) && out.length < n / 2; from++) {
+    const rows = await get(`https://wordpress.org/photos/wp-json/wp/v2/photos?search=${encodeURIComponent(words.slice(from).join(' '))}&per_page=${Math.min(50, n * 2)}&orderby=relevance&_embed=wp:featuredmedia,author`);
+    for (const p of Array.isArray(rows) ? rows : []) {
+      const m = p._embedded?.['wp:featuredmedia']?.[0], d = m?.media_details || {}, id = 'wp-' + p.id;
+      if (!m?.source_url || !/^image\/(?:jpeg|png|webp)$/.test(m.mime_type) || !(d.width >= 1400) || out.some((c) => c.id === id)) continue;
+      if ((orientation === 'portrait' && d.width > d.height) || (orientation === 'landscape' && d.width < d.height)) continue;
+      out.push({ id, source: 'wordpress', via: 'WordPress Photo Directory', title: text(p.content?.rendered || p.title?.rendered).split(/(?<=[.!?])\s/)[0].slice(0, 120) || 'Untitled', creator: text(p._embedded?.author?.[0]?.name) || 'Unknown',
+        licence: 'CC0 1.0', licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', landing: p.link, width: d.width, height: d.height, thumb: d.sizes?.large?.source_url || p['photo-thumbnail-url'], full: d.width > 2600 && d.sizes?.['2048x2048']?.width >= 2000 ? d.sizes['2048x2048'].source_url : m.source_url });
+    }
+  }
+  return out;
+}
+
 async function search() {
   const q = positional().join(' ').trim();
   if (!q) die('give search words: node assets.mjs search "raw concrete stair"');
@@ -135,8 +152,10 @@ async function search() {
   const src = opt('source', 'all');
   const orientation = opt('orientation');
   const found = [], notes = []; let spent = false;
-  // Commons first: without an account Openverse allows ten searches a day (its own header said so on 2026-12-24), so it is asked for what is missing.
-  for (const [name, fn] of [['commons', commons], ['openverse', openverse]]) {
+  // Openverse last: without an account it allows ten searches a day (its own header said so on 2026-12-24), so it is asked for what is missing.
+  const SOURCES = { commons, wordpress, openverse };
+  if (src !== 'all' && !SOURCES[src]) die(`--source is one of ${Object.keys(SOURCES).join(', ')}, all`);
+  for (const [name, fn] of Object.entries(SOURCES)) {
     if (src !== 'all' && src !== name) continue;
     if (src === 'all' && name === 'openverse' && found.length >= n) continue;
     try { found.push(...(await fn(q, n, orientation))); } catch (e) { spent ||= !!e.wait; notes.push(`${name}: ${e.message}`); }
@@ -145,9 +164,8 @@ async function search() {
   const seen = new Set();
   const unique = found.filter((c) => { const k = `${c.title.toLowerCase().slice(0, 48)}|${c.width}|${c.height}`; if (seen.has(k)) return false; seen.add(k); return true; });
   // Interleave the sources, then keep n.
-  const ov = unique.filter((c) => c.source === 'openverse'), wc = unique.filter((c) => c.source === 'commons');
-  const mixed = [];
-  for (let i = 0; mixed.length < n && (i < ov.length || i < wc.length); i++) { if (ov[i]) mixed.push(ov[i]); if (wc[i] && mixed.length < n) mixed.push(wc[i]); }
+  const rows = ['openverse', 'commons', 'wordpress'].map((s) => unique.filter((c) => c.source === s)), mixed = [];
+  for (let i = 0; mixed.length < n && rows.some((r) => r[i]); i++) for (const r of rows) if (r[i] && mixed.length < n) mixed.push(r[i]);
   fs.mkdirSync(DIR, { recursive: true });
   const all = fs.existsSync(CANDIDATES) ? JSON.parse(fs.readFileSync(CANDIDATES, 'utf8')) : {};
   for (const c of mixed) all[c.id] = { ...c, query: q };
@@ -157,7 +175,7 @@ async function search() {
   const refused = notes.some((n) => /HTTP (?:401|403|429|5\d\d)|too busy/i.test(n));
   if (!mixed.length) {
     console.log(`No licensed photographs for "${q}"${notes.length ? ' (' + notes.join('; ') + ')' : ''}. ${refused
-      ? `${spent ? 'Openverse has no searches left for today. ' : ''}${spent && !notes.some((x) => x.startsWith('commons')) ? 'Try plainer words, which Commons may know.' : 'A source refused the request (often too many searches at once): wait a minute and run the same search again, one at a time.'} The page does not have to wait: go on with its other sections and come back for the pictures; or use the user's own, a texture (assets.mjs material), or a drawing (draw.mjs).`
+      ? `${spent ? 'Openverse has no searches left for today. ' : ''}${spent && !notes.some((x) => x.startsWith('commons')) ? 'Try plainer words, which the other sources may know.' : 'A source refused the request (often too many searches at once): wait a minute and run the same search again, one at a time.'} The page does not have to wait: go on with its other sections and come back for the pictures; or use the user's own, a texture (assets.mjs material), or a drawing (draw.mjs).`
       : 'Try plainer words for what is in the picture, or draw the subject instead.'}`);
     return 1;
   }

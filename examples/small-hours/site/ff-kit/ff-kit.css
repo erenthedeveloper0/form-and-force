@@ -1,0 +1,487 @@
+/* SPDX-License-Identifier: MIT
+   Form & Force kit: base styles for the parts. The settled state is the base style: without script, under
+   reduced motion, and 2.5 s after load whatever happens (.ff-safe), every part shows its content. A part
+   only hides what it will reveal while the page is starting (.ff-js without .ff-safe) or while the root it is
+   in is being mounted (data-ff-held on the part, taken off after the same 2.5 s), and it has not mounted yet.
+   No colours, fonts or radii here: the page's own tokens style everything (--ff-c1..--ff-c4 feed the surfaces, falling back to the
+   page's text and background). */
+
+/* Arrivals: hidden for the moment between the module loading and the part mounting, never longer. */
+.ff-js:not(.ff-safe) :is([data-ff="liquid-mark"], [data-ff="written"], [data-ff="carved-bar"], [data-ff="from-the-edge"]):not([data-ff-mounted]), :is([data-ff="liquid-mark"], [data-ff="written"], [data-ff="carved-bar"], [data-ff="from-the-edge"])[data-ff-held]{ visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .ff-js [data-ff], .ff-js [data-ff] > * { visibility: visible !important; }
+}
+html[data-motion="reduce"] :is([data-ff], [data-ff] > *) { visibility: visible !important; }
+
+/* The button that stops what moves by itself. */
+.ff-pause { position: absolute; right: 0.5rem; bottom: 0.5rem; z-index: 2; font: inherit; font-size: 0.75rem; }
+
+/* Surfaces: a canvas over a fallback that is already the design. */
+.ff-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* grounds: the drawing lies under the host's words and inside its box, on a plain section too */
+:where([data-ff="engraving"], [data-ff="halftone"], [data-ff="reeded-glass"], [data-ff="pool-light"], [data-ff="window-light"]) { position: relative; isolation: isolate; }
+:where([data-ff="engraving"], [data-ff="halftone"], [data-ff="reeded-glass"], [data-ff="pool-light"], [data-ff="window-light"]) > :where(.ff-canvas, [data-ff-behind]) { z-index: -1; }
+:where([data-ff] > [data-ff-behind]) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="image-dissolve"] { position: relative; overflow: hidden; }
+[data-ff="image-dissolve"] > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="image-dissolve"] > img:not(:first-of-type) { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-move, 0.45s) ease; }
+[data-ff="image-dissolve"] > img.is-on { opacity: 1; }
+[data-ff="image-dissolve"].is-live > img { opacity: 0 !important; }
+/* liquid-reveal: before it runs, and without motion, the two pictures stand split down the middle. */
+[data-ff="liquid-reveal"] { position: relative; overflow: hidden; margin: 0; touch-action: pan-y; }
+[data-ff="liquid-reveal"] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="liquid-reveal"] > img[data-ff-under] { clip-path: inset(0 0 0 50%); }
+[data-ff="liquid-reveal"].is-live > img { opacity: 0; clip-path: none; }
+.ff-lr-button { position: absolute; z-index: 1; left: 1rem; bottom: 1rem; min-height: 44px; padding: 0.5em 1em; border: 0; border-radius: 0; font: inherit; color: var(--ff-ink, #111); background: var(--ff-ground, #fff); cursor: pointer; }
+/* lens: the handle is the glass, for a finger and the keyboard. */
+[data-ff="lens"] { position: relative; overflow: hidden; margin: 0; }
+[data-ff="lens"] > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="lens"] > img[data-ff-under] { display: none; }
+[data-ff="lens"].is-live > img { opacity: 0; }
+.ff-lens-handle { position: absolute; z-index: 1; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; }
+.ff-lens-handle:focus-visible { outline: 3px solid var(--ff-accent, Highlight); outline-offset: 4px; }
+/* disperse: side by side until it runs; then the page's own picture stands at each end and the pieces fly between. */
+/* hung-prints: the pictures keep their boxes, and the sheets are drawn over them. */
+[data-ff="hung-prints"] { position: relative; }
+[data-ff="hung-prints"] img { display: block; }
+[data-ff="hung-prints"].is-live img { opacity: 0; }
+/* studio: the view stays while its texts pass over it; without texts it fills its host */
+[data-ff="studio"] { position: relative; }
+.ff-studio-view { position: absolute; inset: 0; pointer-events: none; }
+[data-ff="studio"]:has([data-ff-shot]) > .ff-studio-view { position: sticky; inset: 0 auto auto 0; width: 100%; height: 100svh; margin-bottom: -100svh; }
+[data-ff="studio"] > [data-ff-shot] { position: relative; min-height: 100svh; }
+[data-ff="studio"] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+[data-ff="studio"]:has([data-ff-shot]) > img { height: 100svh; }
+[data-ff="studio"].is-lit > img { visibility: hidden; }
+[data-ff="hung-prints"] .ff-canvas { z-index: 1; pointer-events: none; }
+[data-ff="disperse"] { position: relative; overflow: hidden; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; }
+:where([data-ff="disperse"].is-live) { min-height: 72svh; }
+[data-ff="disperse"] > img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+[data-ff="disperse"].is-live > :is(img, [data-ff-word]) { grid-area: 1 / 1; }
+[data-ff="disperse"].is-live > img { position: absolute; inset: 0; }
+[data-ff="disperse"].is-live:not([data-ff-at="from"]) > :is(img, [data-ff-word]):not([data-ff-to]),
+[data-ff="disperse"].is-live:not([data-ff-at="to"]) > [data-ff-to] { opacity: 0; }
+[data-ff="disperse"] > [data-ff-play] { position: absolute; z-index: 1; left: 1rem; bottom: 1rem; min-height: 44px; }
+
+/* Page transitions between documents (multi-page sites): one cross-fade, a named element carried across. */
+/* Cross-document view transitions are opt-in (they cross-fade every same-origin navigation, and double up
+   with page-transition): a project that wants them adds @view-transition { navigation: auto; } itself. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-move, 0.4s); animation-timing-function: var(--ease-move, ease); }
+/* Under reduced motion the change of page is a cut, for a project's own named elements too. */
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+html[data-motion="reduce"]::view-transition-group(*), html[data-motion="reduce"]::view-transition-old(*), html[data-motion="reduce"]::view-transition-new(*) { animation: none !important; }
+
+/* Lenis 1.3.31's own recommended rules (MIT, darkroom.engineering), for <html data-ff-smooth>: without them a stopped
+   page still scrolls, an iframe swallows the wheel and a nested scroller drags the page along. */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis :is([data-lenis-prevent], [data-lenis-prevent-wheel], [data-lenis-prevent-touch], [data-lenis-prevent-vertical], [data-lenis-prevent-horizontal]) { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+
+/* ffKit.pause() sets this on <html>; the loops, intervals and surfaces hold themselves (ff-kit.js). */
+html.ff-paused [data-ff] { animation-play-state: paused !important; }
+html.ff-menu-open { overflow: hidden; }
+
+/* A picture that travels from one page to the next (page-transition, data-ff-carry). */
+[data-ff-carried] { view-transition-name: ff-carried; }
+::view-transition-group(ff-carried) { animation-duration: var(--dur-scene, 0.9s); animation-timing-function: var(--ease-move, cubic-bezier(0.65, 0, 0.35, 1)); }
+::view-transition-old(ff-carried), ::view-transition-new(ff-carried) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
+
+/* page-transition: the panel that covers the page between two pages. html.ff-arrive is set by the
+   one line in the head, before the first paint; it lifts by itself if the script never comes. */
+.ff-veil { position: fixed; inset: 0; z-index: 110; pointer-events: none; display: grid; place-items: center;
+  background: var(--ff-veil, var(--ff-ink, #111)); color: var(--ff-ground, #fff); clip-path: inset(100% 0% 0% 0%); visibility: hidden; }
+.ff-veil-label { font: 400 clamp(20px, 3vw, 44px) / 1 var(--font-display, system-ui); }
+html.ff-arrive::before { content: ""; position: fixed; inset: 0; z-index: 110; background: var(--ff-veil, var(--ff-ink, #111)); animation: ff-arrive-off 0.3s 1.4s forwards; }
+@keyframes ff-arrive-off { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { html.ff-arrive::before { display: none; } }
+html.ff-arrive[data-motion="reduce"]::before { display: none; }
+
+/* staged-subject: ordinary sections until it runs, then one stage the scenes share. */
+[data-ff="staged-subject"] [data-ff-seat] { margin: 0; overflow: hidden; }
+[data-ff="staged-subject"] [data-ff-seat] :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="staged-subject"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="staged-subject"].is-live [data-ff-scene] { position: absolute; inset: 0; pointer-events: none; }
+[data-ff="staged-subject"].is-live [data-ff-scene][data-ff-now] { pointer-events: auto; z-index: 2; }
+[data-ff="staged-subject"].is-live [data-ff-seat] { opacity: 0; }   /* its picture is in the travelling frame; here it keeps the seat, and its description for a screen reader */
+.ff-subject { position: absolute; inset: 0; z-index: 1; contain: strict; pointer-events: none; }
+.ff-subject > div { position: absolute; inset: 0; }
+.ff-subject :is(img, video) { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; }
+
+/* path-traveller: the whole route and every place until it runs. */
+.ff-route-ahead { opacity: 0.22; }
+.ff-route-stop { fill: var(--ff-ground, Canvas); stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ff-route-stop.is-passed { fill: currentColor; }
+[data-ff="path-traveller"].is-live { position: relative; height: 100svh; overflow: hidden; }
+:where([data-ff="path-traveller"].is-live) { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+:where([data-ff="path-traveller"].is-live > :is(svg, ol)) { grid-area: 1 / 1; min-height: 0; }
+:where([data-ff="path-traveller"].is-live > svg) { width: 100%; height: 100%; }
+:where([data-ff="path-traveller"].is-live > ol) { position: relative; align-self: end; margin: 0; padding: var(--ff-gut, 4vw); list-style: none; }
+[data-ff="path-traveller"].is-live [data-ff-stop] { opacity: 0.3; transition: opacity var(--dur-move, 0.45s) ease; }
+[data-ff="path-traveller"].is-live [data-ff-stop]:is(.is-here, :focus-within) { opacity: 1; }
+
+/* open-plane: the plain grid the page gives it, until it is a table to push about. */
+[data-ff="open-plane"] [data-ff-plane] { list-style: none; margin: 0; padding: 0; }
+[data-ff="open-plane"]:not(.is-live) [data-ff-plane] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 3vw 2vw; align-items: end; }
+[data-ff="open-plane"] img { display: block; width: 100%; height: auto; }
+[data-ff="open-plane"].is-live { position: relative; height: var(--ff-plane-h, 100svh); overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+[data-ff="open-plane"].is-live.is-dragging { cursor: grabbing; }
+[data-ff="open-plane"].is-live.is-touch { overflow: auto; touch-action: auto; height: 84svh; }
+[data-ff="open-plane"].is-live [data-ff-plane] { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+[data-ff="open-plane"].is-live [data-ff-plane] > * { position: absolute; }
+[data-ff="open-plane"] [data-ff-list] { position: absolute; z-index: 3; right: 1rem; bottom: 1rem; min-height: 44px; }
+[data-ff="open-plane"]:not(.is-live) { position: relative; }
+[data-ff="open-plane"]:not(.is-live) [data-ff-list] { position: sticky; float: right; }
+
+/* one-of-many: the wall as the page lays it out; while it runs the host is one screen. */
+[data-ff="one-of-many"] figure { margin: 0; overflow: hidden; }
+[data-ff="one-of-many"] figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="one-of-many"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="one-of-many"].is-live [data-ff-wall] { position: absolute; inset: 0; will-change: auto; }
+[data-ff="one-of-many"].is-live [data-ff-one] { position: relative; z-index: 1; }
+[data-ff="one-of-many"].is-live [data-ff-after] { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; }
+
+/* material-seam: a strip along the picture's lower edge, reaching into the page. */
+[data-ff="material-seam"] { position: relative; z-index: 1; }
+[data-ff="material-seam"] > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ff-seam { position: absolute; left: 0; right: 0; pointer-events: none; }
+
+/* set-in-words: the canvas lies over the picture only. */
+[data-ff="set-in-words"] { margin: 0; }
+[data-ff="set-in-words"] > img { display: block; width: 100%; height: auto; }
+
+/* plate-register */
+[data-ff="plate-register"] { position: relative; margin: 0; }
+[data-ff="plate-register"] > img { display: block; width: 100%; }
+.ff-plates { position: absolute; isolation: isolate; background: #fff; overflow: hidden; } .ff-plates[data-on="light"] { background: #000; }
+.ff-plates > div { position: absolute; inset: 0; }
+.ff-plates > i { position: absolute; width: 22px; height: 22px; background: linear-gradient(currentColor, currentColor) 50% / 1px 100% no-repeat, linear-gradient(currentColor, currentColor) 50% / 100% 1px no-repeat; color: #000; } .ff-plates > i::after { content: ""; position: absolute; inset: 5px; border: 1px solid; border-radius: 50%; } .ff-plates[data-on="light"] > i { color: #fff; }
+
+/* to-drawing: the drawing lies exactly on the photograph. */
+[data-ff="to-drawing"] { margin: 0; }
+[data-ff="to-drawing"] [data-ff-sheet] { position: relative; overflow: hidden; }
+[data-ff="to-drawing"] [data-ff-sheet] > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="to-drawing"] [data-ff-sheet] > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ff-edge { position: absolute; background: currentColor; opacity: 0; pointer-events: none; } .ff-edge[data-way="x"] { top: 0; bottom: 0; width: 2px; margin-left: -1px; } .ff-edge[data-way="y"] { left: 0; right: 0; height: 2px; margin-top: -1px; }
+
+/* Held scenes on moments/stage.js. At rest each is laid out by the page; while it is held the host is one screen and
+   its layers lie over each other. Anything that stands on a picture brings a ground of its own. */
+:is([data-ff="letter-flood"], [data-ff="through-cloud"]).is-live { position: relative; height: 100svh; min-height: 0; overflow: hidden; overflow: clip; }
+:is([data-ff="through-cloud"]) :is(figure, [data-ff-world]) { margin: 0; overflow: hidden; }
+:is([data-ff-world], [data-ff-above], [data-ff-below]) > :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="through-cloud"].is-live :is([data-ff-above], [data-ff-below]) { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; }
+:is([data-ff="through-cloud"]).is-live [data-ff-after], [data-ff="through-cloud"].is-live [data-ff-before] { position: absolute; z-index: 4; left: 0; bottom: 0; background: var(--ff-ground, Canvas); }
+[data-ff="letter-flood"] [data-ff-flood] { background: var(--ff-ink, CanvasText); color: var(--ff-ground, Canvas); }
+[data-ff="letter-flood"].is-live { display: grid; place-items: center; }
+[data-ff="letter-flood"].is-live [data-ff-line] { grid-area: 1 / 1; margin: 0; width: max-content; max-width: none; line-height: 1; will-change: transform; }
+[data-ff="letter-flood"].is-live [data-ff-flood] { position: absolute; inset: 0; z-index: 2; margin: 0; display: grid; place-content: center; }
+.ff-stem { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 100%; background: var(--ff-ink, CanvasText); transform-origin: 0 0; }
+.ff-wall { position: absolute; inset: 0; z-index: 1; pointer-events: none; } .ff-wall i { position: absolute; background: var(--ff-ground, Canvas); }
+[data-ff="through-cloud"].is-live [data-ff-below] { z-index: 0; } [data-ff="through-cloud"].is-live [data-ff-above] { z-index: 1; } [data-ff="through-cloud"].is-live [data-ff-before] { z-index: 2; }
+.ff-cloud { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; height: 170svh; display: grid; grid-template-rows: 34svh 1fr 34svh; pointer-events: none; }
+.ff-cloud canvas { display: block; width: 100%; height: calc(100% + 1px); min-height: 0; } .ff-cloud canvas:last-child { transform: scaleY(-1); }
+[data-ff="through-cloud"].is-live [data-ff-inside] { position: absolute; z-index: 4; left: 0; right: 0; top: 50%; margin: 0; translate: 0 -50%; text-align: center; }
+
+/* split-flap: tiles as tall as 1.5 of their type; the row keeps its own size through --ff-flap. */
+.ff-flaps { display: inline-flex; gap: 0.06em; font-size: var(--ff-flap, 1em); font-variant-numeric: tabular-nums lining-nums; }
+.ff-flap { position: relative; display: block; width: 0.86em; height: 1.36em; text-align: center; perspective: 4em; color: var(--ff-flap-ink, var(--ff-ground, Canvas)); }
+.ff-flap.is-mark { width: 0.42em; color: inherit; } .ff-flap.is-mark i { left: -0.2em; right: -0.2em; }
+.ff-flap i { position: absolute; left: 0; right: 0; height: 50%; overflow: clip; font-style: normal; line-height: 1.36em; background: var(--ff-flap-ground, var(--ff-ink, CanvasText)); }
+.ff-flap i:first-child { bottom: 0; line-height: 0; transform-origin: 50% 0; border-top: 1px solid var(--ff-ground, Canvas); }
+.ff-flap i:last-child { top: 0; }
+.ff-flap.is-mark i { background: none; border: 0; }
+
+/* read-the-picture: the picture steps back behind the page's own ground, and one line joins words and place. */
+[data-ff="read-the-picture"] { position: relative; }
+[data-ff="read-the-picture"] [data-ff-picture] { position: relative; overflow: clip; }
+[data-ff="read-the-picture"] [data-ff-region] { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: background-size var(--dur-quick, 220ms); }
+[data-ff="read-the-picture"] [data-ff-region].is-on { text-decoration-thickness: 3px; text-decoration-color: var(--ff-accent, currentColor); }
+.ff-places, .ff-lead { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ff-lead { pointer-events: none; overflow: visible; z-index: 2; }
+.ff-dim { fill: var(--ff-ground, Canvas); opacity: 0; transition: opacity var(--dur-move, 450ms) var(--ease-exit, ease); }
+.ff-rim, .ff-line { fill: none; stroke: var(--ff-accent, currentColor); stroke-width: 3; stroke-dasharray: 1; vector-effect: non-scaling-stroke; opacity: 0; }
+.ff-line { stroke-width: 1.5; }
+.ff-hit { fill: transparent; cursor: pointer; }
+[data-ff="read-the-picture"].is-reading .ff-dim { opacity: 0.62; }
+[data-ff="read-the-picture"].is-reading :is(.ff-rim, .ff-line) { opacity: 1; }
+
+/* thumb-index: a list where it stands, until the part cuts it into the page's edge. */
+[data-ff="thumb-index"].is-live { --ff-tab: 22px; position: fixed; z-index: 40; top: 0; bottom: 0; right: 0; width: var(--ff-tab); display: flex; flex-direction: column; touch-action: none; user-select: none; -webkit-user-select: none; background: none; padding: 0; margin: 0; }
+[data-ff="thumb-index"].is-live[data-side="left"] { right: auto; left: 0; }
+[data-ff="thumb-index"].is-live a { position: relative; flex: 1 1 0; min-height: 24px; display: block; background: var(--ff-surface, color-mix(in oklab, currentColor 14%, transparent)); border-top: 1px solid var(--ff-ground, Canvas); color: var(--ff-ink, currentColor); text-decoration: none; }
+[data-ff="thumb-index"].is-live a:first-of-type { border-top: 0; }
+[data-ff="thumb-index"].is-live a.is-behind { background: color-mix(in oklab, var(--ff-ink, currentColor) 38%, var(--ff-surface, Canvas)); }
+[data-ff="thumb-index"].is-live a[aria-current] { background: var(--ff-accent, var(--ff-ink, currentColor)); }
+[data-ff="thumb-index"].is-live a > span { position: absolute; top: 0; right: 100%; padding: 6px 12px; white-space: nowrap; font-size: 16px; line-height: 1.3; color: var(--ff-ground, Canvas); background: var(--ff-ink, CanvasText); clip-path: inset(0 0 0 100%); transition: clip-path var(--dur-quick, 220ms) var(--ease-enter, ease); pointer-events: none; }
+[data-ff="thumb-index"].is-live[data-side="left"] a > span { right: auto; left: 100%; clip-path: inset(0 100% 0 0); }
+[data-ff="thumb-index"].is-live a:is(:hover, :focus-visible, .is-under) > span { clip-path: inset(0); z-index: 2; }
+[data-ff="thumb-index"].is-running a:not(.is-under) > span { clip-path: inset(0 0 0 100%); }
+[data-ff="thumb-index"].is-live a:last-of-type > span { top: auto; bottom: 0; }
+.ff-here { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--ff-ground, Canvas); outline: 1px solid var(--ff-ink, currentColor); pointer-events: none; }
+@media (max-width: 760px) { [data-ff="thumb-index"].is-live { --ff-tab: 24px; } [data-ff="thumb-index"].is-live a { padding-left: 10px; background-clip: content-box !important; border-top-color: transparent; } [data-ff="thumb-index"].is-live[data-side="left"] a { padding: 0 10px 0 0; } .ff-here { left: 10px; } [data-side="left"] > .ff-here { left: 0; right: 10px; } }
+
+/* live-sentence: a field is a word in the sentence, with a line under it that says it can be changed. */
+[data-ff="live-sentence"] :is(input[type="number"], input[type="text"], select) { box-sizing: border-box; min-width: max(44px, 0.72em); max-width: 100%; margin: 0; padding: 0; font: inherit; letter-spacing: inherit; color: var(--ff-accent-text, inherit); background: none; border: 0; border-bottom: 0.05em solid currentColor; border-radius: 0; appearance: none; -webkit-appearance: none; -moz-appearance: textfield; cursor: pointer; }
+[data-ff="live-sentence"] select { padding-right: 0.36em; background: linear-gradient(to top right, transparent 50%, currentColor 0) right 0.12em top 58% / 0.12em 0.12em no-repeat, linear-gradient(to top left, transparent 50%, currentColor 0) right 0 top 58% / 0.12em 0.12em no-repeat; }
+[data-ff="live-sentence"] input[type="number"]::-webkit-inner-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
+[data-ff="live-sentence"] option { font-size: 18px; color: CanvasText; background: Canvas; }
+[data-ff="live-sentence"] [data-ff-sum] { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* unfold, growth-rings, woven-name: the canvas lies on the element's own box. */
+[data-ff="unfold"] img { display: block; width: 100%; height: auto; } [data-ff="unfold"] .ff-sheet { position: relative; }
+[data-ff="unfold"].is-live .ff-sheet img { opacity: 0; }
+[data-ff="growth-rings"] [data-ff-face] { position: relative; aspect-ratio: 1; touch-action: pan-y; }
+[data-ff="growth-rings"]:not(.is-live) [data-ff-face] { display: none; }
+[data-ff="growth-rings"] tr { transition: background-color var(--dur-quick, 220ms); } [data-ff="growth-rings"] tr.is-on { background: var(--ff-c4, var(--ff-accent, currentColor)); }
+.ff-ring-pick { position: absolute; left: 0; bottom: 0; width: min(100%, 320px); height: 32px; opacity: 0; accent-color: var(--ff-ink, currentColor); } .ff-ring-pick:focus-visible { opacity: 1; } @media (hover: none) { .ff-ring-pick { opacity: 1; } }
+[data-ff="woven-name"] { position: relative; isolation: isolate; } [data-ff="woven-name"] > .ff-canvas { z-index: -1; }
+
+/* Printing shows the settled page, whatever a part was doing. */
+@media print {
+  [data-ff], [data-ff] * { clip-path: none !important; visibility: visible !important; opacity: 1 !important; transform: none !important; } .ff-veil, .ff-canvas, .ff-stem, .ff-wall, .ff-cloud, .ff-places, .ff-lead, .ff-ring-pick { display: none !important; }
+}
+
+/* part-lines: a list until the part runs, then one paragraph whose lines can part. */
+[data-ff="part-lines"] ul { list-style: none; margin: 0; padding: 0; }
+[data-ff="part-lines"] h3 { margin: 0; font: inherit; }
+[data-ff="part-lines"] button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: start; cursor: pointer; }
+[data-ff="part-lines"].is-live ul { display: flex; flex-wrap: wrap; column-gap: 0.26em; }
+[data-ff="part-lines"].is-live li { display: contents; }
+[data-ff="part-lines"].is-live [data-ff-name]:not([data-ff-name="last"])::after { content: var(--ff-join, ","); }
+[data-ff="part-lines"].is-live [data-ff-gap] { flex: 0 0 100%; min-width: 0; box-sizing: border-box; }
+[data-ff="part-lines"].is-live [data-ff-gap][hidden] { display: none; }
+[data-ff="part-lines"].is-live [data-ff-name] { transition: color var(--dur-quick, 220ms); }
+[data-ff="part-lines"].has-open li:not(.is-open) [data-ff-name] { color: var(--ff-muted, color-mix(in oklab, currentColor 55%, transparent)); }
+
+/* Words for a screen reader only. */
+.ff-said { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* view-travel: the view, the plate that moves in it, and the small whole. */
+[data-ff="view-travel"].is-live [data-ff-view] { position: relative; overflow: hidden; }
+.ff-plate { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.ff-plate > img, .ff-plate > svg, .ff-plate > picture > img { width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+.ff-plate-mark { position: absolute; width: 1.9em; height: 1.9em; margin: -0.95em; display: grid; place-items: center; font-style: normal; border-radius: 50%; color: var(--ff-ink, #111); background: var(--ff-ground, #fff); transform: scale(calc(1 / var(--ff-z, 1))); transition: background var(--dur-quick, 220ms), color var(--dur-quick, 220ms); }
+.ff-plate-mark.is-shown { color: var(--ff-on-accent, #fff); background: var(--ff-accent, #111); }
+.ff-plate-map { position: absolute; right: 16px; bottom: 16px; width: clamp(84px, 13%, 160px); aspect-ratio: var(--ff-map-ratio, 3 / 2); overflow: hidden; opacity: 0; transition: opacity var(--dur-quick, 220ms); outline: 1px solid var(--ff-ground, #fff); }
+.ff-plate-map.is-on { opacity: 1; }
+.ff-plate-map > img, .ff-plate-map > svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ff-plate-map > i { will-change: transform; position: absolute; box-sizing: border-box; border: 2px solid var(--ff-accent, #111); }
+.ff-plate-whole[hidden] { display: inline-block; visibility: hidden; }   /* its place is kept: the list stays under the hand */
+
+/* raking-light: the lamp's slider lies on the picture's foot and shows itself to the keyboard and to a finger. */
+[data-ff="raking-light"] { position: relative; overflow: hidden; }
+.ff-lamp { position: absolute; z-index: 2; left: 16px; bottom: 14px; width: min(240px, calc(100% - 32px)); height: 28px; opacity: 0; accent-color: var(--ff-accent, #fff); transition: opacity var(--dur-quick, 220ms); }
+[data-ff="raking-light"]:hover .ff-lamp, .ff-lamp:focus-visible { opacity: 1; }
+@media (hover: none) { .ff-lamp { opacity: 1; } }
+
+/* cut-and-whole: the thing stands in the figure's own box; the hand turns it, a finger still scrolls the page past it. */
+[data-ff="cut-and-whole"] { position: relative; } [data-ff="cut-and-whole"]:not(:has([data-ff-face])), [data-ff="cut-and-whole"] > [data-ff-face] { position: relative; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } [data-ff="cut-and-whole"].is-turning { cursor: grabbing; }
+[data-ff="cut-and-whole"] figcaption { user-select: text; -webkit-user-select: text; cursor: auto; } .ff-wrapped { position: absolute; width: 1px; height: 1px; opacity: 0; } .ff-section { display: block; width: 100%; height: 100%; }
+[data-ff="cut-and-whole"]:hover > .ff-dial { opacity: 1; }
+
+/* ---- 0.6.1 ------------------------------------------------------------------------------------------------------ */
+/* liquid-mark: the page's own word or drawing keeps its box and stays in the tree; only its paint gives way to the liquid. */
+[data-ff="liquid-mark"] { position: relative; }
+[data-ff="liquid-mark"]:is(h1, h2, h3, p, span, a) { display: block; width: fit-content; }
+[data-ff="liquid-mark"] > img[data-ff-fill] { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.ff-lm-trim, .ff-wr-trim { position: absolute; overflow: hidden; pointer-events: none; display: block; }
+.ff-lm-layer { position: absolute; left: 0; top: 0; display: block; }
+[data-ff="liquid-mark"].is-live:not(.is-still) { -webkit-text-fill-color: transparent; }
+[data-ff="liquid-mark"].is-live:not(.is-still) > :is(svg, img) { opacity: 0; }
+[data-ff="liquid-mark"].is-still > .ff-lm-trim { opacity: 0; }
+.ff-pause-after { position: static; display: block; width: fit-content; margin-top: 0.75rem; }
+/* written: the canvas the pen writes on lies over the page's own words, which take over when it has finished. */
+[data-ff="written"] { position: relative; }
+[data-ff="written"]:is(h1, h2, h3, p, span, em, strong, a, figure) { display: block; width: fit-content; max-width: 100%; }
+.ff-wr-layer { position: absolute; left: 0; top: 0; max-width: none; }
+[data-ff="written"].is-live { -webkit-text-fill-color: transparent; }
+[data-ff="written"].is-live > :is(svg, img) { opacity: 0; }
+/* opening: nothing without script. The line in <head> puts it up before the first paint; if the kit never comes, it goes by itself. */
+[data-ff="opening"] { display: none; }
+html.ff-opening [data-ff="opening"] { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; overflow: hidden; animation: ff-opening-over 0s linear 7s forwards; }
+:where([data-ff="opening"]) { background: var(--ff-ground, Canvas); }     /* the page's own rule wins, however plain it is */
+html.ff-opening-live [data-ff="opening"] { animation: none; }
+html.ff-opening [data-ff="opening"]:not(.is-open) > * { opacity: 0; }
+@keyframes ff-opening-over { to { visibility: hidden; } }
+.ff-op-ground { position: absolute; inset: 0; }
+[data-ff="opening"] > :not(.ff-op-ground) { position: relative; }
+.ff-op-fill { display: inline-grid; }
+.ff-op-fill > * { grid-area: 1 / 1; }
+.ff-op-pale { opacity: 0.16; }
+.ff-op-word { display: inline-block; }
+.ff-op-stack { display: grid; overflow: hidden; }
+.ff-op-stack > img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="opening"] > .ff-op-fly { position: absolute; max-width: none; }
+/* coil: the list is the content. Live, only the caption of the picture in front is seen; otherwise it is a row that scrolls. */
+[data-ff="coil"] { position: relative; overflow: hidden; min-height: var(--ff-coil-h, 90svh); display: grid; align-items: end; }
+[data-ff="coil"] > :is(ul, ol) { list-style: none; margin: 0; padding: 0 var(--ff-pad, 4vw) 2rem; display: grid; grid-auto-flow: column; grid-auto-columns: min(20rem, 72vw); gap: 1rem; overflow-x: auto; }
+[data-ff="coil"] img { display: block; width: 100%; height: auto; }
+.ff-coil-layer { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
+.ff-coil-layer.is-held { cursor: grabbing !important; }
+.ff-coil-layer canvas { width: 100%; height: 100%; display: block; }
+[data-ff="coil"].is-live > :is(ul, ol) { position: relative; grid-auto-flow: initial; grid-template-columns: 1fr; overflow: visible; pointer-events: none; justify-items: start; font-size: 1.125rem; }
+[data-ff="coil"].is-hollow > :is(ul, ol) { justify-items: center; }
+[data-ff="coil"].is-live li { grid-area: 1 / 1; opacity: 0; transition: opacity var(--dur-quick, 0.2s); }
+[data-ff="coil"].is-live li.is-front, [data-ff="coil"].is-live li:focus-within { opacity: 1; }
+[data-ff="coil"].is-live li.is-front :is(a, button) { pointer-events: auto; }
+[data-ff="coil"].is-live img { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* procession: a row that scrolls until it walks. */
+[data-ff="procession"] { position: relative; isolation: isolate; overflow: clip; min-height: var(--ff-procession-h, 100svh); }
+[data-ff-things] { list-style: none; margin: 0; padding: 0; display: flex; gap: 2rem; overflow-x: auto; align-items: center; }
+[data-ff-things] > * { flex: none; width: var(--ff-thing, clamp(8rem, 17vw, 18rem)); }
+[data-ff-things] img { display: block; width: 100%; height: auto; -webkit-user-drag: none; filter: var(--ff-thing-shadow, drop-shadow(0 1rem 1.25rem rgb(0 0 0 / 0.3))); }
+[data-ff="procession"].is-live [data-ff-things] { position: absolute; inset: 0; display: block; overflow: visible; touch-action: pan-y; cursor: grab; }
+[data-ff="procession"].is-held [data-ff-things] { cursor: grabbing; }
+[data-ff="procession"].is-live [data-ff-things] > * { position: absolute; left: 0; top: 0; }
+/* waterline: a strip of the section's own colour, over the seam. */
+[data-ff="waterline"] { position: relative; }
+.ff-wl { position: absolute; left: 0; width: 100%; pointer-events: none; display: block; z-index: 1; }
+/* tall-lines: without script, plain lines; live, each line's ink is measured and stretched. */
+[data-ff="tall-lines"] { display: block; margin: 0; }
+[data-ff="tall-lines"] [data-ff-line] { display: block; }
+[data-ff="tall-lines"].is-live { position: relative; height: var(--ff-tall-h, 90svh); overflow: hidden; }
+[data-ff="tall-lines"].is-live [data-ff-line] { display: contents; }
+.ff-tl-ink { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1; transform-origin: 0 0; }
+/* hand-label: the word the pointer carries. */
+.ff-hl { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; visibility: hidden; overflow: hidden; padding: 0.45em 0.8em; white-space: nowrap; border-radius: var(--ff-hl-round, 2em); font: 500 0.875rem / 1.2 var(--font-body, system-ui); background: var(--ff-hl, var(--ff-ink, #111)); color: var(--ff-hl-ink, var(--ff-ground, #fff)); transform-origin: 0 50%; }
+.ff-hl > span { display: inline-block; }
+
+/* menu-bands: a plain list of links until it runs; then the chapters share the whole screen, and the one that is chosen takes height. */
+.ff-js:not(.ff-safe) [data-ff="menu-bands"]:not([data-ff-mounted]) [data-ff-menu-panel], [data-ff="menu-bands"][data-ff-held] [data-ff-menu-panel] { display: none; }
+[data-ff="menu-bands"]:not(.is-live) [data-ff-menu-toggle], [data-ff="menu-bands"]:not(.is-live) img { display: none; }
+[data-ff="menu-bands"] ul { list-style: none; margin: 0; padding: 0; }
+[data-ff="menu-bands"].is-live [data-ff-menu-toggle] { position: relative; z-index: 102; }
+[data-ff="menu-bands"].is-live [data-ff-menu-panel] { position: fixed; z-index: 101; inset: 0; }
+[data-ff="menu-bands"].is-live [data-ff-menu-panel][hidden] { display: none; }
+[data-ff="menu-bands"].is-live ul { height: 100%; display: flex; flex-direction: column; }
+[data-ff="menu-bands"].is-live li { position: relative; flex: 1 1 0; min-height: 0; overflow: clip; background: var(--ff-band, var(--ff-surface, Canvas)); transition: flex-grow var(--dur-scene, 0.7s) var(--ease-enter, cubic-bezier(0.16, 1, 0.3, 1)); }
+[data-ff="menu-bands"].is-live li + li { box-shadow: 0 -1px 0 color-mix(in oklab, currentColor 24%, transparent); }
+[data-ff="menu-bands"].is-live li.is-on { flex-grow: var(--ff-grow, 3.4); }
+[data-ff="menu-bands"].is-live li a { position: absolute; inset: 0; display: flex; align-items: center; gap: 1.6em; padding: 0 var(--ff-gut, 3vw); color: inherit; text-decoration: none; }
+[data-ff="menu-bands"].is-live li a > :is(span, small) { position: relative; z-index: 1; }
+[data-ff="menu-bands"].is-live li a > span { transition: transform var(--dur-scene, 0.7s) var(--ease-enter, cubic-bezier(0.16, 1, 0.3, 1)); transform-origin: 0 50%; }
+[data-ff="menu-bands"].is-live li.is-on a > span { transform: scale(var(--ff-say, 1.32)); }
+[data-ff="menu-bands"].is-live li a > small { margin-inline-start: auto; max-width: 24ch; opacity: 0; transition: opacity var(--dur-quick, 0.22s); }
+[data-ff="menu-bands"].is-live li.is-on a > small { opacity: 1; }
+[data-ff="menu-bands"].is-live li img { position: absolute; inset: 0 0 0 auto; width: 62%; height: 100%; object-fit: cover; clip-path: inset(0 0 0 100%); transition: clip-path var(--dur-scene, 0.7s) var(--ease-enter, cubic-bezier(0.16, 1, 0.3, 1)); }
+[data-ff="menu-bands"].is-live li.is-on img { clip-path: inset(0 0 0 0%); }
+[data-ff="menu-bands"].is-live li:has(img) a > small { background: var(--ff-band, var(--ff-surface, Canvas)); padding: 0.5em 0.9em; }
+@media (hover: none) { [data-ff="menu-bands"].is-live li img { width: 34%; clip-path: none; } [data-ff="menu-bands"].is-live li a > small { display: none; } }
+@media (prefers-reduced-motion: reduce) { [data-ff="menu-bands"].is-live :is(li, img, span, small) { transition: none !important; } }
+html[data-motion="reduce"] [data-ff="menu-bands"].is-live :is(li, img, span, small) { transition: none !important; }
+
+/* pass-through: the words and the place, one after the other, until there is a wall to walk through. */
+[data-ff="pass-through"] [data-ff-world] { margin: 0; overflow: hidden; }
+[data-ff="pass-through"] [data-ff-world] :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="pass-through"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="pass-through"].is-live [data-ff-world] { position: absolute; inset: 0; will-change: transform; }
+[data-ff="pass-through"].is-live [data-ff-word] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-ff="pass-through"].is-live [data-ff-on-wall] { position: absolute; z-index: 2; }
+[data-ff="pass-through"].is-live [data-ff-after] { position: absolute; z-index: 3; }
+[data-ff="pass-through"] .ff-wall { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* long-take: a strip to scroll by hand, until the camera takes it over. */
+[data-ff="long-take"] [data-ff-take] { list-style: none; margin: 0; padding: 0; }
+[data-ff="long-take"] :is(a, figure) { display: block; margin: 0; color: inherit; text-decoration: none; }
+[data-ff="long-take"]:not(.is-live) [data-ff-take] { display: flex; gap: 5vw; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 6vw 1.4em; align-items: end; }
+[data-ff="long-take"]:not(.is-live) [data-ff-take] > * { flex: none; scroll-snap-align: center; max-width: 86vw; }
+[data-ff="long-take"]:not(.is-live) img { display: block; height: calc(var(--h, 62) * 0.62svh + 18svh); width: auto; max-width: 86vw; object-fit: cover; }
+[data-ff="long-take"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="long-take"].is-live [data-ff-take] { position: absolute; inset: 0; }
+[data-ff="long-take"].is-live [data-ff-take] > * { position: absolute; left: 0; top: calc(var(--y) * 1svh); width: max-content; will-change: transform; }
+[data-ff="long-take"].is-live img { display: block; height: calc(var(--h) * 1svh); width: auto; max-width: none; }
+
+/* flow-round: the thing floats and the words run round its box, until they can run round its outline. */
+[data-ff="flow-round"] { position: relative; }
+[data-ff="flow-round"] [data-ff-thing] { margin: 0; }
+[data-ff="flow-round"] [data-ff-thing] img { display: block; width: 100%; height: auto; -webkit-user-drag: none; }
+[data-ff="flow-round"]:not(.is-live) [data-ff-thing] { float: right; margin: 0 0 1em 1.4em; }
+[data-ff="flow-round"].is-live { overflow-x: clip; overflow-y: visible; }
+[data-ff="flow-round"].is-live [data-ff-thing] { position: absolute; z-index: 2; left: 0; top: 0; will-change: transform; }
+[data-ff="flow-round"].is-live .ff-held-thing { cursor: grab; touch-action: pan-y; } [data-ff="flow-round"].is-live .ff-held-thing:active { cursor: grabbing; }
+[data-ff="flow-round"].is-live [data-ff-text] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ff-flow { position: absolute; inset: 0; user-select: none; -webkit-user-select: none; } .ff-flow span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+
+/* hung-line: the line as it is written, until it hangs. */
+[data-ff="hung-line"].is-live { position: relative; display: block; height: var(--ff-rope-h, 56svh); }
+.ff-rope { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ff-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* standpoint: the picture with its words, until the picture stands in pieces. */
+[data-ff="standpoint"] { position: relative; }
+[data-ff="standpoint"] [data-ff-picture] { margin: 0; }
+[data-ff="standpoint"] [data-ff-picture] img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="standpoint"]:not(.is-live) [data-ff-picture] { min-height: 80svh; display: grid; }
+[data-ff="standpoint"].is-live { height: 100svh; overflow: hidden; }
+[data-ff="standpoint"].is-live [data-ff-picture] { position: absolute; inset: 0; }
+:where([data-ff="standpoint"].is-live) > :is([data-ff-before], [data-ff-after]) { position: absolute; z-index: 1; }
+.ff-sp-view { position: absolute; inset: 0; overflow: hidden; }
+.ff-sp-view > div { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.ff-sp-view i { position: absolute; background-repeat: no-repeat; backface-visibility: hidden; }
+.ff-sp-view i::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--far) * var(--apart, 1)); }
+
+/* cut-paper, cast-glass, darkroom: the photograph is there; the drawing lies over it, and the words over that. */
+:where([data-ff="cut-paper"], [data-ff="cast-glass"], [data-ff="darkroom"]) { position: relative; isolation: isolate; margin: 0; }
+:where([data-ff="cut-paper"], [data-ff="cast-glass"], [data-ff="darkroom"]) > .ff-canvas { z-index: -1; }
+:where([data-ff="cut-paper"], [data-ff="cast-glass"], [data-ff="darkroom"]) > [data-ff-behind] { z-index: -2; }
+:where([data-ff="cut-paper"], [data-ff="darkroom"]) > img:not([data-ff-behind]) { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="cut-paper"].is-live > img, [data-ff="darkroom"].is-live > img { opacity: 0; }
+[data-ff="cast-glass"].is-live [data-ff-word] { opacity: 0; }
+[data-ff="opening"] > [data-ff="darkroom"] { position: absolute; inset: 0; }
+
+/* two-halves: the pictures one after another, whole, until the screen is cut. */
+[data-ff="two-halves"] [data-ff-pictures] { list-style: none; margin: 0; padding: 0; }
+[data-ff="two-halves"] [data-ff-pictures] img { display: block; width: 100%; height: auto; }
+[data-ff="two-halves"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="two-halves"].is-live [data-ff-pictures] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ff-th-half { position: absolute; left: 0; width: 100%; overflow: hidden; }
+.ff-th-half > div { position: absolute; inset: 0; will-change: transform; }
+.ff-th-half > div > div { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+.ff-th-half.is-below::after { content: ""; position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(rgb(0 0 0 / 0.34), transparent); opacity: var(--ff-shade, 1); }
+.ff-th-half img { position: absolute; max-width: none; }
+[data-ff="two-halves"].is-live [data-ff-seam] { position: absolute; z-index: 2; left: 0; right: 0; top: var(--ff-seam, 50%); }
+[data-ff="two-halves"].is-live [data-ff-end] { position: absolute; z-index: 2; }
+
+/* held-to-light, marbled, slit-sheet, wood-type: the drawing is the ground, the words stand on it. */
+:where([data-ff="held-to-light"], [data-ff="marbled"], [data-ff="slit-sheet"], [data-ff="wood-type"]) { position: relative; isolation: isolate; }
+:where([data-ff="held-to-light"], [data-ff="marbled"], [data-ff="slit-sheet"], [data-ff="wood-type"]) > .ff-canvas { z-index: -1; }
+[data-ff="held-to-light"] :is([data-ff-mark], [data-ff-back]) { opacity: 0.12; } [data-ff="held-to-light"] [data-ff-back] { transform: scaleX(-1); } [data-ff="held-to-light"].is-live :is([data-ff-mark], [data-ff-back]) { opacity: 0; pointer-events: none; }
+[data-ff="opening"] > :is([data-ff="held-to-light"], [data-ff="marbled"], [data-ff="slit-sheet"]) { position: absolute; inset: 0; }
+[data-ff="slit-sheet"] { margin: 0; } [data-ff="slit-sheet"].is-live :is([data-ff-frames], [data-ff-frame]) { opacity: 0; } [data-ff="slit-sheet"]:not(.is-live) > [data-ff-frame] ~ [data-ff-frame] { display: none; }
+[data-ff="wood-type"].is-live:not(:has([data-ff-type])), [data-ff="wood-type"].is-live [data-ff-type] { -webkit-text-fill-color: transparent !important; }
+/* hanging-threads: the picture on top, the threads below it, the words over both. */
+[data-ff="hanging-threads"] { position: relative; isolation: isolate; } [data-ff="hanging-threads"] > .ff-canvas { z-index: -1; inset: auto; } [data-ff="hanging-threads"] > [data-ff-picture] { display: block; width: 100%; object-fit: cover; }
+/* carved-bar: the words keep their box and stay to be read; the canvas has the bar, the slab, the letters and what falls. */
+[data-ff="carved-bar"] { position: relative; } [data-ff="carved-bar"]:is(span, h1, h2, h3, p, a) { display: block; width: fit-content; } [data-ff="carved-bar"].is-live { -webkit-text-fill-color: transparent; }
+[data-ff="carved-bar"] > img[data-ff-slab] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; } .ff-cb-layer { position: absolute; pointer-events: none; max-width: none; }
+/* from-the-edge: the thing in a room of its own, with as many plates behind it as it is thick, and its side. */
+[data-ff="from-the-edge"] { position: relative; display: block; } [data-ff="from-the-edge"].is-live { perspective: 1500px; }
+.ff-fe-thing, .ff-fe-body { display: block; position: relative; } .ff-fe-thing { transform-style: preserve-3d; } .ff-fe-body { overflow: hidden; } .ff-fe-body > img { display: block; width: 100%; height: auto; }
+.ff-fe-plate, .ff-fe-shine { position: absolute; inset: 0; } .ff-fe-plate, .ff-fe-side { background: var(--ff-rim, currentColor); } .is-round > .ff-fe-thing > * , .is-round .ff-fe-shine { border-radius: 50%; }
+.ff-fe-shine { opacity: 0; pointer-events: none; background: linear-gradient(to bottom, transparent calc(var(--ff-at, 0%) - 34%), #fff var(--ff-at, 0%), transparent calc(var(--ff-at, 0%) + 34%)); mix-blend-mode: soft-light; } .is-standing .ff-fe-shine { background: linear-gradient(to right, transparent calc(var(--ff-at, 0%) - 34%), #fff var(--ff-at, 0%), transparent calc(var(--ff-at, 0%) + 34%)); }
+.ff-fe-side { position: absolute; left: 0; right: 0; top: 50%; border-radius: 1px; } .is-standing > .ff-fe-side { inset: 0 auto 0 50%; }
+/* dots-to-works, and whatever waits with it. Without the kit it comes up by itself. */
+html.ff-opening [data-ff="dots-to-works"]:not(.is-waiting) [data-ff-work], html.ff-opening [data-ff-late] { opacity: 0; animation: ff-late-over 0s linear 7s forwards; } html.ff-opening-live :is([data-ff-work], [data-ff-late]) { animation: none !important; }
+[data-ff-late] { transition: opacity var(--dur-move, 450ms) var(--ease-enter, ease-out); } @keyframes ff-late-over { to { opacity: 1; } }
+/* word-on-the-line: a letter is three pictures of itself, head, stems and foot. */
+[data-ff="word-on-the-line"] [data-ff-chart] { position: relative; } [data-ff="word-on-the-line"] svg[data-ff-line] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } [data-ff="word-on-the-line"] svg[data-ff-line] path { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; }
+[data-ff="word-on-the-line"].is-live [data-ff-word] { position: absolute; inset: 0; margin: 0; z-index: 1; letter-spacing: 0; } .ff-wl-over { z-index: 2; pointer-events: none; }
+.ff-wl-letter { position: absolute; top: 0; height: 100%; transform-origin: 0 0; white-space: pre; } .ff-wl-letter > i { position: absolute; left: 0; line-height: 1; font-style: inherit; transform-origin: 0 0; }
+.ff-js:not(.ff-safe) [data-ff="word-on-the-line"]:not([data-ff-mounted]) [data-ff-word], [data-ff="word-on-the-line"][data-ff-held] [data-ff-word] { visibility: hidden; }
+/* hand-over: the copies fly in a layer over both. */
+.ff-ho-air { position: absolute; inset: 0; z-index: 4; pointer-events: none; } .ff-ho-air > div { position: absolute; left: 0; top: 0; will-change: transform; } .ff-ho-air > div > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* bar-to-end: the end, held at the foot of the screen and seen through a window. */
+[data-ff="bar-to-end"].is-live { position: relative; z-index: 60; } [data-ff="bar-to-end"].is-live > .is-held { position: fixed; left: 0; right: 0; } [data-ff="bar-to-end"].is-live [data-ff-bar] { transform-origin: 0 0; } [data-ff="bar-to-end"]:is(:not(.is-live), .is-last) [data-ff-open] { visibility: hidden; }
+.ff-bt-shade { position: fixed; inset: 0; z-index: 59; background: #000; opacity: 0; pointer-events: none; }
+/* drawer: the geometry the turn depends on; colours, paper and type are the page's. */
+[data-ff="drawer"] { --ff-side: clamp(12px, 7vw, 120px); --ff-top: 38svh; --ff-step: clamp(52px, calc((100svh - var(--ff-top)) / var(--n, 4)), 124px); --ff-tab: 40px; position: relative; } [data-ff="drawer"].is-live { min-height: 100svh; overflow: clip; } [data-ff="drawer"].is-open { overflow-x: clip; overflow-y: visible; }
+[data-ff="drawer"].is-live > ol { position: absolute; inset: 0 0 auto; height: 100svh; margin: 0; padding: 0; list-style: none; } [data-ff="drawer"].is-open > :is(ol, [data-ff-head]) { pointer-events: none; } [data-ff="drawer"].is-open > [data-ff-head] { position: absolute; left: 0; right: 0; }
+[data-ff="drawer"].is-live [data-ff-folder] { position: absolute; left: var(--ff-side); right: var(--ff-side); top: calc(var(--ff-top) + var(--i) * var(--ff-step)); height: 110svh; box-sizing: border-box; background: var(--c); color: var(--k); border-radius: 8px 8px 0 0; cursor: pointer; transition: translate var(--dur-quick, 220ms); } [data-ff="drawer"].is-live:not(.is-open) [data-ff-folder]:hover { translate: 0 -10px; }
+[data-ff="drawer"].is-live [data-ff-folder] > a, .ff-dr-own, .ff-dr-side > a { position: absolute; box-sizing: border-box; display: block; background: var(--c); color: var(--k); text-align: center; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-ff="drawer"].is-live [data-ff-folder] > a { --w: min(27%, 260px); left: calc(28px + var(--s) * (var(--w) + 1.4%)); top: calc(1px - var(--ff-tab)); width: var(--w); height: var(--ff-tab); line-height: var(--ff-tab); padding: 0 11%; padding: 0 1.6em; clip-path: polygon(0 100%, 8% 12%, 11% 0, 89% 0, 92% 12%, 100% 100%); } [data-ff="drawer"].is-live :is([data-ff-folder] > a, .ff-dr-side > a):focus-visible { outline: 0; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; } [data-ff="drawer"].is-live:not(.is-open) [data-ff-folder]:has(a:focus-visible) { translate: 0 -10px; } [data-ff="drawer"].is-going { overflow: clip; height: 100svh; }
+[data-ff="drawer"].is-live > article { position: relative; z-index: 2; outline: 0; min-height: 100svh; box-sizing: border-box; padding: 14svh calc(var(--ff-tab) + clamp(12px, 2vw, 32px)) 10svh 0; } [data-ff="drawer"].is-live > article[hidden] { display: none; } [data-ff="drawer"].is-live > article.is-under { position: absolute; z-index: 1; inset: 0 0 auto; }
+.ff-dr-body { position: relative; background: var(--c); border-radius: 0 8px 8px 0; padding: 16px 16px 16px 0; } .ff-dr-front { position: absolute; inset: 0 0 auto; height: 100%; background: var(--c); border-radius: 0 8px 8px 0; visibility: hidden; z-index: 3; }
+.ff-dr-own, .ff-dr-side > a { --w: clamp(120px, 24svh, 220px); left: calc(100% - 1px); top: calc(28px + var(--s) * (var(--w) + 10px)); width: var(--ff-tab); height: var(--w); line-height: var(--ff-tab); padding: 1.4em 0; writing-mode: vertical-rl; clip-path: polygon(0 0, 88% 8%, 100% 11%, 100% 89%, 88% 92%, 0 100%); }
+.ff-dr-side > .ff-dr-back { position: absolute; background: none; clip-path: none; color: inherit; writing-mode: initial; top: auto; bottom: 100%; left: auto; right: 0; width: auto; height: auto; line-height: 1.2; padding: 0.8em 0; text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 760px) { [data-ff="drawer"] { --ff-side: 8px; --ff-tab: 36px; } [data-ff="drawer"].is-live [data-ff-folder] > a { --w: 30%; left: calc(12px + var(--s) * (var(--w) + 1%)); padding: 0 0.7em; } [data-ff="drawer"].is-live [data-ff-name] { padding-right: 48px; } }

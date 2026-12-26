@@ -77,6 +77,20 @@ class Material(unittest.TestCase):
                 self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
                 self.assertEqual(out.stdout.count('"ov-'), found, out.stdout[:400])
 
+    def test_the_photo_directory_is_asked_with_fewer_words_until_it_answers(self):
+        """The WordPress Photo Directory finds only what has all the words in its line. All of it is CC0; faces are not accepted there."""
+        photo = lambda i, w, h: {"id": i, "link": f"https://wordpress.org/photos/photo/{i}/", "content": {"rendered": f"<p>Street {i} &amp; lamps. A second sentence.</p>"}, "photo-thumbnail-url": "https://pd.w.org/t.jpg",
+                                 "_embedded": {"author": [{"name": "A. Maker"}], "wp:featuredmedia": [{"source_url": f"https://pd.w.org/{i}.jpg", "mime_type": "image/jpeg", "media_details": {"width": w, "height": h, "sizes": {}}}]}}
+        Path(self.dir, "rows.json").write_text(json.dumps({"wet cobbled street": [], "cobbled street": [photo(1, 4000, 3000)], "street": [photo(1, 4000, 3000), photo(2, 3000, 4000), photo(3, 900, 700)]}), encoding="utf-8")
+        Path(self.dir, "stub.mjs").write_text("import fs from 'node:fs'; const rows = JSON.parse(fs.readFileSync(new URL('./rows.json', import.meta.url)));\n"
+            "globalThis.fetch = async (u) => u.startsWith('https://wordpress.org/photos/') ? Response.json(rows[new URL(u).searchParams.get('search')]) : new Response('', { status: 404 });\n", encoding="utf-8")
+        ask = lambda *a: run([NODE, "--import", Path(self.dir, "stub.mjs").as_uri(), str(SCRIPTS / "assets.mjs"), "search", "wet cobbled street", "--source", "wordpress", "--json", *a], cwd=self.dir, env={**os.environ, "FF_NO_BROWSER": "1"})
+        got = json.loads(ask().stdout)["candidates"]
+        self.assertEqual([c["id"] for c in got], ["wp-1", "wp-2"], "the closest first, none twice, none too small")
+        self.assertEqual((got[0]["title"], got[0]["creator"], got[0]["licence"], got[0]["landing"]), ("Street 1 & lamps.", "A. Maker", "CC0 1.0", "https://wordpress.org/photos/photo/1/"))
+        self.assertEqual([c["id"] for c in json.loads(ask("--orientation", "portrait").stdout)["candidates"]], ["wp-2"])
+        self.assertIn("--source is one of", run([NODE, str(SCRIPTS / "assets.mjs"), "search", "street", "--source", "flickr"], cwd=self.dir).stderr)
+
     def test_a_set_is_found_fetched_and_its_origin_kept(self):
         out = self.tool("search", "wet slate")
         self.assertEqual(out.returncode, 0, out.stdout + out.stderr)

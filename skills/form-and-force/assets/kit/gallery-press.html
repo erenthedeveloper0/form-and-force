@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: paper, ink and thread</title>
+<!-- What a page can be made of before there is a photograph on it: a sheet held to a lamp, a bath of ink, wood letters under
+     a press, a plate that runs behind a slit sheet, a landscape that goes on as thread. Words are samples. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&amp;family=Alumni+Sans:wght@400..900&amp;family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #efe6d0; --ff-ink: #1c1712; --gut: clamp(18px, 3.4vw, 60px); --font-display: 'Cormorant', Georgia, serif; --font-text: 'Bricolage Grotesque', system-ui, sans-serif; --dur-scene: 900ms; --dur-move: 460ms; --dur-quick: 200ms; }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 400 18px/1.45 var(--font-text); } body { margin: 0; overflow-x: clip; } h1, h2, p, figure { margin: 0; }
+  #sheet { height: 100svh; background: #ece3cd; color: #1f1913; font-family: var(--font-display); }
+  #sheet h1 { position: absolute; left: var(--gut); top: 24svh; font: 400 clamp(3.4rem, 8vw, 9rem)/.88 var(--font-display); letter-spacing: -.04em; } #sheet .say { position: absolute; left: var(--gut); bottom: 9svh; max-width: 21em; font: 500 1.4rem/1.22 var(--font-display); }
+  #sheet [data-ff-mark] { position: absolute; right: 13vw; top: 17svh; height: 62svh; width: auto; } #sheet [data-ff-back] { position: absolute; right: 6vw; top: 9svh; width: 38vw; font: 500 1.3rem/1.5 var(--font-display); }
+  #bath { height: 190svh; } #bath > div { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; background: #f1e8d4; } #bath .label { position: relative; background: #f6efdf; padding: 3.4rem 3.6rem 3rem; text-align: center; outline: 1px solid #1c1712; outline-offset: -12px; box-shadow: 0 2px 3px rgb(40 20 0 / .35), 0 18px 40px -10px rgb(40 20 0 / .4); } #bath h2 { font: 500 clamp(2.4rem, 3.6vw, 4rem)/.9 var(--font-display); letter-spacing: -.02em; } #bath p { margin-top: 1rem; font: 500 1.2rem/1.2 var(--font-display); }
+  #fair { background: #ecdfc3; padding: 9svh var(--gut) 11svh; } #fair h2, #fair p { font: 900 21.4vw/.78 'Alumni Sans', Impact, sans-serif; text-transform: uppercase; white-space: nowrap; } #fair h2 { color: #b3251a; letter-spacing: .004em; font-size: 28.4vw; } #fair p { margin-top: 1.6vw; color: #1b1a18; font-size: 14.95vw; } #fair small { display: block; margin-top: 3.4vw; font: 600 clamp(1rem, 1.5vw, 1.5rem)/1.3 var(--font-text); }
+  #run { min-height: 118svh; background: #f3f0e8; color: #141210; display: grid; grid-template-rows: 1fr auto; padding: 0 var(--gut) 7svh; } #run figure { height: 86svh; } #run img { width: 100%; height: 100%; object-fit: contain; } #run h2 { font: 400 clamp(3rem, 7.6vw, 9rem)/.86 var(--font-display); letter-spacing: -.04em; }
+  #loom { height: 172svh; background: #f1ece2; color: #1b1613; } #loom [data-ff-picture] { height: 74svh; } #loom h2 { position: absolute; left: var(--gut); top: 7svh; color: #fff6ea; font: 400 clamp(3.4rem, 8.4vw, 10rem)/.86 var(--font-display); letter-spacing: -.04em; } #loom p { position: absolute; width: min(17em, 100% - 2 * var(--gut)); font: 500 1.35rem/1.24 var(--font-display); } #loom p:nth-of-type(1) { left: 9vw; top: 104svh; } #loom p:nth-of-type(2) { left: 62vw; top: 134svh; }
+  @media (max-width: 760px) { #loom p:nth-of-type(n) { left: var(--gut); } #loom p:nth-of-type(2) { left: 18vw; width: min(14em, 76vw); } #sheet [data-ff-mark] { right: 8vw; top: auto; bottom: 20svh; height: 40svh; } #sheet h1 { top: 9svh; } #sheet [data-ff-back] { width: 84vw; top: 33svh; font-size: 1.05rem; } }
+</style>
+</head>
+<body>
+<main>
+<section id="sheet" data-ff="held-to-light"><h1>There is a jug<br>in this page</h1><p class="say">It was sewn into the mould with brass wire in 1782, and it has been in every sheet since.</p>
+<svg data-ff-mark viewBox="0 0 300 480" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M92 74C98 170 26 190 26 292 26 408 88 452 138 452S250 408 250 292C250 190 178 170 184 74ZM92 74H184M112 74C112 56 124 46 138 46S164 56 164 74M226 200C318 150 330 306 246 330M138 46V30M62 232C96 246 180 246 214 232M40 340C80 362 196 362 236 340"/><circle cx="138" cy="18" r="12"/><path d="M104 262V322M104 292H134M134 262V322M176 318C162 324 152 316 152 302S164 280 174 284 180 306 166 306M166 262C182 276 178 306 152 322" /></svg>
+<p data-ff-back>The vat is stirred, the mould goes in upright and comes out flat. The water leaves through the wires and the fibres lie down across each other, as straw does on a cart. One man dips, one lays the sheet on felt, one carries. They do not speak, because the mill is louder than they are, and at noon they have made eleven hundred. What is thin lets the light through. That is the whole secret, and it has kept forgers poor for two centuries.</p></section>
+<section id="bath"><div data-ff="marbled" data-ff-opts='{"inks":["#1d2f4f","#8f2b24","#d39a3b","#2c5a55"],"seed":"Hartwell"}'><div class="label"><h2>Hartwell<br>&amp; Daughter</h2><p>Bookbinders. Repairs by post.</p></div></div></section>
+<section id="fair"><div data-ff="wood-type"><h2 data-ff-type>Saturday</h2><p data-ff-type>Eleven horses &amp;</p><p data-ff-type>one brass band</p></div><small>Gates at two. Children free, dogs on a lead. The hall if it rains.</small></section>
+<section id="run"><figure data-ff="slit-sheet" role="img" aria-label="A horse and its rider at a gallop"><img src="photographs/sample-gallop.webp" data-ff-frames="6" data-ff-across="3" alt="" width="2280" height="960"></figure><h2>It runs as fast<br>as you read</h2></section>
+<section id="loom" data-ff="hanging-threads"><img data-ff-picture src="photographs/sample-ember.webp" alt="Walkers on an orange dune, sand blowing off its crest" width="1500" height="1000"><h2>Cloth takes<br>its colours<br>from a place</h2><p data-ff-clear>Each spring we stand on one ridge at one hour and take one line of what is there, from edge to edge.</p><p data-ff-clear>Two hundred colours, in their order, become two hundred threads. Nothing is chosen.</p></section>
+</main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

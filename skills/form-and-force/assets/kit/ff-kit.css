@@ -7,7 +7,7 @@
    page's text and background). */
 
 /* Arrivals: hidden for the moment between the module loading and the part mounting, never longer. */
-.ff-js:not(.ff-safe) :is([data-ff="liquid-mark"], [data-ff="written"]):not([data-ff-mounted]), :is([data-ff="liquid-mark"], [data-ff="written"])[data-ff-held]{ visibility: hidden; }
+.ff-js:not(.ff-safe) :is([data-ff="liquid-mark"], [data-ff="written"], [data-ff="carved-bar"], [data-ff="from-the-edge"]):not([data-ff-mounted]), :is([data-ff="liquid-mark"], [data-ff="written"], [data-ff="carved-bar"], [data-ff="from-the-edge"])[data-ff-held]{ visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .ff-js [data-ff], .ff-js [data-ff] > * { visibility: visible !important; }
 }
@@ -221,15 +221,6 @@ html.ff-arrive[data-motion="reduce"]::before { display: none; }
 .ff-here { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--ff-ground, Canvas); outline: 1px solid var(--ff-ink, currentColor); pointer-events: none; }
 @media (max-width: 760px) { [data-ff="thumb-index"].is-live { --ff-tab: 24px; } [data-ff="thumb-index"].is-live a { padding-left: 10px; background-clip: content-box !important; border-top-color: transparent; } [data-ff="thumb-index"].is-live[data-side="left"] a { padding: 0 10px 0 0; } .ff-here { left: 10px; } [data-side="left"] > .ff-here { left: 0; right: 10px; } }
 
-/* as-long-as-you-have: the lengths stand in the sentence that asks for them. */
-.ff-lengths { display: inline-flex; flex-wrap: wrap; gap: 0 0.7em; }
-.ff-lengths label { position: relative; display: inline-flex; align-items: baseline; gap: 0.35em; min-height: 44px; cursor: pointer; color: var(--ff-muted, inherit); }
-.ff-lengths input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.ff-lengths label > span { border-bottom: 2px solid transparent; }
-.ff-lengths label:has(:checked) { color: var(--ff-ink, inherit); } .ff-lengths label:has(:checked) > span { border-color: var(--ff-accent, currentColor); }
-.ff-lengths label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
-.ff-lengths small { font: 400 15px/1 var(--font-text, inherit); letter-spacing: 0; font-variant-numeric: tabular-nums; }
-
 /* live-sentence: a field is a word in the sentence, with a line under it that says it can be changed. */
 [data-ff="live-sentence"] :is(input[type="number"], input[type="text"], select) { box-sizing: border-box; min-width: max(44px, 0.72em); max-width: 100%; margin: 0; padding: 0; font: inherit; letter-spacing: inherit; color: var(--ff-accent-text, inherit); background: none; border: 0; border-bottom: 0.05em solid currentColor; border-radius: 0; appearance: none; -webkit-appearance: none; -moz-appearance: textfield; cursor: pointer; }
 [data-ff="live-sentence"] select { padding-right: 0.36em; background: linear-gradient(to top right, transparent 50%, currentColor 0) right 0.12em top 58% / 0.12em 0.12em no-repeat, linear-gradient(to top left, transparent 50%, currentColor 0) right 0 top 58% / 0.12em 0.12em no-repeat; }
@@ -263,24 +254,7 @@ html.ff-arrive[data-motion="reduce"]::before { display: none; }
 [data-ff="part-lines"].is-live [data-ff-name] { transition: color var(--dur-quick, 220ms); }
 [data-ff="part-lines"].has-open li:not(.is-open) [data-ff-name] { color: var(--ff-muted, color-mix(in oklab, currentColor 55%, transparent)); }
 
-/* regroup: a grid of links until the part runs, then works standing along an axis. */
-[data-ff="regroup"] [data-ff-questions] { display: none; }
-[data-ff="regroup"].is-live [data-ff-questions] { display: flex; flex-wrap: wrap; }
-[data-ff="regroup"] [data-ff-field] { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
-[data-ff="regroup"].is-live { position: relative; }
-[data-ff="regroup"].is-live [data-ff-field] { display: block; position: relative; }
-[data-ff="regroup"].is-live [data-ff-field] > * { position: absolute; left: 0; top: 0; will-change: transform; }
-[data-ff="regroup"].is-live [data-ff-field] a { position: relative; display: block; height: 100%; }
-[data-ff="regroup"].is-live [data-ff-field] img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ff-axis { position: relative; height: 34px; border-top: 1px solid currentColor; }
-.ff-axis span { position: absolute; top: 10px; left: 0; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ff-axis span:first-child { transform: none; left: 0 !important; }
-.ff-axis span:last-child:not(:first-child) { transform: none; left: auto !important; right: 0; }
-[data-ff="regroup"].is-down { display: grid; }
-[data-ff="regroup"].is-down > * { grid-column: 1; }
-[data-ff="regroup"].is-down .ff-axis { grid-row: 2; border: 0; height: 0; pointer-events: none; }
-[data-ff="regroup"].is-down [data-ff-field] { grid-row: 2; }
-[data-ff="regroup"].is-down .ff-axis span { left: 0 !important; right: 0 !important; transform: none; border-top: 1px solid var(--ff-line, currentColor); padding-top: 8px; }
+/* Words for a screen reader only. */
 .ff-said { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* view-travel: the view, the plate that moves in it, and the small whole. */
@@ -294,31 +268,6 @@ html.ff-arrive[data-motion="reduce"]::before { display: none; }
 .ff-plate-map > img, .ff-plate-map > svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ff-plate-map > i { will-change: transform; position: absolute; box-sizing: border-box; border: 2px solid var(--ff-accent, #111); }
 .ff-plate-whole[hidden] { display: inline-block; visibility: hidden; }   /* its place is kept: the list stays under the hand */
-
-/* cost-lines: the graph is drawn from the table. */
-.ff-cost-foot label { display: block; }
-.ff-cost-foot input { display: block; height: 32px; accent-color: var(--ff-accent, currentColor); }
-[data-ff="cost-lines"] [data-ff-graph] svg { display: block; width: 100%; height: var(--ff-graph, min(56vh, 520px)); overflow: visible; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
-.ff-cost-rule { stroke: var(--ff-line, #ccc); stroke-width: 1; }
-.ff-cost-floor { stroke: var(--ff-ink, currentColor); stroke-width: 1; }
-.ff-cost-scale { font-size: 13px; fill: var(--ff-muted, #555); font-variant-numeric: tabular-nums; }
-.ff-cost-line { fill: none; stroke: var(--ff-muted, #777); stroke-width: 1.5; }
-.ff-cost-low { fill: none; stroke: var(--ff-accent, #111); stroke-width: 5; stroke-linejoin: round; }
-.ff-cost-stop { fill: var(--ff-ground, #fff); stroke: var(--ff-muted, #777); stroke-width: 1.5; }
-.ff-cost-name { font-size: 15px; fill: var(--ff-muted, #555); }
-.ff-cost-name.is-low { fill: var(--ff-ink, currentColor); font-weight: 600; }
-.ff-cost-here { stroke: var(--ff-ink, currentColor); stroke-width: 1; }
-.ff-cost-dot { fill: var(--ff-muted, #777); }
-.ff-cost-dot.is-low { fill: var(--ff-ground, #fff); stroke: var(--ff-accent, #111); stroke-width: 4; }
-.ff-cost-n { font-size: 15px; font-weight: 600; fill: var(--ff-ink, currentColor); }
-
-/* open-hours: the band of the day. */
-.ff-band { position: relative; height: var(--ff-band, 56px); margin-bottom: 28px; background: var(--ff-surface, color-mix(in oklab, currentColor 9%, transparent)); }
-.ff-band span { position: absolute; top: 0; bottom: 0; transform-origin: 0 50%; background: var(--ff-accent, currentColor); }
-.ff-band small { position: absolute; top: calc(100% + 7px); transform: translateX(-50%); font-size: 13px; font-variant-numeric: tabular-nums; }
-.ff-band small:first-of-type { transform: none; }
-.ff-band small:last-of-type { transform: translateX(-100%); }
-.ff-band i { position: absolute; top: -10px; bottom: -10px; width: 3px; margin-left: -1.5px; background: var(--ff-ink, currentColor); box-shadow: 0 0 0 2px var(--ff-ground, #fff); }
 
 /* raking-light: the lamp's slider lies on the picture's foot and shows itself to the keyboard and to a finger. */
 [data-ff="raking-light"] { position: relative; overflow: hidden; }
@@ -448,7 +397,7 @@ html[data-motion="reduce"] [data-ff="menu-bands"].is-live :is(li, img, span, sma
 [data-ff="flow-round"] [data-ff-thing] { margin: 0; }
 [data-ff="flow-round"] [data-ff-thing] img { display: block; width: 100%; height: auto; -webkit-user-drag: none; }
 [data-ff="flow-round"]:not(.is-live) [data-ff-thing] { float: right; margin: 0 0 1em 1.4em; }
-[data-ff="flow-round"].is-live { overflow: clip; overflow-clip-margin: 12vw; }
+[data-ff="flow-round"].is-live { overflow-x: clip; overflow-y: visible; }
 [data-ff="flow-round"].is-live [data-ff-thing] { position: absolute; z-index: 2; left: 0; top: 0; will-change: transform; }
 [data-ff="flow-round"].is-live .ff-held-thing { cursor: grab; touch-action: pan-y; } [data-ff="flow-round"].is-live .ff-held-thing:active { cursor: grabbing; }
 [data-ff="flow-round"].is-live [data-ff-text] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -458,3 +407,81 @@ html[data-motion="reduce"] [data-ff="menu-bands"].is-live :is(li, img, span, sma
 [data-ff="hung-line"].is-live { position: relative; display: block; height: var(--ff-rope-h, 56svh); }
 .ff-rope { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .ff-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* standpoint: the picture with its words, until the picture stands in pieces. */
+[data-ff="standpoint"] { position: relative; }
+[data-ff="standpoint"] [data-ff-picture] { margin: 0; }
+[data-ff="standpoint"] [data-ff-picture] img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="standpoint"]:not(.is-live) [data-ff-picture] { min-height: 80svh; display: grid; }
+[data-ff="standpoint"].is-live { height: 100svh; overflow: hidden; }
+[data-ff="standpoint"].is-live [data-ff-picture] { position: absolute; inset: 0; }
+:where([data-ff="standpoint"].is-live) > :is([data-ff-before], [data-ff-after]) { position: absolute; z-index: 1; }
+.ff-sp-view { position: absolute; inset: 0; overflow: hidden; }
+.ff-sp-view > div { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.ff-sp-view i { position: absolute; background-repeat: no-repeat; backface-visibility: hidden; }
+.ff-sp-view i::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--far) * var(--apart, 1)); }
+
+/* cut-paper, cast-glass, darkroom: the photograph is there; the drawing lies over it, and the words over that. */
+:where([data-ff="cut-paper"], [data-ff="cast-glass"], [data-ff="darkroom"]) { position: relative; isolation: isolate; margin: 0; }
+:where([data-ff="cut-paper"], [data-ff="cast-glass"], [data-ff="darkroom"]) > .ff-canvas { z-index: -1; }
+:where([data-ff="cut-paper"], [data-ff="cast-glass"], [data-ff="darkroom"]) > [data-ff-behind] { z-index: -2; }
+:where([data-ff="cut-paper"], [data-ff="darkroom"]) > img:not([data-ff-behind]) { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-ff="cut-paper"].is-live > img, [data-ff="darkroom"].is-live > img { opacity: 0; }
+[data-ff="cast-glass"].is-live [data-ff-word] { opacity: 0; }
+[data-ff="opening"] > [data-ff="darkroom"] { position: absolute; inset: 0; }
+
+/* two-halves: the pictures one after another, whole, until the screen is cut. */
+[data-ff="two-halves"] [data-ff-pictures] { list-style: none; margin: 0; padding: 0; }
+[data-ff="two-halves"] [data-ff-pictures] img { display: block; width: 100%; height: auto; }
+[data-ff="two-halves"].is-live { position: relative; height: 100svh; overflow: hidden; }
+[data-ff="two-halves"].is-live [data-ff-pictures] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ff-th-half { position: absolute; left: 0; width: 100%; overflow: hidden; }
+.ff-th-half > div { position: absolute; inset: 0; will-change: transform; }
+.ff-th-half > div > div { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+.ff-th-half.is-below::after { content: ""; position: absolute; inset: 0 0 auto; height: 46%; background: linear-gradient(rgb(0 0 0 / 0.34), transparent); opacity: var(--ff-shade, 1); }
+.ff-th-half img { position: absolute; max-width: none; }
+[data-ff="two-halves"].is-live [data-ff-seam] { position: absolute; z-index: 2; left: 0; right: 0; top: var(--ff-seam, 50%); }
+[data-ff="two-halves"].is-live [data-ff-end] { position: absolute; z-index: 2; }
+
+/* held-to-light, marbled, slit-sheet, wood-type: the drawing is the ground, the words stand on it. */
+:where([data-ff="held-to-light"], [data-ff="marbled"], [data-ff="slit-sheet"], [data-ff="wood-type"]) { position: relative; isolation: isolate; }
+:where([data-ff="held-to-light"], [data-ff="marbled"], [data-ff="slit-sheet"], [data-ff="wood-type"]) > .ff-canvas { z-index: -1; }
+[data-ff="held-to-light"] :is([data-ff-mark], [data-ff-back]) { opacity: 0.12; } [data-ff="held-to-light"] [data-ff-back] { transform: scaleX(-1); } [data-ff="held-to-light"].is-live :is([data-ff-mark], [data-ff-back]) { opacity: 0; pointer-events: none; }
+[data-ff="opening"] > :is([data-ff="held-to-light"], [data-ff="marbled"], [data-ff="slit-sheet"]) { position: absolute; inset: 0; }
+[data-ff="slit-sheet"] { margin: 0; } [data-ff="slit-sheet"].is-live :is([data-ff-frames], [data-ff-frame]) { opacity: 0; } [data-ff="slit-sheet"]:not(.is-live) > [data-ff-frame] ~ [data-ff-frame] { display: none; }
+[data-ff="wood-type"].is-live:not(:has([data-ff-type])), [data-ff="wood-type"].is-live [data-ff-type] { -webkit-text-fill-color: transparent !important; }
+/* hanging-threads: the picture on top, the threads below it, the words over both. */
+[data-ff="hanging-threads"] { position: relative; isolation: isolate; } [data-ff="hanging-threads"] > .ff-canvas { z-index: -1; inset: auto; } [data-ff="hanging-threads"] > [data-ff-picture] { display: block; width: 100%; object-fit: cover; }
+/* carved-bar: the words keep their box and stay to be read; the canvas has the bar, the slab, the letters and what falls. */
+[data-ff="carved-bar"] { position: relative; } [data-ff="carved-bar"]:is(span, h1, h2, h3, p, a) { display: block; width: fit-content; } [data-ff="carved-bar"].is-live { -webkit-text-fill-color: transparent; }
+[data-ff="carved-bar"] > img[data-ff-slab] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; } .ff-cb-layer { position: absolute; pointer-events: none; max-width: none; }
+/* from-the-edge: the thing in a room of its own, with as many plates behind it as it is thick, and its side. */
+[data-ff="from-the-edge"] { position: relative; display: block; } [data-ff="from-the-edge"].is-live { perspective: 1500px; }
+.ff-fe-thing, .ff-fe-body { display: block; position: relative; } .ff-fe-thing { transform-style: preserve-3d; } .ff-fe-body { overflow: hidden; } .ff-fe-body > img { display: block; width: 100%; height: auto; }
+.ff-fe-plate, .ff-fe-shine { position: absolute; inset: 0; } .ff-fe-plate, .ff-fe-side { background: var(--ff-rim, currentColor); } .is-round > .ff-fe-thing > * , .is-round .ff-fe-shine { border-radius: 50%; }
+.ff-fe-shine { opacity: 0; pointer-events: none; background: linear-gradient(to bottom, transparent calc(var(--ff-at, 0%) - 34%), #fff var(--ff-at, 0%), transparent calc(var(--ff-at, 0%) + 34%)); mix-blend-mode: soft-light; } .is-standing .ff-fe-shine { background: linear-gradient(to right, transparent calc(var(--ff-at, 0%) - 34%), #fff var(--ff-at, 0%), transparent calc(var(--ff-at, 0%) + 34%)); }
+.ff-fe-side { position: absolute; left: 0; right: 0; top: 50%; border-radius: 1px; } .is-standing > .ff-fe-side { inset: 0 auto 0 50%; }
+/* dots-to-works, and whatever waits with it. Without the kit it comes up by itself. */
+html.ff-opening [data-ff="dots-to-works"]:not(.is-waiting) [data-ff-work], html.ff-opening [data-ff-late] { opacity: 0; animation: ff-late-over 0s linear 7s forwards; } html.ff-opening-live :is([data-ff-work], [data-ff-late]) { animation: none !important; }
+[data-ff-late] { transition: opacity var(--dur-move, 450ms) var(--ease-enter, ease-out); } @keyframes ff-late-over { to { opacity: 1; } }
+/* word-on-the-line: a letter is three pictures of itself, head, stems and foot. */
+[data-ff="word-on-the-line"] [data-ff-chart] { position: relative; } [data-ff="word-on-the-line"] svg[data-ff-line] { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } [data-ff="word-on-the-line"] svg[data-ff-line] path { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; }
+[data-ff="word-on-the-line"].is-live [data-ff-word] { position: absolute; inset: 0; margin: 0; z-index: 1; letter-spacing: 0; } .ff-wl-over { z-index: 2; pointer-events: none; }
+.ff-wl-letter { position: absolute; top: 0; height: 100%; transform-origin: 0 0; white-space: pre; } .ff-wl-letter > i { position: absolute; left: 0; line-height: 1; font-style: inherit; transform-origin: 0 0; }
+.ff-js:not(.ff-safe) [data-ff="word-on-the-line"]:not([data-ff-mounted]) [data-ff-word], [data-ff="word-on-the-line"][data-ff-held] [data-ff-word] { visibility: hidden; }
+/* hand-over: the copies fly in a layer over both. */
+.ff-ho-air { position: absolute; inset: 0; z-index: 4; pointer-events: none; } .ff-ho-air > div { position: absolute; left: 0; top: 0; will-change: transform; } .ff-ho-air > div > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* bar-to-end: the end, held at the foot of the screen and seen through a window. */
+[data-ff="bar-to-end"].is-live { position: relative; z-index: 60; } [data-ff="bar-to-end"].is-live > .is-held { position: fixed; left: 0; right: 0; } [data-ff="bar-to-end"].is-live [data-ff-bar] { transform-origin: 0 0; } [data-ff="bar-to-end"]:is(:not(.is-live), .is-last) [data-ff-open] { visibility: hidden; }
+.ff-bt-shade { position: fixed; inset: 0; z-index: 59; background: #000; opacity: 0; pointer-events: none; }
+/* drawer: the geometry the turn depends on; colours, paper and type are the page's. */
+[data-ff="drawer"] { --ff-side: clamp(12px, 7vw, 120px); --ff-top: 38svh; --ff-step: clamp(52px, calc((100svh - var(--ff-top)) / var(--n, 4)), 124px); --ff-tab: 40px; position: relative; } [data-ff="drawer"].is-live { min-height: 100svh; overflow: clip; } [data-ff="drawer"].is-open { overflow-x: clip; overflow-y: visible; }
+[data-ff="drawer"].is-live > ol { position: absolute; inset: 0 0 auto; height: 100svh; margin: 0; padding: 0; list-style: none; } [data-ff="drawer"].is-open > :is(ol, [data-ff-head]) { pointer-events: none; } [data-ff="drawer"].is-open > [data-ff-head] { position: absolute; left: 0; right: 0; }
+[data-ff="drawer"].is-live [data-ff-folder] { position: absolute; left: var(--ff-side); right: var(--ff-side); top: calc(var(--ff-top) + var(--i) * var(--ff-step)); height: 110svh; box-sizing: border-box; background: var(--c); color: var(--k); border-radius: 8px 8px 0 0; cursor: pointer; transition: translate var(--dur-quick, 220ms); } [data-ff="drawer"].is-live:not(.is-open) [data-ff-folder]:hover { translate: 0 -10px; }
+[data-ff="drawer"].is-live [data-ff-folder] > a, .ff-dr-own, .ff-dr-side > a { position: absolute; box-sizing: border-box; display: block; background: var(--c); color: var(--k); text-align: center; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-ff="drawer"].is-live [data-ff-folder] > a { --w: min(27%, 260px); left: calc(28px + var(--s) * (var(--w) + 1.4%)); top: calc(1px - var(--ff-tab)); width: var(--w); height: var(--ff-tab); line-height: var(--ff-tab); padding: 0 11%; padding: 0 1.6em; clip-path: polygon(0 100%, 8% 12%, 11% 0, 89% 0, 92% 12%, 100% 100%); } [data-ff="drawer"].is-live :is([data-ff-folder] > a, .ff-dr-side > a):focus-visible { outline: 0; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; } [data-ff="drawer"].is-live:not(.is-open) [data-ff-folder]:has(a:focus-visible) { translate: 0 -10px; } [data-ff="drawer"].is-going { overflow: clip; height: 100svh; }
+[data-ff="drawer"].is-live > article { position: relative; z-index: 2; outline: 0; min-height: 100svh; box-sizing: border-box; padding: 14svh calc(var(--ff-tab) + clamp(12px, 2vw, 32px)) 10svh 0; } [data-ff="drawer"].is-live > article[hidden] { display: none; } [data-ff="drawer"].is-live > article.is-under { position: absolute; z-index: 1; inset: 0 0 auto; }
+.ff-dr-body { position: relative; background: var(--c); border-radius: 0 8px 8px 0; padding: 16px 16px 16px 0; } .ff-dr-front { position: absolute; inset: 0 0 auto; height: 100%; background: var(--c); border-radius: 0 8px 8px 0; visibility: hidden; z-index: 3; }
+.ff-dr-own, .ff-dr-side > a { --w: clamp(120px, 24svh, 220px); left: calc(100% - 1px); top: calc(28px + var(--s) * (var(--w) + 10px)); width: var(--ff-tab); height: var(--w); line-height: var(--ff-tab); padding: 1.4em 0; writing-mode: vertical-rl; clip-path: polygon(0 0, 88% 8%, 100% 11%, 100% 89%, 88% 92%, 0 100%); }
+.ff-dr-side > .ff-dr-back { position: absolute; background: none; clip-path: none; color: inherit; writing-mode: initial; top: auto; bottom: 100%; left: auto; right: 0; width: auto; height: auto; line-height: 1.2; padding: 0.8em 0; text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 760px) { [data-ff="drawer"] { --ff-side: 8px; --ff-tab: 36px; } [data-ff="drawer"].is-live [data-ff-folder] > a { --w: 30%; left: calc(12px + var(--s) * (var(--w) + 1%)); padding: 0 0.7em; } [data-ff="drawer"].is-live [data-ff-name] { padding-right: 48px; } }

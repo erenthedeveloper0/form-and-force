@@ -7,6 +7,7 @@
 // strokes: the letters are truly stretched, which a poster may do and a paragraph may not.
 // Under reduced motion all lines have the same share. opts: by ("scroll" | "hand" | "both", "both"), tall (share of the height the
 //       tall one takes, 0.68), gap (px between lines, 8), first (which line begins, 0)
+import { canvasFont } from './stage.js';
 export const meta = { gsap: ['ScrollTrigger'], runsStill: true };
 
 export default async function mount(el, o, { gsap, ScrollTrigger, tokens, still, coarse }) {
@@ -17,7 +18,7 @@ export default async function mount(el, o, { gsap, ScrollTrigger, tokens, still,
   const inner = lines.map((l) => { const s = document.createElement('span'); s.className = 'ff-tl-ink'; s.append(...l.childNodes); l.append(s); return s; });
   const S = { at: o.first ?? 0 }; let box = [], W = 1, H = 1;
   const measure = () => {
-    W = el.clientWidth; H = el.clientHeight; const cs = getComputedStyle(el), x = document.createElement('canvas').getContext('2d'); x.font = `${cs.fontStyle} ${cs.fontWeight} 200px ${cs.fontFamily}`; if ('letterSpacing' in x) x.letterSpacing = `${(parseFloat(cs.letterSpacing) || 0) / parseFloat(cs.fontSize) * 200}px`;
+    W = el.clientWidth; H = el.clientHeight; const cs = getComputedStyle(el), x = document.createElement('canvas').getContext('2d'); x.font = canvasFont(cs, 200); if ('letterSpacing' in x) x.letterSpacing = `${(parseFloat(cs.letterSpacing) || 0) / parseFloat(cs.fontSize) * 200}px`;
     box = inner.map((s) => { const up = getComputedStyle(s).textTransform === 'uppercase', t = s.textContent.trim(), m = x.measureText(up ? t.toLocaleUpperCase(el.closest('[lang]')?.lang || undefined) : t); return { l: m.actualBoundingBoxLeft / 200, w: (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / 200, a: m.actualBoundingBoxAscent / 200, h: (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 200, f: m.fontBoundingBoxAscent / 200, g: m.fontBoundingBoxDescent / 200 }; });
     // Set at the size that is right for the width, so only the height is stretched and the raster stays fine.
     inner.forEach((s, i) => { s.style.fontSize = `${W / box[i].w}px`; }); draw();

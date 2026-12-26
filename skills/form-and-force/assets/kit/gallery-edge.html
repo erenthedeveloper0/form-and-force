@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: a line that was a record all the time</title>
+<!-- The preloader is the record on its side, as thick as it is. It turns, and is the first thing on the page. The words are
+     samples, the photographs are CC0 (photographs/credits.json) and hold the place of yours. -->
+<script>try{sessionStorage.ffOpened||matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('ff-opening')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #e8542a; --ff-ink: #180d0a; --ff-rim: #180d0a; --font-display: 'Bricolage Grotesque', system-ui, sans-serif; --gut: clamp(16px, 2.2vw, 38px); --dur-scene: 1000ms; --ease-move: cubic-bezier(0.7, 0, 0.15, 1); --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 400 clamp(18px, 1.3vw, 23px)/1.36 var(--font-display); } body { margin: 0; overflow-x: clip; } p, h1, h2, ul { margin: 0; padding: 0; } a { color: inherit; }
+  .disc { display: block; position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; background: url(photographs/sample-spiral.webp) 50% 50% / cover; }
+  .disc::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 0 17%, #0003 17.2% 17.6%, transparent 17.8%), conic-gradient(from 24deg, #fff0 0 6%, #fff5 11%, #fff0 17% 50%, #fff4 60%, #fff0 67%), repeating-radial-gradient(circle, #0000 0 2px, #0002 2.4px 3px); box-shadow: inset 0 0 0 0.35vw #180d0a99; }
+  .disc::after { content: ''; position: absolute; inset: 48.9%; border-radius: 50%; background: var(--ff-ground); }
+  [data-ff="opening"] .wait { width: min(64vw, 66svh); } [data-ff="opening"] p { position: absolute; left: 0; right: 0; top: calc(50% + 1.4em); text-align: center; }
+  .top { position: relative; min-height: 100svh; overflow: clip; padding: var(--gut); display: grid; align-content: space-between; }
+  .top h1 { position: relative; z-index: 1; font: 700 clamp(4.6rem, 14.4vw, 17rem)/0.78 var(--font-display); font-stretch: 75%; letter-spacing: -0.03em; } .top .play { position: absolute; right: -7vw; bottom: -13vw; width: min(74vw, 128svh); }
+  .top .play .disc { animation: go 24s linear infinite paused; } .top .play:is(:hover, :focus-visible) .disc { animation-play-state: running; } .play:focus-visible { outline: 4px solid; outline-offset: 6px; border-radius: 50%; } @keyframes go { to { rotate: 1turn; } } .top p { position: relative; z-index: 1; max-width: 13em; }
+  .shelf { background: #180d0a; color: #f6e7dc; padding: 9vw var(--gut); --ff-rim: #f6e7dc; } .shelf h2 { font: 500 clamp(1.7rem, 3vw, 3.6rem)/1.02 var(--font-display); letter-spacing: -0.03em; max-width: 15em; margin-bottom: 6vw; } .shelf ul { list-style: none; display: flex; justify-content: space-between; gap: 1vw; } .shelf a { display: block; width: 22vw; } .shelf li p { margin-top: 1em; }
+  .shelf li:nth-child(2) .disc { background-image: url(photographs/sample-oculus.webp); } .shelf li:nth-child(3) .disc { background-image: url(photographs/sample-pinkshore.webp); } .shelf li:nth-child(4) .disc { background-image: url(photographs/sample-leaf.webp); } .shelf .disc::after { background: #180d0a; }
+  @media (max-width: 760px) { .top .play { width: 132vw; right: -44vw; bottom: -20vw; } .top h1 { font-size: 27vw; } .top { align-content: start; gap: 6vw; } .shelf ul { flex-wrap: wrap; gap: 9vw 4vw; } .shelf li { width: 43vw; } .shelf a { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .top .play .disc { animation: none; } }
+</style>
+</head>
+<body>
+<div data-ff="opening" data-ff-opts='{"leave":"through","least":1.2}'><div class="wait" data-ff-into="#record"><div data-ff="from-the-edge" data-ff-opts='{"round":true,"thick":7}'><span class="disc"></span></div></div><p>A hundred and eighty grams, seen from the side</p></div>
+<main>
+<section class="top"><h1>Nineteen<br>minutes<br>a side</h1><a class="play" href="#shelf" aria-label="The first record: Stairs, going down"><span class="disc" id="record"></span></a><p>Slow records, pressed one at a time in a former swimming bath.</p></section>
+<section class="shelf" id="shelf"><h2>They stand on their edge. Put a hand on one.</h2><ul><li><a href="#shelf" data-ff="from-the-edge" data-ff-opts='{"axis":"y","round":true,"start":"hand","thick":6}'><span class="disc"></span></a><p>Stairs, going down</p></li><li><a href="#shelf" data-ff="from-the-edge" data-ff-opts='{"axis":"y","round":true,"start":"hand","thick":6}'><span class="disc"></span></a><p>What the roof lets in</p></li><li><a href="#shelf" data-ff="from-the-edge" data-ff-opts='{"axis":"y","round":true,"start":"hand","thick":6}'><span class="disc"></span></a><p>Tide, both sides</p></li><li><a href="#shelf" data-ff="from-the-edge" data-ff-opts='{"axis":"y","round":true,"start":"hand","thick":6}'><span class="disc"></span></a><p>Greenhouse, 4 a.m.</p></li></ul></section>
+</main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

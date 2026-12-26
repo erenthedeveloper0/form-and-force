@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: sky-from-elsewhere</title>
+<!-- Kit section "sky-from-elsewhere". The screen is cut along the horizon: above it the sky of one place, below it the ground of another. Scrolling moves the two halves in opposite directions through a set of photographs, and they make countries that do not exist, until at the last stop both halves show the same picture and the place is real. Part: two-halves. Pairs with opening, waterline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..700&amp;family=Manrope:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="../ff-kit.css">
+<style data-ff-demo>
+  :root { --ff-ground: #101114; --ff-ink: #fffaf0; --font-display: 'Unbounded', system-ui, sans-serif; --font-text: 'Manrope', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); } body { margin: 0; }
+  .ff-credit { margin: 0; padding: 20px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); opacity: .75; }
+</style>
+<style data-ff-layout>
+  [data-ff-section="sky-from-elsewhere"] {
+    --gut: clamp(16px, 2.4vw, 40px);
+    & h2 { margin: 0; font: 400 clamp(30px, 5.4vw, 104px)/1 var(--font-display); letter-spacing: -.055em; }
+    & [data-ff="two-halves"] li p { margin: 0; font: 500 clamp(17px, 1.3vw, 22px)/1.35 var(--font-text); }
+    & [data-ff-seam] { padding: .22em var(--gut) 0; }
+    & [data-ff-end] { inset: auto var(--gut) var(--gut); display: flex; justify-content: space-between; align-items: end; gap: var(--gut); } & [data-ff-end] p { margin: 0; max-width: 26ch; font: 500 clamp(17px, 1.3vw, 22px)/1.35 var(--font-text); } & a { color: inherit; text-underline-offset: .3em; }
+    @media (max-width: 760px) { & [data-ff-end] { flex-direction: column; align-items: start; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="sky-from-elsewhere">
+  <div data-ff="two-halves" data-ff-opts='{"above":[4,1,2,3,0],"below":[1,3,4,2,0]}'>
+    <ul data-ff-pictures>
+      <li style="--h:.44"><img src="../photographs/sample-dusk.webp" alt="Dunes at dusk, a mountain range behind them" width="1500" height="844"></li>
+      <li style="--h:.6"><img src="../photographs/sample-peak.webp" alt="A mountain behind a line of firs" width="1500" height="1050"></li>
+      <li style="--h:.285"><img src="../photographs/sample-seadune.webp" alt="A sea of dunes in low sun" width="1500" height="1125"></li>
+      <li style="--h:.635"><img src="../photographs/sample-ripple.webp" alt="Grass on a rippled dune under a black sky" width="1500" height="1000"></li>
+      <li style="--h:.6"><img src="../photographs/sample-ember.webp" alt="Walkers on an orange dune, sand blowing off the ridge" width="1500" height="1000"></li>
+    </ul>
+    <h2 data-ff-seam>Nobody has been here</h2>
+    <div data-ff-end><h2>Except here</h2><p>Tarn Basin, the last week of October, at ten past five. <a href="#join">Four places left</a></p></div>
+  </div>
+</section>
+</main>
+<p class="ff-credit">A sample company. Photographs: CC0, see photographs/credits.json.</p>
+<script type="module" src="../ff-kit.js"></script>
+</body>
+</html>

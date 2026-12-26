@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: billing-block</title>
+<!-- Kit section "billing-block". A first screen that is a film poster: key art to all four edges, the title as tall as the picture's calm part, and at the foot everybody who made it, set the way a poster sets it: names tall and narrow, what they did a third of that height on the same line. The title burns out of the picture as it arrives. CSS only. Pairs with opening, through-cloud.
+     Ported from taste-skill (https://github.com/Leonxlnx/taste-skill @ bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb,
+     skills/taste-skill/assets/layout/hero-keyart-lockup.html), Copyright (c) 2026 Leonxlnx, MIT: ../licenses/taste-skill.txt.
+     Changed: a photograph as key art, a title that burns out of it, a real billing block instead of a platform line, own layout, type, copy and tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;family=Oswald:wght@300..600&amp;display=swap">
+<style data-ff-demo>
+  :root { --ff-ground: #020f0e; --ff-ink: #ffe9e2; --ff-accent: #ffb9d8; --font-display: 'Six Caps', Impact, sans-serif; --font-text: 'Oswald', 'Arial Narrow', sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); } body { margin: 0; }
+  .ff-credit { margin: 0; padding: 20px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); opacity: .75; }
+</style>
+<style data-ff-layout>
+  [data-ff-section="billing-block"] {
+    --gut: clamp(16px, 2.4vw, 40px);
+    position: relative; height: 100svh; min-height: 620px; overflow: clip; isolation: isolate;
+    & img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 70%; animation: bb-near 9s cubic-bezier(.1, .5, .2, 1) backwards; } &::after { content: ""; position: absolute; z-index: -1; inset: 60% 0 0; background: linear-gradient(transparent, rgb(2 12 11 / .86) 62%); }
+    /* the letters take their light from the picture: screen over the dark, burnt out over the fire */
+    & h1 { position: absolute; left: 0; right: 0; top: -1svh; margin: 0; text-align: center; white-space: nowrap; font: 400 min(92svh, 51vw)/1 var(--font-display); color: var(--ff-ink); mix-blend-mode: difference; animation: bb-burn 2.2s cubic-bezier(.2, .7, .2, 1) backwards; }
+    & .bb-foot { position: absolute; inset: auto var(--gut) var(--gut); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 18px calc(var(--gut) * 2); }
+    & .bb-bill { margin: 0; font: 400 clamp(27px, 2.7vw, 52px)/1.06 var(--font-display); letter-spacing: .055em; text-transform: uppercase; text-wrap: pretty; } & small { font: 400 .42em/1 var(--font-text); letter-spacing: .02em; text-transform: none; opacity: .85; }
+    & .bb-foot a { color: inherit; font: 400 clamp(19px, 1.6vw, 28px)/1.2 var(--font-text); text-underline-offset: .32em; text-decoration-thickness: 1px; white-space: nowrap; } & .bb-foot a:is(:hover, :focus-visible) { color: var(--ff-accent); } & a:focus-visible { outline: 2px solid; outline-offset: 5px; }
+    @media (max-width: 760px) { & h1 { white-space: normal; font-size: 74vw; line-height: .98; top: 3svh; } & .bb-foot { grid-template-columns: 1fr; } & .bb-bill { font-size: 29px; } }
+    @media (prefers-reduced-motion: reduce) { & img, & h1 { animation: none; } }
+  }
+  @keyframes bb-near { from { scale: 1.14; } } @keyframes bb-burn { from { opacity: 0; filter: blur(26px) brightness(2.4); letter-spacing: .05em; } }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="billing-block" aria-labelledby="bb-h">
+  <img src="../photographs/sample-smoke.webp" alt="Violet smoke and sparks rising in the dark" width="1500" height="1000">
+  <h1 id="bb-h">Nine Poles</h1>
+  <div class="bb-foot"><p class="bb-bill"><small>a film by</small> Judit Sárosi <small>with</small> Ilse Brandt <small>and</small> Tomás Reál <small>camera</small> Ade Olu <small>cut by</small> Hanna Frey <small>music</small> Pál Kos <small>sound</small> Mio Ek <small>produced by</small> Night Shift</p><a href="#near">In cinemas from 3 October</a></div>
+</section>
+</main>
+<p class="ff-credit">A sample film; every name is invented. Photograph: Sören Sandbothe, CC0, see photographs/credits.json.</p>
+</body>
+</html>

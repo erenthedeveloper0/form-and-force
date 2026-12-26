@@ -194,9 +194,17 @@ class Mutations(unittest.TestCase):
         write(self.root, "docs/screenshot.png", "fake image")
         self.assertError("publication safety", "docs/screenshot.png", "provenance")
 
-    def test_the_kit_ships_no_photograph(self):
+    def test_the_kit_ships_no_photograph_without_its_credit(self):
+        """A picture has to be free, credited and known by its name, or it would travel from the kit into somebody's site."""
         write(self.root, f"{vr.KIT_ASSETS}photos/harbour.webp", "fake image")
-        self.assertError("publication safety", "photos/harbour.webp", "the kit ships no photographs")
+        self.assertError("publication safety", "photos/harbour.webp", "only free photographs")
+        credit = {"file": "sample-harbour.webp", "by": "Somebody", "page": "https://example.org/harbour", "licence": "CC BY-NC 4.0"}
+        path = f"{vr.KIT_ASSETS}photographs/credits.json"
+        write(self.root, f"{vr.KIT_ASSETS}photographs/sample-harbour.webp", "fake image")
+        write(self.root, path, json.dumps({"photographs": [credit]}))
+        self.assertError("publication safety", "sample-harbour.webp", "only free photographs")
+        write(self.root, path, json.dumps({"photographs": [{**credit, "licence": "CC0 1.0"}]}))
+        self.assertNotIn("sample-harbour.webp", " ".join(map(str, errors(self.root, "publication safety"))))
 
     def test_machine_specific_path(self):
         write(self.root, "docs/notes.md", "Saved to /" + "Users/someone/Desktop/out.txt\n")

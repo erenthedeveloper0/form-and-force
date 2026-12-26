@@ -71,7 +71,7 @@ def ported(kit):
     return rows
 
 
-KINDS = {"moments": "moment", "surfaces": "surface", "openings": "composition", "sections": "section"}
+KINDS = {"moments": "moment", "surfaces": "surface", "sections": "section"}
 
 
 def counts():

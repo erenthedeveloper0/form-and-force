@@ -491,7 +491,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Measure: does content exist before the loader would end? Then remove the loader.
 - **Content:** Useful information during the wait (title, date, instructions). **Motion:** The exit transition continues into the first scene. **Responsive:** The mobile budget is strict; never longer than the real load. **A11y:** `aria-busy`/status text; respects reduced motion.
 - **States:** Slow network, error (retry), cached revisit (skip entirely).
-- **Build:** `Promise.all` on real asset loads; LoadingManager for three.js.
+- **Build:** `Promise.all` on real asset loads; LoadingManager for three.js. Kit parts: `opening`, `carved-bar`, `from-the-edge`, `dots-to-works`.
 - **Test:** `slop_scan` fake-progress rule; throttled load. **Severity:** C (fake percentages); A otherwise.
 - **Example:** Timer-based 0–100% counter → the poster frame with the title and a thin bar tied to glTF bytes loaded; skipped on revisit.
 
@@ -591,7 +591,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Removal test: is meaning lost without the motion?
 - **Content:** Short phrases only. **Motion:** ≤ 1 s; interruptible; no re-play on every scroll. **Responsive:** Simplify on mobile. **A11y:** Accessible label on the parent and `aria-hidden` on the split pieces; reduced motion = static.
 - **States:** Fonts not yet loaded (split after `document.fonts.ready`).
-- **Build:** SplitText with accessibility handling or a manual `aria-label`; revert on cleanup. Kit parts: `part-lines`, `hung-line`.
+- **Build:** SplitText with accessibility handling or a manual `aria-label`; revert on cleanup. Kit parts: `part-lines`, `hung-line`. For a line of real data: `word-on-the-line`.
 - **Test:** Screen-reader reading of the heading. **Severity:** A (C if text becomes unreadable to assistive tech).
 - **Example:** Every heading letter-staggered → only the closing line "Books closed." stamps in once, like the reconciliation stamp in the product.
 
@@ -995,7 +995,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Does the presentation format come from the medium?
 - **Content:** Captions, credits, dates. **Motion:** Shared-element transition from thumbnail to view. **Responsive:** Swipe in the lightbox; pinch-zoom allowed. **A11y:** Alt text; dialog semantics for the lightbox; focus return.
 - **States:** Loading high-res, error, video items.
-- **Build:** Responsive images; preload the next image.
+- **Build:** Responsive images; preload the next image. Kit parts: `coil`, `long-take`, `hung-prints`. To read: `the-hang`, `one-horizon`.
 - **Test:** Keyboard through the lightbox. **Severity:** A (C if the lightbox traps or fails keyboard).
 - **Example:** Masonry with hover-zoom → a film-strip index for a production house, opening a full-frame viewer with credits.
 
@@ -1079,7 +1079,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Does each case state an outcome?
 - **Content:** Real outcomes, permissions. **Motion:** Transition from index to case keeps the hero image (shared element). **Responsive:** Index filters into a sheet. **A11y:** Headings structure; captions.
 - **States:** —
-- **Build:** CMS model with required outcome fields.
+- **Build:** CMS model with required outcome fields. Kit parts: `drawer`, `one-of-many`. To read: `light-table`, `tracing-sheets`.
 - **Test:** Find a relevant case in 2 taps on a phone. **Severity:** A.
 - **Example:** Image grid → index rows with client, discipline, year and outcome line; each opens with the same image morphing into the case header.
 
@@ -1169,7 +1169,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Decide:** Which attributes do users filter by (logs, research)?
 - **Content:** Facet labels in user language. **Motion:** Results update without jumping; loading indicated. **Responsive:** A bottom sheet with apply and reset on mobile. **A11y:** Grouped checkboxes; result count announced.
 - **States:** Applied, no results, loading, error.
-- **Build:** URL search params as source of truth. Kit part, for an index of work: `regroup`. To read: `sorted-by-the-question`.
+- **Build:** URL search params as source of truth.
 - **Test:** Filters change results; back button restores them. **Severity:** C if they don't filter.
 - **Example:** Decorative "Filter" button → facets for Status (12) · Client (34) · Period, with chips and "Clear all".
 
@@ -1672,7 +1672,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Decide:** 2D image swap vs 3D: is the 3D worth the load for this product?
 - **Content:** Option descriptions and availability. **Motion:** Preview transitions keep orientation; reduced = cross-fade. **Responsive:** Preview on top, options in a sheet. **A11y:** Options as radio groups; preview changes described in text.
 - **States:** Loading a variant image, unavailable combination, out of stock.
-- **Build:** Preload likely variants; lazy 3D after the poster.
+- **Build:** Preload likely variants; lazy 3D after the poster. To read: `the-sentence-is-the-control`, `stands-on-its-choices`.
 - **Test:** Every option combination valid. **Severity:** A (C if the preview misrepresents the product).
 - **Example:** Colour dots with a static photo → glaze chips that change the cup render and show "Ships in 3 weeks (hand-dipped)".
 
@@ -1927,7 +1927,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** A first-time user finds any page in < 3 s.
 - **Content:** —. **Motion:** Per identity. **Responsive:** Has a conventional mobile form. **A11y:** Navigation semantics; keyboard.
 - **States:** —
-- **Build:** Kit part: `plan-key`.
+- **Build:** Real links on the drawing or the photograph itself; the same links as a list for everybody else. Kit part, for one photograph with parts: `view-travel`. To read: `test-strip`.
 - **Test:** Timed findability. **Severity:** A.
 - **Example:** —
 
@@ -1939,7 +1939,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** Reference-distance test.
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** Full keyboard and screen-reader support.
 - **States:** —
-- **Build:** Plain links in one list; the signature is how that list is drawn, never what it needs to work. Kit parts: `thumb-index`, `menu-bands`. To read: `name-as-doors`, `house-of-rooms`.
+- **Build:** Plain links in one list; the signature is how that list is drawn, never what it needs to work. Kit parts: `thumb-index`, `menu-bands`. To read: `name-as-doors`, `test-strip`.
 - **Test:** —. **Severity:** A.
 - **Example:** —
 
@@ -2105,7 +2105,7 @@ The level of polish must stay consistent beyond the homepage.
 - **Decide:** What would a user who reached the bottom want next?
 - **Content:** Real links. **Motion:** Minimal; a big footer reveal effect is an award-site default. **Responsive:** Link groups collapse into disclosures. **A11y:** `footer` landmark; link group headings.
 - **States:** —
-- **Build:** —
+- **Build:** Plain links and one action. Kit part: `bar-to-end`. To read: `lit-windows`.
 - **Test:** Dead links. **Severity:** A (C if links are dead).
 - **Example:** A generic link dump → "Close your next month in three days. Start a trial ·" plus a compact index, address and status page link.
 

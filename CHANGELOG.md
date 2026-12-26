@@ -2,6 +2,41 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.7.1] - 2026-12-26
+
+A body for every screen. 0.7.0 cleared the kit; this release fills the room with things Claude does not reach by itself: words carved from their own loading bar, a name whose letters are as long as the sea is deep, paper marbled while one watches, a photograph in sheets of cut paper, a word of cast glass, openings whose every mark turns into something on the page. Two rounds of research stand behind it, one in the crafts and one among pages that had won Awwwards' Site of the Day, and three websites were built to see whether it all holds.
+
+What was found, built and turned down, and why, is in [decisions](docs/development/decisions.md#071-a-body-for-every-screen). **It has not been compared blind**, neither with 0.7.0 nor with Claude alone.
+
+### Added
+- **Eight moments.** `word-on-the-line`: letters that reach down to a real line, a depth, a height, a day of prices. `dots-to-works`: while the page loads every work that has arrived is a dot in its own colours, and the row of dots becomes the page. `from-the-edge`: the line that loads was a record all the time. `hand-over`: what a sentence names lands in the tool below. `drawer`: a file drawer of projects. `bar-to-end`: the bar at the foot grows into the end of the page. `standpoint`: shards that are a photograph from one place only. `two-halves`: two pictures that meet in the middle and pass.
+- **Nine surfaces.** `carved-bar`, `cast-glass`, `wood-type`, `marbled`, `held-to-light`, `hanging-threads`, `cut-paper`, `darkroom` and `slit-sheet`.
+- **Eight sections**, whole screens to take apart: `one-horizon`, `sky-from-elsewhere`, `before-and-behind`, `light-table`, `the-hang`, `test-strip`, `tracing-sheets` and `lit-windows`, an end of the page with somebody at home.
+- **The whole kit at a glance.** `kit.mjs look` without a name prints a line for each entry and names four pictures that show all of them moving. The skill walks through it once, with an idea and before a plan.
+- **[surfaces.md](skills/form-and-force/references/surfaces.md)**: how a picture, a word or a page gets a body, what each treatment is good for, where it breaks, and how to make one of your own.
+- **The WordPress Photo Directory** as a source of `assets.mjs search`: large photographs of today, all CC0, none with a face in it. It answers when Wikimedia Commons is too busy and Openverse has no searches left.
+- **Three websites** made with this version ([examples](examples/README.md)): Stilt, architects for steep ground; Firn, whose frost is a battery; Small Hours, photographs seen by eyes that get used to the dark. Each says what it took from the kit, what it turned down and what is weak in it.
+
+### Changed
+- **Openings and sections are one kind of entry.** `compositions/` is gone; `name-as-doors` and `billing-block` moved, `camera-on-the-thing` and `the-sentence-is-the-control` were rebuilt.
+- **The kit is played with real photographs**, all CC0 or public domain and credited, in place of the drawn stand-ins. No command copies one into a project.
+- **`kit.mjs find`** answers a wide wish ("something for the first screen") with everything that has its place there, and knows more everyday words. Some hundred and thirty needs guard it.
+- **The plan says how each screen is made**: taken, changed, joined, or one's own.
+- Every surface draws at 1.5 device pixels at most. Four that are made of letters or hairlines go to 2, and say why.
+- `opening` takes a part that can be driven from outside, so that a surface can be finished exactly when the page is ready.
+
+### Removed
+- **Fifteen entries**: the moments `regroup`, `cost-lines`, `open-hours` and `as-long-as-you-have`, six sections and five openings. `find` and `show` answer with what to do instead ([the list](docs/reference/kit.md#what-left-the-kit)).
+- The drawn placeholders, but for one invented map.
+
+### Fixed
+- **`flow-round`** sets its text round the thing at full size when motion is turned off, and no longer widens a phone's page.
+- **`look`, `check` and `audit_page`** no longer call the slices from which a part draws a letter "letters cut off".
+- **`audit_page` measures a turned picture by itself**, not by the box around it, so a leaning photograph is no longer "out of proportion". It reads a control under a pinned scene once the scene has caught up, and counts lazy pictures above the fold from the top of the page.
+
+### Upgrading
+Nothing to do. Parts that a project already has are its own files, and `kit.mjs add` keeps retired ones working. Whoever wants a removed entry for a new project finds it in the tag `form-and-force--v0.7.0`.
+
 ## [0.7.0] - 2026-12-26
 
 A smaller kit, and a better one. The kit had grown to 119 entries, and many of them were things Claude writes well by itself in twenty lines, or ideas that every site had in the year they were made. Offered beside the strong parts they were taken as often, and pages came out more ordinary with the kit than without it. This release looked at every entry moving, in a browser, and asked one question: would a page be better for having it? 54 left. 65 stayed, five were made new, and the search says so when it has nothing.

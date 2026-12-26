@@ -31,7 +31,9 @@ Worth it when the thing is hard to get right, when more than one kind of site co
    Put it in a real page as well: several faults of the parts made for 0.6.1 showed only there.
 5. Code from elsewhere keeps its `origin` in the catalogue, its header, and its licence in `assets/kit/licenses/`. Run `sync_docs.py`, which writes the [notices](../../THIRD_PARTY_NOTICES.md).
 
-A page to read (`sections/`, `compositions/`) shows one construction one would not think of. A well-made ordinary section is not worth an entry.
+A page to read (`sections/`) shows one construction one would not think of. A well-made ordinary section is not worth an entry. After any change to the entries run `node tooling/kit_overview.mjs`: it plays them all again and draws the four pictures that `kit.mjs look` names.
+
+A sample photograph goes into `photographs/` only when anybody may use it for anything, with nobody recognisable in it. Its name begins with `sample-`, and `credits.json` says who made it and where it is.
 
 To take a part out, move it from `entries` to `retired` in the catalogue: what it `was`, the `words` people ask for it with, and what to do `now`. Delete its files, its styles and its place on the gallery page. `test_kit.py` finds what is left of it.
 

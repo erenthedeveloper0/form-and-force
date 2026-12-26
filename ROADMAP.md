@@ -4,7 +4,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 ## Now: more evidence
 
-- **0.7.0 against Claude alone, and against 0.6.0.** Movement, the moment and a much smaller kit were made by building and looking, and have not been compared blind yet. The commands are in [evaluation](docs/development/evaluation.md#going-on).
+- **0.7.1 against Claude alone, and against 0.6.0.** Movement, the moment, a smaller kit and its new surfaces and sections were made by building and looking, and have not been compared blind yet. The commands are in [evaluation](docs/development/evaluation.md#going-on).
 - **The other briefs.** The [comparison](docs/development/evaluation.md) has eight, and only some of them have been built. The rest, and a second run of each, say whether the first results hold.
 - **People as judges.** The judge is a model. The same pairs, without names, shown to designers and to people who are not.
 - **What the second round is worth.** A page with the skill costs more. The same briefs with one round and with two show how much of the gain comes from looking again.
@@ -22,7 +22,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 - **The browser's own**: view transitions and scroll-driven animation where the browser has them, with the GSAP parts as the fallback.
 - **More on the lit stage**: 3D models from open collections with fitting materials, and a camera that follows the scroll.
-- **Kit parts that nobody takes.** 0.7.0 made the kit smaller by its maker's judgement. What real sessions use and what they leave is the better argument for the next cut.
+- **Kit parts that nobody takes.** 0.7.0 and 0.7.1 chose by their maker's judgement. What real sessions use and what they leave is the better argument for the next cut.
 
 ## Next: coverage
 

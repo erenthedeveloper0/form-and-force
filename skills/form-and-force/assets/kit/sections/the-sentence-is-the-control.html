@@ -4,42 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Section: the-sentence-is-the-control</title>
-<!-- Kit section "the-sentence-is-the-control". One sentence at display size holds the values that matter; each can be changed where it stands, and the drawing beside it answers at once. Mounts live-sentence. -->
+<!-- Kit section "the-sentence-is-the-control". An order said as one sentence, and the thing that is ordered hanging beside it, already as large as was asked for. Every value stands in the sentence and can be changed there; the print grows on the wall next to a chair, the sum follows. Mounts live-sentence; the rest is CSS that reads its numbers (--v-w) and its choices (data-v-of, data-v-on). Pairs with the-hang, light-table. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..700&amp;family=Funnel+Sans:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..600&amp;display=swap">
 <link rel="stylesheet" href="../ff-kit.css">
 <style data-ff-demo>
   /* Shown when the section is opened on its own; a page brings its own tokens. */
-  :root { --ff-ground: #e9f0e1; --ff-surface: #d3dfc6; --ff-ink: #17240f; --ff-muted: #51624a; --ff-line: #9bae8c; --ff-accent: #e4572e; --ff-accent-text: #b5380f; --ff-on-accent: #fff; --font-display: 'Funnel Display', system-ui, sans-serif; --font-text: 'Funnel Sans', system-ui, sans-serif; }
+  :root { --ff-ground: #a3c4d9; --ff-ink: #10222e; --ff-accent: #10222e; --ff-accent-text: #a3230d; --ff-on-accent: #fff; --font-display: 'Gabarito', system-ui, sans-serif; --font-text: 'Gabarito', system-ui, sans-serif; }
   html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); }
   body { margin: 0; }
-  .ff-credit { margin: 0; padding: 24px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); color: var(--ff-muted); }
+  .ff-credit { margin: 0; padding: 20px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); }
 </style>
 <style data-ff-layout>
   [data-ff-section="the-sentence-is-the-control"] {
-    box-sizing: border-box; --gut: clamp(16px, 2.4vw, 40px);
-    min-height: 100svh; padding: 8vh var(--gut) var(--gut); display: grid; grid-template-rows: 1fr auto; row-gap: 5vh;
-    & .sc-say { margin: 0; max-width: 19ch; font: 400 clamp(36px, 7vw, 140px)/1.06 var(--font-display); letter-spacing: -0.04em; } & .sc-say output { font-weight: 600; }
-    & .sc-foot { display: grid; grid-template-columns: 1fr auto; gap: 24px var(--gut); align-items: end; } & .sc-foot p { margin: 0; max-width: 46ch; font: 400 17px/1.5 var(--font-text); color: var(--ff-muted); }
-    /* the hedge is drawn from the same numbers: --v-m metres long, --v-h centimetres high, one stem for each plant; a person of 170 cm for scale */
-    & .sc-draw { --u: min(calc((100vw - 2 * var(--gut)) / 31), 46px); position: relative; grid-column: 1 / -1; display: flex; align-items: end; gap: calc(var(--u) * 0.7); height: calc(var(--u) * 2.6); border-bottom: 2px solid var(--ff-ink); } & .sc-draw svg { flex: none; height: calc(var(--u) * 1.7); width: auto; } & .sc-hedge { flex: none; width: calc(var(--v-m, 12) * var(--u)); max-width: calc(100% - var(--u) * 1.8); height: calc(var(--v-h, 180) / 100 * var(--u)); transition: width var(--dur-move, 450ms) var(--ease-move, ease), height var(--dur-move, 450ms) var(--ease-move, ease);
-      background: radial-gradient(ellipse 60% 70% at 50% 46%, var(--leaf, #3f6b2a) 62%, transparent 66%) 0 100% / calc(var(--u) / 2.5) 100%, linear-gradient(#5b4327, #5b4327) calc(var(--u) / 5 - 1px) 100% / calc(var(--u) / 2.5) 30%; background-repeat: repeat-x; } &[data-v-kind="26"] .sc-hedge, & [data-v-kind="26"] .sc-hedge { --leaf: #7d8f2f; } & [data-v-kind="34"] .sc-hedge { --leaf: #1f4a35; }
-    @media (max-width: 760px) { & .sc-say { font-size: 40px; } & .sc-foot { grid-template-columns: 1fr; } }
+    /* --cm: one centimetre of the wall. The widest print and the chair have to fit beside the words. */
+    --gut: clamp(16px, 2.4vw, 40px); --cm: min(100svh / 268, 60vw / 236); --floor: 44; --eye: 150;
+    & .sc-wall { position: relative; box-sizing: border-box; min-height: 100svh; overflow: clip; isolation: isolate; background: radial-gradient(58vw 90svh at 74% 30%, rgb(255 250 236 / .55), transparent 72%), linear-gradient(transparent 60%, rgb(0 20 40 / .16)), var(--ff-ground); }
+    & .sc-wall::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: calc(var(--floor) * var(--cm)); background: linear-gradient(rgb(0 0 0 / .3), transparent 26%), repeating-linear-gradient(91deg, rgb(60 30 10 / .22) 0 1px, transparent 1px 13vw), linear-gradient(#a97b52, #c69a6e); box-shadow: 0 calc(var(--cm) * -9) 0 #e6eff4, 0 calc(var(--cm) * -9.5) 0 rgb(0 20 40 / .25); }
+    & .sc-say { position: relative; z-index: 2; margin: 0; padding: calc(var(--gut) * 1.2) var(--gut); max-width: 8.6em; font: 500 clamp(36px, 5.5vw, 106px)/1.04 var(--font-display); letter-spacing: -.03em; } & .sc-say output { font-weight: 600; }
+    & .sc-more { position: absolute; z-index: 2; left: var(--gut); bottom: calc(var(--floor) * var(--cm) + 13 * var(--cm)); margin: 0; max-width: 25em; font: 400 17px/1.42 var(--font-text); }
+    /* the print: its middle hangs at eye level whatever its size, and what it is printed on decides its edge */
+    & .sc-print { position: absolute; left: 71%; bottom: calc((var(--floor) + var(--eye)) * var(--cm)); translate: -50% 50%; width: calc(var(--v-w, 140) * var(--cm)); transition: width var(--dur-slow, 900ms) var(--ease-move, cubic-bezier(.3, .9, .25, 1)); box-shadow: 0 calc(var(--cm) * 1.2) calc(var(--cm) * 1.6) rgb(0 20 40 / .32), 0 calc(var(--cm) * 5) calc(var(--cm) * 11) rgb(0 20 40 / .34); }
+    & .sc-print img { grid-area: 1 / 1; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; opacity: 0; transition: opacity var(--dur-move, 450ms); } & .sc-print { display: grid; background: #fbf8f1; } & .sc-print::after { content: ""; grid-area: 1 / 1; z-index: 1; pointer-events: none; opacity: 0; transition: opacity var(--dur-move, 450ms); }
+    & [data-v-of="1"] .sc-print img:nth-child(1), & [data-v-of="2"] .sc-print img:nth-child(2), & [data-v-of="3"] .sc-print img:nth-child(3), & [data-ff]:not(.is-live) .sc-print img:nth-child(1) { opacity: 1; }
+    & [data-v-on="1.9"] .sc-print { padding: calc(var(--cm) * 6); outline: calc(var(--cm) * 1.6) solid #2a1a10; }
+    & [data-v-on="2.6"] .sc-print::after { opacity: 1; background: linear-gradient(112deg, rgb(255 255 255 / .5) 8%, rgb(255 255 255 / .08) 30%, transparent 31% 62%, rgb(255 255 255 / .16) 63% 72%, transparent 73%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6); }
+    & [data-v-on="2.2"] .sc-print::after { opacity: .5; mix-blend-mode: soft-light; background: repeating-linear-gradient(0deg, #fff 0 1px, #000 1px 3px), repeating-linear-gradient(90deg, #fff 0 1px, #000 1px 3px); background-blend-mode: difference; }
+    & .sc-chair { position: absolute; left: 90%; bottom: calc((var(--floor) - 24) * var(--cm)); height: calc(94 * var(--cm)); width: auto; translate: -50%; filter: drop-shadow(calc(var(--cm) * -7) calc(var(--cm) * 1.5) calc(var(--cm) * 3) rgb(40 20 0 / .5)); }
+    @media (max-width: 760px) {
+      --cm: min(100svh / 340, 100vw / 236); --floor: 62; --eye: 122;
+      & .sc-wall { min-height: max(100svh, 700px); } & .sc-say { font-size: clamp(36px, 11.4vw, 60px); } & .sc-print { left: 45%; } & .sc-chair { left: 83%; bottom: calc((var(--floor) - 40) * var(--cm)); } & .sc-more { position: static; padding: var(--gut); max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { & .sc-print, & .sc-print img { transition: none; } }
   }
 </style>
 </head>
 <body>
 <main>
 <section data-ff-section="the-sentence-is-the-control" aria-labelledby="sc-h">
-  <h2 id="sc-h" class="ff-said">What a hedge costs</h2>
-  <div data-ff="live-sentence" data-ff-opts='{"sum":[[180],[2.5,"m","kind"],[0.11,"m","h"]],"round":5,"format":{"style":"currency","currency":"EUR","maximumFractionDigits":0}}' style="display:contents">
-    <p class="sc-say">I want <input type="number" name="m" value="12" min="2" max="28" aria-label="Metres"> metres of <select name="kind" aria-label="Plant"><option value="18">hornbeam</option><option value="26">beech</option><option value="34">yew</option></select>, as high as <select name="h" aria-label="Height"><option value="80">my hip</option><option value="120">my chest</option><option value="180" selected>my hat</option><option value="230">my brother</option></select>. That is <output data-ff-sum aria-live="polite">€960</output>.</p>
-    <div class="sc-foot"><p>Planted, watered in and staked, with 2.5 plants to the metre. What does not come up in the first spring is replaced, and we do not discuss whose fault it was.</p>
-      <div class="sc-draw" aria-hidden="true"><svg viewBox="0 0 34 100"><path fill="#17240f" d="M9 9c0-5 3-9 8-9s8 4 8 9h3v2H6V9zM10 12h14c0 6-3 10-7 10s-7-4-7-10zM7 25c3-2 17-2 20 0 3 3 4 18 3 32h-4l-1-20v63h-6l-2-40-2 40H9V37L8 57H4C3 43 4 28 7 25z"/></svg><div class="sc-hedge"></div></div></div>
+  <h2 id="sc-h" class="ff-said">Order a print</h2>
+  <div data-ff="live-sentence" data-ff-opts='{"sum":[[28],[1,"w","on"]],"round":5,"format":{"style":"currency","currency":"EUR","maximumFractionDigits":0}}'>
+    <div class="sc-wall">
+      <p class="sc-say">I want <select name="of" aria-label="Picture"><option value="1">the ridge</option><option value="2">the glacier</option><option value="3">the leaf</option></select>, <input type="number" name="w" value="140" min="40" max="180" step="10" aria-label="Centimetres wide"> centimetres wide, on <select name="on" aria-label="Printed on"><option value="1.9">paper</option><option value="2.2">linen</option><option value="2.6">glass</option></select>, for <output data-ff-sum aria-live="polite">€295</output>.</p>
+      <div class="sc-print" aria-hidden="true"><img src="../photographs/sample-ember.webp" alt="" width="1500" height="1000"><img src="../photographs/sample-ice.webp" alt="" width="1280" height="642"><img src="../photographs/sample-leaf.webp" alt="" width="1500" height="1125"></div>
+      <img class="sc-chair" src="../photographs/sample-chair-cane.webp" alt="" width="434" height="900">
+      <p class="sc-more">The chair is 94 centimetres high. Paper comes framed, linen on a stretcher, glass with four quiet hooks, all of it within three weeks.</p>
+    </div>
   </div>
 </section>
 </main>
-<p class="ff-credit">A sample nursery; the prices are invented, the sum is really worked out.</p>
+<p class="ff-credit">A sample shop. Photographs: CC0; chair: The Cleveland Museum of Art, CC0; see photographs/credits.json.</p>
 <script type="module" src="../ff-kit.js"></script>
 </body>
 </html>

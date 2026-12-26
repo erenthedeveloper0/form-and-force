@@ -122,6 +122,16 @@ ALLOWED_MEDIA = {
     "examples/austre/site/fonts/federo-400.woff2": "Federo, SIL OFL 1.1 (examples/austre/site/fonts/Federo-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
     **{f"examples/{site}/first-screen.webp": f"the first screen of examples/{site}/site, photographed here (skur's holds a photograph by VV Nincic, CC BY 2.0)" if site == "skur"
        else f"the first screen of examples/{site}/site, photographed here" for site in ("austre", "skur", "vakt")},
+    **{f"examples/{site}/site/fonts/{face}-{weight}.woff2": f"{name}, SIL OFL 1.1 (examples/{site}/site/fonts/{face}-OFL.txt), the Latin subset as served by Google Fonts"
+       for site, face, name, weights in (
+           ("stilt", "SofiaSans", "Sofia Sans", ("400", "500")), ("stilt", "SofiaSansExtraCondensed", "Sofia Sans Extra Condensed", ("800", "900")),
+           ("small-hours", "HedvigLettersSerif", "Hedvig Letters Serif", ("400",)), ("small-hours", "HedvigLettersSans", "Hedvig Letters Sans", ("400",))) for weight in weights},
+    **{f"examples/{site}/first-screen.webp": f"the first screen of examples/{site}/site, photographed here, with its CC0 photograph" for site in ("stilt", "firn", "small-hours")},
+    **{f"examples/{site}/site/img/{file}.webp": f"CC0 1.0, WordPress Photo Directory; author and page in examples/{site}/site/img/credits.json"
+       for site, files in (("stilt", ("hill", "hill-tall", "ground", "road", "fog", "green", "scree")), ("firn", ("hill", "hill-soft", "wind")),
+                           ("small-hours", ("fog", "street", "bus", "crossing", "train", "moon-a", "moon-b", "stars", "ferry", "moth", "moth-small"))) for file in files},
+    "examples/firn/site/fonts/MonaSans.woff2": "Mona Sans, SIL OFL 1.1 (examples/firn/site/fonts/MonaSans-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
+    **{f"examples/firn/site/img/{file}.webp": "computed for the page: when the frost reaches each point (upper half) and how thick it is (lower half)" for file in ("frost", "frost-tall")},
     "examples/austre/site/img/stair.webp": "CC0 1.0, https://www.rawpixel.com/image/6049570/free-public-domain-cc0-photo",
     "examples/austre/site/img/walls.webp": "CC0 1.0, https://www.rawpixel.com/image/3287689/free-photo-image-automobile-abies-architecture",
     "examples/austre/site/img/steps.webp": "Manjil Aryal, CC0 1.0, https://wordpress.org/photos/photo/476695e5be/",
@@ -131,9 +141,23 @@ ALLOWED_MEDIA = {
 # Rendered brand files are original artwork. A rendered file is accepted when
 # this manifest, written by brand/build.mjs, records its exact SHA-256.
 BRAND_MANIFEST = "brand/manifest.json"
-# The kit ships no picture of anything. Its pages show drawn placeholders that say what belongs there, so a
-# photograph can never travel from the kit into somebody's site.
+# The kit plays its parts with real photographs, because nobody can judge a part by a poor picture. Each has to stand in
+# photographs/credits.json with its author, its source and a licence that asks for nothing; its name begins with sample-, by
+# which kit.mjs check finds it on somebody's site. The overview is made of films of the kit's own pages.
 KIT_ASSETS = f"{SKILL}/assets/kit/"
+KIT_FREE = ("CC0 1.0", "Public domain")
+
+
+def kit_media(root):
+    """What the kit may ship: the credited photographs and the overview its index names."""
+    def data(rel):
+        path = Path(root, KIT_ASSETS, rel)
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    photographs = {f"{KIT_ASSETS}photographs/{p['file']}" for p in data("photographs/credits.json").get("photographs", [])
+                   if p.get("licence") in KIT_FREE and p.get("by") and p.get("page") and p["file"].startswith("sample-")}
+    return photographs | {f"{KIT_ASSETS}overview/{name}" for name in data("overview/index.json")}
+
+
 # Files allowed past MAX_FILE_BYTES, with the reason.
 LARGE_FILES = {"brand/source/storyboard.png": "the maintainer's original storyboard, kept byte for byte"}
 MAX_FILE_BYTES = 1024 * 1024
@@ -725,7 +749,7 @@ def brand_manifest(root, files):
 
 def check_publication(root, files):
     rendered, out = brand_manifest(root, files)
-    published = set(files)
+    published, kit = set(files), kit_media(root)
     for rel, digest in sorted(rendered.items()):
         if rel not in published:
             out.append(err(BRAND_MANIFEST, f"lists {rel}, which is not published; re-run node brand/build.mjs"))
@@ -738,9 +762,9 @@ def check_publication(root, files):
                 out.append(err(rel, f"{why} must not be published; add it to .gitignore"))
                 break
         ext = os.path.splitext(rel)[1].lower()
-        if ext in MEDIA_EXTENSIONS and rel not in ALLOWED_MEDIA and rel not in rendered:
+        if ext in MEDIA_EXTENSIONS and rel not in ALLOWED_MEDIA and rel not in rendered and rel not in kit:
             if rel.startswith(KIT_ASSETS):
-                out.append(err(rel, "the kit ships no photographs or films; draw a labelled placeholder (assets/kit/placeholders/)"))
+                out.append(err(rel, "the kit ships only free photographs named sample-… that photographs/credits.json credits, and the overview its index.json names"))
                 continue
             reason = "third-party website screenshot" if rel.startswith("research/captures/") else "media file"
             out.append(err(rel, f"{reason} without recorded license provenance (see CONTRIBUTING.md)"))

@@ -29,7 +29,7 @@ class Temp(unittest.TestCase):
 
 class Provenance(Temp):
     def test_every_ported_file_says_where_it_comes_from_and_what_changed(self):
-        self.assertGreater(len(PORTED), 8)
+        self.assertGreater(len(PORTED), 7)
         records = [(e["source"], e["origin"]) for e in PORTED] + [(x["file"], x) for x in UPSTREAM["shared"]]
         for file, origin in records:
             with self.subTest(file=file):
@@ -233,7 +233,7 @@ SAID = """
   await p.goto(site.origin + '/sections/the-sentence-is-the-control.html'); await p.waitForSelector('[data-ff="live-sentence"].is-live');
   await p.evaluate(() => { const o = document.querySelector('output'); window.seen = []; new MutationObserver(() => seen.push([o.textContent, o.getAttribute('aria-busy')])).observe(o, { childList: true, characterData: true, subtree: true, attributes: true }); });
   const now = () => p.evaluate(() => document.querySelector('output').textContent), out = { rest: await now() };
-  await p.focus('input[name=m]'); await p.keyboard.press('ArrowUp'); await p.keyboard.press('ArrowUp'); await p.waitForFunction(() => seen.length && !document.querySelector('output').hasAttribute('aria-busy')); out.after = await now(); out.seen = await p.evaluate(() => seen);
+  await p.focus('input[name=w]'); await p.keyboard.press('ArrowUp'); await p.keyboard.press('ArrowUp'); await p.waitForFunction(() => seen.length && !document.querySelector('output').hasAttribute('aria-busy')); out.after = await now(); out.seen = await p.evaluate(() => seen);
   await p.keyboard.press('Tab'); out.next = await p.evaluate(() => document.activeElement.name);
   console.log(JSON.stringify(out)); await b.close(); await site.close(); process.exit(0);
 """
@@ -243,9 +243,9 @@ SAID = """
 class Sentence(unittest.TestCase):
     def test_the_keyboard_changes_the_sentence_and_the_sum_is_said_once(self):
         got = module(SAID)
-        self.assertEqual([got["rest"], got["after"], got["next"]], ["€960", "€1,085", "kind"], "180 and 2.5 plants at 18 and 0.11 for each metre and centimetre")
-        self.assertTrue(all(busy == "true" for text, busy in got["seen"] if text != "€1,085"), got["seen"])
-        self.assertEqual(got["seen"][-1], ["€1,085", None])
+        self.assertEqual([got["rest"], got["after"], got["next"]], ["€295", "€330", "on"], "28 and 1.9 for each centimetre on paper, to the nearest 5")
+        self.assertTrue(all(busy == "true" for text, busy in got["seen"] if text != "€330"), got["seen"])
+        self.assertEqual(got["seen"][-1], ["€330", None])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Hours, photographs taken between one and five in the morning</title>
+<meta name="description" content="A magazine of night photographs. Keep still, and your eyes get used to the dark.">
+<link rel="stylesheet" href="ff-kit/ff-kit.css"><link rel="stylesheet" href="fonts.css">
+<style>
+:root { --night: #050405; --torch: #ff4a2e; --ground: var(--night); --ink: var(--torch); --edge: clamp(16px, 2.6vw, 44px); --peep: clamp(14px, 1.7vw, 27px); }
+.lit { --ground: #fff; --ink: #121012; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; } body { overflow-x: clip; font: 400 clamp(1.08rem, 1rem + .38vw, 1.42rem)/1.38 'Hedvig Letters Sans', 'Helvetica Neue', sans-serif; }
+h1, h2, .big { font-family: 'Hedvig Letters Serif', Georgia, serif; font-weight: 400; letter-spacing: -.035em; line-height: .92; } h2 { font-size: clamp(3rem, 7.4vw, 8.4rem); text-wrap: balance; } h2 + p { margin-top: 1.2em; }
+p { text-wrap: pretty; } a { color: inherit; text-underline-offset: .14em; text-decoration-thickness: 1.5px; } :focus-visible { outline: 3px solid var(--torch); outline-offset: 4px; }
+.pic { position: relative; overflow: hidden; background: #000; } .pic img, .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; } .js .pic:not(.has-eye) img { opacity: 0; } .has-eye img { visibility: hidden; }
+
+.switch { position: fixed; z-index: 9; top: var(--edge); right: var(--edge); width: 58px; height: 86px; border: 0; padding: 0; cursor: pointer; border-radius: 5px; background: #0d0b0c; box-shadow: 0 0 0 1px #1f1a1b, 0 1px 0 1px #2a2324; }
+.switch i { position: absolute; inset: 13px 12px; border-radius: 3px; background: linear-gradient(#171314, #0b0909); box-shadow: 0 0 0 1px #000, inset 0 -7px 7px -5px #000, inset 0 1px 0 #332a2b; } .switch b { position: absolute; left: 50%; top: 21px; width: 12px; height: 5px; margin-left: -6px; border-radius: 3px; background: #ff5a38; box-shadow: 0 0 9px 2px rgb(255 70 40 / .75), 0 0 26px 8px rgb(255 60 30 / .28); }
+.lit .switch { background: linear-gradient(135deg, #fdfdfc, #e9e8e4); box-shadow: 0 0 0 1px #d9d7d1, 0 6px 12px -5px rgb(0 0 0 / .35); } .lit .switch i { background: linear-gradient(#e9e7e2, #fbfaf8); box-shadow: 0 0 0 1px #c9c6be, inset 0 8px 8px -6px rgb(0 0 0 / .28), inset 0 -1px 0 #fff; } .lit .switch b { background: #c9b3ac; box-shadow: none; }
+.switch { transition: width .4s cubic-bezier(.2,.8,.2,1), right .4s cubic-bezier(.2,.8,.2,1); } .switch::before { content: ''; position: absolute; inset: -8px 0 -8px -16px; } .away .switch:not(:hover, :focus-visible) { right: 0; width: calc(var(--peep) + 14px); border-left: 14px solid transparent; background-clip: padding-box; border-radius: 19px 0 0 19px; box-shadow: none; } .away .switch:not(:hover, :focus-visible) b { width: 7px; margin-left: -4px; } .away .switch:not(:hover, :focus-visible) i { inset: 13px 3px; }
+.away .guest { right: -6px; width: 64px; }
+.guest { position: fixed; z-index: 10; top: calc(var(--edge) + 74px); right: calc(var(--edge) + 34px); width: 96px; transform: rotate(-24deg); filter: drop-shadow(0 5px 4px rgb(0 0 0 / .3)); pointer-events: none; }
+
+.cover { position: relative; height: 100svh; min-height: 600px; overflow: hidden; } .cover .pic { position: absolute; inset: 0; } .cover .pic img { object-position: 50% 53%; } .cover h1 { position: absolute; left: calc(var(--edge) - .04em); bottom: .06em; font-size: 19.4vw; line-height: .8; letter-spacing: -.055em; white-space: nowrap; } .cover p { position: absolute; left: var(--edge); top: var(--edge); max-width: 17em; font-size: clamp(1.2rem, 1rem + 1vw, 2rem); line-height: 1.18; }
+/* The words stand in the dark part of the picture: the lid is the last thing to open, the wood is black. */
+.cover .pic::after { content: ''; position: absolute; inset: 0 0 45%; background: linear-gradient(#050405e6, #050405d9 38%, #05040500); pointer-events: none; }
+.stars .pic::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(#05040500, #050405d9 52%, #050405); pointer-events: none; }
+.lit .cover .pic { inset: 0 0 21vw 0; } .lit .cover p { color: #fff; }
+
+.street { display: grid; grid-template-columns: 1fr 52vw; column-gap: 5vw; margin-top: 24vh; } .street .pic { grid-column: 2; aspect-ratio: 1500 / 1720; } .street div:last-child { grid-column: 1; grid-row: 1; padding-left: var(--edge); align-self: end; } .street p { max-width: 21em; }
+.wheels { position: relative; margin-top: 26vh; display: grid; grid-template-columns: 66vw 1fr; } .wheels .bus { aspect-ratio: 3 / 2; } .wheels .say { padding: 0 var(--edge) 0 4vw; align-self: start; margin-top: -1vw; } .wheels h2 { margin-left: -13vw; position: relative; z-index: 2; margin-top: -.46em; } .wheels .say p { max-width: 17em; margin-left: 1vw; } .wheels .train { grid-column: 1 / -1; width: 44vw; aspect-ratio: 16 / 9; margin: -7vw var(--edge) 0 auto; z-index: 1; } .wheels .also { grid-column: 1 / -1; margin: 1em var(--edge) 0 auto; width: 44vw; }
+.moth { margin: 24vh var(--edge) 0; } .moth [data-ff-text] { font-family: 'Hedvig Letters Serif', serif; letter-spacing: -.025em; line-height: 1.02; } .moth [data-ff=flow-round] { height: 122vh; } .moth [data-ff-thing] { width: 46vw; }
+.crossing { margin-top: 20vh; } .crossing .pic { height: 58vw; } .crossing div:last-child { display: grid; grid-template-columns: 1fr 24em; gap: 4vw; padding: 1.6rem var(--edge) 0; align-items: start; } .crossing h2 + p { margin-top: .5em; }
+.moon { margin-top: 26vh; } .moon .two { display: grid; grid-template-columns: 1fr 1fr; } .moon .pic { aspect-ratio: 1100 / 1240; } .moon .under { display: grid; grid-template-columns: 1fr 1fr; padding-top: 1rem; } .moon .under p { padding: 0 var(--edge); } .moon .under p:first-child { text-align: right; } .moon h2 { text-align: center; padding: 0 var(--edge); margin-bottom: .55em; }
+.stars { position: relative; margin-top: 26vh; height: 118vh; } .stars .pic { position: absolute; inset: 0; } .stars div:last-child { position: absolute; left: var(--edge); right: var(--edge); bottom: 7vh; display: flex; justify-content: space-between; align-items: end; gap: 4vw; } .stars p { max-width: 20em; } .stars h2 { max-width: 7em; }
+.lit .stars { color: #fff; }
+.five { position: relative; color: #0c1420; background: linear-gradient(var(--ground), #2b3850 38vh, #7587a4 86vh, #7f8ea6); padding-top: 104vh; margin-top: -1px; } .five img { display: block; width: 100%; height: auto; -webkit-mask: linear-gradient(transparent, #000 26%); mask: linear-gradient(transparent, #000 26%); } .five .say { position: absolute; left: var(--edge); right: var(--edge); top: 78vh; } .five h2 { font-size: clamp(3.6rem, 12vw, 14rem); max-width: 6.4em; } .five .end { position: absolute; left: var(--edge); right: var(--edge); bottom: var(--edge); color: #fff; display: flex; justify-content: space-between; align-items: end; gap: 4vw; } .five .end p:first-child { font: 400 clamp(1.7rem, 3vw, 3.4rem)/1.06 'Hedvig Letters Serif', serif; letter-spacing: -.025em; max-width: 13em; } .five .end p:last-child { max-width: 25em; font-size: 1rem; }
+
+@media (max-width: 760px) {
+  .cover h1 { font-size: 34vw; white-space: normal; line-height: .76; bottom: .1em; } .cover p { max-width: 62vw; } .lit .cover .pic { inset: 0 0 58vw 0; } h2 { font-size: 14.5vw; } .switch { width: 52px; height: 78px; }
+  .street { display: block; margin-top: 16vh; } .street .pic { margin-left: 12vw; } .street div:last-child { padding: 1.4rem var(--edge) 0; } .wheels { display: block; margin-top: 20vh; } .wheels .bus { aspect-ratio: 1; width: 94vw; } .wheels .bus img { object-position: 22% 50%; } .wheels h2 { margin: -.5em 0 0; } .wheels .say { padding: 0 var(--edge); margin: 0; } .wheels .say p { margin-left: 0; max-width: none; } .wheels .train { width: 80vw; margin: 18vw 0 0 auto; aspect-ratio: 4 / 3; } .wheels .also { width: 80vw; margin-right: 0; padding-right: var(--edge); }
+  .moth [data-ff=flow-round] { height: 118vh; } .moth [data-ff-thing] { width: 74vw; } .crossing .pic { height: 118vw; } .crossing .pic img { object-position: 62% 50%; } .crossing div:last-child { display: block; } .crossing h2 + p { margin-top: 1em; } .moon .under p { font-size: 1rem; } .moon .pic { aspect-ratio: 1100 / 1900; } .moon .a img { object-position: 100% 50%; } .moon .b img { object-position: 0 50%; }
+  .stars div:last-child { display: block; } .five { padding-top: 92vh; } .five h2 { font-size: 19vw; } .five .end { display: block; } .five .end p:last-child { margin-top: 1.4em; font-size: .95rem; } .five img { height: 150vw; object-fit: cover; object-position: 50% 60%; } .guest { width: 74px; }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<button class="switch" type="button" role="switch" aria-checked="false" aria-label="Light"><i></i><b></b></button>
+<img class="guest" src="img/moth-small.webp" alt="" hidden>
+<header class="cover"><div class="pic"><img src="img/fog.webp" alt="A lamp behind a tree in thick fog, its light fanning out over the grass"></div><p>Photographs taken between one and five in the morning. Keep still for a moment, your eyes have to open first.</p><h1>Small Hours</h1></header>
+<main>
+<section class="street"><div class="pic"><img src="img/street.webp" alt="An empty cobbled street between old houses in Prague, lit by yellow lamps" loading="lazy"></div><div><h2>Ten past one, Prague</h2><p>The stones are wet from the machine that washes them. For about a quarter of an hour the street belongs to the lamps, and every one of them has two: the one on the wall and the one on the ground.</p></div></section>
+
+<section class="wheels"><div class="pic bus"><img src="img/bus.webp" alt="A small red bus with its blue inside lights on and nobody in it, in Vilnius" loading="lazy"></div><div class="say"><h2>Five to two, Vilnius</h2><p>The 89 goes to the station with every light on and nobody in it. It stops at each stop all the same.</p></div><div class="pic train"><img src="img/train.webp" alt="A train crossing a steel bridge in Tokyo, drawn out into a line of light" loading="lazy"></div><p class="also">In Tokyo it is another hour already. The train took four seconds to cross the bridge, and the shutter was open for all of them.</p></section>
+
+<section class="moth" aria-label="The moth"><div data-ff="flow-round" data-ff-opts='{"path":[[0.24,0.2,-28],[0.62,0.36,14],[0.34,0.6,-12],[0.7,0.82,24]],"hand":true}'><figure data-ff-thing><img src="img/moth.webp" alt="A giant silk moth with its wings spread, orange and pink with four pale half moons"></figure><p data-ff-text>She has no mouth. All she will ever eat she ate as a caterpillar, and it has to last for about a week. She does not fly to the lamp because she likes it. For a hundred million years the brightest thing at night was the sky, and a moth kept its back to it to know which way was up. Then somebody hung a light on a wall. Push her gently, she will let you.</p></div></section>
+
+<section class="crossing"><div class="pic"><img src="img/crossing.webp" alt="A crossing in Taipei in the rain, the signs lying in the wet road in blue and orange" loading="lazy"></div><div><h2>Half past two, Taipei</h2><p>It has rained since eleven. Each sign hangs once over the shop and lies once in the road, and the one in the road is the better one.</p></div></section>
+
+<section class="moon"><h2>Ten past three, twice</h2><div class="two"><div class="pic a"><img src="img/moon-a.webp" alt="The left half of the moon behind broken clouds" loading="lazy"></div><div class="pic b"><img src="img/moon-b.webp" alt="The right half of the moon over a lake with reeds" loading="lazy"></div></div><div class="under"><p>One stood in a car park.</p><p>One stood in the reeds.</p></div></section>
+
+<section class="stars"><div class="pic"><img src="img/stars.webp" alt="The Milky Way over the tops of dark trees" loading="lazy"></div><div><h2>Four, far from any town</h2><p>If you have kept still, you could count about two and a half thousand of them now. In a town it is a few dozen.</p></div></section>
+</main>
+<footer class="five"><div class="say"><h2>Five. The ferry is in.</h2></div><img src="img/ferry.webp" alt="A white ferry on a flat grey sea in the first light" loading="lazy" width="1600" height="1800"><div class="end"><p>The next issue is about bakers. <a href="mailto:awake@smallhours.example">Tell us if you are up.</a></p><p>A sample magazine: its texts and times are invented, the photographs are real. They come from the WordPress Photo Directory, CC0.</p></div></footer>
+<script src="ff-kit/ff-kit.bundle.js" defer></script>
+<script type="module" src="hours.js"></script>
+</body>
+</html>

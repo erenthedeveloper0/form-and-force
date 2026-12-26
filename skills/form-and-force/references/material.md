@@ -21,7 +21,7 @@ assets.mjs search "<what is in the picture, 2-4 words>" --count 12 [--orientatio
 assets.mjs get <id> <id> --to <image folder> --widths 1200,2400                                   # WebP in two sizes, and credits
 ```
 
-- **Search for things, not ideas**: "wet asphalt night", "concrete stairs shadow", not "innovation". Search for light: "dusk", "backlit", "fog". Use the archives: museums, observatories and libraries hold extraordinary public-domain pictures that no stock-fed page has.
+- **Search for things, not ideas**: "wet asphalt night", "concrete stairs shadow", not "innovation". Search for light: "dusk", "backlit", "fog". Use the archives: museums, observatories and libraries hold extraordinary public-domain pictures that no stock-fed page has. For today's streets, weather and hands-on places `--source wordpress` is the good one: large, CC0, and no faces; it wants few, plain words.
 - **Open the contact sheet and be severe.** Reject anything that looks like a stock photograph: smiles at a laptop, handshakes, a hand holding a phone, neon code. Several searches are normal. One great picture used three ways (whole, detail, dark) is better than six fair ones.
 - **Know what is in the picture.** An archive gives a title, not a warning: a memorial, a church, somebody's famous building or a recognisable face must not stand there as your sample client's work. If you cannot say what a striking picture shows, open its source page first.
 - **Resolution**: at least 2000 px for anything full-bleed. The sheet lists what really arrives; some archives hand out 1,024 px of a large original.
@@ -52,3 +52,5 @@ A plain form with excellent light looks expensive. A complicated one with a defa
 ## Surfaces
 
 Paper grain, plaster, linen, brushed metal, water under a low light give a ground depth that no shadow under a card gives. `assets.mjs material` finds CC0 scans; the kit's `raking-light` lights one by the pointer or the scroll. Quietly: text has to stay easy to read.
+
+A photograph can be engraved, cut from paper, printed in two inks, developed; a word can be carved, cast or pressed; the page itself can be a sheet with a watermark. What each looks like, how it is made, whom it suits and when it breaks: [surfaces](surfaces.md).

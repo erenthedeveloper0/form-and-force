@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stilt, architects for steep ground</title>
+<meta name="description" content="Stilt builds level houses on steep ground. Tell us how steep yours is.">
+<link rel="preload" as="image" href="img/hill.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="ff-kit/ff-kit.css">
+<style>
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/SofiaSansExtraCondensed-800.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/SofiaSansExtraCondensed-900.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/SofiaSans-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/SofiaSans-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.top { --r: 2400/2336; --ridge: polygon(0.00% 19.23%,0.92% 19.55%,1.83% 19.84%,2.75% 20.16%,3.67% 20.41%,4.59% 20.67%,5.50% 20.94%,6.42% 21.13%,7.34% 21.35%,8.26% 21.54%,9.17% 21.69%,10.09% 21.82%,11.01% 21.92%,11.93% 22.01%,12.84% 22.09%,13.76% 22.29%,14.68% 22.48%,15.60% 22.74%,16.51% 23.03%,17.43% 23.38%,18.35% 23.57%,19.27% 23.90%,20.18% 24.20%,21.10% 24.40%,22.02% 24.67%,22.94% 24.86%,23.85% 24.99%,24.77% 25.16%,25.69% 25.18%,26.61% 25.03%,27.52% 25.30%,28.44% 25.80%,29.36% 25.68%,30.28% 25.85%,31.19% 26.11%,32.11% 26.14%,33.03% 26.45%,33.94% 27.13%,34.86% 27.35%,35.78% 27.65%,36.70% 28.34%,37.61% 28.73%,38.53% 29.29%,39.45% 29.73%,40.37% 30.07%,41.28% 30.63%,42.20% 30.65%,43.12% 30.61%,44.04% 30.70%,44.95% 30.80%,45.87% 31.02%,46.79% 31.61%,47.71% 31.99%,48.62% 32.15%,49.54% 32.63%,50.46% 33.27%,51.38% 33.51%,52.29% 33.59%,53.21% 34.04%,54.13% 34.65%,55.05% 35.04%,55.96% 35.12%,56.88% 35.10%,57.80% 35.26%,58.72% 35.17%,59.63% 35.48%,60.55% 35.88%,61.47% 36.23%,62.39% 36.14%,63.30% 36.74%,64.22% 37.24%,65.14% 37.88%,66.06% 38.61%,66.97% 38.96%,67.89% 39.35%,68.81% 39.70%,69.72% 40.28%,70.64% 40.59%,71.56% 41.33%,72.48% 41.54%,73.39% 41.97%,74.31% 42.19%,75.23% 42.71%,76.15% 42.97%,77.06% 43.36%,77.98% 43.55%,78.90% 44.03%,79.82% 44.60%,80.73% 44.46%,81.65% 44.86%,82.57% 45.35%,83.49% 46.10%,84.40% 46.36%,85.32% 46.25%,86.24% 46.26%,87.16% 46.36%,88.07% 46.36%,88.99% 46.54%,89.91% 46.74%,90.83% 47.44%,91.74% 47.84%,92.66% 48.22%,93.58% 48.62%,94.50% 49.03%,95.41% 49.35%,96.33% 49.31%,97.25% 49.45%,98.17% 49.79%,99.08% 50.03%,100.00% 50.22%,100% 100%,0 100%); }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .top { --r: 1080/2337; --ridge: polygon(0.00% 32.32%,0.92% 32.40%,1.83% 32.46%,2.75% 32.56%,3.67% 32.56%,4.59% 32.56%,5.50% 32.52%,6.42% 32.41%,7.34% 32.53%,8.26% 32.81%,9.17% 33.03%,10.09% 33.13%,11.01% 32.98%,11.93% 33.05%,12.84% 33.12%,13.76% 33.23%,14.68% 33.35%,15.60% 33.36%,16.51% 33.39%,17.43% 33.56%,18.35% 33.70%,19.27% 34.08%,20.18% 34.27%,21.10% 34.35%,22.02% 34.46%,22.94% 34.57%,23.85% 34.85%,24.77% 35.19%,25.69% 35.42%,26.61% 35.54%,27.52% 35.76%,28.44% 36.06%,29.36% 36.31%,30.28% 36.40%,31.19% 36.53%,32.11% 36.77%,33.03% 37.05%,33.94% 37.20%,34.86% 37.14%,35.78% 37.13%,36.70% 37.11%,37.61% 37.21%,38.53% 37.19%,39.45% 37.15%,40.37% 37.29%,41.28% 37.42%,42.20% 37.52%,43.12% 37.77%,44.04% 38.04%,44.95% 38.24%,45.87% 38.27%,46.79% 38.37%,47.71% 38.48%,48.62% 38.78%,49.54% 39.09%,50.46% 39.34%,51.38% 39.47%,52.29% 39.54%,53.21% 39.53%,54.13% 39.63%,55.05% 39.83%,55.96% 40.08%,56.88% 40.35%,57.80% 40.64%,58.72% 40.79%,59.63% 40.89%,60.55% 40.89%,61.47% 40.84%,62.39% 40.86%,63.30% 41.04%,64.22% 41.01%,65.14% 40.91%,66.06% 40.96%,66.97% 41.14%,67.89% 41.23%,68.81% 41.36%,69.72% 41.67%,70.64% 41.78%,71.56% 41.79%,72.48% 41.73%,73.39% 41.87%,74.31% 42.20%,75.23% 42.52%,76.15% 42.67%,77.06% 42.97%,77.98% 43.24%,78.90% 43.57%,79.82% 43.89%,80.73% 44.01%,81.65% 44.21%,82.57% 44.36%,83.49% 44.51%,84.40% 44.65%,85.32% 44.93%,86.24% 45.17%,87.16% 45.34%,88.07% 45.47%,88.99% 45.89%,89.91% 46.09%,90.83% 46.11%,91.74% 46.31%,92.66% 46.58%,93.58% 46.63%,94.50% 46.69%,95.41% 46.93%,96.33% 47.15%,97.25% 47.36%,98.17% 47.44%,99.08% 47.70%,100.00% 47.79%,100% 100%,0 100%); } }
+:root { --read: clamp(1.15rem, 1rem + .5vw, 1.5rem); --red: #b8361d; --ink: #23211f; --rock: #2b2a28; --snow: #fff; --page: #fff; --cond: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif; --text: 'Sofia Sans', 'Helvetica Neue', sans-serif; --edge: clamp(18px, 3vw, 52px); --say: clamp(1.5rem, 1.1rem + 1.35vw, 2.35rem); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; }
+body { font: 400 clamp(1.06rem, 1rem + .25vw, 1.25rem)/1.45 var(--text); color: var(--ink); overflow-x: clip; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+img { display: block; }
+h2 { font: 800 clamp(3.6rem, 9.4vw, 10rem)/.8 var(--cond); letter-spacing: -.012em; text-wrap: balance; }
+.say { font-size: var(--say); line-height: 1.16; font-weight: 500; letter-spacing: -.014em; text-wrap: pretty; }
+
+/* 1. The name stands on the hill */
+.top { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #5f656b; }
+.top [data-ff-chart] { position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: var(--r); }
+.top .view, .top .near { position: absolute; inset: 0; width: 100%; height: 100%; }
+.top .near { clip-path: var(--ridge); z-index: 3; }
+.top h1 { font: 900 20vw/1 var(--cond); color: var(--red); text-transform: uppercase; }
+.top svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.top svg path { stroke: none !important; fill: none; }
+.top .tall { display: none; }
+.foot { position: absolute; z-index: 5; left: var(--edge); right: var(--edge); bottom: clamp(20px, 4.4svh, 44px); color: #fff; display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+.foot p { max-width: 15em; }
+.foot nav { display: flex; gap: 1.5em; } .foot a { text-decoration: none; padding: .35em 0; } .foot a:hover { color: #fff; text-decoration: underline; }
+.was { position: absolute; z-index: 4; right: var(--edge); top: 9svh; width: min(19em, 78vw); color: #14171a; }
+.was b { display: block; font: 800 clamp(4rem, 10.4vw, 11rem)/.78 var(--cond); margin-bottom: .1em; }
+
+/* 2. The ground one can tilt */
+.tilt { position: relative; height: 100svh; min-height: 620px; overflow: hidden; background: linear-gradient(#dfe3e6, #fff 82%); touch-action: pan-y; cursor: grab; margin-top: -1px; }
+.tilt.held { cursor: grabbing; }
+.tilt .earth { position: absolute; left: var(--px); top: var(--py); width: 0; height: 0; z-index: 2; transform: rotate(calc(var(--a) * 1deg)); }
+.tilt .earth::before { content: ''; position: absolute; left: -2600px; top: 60px; width: 6200px; height: 5200px; background: linear-gradient(#4a4640, #22211f 460px); }
+.tilt .earth img { position: absolute; top: -20px; width: 2300px; max-width: none; height: auto; }
+.tilt .earth img:nth-child(1) { left: -1500px; } .tilt .earth img:nth-child(2) { left: 799px; scale: -1 1; }
+.tilt svg.house { position: absolute; left: var(--px); top: var(--py); overflow: visible; width: 1px; height: 1px; z-index: 1; }
+.tilt .words { position: absolute; z-index: 3; right: var(--edge); top: clamp(26px, 6svh, 64px); width: 39.5vw; }
+.tilt output { display: block; font: 800 clamp(8rem, 25vw, 27rem)/.72 var(--cond); letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; margin-left: -.03em; }
+.tilt .words p { margin-top: .75em; min-height: 6em; max-width: 17em; }
+.tilt label { white-space: nowrap; } .tilt form { position: absolute; z-index: 4; left: var(--edge); bottom: clamp(20px, 4.4svh, 44px); width: min(19rem, calc(100vw - 2 * var(--edge))); color: #fff; } .tilt label, .tilt form i { mix-blend-mode: difference; } .tilt form { mix-blend-mode: normal; } .tilt form i { position: absolute; left: 0; right: 0; bottom: 19px; height: 2px; background: #fff; }
+.tilt label { display: block; font-size: var(--say); font-weight: 500; line-height: 1.1; margin-bottom: .5em; letter-spacing: -.014em; }
+input[type=range] { appearance: none; width: 100%; height: 40px; background: none; position: relative; cursor: grab; margin: 0; display: block; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; background: var(--red); border: 0; clip-path: polygon(50% 100%, 0 0, 100% 0); }
+input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 0; background: var(--red); border: 0; clip-path: polygon(50% 100%, 0 0, 100% 0); }
+
+/* 3. Three plots. A picture is cut at the angle its ground has; the words stay level. */
+.plot { position: relative; }
+.plot .pic { position: relative; overflow: hidden; }
+.plot .pic > img { width: 100%; height: 100%; object-fit: cover; }
+.plot .pic svg { position: absolute; overflow: visible; width: 1px; height: 1px; }
+.plot h2 span { display: block; color: var(--red); }
+.plot .txt { position: absolute; } .plot .txt p { margin-top: .8em; max-width: 21em; font-size: var(--read); line-height: 1.32; font-weight: 500; letter-spacing: -.008em; }
+.plot small { display: block; margin-top: 1em; font-size: 1rem; }
+.p1 { padding-bottom: 3vw; } .p1 .pic { height: calc(26vw + 100vw * tan(24deg)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 26vw); } .p1 .pic > img { object-position: 50% 30%; }
+.p1 .txt { left: var(--edge); bottom: 3vw; width: min(34vw, 30em); }
+.p2 { margin-top: 4vw; height: calc(12vw + 62vw * tan(47deg)); } .p2 .pic { position: absolute; right: 0; top: 0; width: 62vw; height: 100%; clip-path: polygon(0 0, 100% 0, 100% 12vw, 0 100%); }
+.p2 .txt { left: 68.5vw; bottom: 0; width: 29vw; } .p2 .pic > img, .p1 .pic > img { filter: saturate(.86); }
+.p3 { margin-top: -9vw; } .p3 .pic { width: 56vw; height: calc(44vw + 56vw * tan(33deg)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 44vw); }
+.p3 .txt { left: 60vw; top: 38vw; width: min(33vw, 28em); }
+
+/* 4. What it asks of everybody */
+.plain { padding: clamp(90px, 13vw, 210px) var(--edge) clamp(70px, 9vw, 150px); display: grid; grid-template-columns: 57vw 1fr; }
+.plain h2 { font-size: clamp(3rem, 6.4vw, 7rem); grid-column: 1; padding-right: 6vw; }
+.plain div { grid-column: 2; max-width: 24em; font-size: var(--read); line-height: 1.38; } .plain p + p { margin-top: 1em; }
+
+/* 5. The road at the foot of the same hill: the first level line of the page */
+.road { position: relative; height: max(100svh, 48vw); min-height: 640px; overflow: hidden; background: #55575a; color: #fff; }
+.road > img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.road .txt { position: absolute; left: var(--edge); right: var(--edge); bottom: clamp(20px, 3.4svh, 40px); }
+.road h2 { max-width: 9em; } .road .row { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-top: 1.4rem; flex-wrap: wrap; }
+.road a:hover { color: #ffd34d; } .road .say a { text-decoration-thickness: 2px; }
+.road small { font-size: 1rem; max-width: 30em; display: block; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .top .wide { display: none; } .top .tall { display: block; } .top .near.tall { display: block; }
+  .foot { flex-direction: column; align-items: start; gap: .9rem; }
+  .was { top: 5svh; right: auto; left: var(--edge); }
+  .tilt .earth { transform: rotate(calc(var(--a) * 1deg)) scale(.62); }
+  .tilt .words { left: var(--edge); right: var(--edge); width: auto; top: 22px; } .tilt output { font-size: 46vw; } .tilt .words p { max-width: 17em; margin-top: .5em; font-size: var(--read); }
+  .plot .txt { position: static; width: auto !important; padding: 0 var(--edge); }
+  .p1 .pic { height: calc(62vw + 100vw * tan(24deg)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 62vw); } .p1 .txt { margin-top: calc(-100vw * tan(24deg) + 34vw); }
+  .p2 { height: auto; margin-top: 22vw; } .p2 .pic { position: relative; width: 84vw; margin-left: 16vw; height: calc(40vw + 84vw * tan(47deg)); clip-path: polygon(0 0, 100% 0, 100% 40vw, 0 100%); } .p2 .txt { margin-top: -26vw; padding-left: 34vw !important; }
+  .p2 .txt p, .p2 .txt small { margin-left: calc(-34vw + var(--edge)); }
+  .p3 { margin-top: 20vw; } .p3 .pic { width: 88vw; height: calc(86vw + 88vw * tan(33deg)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86vw); } .p3 .txt { margin-top: -25vw; } .p3 h2 { max-width: 60vw; } .p3 .txt p { margin-top: 8vw; }
+  .plain { display: block; } .plain div { margin-top: 1.4rem; }
+  .road { height: 100svh; } .road .row { display: block; } .road small { margin-top: 1rem; }
+}
+</style>
+</head>
+<body>
+<header class="top" data-ff="word-on-the-line" data-ff-opts='{"weave":false,"lift":0.8,"draw":1.1,"least":0.2}' id="top">
+  <div data-ff-chart>
+    <picture class="view"><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="img/hill-tall.webp"><img class="view" src="img/hill.webp" alt="A dark scree slope falling from left to right under a cloudy sky" fetchpriority="high"></picture>
+    <h1 data-ff-word>Stilt</h1>
+    <svg data-ff-line viewBox="0 0 1000 973" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190.2L9 193.3L18 196.1L28 199.3L37 201.6L46 204.2L55 206.8L64 208.6L73 210.8L83 212.7L92 214.1L101 215.4L110 216.4L119 217.3L128 218.0L138 219.9L147 221.8L156 224.4L165 227.1L174 230.5L183 232.5L193 235.6L202 238.6L211 240.5L220 243.2L229 245.0L239 246.2L248 247.9L257 248.1L266 246.7L275 249.3L284 254.1L294 253.0L303 254.6L312 257.2L321 257.5L330 260.5L339 267.0L349 269.2L358 272.1L367 278.9L376 282.6L385 288.1L394 292.4L404 295.7L413 301.2L422 301.3L431 300.9L440 301.8L450 302.8L459 305.0L468 310.6L477 314.4L486 315.9L495 320.6L505 326.9L514 329.1L523 330.0L532 334.4L541 340.3L550 344.1L560 344.8L569 344.7L578 346.2L587 345.3L596 348.4L606 352.2L615 355.7L624 354.8L633 360.6L642 365.5L651 371.7L661 378.8L670 382.2L679 386.1L688 389.4L697 395.1L706 398.1L716 405.3L725 407.3L734 411.5L743 413.6L752 418.8L761 421.3L771 425.1L780 426.9L789 431.6L798 437.1L807 435.8L817 439.7L826 444.4L835 451.8L844 454.3L853 453.2L862 453.3L872 454.3L881 454.3L890 456.0L899 458.0L908 464.8L917 468.7L927 472.4L936 476.3L945 480.2L954 483.4L963 483.0L972 484.3L982 487.6L991 490.0L1000 491.8"/></svg>
+    <picture class="near" aria-hidden="true"><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="img/hill-tall.webp"><img class="view" src="img/hill.webp" alt=""></picture>
+  </div>
+  <div class="was" data-ff-after><b>17&deg;</b><p class="say">This plot was for sale for eleven years. Buyers saw a slope. The house only needed longer legs at one end.</p></div>
+  <div class="foot"><p class="say">Architects for ground that nobody wanted.</p><nav aria-label="Main"><a href="#yours">Your slope</a><a href="#houses">Houses</a><a href="#office">Office</a></nav></div>
+</header>
+
+<main>
+<section class="tilt" id="yours" style="--a:0" aria-labelledby="t-l">
+  <div class="earth" aria-hidden="true"><img src="img/ground.webp" alt="" width="2200" height="728"><img src="img/ground.webp" alt="" width="2200" height="728"></div>
+  <svg class="house" aria-hidden="true"></svg>
+  <div class="words"><output for="deg">28&deg;</output><p class="say" aria-live="polite"></p></div>
+  <form onsubmit="return false"><label id="t-l" for="deg">How steep is yours?</label><i aria-hidden="true"></i><input id="deg" type="range" min="0" max="65" value="28" step="1" aria-describedby="t-l"></form>
+</section>
+
+<div id="houses">
+<article class="plot p1">
+  <div class="pic"><img src="img/green.webp" alt="Alpine pasture falling steeply to a valley" loading="lazy" width="2000" height="1333"><svg data-house='{"a":24,"w":250,"at":[40,41.4]}' aria-hidden="true"></svg></div>
+  <div class="txt"><h2>Long House <span>24&deg;</span></h2><p>One room deep and forty metres long, along the contour. Snow, water and the neighbour's sheep go through underneath, as they did before.</p><small>Larch on red steel, 2019. Put up in eleven weeks between two snows.</small></div>
+</article>
+<article class="plot p2">
+  <div class="pic"><img src="img/scree.webp" alt="A slope of loose stone under a blue sky" loading="lazy" width="1500" height="2000"><svg data-house='{"a":47,"w":120,"at":[57,43],"flip":true}' aria-hidden="true"></svg></div>
+  <div class="txt"><h2>Scree House <span>47&deg;</span></h2><p>The stones move a hand's width a year. So nothing stands on them: three columns go through to the rock, and the stones pass between.</p><small>Steel and spruce, 2022. For a geologist, who chose where.</small></div>
+</article>
+<article class="plot p3">
+  <div class="pic"><img src="img/fog.webp" alt="A green mountainside going up into fog" loading="lazy" width="1300" height="1950"><svg data-house='{"a":33,"w":170,"at":[30,46]}' aria-hidden="true"></svg></div>
+  <div class="txt"><h2>Fog House <span>33&deg;</span></h2><p>Ninety days a year there is nothing to see from it. The windows are low and close to the bench, for the ferns.</p><small>Fir and glass, 2024. The path to it has 214 steps.</small></div>
+</article>
+</div>
+
+<section class="plain"><h2>We come and stand on it first.</h2><div><p>Before there is a drawing, we spend a day on your ground with a level, a drill and somebody who knows the rock. In the evening you hear whether it can be built on, and roughly what the ground will cost before the house begins.</p><p>One plot in five we advise against. The day costs the same either way: 900 francs.</p></div></section>
+</main>
+
+<footer class="road" id="office"><img src="img/road.webp" alt="The road at the foot of the same slope" loading="lazy" width="1900" height="1013">
+  <div class="txt"><h2>The office is on the flat.</h2><div class="row"><p class="say">Somebody has to pick up the telephone.<br><a href="tel:+41000000000">000 000 00 00</a> <a href="mailto:ground@stilt.example">ground@stilt.example</a></p><small>A sample site: the studio, its houses and its figures are invented. Photographs: WordPress Photo Directory, CC0.</small></div></div>
+</footer>
+<script src="ff-kit/ff-kit.bundle.js" defer></script>
+<script src="stilt.js" defer></script>
+</body>
+</html>

@@ -49,7 +49,7 @@ class Drawn(unittest.TestCase):
         self.assertEqual(len(got["dots"]), 2, "a dot is a stroke too")
 
     def test_the_distance_field_is_the_distance(self):
-        got = kit_module("""import { distanceField } from '@/surfaces/liquid-mark.js';
+        got = kit_module("""import { distanceField } from '@/surfaces/gl.js';
           const W = 80, H = 60, a = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) a[(y * W + x) * 4 + 3] = 255 * Math.min(1, Math.max(0, 20.5 - Math.hypot(x - 40, y - 30)));
           const f = distanceField({ width: W, height: H, getContext: () => ({ getImageData: () => ({ data: a }) }) }); let worst = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) worst = Math.max(worst, Math.abs(f.data[y * W + x] - (Math.hypot(x - 40, y - 30) - 20)));
           console.log(JSON.stringify({ worst, middle: f.data[30 * W + 40] }));""")
@@ -65,10 +65,10 @@ class Played(unittest.TestCase):
     def setUpClass(cls):
         cls.dir = tempfile.mkdtemp(prefix="ff-signature-")
         cls.site = Path(cls.dir, "site")
-        (cls.site / "placeholders").mkdir(parents=True)
+        (cls.site / "pictures").mkdir(parents=True)
         (cls.site / "index.html").write_text("<!doctype html><title>t</title>")
-        for name in ("vessels", "house", "slope", "coast", "stair", "boats"):
-            shutil.copy2(KIT / "placeholders" / f"{name}.svg", cls.site / "placeholders")
+        for name in ("glass-vase", "jagged", "crest", "ember", "spiral", "rock"):
+            shutil.copy2(KIT / "photographs" / f"sample-{name}.webp", cls.site / "pictures" / f"{name}.webp")
         out = run([NODE, str(SCRIPTS / "kit.mjs"), "add", "tall-lines,opening,page-transition,procession,written,liquid-mark", "--to", str(cls.site / "ff-kit")])
         assert out.returncode == 0, out.stderr
 
