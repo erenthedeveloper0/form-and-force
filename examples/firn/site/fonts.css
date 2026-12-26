@@ -1,0 +1,8 @@
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url(fonts/MonaSans.woff2) format('woff2');
+}

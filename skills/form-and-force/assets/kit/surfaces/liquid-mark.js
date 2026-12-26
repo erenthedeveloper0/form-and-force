@@ -17,7 +17,7 @@
 // opts: start ("seen" | "held" | "whole"), seconds (to grow, 2.2), hand ("pull" | "push" | false), reach (of the hand, in em, 0.3),
 //       goo (how readily it runs together, 1), breath (a slow swell that never stops, 0), wet (light on the surface, 0..1, 0),
 //       words (what it turns into, one after another), interval (s between words, 2.6; 0 waits for show()).
-import { COVER, HEAD, NOISE, createSurface, drawing, imageReady, rgb, textLines, tween } from './gl.js';
+import { COVER, HEAD, NOISE, createSurface, distanceField, drawing, imageReady, rgb, textLines, tween } from './gl.js';
 export const meta = { near: true };
 
 // Lengths are in em of the mark (its type size, or a quarter of a drawing's height), so one set of numbers fits any size.
@@ -68,24 +68,6 @@ void main(){
   }
   gl_FragColor = vec4(col * a, a);
 }`;
-
-// The distance to the edge of whatever is drawn on a canvas, in its pixels, negative inside. Exact (Felzenszwalb and
-// Huttenlocher), with the edge placed between pixels by their coverage, as TinySDF does.
-export function distanceField(canvas) {
-  const W = canvas.width, H = canvas.height, a = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, FAR = 1e12;
-  const out = new Float64Array(W * H).fill(FAR), into = new Float64Array(W * H);
-  for (let i = 0; i < W * H; i++) { const v = a[i * 4 + 3] / 255; if (!v) continue; if (v >= 1) { out[i] = 0; into[i] = FAR; } else { const d = 0.5 - v; out[i] = d > 0 ? d * d : 0; into[i] = d < 0 ? d * d : 0; } }
-  const n = Math.max(W, H), f = new Float64Array(n), z = new Float64Array(n + 1), v = new Uint32Array(n);
-  const line = (g, at, step, len) => {
-    v[0] = 0; z[0] = -FAR; z[1] = FAR; f[0] = g[at];
-    for (let q = 1, k = 0, s = 0; q < len; q++) { f[q] = g[at + q * step]; do { const r = v[k]; s = (f[q] - f[r] + q * q - r * r) / (q - r) / 2; } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k + 1] = FAR; }
-    for (let q = 0, k = 0; q < len; q++) { while (z[k + 1] < q) k++; const r = v[k]; g[at + q * step] = f[r] + (q - r) * (q - r); }
-  };
-  for (const g of [out, into]) { for (let x = 0; x < W; x++) line(g, x, W, H); for (let y = 0; y < H; y++) line(g, y * W, 1, W); }
-  const d = new Float32Array(W * H);
-  for (let i = 0; i < W * H; i++) d[i] = Math.sqrt(out[i]) - Math.sqrt(into[i]);
-  return { data: d, w: W, h: H };
-}
 
 export default async function mount(el, o, { tokens, whileSeen, narrow }) {
   if (!window.WebGL2RenderingContext) throw new Error('no WebGL 2');

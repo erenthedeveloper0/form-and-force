@@ -239,7 +239,6 @@
    "build": "Each slat's width and saturation are functions of its distance from a moving centre.",
    "use": "All the work is on the screen at once and only the place one looks at costs room.",
    "kit": [
-    "regroup",
     "coil"
    ]
   },

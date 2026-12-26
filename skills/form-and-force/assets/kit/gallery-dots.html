@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: the dots are the works</title>
+<!-- The preloader is the list itself, seen from far off: one dot for every picture that has arrived. The words are samples,
+     the photographs are CC0 (photographs/credits.json) and hold the place of yours. -->
+<script>try{sessionStorage.ffOpened||matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('ff-opening')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #edebe4; --ff-ink: #17160f; --font-display: 'Host Grotesk', system-ui, sans-serif; --gut: clamp(16px, 1.8vw, 30px); --dur-move: 520ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 400 clamp(17px, 1.5vw, 27px)/1.22 var(--font-display); letter-spacing: -0.02em; } body { margin: 0; overflow-x: clip; } p, h1, ul, ol { margin: 0; padding: 0; list-style: none; } a { color: inherit; text-decoration: none; }
+  header { position: fixed; z-index: 3; inset: 0 0 auto; padding: var(--gut); display: flex; justify-content: space-between; } h1 { font: inherit; }
+  .names, .times { position: fixed; z-index: 2; top: 50%; translate: 0 -50%; } .names { left: var(--gut); } .times { right: var(--gut); text-align: right; } .names li { transition: opacity 300ms; } .names a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 0.2em; }
+  .run { width: 33vw; margin: 0 auto; padding: 0 0 40svh; display: grid; gap: 14px; } .run img { display: block; width: 100%; height: auto; } .run a:focus-visible { outline: 3px solid; outline-offset: 4px; } .run li { scroll-margin-top: 20svh; }
+  body:has(.run li:is(:hover, :focus-within)) .names li { opacity: 0.4; } body:has(#w0:is(:hover, :focus-within)) .names li:nth-child(1), body:has(#w1:is(:hover, :focus-within)) .names li:nth-child(2), body:has(#w2:is(:hover, :focus-within)) .names li:nth-child(3), body:has(#w3:is(:hover, :focus-within)) .names li:nth-child(4), body:has(#w4:is(:hover, :focus-within)) .names li:nth-child(5), body:has(#w5:is(:hover, :focus-within)) .names li:nth-child(6), body:has(#w6:is(:hover, :focus-within)) .names li:nth-child(7), body:has(#w7:is(:hover, :focus-within)) .names li:nth-child(8), body:has(#w8:is(:hover, :focus-within)) .names li:nth-child(9), body:has(#w9:is(:hover, :focus-within)) .names li:nth-child(10), body:has(#w10:is(:hover, :focus-within)) .names li:nth-child(11) { opacity: 1; }
+  @media (max-width: 760px) { .run { width: 56vw; margin-inline: auto var(--gut); } .names { width: 32vw; font-size: 15px; line-height: 1.7; } .times, header span { display: none; } }
+</style>
+</head>
+<body>
+<header><h1>Orrin Vale</h1><span data-ff-late>Eleven pictures, and how long each one took</span></header>
+<ul class="names" data-ff-late><li><a href="#w0">Salt, twice</a></li><li><a href="#w1">Green, held up</a></li><li><a href="#w2">The banister</a></li><li><a href="#w3">End of the land</a></li><li><a href="#w4">Nobody's range</a></li><li><a href="#w5">Waiting room</a></li><li><a href="#w6">For the table</a></li><li><a href="#w7">The way across</a></li><li><a href="#w8">Five people</a></li><li><a href="#w9">Still at it</a></li><li><a href="#w10">The third try</a></li></ul><ul class="times" data-ff-late><li>Two hours</li><li>A minute</li><li>Until dark</li><li>All day</li><li>Nine nights</li><li>An afternoon</li><li>Six minutes</li><li>Four days</li><li>One morning</li><li>After eleven</li><li>One second</li></ul>
+<main><ol class="run" data-ff="dots-to-works"><li data-ff-work id="w0"><a href="#w0"><img src="photographs/sample-pinkshore.webp" alt="A coast from above, green water on pink sand" width="1280" height="960"></a></li><li data-ff-work id="w1"><a href="#w1"><img src="photographs/sample-leaf.webp" alt="A leaf against the light" width="1500" height="1125"></a></li><li data-ff-work id="w2"><a href="#w2"><img src="photographs/sample-wood.webp" alt="A curved wooden stair" width="1500" height="1000"></a></li><li data-ff-work id="w3"><a href="#w3"><img src="photographs/sample-rock.webp" alt="A rock in dark water from above" width="1280" height="959"></a></li><li data-ff-work id="w4"><a href="#w4"><img src="photographs/sample-dusk.webp" alt="Dunes at dusk" width="1500" height="844"></a></li><li data-ff-work id="w5"><a href="#w5"><img src="photographs/sample-chair.webp" alt="A leather chair at tall windows" width="1500" height="1001"></a></li><li data-ff-work id="w6"><a href="#w6"><img src="photographs/sample-vase.webp" alt="Pink flowers in a dark jug" width="934" height="1400"></a></li><li data-ff-work id="w7"><a href="#w7"><img src="photographs/sample-ice.webp" alt="A glacier from above" width="1280" height="642"></a></li><li data-ff-work id="w8"><a href="#w8"><img src="photographs/sample-ember.webp" alt="Five walkers on an orange dune" width="1500" height="1000"></a></li><li data-ff-work id="w9"><a href="#w9"><img src="photographs/sample-offices.webp" alt="Lit office windows at night" width="1280" height="720"></a></li><li data-ff-work id="w10"><a href="#w10"><img src="photographs/sample-smoke.webp" alt="Purple smoke and sparks" width="1500" height="1000"></a></li></ol></main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

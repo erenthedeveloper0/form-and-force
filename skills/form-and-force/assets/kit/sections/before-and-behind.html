@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: before-and-behind</title>
+<!-- Kit section "before-and-behind". One cut-out thing, larger than the frame, stands between two layers of type: the great word goes behind it, the small text comes in front, and the shadow it throws falls on the word. Scrolling moves the three at the speeds of near and far. CSS only (scroll-driven where the browser has it). Pairs with opening, material-seam. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Figtree:wght@400;500&amp;display=swap">
+<style data-ff-demo>
+  :root { --ff-ground: #d8361f; --ff-ink: #fff1e2; --ff-c3: #7d150b; --font-display: 'Bodoni Moda', Didot, serif; --font-text: 'Figtree', system-ui, sans-serif; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); } body { margin: 0; }
+  .ff-credit { margin: 0; padding: 20px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); opacity: .8; }
+</style>
+<style data-ff-layout>
+  [data-ff-section="before-and-behind"] {
+    --gut: clamp(16px, 2.4vw, 40px);
+    position: relative; height: 128svh; min-height: 720px; overflow: clip; isolation: isolate; view-timeline: --bb block;
+    & h1 { position: absolute; z-index: 1; left: 0; right: 0; top: 5svh; margin: 0; text-align: center; font: 500 min(39vw, 92svh)/.74 var(--font-display); letter-spacing: -.075em; white-space: nowrap; }
+    & figure { position: absolute; z-index: 2; margin: 0; left: 50%; top: 13svh; height: 122svh; aspect-ratio: 682 / 900; translate: -46% 0; filter: drop-shadow(-3.2vw 4.2vh 2.6vw color-mix(in srgb, var(--ff-c3), transparent 25%)); }
+    & img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    & .bb-text { position: absolute; z-index: 3; inset: auto var(--gut) calc(28svh + var(--gut)); display: flex; justify-content: space-between; align-items: end; gap: var(--gut); font: 400 clamp(17px, 1.35vw, 23px)/1.38 var(--font-text); } & .bb-text p { margin: 0; max-width: 23ch; } & .bb-text a { color: inherit; font-weight: 500; text-underline-offset: .28em; text-decoration-thickness: 1.5px; } & .bb-text a:focus-visible { outline: 2px solid; outline-offset: 5px; }
+    & .bb-over { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; margin: 0; padding: 0 var(--gut) var(--gut); font: italic 400 min(11.4vw, 30svh)/.8 var(--font-display); letter-spacing: -.055em; text-align: right; }
+    @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+      & h1, & figure, & .bb-over { animation: linear both; animation-timeline: --bb; animation-range: exit 0% exit 100%; } & h1 { animation-name: bb-far; } & figure { animation-name: bb-mid; } & .bb-over { animation-name: bb-near; }
+    } }
+    @media (max-width: 760px) { height: auto; min-height: 0; padding-top: 5svh; & h1 { position: relative; top: 0; font-size: 40vw; } & figure { position: relative; height: 82svh; top: 0; margin-top: -13vw; translate: -44% 0; } & .bb-text { position: relative; inset: auto; padding: 0 var(--gut); margin-top: 3svh; } & .bb-over { position: relative; font-size: 17vw; padding-top: 5svh; line-height: .9; } }
+  }
+  @keyframes bb-far { to { transform: translateY(34svh); } } @keyframes bb-mid { to { transform: translateY(12svh); } } @keyframes bb-near { to { transform: translateY(-14svh); } }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="before-and-behind" aria-labelledby="bb-h">
+  <h1 id="bb-h">Venus</h1>
+  <figure><img src="../photographs/sample-head.webp" alt="A marble head of Aphrodite, looking straight ahead" width="682" height="900"></figure>
+  <div class="bb-text"><p>She was found in a lime kiln, an hour before the fire was lit.</p><p>Until 9 June. <a href="#visit">Come and look back</a></p></div>
+  <p class="bb-over">does not blink</p>
+</section>
+</main>
+<p class="ff-credit">A sample exhibition. Head of Aphrodite: The Cleveland Museum of Art, CC0, see photographs/credits.json.</p>
+</body>
+</html>

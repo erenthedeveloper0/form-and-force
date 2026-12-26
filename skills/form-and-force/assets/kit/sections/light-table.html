@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: light-table</title>
+<!-- Kit section "light-table". A body of photographs the way its maker looks at it: strips of film on a lit table, a loupe one moves over them, and the grease pencil that says which frames survive. The hand carries the loupe, a chosen frame keeps it, the arrow keys go from frame to frame, and the line below says what one is looking at. About forty lines of script, no library. Pairs with darkroom, page-transition. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400..700&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style data-ff-demo>
+  :root { --ff-ground: #f3f6f4; --ff-ink: #131513; --ff-accent: #d5281a; --font-display: 'Bricolage Grotesque', system-ui, sans-serif; --font-text: 'Bricolage Grotesque', system-ui, sans-serif; --font-edge: 'Sometype Mono', ui-monospace, monospace; }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); } body { margin: 0; }
+  .ff-credit { margin: 0; padding: 20px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); }
+</style>
+<style data-ff-layout>
+  [data-ff-section="light-table"] {
+    --gut: clamp(16px, 2.4vw, 40px); --h: min(15svh, 15.4vw);
+    position: relative; min-height: 100svh; box-sizing: border-box; display: grid; grid-template: 1fr auto / minmax(0, 1fr); overflow: clip; background: radial-gradient(120% 90% at 50% 42%, #fff, #eef3f1 60%, #cfd8d6); isolation: isolate;
+    & h2 { margin: 0; font: 700 clamp(40px, 6.6vw, 126px)/.88 var(--font-display); font-stretch: 78%; letter-spacing: -.012em; } & .lt-foot { position: relative; z-index: 4; display: grid; grid-template-columns: auto minmax(0, 24em); justify-content: space-between; align-items: end; gap: var(--gut); padding: 0 var(--gut) var(--gut); }
+    & .lt-say { margin: 0; min-height: 4.1em; font: 400 clamp(17px, 1.35vw, 22px)/1.35 var(--font-text); } & .lt-say b { display: block; font-weight: 650; }
+    & .lt-table { position: relative; padding: clamp(16px, 2.6svh, 36px) 0; display: grid; align-content: center; gap: clamp(10px, 2.2svh, 24px); }
+    /* a strip of film: the base is nearly black, light comes through the perforations and the edge print */
+    & .lt-strip { --s: calc(var(--h) * .13); display: flex; gap: calc(var(--h) * .055); width: max-content; margin: 0; padding: calc(var(--h) * .23) calc(var(--h) * .06); list-style: none; position: relative; rotate: var(--r, 0deg); translate: var(--x, 0) 0; background: #17120f; box-shadow: 0 1px 2px rgb(30 50 50 / .5), 0 10px 26px rgb(40 70 70 / .28); }
+    & .lt-strip::before, & .lt-strip::after { content: ""; position: absolute; left: 0; right: 0; height: calc(var(--h) * .085); top: calc(var(--h) * .04); background: repeating-linear-gradient(90deg, transparent 0 calc(var(--s) * .3), #f6faf8 calc(var(--s) * .3) calc(var(--s) * .85), transparent calc(var(--s) * .85) var(--s)); border-radius: 2px; } & .lt-strip::after { top: auto; bottom: calc(var(--h) * .04); }
+    & li { position: relative; } & button { display: block; padding: 0; border: 0; background: none; cursor: none; touch-action: manipulation; } & button:focus-visible { outline: 0; } & li img { display: block; height: var(--h); width: calc(var(--h) * 1.5); object-fit: cover; border-radius: 3px; }
+    & li::after { content: attr(data-n); position: absolute; left: 6%; bottom: calc(var(--h) * -.095); font: 600 calc(var(--h) * .072)/1 var(--font-edge); color: #ff9b3d; letter-spacing: .04em; padding: 0 .4em; background: #17120f; }
+    & svg { position: absolute; z-index: 1; inset: -9% -7%; width: 114%; height: 118%; overflow: visible; fill: none; stroke: var(--ff-accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; mix-blend-mode: multiply; } & li svg path { stroke-dasharray: 1; stroke-dashoffset: 0; } & li img + svg { mix-blend-mode: normal; }
+    /* the loupe: a black cylinder with a lens in it, and the same table inside, three times as large */
+    & .lt-loupe { --d: min(43svh, 34vw); position: absolute; z-index: 3; left: 0; top: 0; width: var(--d); height: var(--d); margin: calc(var(--d) / -2); border-radius: 50%; overflow: hidden; background: #fff; pointer-events: none; box-shadow: 0 0 0 calc(var(--d) * .035) #101112, 0 0 0 calc(var(--d) * .042) #3a3d3e, 0 0 0 calc(var(--d) * .062) #0b0c0c, 0 calc(var(--d) * .1) calc(var(--d) * .16) calc(var(--d) * .03) rgb(20 40 40 / .5); will-change: transform; }
+    & .lt-loupe > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; } & .lt-loupe::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 20%, rgb(255 255 255 / .5), transparent 24%), radial-gradient(closest-side, transparent 78%, rgb(0 0 0 / .5)); }
+    @media (max-width: 760px) { --h: 14.5svh; & .lt-foot { grid-template-columns: minmax(0, 1fr); gap: 12px; } & .lt-loupe { --d: 58vw; } & button { cursor: pointer; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="light-table" aria-labelledby="lt-h">
+  <div class="lt-table">
+    <ul class="lt-strip" style="--x:-5vw;--r:-.7deg">
+      <li data-n="11"><button type="button" data-say="Eleven. The wind took the hat, not the picture."><img src="../photographs/sample-seadune.webp" alt="A sea of dunes in low sun" width="1500" height="1125"></button></li>
+      <li data-n="12"><button type="button" data-say="Twelve. Nobody would believe the sky." data-kept><img src="../photographs/sample-ripple.webp" alt="Grass on a rippled dune under a black sky" width="1500" height="1000"><svg viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 12C70 1 128 6 141 34C152 66 112 95 66 94C24 93 2 70 9 40C14 21 34 9 62 7"/></svg></button></li>
+      <li data-n="13"><button type="button" data-say="Thirteen. We walked back for this one."><img src="../photographs/sample-ember.webp" alt="Walkers on an orange dune, sand blowing off the ridge" width="1500" height="1000"></button></li>
+      <li data-n="14"><button type="button" data-say="Fourteen. Too much of everything."><img src="../photographs/sample-pinkshore.webp" alt="Surf and pink sand from straight above" width="1280" height="960"><svg viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 14L134 88M132 12L16 90"/></svg></button></li>
+      <li data-n="15"><button type="button" data-say="Fifteen. Straight down, and it looks up."><img src="../photographs/sample-rock.webp" alt="A rock in dark water from above" width="1280" height="960"></button></li>
+      <li data-n="16"><button type="button" data-say="Sixteen. The two dots are people."><img src="../photographs/sample-ice.webp" alt="A glacier from above, blue in its cracks" width="1280" height="642"></button></li>
+    </ul>
+    <ul class="lt-strip" style="--x:17vw;--r:.5deg">
+      <li data-n="22"><button type="button" data-say="Twenty-two. The lift was broken, so we have this."><img src="../photographs/sample-spiral.webp" alt="A spiral stair from above" width="1280" height="960"></button></li>
+      <li data-n="23"><button type="button" data-say="Twenty-three. Waited two hours for the cloud to leave." data-kept data-start><img src="../photographs/sample-oculus.webp" alt="A round opening at the top of a concrete drum" width="1500" height="1000"><svg viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 20C52 -2 122 2 140 30C156 60 128 96 80 95C30 95 0 78 8 44C12 27 26 14 46 9"/></svg></button></li>
+      <li data-n="24"><button type="button" data-say="Twenty-four. A caretaker asked what I was doing."><img src="../photographs/sample-jagged.webp" alt="A façade of folded concrete against a white sky" width="1500" height="1000"></button></li>
+      <li data-n="25"><button type="button" data-say="Twenty-five. Straight, for once."><img src="../photographs/sample-metal.webp" alt="A curved wall of steel sheets" width="1500" height="996"></button></li>
+    </ul>
+    <ul class="lt-strip" style="--x:-3vw;--r:-.25deg">
+      <li data-n="31"><button type="button" data-say="Thirty-one. Breakfast, or a little after."><img src="../photographs/sample-chair.webp" alt="A leather chair at two tall windows" width="1500" height="1001"></button></li>
+      <li data-n="32"><button type="button" data-say="Thirty-two. Nobody spoke, and nobody had to." data-kept><img src="../photographs/sample-dusk.webp" alt="Dunes at dusk, a mountain range behind them" width="1500" height="844"><svg viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><path d="M40 8C90 -3 146 14 142 48C138 84 90 98 50 92C10 86 0 58 10 34C18 16 44 6 74 8"/></svg></button></li>
+      <li data-n="33"><button type="button" data-say="Thirty-three. A door was opened. It happens."><img src="../photographs/sample-smoke.webp" alt="Coloured smoke and sparks in the dark" width="1500" height="1000"></button></li>
+      <li data-n="34"><button type="button" data-say="Thirty-four. Not mine, but it is on the roll."><img src="../photographs/sample-leaf.webp" alt="A leaf with light behind it" width="1500" height="1125"></button></li>
+      <li data-n="35"><button type="button" data-say="Thirty-five. Out of focus, and better for it."><img src="../photographs/sample-mist.webp" alt="Mist lying in a wooded valley" width="1500" height="844"></button></li>
+      <li data-n="36"><button type="button" data-say="Thirty-six. For the caretaker."><img src="../photographs/sample-bloom.webp" alt="A white flower in the dark" width="1500" height="1125"></button></li>
+    </ul>
+  </div>
+  <div class="lt-foot"><h2 id="lt-h">Thirty-six<br>went in</h2><p class="lt-say" aria-live="polite"><b>Three came out.</b> <span>Move the loupe, or press a frame.</span></p></div>
+</section>
+</main>
+<p class="ff-credit">A sample portfolio. Photographs: CC0, see photographs/credits.json.</p>
+<script>
+  (() => {
+    const s = document.querySelector('[data-ff-section="light-table"]'), table = s.querySelector('.lt-table'), say = s.querySelector('.lt-say span'), frames = [...table.querySelectorAll('button')], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loupe = Object.assign(document.createElement('div'), { className: 'lt-loupe' }), inside = document.createElement('div'); loupe.setAttribute('aria-hidden', 'true');
+    // What is under the glass is the table itself, once more and larger; it is never read out or reached.
+    const copy = table.cloneNode(true); copy.querySelectorAll('button').forEach((b) => { const d = document.createElement('div'); d.append(...b.childNodes); b.replaceWith(d); }); inside.append(copy); inside.inert = true; loupe.append(inside); s.append(loupe);
+    const Z = 2.6, at = { x: 0, y: 0 }, to = { x: 0, y: 0 }; let run = 0, held = null;
+    const draw = () => { const k = still ? 1 : 0.16; at.x += (to.x - at.x) * k; at.y += (to.y - at.y) * k; loupe.style.transform = `translate(${at.x}px, ${at.y}px)`; const r = loupe.offsetWidth / 2; inside.style.transform = `translate(${r - at.x * Z}px, ${r - at.y * Z}px) scale(${Z})`; run = Math.hypot(to.x - at.x, to.y - at.y) > 0.3 ? requestAnimationFrame(draw) : 0; };
+    const go = (x, y) => { to.x = x; to.y = y; run ||= requestAnimationFrame(draw); };
+    const over = (b) => { held = b; const h = s.getBoundingClientRect(), r = b.getBoundingClientRect(); go(r.left - h.left + r.width / 2, r.top - h.top + r.height / 2); say.textContent = b.dataset.say; };
+    const size = () => { inside.style.width = `${s.clientWidth}px`; copy.style.height = `${table.offsetHeight}px`; copy.style.boxSizing = 'border-box'; over(held || table.querySelector('[data-start]')); if (still) draw(); };
+    s.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const h = s.getBoundingClientRect(); go(e.clientX - h.left, e.clientY - h.top); const b = e.target.closest('button'); if (b && b !== held) { held = b; say.textContent = b.dataset.say; } });
+    frames.forEach((b, i) => { b.addEventListener('click', () => over(b)); b.addEventListener('focus', () => over(b)); b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && frames[i + d]) { e.preventDefault(); frames[i + d].focus({ preventScroll: true }); } }); });
+    new ResizeObserver(size).observe(s); size();
+  })();
+</script>
+</body>
+</html>

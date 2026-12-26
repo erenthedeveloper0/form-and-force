@@ -27,13 +27,13 @@
 //   gives a lost context back, so it must not assume it runs once.
 // Also here: pixelRatio (the cap, for a part with a canvas of its own), COVER
 // (object-fit: cover in GLSL), pingPong (a buffer that reads its own last frame),
-// imageReady, textLines, rgb, palette, tween.
+// imageReady, textLines, distanceField, field and soften (numbers as a texture), rgb, palette, tween.
 // GLSL ES 1.00, so the same shader runs in WebGL 2 and WebGL 1.
 
 // The one rule for resolution: 1.5 device pixels per CSS pixel, where a photograph or a field looks the same as at 2
 // or 3 for half the work or less. FINE is for a surface that sets small type: at 1.5 its letters blur.
 export const DPR = 1.5;
-export const FINE = 2;       // set-in-words and written, and nothing else
+export const FINE = 2;       // for letters and hairlines, and nothing else; the catalogue says why (`dpr`)
 export const pixelRatio = (cap = DPR) => Math.min(devicePixelRatio || 1, cap);
 
 export const NOISE = `
@@ -153,6 +153,10 @@ export async function imageReady(img) {
   return img;
 }
 
+// The font of an element as a canvas takes it. A canvas knows a width only by its name, so the nearest one is written down.
+const WIDTHS = [['ultra-condensed', 50], ['extra-condensed', 62.5], ['condensed', 75], ['semi-condensed', 87.5], ['normal', 100], ['semi-expanded', 112.5], ['expanded', 125], ['extra-expanded', 150], ['ultra-expanded', 200]];
+export const canvasFont = (cs, px = parseFloat(cs.fontSize)) => { const w = parseFloat(cs.fontStretch) || 100, name = WIDTHS.reduce((a, b) => (Math.abs(b[1] - w) < Math.abs(a[1] - w) ? b : a))[0]; return `${cs.fontStyle} ${cs.fontWeight} ${name} ${px}px ${cs.fontFamily}`; };
+
 // The lines of text an element really shows, with where each one sits in it: what a canvas has to draw to match
 // the page. Read from the rendered ranges, so wrapping, hyphenation, letter case and alignment are the browser's.
 export function textLines(el) {
@@ -172,11 +176,50 @@ export function textLines(el) {
       else lines.push({ text: ch, top: r.top, left: r.left, right: r.right, height: r.height });
     }
   }
-  const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const font = canvasFont(cs);
   const m = document.createElement('canvas').getContext('2d'); m.font = font;
   const f = m.measureText('Hg'), asc = f.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8, desc = f.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2;
-  return { font, spacing: parseFloat(cs.letterSpacing) || 0, size: parseFloat(cs.fontSize), colour: cs.color,
+  // What is still between the canvas and the page (a width between two names, an axis, optical sizing) goes into the spacing.
+  let spacing = parseFloat(cs.letterSpacing) || 0; const long = lines.reduce((a, b) => (a && a.text.length >= b.text.length ? a : b), null);
+  if (long && 'letterSpacing' in m) { m.letterSpacing = `${spacing}px`; const t = shown(long.text).replace(/\s+$/, ''), n = [...t].length, off = t === shown(long.text) ? (long.right - long.left - m.measureText(t).width) / n : 0; if (Math.abs(off) < parseFloat(cs.fontSize) * 0.06) spacing += off; }
+  return { font, spacing, size: parseFloat(cs.fontSize), colour: cs.color,
     lines: lines.map((l) => ({ text: shown(l.text).replace(/\s+$/, ''), x: l.left - host.left, baseline: l.top - host.top + l.height * (asc / (asc + desc)) })).filter((l) => l.text.trim()) };
+}
+
+// The distance to the edge of whatever is drawn on a canvas, in its pixels, negative inside. Exact (Felzenszwalb and
+// Huttenlocher), with the edge placed between pixels by their coverage, as TinySDF does.
+export function distanceField(canvas) {
+  const W = canvas.width, H = canvas.height, a = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, FAR = 1e12;
+  const out = new Float64Array(W * H).fill(FAR), into = new Float64Array(W * H);
+  for (let i = 0; i < W * H; i++) { const v = a[i * 4 + 3] / 255; if (!v) continue; if (v >= 1) { out[i] = 0; into[i] = FAR; } else { const d = 0.5 - v; out[i] = d > 0 ? d * d : 0; into[i] = d < 0 ? d * d : 0; } }
+  const n = Math.max(W, H), f = new Float64Array(n), z = new Float64Array(n + 1), v = new Uint32Array(n);
+  const line = (g, at, step, len) => {
+    v[0] = 0; z[0] = -FAR; z[1] = FAR; f[0] = g[at];
+    for (let q = 1, k = 0, s = 0; q < len; q++) { f[q] = g[at + q * step]; do { const r = v[k]; s = (f[q] - f[r] + q * q - r * r) / (q - r) / 2; } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k + 1] = FAR; }
+    for (let q = 0, k = 0; q < len; q++) { while (z[k + 1] < q) k++; const r = v[k]; g[at + q * step] = f[r] + (q - r) * (q - r); }
+  };
+  for (const g of [out, into]) { for (let x = 0; x < W; x++) line(g, x, W, H); for (let y = 0; y < H; y++) line(g, y * W, 1, W); }
+  const d = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) d[i] = Math.sqrt(out[i]) - Math.sqrt(into[i]);
+  return { data: d, w: W, h: H };
+}
+
+// Numbers as a texture that is read smoothly between its points (WebGL 2): a distance, a tone, a thickness. The first row is the top.
+export function field(gl, { data, w, h }) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, w, h, 0, gl.RED, gl.FLOAT, data);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  return t;
+}
+// The same numbers with their neighbours in them: r points each way, twice, which is close to a Gaussian.
+export function soften(a, w, h, r, times = 2) {
+  r = Math.max(1, Math.round(r)); const t = new Float32Array(a.length), n = 2 * r + 1;
+  for (let p = 0; p < times; p++) {
+    for (let y = 0; y < h; y++) { let s = 0; const o = y * w; for (let i = -r; i <= r; i++) s += a[o + Math.min(w - 1, Math.max(0, i))]; for (let x = 0; x < w; x++) { t[o + x] = s / n; s += a[o + Math.min(w - 1, x + r + 1)] - a[o + Math.max(0, x - r)]; } }
+    for (let x = 0; x < w; x++) { let s = 0; for (let i = -r; i <= r; i++) s += t[Math.min(h - 1, Math.max(0, i)) * w + x]; for (let y = 0; y < h; y++) { a[y * w + x] = s / n; s += t[Math.min(h - 1, y + r + 1) * w + x] - t[Math.max(0, y - r) * w + x]; } }
+  }
+  return a;
 }
 
 // An <svg> or <img> of the page as something a canvas can draw, w by h pixels.

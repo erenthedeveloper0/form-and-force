@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: what a photograph can be made of</title>
+<!-- One photograph after another, turned into something one could touch: slabs in a room, sheets of paper, a word of glass,
+     a print in the tray. Words are samples, the photographs are CC0 (photographs/credits.json) and hold the place of yours. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Instrument+Serif:ital@0;1&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #100d0c; --ff-ink: #f7efe6; --font-display: 'Instrument Serif', Georgia, serif; --font-text: 'Hanken Grotesk', system-ui, sans-serif; --gut: clamp(18px, 3.4vw, 60px);
+          --dur-scene: 900ms; --dur-move: 460ms; --dur-quick: 200ms; --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-move: cubic-bezier(0.65, 0, 0.2, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 400 18px/1.5 var(--font-text); } body { margin: 0; overflow-x: clip; } h1, h2, p, figure { margin: 0; } img { max-width: 100%; }
+  h1, h2 { font: 400 clamp(3rem, 8.4vw, 10rem)/0.86 var(--font-display); letter-spacing: -0.04em; text-wrap: balance; }
+  #stand [data-ff-before] { left: var(--gut); bottom: 6svh; } #stand [data-ff-after] { right: var(--gut); top: 7svh; text-align: right; } #stand:not(.is-live) > div { padding: 1.4rem var(--gut); }
+  #paper { height: 100svh; color: #17322d; } #paper h2 { position: absolute; left: var(--gut); top: 7svh; max-width: 8ch; } #paper p { position: absolute; right: var(--gut); top: 8.4svh; max-width: 17em; font-size: 1.15rem; line-height: 1.35; }
+  #print { background: #f1e4cf; color: #1d1526; padding: 14svh var(--gut); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 5vw; align-items: end; } #print figure { aspect-ratio: 4 / 3; } #print h2 { font-size: clamp(2.8rem, 6vw, 7rem); }
+  #glass { min-height: 100svh; display: grid; place-items: center; } #glass h2 { font: 400 clamp(6rem, 29vw, 30rem)/0.9 'Bagel Fat One', 'Arial Rounded MT Bold', sans-serif; letter-spacing: -0.02em; }
+  #tray { background: #120302; padding: 12svh var(--gut); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 4vw; align-items: end; } #tray figure { aspect-ratio: 4 / 3; max-height: 82svh; } #tray h2 { font-size: clamp(2.6rem, 5vw, 6rem); }
+  @media (max-width: 760px) { #print, #tray { grid-template-columns: minmax(0, 1fr); } #paper p { top: auto; bottom: 6svh; right: auto; left: var(--gut); color: #f2f4ee; } }
+</style>
+</head>
+<body>
+<main>
+<section id="stand" data-ff="standpoint"><figure data-ff-picture><img src="photographs/sample-dusk.webp" alt="Dunes at dusk, a mountain range behind them" width="1500" height="844"></figure><div data-ff-before><h1>Walk until it holds</h1></div><div data-ff-after><h2>Stay there</h2></div></section>
+<section id="paper" data-ff="cut-paper"><img data-ff-behind src="photographs/sample-mist.webp" alt="Mist lying in a wooded valley" width="1500" height="844"><h2>Five sheets of fog</h2><p>One photograph, cut along its own light. Take the lamp for a walk.</p></section>
+<section id="glass" data-ff="cast-glass"><img data-ff-behind src="photographs/sample-rock.webp" alt="A rock in dark water from above" width="1280" height="959"><h2 data-ff-word>Brine</h2></section>
+<section id="print"><h2>The same hill in five inks nobody asked for</h2><figure data-ff="cut-paper" data-ff-opts='{"papers":["#f6ead2","#f0a35c","#d2532f","#74202c","#1d1526"],"high":1.3}'><img src="photographs/sample-curve.webp" alt="A bowl of shadow between pale dunes" width="1500" height="1000"></figure></section>
+<section id="tray"><figure data-ff="darkroom"><img src="photographs/sample-crest.webp" alt="The crest of a dune, one side in shadow and one in sun" width="1500" height="1125"></figure><h2>Ninety seconds in the dark</h2></section>
+</main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

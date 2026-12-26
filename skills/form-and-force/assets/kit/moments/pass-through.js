@@ -14,7 +14,7 @@
 //       fill (share of the width, 0.86 for a word, 0.4 for a path), at ([x, y] of its middle, [0.5, 0.5]),
 //       wall (how thick, 0.09; 0 is paper), letter (which letter to go through), length (screens, 1.8), minWidth (0).
 // Speed is that of somebody walking evenly: what is far hardly grows, what is near rushes past.
-import { hold, seg, show, ease } from './stage.js';
+import { hold, seg, show, ease, canvasFont } from './stage.js';
 export const meta = { gsap: ['ScrollTrigger'] };
 
 // Where the opening is widest: the point furthest from any edge, from a small drawing of it. To walk through anywhere
@@ -62,10 +62,10 @@ export default async function mount(el, o, lib) {
     const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), [ax, ay] = o.at || [0.5, 0.5];
     let from = 0, to = Infinity;
     if (word) {
-      const cs = getComputedStyle(word), face = (px) => `${cs.fontStyle} ${cs.fontWeight} ${px}px ${cs.fontFamily}`, tight = (parseFloat(cs.letterSpacing) || 0) / parseFloat(cs.fontSize);
-      const set = (px) => { c.font = face(px); if ('letterSpacing' in c) c.letterSpacing = `${tight * px}px`; return c.measureText(text); };
+      const cs = getComputedStyle(word), as = (px) => canvasFont(cs, px), tight = (parseFloat(cs.letterSpacing) || 0) / parseFloat(cs.fontSize);
+      const set = (px) => { c.font = as(px); if ('letterSpacing' in c) c.letterSpacing = `${tight * px}px`; return c.measureText(text); };
       const m = set(100), size = Math.min((W * (o.fill ?? 0.86) * 100) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight), (H * 0.74 * 100) / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent)), b = set(size);
-      font = face(size); spacing = `${tight * size}px`;
+      font = as(size); spacing = `${tight * size}px`;
       put = { x: W * ax - (b.actualBoundingBoxRight - b.actualBoundingBoxLeft) / 2, y: H * ay + (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2, u: 1 };
       if (Number.isInteger(o.letter)) { from = put.x + c.measureText(text.slice(0, o.letter)).width; to = put.x + c.measureText(text.slice(0, o.letter + 1)).width; }
     } else {

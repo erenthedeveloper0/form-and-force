@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: the-hang</title>
+<!-- Kit section "the-hang". Work shown as large as it is. The screen is a wall three metres high, every print hangs on it in its own centimetres with its middle at eye level, and a chair stands there so that one can tell. Scrolling walks along the wall; the light falls on each work, and the label is where a label is. CSS only: scroll-driven where the browser has it, a wall one pushes sideways where it does not. Pairs with opening, page-transition. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;display=swap">
+<style data-ff-demo>
+  :root { --ff-ground: #2b3a33; --ff-ink: #f4efe4; --ff-c3: #15120f; --font-display: 'Familjen Grotesk', system-ui, sans-serif; --font-text: 'Familjen Grotesk', system-ui, sans-serif; }
+  html { background: var(--ff-c3); color: var(--ff-ink); font-family: var(--font-text); } body { margin: 0; }
+  .ff-credit { margin: 0; padding: 20px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); opacity: .75; }
+</style>
+<style data-ff-layout>
+  [data-ff-section="the-hang"] {
+    /* one centimetre of the wall, and how long the wall is */
+    --high: 300; --cm: calc(100svh / var(--high)); --long: 1500; --eye: 158; --floor: 34;
+    position: relative; height: calc(100svh + var(--long) * var(--cm) * .75); view-timeline: --hang block;
+    & .hg-room { position: sticky; top: 0; height: 100svh; overflow: auto hidden; background: var(--ff-c3); }
+    & .hg-wall { position: relative; height: 100%; width: calc(var(--long) * var(--cm)); background: linear-gradient(rgb(0 0 0 / .45), transparent 30% 70%, rgb(0 0 0 / .3)) , var(--ff-ground); }
+    /* the floor: boards that take a little of the light back */
+    & .hg-wall::after { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--floor) * var(--cm)); background: linear-gradient(#0b0908 0 3%, #3a2c20 5%, #1b140f 100%); box-shadow: 0 calc(var(--cm) * -7) 0 #22302a, 0 calc(var(--cm) * -7.6) 0 #3a4c43; }
+    & ul { margin: 0; padding: 0; list-style: none; }
+    & li { position: absolute; left: calc(var(--x) * var(--cm)); top: calc((var(--high) - var(--floor) - var(--eye)) * var(--cm)); width: calc(var(--w) * var(--cm)); translate: 0 -50%; }
+    & li::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 40%; width: calc(max(var(--w), 90) * 2.1 * var(--cm)); aspect-ratio: 1 / 1.05; translate: -50% -52%; background: radial-gradient(closest-side, rgb(255 236 200 / .34), rgb(255 236 200 / .12) 55%, transparent); } & .hg-wall { isolation: isolate; } & ul { position: relative; z-index: 1; height: 100%; isolation: isolate; }
+    & li a { display: block; color: inherit; text-decoration: none; } & li img { display: block; width: 100%; height: auto; box-sizing: border-box; border: calc(var(--cm) * 1.4) solid #16110d; box-shadow: 0 calc(var(--cm) * 2.4) calc(var(--cm) * 5) rgb(0 0 0 / .5), 0 calc(var(--cm) * .5) calc(var(--cm) * .8) rgb(0 0 0 / .5); } & li.mat img { padding: calc(var(--cm) * 5); background: #f6f2ea; border-width: calc(var(--cm) * 1); }
+    & li span { position: absolute; left: calc(100% + 14px); bottom: 0; width: max-content; max-width: 19ch; font: 500 16px/1.3 var(--font-text); } & li small { display: block; font: 400 1em/1.3 var(--font-text); opacity: .78; } & li a:is(:hover, :focus-visible) { outline: 0; & span { text-decoration: underline; text-underline-offset: .25em; } } & li a:focus-visible img { outline: 3px solid var(--ff-ink); outline-offset: 4px; }
+    & h2 { position: absolute; z-index: 1; left: calc(34 * var(--cm)); top: calc(58 * var(--cm)); margin: 0; font: 600 calc(56 * var(--cm))/.84 var(--font-display); letter-spacing: -.055em; } & .hg-say { position: absolute; z-index: 1; left: calc(36 * var(--cm)); top: calc(188 * var(--cm)); margin: 0; max-width: 27ch; font: 400 clamp(17px, 1.35vw, 22px)/1.38 var(--font-text); }
+    & .hg-thing { position: absolute; z-index: 3; bottom: calc((var(--floor) - 21) * var(--cm)); left: calc(var(--x) * var(--cm)); height: calc(var(--h) * var(--cm)); width: auto; filter: drop-shadow(calc(var(--cm) * -4) calc(var(--cm) * 1) calc(var(--cm) * 2.4) rgb(0 0 0 / .65)); }
+    @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { & .hg-room { overflow: hidden; } & .hg-wall { animation: hg-walk linear both; animation-timeline: --hang; animation-range: contain; } } }
+    @supports not (animation-timeline: view()) { height: 100svh; }
+    @media (max-width: 760px) { --high: 460; --floor: 96; & h2 { left: calc(16 * var(--cm)); font-size: calc(64 * var(--cm)); } & .hg-say { left: calc(18 * var(--cm)); } }
+    @media (prefers-reduced-motion: reduce) { height: 100svh; }
+  }
+  @keyframes hg-walk { to { transform: translateX(calc(100vw - 100%)); } }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="the-hang" aria-labelledby="hg-h">
+  <div class="hg-room" tabindex="0" role="region" aria-labelledby="hg-h"><div class="hg-wall">
+    <h2 id="hg-h">As large<br>as it is</h2><p class="hg-say">Five prints from the north side of things. They hang here in their own size: the chair is 94 centimetres high.</p>
+    <img class="hg-thing" src="../photographs/sample-chair-cane.webp" alt="" style="--x:560;--h:94" width="434" height="900">
+    <ul>
+      <li style="--x:262;--w:196"><a href="#dusk"><img src="../photographs/sample-dusk.webp" alt="Dunes at dusk, a mountain range behind them" width="1500" height="844"><span>Ten past five<small>196 × 110 cm, two copies</small></span></a></li>
+      <li class="mat" style="--x:618;--w:44"><a href="#bloom"><img src="../photographs/sample-bloom.webp" alt="A white flower in the dark" width="1500" height="1125"><span>It opened anyway<small>44 × 35 cm</small></span></a></li>
+      <li style="--x:742;--w:112"><a href="#vase"><img src="../photographs/sample-vase.webp" alt="Pink flowers in a dark jug, sun across the table" width="934" height="1400"><span>For the landlady<small>112 × 168 cm</small></span></a></li>
+      <li class="mat" style="--x:962;--w:58"><a href="#stair"><img src="../photographs/sample-spiral.webp" alt="A spiral stair from above" width="1280" height="960"><span>Down<small>58 × 46 cm, sold</small></span></a></li>
+      <li style="--x:1100;--w:236"><a href="#ice"><img src="../photographs/sample-ice.webp" alt="A glacier from above, blue in its cracks" width="1280" height="642"><span>Two people, for scale<small>236 × 118 cm</small></span></a></li>
+    </ul>
+    <img class="hg-thing" src="../photographs/sample-chair-red.webp" alt="" style="--x:1010;--h:88" width="550" height="900">
+  </div></div>
+</section>
+</main>
+<p class="ff-credit">A sample exhibition. Photographs: CC0; chairs: The Cleveland Museum of Art, CC0; see photographs/credits.json.</p>
+</body>
+</html>

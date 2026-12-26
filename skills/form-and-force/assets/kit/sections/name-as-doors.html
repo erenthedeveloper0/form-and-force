@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: name-as-doors</title>
+<!-- Kit section "name-as-doors". The name of the house is its navigation: every letter is a window onto one chapter's picture, and the picture of the letter under the hand or the focus opens from the letter to the whole screen. A few lines of script measure the letters; without it they are still links with pictures in them. Pairs with opening, page-transition. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap">
+<style data-ff-demo>
+  :root { --ff-ground: #e9e6df; --ff-ink: #15130f; --font-display: 'Anybody', Impact, sans-serif; --font-text: 'Hanken Grotesk', system-ui, sans-serif; --dur-scene: 900ms; --ease-move: cubic-bezier(.75, 0, .1, 1); }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); } body { margin: 0; }
+  .ff-credit { margin: 0; padding: 20px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); opacity: .7; }
+</style>
+<style data-ff-layout>
+  [data-ff-section="name-as-doors"] {
+    --gut: clamp(16px, 2.4vw, 40px);
+    position: relative; height: 100svh; min-height: 560px; overflow: clip; isolation: isolate;
+    /* a little shade under the words, once a picture lies under them */
+    &::before { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(rgb(0 0 0 / .5), transparent 30% 74%, rgb(0 0 0 / .55)); opacity: 0; transition: opacity .4s; pointer-events: none; }
+    & h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+    & .nd-say { position: absolute; z-index: 3; inset: var(--gut) var(--gut) auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); font: 400 clamp(17px, 1.35vw, 22px)/1.35 var(--font-text); transition: color .4s; } & .nd-say p { margin: 0; max-width: 34ch; }
+    & nav { position: absolute; inset: 0; display: flex; align-items: end; padding: 0 calc(var(--gut) * .6) calc(var(--gut) * 1.2 + 3.4em); }
+    & a { flex: var(--w, 1) 1 0; position: static; color: inherit; text-decoration: none; display: grid; }
+    /* the letter: its own chapter's picture, held in the glyph */
+    & b { justify-self: center; font: 850 min(94svh, 40.5vw)/.735 var(--font-display); font-stretch: 58%; background: var(--pic) var(--at, 50% 50%) / cover no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .02em; position: relative; z-index: 2; transition: opacity .35s .1s; }
+    & a span { position: absolute; z-index: 3; bottom: var(--gut); font: 600 clamp(17px, 1.35vw, 22px)/1.2 var(--font-text); transition: color .4s; } & small { display: block; font: 400 1em/1.3 var(--font-text); opacity: .0; transition: opacity .3s; }
+    /* the same picture for the whole screen, cut to the letter's own box until it is asked for */
+    & img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); clip-path: inset(var(--t, 100%) var(--rr, 0) var(--b, 0) var(--l, 0)); opacity: 0; transition: clip-path var(--dur-scene) var(--ease-move), opacity 0s var(--dur-scene); }
+    & a:is(:hover, :focus-visible) { outline: 0; & img { clip-path: inset(0); opacity: 1; transition: clip-path var(--dur-scene) var(--ease-move), opacity 0s; } & small { opacity: 1; transition-delay: .3s; } & span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; } }
+    &:has(a:is(:hover, :focus-visible)) { &::before { opacity: 1; transition-delay: .3s; } & .nd-say, & a span { color: #fff; transition-delay: .3s; } & a:not(:hover, :focus-visible) b { opacity: 0; } & a:is(:hover, :focus-visible) b { color: #fff; } }
+    @media (max-width: 760px) {
+      height: auto; & .nd-say { position: static; grid-template-columns: 1fr; padding: var(--gut); } & .nd-say p + p { display: none; }
+      & nav { position: static; display: block; padding: 0 var(--gut) var(--gut); } & a { grid-template-columns: 46% 1fr; align-items: center; gap: var(--gut); } & b { justify-self: start; font-size: 33vw; line-height: .8; font-stretch: 100%; } & a span { position: static; } & small { opacity: 1; } & img { display: none; } &::before { content: none; }
+      &:has(a:is(:hover, :focus-visible)) { & .nd-say, & a span { color: inherit; } & a:not(:hover, :focus-visible) b { opacity: 1; } & a:is(:hover, :focus-visible) b { color: transparent; } }
+    }
+    @media (prefers-reduced-motion: reduce) { & img, & b, & span, & small { transition: none !important; } }
+  }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="name-as-doors" aria-labelledby="nd-h">
+  <h1 id="nd-h">Nord A, architects in Stockholm</h1>
+  <div class="nd-say"><p>Architects in Stockholm. We draw houses that are repaired and not replaced, and we have been wrong twice.</p><p>Every letter is a way in.</p></div>
+  <nav aria-label="Chapters">
+    <a href="#work" style="--w:1.05;--pic:url(../photographs/sample-jagged.webp);--at:30% 60%"><b aria-hidden="true">N</b><span>Work<small>Eleven houses, one library</small></span><img src="../photographs/sample-jagged.webp" alt="" width="1500" height="1000"></a>
+    <a href="#office" style="--w:1.05;--pic:url(../photographs/sample-oculus.webp);--at:50% 20%"><b aria-hidden="true">O</b><span>Office<small>Nine people in an old cinema</small></span><img src="../photographs/sample-oculus.webp" alt="" width="1500" height="1000"></a>
+    <a href="#reading" style="--w:1;--pic:url(../photographs/sample-wood.webp);--at:60% 60%"><b aria-hidden="true">R</b><span>Reading<small>Written while waiting for permits</small></span><img src="../photographs/sample-wood.webp" alt="" width="1500" height="1000"></a>
+    <a href="#drawings" style="--w:1;--pic:url(../photographs/sample-spiral.webp);--at:50% 50%"><b aria-hidden="true">D</b><span>Drawings<small>To scale, to take home</small></span><img src="../photographs/sample-spiral.webp" alt="" width="1280" height="960"></a>
+    <a href="#address" style="--w:1.1;--pic:url(../photographs/sample-offices.webp);--at:60% 50%"><b aria-hidden="true">A</b><span>Address<small>Third floor, the bell works</small></span><img src="../photographs/sample-offices.webp" alt="" width="1280" height="720"></a>
+  </nav>
+</section>
+</main>
+<p class="ff-credit">A sample office. A name of four to seven letters and as many chapters; a longer name takes its initials. Photographs: CC0, see photographs/credits.json.</p>
+<script>
+  // Where each letter stands, so that its picture can open from there.
+  (() => {
+    const s = document.querySelector('[data-ff-section="name-as-doors"]');
+    const measure = () => { const h = s.getBoundingClientRect(); for (const a of s.querySelectorAll('nav a')) { const r = a.querySelector('b').getBoundingClientRect(), i = a.querySelector('img').style; i.setProperty('--t', `${r.top - h.top}px`); i.setProperty('--l', `${r.left - h.left}px`); i.setProperty('--rr', `${h.right - r.right}px`); i.setProperty('--b', `${h.bottom - r.bottom}px`); } };
+    new ResizeObserver(measure).observe(s); document.fonts.ready.then(measure);
+  })();
+</script>
+</body>
+</html>

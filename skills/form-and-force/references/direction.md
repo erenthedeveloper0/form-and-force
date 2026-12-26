@@ -63,7 +63,7 @@ One thing nobody has seen quite like this. It is about the subject, it works by 
 | A film archive, *develops* | the first picture | Nothing is on the screen but red light; the picture comes up in the tray | One shader |
 | A law firm, *finds the sentence* | the whole page | A page of dense text, and the one clause that matters is already underlined | No motion at all |
 
-The last row counts: a composition can be the moment. So can one line of type, or silence where the trade shouts.
+The last row counts: a still screen can be the moment. So can one line of type, or silence where the trade shouts.
 
 **Ask it five things.** Would it make sense for another business? Then go back to the verb. Does the still picture of it hold? Does it delay what somebody came for? Is it still pleasant the tenth time? Does a thumb get something of the same worth?
 
@@ -73,7 +73,7 @@ Then make it by hand, or look what the kit has that is hard about it ([kit §1](
 
 ## 5. The sequence
 
-Write the page as a list of screens, each one line: *what is there → what it does to the reader → how it differs from the last one*. Then question every line.
+Write the page as a list of screens, each one line: *what is there → what it does to the reader → how it differs from the last one → how it is made*. The last is a choice between taking a part, changing one, joining two and making your own ([kit §1](kit.md)); it is written after the others and never decides them. Then question every line.
 
 - **The opening** answers what this is within a breath, and gives a reason to move. It need not say everything.
 - **The middle** is where generated pages die. Put the second-best idea there. Change the distance: after a wide view a detail, after a full screen an empty one, after reading something to do.

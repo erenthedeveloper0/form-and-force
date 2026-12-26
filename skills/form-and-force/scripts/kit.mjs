@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: MIT
 // The kit: hard parts that already work, for when one of them is better than what would be written by hand.
 //
-// Two kinds. A *part* (a moment or a surface: motion, WebGL, a held scene, a lit 3D stage) is a file that has been played
+// Two kinds of entry. A *part* (a moment or a surface: motion, WebGL, a held scene, a lit 3D stage) is a file that has been played
 // at two widths, with reduced motion and after destroy; `add` copies it into the project, which owns it from then on.
-// A *page to read* (a section or a first screen) shows one unusual way to put something, with its markup and styles in
+// A *page to read* (a section) shows one unusual way to put something, with its markup and styles in
 // one file: open it, look at it, take what serves. Nothing here has a look: words, pictures, type and colour are yours.
 //
 // Usage:
-//   node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section|composition] [--json]
+//   node kit.mjs look                              the whole kit at a glance: every entry by its place in a page, and pictures
+//   node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section] [--json]
 //   node kit.mjs show <id>                         what it does, markup, options, needs, still and narrow behaviour
 //   node kit.mjs look <id…> [--fresh]              it moving, as a row of pictures from the kit's own page: look before you take
 //   node kit.mjs add <part…> [--to <dir>]          copy the loader and these parts (default: public/ff-kit, else ff-kit)
@@ -44,7 +45,7 @@ const VOICE = { loud: "loud: the one thing a page is remembered by", scene: 'car
 const FOLDER = { moment: 'moments', surface: 'surfaces' };
 const noPart = (id) => { const e = entry(id), was = CATALOG.retired[id]; return was ? `${id} left the kit: Claude writes it as well by hand, or something here does it better. ${was.now}` : e ? `${id} is a ${e.kind}: a page to read and take from, not a part to install. node kit.mjs show ${id}` : `nothing here is called "${id}". node kit.mjs find "<what is needed>"`; };
 // Files several parts share: copied beside them, and inlined once in the bundle.
-const SHARED = [{ file: 'surfaces/gl.js', name: '__gl' }, { file: 'surfaces/ground.js', name: '__ground' }, { file: 'moments/stage.js', name: '__stage' }, { file: 'moments/shapes.js', name: '__shapes' }, { file: 'moments/outline.js', name: '__outline' }];   // one that uses another comes after it
+const SHARED = [{ file: 'surfaces/gl.js', name: '__gl' }, { file: 'surfaces/ground.js', name: '__ground' }, { file: 'moments/stage.js', name: '__stage' }, { file: 'moments/shapes.js', name: '__shapes' }, { file: 'moments/outline.js', name: '__outline' }, { file: 'moments/loading.js', name: '__loading' }];   // one that uses another comes after it
 const relOf = (p) => path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
 const importOf = (file) => new RegExp(`^import \\{([^}]+)\\} from '\\./${path.basename(file).replace('.', '\\.')}';$`, 'm');
 const usedIn = (rel, from = KIT) => { const src = fs.readFileSync(path.join(from, rel), 'utf8'); return SHARED.filter((s) => path.dirname(s.file) === path.dirname(rel) && importOf(s.file).test(src)); };
@@ -63,75 +64,105 @@ function list() {
 
 // A word search always finds something. An answer is only given when it covers enough of what was asked (by the weight of
 // the words, so that "gallery" counts less than "conveyor") and comes near the best one; the rest is named, not offered.
-const FIELDS = [['id', 4], ['name', 4], ['idea', 4], ['use', 2], ['see', 2], ['also', 3.5], ['tags', 1.5]];
+const FIELDS = [['id', 4], ['name', 4], ['idea', 4], ['use', 2], ['see', 2], ['also', 3.5], ['asks', 3], ['tags', 1.5]];
 // What people call a thing is worth more than its words one by one: "page transitions", "image trail".
 const say = (t) => ` ${String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map((w) => (w.length > 3 ? w.replace(/s$/, '') : w)).join(' ')} `;
 // Where and how many says nothing about what: "water seen from above" is about water.
 const LOOSE = /\b(above|below|between|through|into|under|over|behind|beside|seen|see|itself|one|two|three|while|every)\b/gi;
+// A wide wish ("something unforgettable for the first screen") names no part, but it does name a place in the page.
+export const PLACES = {
+  opening: ['While it loads', /\b(pre-?load\w*|load(er|ing)|splash|intro|entrance|wait(ing)?)\b/i], end: ['The end of the page', /\b(footer|foot|last (screen|scene|section)|(end|bottom) of the (page|site)|closing|farewell)\b/i],
+  way: ['Ways round the site', /\b(menu|navigation|nav|table of contents|wayfinding)\b/i], between: ['Between two sections', /\b(transitions?|seam|next (scene|section|chapter|picture)|between (two|the|sections|chapters|pages))\b/i],
+  first: ['The first screen', /\b(hero|first (screen|impression|view)|above the fold|home ?page|landing|opening (screen|image|scene))\b/i], ground: ['What lies behind', /\b(background|backdrop|ground|wallpaper)\b/i],
+  product: ['One thing, shown', /\b(product|features?|configurator|object)\b/i], work: ['A body of work', /\b(gallery|projects?|portfolio|archive|works|collection|exhibits?|case stud(y|ies))\b/i],
+  data: ['Figures and years', /\b(numbers|figures|data|statistics|timeline|history|years|charts?)\b/i], words: ['Words alone', /\b(headline|typograph\w*|lettering|manifesto|quote|paragraph|statement|type)\b/i], story: ['Told along the way', /\b(story\w*|narrat\w*|chapters?|scroll\w*)\b/i],
+};
+export const placeOf = (need) => Object.keys(PLACES).find((k) => PLACES[k][1].test(need)) || null;
+export const at = (place) => CATALOG.entries.filter((e) => e.place.includes(place)).sort((a, b) => a.place.indexOf(place) - b.place.indexOf(place) || (b.voice === 'loud') - (a.voice === 'loud'));
 export function answers(need, { kind = null, n = 5 } = {}) {
-  const from = [...CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also, idea: e.job, use: e.principle, see: e.needs, e })),
-    ...(kind ? [] : Object.entries(CATALOG.retired).map(([id, r]) => ({ id, name: r.was, role: 'retired', tags: [], also: r.words, idea: '', use: '', see: '', r })))];
-  const asked = say(need), called = (s) => [s.id, s.name, ...s.also.split(',')].some((t) => { const own = say(t); return own === asked || (own.trim().includes(' ') && asked.includes(own)) || (asked.trim().includes(' ') && own.includes(asked)); });
+  const from = [...CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also, idea: e.job, use: e.principle, see: e.needs, asks: e.asks, e })),
+    ...(kind ? [] : Object.entries(CATALOG.retired).map(([id, r]) => ({ id, name: r.was, role: 'retired', tags: [], also: r.words, idea: '', use: '', see: '', asks: '', r }))),
+    { id: 'ordinary', name: CATALOG.ordinary.was, role: 'retired', tags: [], also: CATALOG.ordinary.words, idea: '', use: '', see: '', asks: '', r: CATALOG.ordinary }];
+  const place = placeOf(need);
+  const asked = say(need), called = (s) => [s.id, s.name, ...s.also.split(',')].some((t) => { const own = say(t); return own === asked || ((s.id === 'ordinary' || own.trim().includes(' ')) && asked.includes(own)) || (asked.trim().includes(' ') && own.includes(asked)); });
   const bare = need.replace(LOOSE, ' '), core = words(bare).length ? bare : need, said = core.split(/\s+/).map((w) => words(w)).filter((w) => w.length);
   // One word of three is a coincidence: an entry has to meet at least two of them, unless it goes by the name that was said.
-  const got = find(core, { role: kind, n: from.length, from, fields: FIELDS, spread: 0 }).map((x) => { const named = called(x.s); return { ...x, score: x.score + (named ? x.full * 0.8 : 0), meets: named || said.length < 3 || said.filter((w) => w.some((k) => x.hit.includes(k))).length > 1 }; }).sort((a, b) => b.score - a.score);
+  const got = find(core, { role: kind, n: from.length, from, fields: FIELDS, spread: 0 }).map((x) => { const named = called(x.s); return { ...x, named, score: x.score + (named ? x.full * 0.8 : 0) + (place && x.s.e?.place.includes(place) ? x.full * 0.14 : 0), meets: named || said.length < 3 || said.filter((w) => w.some((k) => x.hit.includes(k))).length > 1 }; }).sort((a, b) => b.score - a.score);
   const full = got.length ? got[0].full : 1, here = got.filter((x) => x.s.e), plain = got.find((x) => x.s.r), byHand = !!plain && plain.meets && plain.score >= full * 0.6 && plain.score >= (here[0]?.score || 0);
-  const top = byHand ? plain.score : here[0]?.score || 0, good = here.filter((x) => x.meets && x.score >= full * 0.36 && x.score >= top * 0.6), near = here.filter((x) => !good.includes(x));
-  return { good: good.slice(0, n).map((x) => x.s.e), near: [...good.slice(n), ...near].slice(0, 12).map((x) => x.s.e), byHand: byHand ? { id: plain.s.id, ...plain.s.r } : null };
+  // An ordinary thing named in passing ("a bar that becomes the contact section") does not hide a part that meets most of the wish.
+  const most = (x) => x && x.meets && x.score > full * 0.5 && said.filter((w) => w.some((k) => x.hit.includes(k))).length > 2;
+  if (byHand && plain.s.id === 'ordinary' && plain.named && !here.some((x) => x.named) && !most(here[0])) return { good: [], near: [], byHand: { id: 'ordinary', ...plain.s.r }, place };
+  const top = byHand && !most(here[0]) ? plain.score : here[0]?.score || 0, good = here.filter((x) => x.meets && x.score >= full * (said.length > 4 ? 0.33 : 0.36) && x.score >= top * 0.6), near = here.filter((x) => !good.includes(x));
+  return { good: good.slice(0, n).map((x) => x.s.e), near: [...good.slice(n), ...near].slice(0, 12).map((x) => x.s.e), byHand: byHand ? { id: plain.s.id, ...plain.s.r } : null, place };
 }
 function search() {
   const need = positional().join(' '); if (!need) die('say what is needed: node kit.mjs find "one product, turned while it is explained"');
-  const { good, near, byHand } = answers(need, { kind: opt('kind'), n: Number(opt('n', 5)) });
+  const { good, near, byHand, place } = answers(need, { kind: opt('kind'), n: Number(opt('n', 5)) });
   if (flag('json')) return console.log(JSON.stringify(good, null, 1));
   if (byHand) console.log(`What this says most plainly (${byHand.was.toLowerCase()}) is not kept here on purpose. ${byHand.now}\n`);
   if (!good.length) console.log(`Nothing in the kit is made for that. Write it yourself: references/motion-craft.md, references/creative-coding.md.${byHand ? '' : ' That is often the better page. (Ask for what should happen or be shown, not for the trade: "see a glaze up close", not "pottery".)'}`);
   for (const e of good) console.log(`${e.id}  (${e.kind}${e.voice ? `, ${VOICE[e.voice]}` : ''}${e.cost ? `, cost ${e.cost}` : ''})\n  ${e.job}\n  why it works: ${e.principle}\n  needs: ${e.needs}${e.not ? `\n  not: ${e.not}` : ''}${e.known ? `\n  ${e.known}` : ''}\n`);
   // The search knows words, the reader knows what is meant: the next ones by name alone.
-  if (near.length) console.log(`Further off, by name: ${near.map((e) => `${e.id} (${e.name})`).join('; ')}\n`);
+  if (near.length && !(place && good.length)) console.log(`Further off, by name: ${near.map((e) => `${e.id} (${e.name})`).join('; ')}\n`);
+  if (place) { const more = at(place).filter((e) => !good.includes(e)); if (more.length) console.log(`${PLACES[place][0]}, whatever it is called:\n${more.slice(0, good.length ? 8 : 14).map((e) => (good.length ? `  ${e.id}: ${e.name}` : `  ${e.id}: ${e.name}. ${e.principle}`)).join('\n')}\n`); }
+  if (!good.length && !byHand) console.log('A word search misses meanings. The whole kit at a glance, in words and pictures: node kit.mjs look');
   if (good.length) console.log('See it move before choosing: node kit.mjs look <id>. Then show <id> for the markup. Take it, change it, put two together, take only its idea, or make your own: whichever serves this page best.');
 }
 
 // What a part does cannot be read from a sentence. Its page in the kit is played once and filmed: as it arrives, as the page
 // is scrolled past it, and under a hand, whichever of these it answers to. Kept beside the library's own pictures.
 const PAGES = () => [...fs.readdirSync(KIT).filter((f) => /^gallery.*\.html$/.test(f)).sort((a, b) => b.length - a.length).map((f) => path.join(KIT, f)), ...CATALOG.entries.filter((e) => !FOLDER[e.kind]).map((e) => path.join(HERE, '..', e.source))];
+export const pageOf = (id) => (FOLDER[entry(id).kind] ? PAGES().find((f) => fs.readFileSync(f, 'utf8').includes(`data-ff="${id}"`)) : path.join(HERE, '..', entry(id).source));
+// One entry, played on its own page of the kit: strips of pictures, for `look` and for the overview the kit is shipped with.
+export async function played(id, { page, base, dir }) {
+  const { sleep } = await import('./browser.mjs'), { filmHand, filmScroll, filmTime } = await import('./film.mjs'), p = entry(id), own = !FOLDER[p.kind], file = pageOf(id), tags = new Set(p.tags);
+    const url = new URL(path.relative(KIT, file).split(path.sep).join('/'), base).href, strips = [];
+    // What stands inside the opening on its page is played as the page loads; everything else where it stands.
+    if (tags.has('loader') && (p.kind === 'moment' || new RegExp(`data-ff="opening"[^]{0,400}?data-ff="${id}"`).test(fs.readFileSync(file, 'utf8')))) { await page.goto(url, { waitUntil: 'commit' }); strips.push({ label: 'as the page loads', frames: await filmTime(page, { dir, name: 'load', frames: 18, gap: 260 }) }); }
+    else if (own) {                                        // a layout to read: the screen as it stands, what a hand changes in it, the rest of it, and the same on a phone
+      await page.goto(url, { waitUntil: 'load' }); await page.waitForFunction(() => !document.querySelector('[data-ff]') || document.documentElement.classList.contains('ff-ready'), null, { timeout: 15000 }).catch(() => null); await sleep(500);
+      strips.push({ label: 'as it stands', frames: await filmTime(page, { dir, name: 'time', frames: 3, gap: 500 }) });
+      strips.push({ label: 'under a hand', frames: await filmHand(page, { x: 0, y: 0, width: 1280, height: 800 }, { dir, name: 'hand', frames: 6 }) });
+      const long = await page.evaluate(() => document.documentElement.scrollHeight); if (long > 1100) strips.push({ label: 'scrolled', frames: await filmScroll(page, { dir, name: 'scroll', frames: 6, from: 0, to: long - 800 }) });
+      await page.setViewportSize({ width: 390, height: 800 }); await page.reload({ waitUntil: 'load' }); await sleep(1200); const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+      strips.push({ label: 'on a phone', frames: await filmScroll(page, { dir, name: 'phone', frames: 6, from: 0, to: Math.max(0, tall - 800) }) });
+    } else {
+      await page.goto(url, { waitUntil: 'load' }); await page.waitForFunction(() => document.documentElement.classList.contains('ff-ready') && !document.documentElement.classList.contains('ff-opening'), null, { timeout: 15000 }).catch(() => null);
+      // Measured by what is in it: a host that is display: contents has no box, and its children stand where they stand.
+      const place = () => page.evaluate((x) => { const box = (n) => { const r = n.getBoundingClientRect(); if (r.height) return r; const all = document.createRange(); all.selectNodeContents(n); return all.getBoundingClientRect(); }, all = [...document.querySelectorAll(`[data-ff="${x}"]`)].filter((n) => !n.closest('[data-ff="opening"]')).map(box).filter((r) => r.height && r.width), r = all.sort((a, b) => b.height * b.width - a.height * a.width)[0]; return r ? { top: r.top + scrollY, h: r.height, left: r.left, w: r.width } : null; }, id);
+      const wrong = await page.evaluate((x) => document.querySelector(`[data-ff="${x}"][data-ff-failed]`)?.dataset.ffFailed, id); if (wrong) throw new Error(`it failed: ${wrong}`);
+      const at = await place(); if (!at) throw new Error('it is not on its page');
+      const go = async () => { const b = await place(); await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), Math.max(0, b.h > 760 ? b.top : b.top - (800 - b.h) / 2)); };
+      await go(); if (p.kind === 'surface') await page.waitForFunction(() => !document.querySelector('[data-ff-waiting]'), null, { timeout: 2500 }).catch(() => null);
+      strips.push({ label: 'arriving', frames: await filmTime(page, { dir, name: 'time', frames: 6, gap: 380 }) });
+      if (tags.has('scroll') || (p.gsap || []).includes('ScrollTrigger')) { const pinned = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), s = n && n.closest('.pin-spacer'); return s ? s.getBoundingClientRect().height : 0; }, id); strips.push({ label: 'scrolled past', frames: await filmScroll(page, { dir, name: 'scroll', frames: 12, from: Math.max(0, at.top - (pinned ? 0 : 640)), to: at.top + (pinned ? pinned - 800 : Math.max(200, at.h - 160)) }) }); }
+      if (['hover', 'pointer', 'drag'].some((t) => tags.has(t))) { await go(); await sleep(700); const r = await place(), y0 = await page.evaluate(() => scrollY), top = Math.max(0, r.top - y0), box = { x: r.left, y: top, width: r.w, height: Math.min(r.top - y0 + r.h, 800) - top }; strips.push({ label: tags.has('drag') ? 'pulled by a hand' : 'under a hand', frames: await filmHand(page, box, { dir, name: 'hand', frames: 6, drag: tags.has('drag') }) }); }
+      const turns = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), f = n && n.ffPart && n.ffPart.turn; if (f) f(() => new Promise((r) => setTimeout(r, 60))); return !!f; }, id);
+      if (turns) strips.push({ label: 'between two pages', frames: await filmTime(page, { dir, name: 'turn', frames: 12, gap: 110 }) });
+      else if (tags.has('click')) { await go(); await sleep(400); const key = await page.evaluate((x) => { const n = [...document.querySelectorAll(`[data-ff="${x}"]`)].find((k) => k.getClientRects().length || k.querySelector('button, a[href]')?.getClientRects().length), all = n ? [...n.querySelectorAll('button, a[href], summary, [role="button"]')].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 4 && r.bottom > 0 && r.top < innerHeight && !k.classList.contains('ff-pause'); }) : [], b = all[Math.min(1, all.length - 1)]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, id); if (key) { await page.mouse.click(key.x, key.y); strips.push({ label: 'pressed', frames: await filmTime(page, { dir, name: 'press', frames: 12, gap: 190 }) }); } }
+    }
+  return strips;
+}
+// Without a name: the whole kit at a glance, sorted by where in a page a thing does its work.
+const SHEETS = path.join(KIT, 'overview'), sheets = () => (fs.existsSync(SHEETS) ? fs.readdirSync(SHEETS).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(SHEETS, f)) : []);
+function glance() {
+  for (const place of Object.keys(PLACES)) { const all = CATALOG.entries.filter((e) => e.place[0] === place); if (all.length) console.log(`${PLACES[place][0]}\n${all.map((e) => `  ${e.id}: ${e.name}${e.voice === 'loud' ? ' (loud)' : ''}${FOLDER[e.kind] ? '' : ' [a page to read]'}`).join('\n')}\n`); }
+  for (const f of sheets()) console.log(`OPEN WITH READ: ${f}`);
+  console.log(`\n${CATALOG.entries.length} things, three moments of each in the pictures. Look at them the way one walks through a workshop: for what this page could be, and for what it should not be like. Nothing here has to be used. One of them moving: node kit.mjs look <id>`);
+}
 async function look() {
-  const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) die('which one? node kit.mjs look <id>');
+  const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) return glance();
   ids.forEach((id) => entry(id) || die(noPart(id)));
   const { HOME } = await import('./library.mjs'), home = path.join(HOME, '..', 'kit'), outOf = (id) => path.join(home, `${id}.jpg`);
-  const pageOf = (id) => (FOLDER[entry(id).kind] ? PAGES().find((f) => fs.readFileSync(f, 'utf8').includes(`data-ff="${id}"`)) : path.join(HERE, '..', entry(id).source));
   const made = (id) => Math.max(...[path.join(HERE, '..', entry(id).source), pageOf(id)].map((f) => fs.statSync(f).mtimeMs));
   const todo = ids.filter((id) => flag('fresh') || !fs.existsSync(outOf(id)) || fs.statSync(outOf(id)).mtimeMs < made(id));   // a part that has changed, or whose page has, is played again
   if (todo.length) {
-    const { launch, SCENE_GL, serve, sleep } = await import('./browser.mjs'), { filmHand, filmScroll, filmTime, sheet } = await import('./film.mjs');
+    const { launch, SCENE_GL, serve } = await import('./browser.mjs'), { sheet } = await import('./film.mjs');
     fs.mkdirSync(home, { recursive: true }); const server = await serve(KIT), base = new URL('.', server.url).href, browser = await launch('kit', undefined, { args: SCENE_GL });
     const one = async (id) => {
-      const p = entry(id), own = !FOLDER[p.kind], file = pageOf(id), dir = path.join(home, `.${id}`), tags = new Set(p.tags), ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage();
+      const dir = path.join(home, `.${id}`), ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage();
       fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-      try {
-        const url = new URL(path.relative(KIT, file).split(path.sep).join('/'), base).href, strips = [];
-        if (tags.has('loader') && p.kind === 'moment') { await page.goto(url, { waitUntil: 'commit' }); strips.push({ label: 'as the page loads', frames: await filmTime(page, { dir, name: 'load', frames: 18, gap: 200 }) }); }
-        else if (own) {                                        // a layout to read: the screen as it stands, what a hand changes in it, the rest of it, and the same on a phone
-          await page.goto(url, { waitUntil: 'load' }); await page.waitForFunction(() => !document.querySelector('[data-ff]') || document.documentElement.classList.contains('ff-ready'), null, { timeout: 15000 }).catch(() => null); await sleep(500);
-          strips.push({ label: 'as it stands', frames: await filmTime(page, { dir, name: 'time', frames: 3, gap: 500 }) });
-          strips.push({ label: 'under a hand', frames: await filmHand(page, { x: 0, y: 0, width: 1280, height: 800 }, { dir, name: 'hand', frames: 6 }) });
-          const long = await page.evaluate(() => document.documentElement.scrollHeight); if (long > 1100) strips.push({ label: 'scrolled', frames: await filmScroll(page, { dir, name: 'scroll', frames: 6, from: 0, to: long - 800 }) });
-          await page.setViewportSize({ width: 390, height: 800 }); await page.reload({ waitUntil: 'load' }); await sleep(1200); const tall = await page.evaluate(() => document.documentElement.scrollHeight);
-          strips.push({ label: 'on a phone', frames: await filmScroll(page, { dir, name: 'phone', frames: 6, from: 0, to: Math.max(0, tall - 800) }) });
-        } else {
-          await page.goto(url, { waitUntil: 'load' }); await page.waitForFunction(() => document.documentElement.classList.contains('ff-ready') && !document.documentElement.classList.contains('ff-opening'), null, { timeout: 15000 }).catch(() => null);
-          // Measured by what is in it: a host that is display: contents has no box, and its children stand where they stand.
-          const place = () => page.evaluate((x) => { const box = (n) => { const r = n.getBoundingClientRect(); if (r.height) return r; const all = document.createRange(); all.selectNodeContents(n); return all.getBoundingClientRect(); }, all = [...document.querySelectorAll(`[data-ff="${x}"]`)].filter((n) => !n.closest('[data-ff="opening"]')).map(box).filter((r) => r.height && r.width), r = all.sort((a, b) => b.height * b.width - a.height * a.width)[0]; return r ? { top: r.top + scrollY, h: r.height, left: r.left, w: r.width } : null; }, id);
-          const at = await place(); if (!at) throw new Error('it is not on its page');
-          const go = async () => { const b = await place(); await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), Math.max(0, b.h > 760 ? b.top : b.top - (800 - b.h) / 2)); };
-          await go(); if (p.kind === 'surface') await page.waitForFunction(() => !document.querySelector('[data-ff-waiting]'), null, { timeout: 2500 }).catch(() => null);
-          strips.push({ label: 'arriving', frames: await filmTime(page, { dir, name: 'time', frames: 6, gap: 380 }) });
-          if (tags.has('scroll') || (p.gsap || []).includes('ScrollTrigger')) { const pinned = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), s = n && n.closest('.pin-spacer'); return s ? s.getBoundingClientRect().height : 0; }, id); strips.push({ label: 'scrolled past', frames: await filmScroll(page, { dir, name: 'scroll', frames: 12, from: Math.max(0, at.top - (pinned ? 0 : 640)), to: at.top + (pinned ? pinned - 800 : Math.max(200, at.h - 160)) }) }); }
-          if (['hover', 'pointer', 'drag'].some((t) => tags.has(t))) { await go(); await sleep(700); const r = await place(), y0 = await page.evaluate(() => scrollY), top = Math.max(0, r.top - y0), box = { x: r.left, y: top, width: r.w, height: Math.min(r.top - y0 + r.h, 800) - top }; strips.push({ label: tags.has('drag') ? 'pulled by a hand' : 'under a hand', frames: await filmHand(page, box, { dir, name: 'hand', frames: 6, drag: tags.has('drag') }) }); }
-          const turns = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), f = n && n.ffPart && n.ffPart.turn; if (f) f(() => new Promise((r) => setTimeout(r, 60))); return !!f; }, id);
-          if (turns) strips.push({ label: 'between two pages', frames: await filmTime(page, { dir, name: 'turn', frames: 12, gap: 110 }) });
-          else if (tags.has('click')) { await go(); await sleep(400); const key = await page.evaluate((x) => { const n = [...document.querySelectorAll(`[data-ff="${x}"]`)].find((k) => k.getClientRects().length || k.querySelector('button, a[href]')?.getClientRects().length), all = n ? [...n.querySelectorAll('button, a[href], summary, [role="button"]')].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 4 && r.bottom > 0 && r.top < innerHeight && !k.classList.contains('ff-pause'); }) : [], b = all[Math.min(1, all.length - 1)]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, id); if (key) { await page.mouse.click(key.x, key.y); strips.push({ label: 'pressed', frames: await filmTime(page, { dir, name: 'press', frames: 6, gap: 240 }) }); } }
-        }
-        await sheet(browser, strips, outOf(id), { cols: 6, width: 320, title: `${id}: ${p.name}` });
+      try { await sheet(browser, await played(id, { page, base, dir }), outOf(id), { cols: 6, width: 320, title: `${id}: ${entry(id).name}` });
       } catch (e) { console.error(`kit: ${id} could not be filmed: ${String(e.message).split('\n')[0]}`); process.exitCode = 1; } finally { await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); }
     };
     try { while (todo.length) await Promise.all(todo.splice(0, 3).map(one)); } finally { await browser.close(); await server.close(); }
@@ -275,8 +306,9 @@ const CANVAS_DRAWN = () => {
   }
   return out;
 };
-// The kit's own drawings hold the place of a picture. One of them on a real page is a picture that nobody chose.
-const STAND_INS = async () => { const own = [...new Set([...document.images].map((i) => i.currentSrc || i.src).filter((u) => /\.svg(\?|$)/.test(u)))]; return (await Promise.all(own.map((u) => fetch(u).then((r) => r.text()).then((t) => (t.slice(0, 900).includes('<title>Placeholder: ') ? u.split('/').pop() : null), () => null)))).filter(Boolean); };
+// The pictures of the kit's examples (photographs/sample-*, one drawing) show a part at its best. One of them on a real page
+// is a picture that nobody chose for it, wherever it stands: in an <img>, in a stylesheet, in a shader.
+const STAND_INS = async (names) => { const own = [...new Set([...performance.getEntriesByType('resource').map((r) => r.name), ...[...document.images].map((i) => i.currentSrc || i.src)])], file = (u) => u.split(/[?#]/)[0].split('/').pop(), drawn = own.filter((u) => /\.svg(\?|$)/.test(u)); return [...new Set([...own.map(file).filter((f) => names.includes(f)), ...(await Promise.all(drawn.map((u) => fetch(u).then((r) => r.text()).then((t) => (t.slice(0, 900).includes('<title>Placeholder: ') ? file(u) : null), () => null)))).filter(Boolean)])]; };
 const AFTER_DESTROY = () => {
   window.ffKit && window.ffKit.destroyAll();
   const st = window.ScrollTrigger;
@@ -334,7 +366,7 @@ async function check() {
     for (const c of await page.evaluate(CLIPPED_TEXT)) fail(`${label}: letters cut off in ${c.el} (${c.cut}px ${c.way}, by ${c.by}): "${c.text}"`);
     const canvases = await page.evaluate(CANVAS_DRAWN);
     for (const c of canvases) if (!c.drawn) fail(`${label}: the ${c.part} surface drew nothing`);
-    if (r === runs[0] && !path.resolve(target).startsWith(path.resolve(KIT))) for (const f of await page.evaluate(STAND_INS)) fail(`${f} is a drawing of the kit's own, holding the place of a picture: put the page's picture there`);
+    if (r === runs[0] && !path.resolve(target).startsWith(path.resolve(KIT))) for (const f of await page.evaluate(STAND_INS, fs.readdirSync(path.join(KIT, 'photographs')).filter((f) => /^sample-/.test(f)))) fail(`${f} is a picture of the kit's own example: put this page's picture there`);
     const life = await page.evaluate(LIFECYCLE_READ, { idleMs: 0 });
     const after = await page.evaluate(AFTER_DESTROY);
     if (after.scrollTriggers) fail(`${label}: ${after.scrollTriggers} ScrollTrigger(s) left after destroyAll()`);

@@ -1,0 +1,343 @@
+{
+ "about": "Photographs the example pages of the kit are played with. Each was released under CC0 1.0 (no rights reserved), by its photographer on Wikimedia Commons or by the Cleveland Museum of Art, or is in the public domain by its age; these are smaller copies, and those marked \"cut\" were taken off their ground. They stand for the picture a subject deserves: kit.mjs add never copies them, and kit.mjs check fails on a page that still shows one.",
+ "photographs": [
+  {
+   "file": "sample-dusk.webp",
+   "shows": "Dunes at dusk, a mountain range behind them",
+   "width": 1500,
+   "height": 844,
+   "title": "Desert Dunes (Unsplash)",
+   "by": "Joe Mania",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Desert_Dunes_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-crest.webp",
+   "shows": "The crest of a dune, one side in shadow and one in sun",
+   "width": 1500,
+   "height": 1125,
+   "title": "DuneCrest(byFabioRose)",
+   "by": "Fabio Rose",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:DuneCrest(byFabioRose).jpg"
+  },
+  {
+   "file": "sample-curve.webp",
+   "shows": "A bowl of shadow between pale dunes, two walkers at its foot",
+   "width": 1500,
+   "height": 1000,
+   "title": "Great Sand Dunes National Park and Preserve, United States (Unsplash)",
+   "by": "Lionello DelPiccolo",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Great_Sand_Dunes_National_Park_and_Preserve,_United_States_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-ember.webp",
+   "shows": "Walkers on an orange dune, sand blowing off the ridge",
+   "width": 1500,
+   "height": 1000,
+   "title": "Extreme Desert Hike (Unsplash)",
+   "by": "Luca Zanon",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Extreme_Desert_Hike_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-ice.webp",
+   "shows": "A glacier from above, blue in its cracks",
+   "width": 1280,
+   "height": 642,
+   "title": "Mendenhall Glacier, Juneau",
+   "by": "Kyson Dana",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mendenhall_Glacier,_Juneau.jpg"
+  },
+  {
+   "file": "sample-mist.webp",
+   "shows": "Mist lying in a wooded valley",
+   "width": 1500,
+   "height": 844,
+   "title": "Misty Mountains (Unsplash zR40wedS1aQ)",
+   "by": "James Bloedel",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Misty_Mountains_(Unsplash_zR40wedS1aQ).jpg"
+  },
+  {
+   "file": "sample-ripple.webp",
+   "shows": "Grass on a rippled dune under a black sky",
+   "width": 1500,
+   "height": 1000,
+   "title": "Rippled sand dunes (Unsplash)",
+   "by": "Milosz Ebert",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Rippled_sand_dunes_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-seadune.webp",
+   "shows": "A sea of dunes in low sun",
+   "width": 1500,
+   "height": 1125,
+   "title": "Sea of dunes (Unsplash)",
+   "by": "Chiara Ferroni",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sea_of_dunes_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-peak.webp",
+   "shows": "A mountain behind a line of firs",
+   "width": 1500,
+   "height": 1050,
+   "title": "Tall mountain behind the woods (Unsplash)",
+   "by": "Hunter Bryant",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tall_mountain_behind_the_woods_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-pinkshore.webp",
+   "shows": "Surf and pink sand from straight above",
+   "width": 1280,
+   "height": 960,
+   "title": "California (Unsplash)",
+   "by": "Sasha (sanfrancisco)",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:California_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-rock.webp",
+   "shows": "A rock in dark water from above",
+   "width": 1280,
+   "height": 959,
+   "title": "Laguna Beach, United States (Unsplash bj8DQbzdZSU)",
+   "by": "Derek Liang",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Laguna_Beach,_United_States_(Unsplash_bj8DQbzdZSU).jpg"
+  },
+  {
+   "file": "sample-jagged.webp",
+   "shows": "A façade of folded concrete against a white sky",
+   "width": 1500,
+   "height": 1000,
+   "title": "Jagged facade edges (Unsplash)",
+   "by": "Artificial Photography",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jagged_facade_edges_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-metal.webp",
+   "shows": "A curved wall of steel sheets",
+   "width": 1500,
+   "height": 996,
+   "title": "Curvy metal facade (Unsplash)",
+   "by": "Scott Webb",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Curvy_metal_facade_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-oculus.webp",
+   "shows": "A round opening at the top of a concrete drum",
+   "width": 1500,
+   "height": 1000,
+   "title": "Concrete Cylinder (Unsplash)",
+   "by": "Mikkel Schmidt",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Concrete_Cylinder_(Unsplash).png"
+  },
+  {
+   "file": "sample-spiral.webp",
+   "shows": "A spiral stair from above",
+   "width": 1280,
+   "height": 960,
+   "title": "Infinite spiral stairs (Unsplash)",
+   "by": "Ludde Lorentz",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Infinite_spiral_stairs_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-wood.webp",
+   "shows": "A timber stair under an arch",
+   "width": 1500,
+   "height": 1000,
+   "title": "Framed Arch and Stairs at AGO in Toronto (Unsplash)",
+   "by": "C.S. MacPherson",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Framed_Arch_and_Stairs_at_AGO_in_Toronto_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-chair.webp",
+   "shows": "A leather chair at two tall windows",
+   "width": 1500,
+   "height": 1001,
+   "title": "Breather Montreal interior (Unsplash)",
+   "by": "Breather",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Breather_Montreal_interior_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-vase.webp",
+   "shows": "Pink flowers in a dark jug, sun across the table",
+   "width": 934,
+   "height": 1400,
+   "title": "Modest pink flowers in a vase (Unsplash)",
+   "by": "Kristina M M",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Modest_pink_flowers_in_a_vase_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-bloom.webp",
+   "shows": "A white flower in the dark",
+   "width": 1500,
+   "height": 1125,
+   "title": "Silky-smooth white petals (Unsplash)",
+   "by": "Jimmy Chang",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Silky-smooth_white_petals_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-smoke.webp",
+   "shows": "Coloured smoke and sparks in the dark",
+   "width": 1500,
+   "height": 1000,
+   "title": "Sören sandbothe 2015-11-19 (Unsplash)",
+   "by": "Sören Sandbothe",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:S%C3%B6ren_sandbothe_2015-11-19_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-offices.webp",
+   "shows": "Lit office windows at night",
+   "width": 1280,
+   "height": 720,
+   "title": "Illuminated offices in Moscow (Unsplash)",
+   "by": "Mike Kononov",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Illuminated_offices_in_Moscow_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-leaf.webp",
+   "shows": "A leaf with light behind it",
+   "width": 1500,
+   "height": 1125,
+   "title": "Translucent leaf in macro (Unsplash)",
+   "by": "Joe Wroten",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Translucent_leaf_in_macro_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-head.webp",
+   "shows": "A marble head of Aphrodite",
+   "width": 682,
+   "height": 900,
+   "title": "Head of Aphrodite",
+   "by": "The Cleveland Museum of Art (Open Access)",
+   "licence": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1926.53",
+   "cut": true
+  },
+  {
+   "file": "sample-helmet.webp",
+   "shows": "A Corinthian helmet of green bronze",
+   "width": 635,
+   "height": 900,
+   "title": "Corinthian Helmet",
+   "by": "The Cleveland Museum of Art (Open Access)",
+   "licence": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2024.63",
+   "cut": true
+  },
+  {
+   "file": "sample-chair-cane.webp",
+   "shows": "A chair of bent and carved wood",
+   "width": 434,
+   "height": 900,
+   "title": "Side Chair",
+   "by": "The Cleveland Museum of Art (Open Access)",
+   "licence": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1982.4",
+   "cut": true
+  },
+  {
+   "file": "sample-glass-vase.webp",
+   "shows": "A blue and orange glass vase",
+   "width": 612,
+   "height": 900,
+   "title": "Vase",
+   "by": "The Cleveland Museum of Art (Open Access)",
+   "licence": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1997.301",
+   "cut": true
+  },
+  {
+   "file": "sample-figure.webp",
+   "shows": "A small marble figure looking up",
+   "width": 341,
+   "height": 900,
+   "title": "Statuette of a Woman: \"The Stargazer\"",
+   "by": "The Cleveland Museum of Art (Open Access)",
+   "licence": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1993.165",
+   "cut": true
+  },
+  {
+   "file": "sample-glass-flower.webp",
+   "shows": "A glass vase in the shape of a flower",
+   "width": 493,
+   "height": 900,
+   "title": "Jack-in-the-Pulpit Vase",
+   "by": "The Cleveland Museum of Art (Open Access)",
+   "licence": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2019.244",
+   "cut": true
+  },
+  {
+   "file": "sample-chair-red.webp",
+   "shows": "A black chair with a red seat",
+   "width": 550,
+   "height": 900,
+   "title": "Chair",
+   "by": "The Cleveland Museum of Art (Open Access)",
+   "licence": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1982.5",
+   "cut": true
+  },
+  {
+   "file": "sample-bronze-horse.webp",
+   "shows": "A small green bronze horse",
+   "width": 900,
+   "height": 880,
+   "title": "Statuette of a Horse",
+   "by": "The Cleveland Museum of Art (Open Access)",
+   "licence": "CC0 1.0",
+   "page": "https://clevelandart.org/art/1991.49",
+   "cut": true
+  },
+  {
+   "file": "sample-instrument.webp",
+   "shows": "A hurdy-gurdy of painted wood, its neck a carved head",
+   "width": 3000,
+   "height": 1406,
+   "title": "Vielle à Roue (Hurdy-Gurdy)",
+   "by": "The Cleveland Museum of Art (Open Access)",
+   "licence": "CC0 1.0",
+   "page": "https://clevelandart.org/art/2020.422"
+  },
+  {
+   "file": "sample-jagged-night.webp",
+   "shows": "The same façade at night, its windows lit (graded from the day photograph)",
+   "width": 1500,
+   "height": 1000,
+   "title": "Jagged facade edges (Unsplash)",
+   "by": "Artificial Photography",
+   "licence": "CC0 1.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jagged_facade_edges_(Unsplash).jpg"
+  },
+  {
+   "file": "sample-gallop.webp",
+   "shows": "A horse at a gallop in silhouette, the phases of one stride",
+   "width": 2280,
+   "height": 960,
+   "title": "The Horse in Motion",
+   "by": "Eadweard Muybridge, 1878",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg"
+  }
+ ]
+}

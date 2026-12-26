@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section: one-horizon</title>
+<!-- Kit section "one-horizon". Several photographs stand side by side and share one horizon, so five places become one line across the screen, and the title stands on it. The place under the hand or the focus takes width from the others; the line never moves. CSS only. Pairs with opening, page-transition. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600..900&amp;family=Instrument+Sans:wght@400..600&amp;display=swap">
+<style data-ff-demo>
+  :root { --ff-ground: #14100f; --ff-ink: #fff4e6; --font-display: 'Big Shoulders Display', Impact, sans-serif; --font-text: 'Instrument Sans', system-ui, sans-serif; --dur-scene: 1100ms; --ease-move: cubic-bezier(.7, 0, .15, 1); }
+  html { background: var(--ff-ground); color: var(--ff-ink); font-family: var(--font-text); } body { margin: 0; }
+  .ff-credit { margin: 0; padding: 20px clamp(16px, 2.4vw, 40px); font: 400 13px/1.4 var(--font-text); opacity: .7; }
+</style>
+<style data-ff-layout>
+  [data-ff-section="one-horizon"] {
+    --gut: clamp(16px, 2.4vw, 40px); --line: 0.6; --tall: 100svh;
+    position: relative; height: var(--tall); min-height: 560px; overflow: clip; isolation: isolate;
+    & ul { position: absolute; inset: 0; display: flex; margin: 0; padding: 0; list-style: none; }
+    & li { flex: var(--w, 1) 1 0; min-width: 0; transition: flex-grow var(--dur-scene) var(--ease-move); animation: oh-open var(--dur-scene) var(--ease-move) backwards; animation-delay: calc(var(--i) * 90ms); }
+    & a { position: relative; display: block; height: 100%; overflow: hidden; color: inherit; text-decoration: none; }
+    /* --h is where the horizon lies in the photograph, from its top, 0 to 1. The picture is made just large enough to fill the strip with that height on the line. */
+    & img { --z: max(var(--line) / var(--h), (1 - var(--line)) / (1 - var(--h))); position: absolute; left: calc(50% - var(--x, .5) * var(--z) * var(--tall) * var(--r)); top: calc((var(--line) - var(--h) * var(--z)) * var(--tall)); height: calc(var(--z) * var(--tall) + 1px); width: auto; max-width: none; }
+    & li a::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, rgb(10 6 6 / .62)); }
+    & li a::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 24%; background: linear-gradient(rgb(10 6 6 / .5), transparent); }
+    & a span { position: absolute; z-index: 1; left: var(--gut); bottom: var(--gut); font: 500 clamp(16px, 1.25vw, 21px)/1.25 var(--font-text); white-space: nowrap; }
+    & small { display: block; font-size: 1em; opacity: 0; transition: opacity .3s; }
+    & li:has(a:is(:hover, :focus-visible)) { flex-grow: calc(var(--w, 1) + 2.4); } & a:is(:hover, :focus-visible) small { opacity: 1; transition-delay: .35s; } & a:focus-visible { outline: 0; } & a:focus-visible span { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+    /* the title stands on the line: its last baseline is the horizon */
+    & h1 { position: absolute; z-index: 2; inset: 0 0 auto; height: calc(var(--line) * 100%); margin: 0; display: flex; align-items: end; justify-content: space-between; padding: 0 calc(var(--gut) * .8); pointer-events: none; font: 800 min(25.5vw, 62svh)/.725 var(--font-display); letter-spacing: -.02em; text-transform: uppercase; color: var(--ff-ink); }
+    & h1 span { display: block; } & header { position: absolute; z-index: 2; inset: var(--gut) var(--gut) auto; display: flex; justify-content: space-between; gap: var(--gut); pointer-events: none; font: 500 clamp(16px, 1.25vw, 21px)/1.35 var(--font-text); } & header p { margin: 0; max-width: 24ch; } & header a { pointer-events: auto; height: auto; overflow: visible; text-decoration: underline; text-underline-offset: .25em; }
+    @media (max-width: 760px) {
+      --line: .5; & ul { flex-direction: row; } & li:nth-child(n + 4) { display: none; } & h1 { font-size: 28.5vw; } & a span { left: 12px; bottom: 18px; white-space: normal; } & small { opacity: 1; font-size: 14px; } & header p { max-width: 17ch; }
+    }
+    @media (prefers-reduced-motion: reduce) { & li, & small { animation: none; transition: none; } }
+  }
+  @keyframes oh-open { from { clip-path: inset(60% 0 40% 0); } to { clip-path: inset(0); } }
+</style>
+</head>
+<body>
+<main>
+<section data-ff-section="one-horizon" aria-labelledby="oh-h">
+  <header><p>Five walks. We carry the water, you carry on.</p><a href="#dates">Dates for spring</a></header>
+  <h1 id="oh-h"><span>Lang</span><span>weg</span></h1>
+  <ul>
+    <li style="--w:1.15;--i:2"><a href="#fir"><img src="../photographs/sample-peak.webp" alt="A mountain behind a line of firs" width="1500" height="1050" style="--h:.565;--r:1.4286;--x:.5"><span>Vinterfjell<small>4 days, forest</small></span></a></li>
+    <li style="--w:.62;--i:1"><a href="#sea"><img src="../photographs/sample-seadune.webp" alt="A sea of dunes in low sun" width="1500" height="1125" style="--h:.285;--r:1.3333;--x:.6"><span>Erg Noor<small>9 days, sand</small></span></a></li>
+    <li style="--w:1.5;--i:0"><a href="#dusk"><img src="../photographs/sample-dusk.webp" alt="Dunes at dusk, a mountain range behind them" width="1500" height="844" style="--h:.44;--r:1.7773;--x:.5"><span>Tarn Basin<small>6 days, after sunset</small></span></a></li>
+    <li style="--w:.8;--i:1"><a href="#night"><img src="../photographs/sample-ripple.webp" alt="Grass on a rippled dune under a black sky" width="1500" height="1000" style="--h:.575;--r:1.5;--x:.36"><span>Low coast<small>2 nights, no moon</small></span></a></li>
+    <li style="--w:1;--i:2"><a href="#red"><img src="../photographs/sample-ember.webp" alt="Walkers on an orange dune, sand blowing off the ridge" width="1500" height="1000" style="--h:.62;--r:1.5;--x:.38"><span>The red one<small>11 days, wind</small></span></a></li>
+  </ul>
+</section>
+</main>
+<p class="ff-credit">A sample company. Photographs: CC0, see photographs/credits.json.</p>
+</body>
+</html>

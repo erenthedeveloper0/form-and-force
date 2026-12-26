@@ -36,6 +36,9 @@ export function box(ctx, node) {
   const h = ctx.el.getBoundingClientRect(), r = node.getBoundingClientRect();
   return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height, cx: r.left - h.left + r.width / 2, cy: r.top - h.top + r.height / 2 };
 }
+// The font of an element as a canvas takes it. A canvas knows a width only by its name, so the nearest one is written down.
+const WIDTHS = [['ultra-condensed', 50], ['extra-condensed', 62.5], ['condensed', 75], ['semi-condensed', 87.5], ['normal', 100], ['semi-expanded', 112.5], ['expanded', 125], ['extra-expanded', 150], ['ultra-expanded', 200]];
+export const canvasFont = (cs, px = parseFloat(cs.fontSize)) => { const w = parseFloat(cs.fontStretch) || 100, name = WIDTHS.reduce((a, b) => (Math.abs(b[1] - w) < Math.abs(a[1] - w) ? b : a))[0]; return `${cs.fontStyle} ${cs.fontWeight} ${name} ${px}px ${cs.fontFamily}`; };
 // Opacity that also leaves the accessibility tree and the pointer's way at nothing.
 export function show(node, k) {
   if (!node) return;

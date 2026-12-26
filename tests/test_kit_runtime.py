@@ -51,7 +51,7 @@ class Loader(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         r = json.loads(out.stdout)
         self.assertEqual(r["page"], [])
-        self.assertEqual(r["parts"], len(files) - 6, "every part; the loader, gl.js, ground.js, stage.js, shapes.js and outline.js beside them")
+        self.assertEqual(r["parts"], len(files) - 7, "every part; the loader, gl.js, ground.js, stage.js, shapes.js, outline.js and loading.js beside them")
         for name in ("autoStart", "configure", "scope", "mountAll", "destroyAll", "pause", "resume", "smooth", "tokens", "linear"):
             self.assertIn(name, r["loader"])
         with tempfile.TemporaryDirectory() as tmp:       # a CommonJS server bundle has no import.meta.url
@@ -169,13 +169,13 @@ class Loader(unittest.TestCase):
     def test_one_rule_for_resolution_in_the_code_and_the_documents(self):
         self.assertEqual(self.play("dpr"), {"at3": [1.5, 2, 0.5], "at1": 1})
         fine = [f.stem for f in sorted(KIT.glob("*/*.js")) if f.stem != "gl" and re.search(r"\bFINE\b", f.read_text(encoding="utf-8"))]
-        self.assertEqual(fine, ["set-in-words", "written"], "type is the one reason for 2")
+        self.assertEqual(fine, ["carved-bar", "hanging-threads", "set-in-words", "written"], "letters and hairlines are the only reasons for 2")
         for f in sorted(KIT.glob("*/*.js")):
             if f.stem not in ("gl", "studio"):      # the stage draws solid edges, so it goes to 2, and never beyond 4.6 million pixels
                 source = f.read_text(encoding="utf-8").replace("Math.min(devicePixelRatio || 1, 1.5)", "")      # a flat canvas keeps the same limit without WebGL
                 self.assertNotRegex(source, r"devicePixelRatio|dpr: 2", f"{f.name} asks gl.js")
         catalog = {e["id"]: e for e in json.loads(text("scripts", "catalog.json"))["entries"]}
-        self.assertEqual([i for i, e in catalog.items() if "dpr" in e], fine, "the exception gives its reason in the catalogue")
+        self.assertEqual(sorted(i for i, e in catalog.items() if "dpr" in e), fine, "the exception gives its reason in the catalogue")
         self.assertIn("Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.6e6 / (W * H)))", text("assets", "kit", "surfaces", "studio.js"))
         coding = text("references", "creative-coding.md")
         self.assertNotRegex(coding, r"devicePixelRatio( \|\| 1)?, 2\)|ratio of 2\b|Cap at 2\b")
@@ -210,10 +210,10 @@ class Rendered(unittest.TestCase):
     def setUpClass(cls):
         cls.dir = tempfile.mkdtemp(prefix="ff-runtime-")
         cls.site = Path(cls.dir, "site")
-        (cls.site / "placeholders").mkdir(parents=True)
+        (cls.site / "pictures").mkdir(parents=True)
         (cls.site / "index.html").write_text("<!doctype html><title>t</title>")
-        for name in ("vessels", "house", "slope", "coast", "stair", "boats"):
-            shutil.copy2(KIT / "placeholders" / f"{name}.svg", cls.site / "placeholders")
+        for name in ("glass-vase", "jagged", "crest", "ember", "spiral", "rock"):
+            shutil.copy2(KIT / "photographs" / f"sample-{name}.webp", cls.site / "pictures" / f"{name}.webp")
         ids = ["tall-lines", "written", "liquid-mark", "image-dissolve", "pool-light", "window-light", "engraving", "halftone", "reeded-glass", "flow-round", "staged-subject"]
         out = kit_mjs("add", ",".join(ids), "--to", cls.site / "ff-kit")
         assert out.returncode == 0, out.stderr
@@ -307,6 +307,12 @@ class Rendered(unittest.TestCase):
         r = self.play("transitions")
         self.assertGreater(r["moves"], 0)
         self.assertEqual((r["own"], r["system"]), (0, 0))
+
+    def test_a_text_that_makes_room_is_whole_without_motion_and_stays_inside_a_phone(self):
+        r = self.play("flow")
+        self.assertEqual((r["calm"]["still"], r["rests"]), ("reduced", True))
+        self.assertGreater(r["calm"]["filled"], 0.85, "the type fills the block as it does in motion")
+        self.assertEqual((r["calm"]["wide"], r["phone"]["wide"]), (0, 0))
 
 
 if __name__ == "__main__":

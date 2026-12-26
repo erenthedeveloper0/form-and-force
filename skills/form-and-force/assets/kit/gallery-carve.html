@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: a bar that is the block the name is cut from</title>
+<!-- The preloader is a block of ice: the bar is its edge, the block is as thick as the letters, the saw goes through it and
+     the name stays. The words are samples, the photographs are CC0 (photographs/credits.json) and hold the place of yours. -->
+<script>try{sessionStorage.ffOpened||matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('ff-opening')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #061722; --ff-ink: #e9f4f8; --font-display: 'Archivo', 'Arial Black', sans-serif; --gut: clamp(14px, 2vw, 34px); --dur-scene: 950ms; --ease-move: cubic-bezier(0.7, 0, 0.15, 1); --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 400 clamp(18px, 1.35vw, 24px)/1.36 var(--font-display); } body { margin: 0; overflow-x: clip; } p, h1, h2 { margin: 0; } a { color: inherit; }
+  .name { font: 900 13.2vw/0.8 var(--font-display); font-stretch: 112%; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; } .name wbr { display: none; }
+  [data-ff="opening"] { color: var(--ff-ink); }
+  .top { padding: var(--gut) var(--gut) 0; height: 100svh; min-height: 560px; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 2.6vw; }
+  .top figure { margin: 0 calc(var(--gut) * -1); overflow: hidden; position: relative; } .top figure img { width: 100%; height: 100%; object-fit: cover; display: block; transition: translate 1.5s var(--ease-enter); } html.ff-opening .top figure img { translate: 0 70%; }
+  .top figcaption { position: absolute; left: var(--gut); bottom: var(--gut); color: #061722; font-size: clamp(1.5rem, 2.7vw, 3.2rem); line-height: 1.04; letter-spacing: -0.03em; font-weight: 600; max-width: 15em; }
+  .how { background: #dfeef4; color: #061722; padding: 13vw var(--gut) 12vw; display: grid; justify-items: start; gap: 5vw; } .how h2 { font: 900 9vw/0.84 var(--font-display); font-stretch: 112%; letter-spacing: -0.045em; } .how p { max-width: 30em; margin-inline-start: 50%; }
+  @media (max-width: 760px) { .top { gap: 18px; } .top figure { display: flex; flex-direction: column; gap: 18px; } .name { font-size: 22.8vw; white-space: normal; width: min-content; } .name wbr { display: inline; } .top figcaption { position: static; order: -1; padding: 0 var(--gut); color: var(--ff-ink); font-size: 1.4rem; } .top figure img { flex: 1; min-height: 0; } .how { padding-block: 26vw; gap: 12vw; } .how h2 { font-size: 15vw; } .how p { margin: 0; } }
+</style>
+</head>
+<body>
+<div data-ff="opening" data-ff-opts='{"leave":"through","least":1.1}'><span class="name" data-ff-into="#name"><span data-ff="carved-bar"><img data-ff-slab src="photographs/sample-ice.webp" alt="">Hard<wbr>water</span></span></div>
+<main>
+<section class="top"><h1 class="name" id="name"><span data-ff="carved-bar" data-ff-opts='{"start":"done"}'><img data-ff-slab src="photographs/sample-ice.webp" alt="">Hard<wbr>water</span></h1><figure><img src="photographs/sample-ice.webp" alt="Crevasses in a glacier from above, two people crossing" width="1280" height="642"><figcaption>Ice for bars, sawn from one lake in February and gone by August.</figcaption></figure></section>
+<section class="how"><h2 data-ff="carved-bar" data-ff-opts='{"start":"seen"}'>Four men, one saw</h2><p>A block is a metre long and weighs as much as the person who carries it. We cut on eleven mornings a year, when it has been still for a week and the lake has stopped talking.</p></section>
+</main>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

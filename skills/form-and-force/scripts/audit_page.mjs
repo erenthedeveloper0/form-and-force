@@ -228,7 +228,8 @@ const COLLECT = ({ isMobile, deviceWidth }) => {
     total: imgs.length,
     missingAlt: imgs.filter((i) => !i.hasAttribute('alt')).map((i) => sel(i) + ' ' + (i.currentSrc || i.src).split('/').pop().slice(0, 40)).slice(0, 8),
     missingDimensions: imgs.filter((i) => !i.getAttribute('width') && !i.getAttribute('height') && getComputedStyle(i).aspectRatio === 'auto').length,
-    lazyAboveFold: imgs.filter((i) => i.loading === 'lazy' && i.getBoundingClientRect().top < window.innerHeight && i.getBoundingClientRect().top >= 0).length,
+    // The page has been scrolled by now: the fold is where the visitor arrives, not where the audit stands.
+    lazyAboveFold: imgs.filter((i) => { const top = i.getBoundingClientRect().top + window.scrollY; return i.loading === 'lazy' && top < window.innerHeight && top >= 0; }).length,
     // Fetched and finished, but nothing decoded: a missing file, a wrong path or a format the browser cannot read.
     broken: imgs.filter((i) => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.getAttribute('src'))).map((i) => `${sel(i)} ${(i.currentSrc || i.getAttribute('src') || '').split('/').pop().slice(0, 50)}`).slice(0, 8),
     // Still waiting after the settle time, though on screen and not lazy: slow, or never arriving.
@@ -526,7 +527,9 @@ async function auditFocus(browser, url, vp) {
       await sleep(60);
       // With scroll-behavior: smooth the page is still travelling to the control: read it where it arrives.
       for (let was = null, n = 0; n < 20; n++) { const y = await page.evaluate(() => scrollX + scrollY).catch(() => 0); if (y === was) break; was = y; await sleep(60); }
-      const p = await page.evaluate(FOCUS_PROBE).catch(() => null);
+      let p = await page.evaluate(FOCUS_PROBE).catch(() => null);
+      // A pinned scene follows the scroll a moment later: what still covers the control then, covers it.
+      if (p?.obscured) { await sleep(400); p = await page.evaluate(FOCUS_PROBE).catch(() => null) || p; }
       if (p) items.push(p);
     }
   } catch (e) {

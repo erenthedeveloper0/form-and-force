@@ -101,9 +101,46 @@ Before anything was built, the skill was followed as an agent would follow it, t
 **Tried on three sites.** Before the release, one agent built three pages with the new text and kit, from three different briefs: a mountain hut (photographs), a public pool (graphic, playful) and night rotas for a hospital ward (an interface). The hut took `pass-through`, changed it so that its own window is the hole, and `live-sentence`. The pool invented its moment, words that swim in lanes at true speed, and took two quiet parts. The rota took none: its headline stands in the gap of the week. None used a retired part. Four faults of the kit came to light this way and by looking at every part again at full size, among them the drawings that covered the page. The pages were made by whoever made the release, so they show that the parts can be found and combined, not that the pages are better than those of 0.6.1.
 
 
+## 0.7.1: a body for every screen
+
+The request behind 0.7.1 had three parts: whole sections worth remembering, a kit that is truly found and used, and surfaces and openings of a kind that Claude does not reach by itself. The method was two rounds of research, each ending in things that were built, and three websites made with the result.
+
+**Two rounds of research.** One asked craft sources and strong sites what a surface can be: how paper is marbled, how a watermark is made, how wood type takes ink. The other filmed pages that had won Awwwards' Site of the Day, live, and took them apart beat by beat: what the wait turns into, what one section hands to the next. Each came back with ten finds, each with its source, how it works and where it fails. Blocked and unreachable pages were left alone and are not cited. Nothing was copied: every part is new code for a mechanism, with other words, pictures and uses.
+
+| Became a part or a section | Not built, and why |
+|---|---|
+| From craft: `held-to-light`, `marbled`, `slit-sheet`, `hanging-threads`, `wood-type`, `cut-paper`, `tracing-sheets`, `test-strip` | A wall of small plates (needs hundreds of good pictures), the colours of heated steel (few subjects have a right to it), letters with a true sun shadow (a detail, and slow in WebKit) |
+| From award sites: `word-on-the-line`, `dots-to-works`, `drawer`, `carved-bar`, `from-the-edge`, `hand-over`, `bar-to-end` | Words that turn edge-on and become the plan (near `camera-on-the-thing`), the frame that is the index afterwards (near `bar-to-end`), a count to 100 whose zeros are the O's of the name (belongs to one name) |
+| From looking at what those had in common: `standpoint`, `two-halves`, `cast-glass`, `darkroom`, and the sections `one-horizon`, `sky-from-elsewhere`, `before-and-behind`, `light-table`, `the-hang`, `lit-windows` | Physics letters, refraction as "liquid glass", dithering, soap film: seen everywhere, or they look like the gradients nobody wants |
+
+| Decision | Because | Given up |
+|---|---|---|
+| **Sections and openings are one thing** | The seven `compositions/` were whole screens like the thirteen `sections/`, and nobody could say which folder to look in. Of the twenty, nine stayed, two of them rebuilt from the ground and two moved; eight are new | A folder |
+| **The kit is played with real photographs** | The drawn stand-ins of 0.7.0 made strong parts look weak, and a part is chosen by its picture. Thirty-three photographs, all CC0 or public domain, each credited, none with a recognisable person in it, cost 2.5 MB. They are named `sample-…`, no command copies one, and `check` fails where one is left | The rule that the skill ships no pictures, and size |
+| **One walk through the workshop, after the idea and before the plan** | The search finds what somebody asks for. Nobody asks for what they do not know is possible. `kit.mjs look` answers with one line for each entry and four pictures that hold the whole kit: opening, work and story, product and words, seams and endings | A few thousand tokens when all four are opened |
+| **The kit is explored before it is decided what to build, and never decides it** | The plan says behind each screen whether it is taken, changed, joined or one's own. A part that is only nearly right loses to what one would draw | |
+| **The search answers with an entry, a place or nothing** | "Something for the first screen" is a wish for a place and gets everything that stands there. Hospital software still gets nothing | |
+| **`surfaces.md`, a reference about bodies** | What a treatment looks like, how it is made, where it belongs and where it breaks, for the ones in the kit and for those that Claude makes itself. It is read when a screen is right and still flat | One more file, read only on demand |
+| **One and a half device pixels, and two only for letters and hairlines** | Every new shader was looked at on a dense screen at both. Only `carved-bar`, `hanging-threads`, `set-in-words` and `written` show the difference | |
+
+**How well the search understands.** Needs in plain words were written before each was tried, and the first numbers kept (`tests/kit_needs.json`): the right entry was among the first three in 21 of 31, then in 23 of 29 with other needs, and 5 of 8 and 9 of 9 needs that the kit cannot serve were refused. The three websites below asked for thirteen things that exist, and got 8 of them. The words that were missing were added each time, so the sets now only guard against getting worse. Two wishes that should be refused still are not, and stand in the file.
+
+**Tried on three sites.** An architecture practice, a technology product and an image-led publication, made by hand with the skill's method: [Stilt, Firn and Small Hours](../../examples/README.md). Each took one part of the kit (changed, as it was, joined with something found), turned down three or four that `find` had offered, and is remembered for something that was made for it alone: ground one can tilt, frost that is a battery, a page seen with eyes that get used to the dark. They found these faults, all mended:
+
+- `flow-round` left its text tiny in an empty block when motion is turned off, and could push a phone's page wider than the screen.
+- The check for cut letters took the slices from which `word-on-the-line` draws its long letters for damage.
+- `audit_page` called the leaning ground of Stilt and the turned moth "out of proportion", because it measured the box around them, and stopped at a hard fault that was none.
+- What the pictures in the first look did not show, the audit did: small red text on a photograph that is dark when one arrives and pale once the eyes are open. A page that changes has to be read in every state.
+- Two of the three sources of photographs refused to answer for most of a day. The WordPress Photo Directory is a fourth door now: large, CC0, and closed to faces.
+- `find` did not know that a ridge is a line, that a moth can go through a text, or that a price can depend on a size.
+
+Two things they taught are in the references: a picture that holds *when* each point is reached draws every state of a growing thing from one number, and a line that is already in the photograph carries things better than a line laid over it.
+
+They were made by whoever made the release, so they show what the skill can lead to, not that a one-line request gives a better page than before. That comparison is [still open](evaluation.md#since-060).
+
 ## Open questions
 
-- Neither 0.6.1 nor 0.7.0 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
+- Neither 0.6.1 nor 0.7.0 nor 0.7.1 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
 - What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?

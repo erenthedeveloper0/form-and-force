@@ -55,7 +55,7 @@ node library.mjs list
 ### assets
 
 ```bash
-node assets.mjs search "<2-4 words>" [--count 12] [--source openverse|commons|all] [--orientation landscape|portrait]
+node assets.mjs search "<2-4 words>" [--count 12] [--source commons|wordpress|openverse|all] [--orientation landscape|portrait]
 node assets.mjs get <id> [...] --to <image folder> [--widths 1200,2400] [--image-kb 700]
 node assets.mjs material search "<what it is made of>" [--kind surface|light|model] [--count 8] [--source polyhaven|ambientcg|all]
 node assets.mjs material get <id> [...] --to <folder> [--size 1k|2k]
@@ -64,7 +64,7 @@ node assets.mjs icons get <name> [...] --to <folder> [--stroke 1.5]
 node assets.mjs credits [--to <image folder>]
 ```
 
-Photographs come from Openverse and Wikimedia Commons, only under licences that allow commercial use and changes (CC0, public domain, CC BY, CC BY-SA). `search` writes a numbered contact sheet to `.ff/assets/`; `get` writes WebP at the widths you name when a browser is available, and `credits.json` with the line each picture has to carry. Surfaces, measured light and 3D models come from Poly Haven and ambientCG and are CC0. Icons come from one family at one line weight, as symbols in one file. Only the search words leave your machine.
+Photographs come from Wikimedia Commons, the WordPress Photo Directory (large pictures of today, all CC0, none with a face in it) and Openverse, only under licences that allow commercial use and changes (CC0, public domain, CC BY, CC BY-SA). `search` writes a numbered contact sheet to `.ff/assets/`; `get` writes WebP at the widths you name when a browser is available, and `credits.json` with the line each picture has to carry. Surfaces, measured light and 3D models come from Poly Haven and ambientCG and are CC0. Icons come from one family at one line weight, as symbols in one file. Only the search words leave your machine.
 
 ### draw
 
@@ -80,15 +80,16 @@ One SVG in the page's own colours (`--colours "#ground,#ink,#accent"` or `--toke
 ### kit
 
 ```bash
-node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section|composition]
-node kit.mjs look <part> [...] [--fresh]
+node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section]
+node kit.mjs look                                 # every entry in a line, and four pictures of all of them
+node kit.mjs look <id> [...] [--fresh]
 node kit.mjs show <id>
 node kit.mjs add <part> [...] [--to <folder>]
 node kit.mjs check <page> [--widths 1440,390]
 node kit.mjs list [--kind …]
 ```
 
-`find` answers a need in everyday words, best first, with how loud each part is. A part has to share at least two words with a longer need, so the answer is often short, and sometimes that there is none; the names further off are listed. An idea that left the kit is answered with what to do instead. `look` plays a part on the kit's own page and writes it as a row of pictures: in time, along the scroll, or under a hand, whichever moves it. `add` copies the loader and the named parts, by default to `public/ff-kit`, else `ff-kit`. Parts that a project has from an earlier version stay in it and go on working, and two loud parts on one page are questioned. `check` plays the page: every part mounts, nothing fails or stays hidden, also under reduced motion, surfaces draw, and removing them leaves nothing behind. Exit 1: something failed. The entries are listed in [the kit](kit.md).
+`find` answers a need in everyday words, best first, with how loud each part is. A part has to share at least two words with a longer need, so the answer is often short, and sometimes that there is none; the names further off are listed. An idea that left the kit is answered with what to do instead. A wide wish ("something for the first screen") is answered with everything that has its place there. `look` without a name is the whole kit at a glance; with one it plays a part on the kit's own page and writes it as a row of pictures: in time, along the scroll, or under a hand, whichever moves it. `add` copies the loader and the named parts, by default to `public/ff-kit`, else `ff-kit`. Parts that a project has from an earlier version stay in it and go on working, and two loud parts on one page are questioned. `check` plays the page: every part mounts, nothing fails or stays hidden, also under reduced motion, surfaces draw, and removing them leaves nothing behind. Exit 1: something failed. The entries are listed in [the kit](kit.md).
 
 ## Decide values
 

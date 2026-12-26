@@ -25,9 +25,10 @@ In an existing project Claude reads before it writes: framework, components, tok
 
 ## The kit
 
-<span data-count="kit">70</span> entries: <span data-count="moments">29</span> moments in GSAP and the DOM and <span data-count="surfaces">21</span> surfaces in WebGL and canvas, which are installed, and <span data-count="sections">13</span> sections and <span data-count="openings">7</span> openings, which are read. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. It assists and does not decide.
+<span data-count="kit">80</span> entries: <span data-count="moments">33</span> moments in GSAP and the DOM and <span data-count="surfaces">30</span> surfaces in WebGL and canvas, which are installed, and <span data-count="sections">17</span> sections, whole screens, which are read. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, when it has an idea and not yet a plan, to see what is possible. The kit never says what a page should be.
 
 ```bash
+kit.mjs look                              # the whole kit: a line each, and four pictures of all of it
 kit.mjs find "a gallery one can turn"     # what answers a need, in words
 kit.mjs look coil procession              # the parts moving, as pictures
 kit.mjs show coil                         # markup, options, what it is not for
@@ -48,6 +49,8 @@ What to do with a part is a decision of its own:
 | **Put two together** | A `liquid-mark` in an `opening` grows as the page loads. A `waterline` lets one section run into the next |
 | **Take the idea** | The reason is right and the form is not |
 | **Make your own** | The moment comes from this subject. Often the best answer for the one thing a page is remembered by |
+
+Three sites were built this way to try it, each with one part and one invention of its own: [examples](../../examples/README.md).
 | **Leave it out** | The still screen is stronger, or another part is already loud |
 
 Examples of what is worth a look: `liquid-mark`, `written` and `tall-lines` for a name or a headline that lives, `coil` and `procession` for work and products, `opening` for a page that has to load something, `studio` for a lit object, `pass-through` and `long-take` for a place one goes into or along, `raking-light` and `window-light` for a surface or a room, `live-sentence` for a price that depends on the visitor, `page-transition` for a site with several pages. The [examples](../../examples/README.md) show one page that joins five parts and two that use none.

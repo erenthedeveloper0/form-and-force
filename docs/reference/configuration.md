@@ -34,7 +34,7 @@ No telemetry, and nothing about you or your project is sent anywhere. These requ
 
 | Tool | Asks | Sends |
 |---|---|---|
-| `assets` | Openverse, Wikimedia Commons, Poly Haven, ambientCG, jsDelivr (icons) | The search words |
+| `assets` | Wikimedia Commons, WordPress Photo Directory, Openverse, Poly Haven, ambientCG, jsDelivr (icons) | The search words |
 | `library look`, `film`, `compare` | The site you open | What a browser sends |
 | `kit look`, `check` | jsDelivr, for the libraries a part needs | What a browser sends |
 | `draw place` | overpass-api.de | One point on the map |

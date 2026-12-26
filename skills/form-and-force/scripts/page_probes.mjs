@@ -139,8 +139,27 @@ export const IMAGE_FACTS = () => {
   const dpr = window.devicePixelRatio || 1;
   const distorted = [], soft = [];
   let shown = 0;
+  // The size a picture is drawn at. The rectangle around a turned picture has another shape than the picture, so for
+  // those the size is the layout box times the scale of every transform above it.
+  const drawnAt = (el) => {
+    const r = el.getBoundingClientRect();
+    let m = new DOMMatrix(), turned = false;
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      const cs = getComputedStyle(e), own = new DOMMatrix();
+      if (cs.rotate && cs.rotate !== 'none') {
+        const [angle, ...axis] = cs.rotate.split(' ').reverse(), deg = parseFloat(angle) * (/rad$/.test(angle) ? 180 / Math.PI : 1);
+        const [x, y, z] = axis.length === 3 ? axis.reverse().map(Number) : ({ x: [1, 0, 0], y: [0, 1, 0] })[axis[0]] || [0, 0, 1];
+        own.rotateAxisAngleSelf(x, y, z, deg);
+      }
+      if (cs.scale && cs.scale !== 'none') { const [x, y = x] = cs.scale.split(' ').map(Number); own.scaleSelf(x, y); }
+      if (cs.transform !== 'none') own.multiplySelf(new DOMMatrix(cs.transform));
+      if (Math.abs(own.m12) + Math.abs(own.m21) + Math.abs(own.m13) + Math.abs(own.m23) > 0.001) turned = true;
+      m = own.multiply(m);
+    }
+    return turned ? { width: el.offsetWidth * Math.hypot(m.m11, m.m12, m.m13), height: el.offsetHeight * Math.hypot(m.m21, m.m22, m.m23) } : r;
+  };
   for (const i of document.images) {
-    const r = i.getBoundingClientRect();
+    const r = drawnAt(i);
     if (!i.complete || !i.naturalWidth || r.width * r.height < 2500) continue;
     const cs = getComputedStyle(i);
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
@@ -197,7 +216,8 @@ export const CLIPPED_TEXT = async () => {
         if (!n.data.trim()) continue;
         let host = n.parentElement, hidden = false;
         for (let a = host; a; a = a.parentElement) { const c = getComputedStyle(a); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.05 || (a.getBoundingClientRect().width <= 2 && a.getBoundingClientRect().height <= 2)) { hidden = true; break; } if (a === el) break; }
-        if (hidden) continue;
+        // One slice of a letter that a part draws out of several (heads, stems and feet): its own cut is how it is made.
+        if (hidden || (getComputedStyle(host).clipPath !== 'none' && host.closest('[aria-hidden="true"]'))) continue;
         range.selectNodeContents(n);
         for (const r of range.getClientRects()) if (r.width > 2) lines.push({ r, host, text: n.data });
       }

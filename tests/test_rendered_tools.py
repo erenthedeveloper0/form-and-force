@@ -11,6 +11,7 @@ import http.server
 import json
 from concurrent.futures import ThreadPoolExecutor
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -302,7 +303,7 @@ class PagePresentation(Rendered):
     """The audit's facts about images and about content that never becomes visible."""
 
     def audit(self, page, *extra):
-        out = tool("audit_page.mjs", PAGES / page, "--out", Path(self.tmp, page), "--wait", "300", "--scroll-shots", "1",
+        out = tool("audit_page.mjs", PAGES / page, "--out", Path(self.tmp, Path(page).stem + "-out"), "--wait", "300", "--scroll-shots", "1",
                    "--focus-steps", "3", "--plan-tiles", "6", "--json", *extra)
         return self.json(out)[0]
 
@@ -313,6 +314,19 @@ class PagePresentation(Rendered):
         self.assertIn("stretched", distorted)
         self.assertIn("soft", soft)
         self.assertNotIn("sound", distorted + soft)
+
+    def test_a_turned_picture_is_measured_by_itself_and_not_by_the_box_around_it(self):
+        src = re.search(r'id="sound" src="([^"]+)"', (PAGES / "media-presentation.html").read_text()).group(1)
+        page = Path(self.tmp, "turned.html")
+        page.write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>Turned</title>
+<style>body {{ margin: 0; }} main {{ display: grid; gap: 200px; padding: 300px; }} img {{ display: block; width: 640px; height: 400px; }}
+#leaning {{ transform: rotate(24deg); }} .tilt {{ rotate: 40deg; }} #card {{ transform: perspective(900px) rotateY(35deg); }}
+#squashed {{ height: 250px; transform: rotate(24deg); }}</style>
+<main><h1>Turned</h1><img id="leaning" alt="" src="{src}"><div class="tilt"><img id="inside" alt="" src="{src}"></div>
+<img id="card" alt="" src="{src}"><img id="squashed" alt="" src="{src}"></main></html>''')
+        facts = self.audit(page, "--viewports", "1440x900", "--no-reduced")["viewports"][0]["imagePresentation"]
+        self.assertEqual([x.split()[0] for x in facts["distorted"]], ["img#squashed"], "only the picture that is out of proportion itself")
+        self.assertEqual(facts["soft"], [], "a file wide enough for the picture is wide enough when the picture is turned")
 
     def test_content_left_hidden_is_found_with_and_without_reduced_motion(self):
         broken = self.audit("interactions-broken.html", "--viewports", "1440x900")
@@ -339,6 +353,21 @@ class AuditKeyboard(Rendered):
         self.assertEqual(focus["stops"], 6)
         self.assertEqual(focus["focusOnInvisible"], ['input ""', 'a "Never shown"'],
                          "a control the page scrolls to is visible once it arrives, and a clear input whose drawing shows the focus is not a fault")
+
+    def test_a_scene_that_follows_late_covers_nothing_and_the_fold_is_where_one_arrives(self):
+        page = Path(self.tmp, "late.html")
+        pixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        page.write_text("<!doctype html><html lang=en><title>Late</title><style>body{margin:0}.w{position:relative;height:60px}.w i{position:absolute;inset:0;background:#fff}"
+                        "img{display:block;width:80px;height:80px}p{height:2600px}</style><main><h1>Late</h1>"
+                        f"<img id=top loading=lazy alt='' src={pixel}><div class=w><a href='#1'>Uncovered late</a><i id=late></i></div><div class=w><a href='#2'>Stays covered</a><i></i></div>"
+                        f"<p>One</p><img loading=lazy alt='' src={pixel}><p>Two</p></main>"
+                        "<script>document.querySelector('a').addEventListener('focus', () => setTimeout(() => late.remove(), 200))</script>", encoding="utf-8")
+        out = tool("audit_page.mjs", page, "--viewports", "1440x900", "--no-reduced", "--out", Path(self.tmp, "late"), "--wait", "200", "--scroll-shots", "1", "--focus-steps", "2", "--plan-tiles", "2", "--json")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        report = json.loads(Path(self.tmp, "late", "report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["focus"]["obscured"], ['a "Stays covered"'])
+        self.assertGreater(report["viewports"][0]["scrollYAfter"], 500, "the facts are read from a scrolled page, or this proves nothing")
+        self.assertEqual(report["viewports"][0]["images"]["lazyAboveFold"], 1, "the one at the top, not the one the audit has scrolled to")
 
 
 @needs_browser
@@ -431,6 +460,14 @@ addEventListener('wheel',(e)=>{e.preventDefault();if(!on)at=to=scrollY;to=Math.m
         self.assertEqual(view["unrevealed"]["count"], 1)
         self.assertIn("The second caption", view["unrevealed"]["samples"][0])
         self.assertEqual([c["text"] for c in view["clippedText"]], ["A line that rises"])
+
+    def test_a_letter_drawn_out_of_slices_is_not_cut_off(self):
+        page = Path(self.tmp, "slices.html")
+        page.write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Slices</title><meta name="viewport" content="width=device-width"><style>body{margin:0}
+header{height:420px;overflow:hidden;position:relative}h1{margin:0;font:80px/1 sans-serif}h1 i{position:absolute;left:20px;top:40px;clip-path:inset(0 0 60% 0);font-style:normal}h1 i+i{transform:scaleY(40);transform-origin:0 50%;clip-path:inset(50% 0 48% 0)}</style></head>
+<body><header><h1><span style="position:absolute;width:1px;height:1px;overflow:hidden">T</span><span aria-hidden="true"><i>T</i><i>T</i></span></h1></header></body></html>""")
+        out = tool("audit_page.mjs", page, "--out", Path(self.tmp, "slices"), "--wait", "100", "--viewports", "390x844", "--scroll-shots", "0", "--focus-steps", "0", "--plan-tiles", "2", "--no-reduced", "--json")
+        self.assertEqual(self.json(out)[0]["viewports"][0]["clippedText"], [])
 
 
 @needs_browser
