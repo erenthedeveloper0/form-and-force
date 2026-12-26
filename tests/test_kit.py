@@ -18,6 +18,14 @@ PAGES = [e for e in CATALOG if e["kind"] == "section"]
 
 
 class Catalogue(unittest.TestCase):
+    def test_every_entry_says_in_one_plain_sentence_what_one_sees(self):
+        """The reader ranks what `find` lists by this sentence, so it says what happens and does not praise."""
+        for e in CATALOG:
+            with self.subTest(e["id"]):
+                self.assertTrue(30 <= len(e["does"]) <= 230, len(e["does"]))
+                self.assertNotIn(e["name"].lower(), e["does"].lower(), "the sentence explains the name")
+                self.assertNotRegex(e["does"].lower(), r"\b(stunning|beautiful|elegant|premium|amazing|unique|immersive|seamless)\b")
+
     def test_every_entry_says_what_somebody_choosing_needs(self):
         ids = [e["id"] for e in CATALOG]
         self.assertEqual(len(ids), len(set(ids)))
@@ -132,6 +140,23 @@ def webp_size(b):
 
 @require(NODE, "node")
 class Command(unittest.TestCase):
+    def test_a_whole_plan_can_be_asked_for_at_once(self):
+        needs = ["the wait becomes the name", "a customer portal with invoices and tickets", "the hero picture goes on into the next section"]
+        out = node("kit.mjs", "find", *needs)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        parts = [out.stdout.index(f'"{n}"') for n in needs]
+        self.assertEqual(parts, sorted(parts), "each need is answered under its own words")
+        self.assertIn("staged-subject", out.stdout[parts[2]:])
+        got = json.loads(node("kit.mjs", "find", *needs, "--json").stdout)
+        self.assertEqual([g["need"] for g in got], needs)
+        self.assertEqual(node("kit.mjs", "find", "hanging", "threads", "--json").stdout, node("kit.mjs", "find", "hanging threads", "--json").stdout, "loose words are one need")
+
+    def test_show_says_what_a_part_does_and_where_its_source_is(self):
+        out = node("kit.mjs", "show", "staged-subject").stdout
+        self.assertIn(next(e["does"] for e in CATALOG if e["id"] == "staged-subject"), out)
+        path = re.search(r"Read it:\s+(\S+\.js)", out)
+        self.assertTrue(path and Path(path[1]).is_file(), out)
+
     def setUp(self):
         self.dir = Path(tempfile.mkdtemp(prefix="ff-kit-"))
         self.addCleanup(shutil.rmtree, self.dir, True)
@@ -156,7 +181,7 @@ class Command(unittest.TestCase):
         for e in PARTS:
             self.assertGreaterEqual(len(e.get("also", "").split(",")), 3, e["id"])
         said = node("kit.mjs", "find", "show how our app organises groceries", "--n", "2").stdout
-        self.assertIn("Further off, by name:", said, "a word search misses meanings; the names let the reader find them")
+        self.assertIn("Further off, by its words:", said, "a word search misses meanings; what the next ones do lets the reader find them")
 
     def test_a_place_in_the_page_brings_what_does_its_work_there(self):
         said = node("kit.mjs", "find", "what could the last screen of the site be").stdout
@@ -168,13 +193,13 @@ class Command(unittest.TestCase):
         out = node("kit.mjs", "look")
         self.assertEqual(out.returncode, 0, out.stderr)
         for e in CATALOG:
-            self.assertIn(f"  {e['id']}: ", out.stdout)
+            self.assertIn(f"  {e['id']} ({'a page to read' if e['kind'] == 'section' else e['voice']}): {e['does']}", out.stdout)
         self.assertEqual(out.stdout.count("OPEN WITH READ: "), len(list((KIT / "overview").glob("*.jpg"))))
 
     def test_what_the_kit_cannot_do_is_said(self):
         out = node("kit.mjs", "find", "zzzz qqqq")
         self.assertEqual(out.returncode, 0)
-        self.assertIn("Write it yourself", out.stdout)
+        self.assertIn("It is yours to make", out.stdout)
         out = node("kit.mjs", "show", "nothing-like-it")
         self.assertEqual(out.returncode, 2)
         self.assertIn("kit.mjs find", out.stderr)
@@ -187,7 +212,7 @@ class Command(unittest.TestCase):
 
     def test_an_idea_that_was_taken_out_is_answered_with_what_to_do_instead(self):
         for need in ("headline arrives by line", "before and after", "image trail"):
-            self.assertIn("is not kept here on purpose", node("kit.mjs", "find", need).stdout, need)
+            self.assertIn("ot kept here on purpose", node("kit.mjs", "find", need).stdout, need)
         for command in ("show", "add"):
             out = node("kit.mjs", command, "pinned-steps", cwd=self.dir)
             self.assertEqual(out.returncode, 2)

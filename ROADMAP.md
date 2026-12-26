@@ -4,7 +4,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 ## Now: more evidence
 
-- **0.7.1 against Claude alone, and against 0.6.0.** Movement, the moment, a smaller kit and its new surfaces and sections were made by building and looking, and have not been compared blind yet. The commands are in [evaluation](docs/development/evaluation.md#going-on).
+- **0.7.2 against Claude alone, and against 0.6.0.** Movement, the moment, a smaller kit, its new surfaces and sections, and the joins between them were made by building and looking, and have not been compared blind yet. The commands are in [evaluation](docs/development/evaluation.md#going-on).
 - **The other briefs.** The [comparison](docs/development/evaluation.md) has eight, and only some of them have been built. The rest, and a second run of each, say whether the first results hold.
 - **People as judges.** The judge is a model. The same pairs, without names, shown to designers and to people who are not.
 - **What the second round is worth.** A page with the skill costs more. The same briefs with one round and with two show how much of the gain comes from looking again.
@@ -15,14 +15,14 @@ What the project intends to work on, in rough order. These are intentions, not c
 - **Where it is thin**: shops, public services, long texts, sites in other scripts, and pages that are good on a phone first.
 - **More than one reader.** The descriptions are one reviewer's. A second reading of the same screens shows which of them are opinion.
 - **More movements.** The library has <span data-count="moves">19</span>, watched on sixteen sites. Menus, forms, shops and long texts are missing, and so is a second reader.
-- **Found by any words.** Kit and library are searched by the words of their entries. Needs phrased in a way nobody thought of still miss the best answer too often ([known issues](docs/development/known-issues.md)).
+- **Found by any words.** Kit and library are searched by the words of their entries. A kit entry now says in one plain line what it does, and the reader ranks. The library has no such line yet, and needs phrased in a way nobody thought of still miss the best answer too often ([known issues](docs/development/known-issues.md)).
 - **Re-photographing.** Sites change. A check that says which of the shipped descriptions no longer match what stands there.
 
 ## Next: hard parts
 
-- **The browser's own**: view transitions and scroll-driven animation where the browser has them, with the GSAP parts as the fallback.
+- **The browser's own**: three joins between sections are written with scroll-driven animation. View transitions, and kit parts that use either where the browser has them, are still to do.
 - **More on the lit stage**: 3D models from open collections with fitting materials, and a camera that follows the scroll.
-- **Kit parts that nobody takes.** 0.7.0 and 0.7.1 chose by their maker's judgement. What real sessions use and what they leave is the better argument for the next cut.
+- **Kit parts that nobody takes.** The kit was chosen by its maker's judgement, and of the last three test sites two took nothing from it. What real sessions use and what they leave is the better argument for the next cut.
 
 ## Next: coverage
 

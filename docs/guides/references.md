@@ -1,6 +1,6 @@
 # References
 
-The skill can look at the best before it designs, and it can rebuild a screen you show it. The agent's text is [library.md](../../skills/form-and-force/references/library.md); the sites are listed [here](../reference/library.md).
+The skill can look at the best before it designs, it can look for a reference on Awwwards if you want one, and it can rebuild a screen you show it. The agent's text is [library.md](../../skills/form-and-force/references/library.md); the sites are listed [here](../reference/library.md).
 
 ## What the library is
 
@@ -32,6 +32,24 @@ library.mjs film norm                   # or any address: library.mjs film https
 `moves` answers in words: what one sees, why it works, when it does not, and which kit part comes near it. What was *seen* is kept apart from how it was *perhaps* built, because nobody read the sites' code. `film` opens the live site and lays its first seconds and its way down the page out as one sheet. It takes about half a minute.
 
 The reason is worth taking, not the form: what would do the same work for your subject? A movement copied with its form is somebody else's signature.
+
+## A reference from Awwwards
+
+Before a new site Claude asks one question, with three answers to pick from:
+
+| Answer | What happens |
+|---|---|
+| **Find an Awwwards reference** | Claude searches there with your trade and the manner you want, films the two or three sites that could teach your project something, chooses one, and tells you which and why. It writes down what it takes (how the screen is filled, how one thing leads to the next, what was left out) and what it will not take, and then designs from its own idea |
+| **Original direction** | No other site is looked at, on the web or in this library, for the whole job. The brief, your own material, the kit and Claude's judgement are what there is |
+| **Skip** | Claude goes on as it sees fit |
+
+It is asked once, and not for a section, a fix or a review, nor when your prompt has answered it already: *"take an Awwwards site as inspiration"*, or *"I want something of its own, no references"*. You can change your mind at any time. How to answer it for good is in [Configuration](../reference/configuration.md#the-question-before-a-new-site).
+
+```bash
+library.mjs awwwards "architecture, quiet, one long scroll"
+```
+
+The command reads the lists that Awwwards leaves open to programs, by honour, by trade and by technique, and puts what fits on one sheet with the address of each site. Beside a site stands the honour that its own page there names, word for word. If there is none, none may be claimed. The site's search is closed to programs, so the command finds what the lists hold: if the answer is poor, ask with other words.
 
 ## Adding your own
 

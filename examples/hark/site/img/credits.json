@@ -1,0 +1,62 @@
+[
+ {
+  "files": [
+   "road.webp",
+   "road-form.webp"
+  ],
+  "id": "polyhaven:asphalt_04",
+  "title": "Asphalt 04",
+  "creator": "Jenelle van Heerden, Sergej Majboroda",
+  "licence": "CC0 1.0",
+  "landing": "https://polyhaven.com/a/asphalt_04",
+  "changes": "made smaller; slope and height packed into one picture"
+ },
+ {
+  "files": [
+   "gravel.webp",
+   "gravel-form.webp"
+  ],
+  "id": "ambientcg:Ground108",
+  "title": "Ground 108",
+  "creator": "ambientCG",
+  "licence": "CC0 1.0",
+  "landing": "https://ambientcg.com/a/Ground108",
+  "changes": "made smaller; slope and height packed into one picture"
+ },
+ {
+  "files": [
+   "sand.webp",
+   "sand-form.webp"
+  ],
+  "id": "ambientcg:Ground025",
+  "title": "Ground 025",
+  "creator": "ambientCG",
+  "licence": "CC0 1.0",
+  "landing": "https://ambientcg.com/a/Ground025",
+  "changes": "made smaller; slope and height packed into one picture"
+ },
+ {
+  "files": [
+   "clay.webp",
+   "clay-form.webp"
+  ],
+  "id": "polyhaven:cracked_red_ground",
+  "title": "Cracked Red Ground",
+  "creator": "Amal Kumar",
+  "licence": "CC0 1.0",
+  "landing": "https://polyhaven.com/a/cracked_red_ground",
+  "changes": "made smaller; slope and height packed into one picture"
+ },
+ {
+  "files": [
+   "rust.webp",
+   "rust-form.webp"
+  ],
+  "id": "polyhaven:rust_coarse_01",
+  "title": "Rust Coarse 01",
+  "creator": "Dimitrios Savva, Rico Cilliers",
+  "licence": "CC0 1.0",
+  "landing": "https://polyhaven.com/a/rust_coarse_01",
+  "changes": "made smaller; slope and height packed into one picture"
+ }
+]

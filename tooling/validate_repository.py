@@ -118,7 +118,9 @@ ALLOWED_MEDIA = {
            ("austre", "Schibsted Grotesk", "SchibstedGrotesk", ("schibsted-grotesk-400", "schibsted-grotesk-500")),
            ("skur", "Shrikhand", "Shrikhand", ("shrikhand-400",)),
            ("skur", "Familjen Grotesk", "FamiljenGrotesk", ("familjen-grotesk-400", "familjen-grotesk-600")),
-           ("vakt", "Archivo", "Archivo", ("archivo",))) for file in files},
+           ("vakt", "Archivo", "Archivo", ("archivo",)),
+           ("foley", "Darker Grotesque", "DarkerGrotesque", ("DarkerGrotesque",)), ("halden-row", "Ysabeau", "Ysabeau", ("Ysabeau",)),
+           ("hark", "Overpass", "Overpass", ("Overpass",))) for file in files},
     "examples/austre/site/fonts/federo-400.woff2": "Federo, SIL OFL 1.1 (examples/austre/site/fonts/Federo-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
     **{f"examples/{site}/first-screen.webp": f"the first screen of examples/{site}/site, photographed here (skur's holds a photograph by VV Nincic, CC BY 2.0)" if site == "skur"
        else f"the first screen of examples/{site}/site, photographed here" for site in ("austre", "skur", "vakt")},
@@ -126,10 +128,16 @@ ALLOWED_MEDIA = {
        for site, face, name, weights in (
            ("stilt", "SofiaSans", "Sofia Sans", ("400", "500")), ("stilt", "SofiaSansExtraCondensed", "Sofia Sans Extra Condensed", ("800", "900")),
            ("small-hours", "HedvigLettersSerif", "Hedvig Letters Serif", ("400",)), ("small-hours", "HedvigLettersSans", "Hedvig Letters Sans", ("400",))) for weight in weights},
-    **{f"examples/{site}/first-screen.webp": f"the first screen of examples/{site}/site, photographed here, with its CC0 photograph" for site in ("stilt", "firn", "small-hours")},
+    **{f"examples/{site}/first-screen.webp": f"the first screen of examples/{site}/site, photographed here, with its CC0 photograph" for site in ("stilt", "firn", "small-hours", "foley", "halden-row", "hark")},
     **{f"examples/{site}/site/img/{file}.webp": f"CC0 1.0, WordPress Photo Directory; author and page in examples/{site}/site/img/credits.json"
        for site, files in (("stilt", ("hill", "hill-tall", "ground", "road", "fog", "green", "scree")), ("firn", ("hill", "hill-soft", "wind")),
-                           ("small-hours", ("fog", "street", "bus", "crossing", "train", "moon-a", "moon-b", "stars", "ferry", "moth", "moth-small"))) for file in files},
+                           ("small-hours", ("fog", "street", "bus", "crossing", "train", "moon-a", "moon-b", "stars", "ferry", "moth", "moth-small")),
+                           ("halden-row", ("garden", "garden-tall", *(f"{wall}{cut}" for wall in ("wall", "pillars", "corridor", "arcade") for cut in ("", "-open", "-tall", "-tall-open"))))) for file in files},
+    **{f"examples/foley/site/img/{file}.webp": "CC0 1.0, WordPress Photo Directory or Wikimedia Commons; author and page in examples/foley/site/img/credits.json"
+       for file in ("storm", "storm-tall", "storm-small", *(f"{picture}{cut}" for picture in ("rain", "bacon", "gull", "umbrella", "fire") for cut in ("", "-tall")))},
+    **{f"examples/foley/site/img/{file}.webp": "drawn for the page by a script: crumpled foil" for file in ("foil", "foil-tall")},
+    **{f"examples/hark/site/img/{layer}{part}.webp": "CC0 1.0, a scanned surface from Poly Haven or ambientCG, made smaller; author and page in examples/hark/site/img/credits.json"
+       for layer in ("road", "gravel", "sand", "clay", "rust") for part in ("", "-form")},
     "examples/firn/site/fonts/MonaSans.woff2": "Mona Sans, SIL OFL 1.1 (examples/firn/site/fonts/MonaSans-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
     **{f"examples/firn/site/img/{file}.webp": "computed for the page: when the frost reaches each point (upper half) and how thick it is (lower half)" for file in ("frost", "frost-tall")},
     "examples/austre/site/img/stair.webp": "CC0 1.0, https://www.rawpixel.com/image/6049570/free-public-domain-cc0-photo",

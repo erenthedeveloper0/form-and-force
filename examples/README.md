@@ -1,9 +1,12 @@
 # Examples
 
-Seven pages. They were not made in the same way, and each says how it was made and what is weak in it.
+Ten pages. They were not made in the same way, and each says how it was made and what is weak in it.
 
 | Page | What it is | How it was made | From the kit |
 |---|---|---|---|
+| [Tilde Marsh](#tilde-marsh) | A foley artist: the sounds of films | By hand, while 0.7.2 was developed. *Original direction* | Nothing |
+| [Halden Row](#halden-row) | An architecture practice that begins with the doors | By hand, while 0.7.2 was developed. *Find an Awwwards reference* | Nothing |
+| [Hark](#hark) | A device that finds leaking pipes | By hand, while 0.7.2 was developed. *Skip* | The light of one part, taken from its source |
 | [Stilt](#stilt) | Architects for steep ground | By hand, while 0.7.1 was developed | One part, changed and joined with a photograph |
 | [Firn](#firn) | Software that uses cold stores as batteries | By hand, while 0.7.1 was developed | One part, as it is |
 | [Small Hours](#small-hours) | A picture magazine about the night | By hand, while 0.7.1 was developed | One part, joined with a found creature |
@@ -12,7 +15,7 @@ Seven pages. They were not made in the same way, and each says how it was made a
 | [Vakt](#vakt) | An AI product for coast radio stations | By hand, while 0.6.1 was developed | Nothing |
 | [Skur](#skur) | A brand with one raincoat | By hand, while 0.6.1 was developed | Five parts, joined, and one thing made for it |
 
-**What "by hand" means.** All but Pegs were made on 2026-12-25 and 26 by the model that was working on the skill, following the skill, and looked at and corrected many times. They were used to find faults in it, and found many. They show what the skill's method and parts can lead to. They do not show what one sentence gives you, nobody but their maker has judged them, and they are not part of the [comparison with Claude alone](../docs/development/evaluation.md).
+**What "by hand" means.** All but Pegs were made on 2026-12-25 and 26 by the model that was working on the skill, following the skill, and looked at and corrected many times. They were used to find faults in it, and found many. The three of 0.7.2 were made to try the skill's optional question, one for each answer, and every command they ran was written down: the first and the third never touched the library or the web's galleries, the second asked Awwwards once and filmed three of the sites it named. They show what the skill's method and parts can lead to. They do not show what one sentence gives you, nobody but their maker has judged them, and they are not part of the [comparison with Claude alone](../docs/development/evaluation.md).
 
 All are samples: the people, companies, products and prices are invented, and the pages say so.
 
@@ -23,6 +26,51 @@ The pages use JavaScript modules, which a browser does not load from disk:
 ```bash
 python3 -m http.server --directory examples 8000   # then http://localhost:8000/austre/site/
 ```
+
+## Tilde Marsh
+
+![Lightning over a lit bridge at night, and across it in large letters: Nothing you hear was there. At the lower right a round handle that pulls the picture up](foley/first-screen.webp)
+
+| | |
+|---|---|
+| The idea | Nothing one hears in a film was there. Each film picture ends in the waveform of its sound, and under the picture lies the thing that made it: thunder is a sheet of steel, rain is bacon in a pan, fire is foil |
+| The moment | The visitor scrolls, or pulls the storm up by its lower edge, and hears it. The edge is the sound: it is drawn from the same row of numbers that the loudspeaker gets |
+| Direction | *Original direction.* No reference was looked at, on the web or in the library |
+| From the kit | Nothing. It was asked for the whole plan and named `two-halves` and `sky-from-elsewhere`; both describe a picture in two parts, and neither has an edge that means something |
+| Made for it | The edge; the sounds, all made in the browser; the ways between the pictures (a slit, an iris, a fan), each taken from the thing that lies there: the light on the steel, the round of the pan, the ribs of an umbrella; a cue sheet with every sound as a waveform |
+| Seen and mended | The lights of the bridge were green and pulled the eye from the edge. The ribs of a parasol ran through the words. The steel was too bright under the name and the menu. On a phone the fire showed only its stones, and two columns of the cue sheet ran into each other |
+| Weak in it | The sounds are computed and not recorded, and a foley artist would hear it. With the sound off the page loses half of its point |
+
+## Halden Row
+
+![A brick wall in evening light with an open wooden door. Through it one sees a carved stone arch, through that another opening, and in it, small and bright, a garden](halden-row/first-screen.webp)
+
+| | |
+|---|---|
+| The idea | A house is the order of its doors. The garden that ends the page can be seen from its first screen, five rooms away |
+| The moment | One scrolls through all five doors to the garden. Then there is a plan with three doors in the wrong places, and the visitor pushes them into line until the eye reaches the garden behind the page |
+| Direction | *Find an Awwwards reference.* `library.mjs awwwards` named eight sites; three were filmed. The one kept was [ERA Residence](https://www.era-residence.com/), whose page on Awwwards says "Site of the Day, Aug 31, 2026". Taken from it: one shape of the building itself carries every join, and one picture is explored slowly. Left there: its arch, its faces, its colours and its loader of about seven seconds |
+| From the kit | Nothing. `pass-through` was read and left: it goes through one wall that is drawn from a path, and here the walls are photographs with their own openings, one inside the other |
+| Made for it | The five rooms; eyes that get used to the dark of each room; the plan with its line of sight; four houses drawn as the row of their doors, in true proportion; doors at the foot of the last wall through which the garden shows again |
+| Seen and mended | The last section lay over the whole page. A veil that darkened the rooms turned them grey, so each photograph has its own brightness now. The cut edges of the openings had pale fringes, and words showed through a door |
+| Weak in it | The photographs come from five different buildings, and one can tell. Close to a wall, at five times its size, a picture gets soft. The way from the plan to the houses is a plain cut. Fourteen screens are long |
+
+## Hark
+
+![A wet road at night with the lights of the street in it. On the asphalt, painted like a road marking: Something under this street is leaking. A gauge at the right says 0.00 m](hark/first-screen.webp)
+
+| | |
+|---|---|
+| The idea | The leak is under the road, and the page digs down to it: asphalt, gravel, sand, clay, pipe. The headline is road paint |
+| The moment | Two microphones hear the same hiss at different times. The visitor slides one over the other until they mirror each other, the place of the leak is worked out from the shift (29.9 m at 21.3 ms), and the ground opens there. Then the page goes back up to the road, where an X has been painted |
+| Direction | *Skip.* No reference was looked at |
+| From the kit | The low light of `raking-light`, taken from its source and joined to layers of its own, so that one lamp follows the pointer through the whole ground |
+| Turned down | `two-halves`, `word-on-the-line`, `cut-paper`: each would have been a second thing to look at in a page that has one |
+| Made for it | The ground: one canvas fixed behind the page, whose camera goes down as one scrolls. No section begins or ends in it. A gauge says how deep one is |
+| Seen and mended | The wet road was blotchy and the cut face of the asphalt flat. The darker places behind the words had hard edges and looked like boxes. The last headline rode over the X |
+| Weak in it | Without WebGL or JavaScript it is a plain dark page of text. The listening scene stands still for more than a screen on purpose, and some will scroll on. Every detail of the device is invented |
+
+Measured on one machine, an Apple M5 at 1440 × 900: Hark draws 61 frames a second, and about 35 when the graphics chip is not used and it lowers its own resolution. The photographs of the first two are CC0, the surfaces of the third are scans under CC0 from Poly Haven and ambientCG.
 
 ## Stilt
 
@@ -66,7 +114,7 @@ python3 -m http.server --directory examples 8000   # then http://localhost:8000/
 | Seen and mended | A reader who never stopped saw almost nothing, so the first third of the opening is quick now, as it is in an eye. The fixed switch lay on the words and waits in the margin after the cover. Once the eyes were open the small red text lay on pale fog and could not be read, so the picture stays dark where words stand. With motion turned off the moth's text was tiny, which was a fault of the kit's part and is mended there |
 | Weak in it | It asks for patience, and says so in one line only. Between the pictures it is very dark on a bright day outdoors |
 
-The photographs of these three are from the [WordPress Photo Directory](https://wordpress.org/photos/) (CC0) and credited in each page's `img/credits.json`.
+The photographs of Stilt, Firn and Small Hours are from the [WordPress Photo Directory](https://wordpress.org/photos/) (CC0) and credited in each page's `img/credits.json`.
 
 ## Pegs
 
@@ -120,7 +168,7 @@ The first two are now in the skill, as advice in [craft.md](../skills/form-and-f
 | From the kit | `opening` with a `liquid-mark` in it, so that the name gathers like water while the page loads and then takes its place; `procession` for the six colours, with a `hand-label` that names the one under the pointer; `waterline` where one ground runs into the next |
 | Weak in it | The coats are drawn and look it beside the photographs. Five parts are the most a page this short can carry |
 
-The photographs of Skur are by Tomascastelazo (CC BY-SA 4.0) and VV Nincic (CC BY 2.0, also in the picture above). All sources and licences are in the [notices](../THIRD_PARTY_NOTICES.md#photographs-in-the-examples) and in each page's `credits.json`.
+The photographs of Skur are by Tomascastelazo (CC BY-SA 4.0) and VV Nincic (CC BY 2.0, also in the picture above). All sources and licences are in the [notices](../THIRD_PARTY_NOTICES.md#photographs-and-scanned-surfaces-in-the-examples) and in each page's `credits.json`.
 
 ## Do not start from them
 

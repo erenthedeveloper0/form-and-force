@@ -1,11 +1,11 @@
 # Tools
 
-The skill ships <span data-count="tools">15</span> command-line tools and <span data-count="shared-modules">10</span> shared modules. They need Node 18 or newer and no packages. All of them are optional, print their usage with `--help`, and can be run without an agent. In a session Claude runs them from `${CLAUDE_SKILL_DIR}/scripts`; here they are written as if you stood in `skills/form-and-force/scripts`.
+The skill ships <span data-count="tools">15</span> command-line tools and <span data-count="shared-modules">13</span> shared modules. They need Node 18 or newer and no packages. All of them are optional, print their usage with `--help`, and can be run without an agent. In a session Claude runs them from `${CLAUDE_SKILL_DIR}/scripts`; here they are written as if you stood in `skills/form-and-force/scripts`.
 
 | Tool | For | Browser | Network |
 |---|---|---|---|
 | [`look`](#look) | Seeing the page you are building | Yes | The page |
-| [`library`](#library) | Finding, opening, filming and rebuilding references | For `look`, `film`, `compare` | The site you open |
+| [`library`](#library) | Finding, opening, filming and rebuilding references | For `look`, `film`, `compare`, `awwwards` | The site you open; the public lists of awwwards.com for `awwwards` |
 | [`assets`](#assets) | Photographs, surfaces, light, models, icons | Optional | Open collections |
 | [`draw`](#draw) | Drawings at true size, marks, real streets | No | `place` only |
 | [`kit`](#kit) | Parts that already work | For `look`, `check` | GSAP and Three.js from their CDN, when a part is played |
@@ -27,10 +27,10 @@ The skill ships <span data-count="tools">15</span> command-line tools and <span 
 ### look
 
 ```bash
-node look.mjs <file | folder | url> [--out <folder>] [--only desktop,phone] [--stops 12] [--at "<selector>"]
+node look.mjs <file | folder | url> [--out <folder>] [--only desktop,phone,scroll] [--stops 12] [--at "<selector>"]
 ```
 
-Opens the page at 1440×900, 834×1112 and 390×844, scrolls it as a visitor would, and writes `desktop.jpg`, `tablet.jpg` and `phone.jpg` with every screen on them (default folder `.ff/look`). Then it prints the length of the page, its words and typefaces, **faults** and **questions** ([Quality](../guides/quality.md#looking)). `--at` photographs one section. The exit code is 0 even with faults: the list is information, and the pictures are the point.
+Opens the page at 1440×900, 834×1112 and 390×844, scrolls it as a visitor would, and writes `desktop.jpg`, `tablet.jpg` and `phone.jpg` with every screen on them (default folder `.ff/look`). A fourth picture, `scroll.jpg`, has a row for every way from one section into the next and for every scene that is held while one scrolls, each at five stops of the scroll (two rows for a long one). Then it prints the length of the page, its words and typefaces, how each join is made and which held scenes stand still, **faults**, **details** and **questions** ([Quality](../guides/quality.md#looking)). `--only scroll` films the joins alone, `--only scroll-phone` on a phone. `--at` photographs one section. The exit code is 0 even with faults: the list is information, and the pictures are the point.
 
 Contrast is computed from the styles for words on a plain ground, and measured in the pictures for words over a photograph, a film or a canvas. The second is a fault only when a line is clearly unreadable (under 2.8, or 1.9 from 24 px on); what is merely weak stays a matter for the eye. A page that grows wider than a phone on the way down is reported with the element that sticks out. If the page has an opening, the pictures are taken after it and the command that films it is printed.
 
@@ -42,13 +42,14 @@ node library.mjs look <id[/screen]> [...] [--fresh]
 node library.mjs look <url>
 node library.mjs moves "<what should happen>" [--n 4]
 node library.mjs film <site | url> [--fresh]
+node library.mjs awwwards "<subject, and what it should be like>" [--n 8]
 node library.mjs compare <id/screen | picture> <page | url> [--at "<selector>"]
 node library.mjs add <picture | folder>
 node library.mjs describe <id> --role hero --see "…" --use "…" [--tags a,b] [--kind a,b]
 node library.mjs list
 ```
 
-`find` reads the index only and is instant, and marks what is your own and what is already on this machine. `look` photographs the live site the first time and keeps the pictures in `~/.form-and-force/library`; it prints the files to open and the measures of type and pictures. `moves` searches the written movements. `film` photographs a live site from its first moment and then down the page, into one sheet in the same folder; it takes about half a minute. `compare` writes one image with the reference and the build side by side. See [References](../guides/references.md).
+`find` reads the index only and is instant, and marks what is your own and what is already on this machine. `look` photographs the live site the first time and keeps the pictures in `~/.form-and-force/library`; it prints the files to open and the measures of type and pictures. `moves` searches the written movements. `film` photographs a live site from its first moment and then down the page, into one sheet in the same folder; it takes about half a minute. `awwwards` reads the public lists of awwwards.com, one page after another and each at most once a day, and prints the sites that fit with their address and the honour that their page there names, and one sheet of their pictures; Claude uses it only for somebody who wants a reference from there. `compare` writes one image with the reference and the build side by side. See [References](../guides/references.md).
 
 ## Get material
 
@@ -80,7 +81,7 @@ One SVG in the page's own colours (`--colours "#ground,#ink,#accent"` or `--toke
 ### kit
 
 ```bash
-node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section]
+node kit.mjs find "<what is needed>" ["<the next need>" …] [--n 6] [--kind moment|surface|section]
 node kit.mjs look                                 # every entry in a line, and four pictures of all of them
 node kit.mjs look <id> [...] [--fresh]
 node kit.mjs show <id>
@@ -89,7 +90,7 @@ node kit.mjs check <page> [--widths 1440,390]
 node kit.mjs list [--kind …]
 ```
 
-`find` answers a need in everyday words, best first, with how loud each part is. A part has to share at least two words with a longer need, so the answer is often short, and sometimes that there is none; the names further off are listed. An idea that left the kit is answered with what to do instead. A wide wish ("something for the first screen") is answered with everything that has its place there. `look` without a name is the whole kit at a glance; with one it plays a part on the kit's own page and writes it as a row of pictures: in time, along the scroll, or under a hand, whichever moves it. `add` copies the loader and the named parts, by default to `public/ff-kit`, else `ff-kit`. Parts that a project has from an earlier version stay in it and go on working, and two loud parts on one page are questioned. `check` plays the page: every part mounts, nothing fails or stays hidden, also under reduced motion, surfaces draw, and removing them leaves nothing behind. Exit 1: something failed. The entries are listed in [the kit](kit.md).
+`find` answers a need in everyday words with what each part does, needs and is not for, and how loud it is. Several needs, each in quotes, are answered one by one. The order is a guess from words: judge by the lines. A part has to share at least two words with a longer need, so the answer is often short, and sometimes that there is none; the names further off are listed. An idea that left the kit, or is better written by hand, is answered with how to do that. `show` names the source file to read. A wide wish ("something for the first screen") is answered with everything that has its place there. `look` without a name is the whole kit at a glance; with one it plays a part on the kit's own page and writes it as a row of pictures: in time, along the scroll, or under a hand, whichever moves it. `add` copies the loader and the named parts, by default to `public/ff-kit`, else `ff-kit`. Parts that a project has from an earlier version stay in it and go on working, and two loud parts on one page are questioned. `check` plays the page: every part mounts, nothing fails or stays hidden, also under reduced motion, surfaces draw, and removing them leaves nothing behind. Exit 1: something failed. The entries are listed in [the kit](kit.md).
 
 ## Decide values
 

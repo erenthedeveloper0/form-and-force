@@ -29,7 +29,7 @@ The OFL allows the fonts to be used, embedded in documents such as the documenta
 
 ### Typefaces of the other examples
 
-Used only by the [example pages](examples/README.md); the skill package does not contain them. Federo and Mona Sans are the complete fonts from google/fonts, compressed to WOFF2 and otherwise unchanged, because their names are reserved. The next four are the Latin subsets as [Fontsource](https://fontsource.org) packages them, and those of Sofia Sans and Hedvig Letters as Google Fonts serves them; none of them reserves its name. Licence of all five: SIL Open Font License 1.1, with the full text beside the files.
+Used only by the [example pages](examples/README.md); the skill package does not contain them. Federo and Mona Sans are the complete fonts from google/fonts, compressed to WOFF2 and otherwise unchanged, because their names are reserved. Schibsted Grotesk, Archivo, Shrikhand, Familjen Grotesk, Darker Grotesque, Ysabeau and Overpass are the Latin subsets as [Fontsource](https://fontsource.org) packages them, and those of Sofia Sans and Hedvig Letters as Google Fonts serves them; none of them reserves its name. Licence of all: SIL Open Font License 1.1, with the full text beside the files.
 
 | Typeface | Files | Copyright | Full text |
 |---|---|---|---|
@@ -43,14 +43,17 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | Mona Sans | `examples/firn/site/fonts/MonaSans.woff2` | 2022 The Mona Sans Project Authors, with Reserved Font Name "Mona" | [`MonaSans-OFL.txt`](examples/firn/site/fonts/MonaSans-OFL.txt) |
 | Hedvig Letters Serif | `examples/small-hours/site/fonts/HedvigLettersSerif-*.woff2` | 2023 The Hedvig Letters Project Authors | [`HedvigLettersSerif-OFL.txt`](examples/small-hours/site/fonts/HedvigLettersSerif-OFL.txt) |
 | Hedvig Letters Sans | `examples/small-hours/site/fonts/HedvigLettersSans-*.woff2` | 2023 The Hedvig Letters Project Authors | [`HedvigLettersSans-OFL.txt`](examples/small-hours/site/fonts/HedvigLettersSans-OFL.txt) |
+| Darker Grotesque | `examples/foley/site/fonts/DarkerGrotesque.woff2` | 2019 The Darker Grotesque Project Authors | [`DarkerGrotesque-OFL.txt`](examples/foley/site/fonts/DarkerGrotesque-OFL.txt) |
+| Ysabeau | `examples/halden-row/site/fonts/Ysabeau.woff2` | 2023 The Ysabeau Project Authors | [`Ysabeau-OFL.txt`](examples/halden-row/site/fonts/Ysabeau-OFL.txt) |
+| Overpass | `examples/hark/site/fonts/Overpass.woff2` | 2021 The Overpass Project Authors | [`Overpass-OFL.txt`](examples/hark/site/fonts/Overpass-OFL.txt) |
 
 ### Photographs in the kit
 
 The kit's own pages play its parts with 33 photographs, `skills/form-and-force/assets/kit/photographs/sample-*.webp`. All are CC0 or in the public domain; [`credits.json`](skills/form-and-force/assets/kit/photographs/credits.json) beside them names each one's author, source and licence. The pictures in `assets/kit/overview/` show those pages. No command copies them into a project. The MIT licence of this repository does not cover them.
 
-### Photographs in the examples
+### Photographs and scanned surfaces in the examples
 
-Used only by the [example pages](examples/README.md); the skill package does not contain them. All were made smaller and saved as WebP. `examples/skur/first-screen.webp`, the picture of the page, shows the second one, and the first screens of Stilt, Firn and Small Hours show theirs. The MIT licence of this repository does not cover them.
+Used only by the [example pages](examples/README.md); the skill package does not contain them. All were made smaller and saved as WebP. `examples/skur/first-screen.webp`, the picture of the page, shows the second one, and the first screens of Stilt, Firn, Small Hours, Tilde Marsh, Halden Row and Hark show theirs. The surfaces of Hark are scans from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com). The MIT licence of this repository does not cover them.
 
 | File | Work | Licence |
 |---|---|---|
@@ -75,6 +78,22 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | `stars.webp` in `examples/small-hours/site/img/` | [Milky Way galaxy stretching across a clear night sky above silhouetted trees, filled with ](https://wordpress.org/photos/photo/512693d15a/), Natcha Boonroj | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `ferry.webp` in `examples/small-hours/site/img/` | [A white ferry sailing on calm blue-gray water under a clear blue sky, with a harbor breakw](https://wordpress.org/photos/photo/3266a1d8eb/), Junko Nukaga | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `moth.webp`, `moth-small.webp` in `examples/small-hours/site/img/` | [A large luna moth sitting on the back of black gate, wings spread wide](https://wordpress.org/photos/photo/296aacff6d/), aashrayapokhrel | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `storm.webp`, `storm-tall.webp`, `storm-small.webp` in `examples/foley/site/img/` | [Sean McAuliffe 2015-03-27 (Unsplash)](<https://commons.wikimedia.org/wiki/File:Sean_McAuliffe_2015-03-27_(Unsplash).jpg>), Sean McAuliffe | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `bacon.webp`, `bacon-tall.webp` in `examples/foley/site/img/` | [Inshriach House, Aviemore, United Kingdom (Unsplash)](<https://commons.wikimedia.org/wiki/File:Inshriach_House,_Aviemore,_United_Kingdom_(Unsplash).jpg>), Andrew Ridley | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `gull.webp`, `gull-tall.webp` in `examples/foley/site/img/` | [Black and white bird flying with spread wings](<https://wordpress.org/photos/photo/665623ecfb/>), Carolina Nymark | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `umbrella.webp`, `umbrella-tall.webp` in `examples/foley/site/img/` | [Large white umbrella-shaped canopies provide shade over an outdoor pedestrian plaza surr](<https://wordpress.org/photos/photo/1886b2b86b/>), Bigul Malayi | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `rain.webp`, `rain-tall.webp` in `examples/foley/site/img/` | [Looking through a window where raindrops capture the light beyond at night](<https://wordpress.org/photos/photo/31365c5a16/>), Swathi Shabu | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `fire.webp`, `fire-tall.webp` in `examples/foley/site/img/` | [Intense orange flames burn in a modern fire pit set atop a square concrete base lined wi](<https://wordpress.org/photos/photo/70469e7b7d/>), josebravo | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `wall.webp`, `wall-open.webp`, `wall-tall.webp`, `wall-tall-open.webp` in `examples/halden-row/site/img/` | [A rustic rural courtyard featuring a traditional brick house with an open wooden doorway](<https://wordpress.org/photos/photo/9026af09cb/>), ritika000 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `pillars.webp`, `pillars-open.webp`, `pillars-tall.webp`, `pillars-tall-open.webp` in `examples/halden-row/site/img/` | [Framed by dark stone pillars, this view looks across the temple courtyard toward another](<https://wordpress.org/photos/photo/3726a74d90/>), Bigul Malayi | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `corridor.webp`, `corridor-open.webp`, `corridor-tall.webp`, `corridor-tall-open.webp` in `examples/halden-row/site/img/` | [A narrow historic corridor features white weathered walls, elegant arched doorways, deco](<https://wordpress.org/photos/photo/9596ae4971/>), Robama Khanam Lamia | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `arcade.webp`, `arcade-open.webp`, `arcade-tall.webp`, `arcade-tall-open.webp` in `examples/halden-row/site/img/` | [A view through a doorway into a corridor lined with arched openings, featuring rustic st](<https://wordpress.org/photos/photo/181689bc50/>), Bigul Malayi | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `garden.webp`, `garden-tall.webp` in `examples/halden-row/site/img/` | [A pathway through a garden, framed by tall green hedges on either side.](<https://wordpress.org/photos/photo/95167ce5fb/>), Bigul Malayi | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `road.webp`, `road-form.webp` in `examples/hark/site/img/` | [Asphalt 04](<https://polyhaven.com/a/asphalt_04>), Jenelle van Heerden, Sergej Majboroda | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `gravel.webp`, `gravel-form.webp` in `examples/hark/site/img/` | [Ground 108](<https://ambientcg.com/a/Ground108>), ambientCG | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `sand.webp`, `sand-form.webp` in `examples/hark/site/img/` | [Ground 025](<https://ambientcg.com/a/Ground025>), ambientCG | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `clay.webp`, `clay-form.webp` in `examples/hark/site/img/` | [Cracked Red Ground](<https://polyhaven.com/a/cracked_red_ground>), Amal Kumar | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `rust.webp`, `rust-form.webp` in `examples/hark/site/img/` | [Rust Coarse 01](<https://polyhaven.com/a/rust_coarse_01>), Dimitrios Savva, Rico Cilliers | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ### Taste Skill
 
@@ -119,7 +138,7 @@ The site's landing page links to the repository with the GitHub mark in its top 
 | Three.js | MIT | Loaded from jsDelivr (0.188.0) by the kit's `studio` part in the visitor's browser. Not bundled. A project can serve its own copy instead |
 | Typefaces | Each face's own licence | The skill distributes no font file and names none. An agent that uses it chooses faces for the project and brings their licence along |
 | Websites in the reference library | Their owners' | `library/index.json` names and links each site and describes in our words what a reviewer saw. No picture, text or code of theirs is in this repository. `library.mjs look` photographs a public page on the user's machine, for the user's own study |
-| Photographs from Wikimedia Commons, the WordPress Photo Directory and Openverse | Each image's own licence: CC0, public domain, CC BY or CC BY-SA only | Found and downloaded by `assets.mjs` into the user's project, at the user's request, with the credit line each licence requires written to `credits.json`. The only ones in this repository are those of the kit's own pages and the [examples](#photographs-in-the-examples) |
+| Photographs from Wikimedia Commons, the WordPress Photo Directory and Openverse | Each image's own licence: CC0, public domain, CC BY or CC BY-SA only | Found and downloaded by `assets.mjs` into the user's project, at the user's request, with the credit line each licence requires written to `credits.json`. The only ones in this repository are those of the kit's own pages and the [examples](#photographs-and-scanned-surfaces-in-the-examples) |
 | Icons from Lucide, Tabler and Phosphor | ISC (Lucide, with some icons MIT), MIT, MIT | Fetched by `assets.mjs icons` from jsDelivr at pinned versions into the user's project, with the licence text beside them. None is in this repository |
 | Brand marks from Simple Icons | CC0-1.0 for the drawings; the marks belong to their owners | The same command with `--set marks`, for things a product really works with. None is in this repository |
 | Map data from OpenStreetMap, through the Overpass API | ODbL 1.0, © OpenStreetMap contributors | Asked by `draw.mjs place` for one point the user names; the credit is written into the drawing and into `credits.json`. None is in this repository |

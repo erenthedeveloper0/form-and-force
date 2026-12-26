@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { sleep, dataUri, renderHtml, esc } from './browser.mjs';
 import { waitSettled } from './page_probes.mjs';
+import { COVERED } from './details.mjs';
 
 // What stands on the screen now, in shares of the screen, so a layout can be rebuilt at any size: the lines of type that
 // carry it, and the pictures, films and canvases. Runs in the page.
@@ -71,7 +72,9 @@ export const INK = () => {
     const e = n.parentElement, t = n.data.replace(/\s+/g, ' ').trim(); if (t.length < 2 || e.closest('script,style,noscript,[aria-hidden=true],select')) continue;
     box.selectNodeContents(n); const rs = [...box.getClientRects()].filter((r) => r.width > 14 && r.height > 7 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth); if (!rs.length) continue;
     const c = getComputedStyle(e), fg = px(c.webkitTextFillColor || c.color); let a = fg[3], blend = false; for (let k = e; k; k = k.parentElement) { const s = getComputedStyle(k); if (s.visibility === 'hidden') a = 0; a *= +s.opacity; blend ||= s.mixBlendMode !== 'normal' || s.filter !== 'none'; } if (a < 0.6 || blend) continue;   // on its way in, or drawn by other means
-    for (const r of rs.slice(0, 6)) { const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (top && top !== e && !top.contains(e) && !e.contains(top)) continue; out.push({ t: t.slice(0, 34), fg: fg.slice(0, 3), a, size: parseFloat(c.fontSize), x: r.left, y: r.top, w: r.width, h: r.height }); }
+    // Seen along its whole length, or not judged: what a wipe, a mask or the next section cuts just now is on its way.
+    const through = c.pointerEvents === 'none', seen = (r) => [0.1, 0.5, 0.9].every((k) => { const top = document.elementFromPoint(r.left + r.width * k, r.top + r.height / 2); return !top || top === e || e.contains(top) || (through && top.contains(e)); });
+    for (const r of rs.slice(0, 6)) { if (!seen(r)) continue; out.push({ t: t.slice(0, 34), fg: fg.slice(0, 3), a, size: parseFloat(c.fontSize), x: r.left, y: r.top, w: r.width, h: r.height }); }
   }
   return out;
 };
@@ -118,7 +121,7 @@ export async function walk(page, { stops = 8, dir, name = '', quality = 80, ever
     }
     const file = path.join(dir, `${name}${String(i + 1).padStart(2, '0')}.jpg`);
     await page.screenshot({ path: file, type: 'jpeg', quality, scale: 'css', timeout: 15000 });
-    frames.push({ n: i + 1, file, ink: ink ? await page.evaluate(INK).catch(() => []) : null, y: Math.round(await page.evaluate(() => scrollY)), grown: await page.evaluate(GROWN, vw).catch(() => null), ...(await page.evaluate(SCREEN).catch(() => ({ ground: null, type: [], media: [] }))) });
+    frames.push({ n: i + 1, file, ink: ink ? await page.evaluate(INK).catch(() => []) : null, covered: ink ? await page.evaluate(COVERED).catch(() => []) : [], y: Math.round(await page.evaluate(() => scrollY)), grown: await page.evaluate(GROWN, vw).catch(() => null), ...(await page.evaluate(SCREEN).catch(() => ({ ground: null, type: [], media: [] }))) });
     if (scrolls && frames.length > 1 && frames.at(-1).y === frames.at(-2).y && frames.at(-1).y >= (await heightNow()) - vh - 4) { frames.pop(); fs.rmSync(file); break; }
   }
   return { height: total, frames };

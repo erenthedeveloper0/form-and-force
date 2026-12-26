@@ -25,7 +25,17 @@ A loader is worth having when something really has to arrive. Then it is the fir
 
 ## From one thing to the next
 
-A transition is made of what both sides have in common: a thing that travels, a shared edge, a colour, a direction. If there is nothing, a cut is better. Most seams on a page want a good cut, and one deserves an invention.
+What goes on from one section into the next is decided in the plan, because it changes both: the first has to end with what the second begins with. A transition is made of what the two have in common. If there is nothing, a cut is better.
+
+| Both sides share | For example |
+|---|---|
+| A picture | The photograph of the first screen draws itself in to its place beside the next text |
+| A place inside it | One goes in through the window, or comes back out |
+| An edge | The next section lies over the last, which sinks and darkens |
+| Small things | What stood among the words lands in the list below |
+| A line, a light, a ground | A route is drawn on; the evening in the picture becomes the colour of the page; one world stands behind every section |
+
+Two or three such joins carry a page, and cuts are the rests between them. [motion.md](../../skills/form-and-force/references/motion.md) has all nine and the parts that make them, and [motion-craft.md](../../skills/form-and-force/references/motion-craft.md) three that need no library: they use `position: sticky` and a CSS view timeline, and a browser without it shows two complete sections.
 
 ## The means
 
@@ -61,9 +71,10 @@ A visitor who asks for less movement gets the finished state of every scene, a c
 
 ## Seeing it
 
-A still cannot show timing, so the agent films it:
+A still cannot show timing, so the agent films it. `look.mjs` shows every way from one section into the next, and every scene that is held, in `scroll.jpg` without being asked. For one movement alone:
 
 ```bash
+node look.mjs index.html --only scroll                                  # only the joins; scroll-phone for a phone
 node motion_strip.mjs index.html --trigger load --span 4000 --rate 1   # the opening, at its real speed
 node motion_strip.mjs index.html --trigger scroll:1800-4200
 node motion_strip.mjs index.html --trigger "click:.menu-button" --interrupt 120 --exit undo

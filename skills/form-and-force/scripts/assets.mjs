@@ -50,6 +50,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const UA = 'form-and-force-assets/0.5 (open-source web design tool; Node.js)';
 const DIR = path.resolve('.ff', 'assets');
 const CANDIDATES = path.join(DIR, 'candidates.json');
+// Into credits.json as it is now, not as it was when the downloads began: somebody may be fetching beside us.
+function keepCredits(file, entries) {
+  const all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+  for (const e of entries) { const i = all.findIndex((x) => x.id === e.id); if (i >= 0) all[i] = e; else all.push(e); }
+  const next = `${file}.${process.pid}`; fs.writeFileSync(next, JSON.stringify(all, null, 2) + '\n'); fs.renameSync(next, file);
+}
 const argv = process.argv.slice(2);
 const flag = (n) => argv.includes('--' + n);
 const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
@@ -225,7 +231,6 @@ async function fetchChosen() {
   const widths = opt('widths', '1200,2400').split(',').map(Number).filter(Boolean).sort((a, b) => a - b);
   fs.mkdirSync(to, { recursive: true });
   const creditsFile = path.join(to, 'credits.json');
-  const credits = fs.existsSync(creditsFile) ? JSON.parse(fs.readFileSync(creditsFile, 'utf8')) : [];
   const { browser, why } = await tryLaunch();
   const page = browser ? await browser.newPage() : null;
   const done = [];
@@ -245,14 +250,12 @@ async function fetchChosen() {
     if (!files.length) { const ext = /\.png($|\?)/i.test(url) ? '.png' : '.jpg'; const f = path.join(to, name + ext); fs.writeFileSync(f, buf); files.push({ file: path.basename(f), width: c.width, height: c.height }); }
     const credit = `“${c.title}” by ${c.creator}, ${c.licence}${c.via ? `, via ${c.via}` : ''}`;
     const entry = { id, files, title: c.title, creator: c.creator, licence: c.licence, licenceUrl: c.licenceUrl, source: c.landing, credit, generated: false, query: c.query };
-    const i = credits.findIndex((x) => x.id === id);
-    if (i >= 0) credits[i] = entry; else credits.push(entry);
     done.push(entry);
     console.log(`  ${id}: ${files.map((f) => f.file).join(', ')}\n      credit: ${credit}`);
     const most = Math.max(...files.map((f) => f.width)); if (most < 1600) console.log(`      ${most} px wide is all this source gives: soft across a whole screen, good at up to ${Math.round(most / 1.5 / 10) * 10} px`);
   }
   if (browser) await browser.close();
-  fs.writeFileSync(creditsFile, JSON.stringify(credits, null, 2) + '\n');
+  keepCredits(creditsFile, done);
   console.log(`\n${done.length} saved to ${to}; credits in ${path.relative(process.cwd(), creditsFile)}.${page ? '' : ` Not resized (${why}).`}`);
   console.log('Use srcset with the sizes written, width and height attributes, and the credit line near the image or on a credits page.');
   return done.length ? 0 : 1;
@@ -281,18 +284,18 @@ async function material() {
   if (what !== 'get') die('node assets.mjs material search "<what it is made of>", or material get <id> --to <folder>');
   const to = opt('to'), size = String(opt('size', '1k')).toLowerCase(); if (!words.length || !to) die('node assets.mjs material get <id> [<id> …] --to <folder>'); if (!['1k', '2k'].includes(size)) die('--size is 1k or 2k: a page does not carry more');
   if (!fs.existsSync(MATERIALS)) die('nothing found yet: node assets.mjs material search "<what it is made of>" first', 1);
-  const all = JSON.parse(fs.readFileSync(MATERIALS, 'utf8')), creditsFile = path.join(to, 'credits.json'), kept = fs.existsSync(creditsFile) ? JSON.parse(fs.readFileSync(creditsFile, 'utf8')) : [], { browser, why } = await tryLaunch(), page = browser ? await browser.newPage() : null; let done = 0;
+  const all = JSON.parse(fs.readFileSync(MATERIALS, 'utf8')), creditsFile = path.join(to, 'credits.json'), took = [], { browser, why } = await tryLaunch(), page = browser ? await browser.newPage() : null; let done = 0;
   for (const id of words) {
     const c = all[id]; if (!c) { console.log(`  ${id}: not among what was found (search again)`); continue; }
     let files; try { files = await takeMaterial(c, { size, get }); } catch (e) { console.log(`  ${id}: not taken: ${e.message}`); continue; }
     // Loose maps are made light enough to ship. A model keeps its files as they are, because it names them.
     if (page && c.kind === 'surface') for (const f of files) { const [w] = await toWebp(page, f.data, [size === '2k' ? 2048 : 1024]).catch(() => []); if (w) { f.data = Buffer.from(w.b64, 'base64'); f.to = f.to.replace(/\.jpg$/, '.webp'); } }
     const folder = id.split(':')[1].toLowerCase().replace(/[^a-z0-9]+/g, '-'); for (const f of files) { const at = path.join(to, folder, f.to); fs.mkdirSync(path.dirname(at), { recursive: true }); fs.writeFileSync(at, f.data); }
-    const entry = { id, files: files.map((f) => ({ file: path.posix.join(folder, f.to), bytes: f.data.length })), title: c.title, creator: c.creator, licence: c.licence, licenceUrl: c.licenceUrl, source: c.landing, credit: creditFor(c), generated: false, query: c.query }, i = kept.findIndex((x) => x.id === id); if (i >= 0) kept[i] = entry; else kept.push(entry); done++;
+    const entry = { id, files: files.map((f) => ({ file: path.posix.join(folder, f.to), bytes: f.data.length })), title: c.title, creator: c.creator, licence: c.licence, licenceUrl: c.licenceUrl, source: c.landing, credit: creditFor(c), generated: false, query: c.query }; took.push(entry); done++;
     console.log(`  ${id}: ${files.map((f) => `${path.posix.join(folder, f.to)} ${Math.round(f.data.length / 1024)} KB`).join(', ')}`);
   }
   if (browser) await browser.close(); if (!done) return 1;
-  fs.writeFileSync(creditsFile, JSON.stringify(kept, null, 2) + '\n');
+  keepCredits(creditsFile, took);
   console.log(`\n${done} saved to ${to}, with where it is from in ${path.relative(process.cwd(), creditsFile)}. color is sRGB, everything else is data; arm is occlusion, roughness and metal in red, green and blue.${page ? '' : ` Not made smaller (${why}).`}\nA page carries one large map well, and four badly.`); return 0;
 }
 
@@ -319,8 +322,8 @@ async function icons() {
   if (!done) return 1;
   const terms = `${file.slice(0, -4)}-licence.txt`; fs.mkdirSync(to, { recursive: true }); if (!fs.existsSync(path.join(to, terms))) { try { fs.writeFileSync(path.join(to, terms), await licenceText(set, { get })); } catch (e) { die(`the licence of ${set} did not come (${e.message}), and it has to stand beside the icons: try again`, 1); } }
   fs.writeFileSync(at, writeSheet({ set, stroke, symbols: sheet.symbols }));
-  const creditsFile = path.join(to, 'credits.json'), all = fs.existsSync(creditsFile) ? JSON.parse(fs.readFileSync(creditsFile, 'utf8')) : [], id = `icons:${set}`, entry = { id, files: [{ file }, { file: terms }], title: `${Object.keys(sheet.symbols).length} icons`, creator: SETS[set].by, licence: SETS[set].licence, licenceUrl: SETS[set].url, source: `https://www.npmjs.com/package/${SETS[set].pack.replace(/@([^@]*)$/, '/v/$1')}`, credit: `Icons: ${SETS[set].by}, ${SETS[set].licence}`, generated: false };
-  const i = all.findIndex((x) => x.id === id); if (i >= 0) all[i] = entry; else all.push(entry); fs.writeFileSync(creditsFile, JSON.stringify(all, null, 2) + '\n');
+  const creditsFile = path.join(to, 'credits.json'), id = `icons:${set}`, entry = { id, files: [{ file }, { file: terms }], title: `${Object.keys(sheet.symbols).length} icons`, creator: SETS[set].by, licence: SETS[set].licence, licenceUrl: SETS[set].url, source: `https://www.npmjs.com/package/${SETS[set].pack.replace(/@([^@]*)$/, '/v/$1')}`, credit: `Icons: ${SETS[set].by}, ${SETS[set].licence}`, generated: false };
+  keepCredits(creditsFile, [entry]);
   console.log(`${at}: ${Object.keys(sheet.symbols).length} from ${set}${stroke ? `, line ${stroke}` : ''}, ${Math.round(fs.statSync(at).size / 102.4) / 10} KB. Use one:\n  <svg class="icon" aria-hidden="true" width="20" height="20"><use href="${file}#${words.find((n) => sheet.symbols[n])}"/></svg>\nIt takes the colour of the text. Beside a word it stays aria-hidden; alone in a button, the button says what it does.${set === 'marks' ? '\nA mark says that the product works with that company. It never says that they are a client.' : ''}`);
   return missed ? 1 : 0;
 }

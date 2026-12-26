@@ -1,0 +1,78 @@
+@font-face { font-family: Ysabeau; src: url(fonts/Ysabeau.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; }
+:root { --lime: #e6e0d3; --ink: #1d1712; --earth: #a88663; --dark: #0c0a09; --edge: 4.4vw; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--lime); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font: 400 clamp(20px, 1.62vw, 28px)/1.34 Ysabeau, "Gill Sans", "Gill Sans MT", sans-serif; font-feature-settings: "lnum"; text-wrap: pretty; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+h1, h2 { font-weight: 260; line-height: 0.98; letter-spacing: -0.018em; text-wrap: balance; }
+h2 { font-size: clamp(42px, 5.1vw, 92px); margin-left: -0.02em; }
+h1 { font-size: clamp(46px, 6.5vw, 118px); margin-left: -0.03em; }
+
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: baseline; padding: 3svh var(--edge); }
+.top a { text-decoration: none; padding: 6px 0; } .top a:hover { text-decoration: underline; }
+.top nav { display: flex; gap: 2.4vw; } .name { font-weight: 600; }
+
+/* The rooms, one after the other. With the script they stand inside each other, and one walks. */
+.room { position: relative; min-height: 100svh; overflow: clip; display: grid; }
+.room img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#garden img { object-position: 50% 0; }
+.words { position: relative; display: grid; gap: 2.6svh; align-content: start; }
+.words p { max-width: 21em; font-weight: 450; }
+#wall .words { color: #fbf5ea; margin: 47svh 9vw 0 55vw; } #wall p { max-width: 17em; }
+#dark { color: #ebe6dc; } #dark .words { margin: 24svh 0 0 var(--edge); width: 15vw; } #dark h2, #white h2 { font-size: clamp(36px, 3.7vw, 66px); }
+#dark p { font-size: 0.94em; }
+#white .words { margin: 30svh 0 0 74.6vw; width: 21vw; } #white h2 { font-size: clamp(36px, 3.3vw, 60px); }
+#arcade .words { margin: 46svh 0 0 var(--edge); width: 25vw; } #arcade h2 { font-size: clamp(38px, 4.2vw, 76px); }
+#garden .words { margin: 6.4svh auto 0; padding-right: 4.6vw; } #garden h2 { font-size: clamp(30px, 2.9vw, 52px); }
+#garden h2, #garden .words { color: #14202e; }
+
+.way { display: none; } .walks .way { display: block; height: 1040svh; }
+.room picture { position: absolute; inset: 0; }
+.walks .stage { position: sticky; top: 0; height: 100svh; overflow: clip; background: var(--dark); }
+.walks .room { position: absolute; inset: 0; min-height: 0; transform-origin: 0 0; will-change: transform; overflow: visible; }
+.walks .room[hidden] { display: none; }
+
+.walk { position: relative; z-index: 1; }
+.line { position: relative; isolation: isolate; z-index: 10; overflow: clip; min-height: 100svh; padding: 13svh var(--edge); display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 2fr); gap: 5vw; align-items: center; }
+.say { display: grid; gap: 2.4svh; } .say h2 { font-size: clamp(38px, 4.2vw, 76px); margin-bottom: 1svh; } .so { font-weight: 640; min-height: 2.7em; }
+.plan svg { width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.plan { position: relative; } .plan p { display: flex; justify-content: space-between; margin-top: 0.7em; } .plan svg { position: relative; }
+.plan .floor { fill: #d3c9b5; }
+.line { background: none; } .plan .open { position: absolute; z-index: -1; left: 80.6%; right: 0; top: 0; aspect-ratio: 194/560; background: url(img/garden.webp) 72% 60% / cover; box-shadow: 0 0 0 200vmax var(--lime); } .walks .plan .open { background: none; }
+.plan .open::after { content: ""; position: absolute; inset: 0; background: #1b2418; opacity: 0.62; transition: opacity 0.7s; } .plan.through .open::after { opacity: 0; }
+.plan .light { fill: #fff8e2; } .plan .wall { fill: var(--ink); } .plan text { font: 450 20px Ysabeau, sans-serif; fill: var(--ink); }
+.plan .door { cursor: ns-resize; touch-action: none; } .plan .door rect.hold { fill: transparent; } .plan .door .leaf { fill: none; stroke: var(--ink); stroke-width: 1.6; } .plan .door .grip { fill: #b4552d; }
+.plan .door:focus-visible { outline: none; } .plan .door:focus-visible .grip { stroke: var(--ink); stroke-width: 4; } .plan .door:hover .grip { fill: #8f3d1a; }
+
+.houses { position: relative; z-index: 1; } .brick { background: var(--earth); padding: 15svh var(--edge) 0; } .foot svg { display: block; width: 100%; fill: var(--earth); }
+.brick > h2 { max-width: 11em; margin-left: -0.085em; } .brick > p { max-width: 31em; margin-top: 3svh; font-weight: 500; }
+.houses ol { list-style: none; padding: 0; margin-top: 8svh; }
+.house { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 2fr); gap: 5vw; align-items: end; border-bottom: 1.5px solid var(--ink); padding-top: 7.5svh; }
+.house h3 { font-weight: 300; font-size: clamp(30px, 2.9vw, 52px); line-height: 1; } .house div p { font-size: 0.9em; line-height: 1.25; margin: 0.4em 0 0.7em; max-width: 23em; font-weight: 500; }
+.house svg { width: 100%; height: auto; } .house .was { fill: var(--dark); } .house .ours { fill: #f3e6cb; } .house .shut { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 6; }
+.own { margin-top: 5.5svh; } .own h3 { font-weight: 300; font-size: clamp(30px, 2.9vw, 52px); line-height: 1; } .own p { font-size: 0.9em; font-weight: 500; margin-top: 0.4em; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) { .house .ours { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.1s cubic-bezier(0.3, 0, 0.1, 1); } .house.open .ours { transform: none; } .visit > div { opacity: 0; visibility: hidden; transition: opacity 0.6s, visibility 0.6s; } .visit.in > div, .visit > div:focus-within { opacity: 1; visibility: visible; } .visit { position: sticky; bottom: 0; } }
+
+.visit { min-height: 100svh; background: #e9e4d8 url(img/corridor.webp) 50% 40% / cover; display: grid; align-items: end; padding: 14svh var(--edge) 7svh; }
+.visit > div { width: 21vw; min-width: 330px; margin-left: auto; display: grid; gap: 2.6svh; } .visit h2 { font-size: clamp(36px, 3.7vw, 66px); } .how { font-weight: 620; } .how a { display: inline-block; padding: 3px 0; }
+.fine { font-size: clamp(16px, 1.04vw, 18px); line-height: 1.32; font-weight: 480; }
+
+@media (max-aspect-ratio: 1/1) {
+  :root { --edge: 6vw; }
+  .top nav { gap: 4vw; }
+  .words p { font-size: clamp(20px, 2.7vw, 26px); } #wall img { object-position: 50% 0; }
+  #wall .words { margin: 9.4svh var(--edge) 0; gap: 0; } #wall h1 { font-size: min(10.9vw, 6svh); height: calc(max(100svh, 200vw) * 0.262 - 9.4svh); color: var(--ink); } #wall p { max-width: none; font-weight: 560; }
+  #dark .words { margin: 13svh var(--edge) 0; width: auto; } #dark h2, #white h2, #arcade h2, #garden h2 { font-size: min(11vw, 6svh); }
+  #white .words { margin: 7.6svh 14vw 0; width: auto; color: #f7f3ea; } #white p { max-width: 27em; }
+  #arcade .words { margin: 66svh 22vw 0 24vw; width: auto; }
+  #garden .words { margin: 8svh auto 0; padding: 0; text-align: center; } #garden h2 { max-width: 7em; }
+  .walks .way { height: 1040svh; }
+  h2 { font-size: min(11vw, 6svh); } .say h2, .visit h2 { font-size: min(11vw, 6svh); }
+  .plan .open { aspect-ratio: 194/900; }
+  .line, .house { grid-template-columns: minmax(0, 1fr); gap: 3svh; } .say p { max-width: 32em; } .house { padding-top: 7svh; }
+  .visit { background-image: url(img/corridor-tall.webp); padding: 60svh var(--edge) 0; } .visit > div { width: auto; min-width: 0; margin: 0 calc(-1 * var(--edge)); padding: 5svh var(--edge); background: #e9e4d8; } .visit p { max-width: 32em; }
+}
+@media (max-width: 560px) { .top nav a:not(:last-child) { display: none; } }
+html:not(.js) :is(.plan, .do, .own, .foot) { display: none; }

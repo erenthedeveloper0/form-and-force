@@ -26,7 +26,7 @@ Instructions do not fix this. This skill tried: its [execution study](../researc
 | **Nobody looked** | **Eyes**: one command photographs every screen at three widths, for the agent to open and judge |
 | **It stops early** | A **second look**: a short text says what a jury would say, and asks for another round |
 
-Everything is optional. The core instructions are about 1,300 words; the rest is read when its question comes up.
+Everything is optional. The core instructions are about 1,600 words; the rest is read when its question comes up.
 
 ## What it is not
 

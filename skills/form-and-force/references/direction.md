@@ -73,11 +73,13 @@ Then make it by hand, or look what the kit has that is hard about it ([kit §1](
 
 ## 5. The sequence
 
-Write the page as a list of screens, each one line: *what is there → what it does to the reader → how it differs from the last one → how it is made*. The last is a choice between taking a part, changing one, joining two and making your own ([kit §1](kit.md)); it is written after the others and never decides them. Then question every line.
+Write the page as a list of screens, each one line: *what is there → what it does to the reader → how it differs from the last one → what goes on into the next → how it is made*. The last is a choice between taking a part, changing one, joining two and making your own ([kit §1](kit.md)); it is written after the others and never decides them. Then question every line.
 
 - **The opening** answers what this is within a breath, and gives a reason to move. It need not say everything.
 - **The middle** is where generated pages die. Put the second-best idea there. Change the distance: after a wide view a detail, after a full screen an empty one, after reading something to do.
 - **Facts people came for** (work, price, place, hours, how it works) come as part of the world, at the point where the reader wants them, in their most useful form. A price can be a sentence, a list of works can be a strip of slits, a team can be one photograph.
 - **The end** closes what the opening opened: the same object from behind, the same place at night, the last line as large as the first. Then the way to act.
+
+**Then read only the fourth column**, from top to bottom: that is what one sees while scrolling, and a page planned as a stack of screens has nothing in it. *The photograph shrinks to the picture beside the text · cut · the list runs over the edge of the dark · cut · we go in through the window · its floor is the ground of the last screen.* Most entries may say *cut*, and a quiet page says it nearly everywhere. But where the story goes on, something goes on with it: a thing, an edge, a light, a direction ([motion §6](motion.md)). Decide it now, because it changes both screens: the first has to end with what the second begins with.
 
 Steps, features, logos, testimonials, prices, questions, call to action: use one of these because the visitor needs it here, never because it comes next. Five excellent screens are better than nine.

@@ -96,7 +96,25 @@ What strong ones have in common:
 
 ## 6. From one thing to the next
 
-A transition is made of what both sides have in common: a thing that travels, an edge that belongs to both, a colour one side brings, a direction that goes on, a shape that means something else on the other side. Find that first; the effect follows. If there is nothing in common, cut. Most seams on a page want a good cut, and one deserves an invention.
+A transition is made of what both sides have in common. Find that first; the effect follows. If there is nothing in common, cut.
+
+| Both sides share | What one sees | Made with |
+|---|---|---|
+| **A picture** | The photograph of the first screen draws itself in to its place beside the next text | [motion-craft §10](motion-craft.md); through several sections `staged-subject` |
+| **A place inside it** | One goes in through the window, the letter, the one work among hundreds; or comes back out | `pass-through`, `letter-flood`, `one-of-many`; a `clip-path` that opens |
+| **An edge** | The next lies over the last, which sinks and darkens; the edge swings, tears, bleeds | `position: sticky`; `waterline`, `material-seam`, `hanging-threads` |
+| **Small things** | What stood among the words lands in the list below | `hand-over`, or Flip between two places |
+| **A line** | A route, a thread, a rule is drawn on from one to the next | One SVG across both, its dash on a scrub |
+| **Light** | The evening in the picture becomes the ground of the page | One ground colour on a scrub, the ink with it |
+| **The ground** | One world behind every section: the wall one digs down, the sky one falls through | One canvas fixed behind the page, its camera on the scroll |
+| **A direction** | The walk sideways ends at the wall one then goes down | `long-take` |
+| **The matter** | The picture becomes its drawing, its words, the next picture | `to-drawing`, `set-in-words`, `disperse`, `image-dissolve` |
+
+- **See the scroll as one piece.** Cuts are the rests in it. Two or three joins that carry something, one of them the invention; the same trick at every edge is a mannerism, and so is a pin at every section.
+- **It is a picture at every position**, because people stop anywhere. Look at the middle: that is where words cross the picture and half the screen is blank.
+- **The thing travels alone.** Words arrive when it has come to rest, or stand clear of its way. A ground drawn behind words moves as fast as they do, and goes its own way when they have left.
+- **Distance is its duration.** A join takes about a screen of scrolling, comes to rest before the reader has to read, and lets go at once. What is scrubbed starts and stops with the hand; what plays by itself is started by the scroll and runs in its own time.
+- **On a phone** it is shorter, simpler or a cut. The thing that travels may be the same, its way seldom is.
 
 Between pages: one shared picture (`@view-transition { navigation: auto }`) tells more than a cover; a cover is for when nothing is shared.
 
@@ -129,7 +147,7 @@ The lowest row that carries the idea is the right one.
 
 ## 9. Look at it
 
-A still cannot show timing. `motion_strip.mjs <page> --trigger scroll:1800-4200` gives a scene as a strip of frames, `--trigger "hover:.card"` or `click:` an answer. Read it for these:
+A still cannot show timing. `look.mjs` films every join between two sections and every held scene in five moments (`scroll.jpg`); `motion_strip.mjs <page> --trigger scroll:1800-4200` gives one scene closely, `--trigger "hover:.card"` or `click:` an answer. What has not been seen as frames has not been judged: say so. Read them for these:
 
 - Cover the text: can one say which thing leads, and what follows because of it?
 - Is there a frame where everything has the same speed? That is where it feels like software.

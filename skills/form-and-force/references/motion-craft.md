@@ -64,7 +64,7 @@ Take the first row that does the job.
 | An arrival on mount, a dialog or popover opening | CSS transition with `@starting-style` |
 | A fixed sequence that must stay smooth while the page is busy | CSS animation |
 | The same, controlled from script (play, cancel, await) | Web Animations API (`element.animate`) |
-| Progress tied to scroll, simple | CSS scroll-driven animation inside `@supports` |
+| Progress tied to scroll; a picture that goes on into the next section, a section laid over another | `position: sticky` and a CSS view timeline inside `@supports` (§10) |
 | Height to and from `auto` | `grid-template-rows: 0fr → 1fr`, or `interpolate-size` as an enhancement |
 | A change of view or layout with continuity | View Transitions API, with a fallback that simply changes |
 | A line that comes from behind a mask, a picture that opens, an index that re-sorts | A few lines of your own: §6, §7 and §9 below. The kit leaves these out on purpose |
@@ -298,6 +298,51 @@ A held scene (the Stage structure) needs no library for the hold itself:
 .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
 @media (prefers-reduced-motion: reduce) { .stage-wrap { height: auto; } .stage { position: static; height: auto; } }
 ```
+
+**Joins between sections** need no library either. Each of these was run and filmed. The settled state is the base, so a browser without view timelines and a reader with reduced motion get two complete sections; every rule below stands inside
+
+```css
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { … } }
+```
+
+*The picture goes on.* The hero and the next section share a wrapper; the picture is stuck to the screen for as long as the wrapper lasts, and draws itself in from the whole screen to its seat. Crop around the subject, then move the crop: a clip alone cuts the subject off.
+
+```css
+.goes-on { position: relative; view-timeline: --goes; --crop: 16svh 31vw; --move: 25vw 0; }   /* on a phone: 24svh 5vw, 0 18svh */
+.carried { position: absolute; inset: 0; pointer-events: none; }                               /* first child of the wrapper, aria-hidden */
+.carried img { position: sticky; top: 0; display: block; width: 100%; height: 100svh; object-fit: cover; clip-path: inset(var(--crop)); translate: var(--move);
+  animation: to-its-seat ease-in-out both; animation-timeline: --goes; animation-range: contain 5% contain 75%; }
+@keyframes to-its-seat { from { clip-path: inset(0 0); translate: 0 0; } }
+.goes-on > section { position: relative; z-index: 1; }
+.next > :not(.seat) { animation: said linear both; animation-timeline: --goes; animation-range: contain 60% contain 85%; }   /* the words wait for it */
+@keyframes said { from { opacity: 0; translate: 0 4svh; } }
+.hero > img, .seat { visibility: hidden; }                                                     /* the settled pictures, there without all this */
+```
+
+*The next one is laid over.* The first stays and sinks while the second covers it.
+
+```css
+.pair { timeline-scope: --over; }  .over { position: relative; z-index: 1; view-timeline: --over; }   /* with a ground of its own */
+.under { position: sticky; top: 0; height: 100svh; overflow: clip; }                            /* only what fits one screen */
+.under > * { animation: sink linear both; animation-timeline: --over; animation-range: entry 0% entry 100%; }
+@keyframes sink { to { translate: 0 -12svh; opacity: 0.25; } }
+```
+
+*The next one opens inside this one.* Both lie in one held screen, and the second opens out of a shape that is in the picture: a window, a door, the object's own outline.
+
+```css
+.opens { height: 220svh; view-timeline: --opens; }                                             /* reduced motion: height auto, one under the other */
+.opens > div { position: sticky; top: 0; height: 100svh; display: grid; overflow: clip; }  .opens > div > * { grid-area: 1 / 1; }
+.inner { animation: opens linear both; animation-timeline: --opens; animation-range: contain 10% contain 75%; }
+@keyframes opens { from { clip-path: inset(38% 41% 34% 47%); } to { clip-path: inset(0); } }     /* the window, in the measures of the picture */
+.inner > * { animation: said linear both; animation-timeline: --opens; animation-range: contain 66% contain 84%; }
+```
+
+`sticky` fails silently under an ancestor with `overflow: hidden`; use `clip`. A last section that lies under the page (`bottom: 0`) cannot be the target of a link, because it is always in place: put the `id` on an empty element after it. Several actors with their own times, a hold in the middle, a path, a canvas, or a scene that has to answer other code: then a timeline.
+
+**The scroll's speed** may lean on things a little (a row that skews, letters that spread), as an addition that returns to zero: `const lean = gsap.quickTo('.row', 'skewX', { duration: 0.5 })`, in `onUpdate: (s) => lean(gsap.utils.clamp(-4, 4, s.getVelocity() / 400))`, and `lean(0)` on `scrollEnd`. Never on text one is reading.
+
+**A film under the scroll** is a sequence of pictures on a canvas, not `video.currentTime`: 60 to 120 frames, half as many and smaller on a phone, the first one as a plain image, the next ones decoded before they are needed, drawn only when the frame number changes.
 
 GSAP with ScrollTrigger, when a scene needs a scrubbed multi-step timeline:
 

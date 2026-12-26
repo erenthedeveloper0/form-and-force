@@ -17,24 +17,24 @@ It is small on purpose. Whatever you can write well in twenty lines is not in it
 **Walk through it once**, when you have an idea and not yet a plan. The pictures show three moments of every entry, sorted by what a screen has to do:
 
 ```bash
-kit.mjs look                                   # everything, a line each, and four pictures: open with Read what you are unsure of
+kit.mjs look                                   # what each one does, a line each, and four pictures: open with Read what you are unsure of
 ```
 
 It is there to widen what you think possible. If it changes your idea, ask whether the idea got better or only easier.
 
-**Then ask for one thing at a time**, in the words of what should *happen* or of what it should be like:
+**Then ask for what the plan needs**, screens and joins alike, in the words of what should *happen*. Several needs in one call are answered one by one:
 
 ```bash
-kit.mjs find "the wait becomes the name"       # what answers, why it works, what it needs, what it is not for
+kit.mjs find "the wait becomes the name" "a list of works that answers the hand" "the hero picture goes on into the next section"
 kit.mjs look coil drawer                       # these two moving, as rows of pictures
-kit.mjs show coil                              # markup, options, still and narrow behaviour
+kit.mjs show coil                              # what it does, its limits, options, markup, still and narrow behaviour, and its source file
 kit.mjs add coil --to public/ff-kit            # copies it; the project owns it and may change it
 kit.mjs check index.html                       # plays the page: mounts, reduced motion, clean-up
 ```
 
-`find` knows places too ("an ending for the page", "the first screen of a jazz label"): it then lists what does its work there. When nothing fits it says that, or names the nearest further off. That is an answer: the moment is yours to make. Do not ask again with looser words until something comes.
+`find` knows places too ("an ending for the page", "between two sections"): it then lists what does its work there. Its order comes from words, and words are a poor judge: **read the lines and rank them yourself**, for this page. When nothing fits it says that. That is an answer: the moment is yours to make. Do not ask again with looser words until something comes; do ask again, in new words, when the plan has changed or something hard turns up while you build.
 
-A sentence cannot show a movement, so **look before you choose, and before you say no**. Then do for each screen whichever makes the better page. The rows are equals; none is the default:
+A sentence cannot show a movement, so **look before you choose, and before you say no**: at the two or three likely ones, never at all of them. `show` names the source of the one you lean to; for a part you will change or take the idea of, read it. Then do for each screen whichever makes the better page. The rows are equals; none is the default:
 
 | | When |
 |---|---|

@@ -57,5 +57,48 @@ class Search(unittest.TestCase):
             self.assertLessEqual(sum(g["good"][:1] == [i] for _, g in self.got), 7, i)
 
 
+DESCRIBED = """
+import fs from 'node:fs';
+const { candidates, needsOf } = await import(process.argv[1]);
+const needs = JSON.parse(fs.readFileSync(0, 'utf8'));
+console.log(JSON.stringify(needs.map((n) => { const r = candidates(n, {}); return { good: r.good.map((e) => e.id), all: [...r.good, ...r.more].map((e) => e.id) }; })));
+"""
+
+
+@require(NODE, "node")
+class Plans(unittest.TestCase):
+    """The reader ranks: `find` has to put a sentence about the right entry in front of them, not to guess which it is."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.got = {}
+        for name in ("scroll", "plans"):
+            out = run([NODE, "--input-type=module", "-e", DESCRIBED, (SCRIPTS / "kit.mjs").as_uri()], input=json.dumps([w["need"] for w in NEEDS[name]]))
+            assert out.returncode == 0, out.stderr
+            cls.got[name] = list(zip(NEEDS[name], json.loads(out.stdout)))
+
+    def test_what_a_plan_wants_is_described_in_the_answer(self):
+        for name, got in self.got.items():
+            missed = [f'{w["need"]} -> {g["all"]}' for w, g in got if w.get("any") and not set(w["any"]) & set(g["all"])]
+            wanted = sum(bool(w.get("any")) for w, _ in got)
+            self.assertLessEqual(len(missed), wanted * 0.15, f"{name}: {missed}")
+
+    def test_most_of_what_the_kit_cannot_do_is_refused(self):
+        for name, got in self.got.items():
+            wrong = [f'{w["need"]} -> {g["good"]}' for w, g in got if w.get("none") and g["good"]]
+            self.assertLessEqual(len(wrong), 1, f"{name}: {wrong}")
+
+    def test_what_is_better_written_by_hand_is_said_beside_what_the_kit_has(self):
+        """Something that left the kit answers part of the need: one line says how to write it, and the parts stay first."""
+        out = run([NODE, str(SCRIPTS / "kit.mjs"), "find", "a wet road lit by a lamp that follows the pointer"]).stdout
+        self.assertRegex(out.split("\n")[0], r"^  raking-light ")
+        self.assertIn("Or in a few lines of your own (", out)
+
+    def test_the_answer_stays_short_enough_to_read(self):
+        for got in self.got.values():
+            for w, g in got:
+                self.assertLessEqual(len(g["all"]), 12, w["need"])
+
+
 if __name__ == "__main__":
     unittest.main()

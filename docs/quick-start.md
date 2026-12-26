@@ -10,7 +10,7 @@ Make me a portfolio website. I'm a creative developer.
 
 You need not name the skill. When a prompt asks for design work, a hook tells Claude to load it first; outside the plugin, Claude loads it from its description, or you type `/form-and-force:form-and-force`.
 
-What you did not say, Claude decides: it chooses a specific, believable subject, says which content is a sample, and builds. A first page takes roughly six to ten minutes.
+Before a new site Claude asks one thing: whether to look for a reference on Awwwards, to find a direction of its own without looking at anybody else's site, or to go on as it sees fit. What you did not say, Claude decides: it chooses a specific, believable subject, says which content is a sample, and builds. A first page takes roughly six to ten minutes.
 
 ## Better prompts
 
