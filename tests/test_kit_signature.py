@@ -67,9 +67,9 @@ class Played(unittest.TestCase):
         cls.site = Path(cls.dir, "site")
         (cls.site / "placeholders").mkdir(parents=True)
         (cls.site / "index.html").write_text("<!doctype html><title>t</title>")
-        for name in ("object", "detail", "process", "material", "wide", "portrait"):
+        for name in ("vessels", "house", "slope", "coast", "stair", "boats"):
             shutil.copy2(KIT / "placeholders" / f"{name}.svg", cls.site / "placeholders")
-        out = run([NODE, str(SCRIPTS / "kit.mjs"), "add", "lines-mask,opening,page-transition,procession,written,liquid-mark", "--to", str(cls.site / "ff-kit")])
+        out = run([NODE, str(SCRIPTS / "kit.mjs"), "add", "tall-lines,opening,page-transition,procession,written,liquid-mark", "--to", str(cls.site / "ff-kit")])
         assert out.returncode == 0, out.stderr
 
     @classmethod
@@ -95,6 +95,7 @@ class Played(unittest.TestCase):
         self.assertTrue(r["key"], "a key ends it")
         self.assertEqual((r["reduced"]["shown"], r["reduced"]["name"]), (False, "1"))
         self.assertTrue(r["css"], "without the kit the stylesheet takes the cover away")
+        self.assertFalse(r["early"], "taken away before it had loaded, it leaves no cover")
         self.assertEqual((r["destroyed"]["left"], r["destroyed"]["name"], r["destroyed"]["cls"]), (0, "1", []))
 
     def test_the_cover_between_two_pages_is_over_the_change_and_not_after_it(self):

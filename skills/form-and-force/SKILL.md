@@ -4,7 +4,7 @@ description: Art direction and frontend craft for websites people remember. Use 
 license: MIT
 compatibility: Built for Claude Code (filesystem, shell, browser). Scripts need Node 18+. Those that render need Playwright and a Chromium-family browser; `scripts/browser.mjs setup` installs Playwright once into a user cache and uses the system's Chrome, Edge or Brave when there is one.
 metadata:
-  version: "0.6.1"
+  version: "0.7.0"
 ---
 
 # Form & Force
@@ -21,13 +21,13 @@ Scripts are in `${CLAUDE_SKILL_DIR}/scripts`; run them with `node`, from the pro
 
 **2. Think of three sites, build one.** Three that differ in what one would *see*, not in palette. For each: the idea in a sentence, the first screen as a photograph of it, what happens as one scrolls, the one moment people would describe to a friend. The moment comes from what this subject *does*, not from a list of effects. Drop the one any competitor could use and the one that is only a clever diagram. Choose the one you can execute beautifully with what you can really get. → [direction](references/direction.md) when the brief is thin, your ideas look like each other, or the moment could be anybody's.
 
-**3. Look at the best.** Search by industry *and* by what the screen has to do, then open the pictures:
+**3. Look at the best.** Begin with what is already here: the pictures and addresses the user gave, the project's own references, the screens on this machine. They come before anything you could find. For the questions they leave open, search the library by industry *and* by what the screen has to do, then open the pictures:
 ```bash
 library.mjs find "quiet architecture, one photograph" --role hero    # a few screens in words
 library.mjs look norm/1 olson-kundig/2                               # the pictures: open them with Read
 library.mjs moves "a loader that becomes the name"                   # how strong sites open, change and answer; film <id> shows one
 ```
-Three to five are enough. Ask of each why it works, and take that, not its look. To rebuild one closely, or a site or screenshot the user names → [library](references/library.md).
+Three to five are enough, and none is right too, when you already see the page. Ask of each why it works, and take that, not its look. The web is for one open question at a time, never a round to be made. To rebuild one closely, or a site or screenshot the user names → [library](references/library.md).
 
 **4. Get the material before the layout.** Decide what the eye rests on in every screen: found photographs, a lit 3D object or place, a drawn world, a surface, real interface. A page of type alone is a decision for the rare subject that is type. → [material](references/material.md)
 ```bash
@@ -40,7 +40,7 @@ assets.mjs search "fog over concrete" --count 12     # licensed photographs, wit
 ```bash
 kit.mjs find "pictures one can turn"      # then: kit.mjs look <id>, the part moving, as pictures
 ```
-Take it, change it, put two together, keep only its idea, or invent your own: whichever makes this page better. Look at the result. If these two do not hold, the rest will not save them. Then build on, one hand throughout. → [craft](references/craft.md), [motion](references/motion.md), [kit](references/kit.md)
+Take it, change it, put two together, keep only its idea, or invent your own: whichever makes this page better. It says so when it has nothing, and then the moment is yours to invent. Look at the result. If these two do not hold, the rest will not save them. Then build on, one hand throughout. → [craft](references/craft.md), [motion](references/motion.md), [kit](references/kit.md)
 
 **7. Look, and change it.** After each round:
 ```bash
@@ -67,7 +67,7 @@ A fix or a single component needs none of these stages: read the code, work in i
 |---|---|
 | See and rebuild great screens, and how they move | `library.mjs find · look · compare · add`; `moves · film` |
 | Get pictures, surfaces, models, icons | `assets.mjs search · get · material · icons`; `draw.mjs` draws an object at true size, a mark, real streets |
-| Start from a hard part that already works | `kit.mjs find "<need>"`, then `look`, `show`, `add` → [kit](references/kit.md). Openings that become the page, liquid and handwritten type, galleries with weight, covers and seams, a lit 3D stage, picture dissolves, pinned scenes, unusual sections. The page's own signature may well be something you invent |
+| Start from a hard part that already works | `kit.mjs find "<need>"`, then `look`, `show`, `add` → [kit](references/kit.md). Openings that become the page, liquid and handwritten type, galleries with weight, walls and places one goes through, a lit 3D stage, pictures that dissolve or are lit, unusual sections. `find` says how loud a part is: one loud thing to a page. The page's own signature may well be something you invent |
 | Set a palette or timings that hold | `palette.mjs`, `motion_tokens.mjs` |
 | See your page | `look.mjs`; a movement as a filmstrip: `motion_strip.mjs`; one section: `look.mjs --at "<selector>"` |
 | Test it deeply, before a launch or in a review | `audit_page.mjs`, `interaction_check.mjs`, `slop_scan.mjs`, `inspect_repo.mjs` |

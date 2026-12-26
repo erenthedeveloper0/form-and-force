@@ -33,8 +33,16 @@ export default function mount(el, o, { ScrollTrigger, still, late }) {
     });
   };
   el.classList.add('is-live');
+  // A row longer than the screen would leave its last figures outside: the whole board gets smaller together.
+  const boxes = rows.map((n) => n.querySelector('.ff-flaps'));
+  const fit = () => {
+    boxes.forEach((b) => { b.style.fontSize = ''; });
+    const edge = el.getBoundingClientRect().right, k = Math.min(1, ...boxes.map((b) => { const r = b.getBoundingClientRect(); return r.width ? (Math.min(edge, innerWidth) - r.left) / r.width : 1; }));
+    if (k < 1) boxes.forEach((b) => { b.style.fontSize = `calc(var(--ff-flap, 1em) * ${(k * 0.99).toFixed(3)})`; });
+  };
+  fit(); let was = el.clientWidth; const ro = new ResizeObserver(() => { if (el.clientWidth !== was) { was = el.clientWidth; fit(); } }); ro.observe(el);
   const st = still || late ? null : ScrollTrigger.create({ trigger: el, start: o.at || 'top 78%', once: true, onEnter: () => boards.forEach((b) => turn(b, b.text)) });
   const mo = new MutationObserver((list) => { for (const m of list) { const b = boards.find((x) => x.n === m.target); if (b && b.n.dataset.ffReads !== b.text) turn(b, b.n.dataset.ffReads); } });   // set data-ff-reads to give it a new figure
   rows.forEach((n) => mo.observe(n, { attributes: true, attributeFilter: ['data-ff-reads'] }));
-  return { destroy() { mo.disconnect(); st?.kill(); timers.forEach(clearTimeout); boards.forEach((b) => { b.n.replaceChildren(...b.kept); if (b.n.textContent.trim() !== b.text) b.n.textContent = b.text; delete b.n.dataset.ffReads; b.n.removeAttribute('data-live'); }); el.classList.remove('is-live'); } };
+  return { destroy() { mo.disconnect(); ro.disconnect(); st?.kill(); timers.forEach(clearTimeout); boards.forEach((b) => { b.n.replaceChildren(...b.kept); if (b.n.textContent.trim() !== b.text) b.n.textContent = b.text; delete b.n.dataset.ffReads; b.n.removeAttribute('data-live'); }); el.classList.remove('is-live'); } };
 }

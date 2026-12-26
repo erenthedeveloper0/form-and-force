@@ -29,7 +29,7 @@ class Temp(unittest.TestCase):
 
 class Provenance(Temp):
     def test_every_ported_file_says_where_it_comes_from_and_what_changed(self):
-        self.assertGreater(len(PORTED), 20)
+        self.assertGreater(len(PORTED), 8)
         records = [(e["source"], e["origin"]) for e in PORTED] + [(x["file"], x) for x in UPSTREAM["shared"]]
         for file, origin in records:
             with self.subTest(file=file):
@@ -56,14 +56,14 @@ class Provenance(Temp):
 
     @require(NODE, "node")
     def test_the_licence_and_the_helpers_travel_with_a_part(self):
-        out = node("kit.mjs", "add", "drum", "engraving", cwd=self.dir)
+        out = node("kit.mjs", "add", "letter-flood", "engraving", cwd=self.dir)
         self.assertEqual(out.returncode, 0, out.stderr)
         kit = self.dir / "ff-kit"
-        for f in ("moments/drum.js", "moments/stage.js", "surfaces/engraving.js", "surfaces/ground.js", "surfaces/gl.js", "licenses/taste-skill.txt"):
+        for f in ("moments/letter-flood.js", "moments/stage.js", "surfaces/engraving.js", "surfaces/ground.js", "surfaces/gl.js", "licenses/taste-skill.txt"):
             self.assertTrue((kit / f).exists(), f)
         self.assertIn(UPSTREAM["copyright"], (kit / "ff-kit.bundle.js").read_text(encoding="utf-8"))
         shutil.rmtree(kit)
-        node("kit.mjs", "add", "draw-line", cwd=self.dir)
+        node("kit.mjs", "add", "waterline", cwd=self.dir)
         self.assertFalse((kit / "licenses").exists(), "a part of our own brings nobody else's licence")
 
     @require(NODE, "node")

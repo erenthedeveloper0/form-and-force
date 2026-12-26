@@ -30,7 +30,9 @@ Claude imagines three sites that differ in what one would *see*, and drops the o
 
 ## References
 
-The library holds <span data-count="screens">129</span> screens from <span data-count="sites">55</span> sites, each described by what is there, why it works and what one could take from it. A search costs a few hundred tokens. Opening a result photographs the live site on your machine, or reuses the picture taken before, and prints its measures: the size of each line of type relative to the screen, the share of it each picture covers. That is enough to rebuild a section closely, and `compare` lays the reference beside your version. How strong sites move is there too: `moves` finds it in words, `film` shows a live site from its first moment down the page. → [References](guides/references.md)
+What is already here comes first: the pictures and addresses you gave, the project's own references, the screens on your machine. For the questions they leave open there is a library. No site has to be consulted, and none at all is a right number too.
+
+The library holds <span data-count="screens">125</span> screens from <span data-count="sites">54</span> sites, each described by what is there, why it works and what one could take from it. A search costs a few hundred tokens. Opening a result photographs the live site on your machine, or reuses the picture taken before, and prints its measures: the size of each line of type relative to the screen, the share of it each picture covers. That is enough to rebuild a section closely, and `compare` lays the reference beside your version. How strong sites move is there too: `moves` finds it in words, `film` shows a live site from its first moment down the page. → [References](guides/references.md)
 
 ## Material
 
@@ -38,7 +40,7 @@ Before there is a layout there is something to look at. `assets.mjs` searches op
 
 ## Building
 
-Claude writes the page in your stack, the first screen and the hardest moment first. When something hard comes up, Claude spends a minute in the kit first: living type, a gallery with weight, an opening, a dissolve, a pinned scene. `kit.mjs look` shows the parts moving, as pictures. Then it does whichever makes the better page: take the part, change it, put two together, keep only its idea, or write its own. A part is never used because it is there, and what a page is remembered for is often made for that page alone. → [The kit](reference/kit.md), [Motion](guides/motion.md)
+Claude writes the page in your stack, the first screen and the hardest moment first. When something hard comes up, Claude spends a minute in the kit first: living type, a gallery with weight, an opening, a wall one goes through. The kit is small, and `kit.mjs find` says so when it has nothing. `kit.mjs look` shows the parts moving, as pictures. Then it does whichever makes the better page: take the part, change it, put two together, keep only its idea, or write its own. A part is never used because it is there, and what a page is remembered for is often made for that page alone. → [The kit](reference/kit.md), [Motion](guides/motion.md)
 
 ## Looking
 

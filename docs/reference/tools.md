@@ -48,7 +48,7 @@ node library.mjs describe <id> --role hero --see "…" --use "…" [--tags a,b] 
 node library.mjs list
 ```
 
-`find` reads the index only and is instant. `look` photographs the live site the first time and keeps the pictures in `~/.form-and-force/library`; it prints the files to open and the measures of type and pictures. `moves` searches the written movements. `film` photographs a live site from its first moment and then down the page, into one sheet in the same folder; it takes about half a minute. `compare` writes one image with the reference and the build side by side. See [References](../guides/references.md).
+`find` reads the index only and is instant, and marks what is your own and what is already on this machine. `look` photographs the live site the first time and keeps the pictures in `~/.form-and-force/library`; it prints the files to open and the measures of type and pictures. `moves` searches the written movements. `film` photographs a live site from its first moment and then down the page, into one sheet in the same folder; it takes about half a minute. `compare` writes one image with the reference and the build side by side. See [References](../guides/references.md).
 
 ## Get material
 
@@ -88,7 +88,7 @@ node kit.mjs check <page> [--widths 1440,390]
 node kit.mjs list [--kind …]
 ```
 
-`find` answers a need in everyday words, best first, and names what came next. `look` plays a part on the kit's own page and writes it as a row of pictures: in time, along the scroll, or under a hand, whichever moves it. `add` copies the loader and the named parts, by default to `public/ff-kit`, else `ff-kit`. `check` plays the page: every part mounts, nothing fails or stays hidden, also under reduced motion, surfaces draw, and removing them leaves nothing behind. Exit 1: something failed. The entries are listed in [the kit](kit.md).
+`find` answers a need in everyday words, best first, with how loud each part is. A part has to share at least two words with a longer need, so the answer is often short, and sometimes that there is none; the names further off are listed. An idea that left the kit is answered with what to do instead. `look` plays a part on the kit's own page and writes it as a row of pictures: in time, along the scroll, or under a hand, whichever moves it. `add` copies the loader and the named parts, by default to `public/ff-kit`, else `ff-kit`. Parts that a project has from an earlier version stay in it and go on working, and two loud parts on one page are questioned. `check` plays the page: every part mounts, nothing fails or stays hidden, also under reduced motion, surfaces draw, and removing them leaves nothing behind. Exit 1: something failed. The entries are listed in [the kit](kit.md).
 
 ## Decide values
 

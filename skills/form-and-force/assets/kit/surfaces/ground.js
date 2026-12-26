@@ -3,8 +3,8 @@
 //
 // ground(el, o, lib, { frag, params, colours, place, moves }) draws one shader behind
 // the host's content and keeps the place where the words stand quiet.
-// - The quiet place is measured, not guessed: the box of [data-ff-calm] inside the
-//   host (else its first heading), read again whenever the host changes size. The
+// - The quiet place is measured, not guessed: the lines set inside [data-ff-calm]
+//   (else in the first heading), read again whenever the host changes size. The
 //   shader asks quiet(uv), 1 in the box and 0 well outside it.
 //   opts.calm: 0 turns it off, 1 (default) clears it.
 // - params: { name: default } become uniforms u_name; data-ff-opts may set any of them.
@@ -12,11 +12,13 @@
 //   c.accent, and c.dark, and returns the shader's own colours in OKLab.
 // - place({ asp, calm, seed }) returns uniforms that depend on where the quiet place is.
 // - moves: false for a still plate, which is drawn once.
+// - picture: an <img> of the host's own ([data-ff-behind], see pictured()): PICTURE gives the shader
+//   uHas, seenAt(uv), toneAt(uv) and glass(uv), the disc under the pointer where the picture itself shows.
 // Colours: --ff-c1 ground, --ff-c2 ink, --ff-c3 second, --ff-c4 accent, as in gl.js.
 //
 // The noise, OKLab and dither functions are adapted from Taste Skill 2.6 (MIT, Copyright (c) 2026
 // Leonxlnx), assets/effects/fx.js at bada7b70eb0c; see licenses/taste-skill.txt.
-import { createSurface, palette, pixelRatio } from './gl.js';
+import { createSurface, palette, pixelRatio, COVER, imageReady } from './gl.js';
 
 const LIB = `
 precision highp float;
@@ -47,6 +49,25 @@ vec2 fx_p() { return (gl_FragCoord.xy - 0.5 * u_res) / u_res.y; }
 float quiet(vec2 uv) { if (u_calm <= 0.0) return 0.0; vec2 asp = vec2(u_res.x / u_res.y, 1.0), d = max(abs(uv - u_box.xy) - u_box.zw, 0.0) * asp; return u_calm * (1.0 - smoothstep(0.02, 0.2, length(d))); }
 `;
 
+export const PICTURE = `
+uniform sampler2D uBehind; uniform vec2 uBehindSize; uniform float uHas, u_glass;
+${COVER}
+vec3 toLab(vec3 s) { vec3 c = mix(s / 12.92, pow((s + 0.055) / 1.055, vec3(2.4)), step(0.04045, s)); vec3 l = pow(max(vec3(dot(c, vec3(0.4122214708, 0.5363325363, 0.0514459929)), dot(c, vec3(0.2119034982, 0.6806995451, 0.1073969566)), dot(c, vec3(0.0883024619, 0.2817188376, 0.6299787005))), 0.0), vec3(1.0 / 3.0));
+  return vec3(dot(l, vec3(0.2104542553, 0.7936177850, -0.0040720468)), dot(l, vec3(1.9779984951, -2.4285922050, 0.4505937099)), dot(l, vec3(0.0259040371, 0.7827717662, -0.8086757660))); }
+vec3 seenAt(vec2 uv) { return texture2D(uBehind, clamp(cover(uv, uBehindSize, u_res), 0.001, 0.999)).rgb; }
+float toneAt(vec2 uv) { return dot(seenAt(uv), vec3(0.2126, 0.7152, 0.0722)); }
+float toneNear(vec2 uv, float r) { vec2 q = vec2(r) / u_res; return (toneAt(uv) * 2.0 + toneAt(uv + q) + toneAt(uv - q) + toneAt(uv + vec2(q.x, -q.y)) + toneAt(uv + vec2(-q.x, q.y))) / 6.0; }
+float glass(vec2 uv) { vec2 d = (uv - uPointer) * u_res / u_dpr; return u_glass <= 0.0 ? 0.0 : uPointerOn * (1.0 - smoothstep(u_glass - 1.5, u_glass, length(d))); }
+`;
+// The host's own picture, once it has loaded: it stays in the page for a screen reader and is not drawn twice.
+export async function pictured(el, make) {
+  const img = el.querySelector('[data-ff-behind]');
+  if (img) await imageReady(img);
+  const api = make(img), was = img ? img.style.opacity : '';
+  if (img) img.style.opacity = '0';
+  return { surface: api.surface, destroy() { api.destroy(); if (img) img.style.opacity = was; } };
+}
+
 // sRGB 0..1 as OKLab: colours are mixed where a mix looks like one.
 export function lab([r, g, b]) {
   const [x, y, z] = [r, g, b].map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
@@ -56,13 +77,20 @@ export function lab([r, g, b]) {
 export const mixLab = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 export const lift = (c, by) => [Math.min(1, Math.max(0, c[0] + by)), c[1], c[2]];
 
-export function ground(el, o, { still }, { frag, params = {}, colours, place = null, moves = true }) {
+// Where the words really are: a heading's box is as wide as its column, its lines seldom are.
+function setBox(words) {
+  const walk = document.createTreeWalker(words, NodeFilter.SHOW_TEXT), range = document.createRange(), box = [1e9, 1e9, -1e9, -1e9];
+  for (let n = walk.nextNode(), i = 0; n && i < 400; n = walk.nextNode(), i++) if (n.data.trim()) { range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.width) { box[0] = Math.min(box[0], q.left); box[1] = Math.min(box[1], q.top); box[2] = Math.max(box[2], q.right); box[3] = Math.max(box[3], q.bottom); } }
+  return box[2] > box[0] ? { left: box[0], top: box[1], width: box[2] - box[0], height: box[3] - box[1] } : words.getBoundingClientRect();
+}
+
+export function ground(el, o, { still }, { frag, params = {}, colours, place = null, moves = true, picture = null }) {
   const [c1, c2, c3, c4] = palette(el).map(lab), dark = c2[0] > c1[0];
-  const seed = o.seed ?? 7, uniforms = { uSeed: seed, u_dpr: 1, u_calm: o.calm ?? 1, u_box: [0.5, 0.5, 0, 0], ...colours({ ground: c1, ink: c2, second: c3, accent: c4, dark }) };
+  const seed = o.seed ?? 7, uniforms = { uSeed: seed, u_dpr: 1, u_calm: o.calm ?? 1, u_box: [0.5, 0.5, 0, 0], uHas: picture ? 1 : 0, ...colours({ ground: c1, ink: c2, second: c3, accent: c4, dark }) };
   for (const [k, v] of Object.entries(params)) uniforms[`u_${k}`] = o[k] ?? v;
   const words = el.querySelector('[data-ff-calm]') || el.querySelector('h1, h2, h3');
   const measured = () => {
-    const h = el.getBoundingClientRect(), r = words ? words.getBoundingClientRect() : null;
+    const h = el.getBoundingClientRect(), r = words ? setBox(words) : null;
     const b = r && h.width ? [(r.left + r.width / 2 - h.left) / h.width, (r.top + r.height / 2 - h.top) / h.height, r.width / 2 / h.width, r.height / 2 / h.height] : [0.5, 0.5, 0, 0];
     return { u_box: b, ...(place ? place({ asp: Math.max(0.2, h.width / Math.max(1, h.height)), calm: b, seed, dark }) : {}) };
   };
@@ -70,7 +98,7 @@ export function ground(el, o, { still }, { frag, params = {}, colours, place = n
   let s = null;
   const again = () => { if (s) for (const [k, v] of Object.entries(measured())) s.set(k, v); };
   s = createSurface(el, {
-    frag: LIB + frag, still: !!still, animate: moves, pointer: moves, uniforms: { ...uniforms, ...measured() },
+    frag: LIB + frag, still: !!still, animate: moves, pointer: moves || (picture && uniforms.u_glass > 0), textures: picture ? { uBehind: picture } : {}, uniforms: { ...uniforms, ...measured() },
     setup: ({ values }) => ({ resize(w, h, k) { values.u_dpr = k; s && s.set('u_dpr', k); again(); } }),
   });
   s.set('u_dpr', s.state.k || pixelRatio());

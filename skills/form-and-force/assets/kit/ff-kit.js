@@ -9,9 +9,9 @@
 //                                                                    (kit.mjs add writes it); works from file://
 //
 //   import { configure, scope } from './ff-kit/ff-kit.js';           imported, it does nothing until it is called,
-//   import * as linesMask from './ff-kit/moments/lines-mask.js';     on a server as in a browser
+//   import * as waterline from './ff-kit/moments/waterline.js';      on a server as in a browser
 //   configure({ gsap, ScrollTrigger, SplitText, Lenis,               bundler projects hand in GSAP
-//     parts: { 'lines-mask': linesMask } });                         and the parts
+//     parts: { waterline } });                                       and the parts
 //   const stop = scope(rootElement);  ...  stop();                   per route / component
 //   autoStart();                                                     or what the script tag does: the whole page
 //
@@ -214,7 +214,7 @@ function whileSeen(el, fn) {
   let seen = !('IntersectionObserver' in window), on = null;
   const tell = () => { const v = seen && !paused(); if (v !== on) { on = v; fn(v); } };
   const io = seen ? null : new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; tell(); });
-  io && io.observe(el);
+  io && io.observe(boxOf(el));
   document.addEventListener('ff:motion', tell);
   tell();
   return () => { io && io.disconnect(); document.removeEventListener('ff:motion', tell); };
@@ -225,8 +225,8 @@ function opts(el) {
   try { return JSON.parse(el.dataset.ffOpts || '{}'); } catch { console.warn(`ff-kit: bad data-ff-opts on ${el.dataset.ff}`); return {}; }
 }
 // Which folder a part lives in (scripts/catalog.json is the catalogue; this list only routes the import).
-const SURFACES = new Set(['liquid-mark', 'written', 'coil', 'contour', 'dither', 'image-displace', 'image-dissolve', 'point-field', 'ink-trail', 'liquid-reveal', 'disperse', 'lens', 'material-seam', 'hung-prints', 'raking-light', 'cut-and-whole', 'set-in-words', 'unfold', 'growth-rings', 'woven-name',
-  'studio', 'dot-terrain', 'engraving', 'halftone', 'reeded-glass', 'pool-light', 'window-light']);
+const SURFACES = new Set(['liquid-mark', 'written', 'coil', 'image-dissolve', 'liquid-reveal', 'disperse', 'lens', 'material-seam', 'hung-prints', 'raking-light', 'cut-and-whole', 'set-in-words', 'unfold', 'growth-rings', 'woven-name',
+  'studio', 'engraving', 'halftone', 'reeded-glass', 'pool-light', 'window-light']);
 const importPart = (id) => {
   if (!/^[a-z0-9-]+$/.test(id || '')) return Promise.reject(new Error(`bad part id "${id}"`));
   const bundled = parts[id] || (globalThis.__ffParts && globalThis.__ffParts[id]);   // handed to configure(), or inline in ff-kit.bundle.js
@@ -253,8 +253,10 @@ const stillReason = (meta) => (reduced() ? 'reduced' : (meta.pointer && coarse()
 const near = (el) => new Promise((resolve) => {
   if (!('IntersectionObserver' in window)) return resolve();
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) || !el.isConnected) { io.disconnect(); resolve(); } }, { rootMargin: '100% 0px' });
-  io.observe(el);
+  io.observe(boxOf(el));
 });
+// A host that is display: contents has no box of its own: what is on screen is its first child that has one.
+const boxOf = (el) => (el.getClientRects().length ? el : [...el.querySelectorAll('*')].find((n) => n.getClientRects().length) || el);
 
 // One call to mountAll(), scope() or mount(): its root, the hosts it has taken on and its own clock. Until its part has
 // mounted a host is held (data-ff-held: ff-kit.css hides what is about to arrive), and after HOLD it is shown whatever
@@ -304,6 +306,7 @@ function start(el, ready, late) {
       if (gone()) { try { api.destroy && api.destroy(); } catch { /* it never showed */ } return { destroy() {} }; }
       el.dataset.ffMounted = '1';
       el.ffPart = api;
+      if (el.getClientRects().length && !el.offsetHeight && el.offsetHeight !== undefined) console.warn(`ff-kit: ${id} runs in a host with no height, so nothing of it can be seen: give the host one`);
       return api;
     } catch (e) {
       if (gone()) return { destroy() {} };
@@ -335,7 +338,7 @@ export function destroyAll(root = document) {
   for (const c of [...calls]) if (inside(c.root)) end(c);      // a mount still under way stops here
   for (const el of [...known]) if (inside(el)) destroy(el);
   if (root !== document) return;
-  html().classList.remove('ff-ready');
+  html().classList.remove('ff-ready', 'ff-opening');            // an opening that was still loading would hold its cover
   smooth(false);
   started = null;
 }

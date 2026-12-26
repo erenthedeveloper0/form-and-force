@@ -26,7 +26,7 @@ The **Generic** and **Stronger** lines in each entry describe common habits and 
 | **Test · Severity** | How to verify; A = review trigger, C = failure if violated ([floor.md](floor.md)) |
 | **Example** | Generic → context-specific replacement |
 
-Where the kit has a tested implementation, the entry names it ("Kit part: `compare`."). `node scripts/kit.mjs show <id>` prints its markup. It is how to build the component once the direction asks for it, never a reason to have it ([kit.md](kit.md) §1).
+Where the kit has a tested implementation, the entry names it ("Kit part: `open-plane`."). `node scripts/kit.mjs show <id>` prints its markup. It is how to build the component once the direction asks for it, never a reason to have it ([kit.md](kit.md) §1).
 
 A few entries are **cross-references**: one line that points to the entry or reference that covers the component ("See …"), with its own severity and evidence, instead of repeating it.
 
@@ -121,7 +121,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Decide:** Does each figure have a caption that says why it's there?
 - **Content:** Captions, credits, sources. **Motion:** Figures change with reading position only if they explain something (scrollytelling). **Responsive:** Margin notes become inline or collapsible. **A11y:** Figures with `figcaption`; charts with text alternatives.
 - **States:** Missing image, very long caption, footnotes.
-- **Build:** Named grid areas; `text-wrap: pretty`; `hanging-punctuation` where supported. Kit part: `broadsheet`.
+- **Build:** Named grid areas; `text-wrap: pretty`; `hanging-punctuation` where supported.
 - **Test:** Measure 45–75 characters; reading on a 390 px phone. **Severity:** A.
 - **Example:** Stock photos between paragraphs → annotated archival documents in the margin, linked to the sentences they prove.
 
@@ -133,7 +133,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Decide:** Would the content lose meaning at 66% width? If not, contain it.
 - **Content:** Art-directed crops per breakpoint. **Motion:** Subtle scale or scrub only if the frame tells a story. **Responsive:** `<picture>` crops so the subject survives. **A11y:** Text on images meets contrast at the worst point.
 - **States:** Image fails to load (background colour plus caption).
-- **Build:** Grid `full` column; `object-fit`/`object-position` per crop. Kit part: `zoom-through`.
+- **Build:** Grid `full` column; `object-fit`/`object-position` per crop.
 - **Test:** Contact sheet at 360/768/1440. **Severity:** A.
 - **Example:** Five full-bleed photo sections → one full-bleed yard at dusk, then contained diagrams.
 
@@ -157,7 +157,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Decide:** Removal test: if nothing is lost, remove it.
 - **Content:** None of it carries information unless designed to. **Motion:** Ambient motion only if slow, pausable and reduced-motion aware. **Responsive:** Simplify or remove on mobile. **A11y:** Contrast for text over it; `prefers-reduced-transparency`.
 - **States:** —
-- **Build:** SVG patterns or CSS; avoid huge animated filters; `pointer-events: none`. Kit part: `contour`.
+- **Build:** SVG patterns or CSS; avoid huge animated filters; `pointer-events: none`.
 - **Test:** Paint profiling on mobile; `slop_scan` orb/grain/glow triggers. **Severity:** A.
 - **Example:** Purple blur orbs → faint ledger rules that the content's baselines actually sit on.
 
@@ -245,7 +245,7 @@ Alternatives must never be more complex than the original unless they deliver a 
 - **Decide:** Can a user pick a destination within 1 s of opening?
 - **Content:** Real counts or descriptions if useful. **Motion:** ≤ 400 ms in; ≤ 200 ms out; stagger capped. **Responsive:** Same structure; previews dropped on touch. **A11y:** Modal dialog behaviour: focus in, trap, Escape, focus back to trigger, background inert.
 - **States:** Open, closing, nested level, current page.
-- **Build:** `<dialog>` or `inert` on the background; scroll lock without layout jump (`scrollbar-gutter: stable`). Kit part: `menu-overlay`.
+- **Build:** `<dialog>` or `inert` on the background; scroll lock without layout jump (`scrollbar-gutter: stable`). Kit part, for a menu that is a page: `menu-bands`.
 - **Test:** Keyboard trap check; open, then Tab cycles inside. **Severity:** C if focus escapes or hides behind.
 - **Example:** Giant fade-up words → a two-column index: project names with year and discipline, filterable by typing.
 
@@ -383,7 +383,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Name the relationship between the halves.
 - **Content:** Both halves earn their space. **Motion:** Interaction between halves (a slider, a hover link) only if it clarifies the relationship. **Responsive:** Stack in the order that preserves meaning (problem before solution). **A11y:** Reading order matches the visual order.
 - **States:** —
-- **Build:** Grid; avoid `order` hacks that desync DOM and visual order. Kit part, for two states of one thing: `compare`.
+- **Build:** Grid; avoid `order` hacks that desync DOM and visual order.
 - **Test:** Narrow reading order. **Severity:** A.
 - **Example:** Text plus stock laptop photo → left: a client's messy bank feed; right: the same rows reconciled; a draggable divider between.
 
@@ -407,7 +407,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Would the headline still work set in the brand's body face? If yes, the display face isn't doing a job.
 - **Content:** Copy worth that size. **Motion:** Kinetic only if the words' meaning moves; readable every frame. **Responsive:** `clamp()` with sensible minimums; `text-wrap: balance`. **A11y:** Real text (not images or canvas); split text keeps an accessible label.
 - **States:** Translation length; very narrow screens.
-- **Build:** Font loading with fallback metrics; avoid CLS on swap. Kit part: `lines-mask`.
+- **Build:** Font loading with fallback metrics; avoid CLS on swap.
 - **Test:** CLS on font swap; 320 px reflow. **Severity:** A.
 - **Example:** Giant caps with one italic word → the studio name set in its own credit-roll lettering, with the latest project listed beneath like a film credit.
 
@@ -579,7 +579,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Does the axis change carry information?
 - **Content:** —. **Motion:** Width or weight changes can shift layout; reserve space or use `font-variation-settings` on fixed-width containers. **Responsive:** Width axis to fit narrow screens. **A11y:** Keep minimum weights legible.
 - **States:** Fallback when the variable font fails.
-- **Build:** Subset the axes you use; `font-optical-sizing: auto`. Kit part: `type-weight`.
+- **Build:** Subset the axes you use; `font-optical-sizing: auto`.
 - **Test:** CLS during axis animation. **Severity:** A.
 - **Example:** Bold-on-hover links → headline width tightens as the user scrolls into denser data chapters.
 
@@ -591,7 +591,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Removal test: is meaning lost without the motion?
 - **Content:** Short phrases only. **Motion:** ≤ 1 s; interruptible; no re-play on every scroll. **Responsive:** Simplify on mobile. **A11y:** Accessible label on the parent and `aria-hidden` on the split pieces; reduced motion = static.
 - **States:** Fonts not yet loaded (split after `document.fonts.ready`).
-- **Build:** SplitText with accessibility handling or a manual `aria-label`; revert on cleanup. Kit part: `scrub-type`.
+- **Build:** SplitText with accessibility handling or a manual `aria-label`; revert on cleanup. Kit parts: `part-lines`, `hung-line`.
 - **Test:** Screen-reader reading of the heading. **Severity:** A (C if text becomes unreadable to assistive tech).
 - **Example:** Every heading letter-staggered → only the closing line "Books closed." stamps in once, like the reconciliation stamp in the product.
 
@@ -983,7 +983,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Is the content sequential and secondary? Only then use a carousel.
 - **Content:** Every slide stands alone. **Motion:** No auto-advance by default; if auto, pause on hover and focus, with a pause button. **Responsive:** Native swipe via scroll-snap. **A11y:** APG carousel: labelled region, slide labels, controls named.
 - **States:** First, last, loading images.
-- **Build:** CSS scroll-snap plus buttons; avoid heavy libraries if native suffices. Kit part: `drag-strip`.
+- **Build:** CSS scroll-snap plus buttons; avoid heavy libraries if native suffices.
 - **Test:** Keyboard; reduced motion. **Severity:** C if auto-moving without pause.
 - **Example:** Auto-rotating hero slides → one hero, and a scroll-snap row of "Recent firings" below.
 
@@ -995,7 +995,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Does the presentation format come from the medium?
 - **Content:** Captions, credits, dates. **Motion:** Shared-element transition from thumbnail to view. **Responsive:** Swipe in the lightbox; pinch-zoom allowed. **A11y:** Alt text; dialog semantics for the lightbox; focus return.
 - **States:** Loading high-res, error, video items.
-- **Build:** Responsive images; preload the next image. Kit part: `shared-detail`.
+- **Build:** Responsive images; preload the next image.
 - **Test:** Keyboard through the lightbox. **Severity:** A (C if the lightbox traps or fails keyboard).
 - **Example:** Masonry with hover-zoom → a film-strip index for a production house, opening a full-frame viewer with credits.
 
@@ -1019,7 +1019,7 @@ Not every project needs a spectacular hero. Often the strongest opening is the c
 - **Decide:** Do the intervals carry meaning?
 - **Content:** Dates precise. **Motion:** Scroll-linked progress through eras if narrative. **Responsive:** A vertical list on mobile. **A11y:** Ordered list semantics.
 - **States:** —
-- **Build:** Kit part: `time-rail`.
+- **Build:** An ordered list with real dates; the distance between two entries is the time between them, computed from the dates. Kit part, for one year or one season: `growth-rings`.
 - **Test:** Reading order. **Severity:** A.
 - **Example:** Zigzag cards → a proportional timeline in which the 1970s gap is visibly long, with the reason annotated.
 
@@ -1169,7 +1169,7 @@ Every data component needs meaningful relationships, truthful example data (labe
 - **Decide:** Which attributes do users filter by (logs, research)?
 - **Content:** Facet labels in user language. **Motion:** Results update without jumping; loading indicated. **Responsive:** A bottom sheet with apply and reset on mobile. **A11y:** Grouped checkboxes; result count announced.
 - **States:** Applied, no results, loading, error.
-- **Build:** URL search params as source of truth. Kit part, for an index of work: `flip-index`.
+- **Build:** URL search params as source of truth. Kit part, for an index of work: `regroup`. To read: `sorted-by-the-question`.
 - **Test:** Filters change results; back button restores them. **Severity:** C if they don't filter.
 - **Example:** Decorative "Filter" button → facets for Status (12) · Client (34) · Period, with chips and "Clear all".
 
@@ -1777,7 +1777,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** Interaction test: what does the cursor effect reveal?
 - **Content:** —. **Motion:** No lag on the actual pointer; effects may trail. **Responsive:** Disabled on `(pointer: coarse)`, with an alternative reveal. **A11y:** Keyboard equivalent for anything revealed; reduced motion = off.
 - **States:** Over interactive elements (system cursor), idle.
-- **Build:** rAF-throttled pointer tracking; transforms only. Kit parts: `ink-trail`, `lens`.
+- **Build:** rAF-throttled pointer tracking; transforms only. Kit parts: `lens`, `raking-light`.
 - **Test:** `slop_scan` pointer-effects trigger. **Severity:** A.
 - **Example:** A lagging cursor blob → in a ceramics gallery, the cursor becomes a raking light that shows glaze texture. On touch, a light slider does the same.
 
@@ -1801,7 +1801,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** Can a touch user get the same information?
 - **Content:** —. **Motion:** ≤ 200 ms. **Responsive:** `(hover: hover)` gating. **A11y:** Focus-visible triggers the same reveal.
 - **States:** —
-- **Build:** CSS `:hover, :focus-visible`. Kit part: `hover-preview`.
+- **Build:** CSS `:hover, :focus-visible`. Kit part, for the word the pointer carries: `hand-label`.
 - **Test:** Touch emulation contact sheet. **Severity:** C if essential info is hover-only.
 - **Example:** Hover-only titles → titles always set below; hover plays a 3-second clip.
 
@@ -1813,7 +1813,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** Is drag faster than the alternative for this task?
 - **Content:** —. **Motion:** Follows the pointer exactly; inertia only if physical; snap feedback. **Responsive:** Touch handles larger. **A11y:** Keyboard or button alternative; announcements on move.
 - **States:** Dragging, over target, dropped, cancelled.
-- **Build:** Pointer events with capture; `touch-action` set correctly. Kit parts: `compare`, `drag-strip`, `time-rail`.
+- **Build:** Pointer events with capture; `touch-action` set correctly. Kit parts: `open-plane`, `coil`.
 - **Test:** Complete the task without dragging. **Severity:** C if drag-only.
 - **Example:** A drag-to-explore gallery → a before/after reconciliation slider, also operable by arrow keys.
 
@@ -1854,7 +1854,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Example:** Decorative pins → a store list with distances, synced with the map.
 
 ### Scroll-driven scenes
-- See motion.md for method and safeguards. **Job:** Explain mechanisms or tell stories in sequence. **Generic:** Pinned sections with unrelated parallax layers; fade-up everything. **Stronger:** Scrub that explains a mechanism (photo → digital twin); text leads; short pins; a static equivalent. Kit parts: `pinned-steps`, `horizontal-track`, `observer-slides`. **Severity:** A (C if content is unreachable or scroll is trapped).
+- See motion.md for method and safeguards. **Job:** Explain mechanisms or tell stories in sequence. **Generic:** Pinned sections with unrelated parallax layers; fade-up everything. **Stronger:** Scrub that explains a mechanism (photo → digital twin); text leads; short pins; a static equivalent. Kit parts: `staged-subject`, `long-take`, `through-cloud`. **Severity:** A (C if content is unreachable or scroll is trapped).
 
 ### 3D object manipulation
 - **Job:** Inspect a product or object from all sides.
@@ -1939,7 +1939,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** Reference-distance test.
 - **Content:** —. **Motion:** —. **Responsive:** —. **A11y:** Full keyboard and screen-reader support.
 - **States:** —
-- **Build:** Kit part: `index-table`.
+- **Build:** Plain links in one list; the signature is how that list is drawn, never what it needs to work. Kit parts: `thumb-index`, `menu-bands`. To read: `name-as-doors`, `house-of-rooms`.
 - **Test:** —. **Severity:** A.
 - **Example:** —
 
@@ -1979,7 +1979,7 @@ Experimentation is welcome when it **expresses the concept, communicates somethi
 - **Decide:** Is there a visible alternative?
 - **Content:** —. **Motion:** Follows the finger; snap with velocity. **Responsive:** —. **A11y:** Button alternatives; screen-reader actions.
 - **States:** Swiping, revealed, committed, undone.
-- **Build:** Pointer events; thresholds. Kit part: `drag-strip`.
+- **Build:** Pointer events; thresholds.
 - **Test:** Real device. **Severity:** C if swipe is the only path.
 - **Example:** —
 

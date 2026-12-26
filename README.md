@@ -67,7 +67,7 @@ What Claude often lacks when it makes a website is not advice:
 | Missing | What Form & Force adds |
 | --- | --- |
 | **Something to look at.** Many of its pages are text and boxes on coloured bands | Tools that find or make the material: licensed photographs, scanned surfaces, 3D models, a lit stage, drawings at true size |
-| **Having seen the best.** It designs from memory, which is an average | A library of <span data-count="screens">129</span> screens from <span data-count="sites">55</span> award-level sites, searched in words, opened as pictures, measured so that a section can be rebuilt; and <span data-count="moves">22</span> movements, with a command that films a live site |
+| **Having seen the best.** It designs from memory, which is an average | A library of <span data-count="screens">125</span> screens from <span data-count="sites">54</span> award-level sites, searched in words, opened as pictures, measured so that a section can be rebuilt; and <span data-count="moves">19</span> movements, with a command that films a live site |
 | **The hard parts.** Living type, a lit object or a scene that follows the scroll takes an afternoon, so a card takes its place | A small kit of parts that already work, seen moving before one is chosen: to take, to change, to join, or to learn from and make something of one's own |
 | **Eyes.** It judges its page from the code, or from one screenshot | One command that photographs every screen at three widths, names what is broken, and asks about habits |
 | **A second round.** It stops soon after the first version that works | A short text that says what a jury would say, and asks to look again |
@@ -84,7 +84,7 @@ own: no palette, no typeface, no template.
 | Direction | Three sites imagined, one built: how to find an idea only this subject could have, and the one moment people will describe to a friend | [Guide](docs/guides/direction.md) |
 | The library | Each screen by what stands there and what it teaches. `find` costs a few hundred tokens; `look` photographs the live site on your machine, `film` shows it moving; `compare` lays it beside your page | [Guide](docs/guides/references.md) |
 | Material | Photographs, surfaces, light, models and icons from open collections with their credits; drawings from real measures and real maps | [Guide](docs/guides/building.md) |
-| The kit | <span data-count="kit">119</span> pieces: <span data-count="moments">62</span> GSAP moments, <span data-count="surfaces">27</span> WebGL and canvas surfaces, among them liquid and handwritten type and a lit 3D stage, <span data-count="openings">11</span> unusual openings and <span data-count="sections">19</span> unusual sections | [Reference](docs/reference/kit.md) |
+| The kit | <span data-count="kit">70</span> pieces: <span data-count="moments">29</span> GSAP moments, <span data-count="surfaces">21</span> WebGL and canvas surfaces, among them liquid and handwritten type and a lit 3D stage, <span data-count="openings">7</span> unusual openings and <span data-count="sections">13</span> unusual sections | [Reference](docs/reference/kit.md) |
 | Motion | What moves, why, how heavy it is and in what order; openings that become the page; timings from one decision, GSAP without leaks, a filmstrip of a movement | [Guide](docs/guides/motion.md) |
 | Looking | Every screen as a picture, then faults, then questions; a scale that says what good looks like | [Guide](docs/guides/quality.md) |
 | Depth | <span data-count="references">21</span> references in all, among them typography, creative coding, accessibility, performance and an atlas of <span data-count="patterns">180</span> interface patterns | [Library](docs/reference/library.md) |
@@ -148,17 +148,17 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.6.1, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 adds movement, new parts, and eyes that see
-more. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
+**0.7.0, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, and 0.7.0 takes away: nearly
+half of the old kit is gone, and what stayed was looked at part by part. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
 three of eight briefs, one run each, judged blind twice. The page made with the skill was preferred in six votes of six (mean marks 8.5, 8.3 and 8.2
 of 10, against 7.9, 6.6 and 7.6). The [evaluation](docs/development/evaluation.md) has everything the judges
-said, also about what was worse. **0.6.1 has not been compared yet**, only looked at by its maker.
+said, also about what was worse. **0.6.1 and 0.7.0 have not been compared yet**, only looked at by their maker.
 
 ### Verified
 
 | Surface | Status |
 | --- | --- |
-| Claude Code plugin, from a local clone | Loaded by its hook in live sessions with `--plugin-dir`, at 0.6.0 with Claude Code 2.1.357 (2026-12-25). 0.6.1 is loaded and validated by the same version; no session was run |
+| Claude Code plugin, from a local clone | Loaded by its hook in live sessions with `--plugin-dir`, at 0.6.0 with Claude Code 2.1.357 (2026-12-25). No session was run with 0.6.1 or 0.7.0 |
 | Claude Code plugin, from GitHub | Install verified at 0.2.1 (2026-11-12); not repeated since |
 | Personal or project skill | Structure validated |
 | claude.ai upload or Skills API | The ZIP builds, verifies and reproduces; upload not tested |
@@ -171,7 +171,7 @@ Details are in [Compatibility](docs/reference/compatibility.md).
   none of them was about an existing site.
 - **It costs more.** A page took longer and cost more with the skill than without it, for the pictures it
   opens and the second round.
-- **The library is one reading.** <span data-count="sites">55</span> sites described by one reviewer from
+- **The library is one reading.** <span data-count="sites">54</span> sites described by one reviewer from
   still pictures, and a few movements from films of them. Shops, public services and long texts are thin.
 - **The pictures are not in the package**, because they show other people's work. The first look at a site
   needs the network, and some sites refuse an automated browser.

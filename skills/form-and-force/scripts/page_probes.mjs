@@ -181,8 +181,8 @@ export const CLIPPED_TEXT = async () => {
     return box;
   };
   const out = [], was = scrollY;
-  for (const el of [...document.querySelectorAll('h1, h2, h3, [data-ff="lines-mask"]')].slice(0, 40)) {
-    if (el.closest('[data-ff="marquee"], [data-ff-track], [aria-hidden="true"], [inert], dialog:not([open])')) continue;
+  for (const el of [...document.querySelectorAll('h1, h2, h3')].slice(0, 40)) {
+    if (el.closest('[aria-hidden="true"], [inert], dialog:not([open])')) continue;
     // Bringing a line into view also scrolls the mask around it, which no visitor can do: put the masks back.
     const masks = [];
     for (let m = el.parentElement; m && m !== document.body && m !== document.documentElement; m = m.parentElement) if (/hidden/.test(getComputedStyle(m).overflow)) masks.push([m, m.scrollTop, m.scrollLeft]);

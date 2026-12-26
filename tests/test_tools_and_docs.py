@@ -52,7 +52,7 @@ BUNDLE = '<script src="ff-kit/ff-kit.bundle.js" defer></script>'
 MOVES = "<style>h1 { animation: rise 1s both } a { transition: color .2s } @keyframes rise { from { transform: translateY(40px) } }</style>"
 
 
-def page(head, body="<h1 data-ff='lines-mask'>Kiln</h1>"):
+def page(head, body="<h1 data-ff='written'>Kiln</h1>"):
     return f"<!doctype html><html lang='en'><head><title>x</title>{head}</head><body>{body}</body></html>"
 
 
@@ -74,7 +74,7 @@ def component(imports="", effect="", body="<section ref={ref}><ol><li>Import</li
     return f"'use client';\nimport {{ useEffect, useRef }} from 'react';\n{imports}\nexport default function HowItWorks() {{\n  const ref = useRef(null);\n  {effect}\n  return (\n    {body}\n  );\n}}\n"
 
 
-KIT_BODY = '<section ref={ref} data-ff="pinned-steps"><ol><li data-ff-step>Import</li></ol></section>'
+KIT_BODY = '<section ref={ref} data-ff="staged-subject"><div data-ff-scene><figure data-ff-seat /><div data-ff-words>Import</div></div></section>'
 STATIC = "import { scope, mountAll, destroyAll } from '../ff-kit/ff-kit.js';"
 COMPONENTS = {   # source: accepted by (lifecycle-safe, plugin-registered, reduced-motion-path)
     "kit.md's example": (component(effect="useEffect(() => { let off; import('../ff-kit/ff-kit.js').then((k) => k.mountAll(ref.current).then((d) => (off = d))); return () => off && off(); }, []);", body=KIT_BODY), (True, True, True)),
@@ -140,7 +140,7 @@ class Graders(unittest.TestCase):
 
     def test_the_rubric_accepts_the_kit_part_too(self):
         rubric = read(ROOT, f"evals/{REACT}/graders/motion-engineering.md")
-        for needed in ("pinned-steps", "scope()", "mountAll()", "never stopped"):
+        for needed in ("staged-subject", "scope()", "mountAll()", "never stopped"):
             self.assertIn(needed, rubric)
 
 
@@ -178,16 +178,18 @@ for (const name of names) for (const reducedMotion of ['no-preference', 'reduce'
 await browser.close(); await srv.close();
 console.log(JSON.stringify(out));
 """
-STEPS = ("<h1 data-ff='lines-mask'>Every piece is fired once</h1><section data-ff='pinned-steps'><div data-ff-visuals></div><ol>"
-         + "".join(f"<li data-ff-step><h3>Step {i}</h3><p>What happens.</p><figure data-ff-step-visual><svg width='200' height='120'><rect width='200' height='120' fill='#a43'/></svg></figure></li>" for i in (1, 2, 3))
-         + "</ol></section><p style='margin-top:120vh'>The end.</p>")
+DISH = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Crect width='600' height='400' fill='%23a43'/%3E%3C/svg%3E"
+SEATS = ("left:5%;top:10%;width:40%;height:60%", "left:50%;top:20%;width:45%;height:50%", "left:0;top:0;width:100%;height:100%")
+STEPS = ("<h1 data-ff='tall-lines' style='height:300px'><span data-ff-line>Every piece</span> <span data-ff-line>is fired once</span></h1><section data-ff='staged-subject'>"
+         + "".join(f"""<div data-ff-scene><figure data-ff-seat style="position:absolute;margin:0;{seat}"><img src="{DISH}" alt="" style="width:100%;height:100%;object-fit:cover"></figure><div data-ff-words><h3>Step {i}</h3><p>What happens.</p></div></div>""" for i, seat in enumerate(SEATS))
+         + "</section><p style='margin-top:120vh'>The end.</p>")
 
 
 @needs_browser
 class GradersAgainstTheBrowser(Temp):
     def test_what_the_reduced_motion_grader_accepts_holds_still(self):
         env = {**os.environ, "FF_PLAYWRIGHT_DIR": PW, "FF_HISTORY": os.path.join(self.dir, "history.json")}
-        added = run([NODE, str(SCRIPTS / "kit.mjs"), "add", "lines-mask", "pinned-steps", "--to", os.path.join(self.dir, "ff-kit")], cwd=self.dir, env=env)
+        added = run([NODE, str(SCRIPTS / "kit.mjs"), "add", "tall-lines", "staged-subject", "--to", os.path.join(self.dir, "ff-kit")], cwd=self.dir, env=env)
         self.assertEqual(added.returncode, 0, added.stderr)
         guard = "<style>@media (prefers-reduced-motion: reduce) { h1, a { animation: none; transition: none } }</style>"
         pages = {"kit": page(CSS + BUNDLE, STEPS), "hand": page(MOVES + guard, "<h1>Kiln</h1>"), "loose": page(MOVES, "<h1>Kiln</h1>")}
@@ -431,7 +433,10 @@ class KitNames(unittest.TestCase):
                 self.assertIn(kinds.get(part), ("composition", "section") if what == "layout" else ("moment", "surface", "composition", "section"), part)
                 named.add(part)
         self.assertEqual(len(self.SAID.findall(atlas)), len(re.findall(r"\bKit (?:part|layout)", atlas)), "a clause the pattern cannot read")
-        self.assertLessEqual({"page-transition", "compare", "drag-strip", "menu-overlay", "hover-preview", "time-rail"}, named)
+        self.assertLessEqual({"page-transition", "menu-bands", "open-plane", "hand-label", "staged-subject"}, named)
+        for part in re.findall(r"To read: ((?:`[^`]+`(?:, )?)+)\.", atlas):
+            for i in re.findall(r"`([^`]+)`", part):
+                self.assertIn(kinds.get(i), ("section", "composition"), i)
 
     def test_the_guides_name_only_parts_the_kit_has(self):
         """Every `kit.mjs show` and `kit.mjs add` in the documentation names a part that exists."""
