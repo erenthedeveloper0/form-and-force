@@ -33,9 +33,10 @@ Python 3.11 or newer; Node 18 or newer is strongly recommended. No packages, key
 |---|---|
 | `test_activation.py` | The prompt hook, on prompts that are design work and prompts that are not, and that it never blocks |
 | `test_references.py` | Every link, tool, kit part and section named in the skill's text exists; the core stays short; no house style; the atlas's format |
-| `test_reference_library.py` | The index's shape and roles, search results for known questions, a user's own references, and that no picture is shipped |
+| `test_reference_library.py` | The shape of the index and of the movements, roles, search results for known questions, a user's own references, and that no picture is shipped |
 | `test_kit.py` | The catalogue against the files, search, `show`, `add`, licences of ported parts |
 | `test_kit_runtime.py` | The loader, clean-up, pause and libraries, with fakes and (with Playwright) on real pages |
+| `test_kit_signature.py` | The parts of 0.6.1: the geometry of the liquid and written type in Node, and (with Playwright) that an opening always ends, a cover turns the page under it, a row can be paused, and drawn words give the page its own words back |
 | `test_material.py`, `test_materials_and_checks.py` | Collections from recorded answers: licences, checksums, credits, refusals; drawings, icons, interaction plans. No network |
 | `test_scan.py` | `slop_scan`: a positive and a negative case for each rule |
 | `test_motion_tokens.py` | Every character inside its bands, and different from the others |
@@ -58,7 +59,7 @@ FF_PLAYWRIGHT_DIR=~/.cache/form-and-force/playwright python3 -m unittest discove
 They open real pages from `tests/fixtures/pages/`, among them one with every defect planted, and play the kit's galleries. Without `FF_PLAYWRIGHT_DIR` they are reported as skipped. CI does not set it, so a pull request that changes a rendered tool says whether they were run. The classes are independent, so they can run beside each other, two or three at a time:
 
 ```bash
-cd tests && FF_PLAYWRIGHT_DIR=… python3 -m unittest test_rendered_tools.LookAtAPage
+cd tests && FF_PLAYWRIGHT_DIR=… python3 -m unittest test_kit_signature.Played
 ```
 
 For the galleries: `node skills/form-and-force/scripts/kit.mjs check skills/form-and-force/assets/kit/gallery.html`, and the same for each `gallery-*.html`.
@@ -81,7 +82,7 @@ python3 tooling/evals.py                                               # free: e
 python3 tooling/evals.py run --case 'review-*' --runs 1 --confirm-paid --max-cost-usd 5
 ```
 
-These cases have **not been run** on 0.6.0. Anthropic's API is the only service contacted, with your Claude Code login or `ANTHROPIC_API_KEY`. The HTML report stays local unless you add `--publish`.
+These cases have **not been run** on 0.6.0 or 0.6.1. Anthropic's API is the only service contacted, with your Claude Code login or `ANTHROPIC_API_KEY`. The HTML report stays local unless you add `--publish`.
 
 ## External link audit (on demand)
 

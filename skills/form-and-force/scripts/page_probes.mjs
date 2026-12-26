@@ -369,6 +369,8 @@ export const SETTLED = () => {
 
 // From Node, with a Playwright page: wait until nothing finite is animating, up to `max` ms.
 export async function waitSettled(page, max = 2000) {
+  // A page that is still behind its opening (the kit's, html.ff-opening) is not the page yet. The kit ends it by itself.
+  await page.waitForFunction(() => !document.documentElement.classList.contains('ff-opening'), null, { timeout: 12000, polling: 100 }).catch(() => null);
   const end = Date.now() + max;
   while (Date.now() < end) {
     if (await page.evaluate(SETTLED).catch(() => true)) return true;

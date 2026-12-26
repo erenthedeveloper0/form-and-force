@@ -51,7 +51,7 @@ class Loader(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         r = json.loads(out.stdout)
         self.assertEqual(r["page"], [])
-        self.assertEqual(r["parts"], len(files) - 4, "every part; the loader, gl.js, ground.js and stage.js beside them")
+        self.assertEqual(r["parts"], len(files) - 5, "every part; the loader, gl.js, ground.js, stage.js and shapes.js beside them")
         for name in ("autoStart", "configure", "scope", "mountAll", "destroyAll", "pause", "resume", "smooth", "tokens", "linear"):
             self.assertIn(name, r["loader"])
         with tempfile.TemporaryDirectory() as tmp:       # a CommonJS server bundle has no import.meta.url
@@ -176,7 +176,7 @@ class Loader(unittest.TestCase):
     def test_one_rule_for_resolution_in_the_code_and_the_documents(self):
         self.assertEqual(self.play("dpr"), {"at3": [1.5, 2, 0.5], "at1": 1})
         fine = [f.stem for f in sorted(KIT.glob("*/*.js")) if f.stem != "gl" and re.search(r"\bFINE\b", f.read_text(encoding="utf-8"))]
-        self.assertEqual(fine, ["set-in-words"], "small type is the one reason for 2")
+        self.assertEqual(fine, ["set-in-words", "written"], "type is the one reason for 2")
         for f in sorted(KIT.glob("*/*.js")):
             if f.stem not in ("gl", "studio"):      # the stage draws solid edges, so it goes to 2, and never beyond 4.6 million pixels
                 self.assertNotRegex(f.read_text(encoding="utf-8"), r"devicePixelRatio|dpr: 2", f"{f.name} asks gl.js")

@@ -1,6 +1,6 @@
 # The library: looking, and rebuilding
 
-125 screens from 54 award-level sites, described by somebody who looked at them. The words ship with the skill; the pictures are taken from the live site when you ask, and stay on this machine. A description tells you which picture to open. It is never a substitute for opening it.
+129 screens from 55 award-level sites, described by somebody who looked at them. The words ship with the skill; the pictures are taken from the live site when you ask, and stay on this machine. A description tells you which picture to open. It is never a substitute for opening it.
 
 ## Finding
 
@@ -17,6 +17,15 @@ What to take: the relation of sizes, where the weight lies, how picture and type
 
 `look <url>` does the same for any site the user names. If it cannot be photographed, say so and work from the description.
 
+## How they move
+
+A still says nothing about the second that made somebody remember the site. Two commands do:
+
+- `library.mjs moves "<what should happen>"`: twenty-odd movements watched on these sites and written down: how a loader turns into the page, what joins two sections, how a list answers the hand. What was *seen* is kept apart from how it was *perhaps* built, because nobody read their source.
+- `library.mjs film <id | url>`: the live site from its first moment and then down the page, as one sheet to open with Read. It takes about half a minute and works for any site the user names. Look for what stays from one picture to the next, what is late, and where it rests.
+
+Take the reason and find another form for it: what would do the same work for *this* subject? A movement copied with its form is somebody else's signature.
+
 ## The user's own references
 
 `library.mjs add <picture or folder>` takes screenshots in. Open each once with Read, then `library.mjs describe <id> --role … --see "…" --use "…" --tags …`, so that later jobs can find it by content. Their pictures rank above the library's.
@@ -30,6 +39,6 @@ When the user asks for *this* hero, *that* gallery, be close to its mechanics an
 3. **Find the mechanism.** What is stacked on what (a cut-out in front of type needs three planes), what is clipped, what shares a ground colour, what is type and what is drawn.
 4. **Build it with a picture of the same weight.** Most rebuilds fail here: a hero made for a dark portrait does not work with a pale landscape. Same tonal range, same empty area, same crop.
 5. **Compare.** `library.mjs compare <id/n or picture> <page> [--at "<selector>"]` puts both in one image. Correct in this order: masses, edges, the largest against the smallest type, crop, empty space, then tracking and leading, then details. Twice is usual.
-6. **Movement is not in a still.** If the site is live, open it in a browser and watch; otherwise design the motion for this project and say that it is yours.
+6. **Movement is not in a still.** If the site is live, `library.mjs film` it; otherwise design the motion for this project and say that it is yours.
 
 For inspiration rather than a rebuild, stop after step 1, close the picture, and design from the principle. A finished page should not make anybody think of the reference.

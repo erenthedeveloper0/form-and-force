@@ -75,6 +75,19 @@ The six votes cost $1.77. One session was lost when the program around it was cl
 - **Whoever wrote the skill chose the briefs.** The five that were not built are in the same file, and so are the commands: anybody can continue.
 - **Better pictures are not a better business.** Whether visitors understand, stay or buy was not measured.
 
+## 0.6.1
+
+**Not run.** The changes of 0.6.1 (movement, the moment, the new parts, the stronger `look`) were judged by their maker from pictures and filmstrips, while three pages were built by hand ([examples](../../examples/README.md)). That finds faults. It is not evidence that a one-line prompt gives a better page than before. These commands would say:
+
+```bash
+python3 tooling/side_by_side.py build --arm vanilla --brief agency --confirm-paid --ceiling 10                # billed
+python3 tooling/side_by_side.py build --arm plugin --tag 0.6.1 --brief agency --confirm-paid --ceiling 10     # billed
+python3 tooling/side_by_side.py shoot --brief agency                                                          # free
+python3 tooling/side_by_side.py judge --pair vanilla 0.6.1 --brief agency --confirm-paid --ceiling 10         # billed
+```
+
+For 0.6.1 against 0.6.0, build the second page with `--plugin <a copy of 0.6.0> --tag 0.6.0` and judge that pair.
+
 ## Going on
 
 Give new builds of the same brief another `--tag`; nothing is overwritten. If a change to the skill is meant to improve pages, build a pair before and after it. When people judge, take the names off, exchange the sides, and write down each choice before talking about it.

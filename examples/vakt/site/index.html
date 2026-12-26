@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vakt listens to channel 16</title>
+<meta name="description" content="Vakt writes down distress calls for coast radio stations, and leaves a gap where it did not hear.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo.woff2)}
+:root{--m:clamp(1.25rem,4.4vw,4.5rem);--pale:#e8eeea;--lamp:#ffb45e}
+*{box-sizing:border-box;margin:0}
+html{background:#0a1316;color:var(--pale);font:400 clamp(1.0625rem,1rem + .25vw,1.25rem)/1.5 Archivo,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip}
+#sea{position:fixed;inset:0;width:100vw;height:100lvh;z-index:-1;background:linear-gradient(#0d191d,#1b2c30 40%,#0c1719 41%,#081012)}
+a{color:inherit;text-underline-offset:.25em} :focus-visible{outline:2px solid var(--lamp);outline-offset:5px}
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:1.5rem var(--m);font-weight:600} header a{text-decoration:none;padding:.3rem 0} header a:last-child{font-weight:400;text-decoration:underline}
+.call{min-height:100svh;padding:clamp(5rem,12svh,8rem) var(--m) 1.4rem;display:flex;flex-direction:column}
+h1{font-size:clamp(1.15rem,1.75vw,1.7rem);font-weight:400;line-height:1.35;max-width:27em;text-wrap:balance}
+.heard{margin:auto 0;padding:2.4rem 0;font-size:min(5.7vw,9svh);line-height:1.16;font-weight:800;letter-spacing:-.022em;max-width:16.4em;text-wrap:balance}
+.w{display:inline-block;position:relative;white-space:nowrap;font-variation-settings:"wght" var(--g,800),"wdth" var(--d,100);opacity:var(--o,1);margin-right:.24em;transition:opacity .25s}
+.w.gone{color:transparent;opacity:1}
+.w::before{content:"";position:absolute;left:0;right:.04em;bottom:.09em;height:2px;background:currentColor;opacity:0}
+.w.half::before{opacity:.75;background:repeating-linear-gradient(90deg,var(--pale) 0 3px,transparent 3px 8px)}
+.w.gone::before{opacity:1;background:var(--pale)}
+.w i{position:absolute;left:0;bottom:.62em;font:500 clamp(1rem,.21em,1.25rem)/1.15 Archivo;font-variation-settings:"wght" 500,"wdth" 88;letter-spacing:0;color:var(--pale);opacity:0;white-space:nowrap}
+.w.gone i{opacity:.92}
+.wind{display:grid;grid-template-columns:minmax(0,30rem) minmax(0,1fr);gap:1rem 5vw;align-items:end}
+.wind label{display:block;font-weight:600} .wind label span{font-weight:400;opacity:.85}
+.wind input{appearance:none;-webkit-appearance:none;width:100%;height:2.75rem;background:none;margin:0;cursor:grab;touch-action:pan-y;display:block}
+.wind input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,rgb(232 238 234/.35),var(--pale))} .wind input::-moz-range-track{height:2px;background:rgb(232 238 234/.6)}
+.wind input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--pale);border:0} .wind input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--pale);border:0}
+.asks{color:var(--lamp);font-weight:600;font-size:clamp(1.1rem,1.6vw,1.6rem);line-height:1.3;min-height:2.6em;display:flex;align-items:end}
+.guess{min-height:150svh;padding:30svh var(--m) 0}
+.guess h2,.night h2,.end h2{font-size:clamp(2.2rem,5.4vw,5.8rem);line-height:1;letter-spacing:-.03em;font-weight:750;max-width:12em;text-wrap:balance}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:5rem;max-width:80rem} .pair h3{font-size:1rem;font-weight:600;margin-bottom:.7rem} .pair p{font-size:clamp(1.3rem,2.2vw,2.2rem);line-height:1.28;font-weight:600;letter-spacing:-.012em}
+.pair u{text-decoration:none;border-bottom:2px solid;display:inline-block;width:2.2em;height:.86em}
+.miles{margin-top:38svh;display:flex;align-items:flex-end;gap:2.5vw;flex-wrap:wrap} .miles b{font-size:min(27vw,56svh);line-height:.72;letter-spacing:-.06em;font-weight:850;font-stretch:75%} .miles p{max-width:19em;padding-bottom:.2rem}
+.night{padding:44svh var(--m) 0} .night>p{max-width:32em;margin-top:1.6rem}
+.log{list-style:none;padding:0;margin-top:4rem;max-width:84rem} .log li{display:grid;grid-template-columns:6.2rem minmax(0,1fr) 13rem;gap:0 2vw;padding:1.15rem 0;border-top:1px solid rgb(232 238 234/.22);align-items:baseline}
+.log time{font-variant-numeric:tabular-nums} .log p{font-size:clamp(1.15rem,1.75vw,1.7rem);line-height:1.35;letter-spacing:-.008em} .log span{font-variation-settings:"wght" var(--g)} .log small{font-size:1rem}
+.log u{text-decoration:none;display:inline-block;width:3.2em;border-bottom:2px solid var(--lamp);height:.8em}
+.plain{padding:34svh var(--m) 26svh;display:grid;grid-template-columns:1fr minmax(0,41rem);} .plain p{grid-column:2;font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.38;letter-spacing:-.01em} .plain p+p{margin-top:1.4em}
+.end{min-height:118svh;padding:0 var(--m) 2rem;display:flex;flex-direction:column;justify-content:flex-end;color:#0c1a1e} .end h2{margin-bottom:1.6rem;max-width:9em;font-size:clamp(2.8rem,9vw,10rem)} .end a{font-size:clamp(1.3rem,2.1vw,2rem);font-weight:600;align-self:flex-start}
+footer{margin-top:9svh;font-size:.95rem;max-width:44em}
+@media (max-width:760px){.heard{font-size:min(11.2vw,7.2svh);max-width:none} .wind{grid-template-columns:1fr} .asks{order:-1} .pair{grid-template-columns:1fr;gap:3rem} .log li{grid-template-columns:4.6rem 1fr} .log small{grid-column:2;margin-top:.3rem;opacity:.85} .plain{grid-template-columns:1fr} .plain p{grid-column:1} .miles b{font-size:44vw}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+<header><a href="#top">Vakt</a><a href="#week">Try it for a week</a></header>
+<main id="top">
+<section class="call">
+  <h1>Vakt listens to channel 16 for coast radio stations. It writes down what it heard, and where it did not hear, it leaves the gap.</h1>
+  <p class="heard" id="heard">Mayday, mayday, mayday. This is fishing vessel Havbris. Six two degrees, one zero minutes north. Taking water. Four persons on board.</p>
+  <div class="wind"><div><label for="wind">Wind at sea <span id="force"></span></label><input id="wind" type="range" min="0" max="12" step="0.05" value="7.4"></div><p class="asks" id="asks" role="status"></p></div>
+</section>
+<section class="guess">
+  <h2>A guess sounds like an answer.</h2>
+  <div class="pair"><div><h3>What a transcript usually says</h3><p>“This is fishing vessel have breeze. Six two degrees, one nine minutes north.”</p></div><div><h3>What Vakt says</h3><p>“This is fishing vessel <u role="img" aria-label="not heard"></u>. Six two degrees, one <u role="img" aria-label="not heard"></u> minutes north.”</p></div></div>
+  <div class="miles"><b>17 km</b><p>That is how far a nine lies from a zero, when it stands in the minutes of a position. The boat goes to the wrong piece of sea, and nobody on shore knows.</p></div>
+</section>
+<section class="night">
+  <h2>One night in February</h2><p>The heavier a word stands, the surer Vakt is of it. The person on watch sees at a glance what to ask for, and asks once.</p>
+  <ol class="log">
+    <li><time>01:52</time><p><span style="--g:760">Coast radio, Solvei. We have</span> <span style="--g:330">net in the</span> <span style="--g:760">propeller.</span></p><small>No danger. Noted.</small></li>
+    <li><time>02:14</time><p><span style="--g:760">Mayday. This is</span> <u role="img" aria-label="not heard"></u> <span style="--g:300">Havbris.</span> <span style="--g:760">Taking water. Four persons.</span></p><small>Asked for the position</small></li>
+    <li><time>02:15</time><p><span style="--g:760">Six two degrees, one zero minutes north. Five degrees, zero five east.</span></p><small>Read back. Boat sent.</small></li>
+    <li><time>02:51</time><p><span style="--g:760">We see</span> <span style="--g:420">your light.</span></p><small>Four on board</small></li>
+  </ol>
+</section>
+<section class="plain"><p>Vakt is a grey box beside the radio. It works without a network, because the night the line goes down is the night it is needed.</p><p>It never answers a call, and it never sends a boat. A person does that, with better notes.</p><p>A station pays 4,900 euros for the box and nothing for the words.</p></section>
+<section class="end" id="week"><h2>Let it listen for a week.</h2><a href="mailto:watch@vakt.example">watch@vakt.example</a><footer>Vakt, its calls, the night in the log and the price are invented for this sample. The seventeen kilometres are real: nine minutes of latitude are nine nautical miles.</footer></section>
+</main>
+<script type="module">
+const $ = (s) => document.querySelector(s), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// How easily each word is lost in wind, and what it is then mistaken for.
+const HARD = { fishing: [.5, 'fishing? missing?'], vessel: [.42, 'vessel?'], 'Havbris.': [.86, 'Havbris? Havfrid?'], Six: [.36, 'six?'], two: [.62, 'two? ten?'], 'degrees,': [.3, 'degrees?'], one: [.72, 'one? nine?'], zero: [.93, 'zero? nine?'], minutes: [.34, 'minutes?'], 'north.': [.55, 'north? fourth?'], Taking: [.48, 'taking? making?'], 'water.': [.44, 'water?'], Four: [.8, 'four? five?'], persons: [.38, 'persons?'], on: [.5, 'on?'], 'board.': [.4, 'board?'], This: [.3, 'this?'], is: [.44, 'is?'] };
+const line = $('#heard'), said = line.textContent.trim(); line.setAttribute('aria-label', said);
+const words = said.split(' ').map((t, i) => { const w = document.createElement('span'); w.className = 'w'; w.textContent = t; w.setAttribute('aria-hidden', 'true'); const [hard, maybe] = HARD[t] || [.16 + i * .02, t.replace(/[.,]/, '?').toLowerCase()]; const small = document.createElement('i'); small.textContent = maybe; w.append(small); return { w, t, hard, sure: 1, ride: 0 }; });
+line.replaceChildren(...words.map((x) => x.w)); line.setAttribute('role', 'img');
+const NAMES = ['calm', 'light air', 'light breeze', 'gentle breeze', 'moderate breeze', 'fresh breeze', 'strong breeze', 'near gale', 'gale', 'strong gale', 'storm', 'violent storm', 'hurricane'];
+const wind = $('#wind'), force = $('#force'), asks = $('#asks'); let want = +wind.value / 12, storm = want, said0 = '';
+// A word keeps its widest place, so the line never jumps while the letters thin out.
+const seat = () => { for (const { w } of words) { w.style.width = ''; w.style.setProperty('--g', 800); w.style.setProperty('--d', 100); } const all = words.map(({ w }) => w.getBoundingClientRect().width); words.forEach(({ w }, i) => { w.style.width = `${Math.ceil(all[i])}px`; }); };
+function hear() {
+  const lost = [], thin = [];
+  for (const x of words) {
+    x.sure = Math.max(0, Math.min(1, 1.12 - Math.pow(storm, 1.5) * (.35 + x.hard * 1.75))); const s = x.sure, half = s < .74, gone = s < .42;
+    x.w.classList.toggle('half', half && !gone); x.w.classList.toggle('gone', gone); if (gone) lost.push(x.t.replace(/[.,]/, '')); else if (half) thin.push(x.t);
+    x.w.style.setProperty('--g', Math.round(180 + 640 * Math.max(0, Math.min(1, (s - .3) / .7)))); x.w.style.setProperty('--d', Math.round(66 + 34 * Math.max(0, Math.min(1, (s - .35) / .5)))); x.w.style.setProperty('--o', (.62 + .38 * Math.min(1, s * 1.2)).toFixed(2));
+  }
+  const f = Math.round(storm * 12); force.textContent = `force ${f}, ${NAMES[f]}`; wind.setAttribute('aria-valuetext', `force ${f}, ${NAMES[f]}`);
+  const has = (...k) => k.some((t) => lost.includes(t)), text = lost.length > 15 ? 'It heard that somebody called, and says so. The watch turns the aerial.' : has('zero', 'one', 'two', 'Six') ? (has('Havbris') ? 'It asks the watch: “Say again your name and your position.”' : 'It asks the watch: “Say again your position.”') : has('Havbris') ? 'It asks the watch: “Say again your name.”' : has('Four') ? 'It asks the watch: “How many are you?”' : thin.length ? `It wrote every word, and is not sure of ${thin.length === 1 ? 'one' : thin.length}.` : 'It is sure of every word.';
+  if (text !== said0) asks.textContent = said0 = text;
+}
+wind.addEventListener('input', () => { want = +wind.value / 12; if (still) { storm = want; hear(); paint(0); } });
+
+// The sea: waves with sharp crests summed from many directions, found by walking down each ray, lit by a moon behind cloud.
+const cv = $('#sea'), gl = cv.getContext('webgl2', { antialias: false, alpha: false }); let P, U = {}, small = 1;
+const FRAG = `#version 300 es
+precision highp float; out vec4 o; uniform vec2 R; uniform float T, S, G, V;
+float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * n2(p); p = mat2(.8,-.6,.6,.8) * p * 2.03 + 11.; a *= .5; } return v; }
+float wave(vec2 p, int n){ float h = 0., a = 1., f = .11, all = 0., turn = .35; p += vec2(0, T * .6);
+  for (int i = 0; i < n; i++) { vec2 d = vec2(sin(turn), cos(turn)); float ph = dot(p, d) * f + T * sqrt(f * 9.8) * .55, c = 1. - sqrt(pow(sin(ph * .5), 2.) + .012 + .05 * (1. - S)); h += a * c * c; p += d * cos(ph) * a * .55; all += a; a *= mix(.46, .60, S); f *= 1.62; turn += 2.4 + float(i) * .37; } return h / all; }
+vec3 sky(vec3 d){ float y = max(d.y, 0.); vec3 lo = mix(vec3(.115,.165,.175), vec3(.93,.80,.68), G), hi = mix(vec3(.022,.040,.050), vec3(.56,.70,.76), G); vec3 c = mix(lo, hi, 1. - exp(-y * 4.2));
+  vec2 q = d.xz / (y + .16); float cl = fbm(q * .9 + vec2(T * .02, T * .035 * (.4 + S))); vec3 m = normalize(vec3(.42, .20, 1.)); float k = max(dot(d, m), 0.);
+  float open = smoothstep(.62 + .1 * S, .32, cl); c *= 1. - .34 * cl * (1. - G * .6); c += vec3(.62,.72,.70) * (pow(k, 1500.) * 2.4 * open + pow(k, 60.) * .30 * (.35 + open) + pow(k, 7.) * .055) * (1. - G) * (1. - .55 * S); c += vec3(1.,.78,.5) * pow(k, 5.) * .25 * G; return c; }
+void main(){
+  vec2 p = (gl_FragCoord.xy - R * .5) / R.y; float roll = sin(T * .62) * .05 * S * S + sin(T * .37) * .008, bob = sin(T * .5) * S; p = mat2(cos(roll), -sin(roll), sin(roll), cos(roll)) * p;
+  float A = .25 + 8.4 * S * S; vec3 ro = vec3(0, 3.1 + A * .92 + bob * A * .16, 0), d = normalize(vec3(p.x, p.y - V - bob * .012, 1.25)); vec3 c = sky(d); float t = 1e4;
+  if (d.y < 0.) {
+    float a = (ro.y - A) / -d.y, b = ro.y / -d.y; vec3 q; float last = a; t = a;
+    for (int i = 0; i < 26; i++) { q = ro + d * t; float h = q.y - wave(q.xz, 6) * A; if (h < .004 * t) break; last = t; t += max(h * .62 / max(.25, -d.y * 3. + .22), .01 * t); if (t > b) { t = b; break; } }
+    q = ro + d * t; float e = .012 + t * .0022; float h0 = wave(q.xz, 12); vec3 n = normalize(vec3((h0 - wave(q.xz + vec2(e, 0), 12)) * A, e, (h0 - wave(q.xz + vec2(0, e), 12)) * A)); n = normalize(mix(n, vec3(0, 1, 0), 1. - exp(-t * .0045)));
+    float f = .03 + .97 * pow(1. - max(dot(n, -d), 0.), 5.); vec3 r = reflect(d, n); r.y = abs(r.y); vec3 deep = mix(vec3(.012,.038,.043), vec3(.13,.27,.29), G); deep += vec3(.02,.075,.070) * h0 * h0 * S * (1. + G);
+    vec3 w = mix(deep, sky(r), f); float foam = smoothstep(.60 - .20 * S, .92 - .22 * S, h0 + fbm(q.xz * .9) * .22) * smoothstep(.45, .95, S) * smoothstep(.35, .7, fbm(q.xz * 2.6 + T * .2)); w += vec3(.34,.40,.40) * foam * .55 * exp(-t * .012);
+    c = mix(w, sky(normalize(vec3(d.x, .012, d.z))), 1. - exp(-t * .0032));
+  }
+  // The boat: one lamp, seen only when no wave stands before it.
+  vec3 L = vec3(-26., 3.4 + A * wave(vec2(-26., 120.), 5) + sin(T * .9) * .3, 120.); vec3 v = normalize(L - ro); if (t > 112.) { float k = max(dot(d, v), 0.); c += vec3(1., .66, .30) * (pow(k, 260000.) * 3. + pow(k, 9000.) * .28) * (1. - G); }
+  c *= 1. - .22 * dot(p, p) * (1. - G); c = c / (1. + c * .18); o = vec4(pow(c, vec3(.74)) + (hash(gl_FragCoord.xy + T) - .5) / 90., 1);
+}`;
+if (gl) { const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(x)); return x; }; P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0, 1); }')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(P); gl.useProgram(P); for (const n of 'RTSGV') U[n] = gl.getUniformLocation(P, n); }
+const size = () => { const k = Math.min(devicePixelRatio || 1, 1.25) * small; cv.width = Math.round(cv.clientWidth * k); cv.height = Math.round(cv.clientHeight * k); gl && gl.viewport(0, 0, cv.width, cv.height); };
+let clock = 40, dawn = 0, calm = 0;
+function paint() {
+  if (!gl) return; const r = $('.end').getBoundingClientRect().top / innerHeight; dawn = Math.max(0, Math.min(1, (.92 - r) / .62)); calm = Math.max(0, Math.min(1, (3 - r) / 2.4));
+  gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, clock); gl.uniform1f(U.S, .12 + .88 * storm * (1 - calm)); gl.uniform1f(U.G, dawn * dawn * (3 - 2 * dawn)); gl.uniform1f(U.V, innerWidth < 760 ? .16 : .13); gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+let then = performance.now(), slow = 0; const born = then;
+function run(now) {
+  const dt = (now - then) / 1000; then = now; if (!document.hidden) {
+    if (dt > .03 && now - born > 1500) { if (++slow > 24 && small > .5) { small *= .75; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
+    clock += Math.min(dt, .05); const d = want - storm; if (Math.abs(d) > .0008) { storm += d * (1 - Math.exp(-Math.min(dt, .05) * 7)); hear(); }
+    // What it is unsure of is still afloat.
+    if (scrollY < innerHeight) words.forEach((x, i) => { const loose = Math.max(0, .8 - x.sure) * storm; x.w.style.transform = loose > .01 ? `translateY(${(Math.sin(clock * 1.5 + x.w.offsetLeft * .004 + x.w.offsetTop * .01) * loose * 16).toFixed(1)}px) rotate(${(Math.cos(clock * 1.5 + i) * loose * 1.6).toFixed(2)}deg)` : ''; });
+    paint(); }
+  requestAnimationFrame(run);
+}
+await document.fonts.load('800 60px Archivo').catch(() => null); seat(); hear(); size();
+addEventListener('resize', () => { size(); seat(); hear(); still && paint(); });
+if (still) { paint(); addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true }); }
+else { words.forEach(({ w }, i) => w.animate([{ opacity: 0 }, { opacity: 0, offset: .7 }, {}], { duration: 300 + i * 105, fill: 'backwards' })); requestAnimationFrame(run); }
+</script>
+</body>
+</html>

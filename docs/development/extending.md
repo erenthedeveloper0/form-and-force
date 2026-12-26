@@ -2,7 +2,7 @@
 
 How to add to each part without breaking what depends on it. Read [Architecture](../../ARCHITECTURE.md) first. Everything under `skills/form-and-force/` ships to users.
 
-One question comes before all others: **does Claude make a better page with this than without it?** The skill was once 4.2 MB with fifty-five scripts, each addition reasonable, and the sum was never shown to make a better page. Prefer replacing to adding. A sentence in `SKILL.md` is paid for in every session; a sentence in a reference only when it is read; a screen in the library almost never.
+One question comes before all others: **does Claude make a better page with this than without it?** The skill was once 4.2 MB with fifty-five scripts, each addition reasonable, and the sum was never shown to make a better page. Ask it of every proposal, whoever makes it, and say so when the answer is no: the maintainer's ideas are weighed like anybody's ([two roles](../../ARCHITECTURE.md#two-roles)). Prefer replacing to adding. A sentence in `SKILL.md` is paid for in every session; a sentence in a reference only when it is read; a screen in the library almost never.
 
 ## A screen in the library
 
@@ -13,14 +13,22 @@ One question comes before all others: **does Claude make a better page with this
 
 A screen earns its place when it shows a solution the index does not have yet. Another fine hero with one photograph does not.
 
+## A movement in the library
+
+1. Film the site: `library.mjs film <url>`. Open the sheet, and the live site if something is unclear.
+2. Add an entry to `library/moves.json`: `moment` (what kind of second it is), `does` (what one sees, in one sentence), `use` (why it works, or when it would not), `tags`, `kit` (parts that come near it).
+3. `build` is a supposition about how it was made, and is printed as one. Never state it as a fact.
+4. Do not commit the film. Run `python3 -m unittest tests.test_reference_library`.
+
 ## A part in the kit
 
 Worth it when the thing is hard to get right, when more than one kind of site could use it, and when it has no look of its own.
 
 1. Write `assets/kit/moments/<id>.js` or `surfaces/<id>.js` by the contract in [kit.md §6](../../skills/form-and-force/references/kit.md#6-adding-to-the-kit).
-2. Add its entry to `scripts/catalog.json`: `job` (what a visitor sees), `principle` (why it works), `needs`, `not`, `reduced`, `narrow`, `markup`, `tags`.
+2. Add its entry to `scripts/catalog.json`: `job` (what a visitor sees), `principle` (why it works), `needs`, `not`, `reduced`, `narrow`, `markup`, `tags`, and `also`: the words somebody would use who has never seen the part. Try them with `kit.mjs find`.
 3. Put it on a gallery page and run `node kit.mjs check` there, in a browser.
-4. Look at it, at both widths. A part that works and is ugly does not go in.
+4. Look at it, at both widths, and moving: `kit.mjs look <id>`. A part that works and is ugly does not go in.
+   Put it in a real page as well: several faults of the parts made for 0.6.1 showed only there.
 5. Code from elsewhere keeps its `origin` in the catalogue, its header, and its licence in `assets/kit/licenses/`. Run `sync_docs.py`, which writes the [notices](../../THIRD_PARTY_NOTICES.md).
 
 A page to read (`sections/`, `compositions/`) shows one construction one would not think of. A well-made ordinary section is not worth an entry.

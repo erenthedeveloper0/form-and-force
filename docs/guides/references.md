@@ -4,9 +4,9 @@ The skill can look at the best before it designs, and it can rebuild a screen yo
 
 ## What the library is
 
-An index of 125 screens from 54 award-level sites. Each entry was written by somebody who had the picture open, and says what is there, what to take from it, what role the screen has, and a few tags. The index is words only and ships with the skill. Pictures of other people's sites are never distributed: they are taken from the live page when you ask for one, and stay in `~/.form-and-force/library` on your machine.
+An index of <span data-count="screens">129</span> screens from <span data-count="sites">55</span> award-level sites, and of <span data-count="moves">22</span> movements watched on them. Each entry was written by somebody who had the picture open, and says what is there, what to take from it, what role the screen has, and a few tags. The index is words only and ships with the skill. Pictures of other people's sites are never distributed: they are taken from the live page when you ask for one, and stay in `~/.form-and-force/library` on your machine.
 
-The index says nothing about how a site moves, because it was written from still pictures. To know, open the live site.
+The screens were written from still pictures and say nothing about how a site moves. The movements are a list of their own.
 
 ## Searching
 
@@ -21,6 +21,17 @@ library.mjs look norm/1 olson-kundig/2
 ```
 
 This prints where each picture is and how the screen is built: every large line of type with its size relative to the width, leading, tracking and position, and every picture with its share of the screen. The first time, it opens the live site, which takes 10 to 40 seconds; after that it is instant. A site that has changed or gone is said to be so.
+
+## How the best move
+
+```bash
+library.mjs moves "a loader that becomes the name"
+library.mjs film studio-loop            # or any address: library.mjs film https://example.com
+```
+
+`moves` answers in words: what one sees, why it works, when it does not, and which kit part comes near it. What was *seen* is kept apart from how it was *perhaps* built, because nobody read the sites' code. `film` opens the live site and lays its first seconds and its way down the page out as one sheet. It takes about half a minute.
+
+The reason is worth taking, not the form: what would do the same work for your subject? A movement copied with its form is somebody else's signature.
 
 ## Adding your own
 
@@ -45,7 +56,7 @@ Claude opens the picture, separates what is fixed (edges, proportions, overlaps)
 library.mjs compare ./reference.png index.html --at "section.hero"
 ```
 
-It corrects masses first, then edges, sizes, crop and space, then details. Movement cannot be read from a still, so it is watched on the live site or designed anew, and the report says which.
+It corrects masses first, then edges, sizes, crop and space, then details. Movement cannot be read from a still, so the live site is filmed or the motion is designed anew, and the report says which.
 
 What should not be taken: another brand's name, pictures, texts, drawings and typefaces. A composition is free to learn from; its content is not.
 

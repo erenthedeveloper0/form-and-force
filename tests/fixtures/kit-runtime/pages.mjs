@@ -10,7 +10,7 @@ const { launch, serve, sleep } = await import(browserMjs);
 const CSS = `*{box-sizing:border-box}body{margin:0;font:20px/1.4 system-ui}img{display:block;max-width:100%}.gap{height:180vh}
 :root{--dur-scene:900ms;--dur-move:400ms;--ease-enter:cubic-bezier(0.16,1,0.3,1);--stagger-step:80ms;--stagger-decay:0.8}`;
 const html = (name, body, { script = '<script type="module" src="ff-kit/ff-kit.js"></script>', attrs = '', css = '' } = {}) =>
-  fs.writeFileSync(path.join(site, name), `<!doctype html><html lang="en"${attrs}><head><meta charset="utf-8"><title>t</title><link rel="stylesheet" href="ff-kit/ff-kit.css"><style>${CSS}${css}</style>${script}</head><body>${body}</body></html>`);
+  fs.writeFileSync(path.join(site, name), `<!doctype html><html lang="en"${attrs}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t</title><link rel="stylesheet" href="ff-kit/ff-kit.css"><style>${CSS}${css}</style>${script}</head><body>${body}</body></html>`);
 
 const srv = await serve(path.join(site, 'index.html'));
 const browser = await launch('test');
@@ -157,6 +157,57 @@ window.destroyAll = destroyAll; mountAll();</script>` });
     out.bare = await page.evaluate(() => [...document.scripts].filter((s) => s.src.includes('jsdelivr') && !(s.integrity.startsWith('sha384-') && s.crossOrigin === 'anonymous')).length);
     out.css = await page.evaluate(() => { const l = document.createElement('div'); l.setAttribute('data-lenis-prevent', ''); document.body.append(l); document.documentElement.classList.add('lenis-stopped'); return [getComputedStyle(document.documentElement).overflowY, getComputedStyle(l).overscrollBehaviorY]; });
     out.after = await page.evaluate(() => { window.destroyAll(); return { lenis: !!window.ffLenis, cls: document.documentElement.classList.contains('lenis') }; });
+    return out;
+  },
+  // An opening tells the truth about what has arrived, never holds the page, hands its piece over, and comes once.
+  async opening() {
+    const HEAD = `<script>try{sessionStorage.ffOpened||matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('ff-opening')}catch(e){}</script>`;
+    const make = (name, opts, wait, more = '') => html(name, `<style>[data-ff="opening"]{background:#102030;color:#fff}</style><div data-ff="opening" data-ff-opts='${JSON.stringify(opts)}'><span id="piece" style="font-size:120px" data-ff-into="#name" data-ff-load="fill">Mareel</span></div>
+<header><a id="name" href="#x" style="font-size:30px">Mareel</a></header>${H1}<img src="placeholders/none-such.svg" alt="" width="40" height="40" style="opacity:0">${more}<div class="gap"></div>`, { script: `${HEAD}<script>window.t0=performance.now();window.ffWaits=[${wait}];document.addEventListener('ff:open',()=>{window.left=performance.now()-window.t0});document.addEventListener('ff:opened',()=>{window.gone=performance.now()-window.t0})</script><script type="module" src="ff-kit/ff-kit.js"></script>` });
+    const gone = (page, ms = 9000) => until(page, () => window.gone > 0, null, ms), state = (page) => page.evaluate(() => { const h = document.querySelector('[data-ff="opening"]'); return { shown: getComputedStyle(h).display !== 'none' && !h.hidden, name: getComputedStyle(document.querySelector('#name')).opacity, h1: document.querySelector('h1').dataset.ffMounted || '', cls: [...document.documentElement.classList].filter((c) => c.startsWith('ff-opening')), piece: document.querySelector('#piece').innerHTML, at: Math.round(window.left || 0) }; });
+    const out = {};
+    make('waits.html', { least: 0.2, most: 8 }, 'new Promise((r)=>setTimeout(r,1500))');
+    let page = await open('waits.html', { ready: false }); await sleep(500);
+    out.during = await page.evaluate(() => ({ cover: getComputedStyle(document.querySelector('[data-ff="opening"]')).display, ground: getComputedStyle(document.querySelector('.ff-op-ground')).backgroundColor, name: getComputedStyle(document.querySelector('#name')).opacity, loaded: +document.querySelector('[data-ff="opening"]').style.getPropertyValue('--ff-loaded'), h1: document.querySelector('h1').dataset.ffMounted || '', hidden: document.querySelector('[data-ff="opening"]').getAttribute('aria-hidden') }));
+    out.went = await gone(page); out.after = await state(page);
+    await page.reload({ waitUntil: 'load' }); await sleep(500); out.again = await state(page);
+    make('stuck.html', { least: 0.2, most: 1.2 }, 'new Promise(()=>{}),Promise.reject(new Error("no"))');
+    page = await open('stuck.html', { ready: false }); out.stuck = await gone(page, 6000); out.stuckAt = (await state(page)).at;
+    make('key.html', { least: 0.2, most: 30 }, 'new Promise(()=>{})');
+    page = await open('key.html', { ready: false }); await sleep(600); await page.keyboard.press('Escape'); out.key = await gone(page, 4000);
+    page = await open('waits.html', { ready: false, reducedMotion: 'reduce' }); await sleep(300); out.reduced = await state(page);
+    // The kit never comes: the cover goes by itself.
+    make('alone.html', {}, ''); page = await open('waits.html', { ready: false, init: () => {} });
+    out.css = await page.evaluate(async () => { const t = await (await fetch('ff-kit/ff-kit.css')).text(); return /ff-opening-over 0s linear [\d.]+s forwards/.test(t); });
+    page = await open('key.html', { ready: false }); await sleep(400); await page.evaluate(() => window.ffKit.destroyAll()); await sleep(100);
+    out.destroyed = { ...(await state(page)), left: await page.evaluate(() => document.querySelectorAll('.ff-op-ground,.ff-op-fly,.ff-op-pale').length) };
+    return out;
+  },
+  // The cover between two pages of an app: over the page while it changes, gone afterwards, and a second call does not stack.
+  async turn() {
+    html('turn.html', `<div data-ff="page-transition" data-ff-opts='{"way":"tide"}'></div><main><h1>One</h1></main>`);
+    const page = await open('turn.html');
+    return page.evaluate(async () => { const v = document.querySelector('.ff-veil'), p = document.querySelector('[data-ff]').ffPart, seen = {}; seen.before = getComputedStyle(v).visibility; const a = p.turn(async () => { seen.during = [getComputedStyle(v).visibility, v.style.clipPath]; document.querySelector('h1').textContent = 'Two'; }); const b = p.turn(() => { seen.twice = true; }); await Promise.all([a, b]); seen.after = getComputedStyle(v).visibility; seen.title = document.querySelector('h1').textContent; return seen; });
+  },
+  // Things that walk: the focus brings one to the middle, its button holds them, and they are put back where they stood.
+  async walk() {
+    html('walk.html', `<section data-ff="procession" data-ff-opts='{"rest":0.1,"step":0.4}'><h1>Name</h1><ul data-ff-things>${PICTURES.map((p, i) => `<li><a href="#${i}"><img src="${p}" alt="Thing ${i}" width="200" height="150"></a></li>`).join('')}</ul></section>`);
+    const page = await open('walk.html'), at = () => page.$$eval('[data-ff-things] > li', (l) => l.map((n) => Math.round(n.getBoundingClientRect().left + n.offsetWidth / 2)));
+    const out = {}, a = await at(); await played(page, 1100); const b = await at(); out.walks = a.some((v, i) => Math.abs(v - b[i]) > 20);
+    await page.click('.ff-pause'); await played(page, 1600); const c = await at(); await played(page, 500); const d = await at(); out.held = c.every((v, i) => v < 0 || v > 1280 || Math.abs(v - d[i]) < 3);   // one that is out of the picture may stand at either end of the way
+    await page.keyboard.press('Shift+Tab'); await played(page, 2200); out.focus = await page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - innerWidth / 2) / innerWidth; });
+    out.left = await page.evaluate(() => { window.ffKit.destroyAll(); return { styles: [...document.querySelectorAll('[data-ff-things] > li')].filter((n) => n.style.transform || n.style.visibility).length, buttons: document.querySelectorAll('.ff-pause').length }; });
+    return out;
+  },
+  // Type that is drawn gives the page its own text back: written to the end, selected and read as before.
+  async words() {
+    html('words.html', `<p id="w" data-ff="written" data-ff-opts='{"seconds":2}' style="font:italic 90px cursive">Ada Brandt</p><p id="l" data-ff="liquid-mark" data-ff-opts='{"seconds":0.7}' style="font:900 90px system-ui">Tide</p>`);
+    const page = await open('words.html', { ready: false }); await until(page, () => document.querySelector('#w').classList.contains('is-live')); const out = { early: await page.evaluate(() => [document.querySelector('#w').classList.contains('is-live'), document.querySelector('#w').textContent, document.querySelector('#l').textContent]) };
+    out.written = await until(page, () => !document.querySelector('#w').classList.contains('is-live')); out.stands = await until(page, () => document.querySelector('#l').classList.contains('is-still'), null, 12000);
+    html('narrow.html', `<h1 id="m" data-ff="liquid-mark" style="font:900 140px system-ui;margin:0">Tides</h1><p data-ff="written" data-ff-opts='{"start":"held"}' style="font:italic 90px cursive;margin:0;white-space:nowrap;width:390px">Ada B</p>`);
+    const phone = await open('narrow.html', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, ready: false }); await until(phone, () => document.querySelector('#m').dataset.ffMounted === '1'); await sleep(300); out.phone = await phone.evaluate(() => ({ wide: innerWidth, sheets: [...document.querySelectorAll('.ff-lm-trim,.ff-wr-trim')].map((n) => n.getBoundingClientRect().right <= document.documentElement.clientWidth + 0.5) }));
+    out.tint = await phone.evaluate(() => { const m = document.querySelector('#m'); m.style.color = 'rgb(255, 0, 0)'; m.ffPart.tint(); return typeof m.ffPart.tint; });
+    out.paint = await page.evaluate(() => ['#w', '#l'].map((s) => getComputedStyle(document.querySelector(s)).webkitTextFillColor)); out.text = await page.evaluate(() => { window.ffKit.destroyAll(); return ['#w', '#l'].map((s) => document.querySelector(s).innerHTML); });
     return out;
   },
   // A change of page is a cut under reduced motion, by the system's setting or the page's own.

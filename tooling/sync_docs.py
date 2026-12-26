@@ -93,6 +93,7 @@ def counts():
         "shared-modules": len(scripts) - len(tools),
         "sites": len(sites),
         "screens": sum(len(s["screens"]) for s in sites),
+        "moves": len(data("library", "moves.json")["moves"]),
         "patterns": len(list(atlas())),
         "kit": len(kinds),
     }

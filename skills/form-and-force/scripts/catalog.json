@@ -86,7 +86,8 @@
     "cinematic",
     "luxurious",
     "webgl"
-   ]
+   ],
+   "also": "3d object turning, rotate, spin a product, photo studio, turntable, three.js scene, render, showroom"
   },
   {
    "id": "lines-mask",
@@ -129,7 +130,8 @@
     "gsap",
     "splittext",
     "scrolltrigger"
-   ]
+   ],
+   "also": "text reveal, line by line, headline animation, slide up text, masked text, split text"
   },
   {
    "id": "type-weight",
@@ -167,7 +169,8 @@
     "gsap",
     "splittext",
     "scrolltrigger"
-   ]
+   ],
+   "also": "interactive letters, variable font, letters that react to the mouse, hover on text"
   },
   {
    "id": "pinned-steps",
@@ -209,7 +212,8 @@
     "split-screen",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "scrollytelling, sticky section, how it works, step by step, feature walkthrough"
   },
   {
    "id": "horizontal-track",
@@ -245,7 +249,8 @@
     "image-first",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "horizontal scroll, sideways gallery, side scrolling"
   },
   {
    "id": "clip-reveal",
@@ -287,7 +292,8 @@
     "image-first",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "image reveal, photo entrance, curtain on a picture, unveil"
   },
   {
    "id": "zoom-through",
@@ -331,7 +337,8 @@
     "immersive",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "expanding video, picture grows to full screen, scale up on scroll, zoom in"
   },
   {
    "id": "frame-drift",
@@ -372,7 +379,8 @@
     "image-first",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "parallax, depth, moving photos"
   },
   {
    "id": "flip-index",
@@ -407,7 +415,8 @@
     "dense",
     "gsap",
     "flip"
-   ]
+   ],
+   "also": "filter projects, switch between grid and list, rearranging, sorting animation, layout change"
   },
   {
    "id": "hover-preview",
@@ -442,7 +451,8 @@
     "tabular",
     "sparse",
     "gsap"
-   ]
+   ],
+   "also": "project list, picture on hover, thumbnail follows the mouse, client list"
   },
   {
    "id": "image-trail",
@@ -473,7 +483,8 @@
     "playful",
     "collage",
     "gsap"
-   ]
+   ],
+   "also": "pictures follow the mouse, trail, spilling photos"
   },
   {
    "id": "draw-line",
@@ -513,7 +524,8 @@
     "svg",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "line drawing, self drawing svg, route, path drawing, stroke animation"
   },
   {
    "id": "contour",
@@ -551,7 +563,8 @@
     "minimal",
     "full-bleed",
     "webgl"
-   ]
+   ],
+   "also": "topographic map, mountain, height lines, landscape lines"
   },
   {
    "id": "dither",
@@ -587,7 +600,8 @@
     "industrial",
     "full-bleed",
     "webgl"
-   ]
+   ],
+   "also": "bitmap, pixel print, retro, two colour photograph, grain"
   },
   {
    "id": "image-displace",
@@ -619,7 +633,8 @@
     "cinematic",
     "image-first",
     "webgl"
-   ]
+   ],
+   "also": "ripple, water distortion, wobbling picture, warp, hover distortion"
   },
   {
    "id": "image-dissolve",
@@ -656,7 +671,8 @@
     "image-first",
     "layered",
     "webgl"
-   ]
+   ],
+   "also": "crossfade, blend between pictures, picture change, morph photographs"
   },
   {
    "id": "point-field",
@@ -687,7 +703,8 @@
     "oversized-type",
     "typographic",
     "canvas2d"
-   ]
+   ],
+   "also": "particles, particle text, dots forming a word, swarm"
   },
   {
    "id": "ink-trail",
@@ -719,7 +736,8 @@
     "playful",
     "immersive",
     "webgl"
-   ]
+   ],
+   "also": "ink, brush, paint with the mouse, watercolour, smoke"
   },
   {
    "id": "menu-overlay",
@@ -754,21 +772,22 @@
     "oversized-type",
     "gsap",
     "css"
-   ]
+   ],
+   "also": "fullscreen menu, hamburger menu, big navigation, mobile menu"
   },
   {
    "id": "page-transition",
-   "name": "Veil page transition",
+   "name": "A cover from page to page",
    "kind": "moment",
-   "job": "Leaving the page, a panel in the page's colour wipes over it; the next page opens covered and the panel wipes off. Same-origin links only; never waits more than 1.2 s.",
-   "principle": "Moving between pages is covered by one continuous veil, so a multi-page site feels like one place.",
+   "job": "Leaving a page, a cover in the page's colour comes over it in one of six shapes (a straight edge, cloth, a wave, strips, a hole that closes on what was pressed, a slit); the next page opens under it and it goes. Or the picture that was pressed travels into the next page by itself. Works across documents and, by one call, in an app's router; never waits more than 1.2 s.",
+   "principle": "Moving between pages is one movement with one direction, so a site of many pages feels like one place.",
    "needs": "A site of more than one page, and the one-line head script on every page that should open covered (kit.mjs show page-transition).",
-   "not": "Do not add it to a one-page site or with a curtain loader",
+   "not": "Do not add it to a one-page site, or where people go back and forth quickly",
    "reduced": "Links navigate at once; no page opens covered.",
    "narrow": "Runs.",
    "cost": "low",
    "webgl": 0,
-   "markup": "<body data-ff=\"page-transition\" data-ff-opts='{\"from\":\"bottom\"}'>…</body>  (and in every <head>: <script>try{sessionStorage.getItem('ff-veil')&&document.documentElement.classList.add('ff-arrive')}catch(e){}</script>)",
+   "markup": "<body data-ff=\"page-transition\" data-ff-opts='{\"way\":\"bow\",\"from\":\"bottom\"}'>…</body>  (and in every <head>: <script>try{sessionStorage.getItem('ff-veil')&&document.documentElement.classList.add('ff-arrive')}catch(e){}</script>)",
    "source": "assets/kit/moments/page-transition.js",
    "tags": [
     "arrival",
@@ -785,7 +804,8 @@
     "cinematic",
     "minimal",
     "gsap"
-   ]
+   ],
+   "also": "route change, page change, curtain, wipe, barba, view transition, leaving a page, between two pages, from one page to the next"
   },
   {
    "id": "index-table",
@@ -901,7 +921,8 @@
     "gsap",
     "splittext",
     "scrolltrigger"
-   ]
+   ],
+   "also": "text fills on scroll, reading progress, words light up, highlighted statement, manifesto"
   },
   {
    "id": "observer-slides",
@@ -952,7 +973,8 @@
     "gsap",
     "scrolltrigger",
     "observer"
-   ]
+   ],
+   "also": "full page slides, one section at a time, scroll snapping, chapters"
   },
   {
    "id": "shared-detail",
@@ -997,7 +1019,8 @@
     "columns",
     "gsap",
     "flip"
-   ]
+   ],
+   "also": "open a project, card expands, shared element, gallery to detail, picture grows into page"
   },
   {
    "id": "aperture-pass",
@@ -1044,7 +1067,8 @@
     "gsap",
     "scrolltrigger",
     "svg"
-   ]
+   ],
+   "also": "text mask, picture inside letters, fly through a letter, video in type"
   },
   {
    "id": "compare",
@@ -1091,7 +1115,8 @@
     "css",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "before and after, comparison slider, restoration, renovation"
   },
   {
    "id": "drag-strip",
@@ -1139,7 +1164,8 @@
     "gsap",
     "inertia",
     "css"
-   ]
+   ],
+   "also": "swipe, draggable row, throw, carousel, slider"
   },
   {
    "id": "liquid-reveal",
@@ -1187,7 +1213,8 @@
     "immersive",
     "layered",
     "webgl"
-   ]
+   ],
+   "also": "brush away, scratch, reveal under the cursor, x-ray, second picture underneath"
   },
   {
    "id": "lens",
@@ -1234,7 +1261,8 @@
     "image-first",
     "full-bleed",
     "webgl"
-   ]
+   ],
+   "also": "magnifier, zoom in, detail, loupe, inspect"
   },
   {
    "id": "disperse",
@@ -1285,7 +1313,8 @@
     "webgl",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "explode, dust, shatter, particles from a photograph, disintegrate"
   },
   {
    "id": "material-seam",
@@ -1325,7 +1354,8 @@
     "image-first",
     "layered",
     "webgl"
-   ]
+   ],
+   "also": "torn paper edge, burnt edge, wet edge, frost, section edge"
   },
   {
    "id": "hung-prints",
@@ -1372,7 +1402,8 @@
     "sparse",
     "horizontal",
     "webgl"
-   ]
+   ],
+   "also": "paper, laundry line, wind, exhibition wall, sheets, fabric"
   },
   {
    "id": "set-in-words",
@@ -1413,7 +1444,8 @@
     "typographic",
     "image-first",
     "webgl"
-   ]
+   ],
+   "also": "text portrait, picture made of text, letters form a photograph"
   },
   {
    "id": "raking-light",
@@ -1462,7 +1494,8 @@
     "image-first",
     "immersive",
     "webgl"
-   ]
+   ],
+   "also": "relief, texture, stone, fabric surface, torch, flashlight, bump"
   },
   {
    "id": "assemble",
@@ -1503,7 +1536,8 @@
     "asymmetric",
     "gsap",
     "svg"
-   ]
+   ],
+   "also": "builder intro, construction, layout being built, designer at work"
   },
   {
    "id": "grid-entrance",
@@ -1553,7 +1587,8 @@
     "typographic",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "swiss grid, layout reveal, columns, blueprint intro"
   },
   {
    "id": "staged-subject",
@@ -1603,7 +1638,8 @@
     "image-first",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "product travels between sections, sticky picture, moving image, persistent object"
   },
   {
    "id": "depth-type",
@@ -1650,7 +1686,8 @@
     "gsap",
     "scrolltrigger",
     "css"
-   ]
+   ],
+   "also": "fly through text, 3d text corridor, words in space, tunnel"
   },
   {
    "id": "path-traveller",
@@ -1701,7 +1738,8 @@
     "scrolltrigger",
     "motionpath",
     "svg"
-   ]
+   ],
+   "also": "route, journey, moving marker, delivery, trip, travel map"
   },
   {
    "id": "time-rail",
@@ -1748,7 +1786,8 @@
     "sparse",
     "gsap",
     "css"
-   ]
+   ],
+   "also": "timeline, history, years, chronology, milestones"
   },
   {
    "id": "open-plane",
@@ -1799,7 +1838,8 @@
     "immersive",
     "gsap",
     "flip"
-   ]
+   ],
+   "also": "infinite canvas, moodboard, pan around, drag in all directions, scattered pictures"
   },
   {
    "id": "slice-shift",
@@ -1848,7 +1888,8 @@
     "gsap",
     "scrolltrigger",
     "css"
-   ]
+   ],
+   "also": "strips, blinds, slats, sliced picture, glitch free split"
   },
   {
    "id": "one-of-many",
@@ -1897,7 +1938,8 @@
     "collage",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "photo wall, zoom into one picture, mosaic, crowd to one"
   },
   {
    "id": "shape-shift",
@@ -1948,7 +1990,8 @@
     "scrolltrigger",
     "morphsvg",
     "svg"
-   ]
+   ],
+   "also": "morph, icon morph, outline changes, svg morph, logo morph"
   },
   {
    "id": "plate-register",
@@ -1992,7 +2035,8 @@
     "gsap",
     "scrolltrigger",
     "css"
-   ]
+   ],
+   "also": "print, cmyk, riso, misregistration, screen print, press"
   },
   {
    "id": "telegram-type",
@@ -2039,7 +2083,8 @@
     "gsap",
     "scrolltrigger",
     "splittext"
-   ]
+   ],
+   "also": "text spreads apart, letter by letter, sentence expands, words move apart"
   },
   {
    "id": "to-drawing",
@@ -2088,7 +2133,8 @@
     "gsap",
     "scrolltrigger",
     "svg"
-   ]
+   ],
+   "also": "photo to sketch, technical drawing, wireframe, outline, plan from photograph"
   },
   {
    "id": "title-river",
@@ -2135,7 +2181,8 @@
     "image-first",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "title splits, images flow out of the headline, photo stream"
   },
   {
    "id": "part-lines",
@@ -2176,7 +2223,8 @@
     "typographic",
     "gsap",
     "css"
-   ]
+   ],
+   "also": "inline list, accordion in text, expanding names, clients in a paragraph"
   },
   {
    "id": "regroup",
@@ -2219,7 +2267,8 @@
     "dense",
     "gsap",
     "css"
-   ]
+   ],
+   "also": "scatter plot of works, sort by year, filter, data arrangement"
   },
   {
    "id": "view-travel",
@@ -2265,7 +2314,8 @@
     "image-first",
     "gsap",
     "css"
-   ]
+   ],
+   "also": "hotspots, parts of a product, annotated picture, features on a photo, anatomy"
   },
   {
    "id": "cost-lines",
@@ -2303,7 +2353,8 @@
     "split-screen",
     "gsap",
     "svg"
-   ]
+   ],
+   "also": "pricing calculator, usage based price, plans, price graph, tariffs"
   },
   {
    "id": "open-hours",
@@ -2343,7 +2394,8 @@
     "sparse",
     "gsap",
     "css"
-   ]
+   ],
+   "also": "opening times, open now, clock, today, business hours"
   },
   {
    "id": "broadsheet",
@@ -2652,7 +2704,8 @@
     "immersive",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "zoom out, step back, camera pulls away, from detail to whole, screen inside laptop"
   },
   {
    "id": "letter-flood",
@@ -2702,7 +2755,8 @@
     "typographic",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "colour floods the screen, zoom into a letter, colour transition"
   },
   {
    "id": "through-type",
@@ -2751,7 +2805,8 @@
     "typographic",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "falling object, drop, gravity, text makes room"
   },
   {
    "id": "full-stop",
@@ -2800,7 +2855,8 @@
     "typographic",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "dot, bouncing ball, sentence builds up, period"
   },
   {
    "id": "panels-lock",
@@ -2849,7 +2905,8 @@
     "dense",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "dashboard assembles, interface comes together, app screen, ui panels"
   },
   {
    "id": "into-the-mark",
@@ -2897,7 +2954,8 @@
     "immersive",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "logo becomes a window, fly through the logo, portal, symbol"
   },
   {
    "id": "two-windows",
@@ -2947,7 +3005,8 @@
     "immersive",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "doors open, window view, walk in, architecture view, gates"
   },
   {
    "id": "through-cloud",
@@ -2997,7 +3056,8 @@
     "layered",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "sky, clouds, descend, plane, weather, fog"
   },
   {
    "id": "drum",
@@ -3048,7 +3108,8 @@
     "split-screen",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "rotating list, wheel picker, slot machine, rolling names, cylinder of text"
   },
   {
    "id": "rising-columns",
@@ -3099,7 +3160,8 @@
     "layered",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "bars fill, progress, growing blocks, statistics, columns"
   },
   {
    "id": "tabs",
@@ -3148,7 +3210,8 @@
     "split-screen",
     "columns",
     "css"
-   ]
+   ],
+   "also": "tab panel, switcher, segmented, testimonials"
   },
   {
    "id": "form-states",
@@ -3195,7 +3258,8 @@
     "sparse",
     "columns",
     "css"
-   ]
+   ],
+   "also": "validation, error messages, contact form, sign up, input"
   },
   {
    "id": "lightbox",
@@ -3239,7 +3303,8 @@
     "image-first",
     "full-bleed",
     "css"
-   ]
+   ],
+   "also": "enlarge photo, full screen picture, photo viewer, gallery overlay, modal picture"
   },
   {
    "id": "split-flap",
@@ -3289,7 +3354,8 @@
     "css",
     "gsap",
     "scrolltrigger"
-   ]
+   ],
+   "also": "departure board, airport, flip numbers, counter, countdown, train station"
   },
   {
    "id": "held-side",
@@ -3335,7 +3401,8 @@
     "sticky",
     "asymmetric",
     "css"
-   ]
+   ],
+   "also": "sticky column, two columns, fixed left side, split scroll"
   },
   {
    "id": "read-the-picture",
@@ -3380,7 +3447,8 @@
     "css",
     "svg",
     "observer"
-   ]
+   ],
+   "also": "captions that point, annotated photo, footnotes to an image, hotspots"
   },
   {
    "id": "thumb-index",
@@ -3421,7 +3489,8 @@
     "typographic",
     "sticky",
     "css"
-   ]
+   ],
+   "also": "side navigation, chapters, table of contents, scroll progress, section markers"
   },
   {
    "id": "as-long-as-you-have",
@@ -3458,7 +3527,8 @@
     "centred",
     "columns",
     "css"
-   ]
+   ],
+   "also": "reading time, short and long version, summary, length of text"
   },
   {
    "id": "live-sentence",
@@ -3499,7 +3569,217 @@
     "oversized-type",
     "sparse",
     "css"
-   ]
+   ],
+   "also": "calculator, fill in the blanks, quote, estimate, mad libs, natural language form"
+  },
+  {
+   "id": "opening",
+   "name": "The opening that becomes the page",
+   "kind": "moment",
+   "job": "A preloader that is the first form of something that stays: the mark, the headline or a picture stands there while the page gets ready, shows how far it is, then goes to its own place as the cover leaves in one of seven shapes.",
+   "principle": "Waiting that turns into the page is not waiting: the eye is already on the thing when it arrives, so nothing is thrown away.",
+   "needs": "Something worth waiting for (heavy first pictures, a scene, faces that must be there) and one thing on the first screen that can carry the visitor over.",
+   "not": "Not on a page that is ready at once, on a shop, a tool or a document people return to, or as a number counting to a hundred for its own sake",
+   "reduced": "No opening: the page is simply there.",
+   "narrow": "Runs; the pieces go to the places they have on the small screen.",
+   "cost": "low",
+   "webgl": 0,
+   "gsap": [],
+   "markup": "<div data-ff=\"opening\" data-ff-opts='{\"leave\":\"bow\"}'><span class=\"wordmark\" data-ff-into=\".site-head .wordmark\" data-ff-load=\"fill\">Name</span></div>",
+   "avoidWith": [
+    "pull-back"
+   ],
+   "source": "assets/kit/moments/opening.js",
+   "tags": [
+    "opening",
+    "load",
+    "transition",
+    "brand",
+    "portfolio",
+    "studio",
+    "campaign",
+    "experimental",
+    "cinematic",
+    "place",
+    "hero",
+    "full-bleed",
+    "loader",
+    "arrival",
+    "type",
+    "photo",
+    "gsap",
+    "preloader",
+    "reveal"
+   ],
+   "also": "intro, intro animation, first visit, splash screen, loading screen, page load, percent counter, logo reveal, entrance, start of the site, welcome screen, spinner, before the site appears"
+  },
+  {
+   "id": "procession",
+   "name": "Things walking over the name",
+   "kind": "moment",
+   "job": "A gallery of cut-out things that walk one behind the other along a drawn path across the first screen, over the name they belong to. They step, rest, lean into the slope and swing when they stop, and the hand can pull the whole line.",
+   "principle": "Weight makes them things and not pictures: each answers the one before it a little late, and what is late is what is heavy.",
+   "needs": "Five to twelve pictures of single objects with a transparent ground, lit from one side, and a path that goes somewhere on this page.",
+   "not": "Not for photographs with their backgrounds left on, and not for things whose order or names must be read quickly",
+   "reduced": "The things in a row that scrolls sideways, under the name.",
+   "narrow": "Runs; fewer are on the way at once, and a sideways drag moves them.",
+   "cost": "low",
+   "webgl": 0,
+   "gsap": [],
+   "markup": "<section data-ff=\"procession\" data-ff-opts='{\"path\":\"M-10,18 C25,5 45,45 60,55 S95,90 112,70\"}'><h1>…</h1><ul data-ff-things><li><a href=\"…\"><img src=\"book.webp\" alt=\"…\"></a></li>…</ul></section>",
+   "avoidWith": [
+    "coil",
+    "image-trail"
+   ],
+   "source": "assets/kit/moments/procession.js",
+   "tags": [
+    "gallery",
+    "object",
+    "opening",
+    "hero",
+    "studio",
+    "portfolio",
+    "commerce",
+    "brand",
+    "culture",
+    "collage",
+    "playful",
+    "experimental",
+    "layered",
+    "oversized-type",
+    "drag",
+    "keyboard",
+    "work-index",
+    "time",
+    "inertia",
+    "gsap",
+    "carousel",
+    "cut-out",
+    "path",
+    "slider"
+   ],
+   "also": "parade, conveyor belt, floating objects, products moving past, one after another, cut-out objects, clothes line, things float across the logo, marching, hero carousel, rolling past, carousel of products"
+  },
+  {
+   "id": "waterline",
+   "name": "The seam between two sections, under tension",
+   "kind": "moment",
+   "job": "The edge where one ground meets the next behaves like a stretched line: scrolling past sets it swinging, a hand that crosses it plucks it, and it comes to rest straight.",
+   "principle": "The page answers the speed the reader brings, at the one place where a page usually does nothing: between two sections.",
+   "needs": "Two sections on plain grounds of different colours, and a subject with something soft in it: water, cloth, sound, food, a body.",
+   "not": "Not at every seam, not for a hard or exact subject, and not where the ground above is a picture",
+   "reduced": "A straight edge.",
+   "narrow": "Runs, at a little over half the reach.",
+   "cost": "low",
+   "webgl": 0,
+   "markup": "<section data-ff=\"waterline\"> … </section>",
+   "avoidWith": [],
+   "source": "assets/kit/moments/waterline.js",
+   "tags": [
+    "transition",
+    "ground",
+    "edge",
+    "brand",
+    "campaign",
+    "studio",
+    "commerce",
+    "place",
+    "portfolio",
+    "playful",
+    "organic",
+    "soft",
+    "scroll",
+    "pointer",
+    "svg",
+    "full-bleed",
+    "layout",
+    "wave",
+    "elastic",
+    "divider"
+   ],
+   "also": "wave divider, curved section edge, wobbly edge, elastic line, cloth, water between sections, jelly"
+  },
+  {
+   "id": "tall-lines",
+   "name": "Lines that share one height",
+   "kind": "moment",
+   "job": "Two to five short lines, each as wide as the page, share one height: the one being said stands tall, the others are pressed flat under it, and the scroll or the hand passes the height on.",
+   "principle": "Emphasis is taken from somewhere: when one word grows the others have to give, so the order is felt and not only read.",
+   "needs": "A few short words that belong together (steps, a claim in parts, what a place does) and a heavy, narrow face without fine strokes.",
+   "not": "Not for a sentence, not in a face with contrast, and not on a quiet page: this is a poster",
+   "reduced": "All lines at an equal share.",
+   "narrow": "Runs with the scroll; letters stand taller.",
+   "cost": "low",
+   "webgl": 0,
+   "gsap": [
+    "ScrollTrigger"
+   ],
+   "markup": "<h2 data-ff=\"tall-lines\"><span data-ff-line>Cut</span> <span data-ff-line>Sew</span> <span data-ff-line>Wear</span></h2>",
+   "avoidWith": [
+    "type-weight",
+    "letter-flood"
+   ],
+   "source": "assets/kit/moments/tall-lines.js",
+   "tags": [
+    "type",
+    "typographic",
+    "oversized-type",
+    "statement",
+    "process",
+    "campaign",
+    "brand",
+    "studio",
+    "editorial",
+    "commerce",
+    "brutal",
+    "full-bleed",
+    "scroll",
+    "hover",
+    "gsap",
+    "scrolltrigger",
+    "kinetic",
+    "poster",
+    "stretch"
+   ],
+   "also": "stretched letters, elastic type, huge words, poster typography, variable height, condensed, kinetic typography, stretchy text"
+  },
+  {
+   "id": "hand-label",
+   "name": "The word the pointer carries",
+   "kind": "moment",
+   "job": "Inside one region the pointer carries a word that says what a press does here: read, drag, open until six. It hangs a little behind, leans with the speed, and changes its word with a small stretch. The system pointer stays.",
+   "principle": "The information is where the eye already is, and only for as long as it is needed.",
+   "needs": "A region where pressing does different things, or where one short fact per row is worth having at the pointer.",
+   "not": "Not as the only place something is said, not over a whole page, and not in place of the pointer itself",
+   "reduced": "No label; the links say what they are.",
+   "narrow": "No label on touch.",
+   "cost": "low",
+   "webgl": 0,
+   "gsap": [],
+   "markup": "<section data-ff=\"hand-label\"><a href=\"…\" data-ff-say=\"Read\">…</a></section>",
+   "avoidWith": [
+    "hover-preview",
+    "image-trail"
+   ],
+   "source": "assets/kit/moments/hand-label.js",
+   "tags": [
+    "pointer",
+    "hover",
+    "interface",
+    "navigation",
+    "work-index",
+    "gallery",
+    "portfolio",
+    "studio",
+    "editorial",
+    "place",
+    "minimal",
+    "index",
+    "gsap",
+    "cursor",
+    "tooltip"
+   ],
+   "also": "custom cursor, cursor text, follow the mouse, view label, drag hint, pointer label"
   },
   {
    "id": "dot-terrain",
@@ -3543,7 +3823,8 @@
     "full-bleed",
     "layered",
     "webgl"
-   ]
+   ],
+   "also": "lidar, point cloud, landscape, mountains, scan, relief"
   },
   {
    "id": "engraving",
@@ -3583,7 +3864,8 @@
     "severe",
     "full-bleed",
     "webgl"
-   ]
+   ],
+   "also": "banknote, etching, line art, woodcut, vintage print"
   },
   {
    "id": "halftone",
@@ -3623,7 +3905,8 @@
     "brutal",
     "full-bleed",
     "webgl"
-   ]
+   ],
+   "also": "newspaper, comic, pop art, printed dots, raster"
   },
   {
    "id": "reeded-glass",
@@ -3666,7 +3949,8 @@
     "layered",
     "image-first",
     "webgl"
-   ]
+   ],
+   "also": "fluted glass, ribbed, frosted glass, blurred, privacy glass"
   },
   {
    "id": "pool-light",
@@ -3705,7 +3989,8 @@
     "light",
     "full-bleed",
     "webgl"
-   ]
+   ],
+   "also": "caustics, swimming pool, underwater, sunlight in water, ripples of light"
   },
   {
    "id": "window-light",
@@ -3748,7 +4033,8 @@
     "full-bleed",
     "sparse",
     "webgl"
-   ]
+   ],
+   "also": "blinds, shadow on a wall, sun through a window, light and shadow, morning light"
   },
   {
    "id": "unfold",
@@ -3784,7 +4070,8 @@
     "centred",
     "full-bleed",
     "webgl"
-   ]
+   ],
+   "also": "folded map, folding paper, leaflet, brochure, origami"
   },
   {
    "id": "growth-rings",
@@ -3824,7 +4111,8 @@
     "full-bleed",
     "canvas2d",
     "observer"
-   ]
+   ],
+   "also": "tree rings, wood, age, history as circles, cross-section"
   },
   {
    "id": "cut-and-whole",
@@ -3868,7 +4156,8 @@
     "centred",
     "webgl",
     "observer"
-   ]
+   ],
+   "also": "section drawing, cutaway, pottery, bowl, bottle, turned object"
   },
   {
    "id": "woven-name",
@@ -3906,7 +4195,150 @@
     "full-bleed",
     "canvas2d",
     "observer"
-   ]
+   ],
+   "also": "textile, weaving, fabric pattern, loom, threads"
+  },
+  {
+   "id": "liquid-mark",
+   "name": "A word or mark made of liquid",
+   "kind": "surface",
+   "job": "A word or a logo grows out of one drop, opens its counters, comes apart into letters and stands; the hand pulls it like something wet, and it can turn into other words through every shape between them. Flat, wet, or filled with a picture.",
+   "principle": "It is one body: letters that come from the same drop belong together, and the shapes between two words are as good as the words.",
+   "needs": "A heavy, round or wide face, or a mark of solid shapes, and a subject that flows, melts, mixes or grows.",
+   "not": "Not for a name set in a fine or narrow face, not for a sentence, and not because liquid is in the kit",
+   "reduced": "The page's own word stands.",
+   "narrow": "Runs at a lower resolution; the finger pulls.",
+   "cost": "mid",
+   "webgl": 1,
+   "markup": "<h1 data-ff=\"liquid-mark\" data-ff-opts='{\"words\":[\"tide\",\"salt\"],\"wet\":0.8}'>tide</h1>",
+   "avoidWith": [
+    "liquid-reveal",
+    "ink-trail"
+   ],
+   "source": "assets/kit/surfaces/liquid-mark.js",
+   "tags": [
+    "type",
+    "oversized-type",
+    "typographic",
+    "opening",
+    "hero",
+    "load",
+    "loader",
+    "brand",
+    "campaign",
+    "studio",
+    "portfolio",
+    "commerce",
+    "experimental",
+    "playful",
+    "organic",
+    "warm",
+    "statement",
+    "footer",
+    "pointer",
+    "webgl",
+    "generative",
+    "morph",
+    "blob",
+    "logo",
+    "fluid"
+   ],
+   "also": "water, drop, blob, metaballs, melting logo, morphing words, gooey text, brand name in liquid, fluid letters, honey, mercury, ink drop, logo reveal"
+  },
+  {
+   "id": "written",
+   "name": "Words written by a hand",
+   "kind": "surface",
+   "job": "A name, a note or a signature is written by a pen as wide as the stroke is at each point: strokes in the order of a hand, slower in the bends, lifted between them. Works with any script face or a picture of a real signature; nothing has to be drawn as a path.",
+   "principle": "The order and the pace are a hand's, so it reads as somebody writing and not as a line being uncovered.",
+   "needs": "A few words somebody would have written by hand, in a real script face, or a signature on a transparent ground.",
+   "not": "Not for headlines in a book face, not for more than a line or two, and not where the words must be read at once",
+   "reduced": "The words stand.",
+   "narrow": "Runs.",
+   "cost": "low",
+   "webgl": 0,
+   "dpr": "2 device pixels per CSS pixel, not 1.5: when the pen has gone the real letters stand there, and no edge may change",
+   "markup": "<p data-ff=\"written\">with love, Ada</p>",
+   "avoidWith": [
+    "draw-line"
+   ],
+   "source": "assets/kit/surfaces/written.js",
+   "tags": [
+    "type",
+    "typographic",
+    "drawing",
+    "about",
+    "story",
+    "statement",
+    "footer",
+    "editorial",
+    "portfolio",
+    "brand",
+    "commerce",
+    "studio",
+    "place",
+    "warm",
+    "luxurious",
+    "enter",
+    "time",
+    "canvas2d",
+    "handwriting",
+    "signature",
+    "pen",
+    "script"
+   ],
+   "also": "autograph, handwritten note, signing, pen, cursive, calligraphy, brush lettering, letter, thank you note"
+  },
+  {
+   "id": "coil",
+   "name": "Pictures on a coil in the room",
+   "kind": "surface",
+   "job": "A set of pictures on a curved band one can turn and throw: a spiral without an end, a ring seen from a little above, or a hollow room with the pictures all round. Between the near ones one sees the backs of the far ones.",
+   "principle": "The set is one thing in space, so what comes next is already in sight, small, on the far side.",
+   "needs": "Five to sixteen pictures that can share one shape, from your own origin or one that allows CORS, and a caption each.",
+   "not": "Not where each picture must be studied or compared, and not for two or three pictures",
+   "reduced": "A row of the pictures that scrolls sideways.",
+   "narrow": "Runs; a sideways drag turns it and the page still scrolls.",
+   "cost": "mid",
+   "webgl": 1,
+   "markup": "<section data-ff=\"coil\" data-ff-opts='{\"way\":\"ring\"}'><ul><li><a href=\"…\"><img src=\"a.webp\" alt=\"…\"><span>Title, year</span></a></li>…</ul></section>",
+   "avoidWith": [
+    "procession",
+    "drum",
+    "hung-prints"
+   ],
+   "source": "assets/kit/surfaces/coil.js",
+   "tags": [
+    "gallery",
+    "photo",
+    "image",
+    "image-first",
+    "work-index",
+    "archive",
+    "portfolio",
+    "studio",
+    "brand",
+    "commerce",
+    "editorial",
+    "place",
+    "campaign",
+    "immersive",
+    "cinematic",
+    "experimental",
+    "full-bleed",
+    "drag",
+    "scroll",
+    "keyboard",
+    "inertia",
+    "3d",
+    "webgl",
+    "carousel",
+    "spiral",
+    "circular",
+    "ring",
+    "slider"
+   ],
+   "also": "cylinder gallery, helix, 3d carousel, circular gallery, spinning photographs, endless gallery, wheel of pictures, curved wall, panorama"
   },
   {
    "id": "back-of-the-book",

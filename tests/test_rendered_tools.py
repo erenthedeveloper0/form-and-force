@@ -91,6 +91,14 @@ class LookAtAPage(Rendered):
         self.assertIn("\nASKS\n", habits)
         self.assertNotIn("score", habits.lower(), "a script does not judge beauty")
 
+    def test_what_only_the_pictures_show_is_found_in_the_pictures(self):
+        said = self.look("seen-in-pixels.html", "--only", "phone")
+        faults = said.split("\nFAULTS\n", 1)[1].split("\nASKS\n")[0]
+        self.assertRegex(faults, r'cannot be read where they stand: "Lost on the light half" 1(\.\d)?:1')
+        self.assertNotIn("Read on the dark half", faults)
+        self.assertRegex(faults, r"becomes \d+ px wide on the way down .*: i#rod", "and by which element")
+        self.assertNotIn("without a name", faults, "a drawing with a label names its link")
+
     def test_one_section_can_be_seen_alone(self):
         self.look("directed.html", "--only", "desktop", "--at", "footer")
         self.assertEqual([p.name for p in Path(self.tmp, "directed.html").glob("desktop*.jpg")][:1], ["desktop.jpg"])

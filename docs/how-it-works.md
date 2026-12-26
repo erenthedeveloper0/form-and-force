@@ -8,8 +8,8 @@ your prompt
    ▼
 SKILL.md ── about 1,300 words, always read
    │
-   ├─ direction      read the brief, imagine three sites, choose one
-   ├─ references     search the library, open a few screens
+   ├─ direction      read the brief, imagine three sites, choose one; find its moment
+   ├─ references     search the library, open a few screens, watch a movement
    ├─ material       photographs, surfaces, models, drawings, a lit stage
    ├─ build          first screen and hardest moment first; the kit when a part is better
    ├─ look           every screen at three widths, as pictures
@@ -26,11 +26,11 @@ The core text is read then. The other files under `references/` are read one at 
 
 ## Direction
 
-Claude imagines three sites that differ in what one would *see*, and drops the one a competitor could use and the one that is only clever. What makes a direction usable is a first screen that can be described like a photograph. This happens in its head; ask for it if you want to choose yourself. → [Direction](guides/direction.md)
+Claude imagines three sites that differ in what one would *see*, and drops the one a competitor could use and the one that is only clever. What makes a direction usable is a first screen that can be described like a photograph, and one moment that comes from what the subject does. This happens in its head; ask for it if you want to choose yourself. What you have already decided is the direction: a doubt about it is said once, and then it is built as well as it can be. → [Direction](guides/direction.md)
 
 ## References
 
-The library holds 125 screens from 54 sites, each described by what is there, why it works and what one could take from it. A search costs a few hundred tokens. Opening a result photographs the live site on your machine, or reuses the picture taken before, and prints its measures: the size of each line of type relative to the screen, the share of it each picture covers. That is enough to rebuild a section closely, and `compare` lays the reference beside your version. → [References](guides/references.md)
+The library holds <span data-count="screens">129</span> screens from <span data-count="sites">55</span> sites, each described by what is there, why it works and what one could take from it. A search costs a few hundred tokens. Opening a result photographs the live site on your machine, or reuses the picture taken before, and prints its measures: the size of each line of type relative to the screen, the share of it each picture covers. That is enough to rebuild a section closely, and `compare` lays the reference beside your version. How strong sites move is there too: `moves` finds it in words, `film` shows a live site from its first moment down the page. → [References](guides/references.md)
 
 ## Material
 
@@ -38,11 +38,11 @@ Before there is a layout there is something to look at. `assets.mjs` searches op
 
 ## Building
 
-Claude writes the page in your stack, the first screen and the hardest moment first. The kit is there for things that take long to get right (dissolves, relief under moving light, pinned scenes, page transitions) and for a few unusual ways to put a price, a menu or an archive. Taking nothing from it is normal. → [The kit](reference/kit.md), [Motion](guides/motion.md)
+Claude writes the page in your stack, the first screen and the hardest moment first. When something hard comes up, Claude spends a minute in the kit first: living type, a gallery with weight, an opening, a dissolve, a pinned scene. `kit.mjs look` shows the parts moving, as pictures. Then it does whichever makes the better page: take the part, change it, put two together, keep only its idea, or write its own. A part is never used because it is there, and what a page is remembered for is often made for that page alone. → [The kit](reference/kit.md), [Motion](guides/motion.md)
 
 ## Looking
 
-`look.mjs` opens the page at 1440, 834 and 390 px, scrolls it as a visitor would, and writes one picture per width with every screen on it. Under the pictures it lists **faults**, which are broken for somebody (a picture that did not load, text too faint, a page that scrolls sideways), and **questions**, which are habits of generated pages that may be right (a row of equal boxes, ten sizes of type). Claude opens the pictures, names the weakest screen, and improves it or takes it out. Two rounds at least. → [Quality](guides/quality.md)
+`look.mjs` opens the page at 1440, 834 and 390 px, scrolls it as a visitor would, and writes one picture per width with every screen on it. Under the pictures it lists **faults**, which are broken for somebody (a picture that did not load, words that cannot be read on the picture behind them, a page that a phone has to zoom out for), and **questions**, which are habits of generated pages that may be right (a row of equal boxes, ten sizes of type). Claude opens the pictures, names the weakest screen, and improves it or takes it out. Two rounds at least. → [Quality](guides/quality.md)
 
 Before a launch or in a review, `audit_page.mjs` and `interaction_check.mjs` go deeper: keyboard, names, focus, reduced motion, weight, layout shift, triggers that leak.
 

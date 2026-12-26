@@ -25,7 +25,7 @@ class Catalogue(unittest.TestCase):
                     self.assertTrue(e[field].strip(), field)
                 self.assertTrue((SKILL / e["source"]).is_file(), e["source"])
                 self.assertLessEqual(set(e.get("uses", []) + e.get("avoidWith", [])), set(ids))
-        on_disk = {f.stem for d in ("moments", "surfaces", "sections", "compositions") for f in (KIT / d).iterdir()} - {"gl", "ground", "stage"}
+        on_disk = {f.stem for d in ("moments", "surfaces", "sections", "compositions") for f in (KIT / d).iterdir()} - {"gl", "ground", "stage", "shapes"}
         self.assertEqual(on_disk, set(ids), "nothing lies in the kit that cannot be found, and nothing is promised that is not there")
 
     def test_the_loader_knows_the_surfaces_and_a_page_plays_every_part(self):
@@ -57,8 +57,9 @@ class Catalogue(unittest.TestCase):
                     self.assertEqual(css.count("{"), css.count("}"), "every rule is closed")
                     self.assertEqual(re.findall(r".{0,60},\s*[@{}]", css), [], "no list of selectors ends in a comma")
         held = re.search(r"([^{}]*)\{ visibility: hidden; \}", (KIT / "ff-kit.css").read_text(encoding="utf-8")).group(1)
-        for part in ("lines-mask", "clip-reveal", "assemble", "grid-entrance"):
-            self.assertIn(f'[data-ff="{part}"][data-ff-held]', held, "hidden until its entrance")
+        for part in ("lines-mask", "clip-reveal", "assemble", "grid-entrance", "liquid-mark", "written"):
+            self.assertIn(f'[data-ff="{part}"]', held, "hidden until its entrance")
+            self.assertRegex(held, rf'\[data-ff="{part}"\][^,]*\[data-ff-held\]|:is\([^)]*\[data-ff="{part}"\][^)]*\)\[data-ff-held\]', "and in a view that is mounted later")
 
     def test_the_kit_has_no_look_to_hand_on(self):
         self.assertFalse(list(SKILL.glob("assets/kit/experiences/*")), "whole pages are not shipped: they get copied")
@@ -79,9 +80,18 @@ class Command(unittest.TestCase):
 
     def test_a_need_in_plain_words_finds_its_part(self):
         for need, wanted in (("dissolve between pictures", "image-dissolve"), ("horizontal project gallery", "horizontal-track"), ("3d object", "studio"),
-                             ("headline arrives by line", "lines-mask"), ("map", "folded-plan"), ("archive of works sorted by year", "sorted-by-the-question")):
+                             ("headline arrives by line", "lines-mask"), ("map", "folded-plan"), ("archive of works sorted by year", "sorted-by-the-question"),
+                             ("a preloader that turns into the hero", "opening"), ("liquid logo", "liquid-mark"), ("handwritten signature", "written"), ("carousel of cut-out objects", "procession"),
+                             ("3d carousel of photographs", "coil"), ("custom cursor with a label", "hand-label"), ("wave between two sections", "waterline"), ("kinetic poster type", "tall-lines"),
+                             ("a loader where water gathers into the brand name", "liquid-mark"), ("autograph of the founder", "written"), ("cylinder gallery", "coil"), ("cutlery moving on a conveyor belt", "procession")):
             self.assertIn(wanted, self.found(need, "--n", "5"), need)
         self.assertTrue(all(i in {e["id"] for e in PAGES if e["kind"] == "section"} for i in self.found("price", "--kind", "section")))
+
+    def test_every_part_is_known_by_the_words_people_use(self):
+        for e in PARTS:
+            self.assertGreaterEqual(len(e.get("also", "").split(",")), 3, e["id"])
+        said = node("kit.mjs", "find", "let people look closely at a painting", "--n", "2").stdout
+        self.assertIn("Further off, by name:", said, "a word search misses meanings; the names let the reader find them")
 
     def test_what_the_kit_cannot_do_is_said(self):
         out = node("kit.mjs", "find", "zzzz qqqq")

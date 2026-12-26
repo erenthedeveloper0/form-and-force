@@ -97,7 +97,10 @@ async function openverse(q, n, orientation) {
   if ((d.results || []).length < n / 2) d = await get(u = base + want);
   const found = d.results || [];
   if (n * 2 > OV_PAGE && found.length === OV_PAGE) found.push(...((await get(u + '&page=2').catch(() => ({}))).results || []));
-  return found.filter((r) => r.width >= 1200 && OK_LICENCE.test(r.license)).map((r) => ({
+  // Some archives list a picture at its full size and hand out a small copy (rawpixel: /editor_1024/): what counts is what arrives.
+  const real = (r) => { const cap = Number((String(r.url).match(/\/editor_(\d{3,4})\//) || [])[1]), k = cap ? Math.min(1, cap / Math.max(r.width, r.height)) : 1; return { ...r, width: Math.round(r.width * k), height: Math.round(r.height * k) }; };
+  const large = (r) => Math.max(r.width, r.height) >= 1200;
+  return found.filter((r) => r.width >= 1200 && OK_LICENCE.test(r.license)).map(real).sort((a, b) => large(b) - large(a)).map((r) => ({
     id: 'ov-' + r.id.slice(0, 8), source: 'openverse', via: r.source || r.provider, title: stripHtml(r.title) || 'Untitled', creator: stripHtml(r.creator) || 'Unknown',
     licence: licenceName(r.license, r.license_version), licenceUrl: r.license_url, landing: r.foreign_landing_url, width: r.width, height: r.height,
     thumb: r.thumbnail, full: r.url, fullWidth: r.width,
@@ -228,6 +231,7 @@ async function fetchChosen() {
     if (i >= 0) credits[i] = entry; else credits.push(entry);
     done.push(entry);
     console.log(`  ${id}: ${files.map((f) => f.file).join(', ')}\n      credit: ${credit}`);
+    const most = Math.max(...files.map((f) => f.width)); if (most < 1600) console.log(`      ${most} px wide is all this source gives: soft across a whole screen, good at up to ${Math.round(most / 1.5 / 10) * 10} px`);
   }
   if (browser) await browser.close();
   fs.writeFileSync(creditsFile, JSON.stringify(credits, null, 2) + '\n');
@@ -271,7 +275,7 @@ async function material() {
   }
   if (browser) await browser.close(); if (!done) return 1;
   fs.writeFileSync(creditsFile, JSON.stringify(kept, null, 2) + '\n');
-  console.log(`\n${done} saved to ${to}, with where it is from in ${path.relative(process.cwd(), creditsFile)}. color is sRGB, everything else is data; arm is occlusion, roughness and metal in red, green and blue.${page ? '' : ` Not made smaller (${why}).`}\nWrite the id into the act's material.origin in .ff/flow.json. A page carries one large map well, and four badly.`); return 0;
+  console.log(`\n${done} saved to ${to}, with where it is from in ${path.relative(process.cwd(), creditsFile)}. color is sRGB, everything else is data; arm is occlusion, roughness and metal in red, green and blue.${page ? '' : ` Not made smaller (${why}).`}\nA page carries one large map well, and four badly.`); return 0;
 }
 
 // ---- icons ---------------------------------------------------------------------

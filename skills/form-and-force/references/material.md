@@ -23,7 +23,8 @@ assets.mjs get <id> <id> --to <image folder> --widths 1200,2400                 
 
 - **Search for things, not ideas**: "wet asphalt night", "concrete stairs shadow", not "innovation". Search for light: "dusk", "backlit", "fog". Use the archives: museums, observatories and libraries hold extraordinary public-domain pictures that no stock-fed page has.
 - **Open the contact sheet and be severe.** Reject anything that looks like a stock photograph: smiles at a laptop, handshakes, a hand holding a phone, neon code. Several searches are normal. One great picture used three ways (whole, detail, dark) is better than six fair ones.
-- **Resolution**: at least 2000 px for anything full-bleed.
+- **Know what is in the picture.** An archive gives a title, not a warning: a memorial, a church, somebody's famous building or a recognisable face must not stand there as your sample client's work. If you cannot say what a striking picture shows, open its source page first.
+- **Resolution**: at least 2000 px for anything full-bleed. The sheet lists what really arrives; some archives hand out 1,024 px of a large original.
 - **Treat them as a series**: a grade in CSS (`filter`, `mix-blend-mode`) or once with an image tool; grain; a tint from the palette.
 - **Credit** what needs it, in small print, and never present a found picture as the client's own work. For a portfolio or a shop with no pictures, say that the samples are samples.
 - **When nothing fits**, change the picture idea, not the standard. One stock photograph in a page that has made its own world is the first thing a stranger notices: leave it out, or treat it until it belongs.

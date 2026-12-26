@@ -24,7 +24,9 @@ A page looks generated when it could be anybody's. Every element below has been 
 | Blobs, orbs, floating glass, a rotating shape, drifting particles | What is it a picture of? Show that |
 | A marquee of words with stars between | What is so urgent that it has to run? |
 | Every block fades up on entering | Let it stand there. Spend the movement in one place |
-| A counter from 0 to 98%; four large figures in a row | Is the figure true and does it help? One fact, well told |
+| A preloader with a number, then the same page as without it | What is waited for, and what of it stays? Otherwise let the page be there |
+| Liquid, a 3D ring or a kinetic poster on a subject that is none of these | The effect came first. What does this subject do? |
+| Four large figures in a row | Is the figure true and does it help? One fact, well told |
 | Icons for abstract nouns | Words, or a picture of the thing |
 | Logo wall, three quotations with round portraits | One quotation that says something, by one person, large; or nothing. Never invented |
 | Steps, prices, questions, button, in this order | The reader's questions, in the reader's order. Answer some inside the story |
