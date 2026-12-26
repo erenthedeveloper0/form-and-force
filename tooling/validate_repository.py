@@ -113,6 +113,20 @@ ALLOWED_MEDIA = {
        for brief in ("architecture", "developer", "ai") for arm in ("alone", "with")},
     **{f"examples/pegs/site/fonts/{face}-{part}.woff2": f"{name}, SIL OFL 1.1 (examples/pegs/site/fonts/{face}-OFL.txt), as served by Google Fonts"
        for face, name in (("AlbertSans", "Albert Sans"), ("Anybody", "Anybody")) for part in ("latin", "latin-ext")},
+    **{f"examples/{site}/site/fonts/{file}.woff2": f"{name}, SIL OFL 1.1 (examples/{site}/site/fonts/{licence}-OFL.txt), the Latin subset as Fontsource packages it"
+       for site, name, licence, files in (
+           ("austre", "Schibsted Grotesk", "SchibstedGrotesk", ("schibsted-grotesk-400", "schibsted-grotesk-500")),
+           ("skur", "Shrikhand", "Shrikhand", ("shrikhand-400",)),
+           ("skur", "Familjen Grotesk", "FamiljenGrotesk", ("familjen-grotesk-400", "familjen-grotesk-600")),
+           ("vakt", "Archivo", "Archivo", ("archivo",))) for file in files},
+    "examples/austre/site/fonts/federo-400.woff2": "Federo, SIL OFL 1.1 (examples/austre/site/fonts/Federo-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
+    **{f"examples/{site}/first-screen.webp": f"the first screen of examples/{site}/site, photographed here (skur's holds a photograph by VV Nincic, CC BY 2.0)" if site == "skur"
+       else f"the first screen of examples/{site}/site, photographed here" for site in ("austre", "skur", "vakt")},
+    "examples/austre/site/img/stair.webp": "CC0 1.0, https://www.rawpixel.com/image/6049570/free-public-domain-cc0-photo",
+    "examples/austre/site/img/walls.webp": "CC0 1.0, https://www.rawpixel.com/image/3287689/free-photo-image-automobile-abies-architecture",
+    "examples/austre/site/img/steps.webp": "Manjil Aryal, CC0 1.0, https://wordpress.org/photos/photo/476695e5be/",
+    "examples/skur/site/img/glass.webp": "Tomascastelazo, CC BY-SA 4.0, resized, https://commons.wikimedia.org/wiki/File:Rain_on_glass_from_below.jpg",
+    "examples/skur/site/img/window.webp": "VV Nincic, CC BY 2.0, resized, https://commons.wikimedia.org/wiki/File:Blue_glass_(37334435294).jpg",
 }
 # Rendered brand files are original artwork. A rendered file is accepted when
 # this manifest, written by brand/build.mjs, records its exact SHA-256.

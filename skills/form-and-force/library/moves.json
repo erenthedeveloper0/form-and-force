@@ -1,0 +1,458 @@
+{
+ "about": "Movements, watched on the live sites and written down. 'does' is what was seen. 'build' is a guess at how it could be made: nobody read those sites' source. 'use' is what to take from it, and 'kit' names parts that do something related. Sites change; library.mjs film <site> shows what is there now.",
+ "seen": "2026-12-25",
+ "moves": [
+  {
+   "id": "studio-loop-opening",
+   "site": "studio-loop",
+   "name": "Studio Loop",
+   "url": "https://www.studioloop.com.br/",
+   "moment": "opening",
+   "tags": [
+    "liquid",
+    "mark",
+    "type",
+    "loader",
+    "blob",
+    "playful"
+   ],
+   "does": "A blob swells into a wobbling bar, holes open in it and it comes apart into the letters of the name, very large; then it shrinks to the place it keeps in the first screen, and the words at its sides arrive.",
+   "build": "A drawn film of the outline (vector frames). Live it can be one distance field that is grown and pulled apart.",
+   "use": "The loader is the name being born, so nothing that was watched is taken away.",
+   "kit": [
+    "opening",
+    "liquid-mark"
+   ]
+  },
+  {
+   "id": "studio-loop-gallery",
+   "site": "studio-loop",
+   "name": "Studio Loop",
+   "url": "https://www.studioloop.com.br/",
+   "moment": "gallery",
+   "tags": [
+    "cut-out",
+    "objects",
+    "path",
+    "carousel",
+    "procession",
+    "playful"
+   ],
+   "does": "Books, keys, a chair, a shirt and a lamp, cut out and with shadows, come in one behind another and step down a slanting way across the name, one place at a time, tilting as the way tilts, with a rest between steps.",
+   "build": "Items placed by their distance along one curve; the step eases in and out, the tilt is the curve's own direction.",
+   "use": "Different things on one path at one rhythm read as one family; the rest is when they are looked at.",
+   "kit": [
+    "procession"
+   ]
+  },
+  {
+   "id": "studio-loop-navigation",
+   "site": "studio-loop",
+   "name": "Studio Loop",
+   "url": "https://www.studioloop.com.br/",
+   "moment": "navigation",
+   "tags": [
+    "list",
+    "index",
+    "picture",
+    "scroll",
+    "names"
+   ],
+   "does": "Client names stand upright in a row; one tall picture slides along the row to the name it belongs to, and the pointer carries a small sticker that says View.",
+   "build": "One picture element moved to the active name; its image is changed while it moves.",
+   "use": "One picture travels instead of many appearing, so the eye never loses its place.",
+   "kit": [
+    "hover-preview",
+    "hand-label"
+   ]
+  },
+  {
+   "id": "exo-ape-opening",
+   "site": "exo-ape",
+   "name": "Exo Ape",
+   "url": "https://www.exoape.com",
+   "moment": "opening",
+   "tags": [
+    "cover",
+    "mark",
+    "headline",
+    "loader",
+    "dark"
+   ],
+   "does": "A small mark fills from its foot as things load; a dark cover slides up over a photograph that already fills the screen, and the giant headline rises.",
+   "build": "A clipped copy of the mark over a pale one; the cover and the headline on one timeline, the headline starting before the cover has gone.",
+   "use": "The headline follows the cover up, so two movements read as one push.",
+   "kit": [
+    "opening"
+   ]
+  },
+  {
+   "id": "exo-ape-transition",
+   "site": "exo-ape",
+   "name": "Exo Ape",
+   "url": "https://www.exoape.com",
+   "moment": "transition",
+   "tags": [
+    "type",
+    "video",
+    "words-part",
+    "scroll",
+    "reveal"
+   ],
+   "does": "Two words of one line move apart and a film opens between them until it fills the screen, then closes again as the words come back.",
+   "build": "One pinned scene: the gap between the words is the width of the clip on the film.",
+   "use": "The words make the room the picture needs, so the picture is part of the sentence.",
+   "kit": [
+    "through-type",
+    "part-lines"
+   ]
+  },
+  {
+   "id": "lusion-opening",
+   "site": "lusion",
+   "name": "Lusion",
+   "url": "https://lusion.co",
+   "moment": "opening",
+   "tags": [
+    "progress",
+    "bar",
+    "mark",
+    "loader",
+    "3d"
+   ],
+   "does": "A bar fills beside a rolling figure; when it is full the bar breaks in two and folds into the letter of the mark, which leads into the page.",
+   "build": "Two rectangles whose last positions are the strokes of the letter.",
+   "use": "The measure of the waiting is the material of the mark.",
+   "kit": [
+    "opening",
+    "into-the-mark"
+   ]
+  },
+  {
+   "id": "lando-norris-hold",
+   "site": "lando-norris",
+   "name": "Lando Norris",
+   "url": "https://landonorris.com",
+   "moment": "hold",
+   "tags": [
+    "fluid",
+    "portrait",
+    "3d",
+    "reveal"
+   ],
+   "does": "A portrait; a helmet pours over the face like something liquid, by itself.",
+   "build": "Two registered pictures and a mask from a small fluid simulation.",
+   "use": "Two truths about one person in the same place, and neither is ever quite covered.",
+   "kit": [
+    "liquid-reveal"
+   ]
+  },
+  {
+   "id": "lando-norris-type",
+   "site": "lando-norris",
+   "name": "Lando Norris",
+   "url": "https://landonorris.com",
+   "moment": "type",
+   "tags": [
+    "signature",
+    "handwriting",
+    "portrait",
+    "scroll"
+   ],
+   "does": "While the portrait shrinks into a frame, a signature is written over it in one go, with the pace of a hand.",
+   "build": "The signature drawn as strokes and uncovered along them.",
+   "use": "A mark only this person can make, at the moment the picture becomes an object.",
+   "kit": [
+    "written"
+   ]
+  },
+  {
+   "id": "obys-opening",
+   "site": "obys",
+   "name": "Obys",
+   "url": "https://obys.agency",
+   "moment": "opening",
+   "tags": [
+    "mark",
+    "brackets",
+    "geometry",
+    "transition",
+    "ground"
+   ],
+   "does": "Two circles turn into a square with a round hole, which is the mark; pictures change inside the hole; the ground turns white and the mark opens into two brackets, which then stay on the page and mark the active project.",
+   "build": "One set of shapes with three states: the mark, the window, the brackets.",
+   "use": "The mark is a tool: the shape learned while waiting is the one that is used afterwards.",
+   "kit": [
+    "opening",
+    "into-the-mark"
+   ]
+  },
+  {
+   "id": "oryzo-opening",
+   "site": "oryzo",
+   "name": "ORYZO",
+   "url": "https://oryzo.ai",
+   "moment": "opening",
+   "tags": [
+    "outline",
+    "object",
+    "drawing",
+    "loader",
+    "product",
+    "3d"
+   ],
+   "does": "The outline of a ring with its drawing handles fills as things load; the real object then lies at exactly that place and that size.",
+   "build": "The outline is drawn from the object's own projected circle, so drawing and thing register.",
+   "use": "Drawing first, thing after, in one place: the visitor sees the design become the product.",
+   "kit": [
+    "plate-register",
+    "to-drawing"
+   ]
+  },
+  {
+   "id": "son-daven-transition",
+   "site": "son-daven",
+   "name": "Son Daven",
+   "url": "https://sondaven.com/en",
+   "moment": "transition",
+   "tags": [
+    "lines",
+    "engraving",
+    "drawing",
+    "seam",
+    "section"
+   ],
+   "does": "Upright ink lines grow from the foot of one section until they are the ground of the next.",
+   "build": "A row of thin rectangles scaled from their feet, each with its own delay.",
+   "use": "The seam is drawn in the same line as the illustrations, so even the gap between sections belongs to the world.",
+   "kit": [
+    "rising-columns"
+   ]
+  },
+  {
+   "id": "dennis-opening",
+   "site": "dennis",
+   "name": "Dennis Snellenberg",
+   "url": "https://dennissnellenberg.com",
+   "moment": "opening",
+   "tags": [
+    "words",
+    "greeting",
+    "cover",
+    "loader",
+    "personal"
+   ],
+   "does": "Hello, Bonjour, Hallo: one word after another in the middle of a dark cover, and then the cover lifts.",
+   "build": "A list of words on a timer, and a cover.",
+   "use": "It says who is here while it waits: a person, who greets.",
+   "kit": [
+    "opening",
+    "page-transition"
+   ]
+  },
+  {
+   "id": "dennis-type",
+   "site": "dennis",
+   "name": "Dennis Snellenberg",
+   "url": "https://dennissnellenberg.com",
+   "moment": "type",
+   "tags": [
+    "marquee",
+    "name",
+    "scroll-direction",
+    "portrait"
+   ],
+   "does": "The name runs across the screen without an end, and turns round when the reader scrolls the other way.",
+   "build": "An endless row whose speed takes its sign from the scroll's.",
+   "use": "The reader's own direction is answered at the largest size on the page.",
+   "kit": [
+    "title-river"
+   ]
+  },
+  {
+   "id": "siena-film-opening",
+   "site": "siena-film",
+   "name": "Siena Film Foundation",
+   "url": "https://siena.film",
+   "moment": "opening",
+   "tags": [
+    "bars",
+    "wordmark",
+    "counterchange",
+    "loader",
+    "film"
+   ],
+   "does": "Upright bars narrow across the screen and the wordmark is read through them, dark on light and light on dark, until only the word is left.",
+   "build": "Bars and word in difference blending; each bar's width runs to nothing.",
+   "use": "The word is found, not shown; the bars are a shutter, which is the trade.",
+   "kit": [
+    "opening"
+   ]
+  },
+  {
+   "id": "aristide-gallery",
+   "site": "aristide",
+   "name": "Aristide Benoist",
+   "url": "https://aristidebenoist.com",
+   "moment": "gallery",
+   "tags": [
+    "slats",
+    "strip",
+    "wave",
+    "wheel",
+    "portfolio"
+   ],
+   "does": "A row of narrow grey slats; the wheel sends a wave along it, and the slats near the crest widen, lean and gain their colour.",
+   "build": "Each slat's width and saturation are functions of its distance from a moving centre.",
+   "use": "All the work is on the screen at once and only the place one looks at costs room.",
+   "kit": [
+    "regroup",
+    "coil"
+   ]
+  },
+  {
+   "id": "resn-opening",
+   "site": "resn",
+   "name": "Resn",
+   "url": "https://resn.co.nz",
+   "moment": "opening",
+   "tags": [
+    "slit",
+    "ground",
+    "icon",
+    "loader",
+    "light"
+   ],
+   "does": "A dark ground opens along a slit; the small drop in the middle turns from black to white as the new ground reaches it.",
+   "build": "Two halves of the cover moved apart; the icon in difference blending.",
+   "use": "One sign stays still while the world changes behind it, so the change has a fixed point.",
+   "kit": [
+    "opening"
+   ]
+  },
+  {
+   "id": "why-zero-opening",
+   "site": "why-zero",
+   "name": "Zero",
+   "url": "https://why.zero.university",
+   "moment": "opening",
+   "tags": [
+    "water",
+    "fill",
+    "counter",
+    "idea",
+    "loader"
+   ],
+   "does": "A number runs from ninety-nine down while water rushes in from above; at nought the screen is full and the word is zero.",
+   "build": "A water surface whose level is the loading.",
+   "use": "The count means something here: it ends at the subject.",
+   "kit": [
+    "liquid-mark",
+    "opening"
+   ]
+  },
+  {
+   "id": "immersive-garden-transition",
+   "site": "immersive-garden",
+   "name": "Immersive Garden",
+   "url": "https://immersive-g.com",
+   "moment": "transition",
+   "tags": [
+    "relief",
+    "light",
+    "scroll",
+    "3d",
+    "quiet"
+   ],
+   "does": "Plaster reliefs rise out of a white wall as one scrolls, stand in the light and sink back, with photographs between them.",
+   "build": "A displaced surface lit from one side; the height follows the scroll.",
+   "use": "Light does the work: nothing slides or fades, it only comes forward.",
+   "kit": [
+    "raking-light"
+   ]
+  },
+  {
+   "id": "build-in-amsterdam-opening",
+   "site": "build-in-amsterdam",
+   "name": "Build in Amsterdam",
+   "url": "https://www.buildinamsterdam.com",
+   "moment": "opening",
+   "tags": [
+    "monogram",
+    "lockup",
+    "wordmark",
+    "loader",
+    "split"
+   ],
+   "does": "The monogram unfolds into the full name, and the name leaves for its place while a split first screen begins to cut hard between works.",
+   "build": "Letters of the full name parked behind the letters of the monogram, moved out on one timeline.",
+   "use": "Short form and long form are shown to be one thing; then the pace changes from smooth to cut.",
+   "kit": [
+    "opening",
+    "assemble"
+   ]
+  },
+  {
+   "id": "noomo-type",
+   "site": "noomo",
+   "name": "Noomo",
+   "url": "https://noomoagency.com",
+   "moment": "type",
+   "tags": [
+    "3d",
+    "objects",
+    "headline",
+    "depth",
+    "pinned"
+   ],
+   "does": "Objects with weight stand between the letters of the headline; in each section a word is held, an object stands in front of it on a plinth, and the word sinks back, tilting, when its time is over.",
+   "build": "A scene with a camera where the words are objects too.",
+   "use": "The words are in the room with the things, so they can be stood behind.",
+   "kit": [
+    "depth-type"
+   ]
+  },
+  {
+   "id": "locomotive-gallery",
+   "site": "locomotive",
+   "name": "Locomotive",
+   "url": "https://locomotive.ca/en",
+   "moment": "gallery",
+   "tags": [
+    "name",
+    "picture",
+    "window",
+    "reel",
+    "hover"
+   ],
+   "does": "The picture of a project opens inside the project's own name, on hover and as one scrolls.",
+   "build": "An inline box in the line whose width goes from nothing to the picture's.",
+   "use": "The list stays type; the picture is a word in it.",
+   "kit": [
+    "live-sentence",
+    "through-type"
+   ]
+  },
+  {
+   "id": "house-of-dreamers-hold",
+   "site": "house-of-dreamers",
+   "name": "House of Dreamers",
+   "url": "https://www.houseofdreamers.fr",
+   "moment": "hold",
+   "tags": [
+    "depth",
+    "pointer",
+    "interior",
+    "parallax",
+    "place"
+   ],
+   "does": "An emblem is drawn, then one stands inside an arch; the room shifts in depth with the pointer.",
+   "build": "Three or four flat layers, or one picture with a depth map, moved by a few pixels each.",
+   "use": "A small move of the head is enough to be in a place.",
+   "kit": [
+    "two-windows",
+    "window-light"
+   ]
+  }
+ ]
+}

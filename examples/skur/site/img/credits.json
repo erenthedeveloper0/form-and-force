@@ -1,0 +1,38 @@
+[
+  {
+    "id": "wc-42040094",
+    "files": [
+      {
+        "file": "glass.webp",
+        "width": 1200,
+        "height": 800
+      }
+    ],
+    "title": "Rain on glass from below",
+    "creator": "Tomascastelazo",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rain_on_glass_from_below.jpg",
+    "credit": "“Rain on glass from below” by Tomascastelazo, CC BY-SA 4.0, via Wikimedia Commons",
+    "generated": false,
+    "query": "raindrops glass"
+  },
+  {
+    "id": "wc-86705608",
+    "files": [
+      {
+        "file": "window.webp",
+        "width": 2400,
+        "height": 1800
+      }
+    ],
+    "title": "Blue glass (37334435294)",
+    "creator": "VV Nincic from Toronto, Canada",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_glass_(37334435294).jpg",
+    "credit": "“Blue glass (37334435294)” by VV Nincic from Toronto, Canada, CC BY 2.0, via Wikimedia Commons",
+    "generated": false,
+    "query": "raindrops glass"
+  }
+]

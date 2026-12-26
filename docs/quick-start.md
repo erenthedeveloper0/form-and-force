@@ -44,6 +44,9 @@ The middle of the page is weak. Look at it and fix the weakest screen.
 Add a scene where the lamp is taken apart as one scrolls. Keep the rest.
 ```
 ```text
+The site has a big film to load. Make the waiting part of it.
+```
+```text
 Review this page. Change nothing.
 ```
 
@@ -65,7 +68,9 @@ node look.mjs https://example.com                         # every screen at thre
 node library.mjs find "one product on black" --role hero  # screens that do it, in words
 node library.mjs look oryzo/1                             # and as a picture
 node assets.mjs search "fog over concrete"                # licensed photographs, with a contact sheet
+node library.mjs film oryzo                               # and moving
 node kit.mjs find "a picture that turns into another"     # parts that already work
+node kit.mjs look image-dissolve                          # and what one does, as pictures
 ```
 
 Every tool prints its usage with `--help`; the [tools reference](reference/tools.md) has them all.

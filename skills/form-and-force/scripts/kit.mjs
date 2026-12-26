@@ -10,6 +10,7 @@
 // Usage:
 //   node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section|composition] [--json]
 //   node kit.mjs show <id>                         what it does, markup, options, needs, still and narrow behaviour
+//   node kit.mjs look <part…> [--fresh]            the part moving, as a row of pictures from the kit's own page: look before you take
 //   node kit.mjs add <part…> [--to <dir>]          copy the loader and these parts (default: public/ff-kit, else ff-kit)
 //   node kit.mjs check <url|file|dir> [--widths 1440,390] [--json] [--out <dir>]
 //                                                  play the page: every part mounts, nothing fails or stays hidden (also
@@ -35,13 +36,13 @@ const cmd = argv[0] && !argv[0].startsWith('-') ? argv[0] : 'help';
 const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const flag = (n) => argv.includes('--' + n);
 const die = (m, c = 2) => { console.error('kit: ' + m); process.exit(c); };
-const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json'].includes(all[i - 1])));
+const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json', '--fresh'].includes(all[i - 1])));
 
 export const part = (id) => PARTS.find((p) => p.id === id);
 const FOLDER = { moment: 'moments', surface: 'surfaces' };
 const noPart = (id) => { const e = CATALOG.entries.find((x) => x.id === id); return e ? `${id} is a ${e.kind}: a page to read and take from, not a part to install. node kit.mjs show ${id}` : `nothing here is called "${id}". node kit.mjs find "<what is needed>"`; };
 // Files several parts share: copied beside them, and inlined once in the bundle.
-const SHARED = [{ file: 'surfaces/gl.js', name: '__gl' }, { file: 'surfaces/ground.js', name: '__ground' }, { file: 'moments/stage.js', name: '__stage' }];   // one that uses another comes after it
+const SHARED = [{ file: 'surfaces/gl.js', name: '__gl' }, { file: 'surfaces/ground.js', name: '__ground' }, { file: 'moments/stage.js', name: '__stage' }, { file: 'moments/shapes.js', name: '__shapes' }];   // one that uses another comes after it
 const relOf = (p) => path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
 const importOf = (file) => new RegExp(`^import \\{([^}]+)\\} from '\\./${path.basename(file).replace('.', '\\.')}';$`, 'm');
 const usedIn = (rel) => { const src = fs.readFileSync(path.join(KIT, rel), 'utf8'); return SHARED.filter((s) => path.dirname(s.file) === path.dirname(rel) && importOf(s.file).test(src)); };
@@ -60,12 +61,53 @@ function list() {
 
 function search() {
   const need = positional().join(' '); if (!need) die('say what is needed: node kit.mjs find "one product, turned while it is explained"');
-  const from = CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, idea: e.job, use: e.principle, see: e.needs, e }));
-  const got = find(need, { role: opt('kind'), n: Number(opt('n', 6)), from, fields: [['name', 4], ['idea', 4], ['use', 2], ['see', 2], ['tags', 1.5]], spread: 0.1 }).map((x) => x.s.e);
+  const from = CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also || '', idea: e.job, use: e.principle, see: e.needs, e }));
+  const n = Number(opt('n', 6)), all = find(need, { role: opt('kind'), n: n + 14, from, fields: [['id', 4], ['name', 4], ['idea', 4], ['use', 2], ['see', 2], ['also', 3.5], ['tags', 1.5]], spread: 0.1 }).map((x) => x.s.e), got = all.slice(0, n), more = all.slice(n);
   if (flag('json')) return console.log(JSON.stringify(got, null, 1));
   if (!got.length) return console.log('Nothing in the kit answers to that. Write it yourself: references/motion-craft.md, references/creative-coding.md.');
   for (const e of got) console.log(`${e.id}  (${e.kind}${e.cost ? `, cost ${e.cost}` : ''})\n  ${e.job}\n  why it works: ${e.principle}\n  needs: ${e.needs}${e.not ? `\n  not: ${e.not}` : ''}\n`);
-  console.log('node kit.mjs show <id> for the markup. Take one only when it is better than what you would write for this page.');
+  // The search knows words, the reader knows what is meant: the next ones by name alone.
+  if (more.length) console.log(`Further off, by name: ${more.map((e) => `${e.id} (${e.name})`).join('; ')}\n`);
+  console.log('See one move before choosing: node kit.mjs look <id>. Then show <id> for the markup. Take it, change it, put two together, take only its idea, or make your own: whichever serves this page best.');
+}
+
+// What a part does cannot be read from a sentence. Its page in the kit is played once and filmed: as it arrives, as the page
+// is scrolled past it, and under a hand, whichever of these it answers to. Kept beside the library's own pictures.
+const PAGES = () => [...fs.readdirSync(KIT).filter((f) => /^gallery.*\.html$/.test(f)).sort((a, b) => b.length - a.length).map((f) => path.join(KIT, f)), ...CATALOG.entries.filter((e) => !FOLDER[e.kind]).map((e) => path.join(HERE, '..', e.source))];
+async function look() {
+  const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) die('which part? node kit.mjs look <id>');
+  ids.forEach((id) => part(id) || die(noPart(id)));
+  const { HOME } = await import('./library.mjs'), home = path.join(HOME, '..', 'kit'), outOf = (id) => path.join(home, `${id}.jpg`);
+  const todo = ids.filter((id) => flag('fresh') || !fs.existsSync(outOf(id)) || fs.statSync(outOf(id)).mtimeMs < fs.statSync(fileOf(part(id))).mtimeMs);   // a part that has changed is played again
+  if (todo.length) {
+    const { launch, SCENE_GL, serve, sleep } = await import('./browser.mjs'), { filmHand, filmScroll, filmTime, sheet } = await import('./film.mjs');
+    fs.mkdirSync(home, { recursive: true }); const server = await serve(KIT), base = new URL('.', server.url).href, browser = await launch('kit', undefined, { args: SCENE_GL });
+    const one = async (id) => {
+      const p = part(id), file = PAGES().find((f) => fs.readFileSync(f, 'utf8').includes(`data-ff="${id}"`)), dir = path.join(home, `.${id}`), tags = new Set(p.tags), ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage();
+      fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+      try {
+        const url = new URL(path.relative(KIT, file).split(path.sep).join('/'), base).href, strips = [];
+        if (tags.has('loader') && p.kind === 'moment') { await page.goto(url, { waitUntil: 'commit' }); strips.push({ label: 'as the page loads', frames: await filmTime(page, { dir, name: 'load', frames: 18, gap: 200 }) }); }
+        else {
+          await page.goto(url, { waitUntil: 'load' }); await page.waitForFunction(() => document.documentElement.classList.contains('ff-ready') && !document.documentElement.classList.contains('ff-opening'), null, { timeout: 15000 }).catch(() => null);
+          const place = () => page.evaluate((x) => { const all = [...document.querySelectorAll(`[data-ff="${x}"]`)].filter((n) => !n.closest('[data-ff="opening"]') && n.getClientRects().length), n = all.sort((a, b) => b.getBoundingClientRect().height * b.offsetWidth - a.getBoundingClientRect().height * a.offsetWidth)[0]; if (!n) return null; const r = n.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height, left: r.left, w: r.width }; }, id);
+          const at = await place(); if (!at) throw new Error('it is not on its page');
+          const go = async () => { const b = await place(); await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), Math.max(0, b.h > 760 ? b.top : b.top - (800 - b.h) / 2)); };
+          await go(); if (p.kind === 'surface') await page.waitForFunction(() => !document.querySelector('[data-ff-waiting]'), null, { timeout: 2500 }).catch(() => null);
+          strips.push({ label: 'arriving', frames: await filmTime(page, { dir, name: 'time', frames: 6, gap: 380 }) });
+          if (tags.has('scroll') || (p.gsap || []).includes('ScrollTrigger')) { const pinned = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), s = n && n.closest('.pin-spacer'); return s ? s.getBoundingClientRect().height : 0; }, id); strips.push({ label: 'scrolled past', frames: await filmScroll(page, { dir, name: 'scroll', frames: 12, from: Math.max(0, at.top - (pinned ? 0 : 640)), to: at.top + (pinned ? pinned - 800 : Math.max(200, at.h - 160)) }) }); }
+          if (['hover', 'pointer', 'drag'].some((t) => tags.has(t))) { await go(); await sleep(700); const r = await place(), y0 = await page.evaluate(() => scrollY), top = Math.max(0, r.top - y0), box = { x: r.left, y: top, width: r.w, height: Math.min(r.top - y0 + r.h, 800) - top }; strips.push({ label: tags.has('drag') ? 'pulled by a hand' : 'under a hand', frames: await filmHand(page, box, { dir, name: 'hand', frames: 6, drag: tags.has('drag') }) }); }
+          const turns = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), f = n && n.ffPart && n.ffPart.turn; if (f) f(() => new Promise((r) => setTimeout(r, 60))); return !!f; }, id);
+          if (turns) strips.push({ label: 'between two pages', frames: await filmTime(page, { dir, name: 'turn', frames: 12, gap: 110 }) });
+          else if (tags.has('click')) { await go(); await sleep(400); const key = await page.evaluate((x) => { const n = [...document.querySelectorAll(`[data-ff="${x}"]`)].find((k) => k.getClientRects().length), all = n ? [...n.querySelectorAll('button, a[href], summary, [role="button"]')].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 4 && r.bottom > 0 && r.top < innerHeight && !k.classList.contains('ff-pause'); }) : [], b = all[Math.min(1, all.length - 1)]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, id); if (key) { await page.mouse.click(key.x, key.y); strips.push({ label: 'pressed', frames: await filmTime(page, { dir, name: 'press', frames: 6, gap: 240 }) }); } }
+        }
+        await sheet(browser, strips, outOf(id), { cols: 6, width: 320, title: `${id}: ${p.name}` });
+      } catch (e) { console.error(`kit: ${id} could not be filmed: ${String(e.message).split('\n')[0]}`); process.exitCode = 1; } finally { await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+    };
+    try { while (todo.length) await Promise.all(todo.splice(0, 3).map(one)); } finally { await browser.close(); await server.close(); }
+  }
+  for (const id of ids) if (fs.existsSync(outOf(id))) console.log(`OPEN WITH READ: ${outOf(id)}\n  ${id}: ${part(id).principle}`);
+  console.log("The words, pictures, type and colours are the kit's example. Judge the movement: would it do this page's work better than what you would make?");
 }
 
 function show() {
@@ -88,7 +130,7 @@ function show() {
   if (p.avoidWith?.length) console.log(`Not with: ${p.avoidWith.join(', ')}`);
   if (p.origin) console.log(`From:     ${p.origin.path} in ${p.origin.kit} (${p.origin.licence}), ${p.origin.how}; keep licenses/${p.origin.kit}.txt beside it`);
   console.log(`Loads:    ${p.id === 'studio' ? 'Three.js' : p.gsap?.length ? `GSAP with ${p.gsap.join(', ')}` : p.kind === 'surface' ? 'nothing (WebGL or canvas)' : 'GSAP'}`);
-  console.log(`\nnode kit.mjs add ${p.id}, then in plain HTML\n  <link rel="stylesheet" href="ff-kit/ff-kit.css">  <script src="ff-kit/ff-kit.bundle.js" defer></script>\n  ${p.markup}`);
+  console.log(`See it:   node kit.mjs look ${p.id}\n\nnode kit.mjs add ${p.id}, then in plain HTML\n  <link rel="stylesheet" href="ff-kit/ff-kit.css">  <script src="ff-kit/ff-kit.bundle.js" defer></script>\n  ${p.markup}`);
   const name = p.id.replace(/-(\w)/g, (_, c) => c.toUpperCase()), libs = p.id === 'studio' ? ['THREE', 'GLTFLoader'] : p.kind === 'surface' && !p.gsap?.length ? [] : ['gsap', ...(p.gsap || [])];
   console.log(`In React, Vue or Svelte, in a client component:\n  import { configure, scope } from './ff-kit/ff-kit.js';\n  import * as ${name} from './ff-kit/${FOLDER[p.kind]}/${p.id}.js';\n  configure({ ${libs.length ? `${libs.join(', ')}, ` : ''}parts: { '${p.id}': ${name} } });${libs.length ? '   // from your own packages' : ''}\n  useLayoutEffect(() => scope(ref.current), []);          // scope() returns the clean-up`);
 }
@@ -154,7 +196,8 @@ function add() {
 }
 
 // ---- check -------------------------------------------------------------------
-const PARTS_IN_PAGE = () => [...document.querySelectorAll('[data-ff]')].map((el) => ({
+const PARTS_IN_PAGE = () => [...document.querySelectorAll('[data-ff]')].filter((el) => !(el.parentElement && el.parentElement.closest('[data-ff="opening"]'))).map(   // what an opening held has gone with it
+  (el) => ({
   id: el.dataset.ff, mounted: el.dataset.ffMounted === '1', still: el.dataset.ffStill || '', failed: el.dataset.ffFailed || '',
   waiting: el.dataset.ffWaiting === '1', live: el.classList.contains('is-live'), tag: el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''),
 }));
@@ -267,11 +310,12 @@ async function check() {
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
 const isMain = !!process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 if (isMain) {
-  const wrong = optionError(argv, { values: ['kind', 'n', 'to', 'widths', 'out', 'root'], flags: ['json'] });
+  const wrong = optionError(argv, { values: ['kind', 'n', 'to', 'widths', 'out', 'root'], flags: ['json', 'fresh'] });
   if (wrong) die(wrong);
   if (cmd === 'find') search();
   else if (cmd === 'list') list();
   else if (cmd === 'show') show();
+  else if (cmd === 'look') await look();
   else if (cmd === 'add') add();
   else if (cmd === 'check') await check();
   else {

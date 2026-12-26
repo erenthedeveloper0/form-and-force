@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launch, SCENE_GL, openTarget, sleep } from './browser.mjs';
-import { walk, montage } from './capture.mjs';
+import { walk, montage, unreadable } from './capture.mjs';
 import { waitSettled, CLIPPED_TEXT } from './page_probes.mjs';
 import { optionError } from './input.mjs';
 
@@ -50,7 +50,7 @@ export const READ = ({ phone }) => {
   if (phone) { const tiny = [...document.querySelectorAll('a,button,input,select,[role=button]')].filter((e) => { if (!shown(e) || (e.tagName === 'A' && getComputedStyle(e).display === 'inline')) return false; const r = e.getBoundingClientRect(); return r.height < 24 || r.width < 24; }); if (tiny.length) faults.push(`${tiny.length} target(s) under 24 px for a thumb: ${some(tiny.map(name))}`); }
   if (!document.querySelector('h1')) faults.push('no h1'); if (!de.lang) faults.push('no lang on <html>');
   const dead = [...document.querySelectorAll('a')].filter((a) => shown(a) && (!a.getAttribute('href') || a.getAttribute('href') === '#')); if (dead.length) faults.push(`${dead.length} link(s) that go nowhere: ${some(dead.map((a) => `"${a.innerText.trim().slice(0, 24)}"`))}`);
-  const nameless = [...document.querySelectorAll('a,button')].filter((b) => shown(b) && !(b.innerText || '').trim() && !b.getAttribute('aria-label') && !b.getAttribute('aria-labelledby') && !b.title && !b.querySelector('img[alt]:not([alt=""]),svg title')); if (nameless.length) faults.push(`${nameless.length} control(s) without a name: ${some(nameless.map(name))}`);
+  const nameless = [...document.querySelectorAll('a,button')].filter((b) => shown(b) && !(b.innerText || '').trim() && !b.getAttribute('aria-label') && !b.getAttribute('aria-labelledby') && !b.title && !b.querySelector('img[alt]:not([alt=""]),svg title,[aria-label]:not([aria-label=""])')); if (nameless.length) faults.push(`${nameless.length} control(s) without a name: ${some(nameless.map(name))}`);
   // ---- asks: habits of generated pages. Each can be right; each should have been decided.
   const label = text.filter((t) => t.size <= 14.5 && t.own.length < 42 && (t.c.textTransform === 'uppercase' || (/[A-Z]{3}/.test(t.own) && t.own === t.own.toUpperCase())));
   if (label.length > 5) asks.push(`${label.length} small capital labels (${some(label.map((t) => `"${t.own.slice(0, 22)}"`), 4)}). Which would a reader miss?`);
@@ -79,18 +79,22 @@ async function one(browser, url, kind, out, { stops, at }) {
   page.on('requestfailed', (r) => { if (!/ERR_ABORTED/.test(r.failure()?.errorText || '')) errors.push(`${r.failure()?.errorText} ${r.url().slice(0, 90)}`); });
   await page.goto(url, { waitUntil: 'load', timeout: 45000 });
   await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))])); await sleep(1800); await waitSettled(page, 4000);
+  const opened = await page.evaluate(() => !!document.querySelector('[data-ff="opening"]')).catch(() => false);
   const dir = path.join(out, kind); fs.rmSync(dir, { recursive: true, force: true });
   let shot;
   if (at) {
     const el = page.locator(at).first(); await el.scrollIntoViewIfNeeded({ timeout: 5000 }); await sleep(1200); await waitSettled(page, 2000);
     fs.mkdirSync(dir, { recursive: true }); const file = path.join(dir, '01.jpg'); await page.screenshot({ path: file, type: 'jpeg', quality: 84 }); shot = { height: size.height, frames: [{ n: 1, file, type: [], media: [{ w: 100, h: 100 }] }] };
-  } else shot = await walk(page, { stops, dir, every: 0.92, wait: 550 });
+  } else shot = await walk(page, { stops, dir, every: 0.92, wait: 550, ink: true });
   const facts = await page.evaluate(READ, { phone: kind === 'phone' });
   const cut = await page.evaluate(CLIPPED_TEXT).catch(() => null), cutList = Array.isArray(cut) ? cut : cut?.samples || []; if (cutList.length) facts.faults.push(`letters cut off: ${cutList.slice(0, 3).map((c) => (typeof c === 'string' ? c : c.text || JSON.stringify(c))).join('; ').slice(0, 200)}`);
+  const grown = shot.frames.filter((f) => f.grown); if (grown.length && !facts.faults.some((f) => /scrolls sideways/.test(f))) facts.faults.push(`the page becomes ${grown[0].grown.w} px wide on the way down (screen ${grown.map((f) => f.n).slice(0, 4).join(', ')}), and the phone zooms out to fit it${grown[0].grown.by ? `: ${grown[0].grown.by}` : ''}`);
+  const faint = await unreadable(browser, shot.frames).catch(() => []), plain = facts.faults.find((f) => /too faint/.test(f)) || '', lost = [...new Map(faint.filter((l) => !plain.includes(l.t.slice(0, 24))).map((l) => [l.t, l])).values()].sort((a, b) => a.k - b.k);
+  if (lost.length) facts.faults.push(`${lost.length} text(s) cannot be read where they stand: ${lost.slice(0, 3).map((l) => `"${l.t.slice(0, 24)}" ${l.k}:1 (screen ${l.n})`).join(', ')}`);
   await ctx.close();
   const cols = { desktop: 3, tablet: 5, phone: 7 }[kind], width = { desktop: at ? 1200 : 620, tablet: 380, phone: 270 }[kind];
   await montage(browser, shot.frames, path.join(out, `${kind}.jpg`), { cols, width });
-  return { kind, size, ...shot, ...facts, faults: [...new Set(errors)].slice(0, 6).concat(facts.faults) };
+  return { kind, size, opened, ...shot, ...facts, faults: [...new Set(errors)].slice(0, 6).concat(facts.faults) };
 }
 
 // With reduced motion everything has to be there without waiting for a scroll or an animation.
@@ -100,7 +104,7 @@ async function still(browser, url) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < Math.min(h, 30000); y += 800) { await page.evaluate((v) => scrollTo(0, v), y); await sleep(60); } await sleep(500);
   const r = await page.evaluate(() => {
-    const gone = [...document.querySelectorAll('h1,h2,h3,p,li,img,a,button')].filter((e) => { if (e.closest('[aria-hidden=true],dialog,[hidden],[popover],template,details:not([open]),nav') || !(e.innerText || e.src)) return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); if (c.display === 'none' || c.visibility === 'hidden') return false; o *= +c.opacity; } return o < 0.1; });
+    const gone = [...document.querySelectorAll('h1,h2,h3,p,li,img:not([alt=""]),a,button')].filter((e) => { if (e.closest('[aria-hidden=true],dialog,[hidden],[popover],template,details:not([open]),nav') || !(e.innerText || e.src)) return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); if (c.display === 'none' || c.visibility === 'hidden') return false; o *= +c.opacity; } return o < 0.1; });
     const run = document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().endTime === Infinity).length;
     return { gone: gone.length, first: gone.slice(0, 3).map((e) => (e.innerText || e.alt || e.tagName).trim().slice(0, 30)), run };
   });
@@ -130,6 +134,7 @@ async function main() {
   console.log(`OPEN THESE WITH READ, then judge:\n${only.map((k) => `  ${path.join(out, `${k}.jpg`)}`).join('\n')}`);
   const wide = r.views[0];
   if (!val('--at')) console.log(`\n${wide.frames.length} screens at ${wide.size.width}; ${wide.words} words; type: ${wide.fonts.join(', ')}; largest headline ${wide.largest} px`);
+  if (wide.opened && !val('--at')) console.log(`The page has an opening, which these pictures leave out. See it: node motion_strip.mjs ${target} --trigger load --span 4000 --rate 1 --frames 12`);
   const empty = wide.frames.filter((f) => bare(f, wide.size.width)).map((f) => f.n); const asks = [...new Set(wide.asks)]; if (empty.length > 1 && !val('--at')) asks.unshift(`screens ${empty.join(', ')} have neither a picture nor any large type. Pauses, or holes?`);
   const faults = new Map(); for (const v of r.views) for (const f of v.faults) faults.set(f, [...(faults.get(f) || []), v.kind]); for (const f of r.reduced) faults.set(f, []);
   console.log(faults.size ? `\nFAULTS\n${[...faults].map(([f, k]) => `  ${k.length && k.length < only.length ? `[${k.join(', ')}] ` : ''}${f}`).join('\n')}` : '\nNo faults found by these checks.');

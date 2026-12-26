@@ -2,6 +2,38 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.6.1] - 2026-12-25
+
+Movement, and the one moment people remember. 0.6.0 gave Claude eyes, material and hard parts, all of them for the still picture: the library said nothing about how a site moves, a part of the kit could be read about but not seen, and `look` found no fault in words nobody could read on a canvas. This release puts that right, adds eight parts, and gives the invention of a page's own signature as much room as the use of a ready one.
+
+It adds no stage, no gate and no file to fill in. How a signature is found, how a scene is scored and what a jury asks about both are short texts in files that were read already. Why, and what was turned down, is in [decisions](docs/development/decisions.md#061-movement-and-the-moment). **It has not been compared with 0.6.0 or with Claude alone**: the blind comparison is that of 0.6.0.
+
+### Added
+- **Eight parts in the kit**, each with several real ways and made to be joined with others. `liquid-mark`: a name or a drawing made of liquid that gathers, splits, answers the hand and turns into another. `written`: words in a script face, or a signature from a drawing, written by a pen in the order a hand would. `coil`: pictures on a band that turns in the room, as a spiral, a ring or all round the visitor, and that can be thrown. `opening`: a loader that follows what has really arrived, leaves in one of seven shapes and hands a piece of itself to the page. `procession`: things cut out of their pictures walk along a path of your own, rest, and lean into the slope. `waterline`: the edge between two sections as a line under tension that the scroll sets swinging. `tall-lines`: a few lines share one height, and the one being said stands tall. `hand-label`: a word at the pointer that says what a press will do.
+- **`kit.mjs look <part>`**: the part moving, as rows of pictures, in time, along the scroll or under a hand. A sentence cannot show a movement.
+- **`library.mjs moves` and `library.mjs film`**: 22 movements watched on 17 sites (how they open, join two sections, answer the hand), with what was seen kept apart from what is only supposed; and any live site as one sheet, from its first moment down the page.
+- **How to find a page's moment** ([direction.md](skills/form-and-force/references/direction.md)): take the subject's verb, take a piece of the page that has to be there anyway, let the one happen to the other, and five questions that sort out the gimmicks.
+- **How a motion designer works** ([motion.md](skills/form-and-force/references/motion.md)): the cast and the score before the code, six characters, what gives a movement life, with numbers, openings, transitions, and how to judge a filmstrip.
+- **Three pages built while the release was made** ([examples](examples/README.md)): one that uses no part, one that borrows a function, one that joins five. Made by hand, not from one sentence, and labelled so.
+
+### Changed
+- **The kit is looked at when something hard comes up, before it is written from nothing.** Then the better page decides: take the part, change it, put two together, keep only its idea, make one's own, or leave it out. The text no longer gives reasons to stay away, and none to use a part because it is there.
+- **`kit.mjs find` understands everyday words.** Every moment and surface carries the words somebody would use who does not know its name, and the next best are listed. On sixteen needs written after the tuning the right part came first in 8, among the first three in 12, and was listed in all 16.
+- **`look.mjs` measures words over pictures, films and canvases** in the photographs it takes, and reports the unreadable ones. It names what makes a phone zoom out, waits for an opening to finish, and prints the command that films it.
+- **`page-transition`** covers the page in six shapes, passes a shared picture to the next page, and works in an app's router by one call.
+- Parts are told when their element has left while they were still loading (`gone()`), and one that holds the page, such as an opening, stops the clock that shows everything after 2.5 seconds until it leaves.
+- **What the user has decided is the direction.** A doubt is said once, with what Claude would do instead. For work on this repository it is the other way round, and [Architecture](ARCHITECTURE.md#two-roles) says so.
+- `critique.md` marks the moment as a criterion of its own and asks about the parts, the opening and the movement. `assets.mjs` lists a picture at the size that will really arrive, and says when that is small.
+
+### Fixed
+- `look` said "no faults" over words that could not be read on a canvas, and over a page that a phone zooms out to fit for half a screen.
+- The check of reduced motion took decorative pictures for content that never appears, and a link named by a child's label for one without a name.
+- `assets.mjs` listed rawpixel's pictures at a size the collection does not deliver.
+- A hint in `assets.mjs` still pointed to a plan file that 0.6.0 removed.
+
+### Upgrading
+Nothing to do. Kit parts already in a project go on working; `kit.mjs add` brings the newer loader when one of the new parts is added.
+
 ## [0.6.0] - 2026-12-25
 
 Form & Force stops being a method and becomes a set of eyes, materials and hard parts. The question behind this release was whether Claude makes better websites with the skill than without it, and nothing up to 0.5.3 had shown that it does: the one version that was measured, 0.4.0, built much the same page as Claude alone. The session went into the method: nine mandatory stages, fifty-five scripts, JSON files before the first sketch, a gate at the end. Most of that is gone. What replaces it is what Claude lacks when it makes a website: something to look at, knowledge of what the best look like, code for the things that take an afternoon, and sight of its own page.

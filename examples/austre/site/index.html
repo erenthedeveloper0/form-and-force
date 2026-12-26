@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Austre, architects of low sun, Tromsø</title>
+<meta name="description" content="Austre draws houses at 69 degrees north, where the sun comes in from the side.">
+<link rel="preload" href="fonts/federo-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Federo;src:url(fonts/federo-400.woff2)}
+@font-face{font-family:Schibsted;font-weight:400;src:url(fonts/schibsted-grotesk-400.woff2)}
+@font-face{font-family:Schibsted;font-weight:500;src:url(fonts/schibsted-grotesk-500.woff2)}
+:root{--ink:#23211e;--wall:#dcd7cd;--sx:10px;--sy:6px;--lit:1;--m:clamp(1.25rem,4.2vw,4rem)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--wall);color:color-mix(in oklab,var(--ink) calc(var(--lit)*100%),#e9edf3);font:400 clamp(1.0625rem,.98rem + .3vw,1.25rem)/1.5 Schibsted,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:clip}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+#wall{position:fixed;inset:0;width:100vw;height:100lvh;z-index:-1;pointer-events:none}
+header{position:absolute;inset:0 0 auto;padding:1.6rem var(--m);display:flex;justify-content:space-between;align-items:baseline;gap:2rem}
+nav{display:flex;gap:clamp(1.25rem,2.6vw,2.5rem)} nav a{text-decoration:none;padding:.35rem 0} nav a:hover{text-decoration:underline}
+.first{height:100svh;min-height:34rem;position:relative}
+.name{font:400 min(24.6vw,58svh)/.8 Federo,serif;letter-spacing:-.015em;white-space:nowrap}
+.first .name{position:absolute;left:calc(var(--m) - .035em);top:46%;transform:translateY(-54%)}
+.gl .name{color:transparent}
+.dial{position:absolute;inset:auto 0 0;height:8.6rem;overflow:clip;padding-top:1px}
+.dial output{position:absolute;left:var(--m);bottom:1.4rem;font-variant-numeric:tabular-nums}
+.dial p{position:absolute;right:var(--m);bottom:1.4rem;text-align:right}
+.dial i{position:absolute;left:50%;top:5px;width:9px;height:9px;margin:-4px;border-radius:50%;background:var(--ink)}
+.dial b{position:absolute;left:50%;top:5px;height:2px;margin-top:-1px;background:linear-gradient(90deg,var(--ink),rgb(35 33 30/.45));transform-origin:0 50%}
+.dial input{position:absolute;left:0;top:1.9rem;width:100%;height:2.75rem;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:ew-resize;touch-action:pan-y}
+.dial input::-webkit-slider-runnable-track{height:1px;background:rgb(35 33 30/.5)}
+.dial input::-moz-range-track{height:1px;background:rgb(35 33 30/.5)}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-14px;border:0;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 5px,transparent 5.5px)}
+.dial input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 5px,transparent 5.5px)}
+.dial input:focus-visible{outline:0} .dial input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--ink)}
+/* A picture is an opening in the wall: the edge towards the sun throws its shadow into it. */
+.open{position:relative;overflow:hidden;background:#8c867b}
+.open img{display:block;width:100%;height:100%;object-fit:cover}
+.open::after{content:"";position:absolute;inset:0;box-shadow:inset var(--sx) var(--sy) calc(3px + var(--sb,3px)) rgb(26 28 40/calc(.62*var(--lit))),inset 0 0 0 1px rgb(26 28 40/.16);pointer-events:none}
+.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,31vw);gap:8vw;padding:0 0 0 var(--m);align-items:center}
+.say h2{font:400 clamp(2.1rem,4.7vw,5rem)/1.06 Federo,serif;letter-spacing:-.01em;max-width:13em;padding-bottom:1.2rem;text-wrap:balance}
+.say .open{height:min(118svh,74rem)}
+.stair{display:grid;grid-template-columns:minmax(0,58vw) minmax(0,1fr);gap:4vw;margin-top:24svh;align-items:end;padding-right:var(--m)}
+.stair .open{aspect-ratio:3/2.05}
+h3{font:400 clamp(1.5rem,2.3vw,2.4rem)/1.12 Federo,serif;margin-bottom:.8rem} .stair p{max-width:27em}
+.hours{padding:26svh var(--m) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27vw);gap:5vw;align-items:start}
+.hours>div>p{max-width:30em;margin-bottom:3.2rem}
+.hours ol{list-style:none;padding:0}
+.hours li a{display:grid;grid-template-columns:4.1em 1fr;align-items:baseline;gap:1rem;padding:.5rem 0;text-decoration:none;font:400 clamp(1.6rem,3.5vw,3.6rem)/1.08 Federo,serif;transition:opacity .35s}
+.hours li time{font-variant-numeric:tabular-nums lining-nums}
+.hours li small{display:block;font:400 1rem/1.4 Schibsted,sans-serif;margin-top:.35rem}
+.hours ol:is(:hover,:focus-within) a:not(:hover,:focus-visible){opacity:.42}
+.hours .open{position:sticky;top:12svh;aspect-ratio:3/4.3}
+.hours .open img{position:absolute;inset:0;transition:opacity .6s} .hours .open img:not(.on){opacity:0}
+.dusk{margin-top:30svh;min-height:148svh;position:relative;color:#e9edf3;padding:0 var(--m) 2rem;display:flex;flex-direction:column;justify-content:flex-end}
+.window{position:absolute;right:12vw;top:0;width:min(30rem,74vw);aspect-ratio:3/3.7;color:#3a2307;padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;
+ background:linear-gradient(174deg,#ffe9bd,#ffc56e 62%,#e2933d);box-shadow:inset 14px 0 0 -2px #c57f36,inset 0 12px 0 -2px #d9984a,0 0 120px 10px rgb(255 178 84/.34),0 0 30px rgb(255 190 110/.4)}
+.window strong{font:400 clamp(2rem,3.4vw,3.2rem)/1.02 Federo,serif;margin-bottom:.9rem} .window span{text-decoration:underline;text-underline-offset:.25em}
+.dusk .name{margin-left:-.035em} .gl .dusk .name{color:transparent}
+footer{display:flex;flex-wrap:wrap;gap:.6rem 3rem;margin-top:2.4rem;font-size:.95rem;align-items:end} footer p{max-width:38em}
+@media (max-width:760px){
+ .first .name{top:36%} .name{font-size:24.4vw} header span{display:none} nav{width:100%;justify-content:space-between}
+ .first .name{writing-mode:vertical-rl;font-size:min(21svh,54vw);top:47%;left:50%;transform:translate(-50%,-50%);line-height:1}
+ .dial{height:8rem} .dial p{display:none}
+ .say{grid-template-columns:1fr;gap:3.5rem;padding:0 0 0 var(--m)} .say h2{padding-right:var(--m)} .say .open{height:92svh;margin-left:26vw}
+ .stair{grid-template-columns:1fr;gap:1.4rem;margin-top:18svh} .stair .open{margin-right:8vw} .stair>div:last-child{padding-left:var(--m)}
+ .hours{grid-template-columns:1fr;padding-top:18svh} .hours .open{position:relative;top:0;order:-1;width:62vw;margin-left:auto;margin-right:calc(-1*var(--m))} .hours li a{grid-template-columns:3.4em 1fr}
+ .window{right:var(--m)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<header><span>Architects of low sun</span><nav aria-label="Main"><a href="#houses">Houses</a><a href="#hours">By the hour</a><a href="#write">Write</a></nav></header>
+<main>
+<section class="first">
+  <h1 class="name">AUSTRE</h1>
+  <div class="dial"><i></i><b></b><input type="range" min="-1" max="1" step="0.005" value="0.5" aria-label="Hour of the day"><output></output><p>On this day the tip of every shadow<br>walks a straight line. Move it.</p></div>
+</section>
+<section class="say" id="houses">
+  <h2>In Tromsø the sun never stands higher than 44 degrees. Light comes in from the side, so that is where we begin to draw.</h2>
+  <div class="open"><img src="img/steps.webp" width="1200" height="1600" alt="Evening sun on a plaster wall beside stone steps, the shadow of a cable running down it"></div>
+</section>
+<section class="stair">
+  <div class="open"><img src="img/stair.webp" width="1024" height="683" alt="White outdoor stair against a white wall, its shadow falling in steps beside it"></div>
+  <div><h3>A stair outside, for its shadow</h3><p>Grøtfjord, 2021. The stair could have gone indoors. We put it on the west wall, where from three o’clock it draws itself a second time, and the owners know the hour without looking at one.</p></div>
+</section>
+<section class="hours" id="hours">
+  <div><p>We ask one question first: at what hour do you want to be at home? Each house is drawn for its answer. Point at one and the wall you are reading stands in that light.</p>
+  <ol>
+    <li><a href="#write" data-h="7.4" data-i="0"><time>07:25</time><span>House for two teachers<small>Kvaløya, 2019. The kitchen table</small></span></a></li>
+    <li><a href="#write" data-h="9.6" data-i="1"><time>09:35</time><span>Boat shed with a bed<small>Sommarøy, 2020. The far end of the workbench</small></span></a></li>
+    <li><a href="#write" data-h="12" data-i="0"><time>12:00</time><span>School for forty<small>Lyngen, 2022. The floor of the hall</small></span></a></li>
+    <li><a href="#write" data-h="15.3" data-i="1"><time>15:20</time><span>House with the stair<small>Grøtfjord, 2021. The west wall</small></span></a></li>
+    <li><a href="#write" data-h="17.25" data-i="0"><time>17:15</time><span>A sauna, facing out<small>Ersfjord, 2024. The upper bench</small></span></a></li>
+  </ol></div>
+  <div class="open"><img class="on" src="img/walls.webp" width="1024" height="768" loading="lazy" alt="Angular pale walls with a diagonal shadow under a clear sky"><img src="img/stair.webp" width="1024" height="683" loading="lazy" alt="" style="object-position:62% 50%"></div>
+</section>
+<section class="dusk" id="write">
+  <a class="window" href="mailto:post@austre.example"><strong>We are still at the table.</strong><span>post@austre.example</span></a>
+  <p class="name" aria-hidden="true">AUSTRE</p>
+  <footer><p>Austre is a sample practice and its houses are invented. Photographs: CC0, by Manjil Aryal and unnamed photographers, via WordPress Photos and rawpixel.</p></footer>
+</section>
+</main>
+<script type="module">
+import { distanceField } from './ff-kit/surfaces/liquid-mark.js';
+const $ = (s) => document.querySelector(s), root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
+// The equinox at 69.65 degrees north. A wall that faces south; a thing that stands D out of it throws its shadow
+// D * tan(hour angle) / sin(latitude) to the side and D / tan(latitude) down, whatever the hour: hence the straight line.
+const LAT = 69.65 * Math.PI / 180, SIDE = 1 / Math.sin(LAT), DOWN = 1 / Math.tan(LAT), REACH = 3.2;
+const hourOf = (x) => 12 + Math.atan(x * REACH) * 180 / Math.PI / 15, xOf = (h) => Math.tan(Math.max(-1.5, Math.min(1.5, (h - 12) * 15 * Math.PI / 180))) / REACH;
+const dial = $('.dial input'), out = $('.dial output'), rod = $('.dial b'), first = $('.first .name'), last = $('.dusk .name'), clock = (h) => `${String(Math.floor(h + 1e-6)).padStart(2, '0')}:${String(Math.floor(((h + 1e-6) % 1) * 12) * 5).padStart(2, '0')}`;
+let base = 16.35, hour = still.matches ? base : 7.2, asked = null, dirty = true, touched = false;
+dial.value = xOf(base);
+
+const cv = $('#wall'), gl = cv.getContext('webgl2', { antialias: false, alpha: false }); let P = null, U = {}, em = 1, word = { w: 1, h: 1, pad: 0 };
+const FRAG = `#version 300 es
+precision highp float; out vec4 o; uniform vec2 R, D, A, B, W, N; uniform float K, Y, L, H, T; uniform sampler2D S;
+float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+float plaster(vec2 p){ return n2(p*vec2(.011,.02))*2.2 + n2(p*vec2(.05,.09)+9.)*.8 + n2(p*.33)*.28 + n2(p*.9)*.12; }
+float word(vec2 p){ vec2 a = (p - A) / W, b = (p - B) / W, u = (a.y > -.2 && a.y < 1.2) ? a : b; if (u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1.) return 60.; return texture(S, u).r; }
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) / K, q = p + vec2(0, Y);
+  float d = word(p), on = smoothstep(.7, -.7, d), sh = 0., j = hash(gl_FragCoord.xy);
+  // After dark the light is the window's: it falls away from there, and what stands out of the wall throws it aside.
+  vec2 away = p - N; float glow = (1. - L) * exp(-length(away) / (R.x / K * .34)); vec2 D = mix(normalize(away + 1e-3) * H * 2.6, D, step(.02, L)); float far = length(D);
+  for (int i = 0; i < 44; i++) { float t = (float(i) + j) / 44.; float w = .8 + t * far * .045; sh = max(sh, smoothstep(w, -w, word(p - D * t))); }
+  sh *= (1. - on);
+  // The low sun finds the hand that spread the plaster.
+  vec2 dir = normalize(D + 1e-4); float rake = min(2.4, far / max(H, 1.) * .34) * L, g = plaster(q - dir * 1.6) - plaster(q + dir * 1.6);
+  float edge = smoothstep(2.4, .4, abs(d + 1.2)) * on; vec2 e = vec2(word(p + vec2(1.5, 0)) - word(p - vec2(1.5, 0)), word(p + vec2(0, 1.5)) - word(p - vec2(0, 1.5)));
+  float bevel = dot(normalize(e + 1e-4), -dir) * edge;
+  vec3 noon = vec3(.905, .888, .850), low = vec3(.955, .800, .600), sky = vec3(.560, .600, .690), night = vec3(.105, .150, .235);
+  vec3 sun = mix(noon, low, T), shade = mix(vec3(.60, .605, .62), vec3(.43, .43, .53), T);
+  vec3 c = mix(mix(night, sky, smoothstep(.0, .9, L + .0)), sun, L); c = mix(c, shade, sh * L); c += vec3(.62, .38, .16) * glow * (1. - sh * .92) * (1. - .25 * on);
+  c *= 1. + g * rake * .20 * (1. - sh * .8) + (n2(q * .004) - .5) * .07; c *= 1. + bevel * mix(.05, .16, L);
+  // The light falls off across the wall, away from the sun.
+  c *= 1. - .16 * L * T * smoothstep(.0, 1., dot((p * K / R - .5), dir) + .5) ; c += (hash(gl_FragCoord.xy + 7.) - .5) / 160.;
+  o = vec4(c, 1);
+}`;
+function make() {
+  if (!gl) return; const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; }; P = gl.createProgram();
+  gl.attachShader(P, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0, 1); }')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(P);
+  if (!gl.getProgramParameter(P, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(P)); P = null; return; }
+  gl.useProgram(P); for (const n of ['R', 'D', 'A', 'B', 'W', 'N', 'K', 'Y', 'L', 'H', 'T']) U[n] = gl.getUniformLocation(P, n);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.getExtension('OES_texture_float_linear');
+}
+const upright = () => getComputedStyle(first).writingMode !== 'horizontal-tb';
+function carve() {                                   // the name as distances, laid the way the page lays it
+  em = parseFloat(getComputedStyle(first).fontSize); const pad = 50, turn = upright(), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+  x.font = `${em}px Federo`; x.letterSpacing = `${-em * .015}px`; const w = x.measureText('AUSTRE').width, h = em; c.width = Math.ceil((turn ? h : w) + pad * 2); c.height = Math.ceil((turn ? w : h) + pad * 2);
+  x.font = `${em}px Federo`; x.letterSpacing = `${-em * .015}px`; x.textBaseline = 'alphabetic'; x.translate(pad, pad); if (turn) { x.translate(h, 0); x.rotate(Math.PI / 2); } x.fillText('AUSTRE', 0, h * .84);
+  const f = distanceField(c); word = { w: c.width, h: c.height, pad, turn }; gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, c.width, c.height, 0, gl.RED, gl.FLOAT, f.data);
+}
+const place = (el) => { const r = el.getBoundingClientRect(), t = word.turn && el === first; return [r.left - word.pad, r.top + (r.height - (t ? word.h - word.pad * 2 : em)) / 2 - word.pad]; };
+function size() { const k = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(cv.clientWidth * k); cv.height = Math.round(cv.clientHeight * k); if (P) { gl.viewport(0, 0, cv.width, cv.height); carve(); } dirty = true; }
+let shot = performance.now();
+function draw(now) {
+  const dt = Math.min(.05, (now - shot) / 1000); shot = now;
+  // The afternoon passes while one reads; the sun goes down in the empty stretch before the lit window.
+  const dusk = $('.dusk').getBoundingClientRect().top + scrollY, read = Math.min(1, scrollY / Math.max(1, dusk - innerHeight)), gone = Math.min(1, Math.max(0, (scrollY - dusk + innerHeight * 1.02) / (innerHeight * .5)));
+  const want = asked ?? (Math.max(base, base + (17.3 - base) * read) * (1 - gone) + 18.6 * gone);
+  const next = still.matches ? want : hour + (want - hour) * (1 - Math.exp(-dt * (touched ? 9 : 2.1)));
+  if (Math.abs(next - hour) > .0004 || dirty) {
+    hour = next; dirty = false; const ha = (hour - 12) * 15 * Math.PI / 180, c = Math.cos(ha), up = Math.max(0, Math.min(1, (Math.cos(LAT) * c + .012) / .05)), lean = Math.max(-7, Math.min(7, Math.tan(Math.max(-1.52, Math.min(1.52, ha))) * SIDE)), depth = em * .085, warm = Math.pow(1 - Math.max(0, c), 1.35);
+    root.style.setProperty('--sx', `${(lean * 9).toFixed(1)}px`); root.style.setProperty('--sy', `${(DOWN * 14).toFixed(1)}px`); root.style.setProperty('--sb', `${(Math.abs(lean) * 1.6).toFixed(1)}px`); root.style.setProperty('--lit', up.toFixed(3));
+    if (P) { gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.K, cv.width / cv.clientWidth); gl.uniform2f(U.D, lean * depth, DOWN * depth); gl.uniform2f(U.A, ...place(first)); gl.uniform2f(U.B, ...(word.turn ? [0, 1e5] : place(last))); gl.uniform2f(U.W, word.w, word.h); const lit = $('.window').getBoundingClientRect(); gl.uniform2f(U.N, lit.left + lit.width / 2, lit.top + lit.height * .55); gl.uniform1f(U.Y, scrollY); gl.uniform1f(U.L, up); gl.uniform1f(U.H, depth); gl.uniform1f(U.T, Math.min(1, warm)); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    const x = xOf(hour), px = x * (innerWidth - 28) / 2, dy = dial.offsetTop + dial.offsetHeight / 2 - 5; if (document.activeElement !== dial && !held) dial.value = x;
+    rod.style.width = `${Math.hypot(px, dy)}px`; rod.style.transform = `rotate(${Math.atan2(dy, px)}rad)`; const t = `20 March, ${clock(hour)}`; if (out.textContent !== t) { out.textContent = t; dial.setAttribute('aria-valuetext', clock(hour)); }
+  }
+  requestAnimationFrame(draw);
+}
+let held = false;
+dial.addEventListener('input', () => { touched = true; base = Math.max(6.6, Math.min(17.4, hourOf(+dial.value))); });
+dial.addEventListener('pointerdown', () => { held = true; }); addEventListener('pointerup', () => { held = false; });
+addEventListener('scroll', () => { dirty = true; }, { passive: true }); addEventListener('resize', size);
+const pics = [...document.querySelectorAll('.hours .open img')];
+for (const a of document.querySelectorAll('[data-h]')) { const on = () => { touched = true; asked = +a.dataset.h; pics.forEach((p, i) => p.classList.toggle('on', i === +a.dataset.i)); }; a.addEventListener('pointerenter', on); a.addEventListener('focus', on); for (const e of ['pointerleave', 'blur']) a.addEventListener(e, () => { asked = null; }); }
+await document.fonts.load('100px Federo', 'AUSTRE'); make(); if (P) root.classList.add('gl'); size(); requestAnimationFrame(draw);
+</script>
+</body>
+</html>

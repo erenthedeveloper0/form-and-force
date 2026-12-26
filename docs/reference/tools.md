@@ -1,14 +1,14 @@
 # Tools
 
-The skill ships <span data-count="tools">15</span> command-line tools and <span data-count="shared-modules">9</span> shared modules. They need Node 18 or newer and no packages. All of them are optional, print their usage with `--help`, and can be run without an agent. In a session Claude runs them from `${CLAUDE_SKILL_DIR}/scripts`; here they are written as if you stood in `skills/form-and-force/scripts`.
+The skill ships <span data-count="tools">15</span> command-line tools and <span data-count="shared-modules">10</span> shared modules. They need Node 18 or newer and no packages. All of them are optional, print their usage with `--help`, and can be run without an agent. In a session Claude runs them from `${CLAUDE_SKILL_DIR}/scripts`; here they are written as if you stood in `skills/form-and-force/scripts`.
 
 | Tool | For | Browser | Network |
 |---|---|---|---|
 | [`look`](#look) | Seeing the page you are building | Yes | The page |
-| [`library`](#library) | Finding, opening and rebuilding reference screens | For `look`, `compare` | The site you open |
+| [`library`](#library) | Finding, opening, filming and rebuilding references | For `look`, `film`, `compare` | The site you open |
 | [`assets`](#assets) | Photographs, surfaces, light, models, icons | Optional | Open collections |
 | [`draw`](#draw) | Drawings at true size, marks, real streets | No | `place` only |
-| [`kit`](#kit) | Parts that already work | For `check` | No |
+| [`kit`](#kit) | Parts that already work | For `look`, `check` | GSAP and Three.js from their CDN, when a part is played |
 | [`motion_tokens`](#motion_tokens) | Durations, curves and a spring from one character | No | No |
 | [`palette`](#palette) | A palette whose text pairs pass contrast | No | No |
 | [`motion_strip`](#motion_strip) | A movement as a strip of frames | Yes | The page |
@@ -32,7 +32,7 @@ node look.mjs <file | folder | url> [--out <folder>] [--only desktop,phone] [--s
 
 Opens the page at 1440×900, 834×1112 and 390×844, scrolls it as a visitor would, and writes `desktop.jpg`, `tablet.jpg` and `phone.jpg` with every screen on them (default folder `.ff/look`). Then it prints the length of the page, its words and typefaces, **faults** and **questions** ([Quality](../guides/quality.md#looking)). `--at` photographs one section. The exit code is 0 even with faults: the list is information, and the pictures are the point.
 
-Contrast is computed only for words on a plain ground. Words over a picture, a film or a canvas are left to the eye.
+Contrast is computed from the styles for words on a plain ground, and measured in the pictures for words over a photograph, a film or a canvas. The second is a fault only when a line is clearly unreadable (under 2.8, or 1.9 from 24 px on); what is merely weak stays a matter for the eye. A page that grows wider than a phone on the way down is reported with the element that sticks out. If the page has an opening, the pictures are taken after it and the command that films it is printed.
 
 ### library
 
@@ -40,13 +40,15 @@ Contrast is computed only for words on a plain ground. Words over a picture, a f
 node library.mjs find "<what you are after>" [--role hero] [--n 5]
 node library.mjs look <id[/screen]> [...] [--fresh]
 node library.mjs look <url>
+node library.mjs moves "<what should happen>" [--n 4]
+node library.mjs film <site | url> [--fresh]
 node library.mjs compare <id/screen | picture> <page | url> [--at "<selector>"]
 node library.mjs add <picture | folder>
 node library.mjs describe <id> --role hero --see "…" --use "…" [--tags a,b] [--kind a,b]
 node library.mjs list
 ```
 
-`find` reads the index only and is instant. `look` photographs the live site the first time and keeps the pictures in `~/.form-and-force/library`; it prints the files to open and the measures of type and pictures. `compare` writes one image with the reference and the build side by side. See [References](../guides/references.md).
+`find` reads the index only and is instant. `look` photographs the live site the first time and keeps the pictures in `~/.form-and-force/library`; it prints the files to open and the measures of type and pictures. `moves` searches the written movements. `film` photographs a live site from its first moment and then down the page, into one sheet in the same folder; it takes about half a minute. `compare` writes one image with the reference and the build side by side. See [References](../guides/references.md).
 
 ## Get material
 
@@ -79,13 +81,14 @@ One SVG in the page's own colours (`--colours "#ground,#ink,#accent"` or `--toke
 
 ```bash
 node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section|composition]
+node kit.mjs look <part> [...] [--fresh]
 node kit.mjs show <id>
 node kit.mjs add <part> [...] [--to <folder>]
 node kit.mjs check <page> [--widths 1440,390]
 node kit.mjs list [--kind …]
 ```
 
-`add` copies the loader and the named parts, by default to `public/ff-kit`, else `ff-kit`. `check` plays the page: every part mounts, nothing fails or stays hidden, also under reduced motion, surfaces draw, and removing them leaves nothing behind. Exit 1: something failed. The entries are listed in [the kit](kit.md).
+`find` answers a need in everyday words, best first, and names what came next. `look` plays a part on the kit's own page and writes it as a row of pictures: in time, along the scroll, or under a hand, whichever moves it. `add` copies the loader and the named parts, by default to `public/ff-kit`, else `ff-kit`. `check` plays the page: every part mounts, nothing fails or stays hidden, also under reduced motion, surfaces draw, and removing them leaves nothing behind. Exit 1: something failed. The entries are listed in [the kit](kit.md).
 
 ## Decide values
 

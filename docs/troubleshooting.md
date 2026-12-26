@@ -72,7 +72,10 @@ Pages with ES modules or textures need a server: browsers block them from `file:
 Its element carries `data-ff-failed="<why>"`. The usual reasons are that GSAP or Three.js was not reached (no network, a content security policy) or that an option is not valid JSON. `kit.mjs check <page>` names it.
 
 **The result looks like the kit's example.**
-Pages under `sections/` and `compositions/` are there to be read, not copied with their words and colours. Say so, and ask for the idea of your subject to come first.
+Pages under `sections/` and `compositions/` are there to be read, not copied with their words and colours, and a part is meant to be changed. Say so, and ask for the idea of your subject to come first.
+
+**The page shows its opening every time, or never.**
+`opening` plays once in a browser session, and not at all when everything has already arrived or the visitor prefers reduced motion. To see it again while working, open a new private window, or film it: `motion_strip.mjs <page> --trigger load --span 4000 --rate 1`.
 
 ## Upgrading from 0.5
 

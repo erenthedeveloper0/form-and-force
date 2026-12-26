@@ -10,7 +10,7 @@ node look.mjs index.html
 
 In 10 to 25 seconds this writes `desktop.jpg`, `tablet.jpg` and `phone.jpg`, each with every screen of the page as a visitor meets it, and then prints two lists.
 
-- **Faults** are broken for somebody: a script error, a picture that did not load, text too faint on a plain ground, a page that scrolls sideways, a link that goes nowhere, a target too small for a thumb. They are fixed.
+- **Faults** are broken for somebody: a script error, a picture that did not load, text too faint, words that cannot be read on the picture or canvas behind them (measured in the pixels), a page that scrolls sideways or that a phone has to zoom out for, a link that goes nowhere, a target too small for a thumb. They are fixed.
 - **Questions** are habits by which generated pages are recognised: rows of equal boxes, small capital labels, numbered eyebrows, one word in italics, ten sizes of type, paragraphs too small for a wide screen. Each can be right. The answer is a decision.
 
 ## Improving
@@ -21,9 +21,11 @@ In 10 to 25 seconds this writes `desktop.jpg`, `tablet.jpg` and `phone.jpg`, eac
 4. **Say it as the picture shows it**, then change it: large things first (idea, picture, composition), then type and colour, then spacing.
 5. Look again. Two rounds at least, until a round finds nothing one would be embarrassed by.
 
+Movement is judged from frames, never from code: `motion_strip.mjs` for a scene and for the opening, `kit.mjs look` for a part. What leads, what follows because of it, where is the rest, and would anything be lost if it stood still?
+
 ## The scale
 
-Fourteen questions, from concept to coherence, are marked from 1 to 10 for the page as rendered. 5 is a competent template, 6.5 what a good freelancer delivers, 8 would be shortlisted by a design jury. Most first versions are a 5 or a 6. A page is not ready while concept, art direction, composition or imagery is under 7, or while a fault is open. If time or material allows no better, the report says so instead of raising the mark.
+Fifteen questions, from concept to coherence, are marked from 1 to 10 for the page as rendered. 5 is a competent template, 6.5 what a good freelancer delivers, 8 would be shortlisted by a design jury. Most first versions are a 5 or a 6. A page is not ready while concept, art direction, composition, imagery or the moment is under 7, or while a fault is open. If time or material allows no better, the report says so instead of raising the mark.
 
 The model marks its own work here, and is too kind to it. For something that matters, ask for a second pair of eyes: *"Have a fresh agent judge this from the pictures and the brief only."*
 

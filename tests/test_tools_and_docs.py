@@ -377,9 +377,12 @@ class Counts(Temp):
         data = json.loads(read(root, f"{skill}/library/index.json"))
         data["sites"].append({**data["sites"][0], "id": "new", "screens": data["sites"][0]["screens"][:1]})
         write(root, f"{skill}/library/index.json", json.dumps(data))
+        data = json.loads(read(root, f"{skill}/library/moves.json"))
+        data["moves"].append({**data["moves"][0], "id": "new"})
+        write(root, f"{skill}/library/moves.json", json.dumps(data))
         stale = self.sync(root, "--check")
         self.assertEqual(stale.returncode, 1)
-        for name in ("references", "tools", "sites", "screens", "kit"):
+        for name in ("references", "tools", "sites", "screens", "moves", "kit"):
             self.assertIn(f"STALE README.md: {name}\n", stale.stdout)
         self.assertIn("STALE docs/reference/tools.md: shared-modules\n", stale.stdout)
         self.assertEqual(self.sync(root).returncode, 0)

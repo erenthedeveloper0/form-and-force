@@ -4,6 +4,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 ## Now: more evidence
 
+- **0.6.1 against Claude alone, and against 0.6.0.** Movement, the moment and the ways of using the kit were improved by building and looking, and have not been compared blind yet. The commands are in [evaluation](docs/development/evaluation.md#going-on).
 - **The other briefs.** The [comparison](docs/development/evaluation.md) has eight, and only some of them have been built. The rest, and a second run of each, say whether the first results hold.
 - **People as judges.** The judge is a model. The same pairs, without names, shown to designers and to people who are not.
 - **What the second round is worth.** A page with the skill costs more. The same briefs with one round and with two show how much of the gain comes from looking again.
@@ -13,7 +14,8 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 - **Where it is thin**: shops, public services, long texts, sites in other scripts, and pages that are good on a phone first.
 - **More than one reader.** The descriptions are one reviewer's. A second reading of the same screens shows which of them are opinion.
-- **How things move.** The library is made from still pictures and says so. A few movements, recorded as filmstrips, with what triggers them and what they are for.
+- **More movements.** The library has <span data-count="moves">22</span>, watched on seventeen sites. Menus, forms, shops and long texts are missing, and so is a second reader.
+- **Found by any words.** Kit and library are searched by the words of their entries. Needs phrased in a way nobody thought of still miss the best answer too often ([known issues](docs/development/known-issues.md)).
 - **Re-photographing.** Sites change. A check that says which of the shipped descriptions no longer match what stands there.
 
 ## Next: hard parts

@@ -33,7 +33,7 @@
 // The one rule for resolution: 1.5 device pixels per CSS pixel, where a photograph or a field looks the same as at 2
 // or 3 for half the work or less. FINE is for a surface that sets small type: at 1.5 its letters blur.
 export const DPR = 1.5;
-export const FINE = 2;       // set-in-words, and nothing else
+export const FINE = 2;       // set-in-words and written, and nothing else
 export const pixelRatio = (cap = DPR) => Math.min(devicePixelRatio || 1, cap);
 
 export const NOISE = `
@@ -153,7 +153,6 @@ export async function imageReady(img) {
   return img;
 }
 
-
 // The lines of text an element really shows, with where each one sits in it: what a canvas has to draw to match
 // the page. Read from the rendered ranges, so wrapping, hyphenation, letter case and alignment are the browser's.
 export function textLines(el) {
@@ -179,6 +178,17 @@ export function textLines(el) {
   return { font, spacing: parseFloat(cs.letterSpacing) || 0, size: parseFloat(cs.fontSize), colour: cs.color,
     lines: lines.map((l) => ({ text: shown(l.text).replace(/\s+$/, ''), x: l.left - host.left, baseline: l.top - host.top + l.height * (asc / (asc + desc)) })).filter((l) => l.text.trim()) };
 }
+
+// An <svg> or <img> of the page as something a canvas can draw, w by h pixels.
+export async function drawing(node, w, h) {
+  let img = node;
+  if (node.tagName.toLowerCase() === 'svg') {
+    const s = node.cloneNode(true); s.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); s.setAttribute('width', w); s.setAttribute('height', h); s.style.cssText = 'color:#000';
+    img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(s));
+  }
+  return imageReady(img);
+}
+
 // The same lines drawn on a canvas of the element's size, at k device pixels per CSS pixel.
 export function drawText(el, k = 1, colour = '#000') {
   const r = el.getBoundingClientRect(), t = textLines(el);

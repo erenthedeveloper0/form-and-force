@@ -80,6 +80,7 @@ To measure the skill's effect on Claude's output, use the eval suite. It is bill
 ## Pull requests
 
 - Keep each pull request to one purpose, and explain why the change is needed.
+- Expect the idea to be weighed, and weigh it yourself first: does Claude make a better page with it than without, what does it cost every session, is there a smaller way? The maintainer's own ideas are asked the same ([two roles](ARCHITECTURE.md#two-roles)).
 - CI must pass. It runs the free checks only.
 - When you change the skill's behaviour, describe the scenario you tested and how you tested it.
 

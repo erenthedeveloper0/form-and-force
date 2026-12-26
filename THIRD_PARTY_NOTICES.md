@@ -27,6 +27,30 @@ The OFL allows the fonts to be used, embedded in documents such as the documenta
 - Anybody: copyright 2020 The Anybody Project Authors (<https://github.com/Etcetera-Type-Co/Anybody>). Full text: [`Anybody-OFL.txt`](examples/pegs/site/fonts/Anybody-OFL.txt).
 - Licence: SIL Open Font License 1.1.
 
+### Typefaces of the other examples
+
+Used only by the [example pages](examples/README.md); the skill package does not contain them. Federo is the complete font from google/fonts, compressed to WOFF2 and otherwise unchanged, because its name is reserved. The others are the Latin subsets as [Fontsource](https://fontsource.org) packages them; none of them reserves its name. Licence of all five: SIL Open Font License 1.1, with the full text beside the files.
+
+| Typeface | Files | Copyright | Full text |
+|---|---|---|---|
+| Federo | `examples/austre/site/fonts/federo-400.woff2` | 2011 Cyreal, with the Reserved Font Name "Federo" | [`Federo-OFL.txt`](examples/austre/site/fonts/Federo-OFL.txt) |
+| Schibsted Grotesk | `examples/austre/site/fonts/schibsted-grotesk-*.woff2` | 2023 The Schibsted-Grotesk Project Authors | [`SchibstedGrotesk-OFL.txt`](examples/austre/site/fonts/SchibstedGrotesk-OFL.txt) |
+| Archivo | `examples/vakt/site/fonts/archivo.woff2` | 2020 The Archivo Project Authors | [`Archivo-OFL.txt`](examples/vakt/site/fonts/Archivo-OFL.txt) |
+| Shrikhand | `examples/skur/site/fonts/shrikhand-400.woff2` | 2015 Jonny Pinhorn | [`Shrikhand-OFL.txt`](examples/skur/site/fonts/Shrikhand-OFL.txt) |
+| Familjen Grotesk | `examples/skur/site/fonts/familjen-grotesk-*.woff2` | 2021 The Familjen Grotesk Project Authors | [`FamiljenGrotesk-OFL.txt`](examples/skur/site/fonts/FamiljenGrotesk-OFL.txt) |
+
+### Photographs in the examples
+
+Used only by the [example pages](examples/README.md); the skill package does not contain them. All were made smaller and saved as WebP. `examples/skur/first-screen.webp`, the picture of the page, shows the second one. The MIT licence of this repository does not cover them.
+
+| File | Work | Licence |
+|---|---|---|
+| `examples/skur/site/img/glass.webp` | [Rain on glass from below](https://commons.wikimedia.org/wiki/File:Rain_on_glass_from_below.jpg), Tomascastelazo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); the smaller copy stays under it |
+| `examples/skur/site/img/window.webp` | [Blue glass (37334435294)](<https://commons.wikimedia.org/wiki/File:Blue_glass_(37334435294).jpg>), VV Nincic | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `examples/austre/site/img/steps.webp` | [A set of concrete steps](https://wordpress.org/photos/photo/476695e5be/), Manjil Aryal | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `examples/austre/site/img/stair.webp` | [Untitled](https://www.rawpixel.com/image/6049570/free-public-domain-cc0-photo), creator not named | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `examples/austre/site/img/walls.webp` | [Abstract polygon shapes formed walls](https://www.rawpixel.com/image/3287689/free-photo-image-automobile-abies-architecture), creator not named | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
 ### Taste Skill
 
 - Copyright (c) 2026 Leonxlnx (<https://github.com/Leonxlnx/taste-skill>). Licence: MIT. Full text, with the copyright, permission and disclaimer: [`taste-skill.txt`](skills/form-and-force/assets/kit/licenses/taste-skill.txt). `kit.mjs add` copies it into a project beside any part that needs it.

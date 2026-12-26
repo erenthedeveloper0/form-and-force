@@ -225,7 +225,7 @@ function opts(el) {
   try { return JSON.parse(el.dataset.ffOpts || '{}'); } catch { console.warn(`ff-kit: bad data-ff-opts on ${el.dataset.ff}`); return {}; }
 }
 // Which folder a part lives in (scripts/catalog.json is the catalogue; this list only routes the import).
-const SURFACES = new Set(['contour', 'dither', 'image-displace', 'image-dissolve', 'point-field', 'ink-trail', 'liquid-reveal', 'disperse', 'lens', 'material-seam', 'hung-prints', 'raking-light', 'cut-and-whole', 'set-in-words', 'unfold', 'growth-rings', 'woven-name',
+const SURFACES = new Set(['liquid-mark', 'written', 'coil', 'contour', 'dither', 'image-displace', 'image-dissolve', 'point-field', 'ink-trail', 'liquid-reveal', 'disperse', 'lens', 'material-seam', 'hung-prints', 'raking-light', 'cut-and-whole', 'set-in-words', 'unfold', 'growth-rings', 'woven-name',
   'studio', 'dot-terrain', 'engraving', 'halftone', 'reeded-glass', 'pool-light', 'window-light']);
 const importPart = (id) => {
   if (!/^[a-z0-9-]+$/.test(id || '')) return Promise.reject(new Error(`bad part id "${id}"`));
@@ -267,9 +267,12 @@ function begin(root, page = false) {
   if (page) c.add('ff-js');                                      // the whole page is held from now, before its parts are even counted
   else if (!c.contains('ff-js')) c.add('ff-js', 'ff-safe');      // only this root's parts are, one by one
   c.remove('ff-ready');
-  call.timer = setTimeout(() => { call.late = true; if (page) c.add('ff-safe'); call.els.forEach(letGo); }, HOLD);
+  arm(call);
   calls.add(call);
   return call;
+}
+function arm(call) {
+  call.timer = setTimeout(() => { call.late = true; if (call.page) html().classList.add('ff-safe'); call.els.forEach(letGo); }, HOLD);
 }
 function end(call) {
   if (call.over) return;
@@ -293,7 +296,7 @@ function start(el, ready, late) {
       if (gone()) return { destroy() {} };
       el.__ffMeta = meta;
       const why = stillReason(meta);
-      const lib = { ...libs, tokens: tokens(el), reduced, coarse, narrow, near, whileSeen, three, still: why, late: late(), kitBase: BASE };
+      const lib = { ...libs, tokens: tokens(el), reduced, coarse, narrow, near, whileSeen, three, gone, still: why, late: late(), kitBase: BASE };
       if (why) el.dataset.ffStill = why;
       if (why && !meta.runsStill) { el.dataset.ffMounted = '1'; return { destroy() {} }; }
       if (meta.near) { el.dataset.ffWaiting = '1'; await near(el); delete el.dataset.ffWaiting; if (gone()) return { destroy() {} }; }
@@ -354,7 +357,9 @@ async function run(call) {
     if (call.over) return;                        // stopped: whoever stopped it has cleaned up, and may have begun again
     if (!call.els.has(els[i])) continue;          // destroyed while it waited its turn
     const m = start(els[i], ready[i], () => call.late);
+    if (meta.holds) clearTimeout(call.timer);     // an opening: the page's own parts wait for it, so their clock starts when it leaves
     if (!meta.near) await m;
+    if (meta.holds && !call.over) arm(call);
   }
   if (call.over) return;
   refresh();

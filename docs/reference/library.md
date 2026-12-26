@@ -1,6 +1,6 @@
 # The library
 
-<span data-count="screens">125</span> screens from <span data-count="sites">54</span> sites, in `skills/form-and-force/library/index.json`. How it is used is in [References](../guides/references.md).
+<span data-count="screens">129</span> screens from <span data-count="sites">55</span> sites, in `skills/form-and-force/library/index.json`. How it is used is in [References](../guides/references.md).
 
 ## An entry
 
@@ -78,6 +78,7 @@ Generated from the index by `tooling/sync_docs.py`.
 | [Son Daven](https://sondaven.com/en) | hotel, architecture, luxury | 3 | A mountain hotel seen through carved wood grain. |
 | [Stedelijk Museum](https://www.stedelijk.nl/en) | museum, culture, programme | 2 | The whole home page is a departure board of running lines. |
 | [Stripe](https://stripe.com) | saas, finance, platform | 2 | A ribbon of light for the money that moves. |
+| [Studio Loop](https://www.studioloop.com.br/) | studio, agency, brand | 4 | A name that is always in motion, and the things on the studio's table moving over it. |
 | [Studio MK27](https://studiomk27.com.br) | architecture, portfolio | 1 | Every section of the office is one letterbox slit across the screen. |
 | [Synchronized](https://synchronized.studio) | studio, agency | 3 | A night poster in a sharp art-nouveau serif, drawn round thin orbits. |
 | [teenage engineering](https://teenage.engineering) | commerce, product, electronics | 2 | A shop window as a sheet of white plaster keys, each embossed with a thing. |

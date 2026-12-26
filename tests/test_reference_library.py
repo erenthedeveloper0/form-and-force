@@ -42,8 +42,29 @@ class Index(unittest.TestCase):
             self.assertIsNone(moving.search(x["see"]), f"{site['id']}/{x['n']}: {x['see']}")
 
     def test_no_picture_of_somebody_elses_site_is_in_the_repository(self):
-        self.assertEqual([p.name for p in (SKILL / "library").iterdir()], ["index.json"])
+        self.assertEqual(sorted(p.name for p in (SKILL / "library").iterdir()), ["index.json", "moves.json"])
         self.assertIn("research/captures/*/*.jpg", Path(ROOT, ".gitignore").read_text(encoding="utf-8"))
+
+
+class Moves(unittest.TestCase):
+    MOVES = load(SKILL / "library" / "moves.json")
+
+    def test_a_movement_says_what_was_seen_apart_from_how_it_may_be_built(self):
+        parts = {e["id"] for e in load(SKILL / "scripts" / "catalog.json")["entries"]}
+        sites = {s["id"]: s["url"] for s in INDEX["sites"]}
+        self.assertRegex(self.MOVES["seen"], r"^\d{4}-\d\d-\d\d$")
+        self.assertIn("guess", self.MOVES["about"], "nobody read those sites' source, and the file says so")
+        ids = [m["id"] for m in self.MOVES["moves"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertGreaterEqual(len(ids), 20)
+        for m in self.MOVES["moves"]:
+            with self.subTest(m["id"]):
+                self.assertEqual(sites.get(m["site"]), m["url"], "a movement belongs to a site one can look at")
+                self.assertTrue(m["moment"] and m["tags"])
+                for field in ("does", "build", "use"):
+                    self.assertGreater(len(m[field]), 15, field)
+                self.assertLessEqual(set(m["kit"]), parts, "what the kit has that is related, by its name")
+                self.assertNotRegex(m["does"], r"\b(?:GSAP|WebGL|shader|Three\.js|SVG|CSS|canvas)\b", "what was seen is not how it was made")
 
 
 @require(NODE, "node")
@@ -67,6 +88,16 @@ class Search(unittest.TestCase):
     def test_the_answers_differ_from_each_other(self):
         got = [x["id"].split("/")[0] for x in self.find("agency portfolio", "--n", "5")]
         self.assertGreaterEqual(len(set(got)), 4, got)
+
+    def test_a_movement_is_found_by_what_should_happen(self):
+        out = node("library.mjs", "moves", "a preloader that becomes the logo", "--json", env=self.env)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertTrue(all(m["moment"] in ("opening", "type") for m in json.loads(out.stdout)[:2]))
+        said = node("library.mjs", "moves", "a gallery of cut-out things", "--n", "1", env=self.env).stdout
+        for line in ("seen:", "take:", "perhaps:", "library.mjs film"):
+            self.assertIn(line, said)
+        self.assertIn("opening", node("library.mjs", "moves", "zzzz", env=self.env).stdout, "what there is, when nothing answers")
+        self.assertEqual(node("library.mjs", "film", "no-such-site", env=self.env).returncode, 1)
 
     def test_an_unknown_role_is_answered_with_the_ones_there_are(self):
         out = node("library.mjs", "find", "x", "--role", "sofa", env=self.env)

@@ -54,6 +54,16 @@ class Material(unittest.TestCase):
         env = {"FF_PLAYWRIGHT_DIR": "/nonexistent", "FF_NO_BROWSER": "1"}
         return run([NODE, "--import", stub.as_uri(), str(SCRIPTS / "assets.mjs"), "material", *args], cwd=self.dir, env={**os.environ, **env})
 
+    def test_a_picture_is_listed_at_the_size_that_arrives(self):
+        """rawpixel lists 5,920 px and hands out 1,024: the sheet says 1,024, and what is large comes first."""
+        Path(self.dir, "small.mjs").write_text(
+            "const row = (id, url) => ({ id, url, title: id, creator: 'x', license: 'cc0', license_version: '1.0', width: 5920, height: 3947, source: 'x', thumbnail: '' });\n"
+            "globalThis.fetch = async (u) => u.includes('openverse') ? Response.json({ results: [row('aaaaaaaa', 'https://images.rawpixel.com/editor_1024/a.jpg'), row('bbbbbbbb', 'https://x.org/b.jpg')] }) : new Response('', { status: 404 });\n", encoding="utf-8")
+        out = run([NODE, "--import", Path(self.dir, "small.mjs").as_uri(), str(SCRIPTS / "assets.mjs"), "search", "white stair", "--source", "openverse", "--json"], cwd=self.dir)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        got = [(c["id"], c["width"], c["height"]) for c in json.loads(out.stdout)["candidates"]]
+        self.assertEqual(got, [("ov-bbbbbbbb", 5920, 3947), ("ov-aaaaaaaa", 1024, 683)])
+
     def test_a_picture_search_asks_for_no_larger_page_than_openverse_gives(self):
         """Openverse answers 401 to more than 20 to a page without an account. Until 0.5.1 every ordinary search asked for 24."""
         row = lambda i: {"id": f"{i:08d}-0000", "title": f"Road {i}", "creator": "A. Maker", "license": "cc0", "license_version": "1.0", "width": 3000, "height": 2000, "url": f"https://x.test/{i}.jpg", "thumbnail": f"https://x.test/t{i}.jpg"}

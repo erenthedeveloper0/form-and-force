@@ -1,9 +1,10 @@
 # Craft
 
-What to do with your hands once the direction stands. Numbers marked * were measured on the 54 sites of the library at 1440x900 on 2026-12-25; the rest is judgement. A direction may break any of it on purpose.
+What to do with your hands once the direction stands. Numbers marked * were measured on 54 sites of the library at 1440x900 on 2026-12-25; the rest is judgement. A direction may break any of it on purpose.
 
 ## Composition
 
+- **Compose the screen, then see what it is made of.** Decide what fills it, where the weight is, what lies in front of what, and where the words have their place. Only then ask which pieces are a list, a button, a kit part, and which have no name and are simply drawn with a grid, a few absolute boxes or one SVG. A page put together from components looks like its components. If no pattern exists for what you see, that is a good sign: build it.
 - **Decide the mass first.** Squint: one large shape, one counterweight, emptiness on one side. If the squint shows an even spread, move something until it does not.
 - **On the first screen one picture, film or scene usually covers everything** (median 100%, lowest quarter 58%*). Below it, on half of the sites every screen we photographed has a picture, film or scene of at least a third of the screen*.
 - **Use the frame.** Things touch the edge, are cut by it, or stand well clear of it. A 24 px gap all round everything is the sound of a template.

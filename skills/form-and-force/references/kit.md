@@ -1,17 +1,31 @@
 # The kit
 
-Parts that are hard to get right, and already are. It is here to save an afternoon on a dissolve, not to decide what the page is. Most pages use none to three.
+Parts that are hard to get right, and already are: type made of liquid, words written by a pen, galleries with weight, openings that become the page, lit stages, pinned scenes. It is here so that the hard thing can be excellent today. It does not decide what the page is.
 
-## 1. When to take one
+## 1. When the hard thing comes up
 
-Take a part when it does what your idea needs better than you would write it now. Leave it when the idea has to bend to fit it, when CSS does the job, or when the page already has its one great moment. Two spectacular parts on one page weaken each other.
+You have an idea and a moment for it. Before writing something difficult from nothing, spend a minute here:
 
 ```bash
-kit.mjs find "one product, seen closer as it is explained"    # what answers, why it works, what it needs, what it is not for
-kit.mjs show studio                                            # markup, options, still and narrow behaviour
-kit.mjs add studio image-dissolve --to public/ff-kit           # copies them; the project owns them and may change them
-kit.mjs check index.html                                       # plays the page: mounts, reduced motion, clean-up
+kit.mjs find "a gallery one can turn"          # what answers, why it works, what it needs, what it is not for
+kit.mjs look coil procession                   # the parts moving, as rows of pictures: open them with Read
+kit.mjs show coil                              # markup, options, still and narrow behaviour
+kit.mjs add coil --to public/ff-kit            # copies it; the project owns it and may change it
+kit.mjs check index.html                       # plays the page: mounts, reduced motion, clean-up
 ```
+
+A sentence cannot show a movement, so **look before you choose, and before you say no**. Then do whichever makes the better page:
+
+| | When |
+|---|---|
+| **Take it** | It does what the idea needs. Set it in the page's type, colour, timing and words, so that nobody could tell where it comes from |
+| **Change it** | It nearly does. The file is yours: another path, another shape to leave in, another thing that answers the hand |
+| **Put two together** | One is the matter and one is the occasion. A `liquid-mark` inside an `opening` grows as the page loads; the name it becomes stands under a `procession`; a `waterline` lets one ground run into the next |
+| **Take the idea** | The principle is right and the form is not. Read the source, keep the reason, write your own |
+| **Make your own** | The moment comes from this subject and nothing here is it. This is often the best answer for the one thing the page is remembered by. The parts are also there to be read: how a field morphs, how a line is thrown, how a scene is measured |
+| **Leave it out** | The still screen is stronger. Or CSS does the job. Or the page already has its great moment |
+
+A part is never used because it is here, and never refused because it is here. One great moment to a page; the others support it. Two loud ones weaken each other. If the page begins to look like the gallery it was taken from, change what gives it away or take it out.
 
 - **Parts** (`moment`: GSAP and the DOM; `surface`: WebGL and canvas) are installed.
 - **Pages to read** (`section`, `composition`) are single HTML files with one unusual way to put something: a price as a line, a menu that is a page, a building cut open. Look at them, take the construction, leave the words, colours, faces and drawings. They belong to an example.
@@ -65,8 +79,8 @@ If it still looks like a demo, use a photograph.
 
 ## 5. By hand with GSAP
 
-For a scene no part does: [motion-craft](motion-craft.md). In short: one timeline per scene with labels, `gsap.matchMedia()` for width and reduced motion, `gsap.context()` or `useGSAP` for clean-up, pinned triggers made from the top of the page down, one refresh after fonts and pictures are in, `quickTo` for what follows the pointer, exact version numbers.
+For a scene no part does: [motion](motion.md) for the score, [motion-craft](motion-craft.md) for the code. In short: one timeline per scene with labels, `gsap.matchMedia()` for width and reduced motion, `gsap.context()` or `useGSAP` for clean-up, pinned triggers made from the top of the page down, one refresh after fonts and pictures are in, `quickTo` for what follows the pointer, exact version numbers.
 
 ## 6. Adding to the kit
 
-A part is one file with `export const meta = { gsap: [...], minWidth, pointer, runsStill, near }` and `export default function mount(el, opts, { gsap, tokens, still, whileSeen, three })` that returns `{ destroy() }`. It takes its timing from `tokens`, does nothing narrow or reduced that it does not say, and leaves the element as it found it. Write its entry in `scripts/catalog.json`, put it on a gallery page (`assets/kit/gallery*.html`) and run `kit.mjs check` there. Code from elsewhere keeps its `origin`, its header and its licence in `assets/kit/licenses/`; pictures and fonts are never covered by the licence of the code around them.
+A part is one file with `export const meta = { gsap: [...], minWidth, pointer, runsStill, near, holds }` and `export default function mount(el, opts, { gsap, tokens, still, whileSeen, three, gone })` that returns `{ destroy() }`; one that waits for something asks `gone()` afterwards, because its element may have left in the meantime. It takes its timing from `tokens`, does nothing narrow or reduced that it does not say, and leaves the element as it found it. Write its entry in `scripts/catalog.json`, with the words somebody would use who does not know its name (`also`), put it on a gallery page (`assets/kit/gallery*.html`), run `kit.mjs check` there, and judge it with `kit.mjs look`. Code from elsewhere keeps its `origin`, its header and its licence in `assets/kit/licenses/`; pictures and fonts are never covered by the licence of the code around them.

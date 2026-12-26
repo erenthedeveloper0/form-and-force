@@ -23,6 +23,7 @@ For this repository's tests, `FF_REQUIRE_NODE=1` makes tests that need Node fail
 | Search results for pictures and materials | `.ff/assets/` | Contact sheets and their data |
 | Audits, filmstrips, interaction checks | `.ff/audit/`, `.ff/motion/`, `.ff/interactions/` where the project has a `.ff` folder, else in the system's temporary folder; or `--out` | |
 | Reference pictures, and the references you add | `~/.form-and-force/library/` | Yours; never sent anywhere |
+| Films of the kit's parts | `~/.form-and-force/kit/` | Made by `kit.mjs look` from the kit's own pages. Safe to delete |
 | The browser driver | `~/.cache/form-and-force/playwright/` | After `browser.mjs setup`. Safe to delete |
 
 Add `.ff/` to the project's ignore file. Pictures you chose, kit parts and pages go where the project keeps such files.
@@ -34,7 +35,8 @@ No telemetry, and nothing about you or your project is sent anywhere. These requ
 | Tool | Asks | Sends |
 |---|---|---|
 | `assets` | Openverse, Wikimedia Commons, Poly Haven, ambientCG, jsDelivr (icons) | The search words |
-| `library look`, `compare` | The site you open | What a browser sends |
+| `library look`, `film`, `compare` | The site you open | What a browser sends |
+| `kit look`, `check` | jsDelivr, for the libraries a part needs | What a browser sends |
 | `draw place` | overpass-api.de | One point on the map |
 | `browser setup` | npm, and Playwright's download server if a browser is missing | Nothing of yours |
 

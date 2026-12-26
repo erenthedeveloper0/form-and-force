@@ -4,7 +4,7 @@ How the Form & Force repository is organised, why, and how its parts depend on e
 
 ## The product in one paragraph
 
-Form & Force is a skill: a folder an agent loads, with a short text, references it opens when a question comes up, an index of screens worth looking at, a small kit of code and a set of command-line tools. Everything else in this repository exists to justify that folder (research), to show whether it works (tests, evaluations, an example), to deliver it (plugin manifests and packaging), to explain it (documentation and the site) or to present it (the brand).
+Form & Force is a skill: a folder an agent loads, with a short text, references it opens when a question comes up, an index of screens worth looking at and of movements worth understanding, a small kit of code and a set of command-line tools. Everything else in this repository exists to justify that folder (research), to show whether it works (tests, evaluations, examples), to deliver it (plugin manifests and packaging), to explain it (documentation and the site) or to present it (the brand).
 
 ## The parts
 
@@ -13,7 +13,7 @@ Form & Force is a skill: a folder an agent loads, with a short text, references 
                     │  skills/form-and-force/                                                   │
                     │    SKILL.md ............ the method and where everything is; always read  │
                     │    references/ ......... knowledge; one file at a time, when it is needed │
-                    │    library/ ............ reference screens, in words                      │
+                    │    library/ ............ reference screens and movements, in words       │
                     │    scripts/ ............ tools: look, find, get, draw, check              │
                     │    assets/kit/ ......... hard parts that already work                     │
                     └───────────────────────────────────────────────────────────────────────────┘
@@ -28,7 +28,7 @@ Form & Force is a skill: a folder an agent loads, with a short text, references 
 | **Delivery** | `.claude-plugin/`, `hooks/` | The plugin manifest, the one-plugin marketplace, the listing icon, and the one hook that loads the skill | Yes: in the plugin (the ZIP has no hook) |
 | **Evidence** | `research/` | Sources, measurements and reasoning, including those of earlier versions | No |
 | **Verification** | `tests/`, `evals/` | Free tests; the published comparison with Claude alone; paid, opt-in evaluations | No |
-| **Example** | `examples/` | A page made with this version, as it came out | No |
+| **Examples** | `examples/` | Four pages: one as a paid session left it, three made by hand while 0.6.1 was developed. Each says which it is | No |
 | **Documentation** | `docs/`, root `*.md` | Guides, references and development documents, readable on GitHub | No |
 | **Site** | `site/` | Builds the documentation website from the Markdown | No (published to GitHub Pages on every push to `main`) |
 | **Identity** | `brand/` | Sources, guidelines, generated assets | No |
@@ -45,14 +45,27 @@ What each part costs in a session decided its shape:
 | The description, in the front matter | A hundred words, in every session | When to load the skill |
 | `SKILL.md` | About 1,300 words, whenever it is loaded | The method, what is held throughout, two tables that say where everything is |
 | `references/*.md` | One file, when its question comes up | Direction, library, material, craft, motion, critique, the habits of generated pages, the floor; and the engineering files |
-| `library/index.json` | Nothing until searched; a few hundred tokens per search | Each screen by role, what is there, what it teaches, tags |
-| Pictures | About a thousand tokens each, when one is opened | Screens photographed on the user's machine, and the page being built |
+| `library/index.json`, `library/moves.json` | Nothing until searched; a few hundred tokens per search | Each screen by role, what is there, what it teaches, tags. Each movement by what one sees, why it works and when not |
+| Pictures | About a thousand tokens each, when one is opened | Screens and films of live sites taken on the user's machine, kit parts in motion, and the page being built |
 | `assets/kit/` | Nothing until `kit.mjs show` or `add` | Code |
 
 - **The references are flat.** Every file is one link from `SKILL.md`. The component atlas is one file because it is searched by heading, one entry at a time.
 - **The library holds words, not pictures.** The pictures show other people's work, so they stay out of the repository and the package. `library.mjs look` photographs the live site into `~/.form-and-force/library`. A capture a user adds is described there too, so a private library grows beside the shipped one.
-- **The tools are optional and independent.** None reads another's state, writes a plan or blocks a session. Each prints its usage with `--help` and exits with 0, 1 or 2. Shared modules hold what several need: `browser.mjs` (finding and starting a browser), `capture.mjs` (photographing a page as a visitor scrolls it), `page_probes.mjs` and `text_probes.mjs` (what a page's script-readable faults are), `input.mjs` (refusing a wrong option in one sentence).
-- **The kit is code to take, not a style to follow.** `catalog.json` describes every entry: what it does, what it is not for, its files, its needs, its origin. A part mounts by a `data-ff` attribute through one loader, or is a page to read. Its placeholders are drawn, and no command copies them into a project.
+- **The tools are optional and independent.** None reads another's state, writes a plan or blocks a session. Each prints its usage with `--help` and exits with 0, 1 or 2. Shared modules hold what several need: `browser.mjs` (finding and starting a browser), `capture.mjs` (photographing a page as a visitor scrolls it, and measuring in the pixels what the code cannot tell), `film.mjs` (a page or a part moving, as a sheet of pictures), `page_probes.mjs` and `text_probes.mjs` (what a page's script-readable faults are), `input.mjs` (refusing a wrong option in one sentence).
+- **The kit is code to take, not a style to follow.** `catalog.json` describes every entry: what it does, what it is not for, the everyday words for it, its files, its needs, its origin. `kit.mjs look` shows a part moving before anybody decides about it. A part mounts by a `data-ff` attribute through one loader, or is a page to read. Its placeholders are drawn, and no command copies them into a project.
+
+## Two roles
+
+The same agent may work on this repository and with the skill it ships. The two jobs need opposite manners, so they are written down in different places.
+
+| | Working on Form & Force | Making a site with it |
+|---|---|---|
+| Who it serves | The skill's users, who are not in the room | The person who asked, and their visitors |
+| A proposal | Is weighed, also when it is the maintainer's: does it make a better page than Claude makes alone, what does it cost every session, is there a smaller way? Disagreement is said, with reasons, and the better design is built | Is the brief. What the person has decided is carried out as well as it can be; a doubt is said once |
+| Where it is written | This repository: here, [Contributing](CONTRIBUTING.md), [Extending](docs/development/extending.md) | The skill: `SKILL.md` and its references |
+| Measure | Evidence: a test, a measurement, a blind comparison | The page, seen |
+
+Nothing about developing the skill goes into the skill. A user's session must never pay for the project's own concerns, and never be argued with on their account.
 
 ## Dependencies
 
@@ -92,6 +105,7 @@ Every fact that appears in more than one place has one owner, and a check that c
 |---|---|---|---|
 | Version | `.claude-plugin/plugin.json` | `SKILL.md` metadata, `pyproject.toml`, `CHANGELOG.md`, the site header | `validate_repository.py` |
 | The reference screens | `library/index.json` | `library.mjs`, [the library reference](docs/reference/library.md), the counts in the README | `sync_docs.py --check`, `test_reference_library.py` |
+| The movements | `library/moves.json` | `library.mjs moves`, the count in the docs | `test_reference_library.py` |
 | The kit | `scripts/catalog.json` | `kit.mjs`, [the kit reference](docs/reference/kit.md), the notices of ported parts | `kit.mjs check`, `test_kit.py`, `sync_docs.py --check` |
 | The component atlas | `references/component-atlas.md` | Its own index, the [atlas reference](docs/reference/component-atlas.md) | `test_references.py`, `sync_docs.py --check` |
 | The tools' interfaces | Each tool's header comment (its `--help`) | `SKILL.md`, [the tools reference](docs/reference/tools.md) | `test_skill_scripts.py` |
@@ -120,6 +134,7 @@ Every fact that appears in more than one place has one owner, and a check that c
 | To add | Put it in | Guide |
 |---|---|---|
 | A reference screen | `library/index.json`, by `library.mjs add` and `describe` | [Extending](docs/development/extending.md) |
+| A movement | `library/moves.json`, after `library.mjs film` | [Extending](docs/development/extending.md) |
 | Knowledge the agent uses | `references/`, linked from `SKILL.md` | [Extending](docs/development/extending.md) |
 | A kit part | `assets/kit/` and `catalog.json` | [Extending](docs/development/extending.md) |
 | A tool | `scripts/` | [Extending](docs/development/extending.md) |

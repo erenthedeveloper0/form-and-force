@@ -15,6 +15,18 @@ If a movement does none of these, it stays still. A block that fades up as it en
 
 **A budget:** one great scene, two or three supporting ones, quiet answers everywhere, and a still screen after each scene. In something people use all day, almost nothing moves.
 
+## Before the code
+
+The agent is asked to work as a motion designer first. It writes two short lists: **the cast** (what could move here, what it is made of, who leads and who follows because of it) and **the score** (the scene as beats in words, with times). A scene that is dull as a sentence will be dull as a timeline. [motion.md](../../skills/form-and-force/references/motion.md) then has what gives a movement life, with numbers: spacing, anticipation, overlap, follow-through, order, momentum, and the hold that most scenes leave out.
+
+## The opening
+
+A loader is worth having when something really has to arrive. Then it is the first form of something that stays: a drop that becomes the name, an outline that becomes the product. It follows what has really loaded, has a longest time, ends at a key or a click, and comes once in a session. `kit.mjs look opening` shows one built this way.
+
+## From one thing to the next
+
+A transition is made of what both sides have in common: a thing that travels, a shared edge, a colour, a direction. If there is nothing, a cut is better. Most seams on a page want a good cut, and one deserves an invention.
+
 ## The means
 
 The simplest one that carries the idea is the right one.
@@ -52,6 +64,7 @@ A visitor who asks for less movement gets the finished state of every scene, a c
 A still cannot show timing, so the agent films it:
 
 ```bash
+node motion_strip.mjs index.html --trigger load --span 4000 --rate 1   # the opening, at its real speed
 node motion_strip.mjs index.html --trigger scroll:1800-4200
 node motion_strip.mjs index.html --trigger "click:.menu-button" --interrupt 120 --exit undo
 ```

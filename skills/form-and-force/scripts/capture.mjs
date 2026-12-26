@@ -37,7 +37,7 @@ export const SCREEN = () => {
 };
 
 // Say no to cookies the way a visitor would, so that the page and not its banner is in the picture. Refuse before accepting.
-const NO_BANNER = async () => {
+export const NO_BANNER = async () => {
   const words = [/^(reject|decline|refuse|deny)( all| cookies| optional.*| non.*)?$/i, /^(only |use )?(necessary|essential)( cookies)?( only)?$/i, /^(no,? thanks|i decline|disagree|continue without.*)$/i, /^(accept|allow|agree|got it|ok(ay)?|i agree|understood|close)( all)?( cookies)?$/i];
   const all = [...document.querySelectorAll('button,a,[role=button]')].filter((b) => b.offsetParent !== null || getComputedStyle(b).position === 'fixed');
   for (const w of words) for (const b of all) {
@@ -49,9 +49,58 @@ const NO_BANNER = async () => {
   return null;
 };
 
+// A phone zooms out to fit whatever sticks out of the page, and it may stick out only for a moment on the way down: a
+// shadow, a thrown card, a line that grew. { w, by } when the page has become wider than the screen, else null.
+export const GROWN = (vw) => {
+  if (innerWidth <= vw + 1) return null;
+  let far = null, most = 0;
+  for (const e of document.body.querySelectorAll('*')) {
+    const r = e.getBoundingClientRect(); if (!r.width || r.right <= Math.max(most, vw + 1)) continue;
+    let held = false; for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).overflowX !== 'visible') { held = true; break; }
+    if (!held) { most = r.right; far = e; }
+  }
+  return { w: Math.round(innerWidth), by: far ? far.tagName.toLowerCase() + (far.id ? `#${far.id}` : typeof far.className === 'string' && far.className ? `.${far.className.trim().split(/\s+/)[0]}` : far.parentElement?.className ? ` in .${String(far.parentElement.className).trim().split(/\s+/)[0]}` : '') : '' };
+};
+
+// The lines of text on this screen with their colour, to be held against the pixels they stand on. Runs in the page.
+export const INK = () => {
+  const out = [], pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const px = (s) => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = s; pen.fillRect(0, 0, 1, 1); const d = pen.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), box = document.createRange();
+  for (let n; (n = walk.nextNode()) && out.length < 160;) {
+    const e = n.parentElement, t = n.data.replace(/\s+/g, ' ').trim(); if (t.length < 2 || e.closest('script,style,noscript,[aria-hidden=true],select')) continue;
+    box.selectNodeContents(n); const rs = [...box.getClientRects()].filter((r) => r.width > 14 && r.height > 7 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth); if (!rs.length) continue;
+    const c = getComputedStyle(e), fg = px(c.webkitTextFillColor || c.color); let a = fg[3], blend = false; for (let k = e; k; k = k.parentElement) { const s = getComputedStyle(k); if (s.visibility === 'hidden') a = 0; a *= +s.opacity; blend ||= s.mixBlendMode !== 'normal' || s.filter !== 'none'; } if (a < 0.6 || blend) continue;   // on its way in, or drawn by other means
+    for (const r of rs.slice(0, 6)) { const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (top && top !== e && !top.contains(e) && !e.contains(top)) continue; out.push({ t: t.slice(0, 34), fg: fg.slice(0, 3), a, size: parseFloat(c.fontSize), x: r.left, y: r.top, w: r.width, h: r.height }); }
+  }
+  return out;
+};
+// Which of those lines cannot be read where they stand, whatever they stand on: a picture, a film, a drawing that moves.
+export async function unreadable(browser, frames) {
+  const page = await browser.newPage(), out = [];
+  try {
+    for (const f of frames.filter((x) => x.ink?.length)) out.push(...(await page.evaluate(async ({ src, ink, n }) => {
+      const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0);
+      const lum = (p) => { const [r, g, b] = p.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }, bad = [];
+      for (const l of ink) {
+        const parts = Math.max(1, Math.round(l.w / Math.max(40, l.size * 1.6))), ks = [];
+        for (let i = 0; i < parts; i++) {
+          const X = Math.round(l.x + (l.w * i) / parts), Y = Math.round(l.y), W = Math.min(c.width - X, Math.ceil(l.w / parts)), H = Math.min(c.height - Y, Math.round(l.h)); if (W < 4 || H < 4) continue;
+          // Of the pixels in a piece of the line the letters are the nearest to their own colour; the ground is what is further off.
+          const d = x.getImageData(X, Y, W, H).data, all = []; for (let p = 0; p < d.length; p += 12) { const q = [d[p], d[p + 1], d[p + 2]]; all.push([Math.abs(q[0] - l.fg[0]) + Math.abs(q[1] - l.fg[1]) + Math.abs(q[2] - l.fg[2]), q]); }
+          all.sort((a, b) => a[0] - b[0]); const bg = all[Math.floor(all.length * 0.66)][1], ink2 = l.fg.map((v, k) => v * l.a + bg[k] * (1 - l.a)), [a, b] = [lum(ink2), lum(bg)].sort((p, q) => q - p); ks.push((a + 0.05) / (b + 0.05));
+        }
+        if (!ks.length) continue; ks.sort((a, b) => a - b); const k = ks[Math.floor(ks.length * 0.3)]; if (k < (l.size >= 24 ? 1.9 : 2.8)) bad.push({ t: l.t, k: Math.round(k * 10) / 10, n });
+      }
+      return bad;
+    }, { src: dataUri(f.file), ink: f.ink, n: f.n })));
+  } finally { await page.close(); }
+  return out;
+}
+
 // Walk down a page the way a wheel does (a smooth-scroll library, a pinned scene and a lazy picture all answer to that),
 // stop `stops` times, and at each stop take a picture and the measures of what stands there.
-export async function walk(page, { stops = 8, dir, name = '', quality = 80, every = null, wait = 900, banner = false } = {}) {
+export async function walk(page, { stops = 8, dir, name = '', quality = 80, every = null, wait = 900, banner = false, ink = false } = {}) {
   fs.mkdirSync(dir, { recursive: true });
   const { height: vh, width: vw } = page.viewportSize();
   if (banner) { await page.evaluate(NO_BANNER).catch(() => null); await sleep(700); }
@@ -69,7 +118,7 @@ export async function walk(page, { stops = 8, dir, name = '', quality = 80, ever
     }
     const file = path.join(dir, `${name}${String(i + 1).padStart(2, '0')}.jpg`);
     await page.screenshot({ path: file, type: 'jpeg', quality, scale: 'css', timeout: 15000 });
-    frames.push({ n: i + 1, file, y: Math.round(await page.evaluate(() => scrollY)), ...(await page.evaluate(SCREEN).catch(() => ({ ground: null, type: [], media: [] }))) });
+    frames.push({ n: i + 1, file, ink: ink ? await page.evaluate(INK).catch(() => []) : null, y: Math.round(await page.evaluate(() => scrollY)), grown: await page.evaluate(GROWN, vw).catch(() => null), ...(await page.evaluate(SCREEN).catch(() => ({ ground: null, type: [], media: [] }))) });
     if (scrolls && frames.length > 1 && frames.at(-1).y === frames.at(-2).y && frames.at(-1).y >= (await heightNow()) - vh - 4) { frames.pop(); fs.rmSync(file); break; }
   }
   return { height: total, frames };
@@ -77,7 +126,7 @@ export async function walk(page, { stops = 8, dir, name = '', quality = 80, ever
 
 // Pictures in rows, each with its number, as one JPEG an agent can open with a single Read.
 export async function montage(browser, frames, out, { cols = 4, width = 480, title = '', label = (f) => String(f.n) } = {}) {
-  const cells = frames.map((f) => `<figure style="margin:0;width:${width}px"><figcaption style="font:600 13px system-ui;color:#fff;padding:3px 0">${esc(label(f))}</figcaption><img style="display:block;width:${width}px" src="${dataUri(f.file)}"></figure>`);
+  const cells = frames.map((f) => `<figure style="margin:0;width:${width}px"><figcaption style="font:600 13px system-ui;color:#fff;padding:3px 0">${esc(label(f))}</figcaption><img style="display:block;width:${width}px${f.none ? ';visibility:hidden' : ''}" src="${dataUri(f.file)}"></figure>`);
   const html = `<body style="margin:0;padding:8px;background:#6d6d6d;display:inline-block">${title ? `<h1 style="font:600 15px system-ui;color:#fff;margin:0 0 6px">${esc(title)}</h1>` : ''}<div style="display:grid;grid-template-columns:repeat(${Math.min(cols, cells.length)},${width}px);gap:8px;align-items:start">${cells.join('')}</div>`;
   return renderHtml(browser, html, out, { quality: 78 });
 }

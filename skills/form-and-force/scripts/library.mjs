@@ -8,19 +8,22 @@
 //   node library.mjs find "<what you are after>" [--role hero] [--n 5]    a few screens in words, best first (instant)
 //   node library.mjs look <id[/screen]> [...]                             the picture to open with Read, and how it is built
 //   node library.mjs look <url>                                           the same for any site the user names
+//   node library.mjs moves "<what should happen>" [--n 4]                 how strong sites open, change, and answer the hand, in words
+//   node library.mjs film <site | url>                                    a live site moving: its opening, then the way down, as one sheet
 //   node library.mjs compare <id/screen | picture> <page | url> [--at <css selector>]   the reference beside your build
 //   node library.mjs add <picture | folder>                               take the user's own screenshots in
 //   node library.mjs describe <id> --role hero --see "…" --use "…" [--tags a,b] [--kind a,b]    say what one shows, after opening it
 //   node library.mjs list                                                 the sites, kinds and roles there are
 //
-// Add --fresh to look to photograph a site again.
+// Add --fresh to look or film to take the pictures again.
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launch, SCENE_GL, openTarget, slug, sleep } from './browser.mjs';
-import { walk, montage } from './capture.mjs';
+import { NO_BANNER, walk, montage } from './capture.mjs';
+import { filmScroll, filmTime, sheet as filmSheet } from './film.mjs';
 import { waitSettled } from './page_probes.mjs';
 import { optionError } from './input.mjs';
 
@@ -36,10 +39,12 @@ export function screens() {
   return { index, all: [...mine, ...all] };
 }
 
+export const moves = () => readJson(path.join(HERE, '..', 'library', 'moves.json'), { moves: [] });
+
 // Words people use for the same thing. A few dozen are enough: the index was written with one vocabulary.
 const SAME = {
   hero: ['opening', 'landing', 'above', 'intro'], navigation: ['nav', 'menu', 'header'], footer: ['ending', 'closing', 'contact'],
-  gallery: ['photos', 'images', 'pictures', 'carousel', 'slider', 'lookbook'], index: ['list', 'projects', 'works', 'archive', 'catalogue'], grid: ['bento', 'tiles', 'cards', 'mosaic'],
+  gallery: ['photos', 'images', 'pictures', 'carousel', 'slider', 'slideshow', 'lookbook'], index: ['list', 'projects', 'works', 'archive', 'catalogue'], grid: ['bento', 'tiles', 'cards', 'mosaic'],
   type: ['typography', 'typographic', 'lettering', 'text', 'headline', 'letters', 'font'], product: ['device', 'object', 'gadget', 'hardware'], case: ['project', 'casestudy'],
   architecture: ['architect', 'architects', 'architectural', 'building', 'buildings', 'house'], interior: ['room', 'rooms', 'furniture'], commerce: ['shop', 'store', 'ecommerce', 'brand', 'selling'],
   saas: ['software', 'startup', 'platform', 'app', 'b2b'], ai: ['artificial', 'intelligence', 'model', 'ml', 'agent'], developer: ['engineer', 'coder', 'programmer', 'creative-developer'], portfolio: ['freelance', 'freelancer', 'personal', 'cv'],
@@ -47,10 +52,10 @@ const SAME = {
   food: ['drink', 'restaurant', 'cafe', 'coffee', 'tea', 'wine', 'bakery'], audio: ['speaker', 'speakers', 'sound', 'headphones', 'music', 'electronics'], person: ['personal', 'athlete', 'artist', 'musician'],
   dark: ['black', 'night', 'moody'], quiet: ['calm', 'minimal', 'restrained', 'still', 'silent', 'soft'], playful: ['fun', 'silly', 'joyful', 'witty', 'toy'], cinematic: ['film', 'movie', 'dramatic', 'atmospheric'],
   photo: ['photograph', 'photographs', 'photography', 'image', 'picture'], webgl: ['3d', 'three', 'threejs', 'shader', 'render', 'rendered'], 'full-bleed': ['fullscreen', 'full', 'bleed', 'immersive', 'edge'], asymmetric: ['asymmetry', 'offgrid', 'broken'],
-  whitespace: ['empty', 'space', 'airy', 'spacious'], horizontal: ['sideways'], data: ['chart', 'numbers', 'statistics', 'visualisation', 'visualization'], hotel: ['hospitality', 'travel', 'resort', 'guest'], illustration: ['drawn', 'drawing', 'illustrated'],
+  whitespace: ['empty', 'space', 'airy', 'spacious'], horizontal: ['sideways'], pointer: ['cursor', 'mouse'], loader: ['preloader', 'preload', 'loading', 'splash'], liquid: ['fluid', 'gooey', 'blob', 'melting', 'molten'], handwriting: ['handwritten', 'signature', 'calligraphy', 'script'], transition: ['change', 'seam', 'between'], data: ['chart', 'numbers', 'statistics', 'visualisation', 'visualization'], hotel: ['hospitality', 'travel', 'resort', 'guest'], illustration: ['drawn', 'drawing', 'illustrated'],
 };
 const ROOT_OF = Object.fromEntries(Object.entries(SAME).flatMap(([k, v]) => v.map((w) => [w, k])));
-const STOP = new Set('a an and are as at be best build create creative company design experience extraordinary feel great by for from has have i in into is it its like make me my need of on or our over that the their this to want we website site page web with you your really very something'.split(' '));
+const STOP = new Set('a an and another any are as at be best build create creative company design experience extraordinary feel great by for from has have i in into is it its like make me my need of on one or our over so some that the their this to want we website site page web with you your really very something'.split(' '));
 const stem = (w) => w.replace(/(ies)$/, 'y').replace(/(ing|ed|es|s)$/, (m) => (w.length - m.length > 3 ? '' : m));
 export const words = (s) => [...new Set(String(s).toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}\s-]/gu, ' ').split(/\s+/).flatMap((w) => [w, ...(w.includes('-') ? w.split('-') : [])]).filter((w) => w.length > 1 && !STOP.has(w)).flatMap((w) => [w, ROOT_OF[w], ROOT_OF[stem(w)]].filter(Boolean)).map(stem))];
 const FIELDS = [['kind', 5], ['role', 4], ['tags', 3], ['mood', 2.5], ['idea', 1.5], ['use', 1], ['see', 1], ['name', 4]];
@@ -118,6 +123,29 @@ async function look(target, { fresh = false } = {}) {
   } else console.log(`OPEN WITH READ: ${await sheet(site, f)}\n  ${f.frames.length} screens, numbered. One of them large, with its measures: node library.mjs look ${isUrl ? url : site}${isUrl ? '' : '/<number>'}`);
 }
 
+// A site as it moves: from the first moment of loading, then down the page. Pictures of a live page, so what they show is
+// what that page did today; how it was built is for the reader to work out.
+async function film(target, { fresh = false } = {}) {
+  const isUrl = /^https?:\/\//.test(target), site = isUrl ? slug(target) : target.split('/')[0], known = screens().index.sites.find((s) => s.id === site) || moves().moves.find((m) => m.site === site), url = isUrl ? target : known?.url;
+  if (!url) { console.error(`library: no "${target}". See: node library.mjs list`); process.exitCode = 1; return; }
+  const dir = path.join(HOME, 'films', site), out = path.join(dir, 'film.jpg');
+  if (!fs.existsSync(out) || fresh) {
+    const browser = await launch('library', undefined, { args: SCENE_GL });
+    try {
+      fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+      const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+      const res = await page.goto(url, { waitUntil: 'commit', timeout: 40000 }); if (res && res.status() >= 400) throw new Error(`the site answered ${res.status()}`);
+      const opening = await filmTime(page, { dir, name: 'opening', frames: 16, gap: 450 });
+      await page.evaluate(NO_BANNER).catch(() => null); await sleep(900);
+      const down = await filmScroll(page, { dir, name: 'down', frames: 20, by: 0.55 });
+      if (!opening.length && !down.length) throw new Error('nothing could be photographed');
+      await filmSheet(browser, [{ label: 'opening', frames: opening }, { label: 'down', frames: down }], out, { cols: 6, width: 320 });
+    } catch (e) { console.error(`library: ${url} could not be filmed: ${String(e.message).split('\n')[0]}`); process.exitCode = 2; return; } finally { await browser.close(); }
+  }
+  console.log(`OPEN WITH READ: ${out}\n  Rows of the opening first, then the way down the page. Look for what stays from one picture to the next, what is late, and where it rests.`);
+  for (const m of moves().moves.filter((x) => x.site === site)) console.log(`  written ${moves().seen}: ${m.does}\n    take: ${m.use}`);
+}
+
 async function compare(ref, target, at) {
   let left = fs.existsSync(ref) && /\.(jpe?g|png|webp)$/i.test(ref) ? ref : null;
   if (!left) { const { all } = screens(), own = all.find((s) => s.mine && s.id === ref); const [site, n = '1'] = ref.split('/'); const fr = facts(site)?.frames.find((x) => x.n === +n); left = own?.file || (fr && path.join(HOME, site, fr.file)); }
@@ -158,6 +186,13 @@ async function main() {
     if (!got.length) { console.log('Nothing in the library answers to that. Describe what the screen does (a list of works, one object, a place), or go without a reference.'); return; }
     for (const { s } of got) console.log(`${s.id}  ${s.role || ''}  ${s.name}\n  ${s.see || '(not described yet)'}\n  ${s.use || ''}`); console.log('\nWords are not enough: node library.mjs look <id> <id>, then open the pictures with Read.');
   } else if (cmd === 'look') { if (!args.length) { console.error('library: which one? node library.mjs look <id>'); process.exit(1); } for (const a of args) await look(a, { fresh: argv.includes('--fresh') });
+  } else if (cmd === 'film') { if (!args.length) { console.error('library: which one? node library.mjs film <site | url>'); process.exit(1); } for (const a of args) await film(a, { fresh: argv.includes('--fresh') });
+  } else if (cmd === 'moves') {
+    const { moves: all, seen } = moves(), got = find(args.join(' '), { n: +val('n', 4), from: all.map((m) => ({ ...m, role: m.moment })), fields: [['moment', 4], ['tags', 3.5], ['does', 2], ['use', 1.5], ['name', 4]], spread: 0.4 }).map((x) => x.s);
+    if (argv.includes('--json')) { console.log(JSON.stringify(got)); return; }
+    if (!got.length) { console.log(`Nothing seen answers to that. The moments there are: ${[...new Set(all.map((m) => m.moment))].join(', ')}.`); return; }
+    for (const m of got) console.log(`${m.name}, ${m.moment}  (node library.mjs film ${m.site})\n  seen:    ${m.does}\n  take:    ${m.use}\n  perhaps: ${m.build}\n  the kit has: ${m.kit.join(', ')}\n`);
+    console.log(`Watched ${seen}. Take the reason, not the movement: what would do the same work for this subject?`);
   } else if (cmd === 'compare') { if (args.length < 2) { console.error('library: compare <reference> <page>'); process.exit(1); } await compare(args[0], args[1], val('at'));
   } else if (cmd === 'add') { if (!args[0] || !fs.existsSync(args[0])) { console.error('library: add <picture | folder>'); process.exit(1); } add(args[0]);
   } else if (cmd === 'describe') describe(args[0], val);

@@ -1,6 +1,6 @@
 # Decisions
 
-Why 0.6.0 is built the way it is, and what was taken out to get there. Everything named here can be found in the history: the last commit before the change is `516ed66`.
+Why Form & Force is built the way it is since 0.6.0, what was taken out to get there, and [what 0.6.1 changed](#061-movement-and-the-moment). Everything named here can be found in the history: the last commit before the change is `516ed66`.
 
 ## The finding
 
@@ -47,12 +47,36 @@ What Claude does well without help is also clear from its own pages: ideas, stru
 | `assets.mjs art` (generated still pictures) | Real material, the `studio`, or a drawing |
 | 12 layouts, 36 sections, 5 complete experiences, 2 treatments, 8 parts of the kit | Nothing. They were ordinary, or a style |
 | Templates for briefs, scores and reports; site types; project modes | Prose where it still helped |
-| The two examples made with 0.5.1 | [An example](../../examples/README.md) made with this version |
+| The two examples made with 0.5.1 | [Newer ones](../../examples/README.md) |
 
 What was good in the references (accessibility, performance, responsive layout, component craft, GSAP, creative coding, the atlas) is still there, relinked and shortened.
 
+## 0.6.1: movement, and the moment
+
+0.6.1 set out to make the skill's motion, its kit and its inventiveness much stronger. The proposal behind it asked for a preloader system, a transition system, a motion knowledge base, a signature method, a research engine, a decision engine, a workflow and a larger jury. All of these aims are in the release. Most of the machinery is not, because five versions of machinery had just been removed for making pages worse.
+
+Before anything was built, the skill was followed as an agent would follow it, to see where it fails in practice. The holes were not where the proposal looked for them:
+
+| What was found | What was done |
+|---|---|
+| A part of the kit could be read about and not seen. Nobody picks a movement from a sentence, so parts were passed over, or taken blind | `kit.mjs look`: the part moving, as rows of pictures |
+| A need put in ordinary words found the right part first in 21 of 42 cases | Every part has the everyday words for it, and the next best are named. On sixteen needs written afterwards, which nothing had been tuned for: first in 8, among the first three in 12, listed in all 16 |
+| The library described 125 still pictures and said nothing about the second that made anybody remember a site | 22 movements in words, seen apart from supposed, and `library.mjs film` for any live site |
+| `look.mjs` said "no faults" over words that could not be read on a canvas, and over a page that a phone zoomed out to fit | Both are measured now, in the pictures and at the phone's real width |
+| The kit's text gave reasons to stay away ("most pages use none to three") | It says to look first, and names six honest ways to go on, two of which are not using it |
+
+| Decision | Because | Given up |
+|---|---|---|
+| **Methods became short texts in files that are read anyway**, not engines | How a signature is found, how a scene is scored and what a jury asks are judgements. As files to fill in they had already failed once | Proof that a step was taken |
+| **Eight new parts, each with several real ways**, instead of a long catalogue | A part has to be excellent to be better than what Claude writes now. One opening with seven shapes, a true progress and room for one's own is worth more than seven openings | Numbers |
+| **Parts are made to be joined** | A liquid name that grows inside an opening is neither a loader nor a logo any more. What comes out of two parts belongs to the page | |
+| **Taking a part is never the default, and neither is leaving it** | The better page decides. The one thing a page is remembered for is often made for it alone | |
+| **A transition starts from what both sides share** | Effects between sections are the easiest way to look generated | |
+| **Three pages were built by hand while the release was made** | They found many of the faults it fixes. One uses no part, one a piece of a part's source, one joins five ([examples](../../examples/README.md)) | They are the maker's own work, and prove nothing about a one-line prompt |
+
 ## Open questions
 
+- 0.6.1 has not been compared, neither with Claude alone nor with 0.6.0. Whether it makes better pages is an expectation.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?
-- The library is one person's reading of 54 sites, most of them studios and products. Shops, public services and long texts are thin.
+- The library is one reviewer's reading, most of it studios and products. Shops, public services and long texts are thin.

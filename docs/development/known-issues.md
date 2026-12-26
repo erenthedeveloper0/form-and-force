@@ -6,7 +6,7 @@ What is wrong or limited, and known. Fixed things are in the [changelog](../../C
 
 | What | Note |
 |---|---|
-| The comparison with Claude alone is small: a few briefs, one run each, judged by a model | [Evaluation](evaluation.md) says exactly what was done |
+| The comparison with Claude alone is small: a few briefs, one run each, judged by a model. It was made with 0.6.0, and 0.6.1 has none | [Evaluation](evaluation.md) says exactly what was done |
 | The model marks its own pages too kindly | A fresh agent with only the pictures sees more. The skill offers it and does not start one uninvited |
 | Pages with a large scene are heavy | Three.js alone is about 180 KB compressed. The scene should be worth it |
 
@@ -14,8 +14,10 @@ What is wrong or limited, and known. Fixed things are in the [changelog](../../C
 
 | Where | What happens | What to do |
 |---|---|---|
-| `library.mjs look` | Some sites refuse automated visits, or show a loader or a notice | The message says so. Add a screenshot by hand |
-| `look.mjs` | Contrast is not computed for words over pictures, film and canvas, nor for words covered by another painted block | Look at the picture |
+| `library.mjs look`, `film` | Some sites refuse automated visits, or show a loader or a notice. A film shows what happens by itself and by scrolling, not what answers a hand | The message says so. Add a screenshot by hand, or open the site |
+| `kit.mjs find`, `library.mjs find` | They compare words, not meanings. On sixteen new needs the right part came first in 8 and among the first three in 12 | Ask twice, by what one sees and by what it is for, and read the names under "Further off" |
+| `assets.mjs search` | Openverse allows a limited number of searches a day without a key, and Wikimedia Commons refuses several at once | The message says so. Search one after another, or with `--source commons` |
+| `look.mjs` | Words over pictures, film and canvas are measured in the moment that was photographed, and reported only when they are clearly unreadable. Words covered by another painted block are not found | Look at the picture. For a ground that changes, film it |
 | `look.mjs` | A very long pinned scene is shown in a few stops | `motion_strip.mjs --trigger scroll:…` shows it in detail |
 | `motion_strip.mjs` | A strip of a page load begins when the server answers. When many run at once, one can miss an entrance | One moment at a time, or a longer `--span` |
 | `kit.mjs check` | On a busy machine a picture in a long gallery can still be arriving when the page is read, and is reported as hidden | Run it again by itself |
