@@ -63,7 +63,7 @@ export async function sheet(browser, strips, out, { title = '', cols = 6, width 
   const cells = [];
   for (const s of strips) {
     while (cells.length % cols) cells.push(null);
-    s.frames.forEach((f, i) => cells.push({ ...f, n: i ? f.n : `${s.label}: ${f.n}` }));
+    s.frames.forEach((f, i) => cells.push({ ...f, n: i ? f.n : [s.label, f.n].filter(Boolean).join(': ') }));
   }
   const blank = cells.find(Boolean); if (!blank) return null;
   fs.mkdirSync(path.dirname(out), { recursive: true });

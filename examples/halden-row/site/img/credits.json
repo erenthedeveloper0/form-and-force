@@ -1,0 +1,70 @@
+[
+ {
+  "files": [
+   "wall.webp",
+   "wall-open.webp",
+   "wall-tall.webp",
+   "wall-tall-open.webp"
+  ],
+  "id": "wp-256565",
+  "title": "A rustic rural courtyard featuring a traditional brick house with an open wooden doorway, a cemented entrance, and a cle",
+  "creator": "ritika000",
+  "licence": "CC0 1.0",
+  "landing": "https://wordpress.org/photos/photo/9026af09cb/",
+  "changes": "cropped, toned, doorway cut out"
+ },
+ {
+  "files": [
+   "pillars.webp",
+   "pillars-open.webp",
+   "pillars-tall.webp",
+   "pillars-tall-open.webp"
+  ],
+  "id": "wp-237536",
+  "title": "Framed by dark stone pillars, this view looks across the temple courtyard toward another beautifully carved shrine.",
+  "creator": "Bigul Malayi",
+  "licence": "CC0 1.0",
+  "landing": "https://wordpress.org/photos/photo/3726a74d90/",
+  "changes": "cropped, toned, doorway cut out"
+ },
+ {
+  "files": [
+   "corridor.webp",
+   "corridor-open.webp",
+   "corridor-tall.webp",
+   "corridor-tall-open.webp"
+  ],
+  "id": "wp-253378",
+  "title": "A narrow historic corridor features white weathered walls, elegant arched doorways, decorative pillars, and a dark reddi",
+  "creator": "Robama Khanam Lamia",
+  "licence": "CC0 1.0",
+  "landing": "https://wordpress.org/photos/photo/9596ae4971/",
+  "changes": "cropped, toned, doorway cut out, marks in the plaster taken out where words stand"
+ },
+ {
+  "files": [
+   "arcade.webp",
+   "arcade-open.webp",
+   "arcade-tall.webp",
+   "arcade-tall-open.webp"
+  ],
+  "id": "wp-142723",
+  "title": "A view through a doorway into a corridor lined with arched openings, featuring rustic stone walls and a textured surface",
+  "creator": "Bigul Malayi",
+  "licence": "CC0 1.0",
+  "landing": "https://wordpress.org/photos/photo/181689bc50/",
+  "changes": "cropped, toned, doorway cut out"
+ },
+ {
+  "files": [
+   "garden.webp",
+   "garden-tall.webp"
+  ],
+  "id": "wp-112587",
+  "title": "A pathway through a garden, framed by tall green hedges on either side.",
+  "creator": "Bigul Malayi",
+  "licence": "CC0 1.0",
+  "landing": "https://wordpress.org/photos/photo/95167ce5fb/",
+  "changes": "cropped, toned"
+ }
+]

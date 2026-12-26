@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilde Marsh, foley artist</title>
+<meta name="description" content="Tilde Marsh makes the sounds of films by hand, with the wrong things.">
+<meta name="theme-color" content="#04070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304070d'/%3E%3Cpath d='M0 18l4-2 3 5 4-13 4 17 4-14 4 9 3-5 6 2v15H0z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/DarkerGrotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="foley.css">
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="top">
+  <a class="name" href="#storm">Tilde Marsh</a>
+  <nav aria-label="Page"><a href="#cues">Cue sheet</a><a href="#write">Write to her</a></nav>
+  <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M0 10h44"/></svg><span>Sound is off</span></button>
+</header>
+
+<main>
+  <section class="cue" id="storm" data-sound="thunder" aria-label="Thunder">
+    <div class="hold">
+      <figure class="thing"><canvas class="steel" role="img" aria-label="A hanging sheet of steel, bending slowly"></canvas>
+        <figcaption><p class="say open">Thunder is<br>sheet steel.</p><p class="more">Two metres of it, hung from a rope. Shake it slowly and the storm is far off. Shake it hard and it has found you.</p></figcaption></figure>
+      <figure class="film"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/storm-tall.webp"><img src="img/storm.webp" alt="One bolt of lightning over a dark bay at night" width="2400" height="1500" fetchpriority="high"></picture>
+        <figcaption><h1 class="say">Nothing you<br>hear was there.</h1><p class="more">Tilde Marsh makes the sounds of films by hand, with the wrong things. Scroll, or pull the edge of the picture up.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cue" id="rain" data-sound="rain" data-opens="slit" aria-label="Rain">
+    <div class="hold">
+      <figure class="thing"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/bacon-tall.webp"><img src="img/bacon.webp" alt="Rashers of bacon in a black iron pan, seen from above" width="2200" height="1400" loading="lazy"></picture>
+        <figcaption><p class="say">Bacon, before<br>breakfast.</p><p class="more">Real rain sounds like static. Fat in a hot pan has drops in it, near ones and far ones. She eats the props.</p></figcaption></figure>
+      <figure class="film"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/rain-tall.webp"><img src="img/rain.webp" alt="Raindrops on a window at night, street lights blurred behind them" width="2200" height="1400" loading="lazy"></picture>
+        <figcaption><h2 class="say">Rain, after<br>midnight.</h2><p class="more"><cite>After Closing</cite>, 2022. A man waits eleven minutes for a taxi. Nobody speaks, so the window has to.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cue light" id="gull" data-sound="wings" data-opens="iris" aria-label="Wings">
+    <div class="hold">
+      <figure class="thing"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/umbrella-tall.webp"><img src="img/umbrella.webp" alt="Large white canopies seen from below, their ribs spread like an open umbrella" width="2200" height="1400" loading="lazy"></picture>
+        <figcaption><p class="say open">An umbrella<br>opens.</p><p class="more">And shuts, five times a second, close to the microphone. For a sparrow she uses a pair of leather gloves.</p></figcaption></figure>
+      <figure class="film"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/gull-tall.webp"><img src="img/gull.webp" alt="A black-headed gull high in a pale sky, wings spread" width="2048" height="1300" loading="lazy"></picture>
+        <figcaption><h2 class="say open">A gull<br>leaves.</h2><p class="more"><cite>Larus</cite>, 2024. The bird was filmed from three hundred metres away. You hear it as if it left your shoulder.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cue" id="fire" data-sound="fire" data-opens="fan" aria-label="Fire">
+    <div class="hold">
+      <figure class="thing"><img src="img/foil.webp" alt="Crumpled foil, drawn, very close, catching warm light" width="2200" height="1400" loading="lazy">
+        <figcaption><p class="say open">The last crisps<br>in the packet.</p><p class="more">The foil inside, crushed slowly by one hand and let go. The letting go is the fire.</p></figcaption></figure>
+      <figure class="film"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/fire-tall.webp"><img src="img/fire.webp" alt="Flames over a bed of stones, everything around them lit orange" width="2200" height="1400" loading="lazy"></picture>
+        <figcaption><h2 class="say open">The last fire<br>of the winter.</h2><p class="more"><cite>The Caretaker</cite>, 2025. Forty takes. The real fire hissed like a tap.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cues" id="cues">
+    <div class="dark">
+      <h2>Now without the pictures.</h2>
+      <p>Six cues from the last year. Press one and say what it is before the line tells you.</p>
+      <ol>
+        <li><button type="button" data-cue="bones"><span class="heard">A bone breaks</span><span class="was">Celery</span></button></li>
+        <li><button type="button" data-cue="horse"><span class="heard">A horse on cobbles</span><span class="was">Half a coconut, twice</span></button></li>
+        <li><button type="button" data-cue="snow"><span class="heard">Steps in deep snow</span><span class="was">Cornstarch in a pouch</span></button></li>
+        <li><button type="button" data-cue="grass"><span class="heard">Walking through grass</span><span class="was">A ball of old tape</span></button></li>
+        <li><button type="button" data-cue="sword"><span class="heard">A sword is drawn</span><span class="was">A cake slice</span></button></li>
+        <li><button type="button" data-cue="door"><span class="heard">A spaceship door</span><span class="was">A letter leaves its envelope</span></button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="write" id="write">
+    <div class="small"><img src="img/storm-small.webp" alt="The bolt of lightning from the first picture, small on a screen in a dark room" width="900" height="563" loading="lazy"></div>
+    <div class="last">
+      <h2>Send her your film.<br>Leave the sound off.</h2>
+      <p><a href="mailto:tilde@example.com">tilde@example.com</a></p>
+      <p class="fine">Tilde Marsh and her films are invented, for a sample page. Her methods are real ones. The sounds were made by your browser while you read, so they were not there either. Photographs: <span id="credits"></span></p>
+    </div>
+  </section>
+</main>
+<script src="foley.js" type="module"></script>
+</html>

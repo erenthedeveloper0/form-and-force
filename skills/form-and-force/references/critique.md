@@ -4,12 +4,12 @@ The page is judged from its pictures. Not from the code, not from the intention,
 
 ## Looking
 
-1. `look.mjs <page>`; open `desktop.jpg` and `phone.jpg`. For a scene and for the opening, `motion_strip.mjs`: motion that nobody has seen as frames has not been judged.
+1. `look.mjs <page>`; open `desktop.jpg`, `phone.jpg` and `scroll.jpg`, the joins between the sections. For the opening and the great scene, `motion_strip.mjs`: motion that nobody has seen as frames has not been judged, and the report says so.
 2. **First glance**, two seconds, before reading: what is it, and do I want it? Write down the answer you got, not the one you planned.
 3. **Beside the best**: `library.mjs compare <id/n> <page>`. What does theirs have at this size that yours has not? Usually it is one of these: something real to look at, contrast in scale or tone, fewer things, better type details, a braver crop.
 4. **Rank the screens.** The weakest one is the next piece of work.
 5. **Say what is wrong as a picture would show it**: "the text floats between two edges", "three things of the same weight", "the photograph is grey and the page is warm". Then the change. "Could be more dynamic" is not a finding.
-6. Change it, look again. Fix large things while they are large: idea, picture, composition; then type and colour; then spacing and details. Do not polish a screen that ought to go.
+6. Change it, look again. Fix large things while they are large: idea, picture, composition; then type and colour; then the joins; then DETAILS, line by line ([craft](craft.md), Precision). Do not polish a screen that ought to go, and do not leave the last one out: it is the round in which a page stops looking generated.
 
 Your own work looks better to you than it is: assume you are two points too kind. If the user has asked for a second opinion, or agrees to one, a fresh agent that gets only the pictures, the brief and the scale below sees more than you do. It should not be told what was intended.
 
@@ -19,6 +19,7 @@ Your own work looks better to you than it is: assume you are two points too kind
 - **The parts.** Does any screen look like the example it was taken from? Same path, same type, same order as the kit's gallery is a part that was placed and not used.
 - **The composition.** Is a screen a picture, or components one under another? Cover the content and look at the masses.
 - **The opening.** Does something of it stay? Does it wait for something real? Would a second visit be glad to be spared it?
+- **The joins.** In `scroll.jpg`, read each row alone. Does something lead over, or do two pages lie on each other? Is the middle frame a picture? Do words cross what moves, does a held scene stand still while the hand scrolls, is there a blank stretch after it? A row of plain cuts is right for a calm page, if it was decided.
 - **The movement.** What leads, what follows because of it, where is the rest? What would be lost if it stood still? Then: does it begin at once under a hand, and is it still pleasant the tenth time?
 
 ## The scale

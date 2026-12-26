@@ -2,6 +2,34 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.7.2] - 2026-12-26
+
+Better use of what is there. No part was added to the kit. This release asks why sessions with a good kit so often went past it, and mends that; then it looks where pages still show how they were made: between their sections, and in the last few pixels. And it asks one question before a new site: a reference from Awwwards, or a direction of its own.
+
+What was found, what was built differently from the request behind it, and why, is in [decisions](docs/development/decisions.md#072-using-what-is-there). **It has not been compared blind**, neither with 0.7.1 nor with Claude alone.
+
+### Added
+- **One question before a new site**, asked once and never for a section, a fix or a review: *find an Awwwards reference*, *original direction*, or *skip*. After "original direction" no other site is looked at, on the web or in the library.
+- **`library.mjs awwwards "<words>"`** for whoever wants a reference. It reads the lists that Awwwards leaves open to programs, puts what fits on one sheet, and prints an honour only in the words of the page that gives it. Its search is closed to programs and is not used.
+- **The joins of a page, as film.** `look.mjs` writes `scroll.jpg`: each way from one section into the next, and each scene that is held while one scrolls, in five moments (ten for a long one). It says how each join is made and which held scenes stand still. `--only scroll` films nothing else, `--only scroll-phone` does it on a phone.
+- **DETAILS**, a third list of `look.mjs` between the faults and the questions: edges and baselines that nearly agree, large letters that stand in from the text below, a word alone on its line, sizes nobody can tell apart. They are measured, and each may be meant.
+- **What goes on from one section into the next** has its place in the plan, in the writing about motion (nine things two sections can share, and what each is made with) and in the code: three joins that need no library, each filmed before it was written down.
+- **Three websites**, one for each answer to the question ([examples](examples/README.md)): Tilde Marsh, whose film pictures end in the shape of their sound; Halden Row, a house one walks through door by door; Hark, a page that digs through a street. Each says what is weak in it.
+
+### Changed
+- **The kit says what it does.** Every entry has one plain line about what one sees, and `find`, `show` and `look` print it. Before, a name like "The long take" had to be opened to be understood.
+- **`kit.mjs find` takes the whole plan at once**: several needs in quotes, screens and joins alike, each answered by itself. It leaves the ranking to the reader, and says what is better written by hand, with the few lines it takes. On forty new needs the right part was described in the answer in 30 of 33 cases (0.7.1: 23) and stood among the first three in 26 (21), in a fifth less text.
+- **The kit is asked while the page is planned**, not when something hard turns up in the middle of building.
+- `kit.mjs show` names the source file to read, for a part that one wants to change or learn from.
+
+### Fixed
+- **Credits got lost when several pictures or materials were fetched at the same time**: the last one to finish wrote its own list over the others.
+- **Words that a wipe or a mask hides are no longer called unreadable.** On a page full of wipes eight of ten such alarms were false.
+- `look.mjs` shows a section that sticks to the foot of the screen where it is met, and a long held scene in ten moments instead of a few stops.
+
+### Upgrading
+Nothing to do. Parts that a project already has are its own files. Whoever never wants the question can say so in the project's `CLAUDE.md`: *"For new sites: original direction, do not ask."*
+
 ## [0.7.1] - 2026-12-26
 
 A body for every screen. 0.7.0 cleared the kit; this release fills the room with things Claude does not reach by itself: words carved from their own loading bar, a name whose letters are as long as the sea is deep, paper marbled while one watches, a photograph in sheets of cut paper, a word of cast glass, openings whose every mark turns into something on the page. Two rounds of research stand behind it, one in the crafts and one among pages that had won Awwwards' Site of the Day, and three websites were built to see whether it all holds.

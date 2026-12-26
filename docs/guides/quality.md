@@ -8,9 +8,10 @@ A page is judged from its pictures, by looking. Scripts say what is broken, and 
 node look.mjs index.html
 ```
 
-In 10 to 25 seconds this writes `desktop.jpg`, `tablet.jpg` and `phone.jpg`, each with every screen of the page as a visitor meets it, and then prints two lists.
+In 10 to 40 seconds this writes `desktop.jpg`, `tablet.jpg` and `phone.jpg`, each with every screen of the page as a visitor meets it, and `scroll.jpg` with every way from one section into the next. Then it prints three lists.
 
 - **Faults** are broken for somebody: a script error, a picture that did not load, text too faint, words that cannot be read on the picture or canvas behind them (measured in the pixels), a page that scrolls sideways or that a phone has to zoom out for, a link that goes nowhere, a target too small for a thumb. They are fixed.
+- **Details** are nearly right: two edges six pixels apart, a large letter that stands in from the text below it, a baseline that just misses its neighbour's, one word alone on its line. Each is measured and named, and each may be meant. They are made exact, or clearly different.
 - **Questions** are habits by which generated pages are recognised: rows of equal boxes, small capital labels, numbered eyebrows, one word in italics, ten sizes of type, paragraphs too small for a wide screen. Each can be right. The answer is a decision.
 
 ## Improving
@@ -18,10 +19,10 @@ In 10 to 25 seconds this writes `desktop.jpg`, `tablet.jpg` and `phone.jpg`, eac
 1. **First glance**: two seconds, before reading. What is it, and do I want it?
 2. **Beside the best**: the first screen next to a reference. What does theirs have at this size that ours has not?
 3. **The weakest screen** is the next piece of work. It gets better or goes.
-4. **Say it as the picture shows it**, then change it: large things first (idea, picture, composition), then type and colour, then spacing.
+4. **Say it as the picture shows it**, then change it: large things first (idea, picture, composition), then type and colour, then the joins between the sections, and last the details, line by line.
 5. Look again. Two rounds at least, until a round finds nothing one would be embarrassed by.
 
-Movement is judged from frames, never from code: `motion_strip.mjs` for a scene and for the opening, `kit.mjs look` for a part. What leads, what follows because of it, where is the rest, and would anything be lost if it stood still?
+Movement is judged from frames, never from code: `scroll.jpg` for the joins, `motion_strip.mjs` for a scene and for the opening, `kit.mjs look` for a part. What leads, what follows because of it, where is the rest, and would anything be lost if it stood still?
 
 ## The scale
 

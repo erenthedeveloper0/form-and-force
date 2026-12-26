@@ -138,10 +138,51 @@ Two things they taught are in the references: a picture that holds *when* each p
 
 They were made by whoever made the release, so they show what the skill can lead to, not that a one-line request gives a better page than before. That comparison is [still open](evaluation.md#since-060).
 
+## 0.7.2: using what is there
+
+The request behind 0.7.2 came in an order: first find out why a good kit is so often passed over, then mend that, then make pages better in their details and between their sections, and add nothing whose use cannot be shown. It also asked for an optional reference from Awwwards.
+
+**Why the kit was passed over.** The way from a wish to a part was followed step by step, with needs written as a session writes them. Five causes were found:
+
+| Cause | What was done |
+|---|---|
+| Entries had names and reasons, and no plain sentence about what one sees. "The long take" says nothing to somebody who does not know it | Each entry has one line, `does`, and every command prints it |
+| A plan has eight needs, and `find` took one. Put together in one call they were mixed into one search, and the answer fitted none | Several needs in quotes, each answered by itself |
+| The kit came up in the sixth step, when something was already hard to build and the page was already planned without it | The plan is asked for as a whole in the fifth, screens and joins alike |
+| The search ranked by words, and a wrong first answer ended the matter | It prints few entries with what they do, need and are not for, says that its order is a guess, and leaves the choice to the reader |
+| Nobody asked what goes on from one section into the next, so the parts that join sections were never looked for | It has its own place in the plan |
+
+**How much better it finds.** Forty needs were written after the work, and none of their words was put into the catalogue. The part that serves is now described somewhere in the answer for 30 of 33 (0.7.1: 23), first for 19 (16), among the first three for 26 (21), and 6 of 7 wishes that the kit cannot serve are refused (5). An answer has about 1,700 characters where it had 2,150. "Described" is what counts now, because the reader ranks. This measures finding. Whether sessions *use* the kit more, and better, needs sessions, and none were paid for.
+
+| Decision | Because | Given up |
+|---|---|---|
+| **No part was added** | The request forbade it before the causes were known, and they were none of them a lack of parts | The moments of the three test sites, which belong to those sites |
+| **No library of scroll effects and no index of its own** | The request asked for scroll movement to be found like the kit. It is: joins are needs like any other, and the parts that make them were there. A second index would have to be searched as well | |
+| **Joins are written about by what two sections share**, not by effect | A list of effects is a list of things to put on a page. Nine things that two sides can have in common lead to one that belongs to this page, or to a cut | |
+| **Three joins in plain CSS, no library loaded by itself** | The commonest joins are `position: sticky` and a view timeline. Lenis and GSAP are for scenes that need them | Browsers without view timelines get two complete sections without the join |
+| **Detail is measured, not preached** | The request had long lists of details to care for. A model that reads "check the alignment" says that it has. `look` now names two edges, their distance and the words that stand on them. Eight lines about precision stand in [craft](../../skills/form-and-force/references/craft.md) | What cannot be measured stays a matter for the eye |
+| **The joins are filmed** | A page photographed screen by screen hides what happens between. `scroll.jpg` shows it without being asked | A look takes up to 40 seconds, and one more picture is opened |
+| **The nine stages are not in the text** | The request sketched a workflow of nine, and said that a small site must not go through all of them. What they ask for stands where the work already happens: joins in the plan, the kit in the plan, each screen built with its way into the next, a last round through the details | A list one could tick off |
+| **One question, for new sites only** | It is asked once and holds for the job. It is not asked for a section, a fix or a review, nor when the brief has already answered it or nobody is there to answer | |
+| **"Original direction" closes the library too** | The request would have allowed references on this machine. But the library holds words, and `look` and `film` open the live sites behind them, so using it is the outside search that was declined. Pictures the user gave and the project's own pages stay open | The library's screens, for those who choose this |
+| **The answer lives in the conversation, not in a file** | That is where the request wanted it, and a file would be one more thing to write, to read and to leave behind | It is lost with the conversation. A line in `CLAUDE.md` keeps it |
+| **Awwwards is read as its robots.txt allows** | Its search, votes and profiles are closed to programs. The lists by honour, trade and technique are open, and are read one after another, at most once a day | Free search. It finds what the lists hold, and a web search finds the rest |
+| **An honour is quoted, never concluded** | The command prints what the page of a site says there. No line means that none may be claimed | |
+
+**Tried on three sites**, one for each answer: [Tilde Marsh, Halden Row and Hark](../../examples/README.md). Every command was written down. The two without a reference never ran `library.mjs` at all; the one with it asked once, got eight sites with their honours, filmed three and kept one. What they showed:
+
+- **The kit was asked and mostly turned down.** Two sites took nothing and one took the light out of a part. Each site asked once, with its whole plan. Three parts were opened (`pass-through`, `raking-light`, `two-halves`), the others were turned down from the line that says what they do. That is the freedom the skill wants, and it is no evidence that the kit is used more.
+- **The film of the joins found what the still pictures had not**: a last section that lay over the whole page, an empty stretch after a held scene, words crossing a moving edge.
+- **`look` was wrong in four ways**, all mended: it called words unreadable that a wipe was hiding; it showed a section that sticks to the foot of the screen in the wrong place; it gave a held scene of ten screens five pictures; and it pulled large letters out too far, because it held them against the box of the text below and not against its first letter, which has white at its left as well. The last came to light when its advice was followed on Halden Row and the result looked wrong.
+- **Four of five credits vanished** when five materials were fetched at the same time. Each fetch now reads the list again before it writes.
+- Two things went into the references: a ground fixed behind the page as a join of its own, and why a last section under the page cannot be the target of a link.
+
+They were made by whoever made the release. They show what the skill can lead to, and not that a sentence gives a better page than before. The skill's texts grew by about a tenth in the part that is always read (1,480 to 1,610 words); the search gives some of it back.
+
 ## Open questions
 
-- Neither 0.6.1 nor 0.7.0 nor 0.7.1 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
-- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more.
+- None of the versions since 0.6.0 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
+- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?
 - The library is one reviewer's reading, most of it studios and products. Shops, public services and long texts are thin.

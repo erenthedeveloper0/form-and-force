@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hark finds the leak before you dig</title>
+<meta name="description" content="Hark listens to a water main from both ends of the street and says where it leaks.">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314171b'/%3E%3Cpath d='M7 7l18 18M25 7L7 25' stroke='%232f8dff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hark.css">
+<script>document.documentElement.classList.add('js')</script>
+
+<canvas id="ground" aria-hidden="true"></canvas>
+<header class="top"><a class="name" href="#street">Hark</a><p class="deep" aria-hidden="true"><output>0.00</output> m</p><a href="#order">Borrow a pair</a></header>
+
+<main>
+  <section id="street">
+    <h1>Something under this street is leaking</h1>
+    <p>Hark listens to the pipe from both ends of the street and says where to dig.</p>
+  </section>
+
+  <section id="down">
+    <div class="note" style="--at: 0.62"><h2>Dig where it is wet and you will be wrong.</h2><p>Water comes up where the road lets it, seldom where the pipe has failed. The puddle and the leak are often two houses apart.</p></div>
+    <div class="note" style="--at: 1.78"><h2>Gravel lets everything run.</h2><p>The bed under the road is laid to drain. It carries the water off sideways and gives nothing away.</p></div>
+    <div class="note" style="--at: 3.02"><h2 class="slant">Water moves. Sound keeps to the pipe.</h2><p>A split the width of a coin’s edge hisses day and night. In iron that hiss travels 1,230 metres a second, both ways at once.</p></div>
+  </section>
+
+  <section id="listen" aria-label="Find the leak">
+    <div class="hold">
+      <div class="ears"><h2>Two ears, one hiss</h2><p>One ear sits at the hydrant, the other on a valve 86 metres on. They hear the same hiss, but not at the same moment.</p><p class="do">Slide the lower half until it mirrors the upper one.</p></div>
+      <div class="bench">
+        <div class="tracks"><canvas id="tracks" aria-hidden="true"></canvas><button class="slide" role="slider" aria-label="Lower track, moved in time" aria-valuemin="-40" aria-valuemax="40" aria-valuenow="0"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M13 4L4 12l9 8M31 4l9 8-9 8"/></svg></button></div>
+        <dl><div><dt>Later at the valve by</dt><dd class="ms">0.0 ms</dd></div><div><dt>So the leak is</dt><dd class="far">43.0 m from the hydrant</dd></div></dl>
+      </div>
+      <p class="found" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="up"><p class="note">Half the difference in distance. That is all the arithmetic there is.</p></section>
+
+  <section id="dig">
+    <h2>One hole, eighty by eighty</h2>
+    <p>The hole is the size of a paving slab, and the street is open again by four.</p>
+  </section>
+
+  <section id="order">
+    <div><h2>Borrow a pair for a week</h2><p>Bring us a street you have already dug up twice. If Hark is out by more than half a metre, the week costs nothing.</p><p class="how"><a href="mailto:street@example.com">street@example.com</a></p></div>
+    <ul><li>Each ear is 62 mm across and weighs 480 g</li><li>It holds on to the pipe by its own magnet</li><li>One battery lasts five years of nights</li><li>Iron and steel up to 200 m between ears, plastic up to 80</li></ul>
+    <p class="fine">Hark is invented for this sample page. The method is not: water companies have found leaks by the difference in time for fifty years. Ground surfaces by Jenelle van Heerden, Sergej Majboroda, Amal Kumar, Dimitrios Savva and Rico Cilliers (Poly Haven) and by ambientCG, all CC0.</p>
+  </section>
+</main>
+<script src="hark.js" type="module"></script>
+</html>

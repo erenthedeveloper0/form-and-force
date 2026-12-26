@@ -10,6 +10,8 @@
 //   node library.mjs look <url>                                           the same for any site the user names
 //   node library.mjs moves "<what should happen>" [--n 4]                 how strong sites open, change, and answer the hand, in words
 //   node library.mjs film <site | url>                                    a live site moving: its opening, then the way down, as one sheet
+//   node library.mjs awwwards "<subject, and what it should be like>" [--n 8]    sites shown on Awwwards, as one sheet, with the honour each page
+//                                                                         there names; only when the user wants a reference from there
 //   node library.mjs compare <id/screen | picture> <page | url> [--at <css selector>]   the reference beside your build
 //   node library.mjs add <picture | folder>                               take the user's own screenshots in
 //   node library.mjs describe <id> --role hero --see "…" --use "…" [--tags a,b] [--kind a,b]    say what one shows, after opening it
@@ -26,6 +28,7 @@ import { NO_BANNER, walk, montage } from './capture.mjs';
 import { filmScroll, filmTime, sheet as filmSheet } from './film.mjs';
 import { waitSettled } from './page_probes.mjs';
 import { optionError } from './input.mjs';
+import { AGENT, HONOURS, search } from './awwwards.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const HOME = process.env.FF_LIBRARY || path.join(os.homedir(), '.form-and-force', 'library');
@@ -53,6 +56,10 @@ const SAME = {
   dark: ['black', 'night', 'moody'], quiet: ['calm', 'minimal', 'restrained', 'still', 'silent', 'soft'], playful: ['fun', 'silly', 'joyful', 'witty', 'toy'], cinematic: ['film', 'movie', 'dramatic', 'atmospheric'],
   photo: ['photograph', 'photographs', 'photography', 'image', 'picture'], webgl: ['3d', 'three', 'threejs', 'shader', 'render', 'rendered'], 'full-bleed': ['fullscreen', 'full', 'bleed', 'immersive', 'edge'], asymmetric: ['asymmetry', 'offgrid', 'broken'],
   whitespace: ['empty', 'space', 'airy', 'spacious'], horizontal: ['sideways'], pointer: ['cursor', 'mouse'], loader: ['preloader', 'preload', 'loading', 'splash'], liquid: ['fluid', 'gooey', 'blob', 'melting', 'molten'], handwriting: ['handwritten', 'signature', 'calligraphy', 'script'], transition: ['change', 'seam', 'between'], data: ['chart', 'numbers', 'statistics', 'visualisation', 'visualization'], hotel: ['hospitality', 'travel', 'resort', 'guest'], illustration: ['drawn', 'drawing', 'illustrated'],
+  // What a thing does while one scrolls, points or waits: the verbs of a brief.
+  scene: ['section', 'sections', 'chapter', 'chapters', 'scenes'], zoom: ['enlarge', 'enlarges', 'closer', 'approach', 'nearer', 'magnify'], shrink: ['shrinks', 'smaller', 'reduces', 'minimise'], grow: ['grows', 'bigger', 'larger', 'expand', 'expands', 'widens', 'swells'],
+  become: ['becomes', 'transform', 'transforms', 'turns', 'morph', 'morphs', 'converts', 'evolves'], dissolve: ['dissolves', 'melt', 'melts', 'blend', 'blends', 'crossfade', 'displacement', 'displace', 'distortion', 'ripple'], stay: ['stays', 'sticky', 'persistent', 'remains', 'keeps', 'constant', 'carry', 'carries', 'continues', 'anchor'],
+  particle: ['particles', 'dust', 'shards', 'fragments', 'pieces', 'pixels'], swing: ['swings', 'sway', 'sways', 'dangle', 'oscillate'], bend: ['bends', 'warp', 'warps', 'curve', 'curves', 'distort'], cloth: ['fabric', 'textile', 'woven', 'cotton', 'linen', 'wool', 'silk'], drag: ['drags', 'dragged', 'push', 'pushes', 'throw', 'swipe', 'pull'], route: ['journey', 'path', 'trail', 'way', 'follow', 'follows'], camera: ['shot', 'dolly', 'viewpoint'],
 };
 const ROOT_OF = Object.fromEntries(Object.entries(SAME).flatMap(([k, v]) => v.map((w) => [w, k])));
 const STOP = new Set('a an and another any are as at be best build create creative company design experience extraordinary feel great by for from has have i in into is it its like make me my need of on one or our over so some that the their this to want we website site page web with you your really very something how was were what when which who where they them people show shows can could should would will does doesn don not if until thing things look looks feels'.split(' '));
@@ -67,8 +74,8 @@ export function find(query, { role = null, n = 5, from = screens().all, fields =
   const rare = want.map((q) => Math.log(1 + from.length / (1 + from.filter((s) => bags.get(s).some(([b]) => b.includes(q))).length)));
   const pool = from.filter((s) => !role || s.role === role).map((s) => {
     const hits = want.map((q, i) => rare[i] * Math.max(0, ...bags.get(s).map(([b, w]) => (b.includes(q) ? w : 0))));
-    return { s, score: hits.reduce((a, b) => a + b, 0) + (s.mine ? 1 : 0), full: rare.reduce((a, b) => a + b, 0) * fields[0][1], hit: want.filter((_, i) => hits[i]) };
-  }).filter((x) => x.score > 0 || !want.length);
+    return { s, score: hits.reduce((a, b) => a + b, 0), full: rare.reduce((a, b) => a + b, 0) * fields[0][1], hit: want.filter((_, i) => hits[i]) };
+  }).map((x) => ({ ...x, score: x.score + (x.s.mine ? 1 : 0) + (x.score ? x.s.plus || 0 : 0) })).filter((x) => x.score > 0 || !want.length);
   const out = [];
   while (out.length < n && pool.length) {
     const worth = (x) => x.score - out.reduce((a, o) => a + (o.s.site && o.s.site === x.s.site ? 7 : 0) + (x.s.tags || []).filter((t) => (o.s.tags || []).includes(t)).length * spread, 0);
@@ -146,6 +153,17 @@ async function film(target, { fresh = false } = {}) {
   for (const m of moves().moves.filter((x) => x.site === site)) console.log(`  written ${moves().seen}: ${m.does}\n    take: ${m.use}`);
 }
 
+async function awwwards(said, n) {
+  const { kinds, seen, got, missed, dir } = await search(said, { words, find, home: HOME, n });
+  const failed = missed.length ? `\nNOT READ: ${missed.join(' · ')}` : '';
+  if (!got.length) { console.log(`${seen ? `None of the ${seen} sites on the lists answers to that. Say the trade in one word and the manner in another` : 'Awwwards could not be read'}, or search the web for: site:awwwards.com/sites ${said}. Then look <address>. No reference is better than a poor one.${failed}`); if (!seen) process.exitCode = 2; return; }
+  const pics = []; await Promise.all(got.filter((c) => c.thumb).map(async (c) => { const file = path.join(dir, `${c.id}${path.extname(c.thumb) || '.jpg'}`); try { if (!fs.existsSync(file)) { const r = await fetch(`https://assets.awwwards.com/awards/media/cache/thumb_880_660/${c.thumb}`, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(20000) }); if (!r.ok) return; fs.writeFileSync(file, Buffer.from(await r.arrayBuffer())); } pics.push({ n: got.indexOf(c) + 1, name: c.name, file }); } catch { /* the words are left */ } }));
+  if (pics.length) { const out = path.join(dir, `found-${slug(said).toLowerCase().slice(0, 50)}.jpg`); try { const browser = await launch('library'); try { console.log(`OPEN WITH READ: ${await montage(browser, pics.sort((a, b) => a.n - b.n), out, { cols: 4, width: 440, label: (f) => `${f.n}  ${f.name}` })}`); } finally { await browser.close(); } } catch { console.log(`Without a browser there is no sheet; the pictures are in ${dir}`); } }
+  got.forEach((c, i) => console.log(`\n${i + 1}  ${c.name}   ${c.url}\n   ${c.honour ? `its page says: ${c.honour}` : 'its page there names no honour'}${c.lists.filter((l) => HONOURS[l]).map((l) => `; on the list ${HONOURS[l]}`).join('')}   (awwwards.com/sites/${c.id})\n   ${c.tags.join(', ')}${c.about ? `\n   ${c.about}` : ''}`));
+  console.log(`\nFrom ${seen} sites: the newest of the year, month and day${kinds.length ? `, and the newest entries under ${kinds.join(', ')}, which anybody can send in` : ''}. The order is a guess from tags.${failed}
+Open the sheet and choose by the pictures; an honour is no reason. See two or three live before you decide: node library.mjs look <address>, node library.mjs film <address>. None is right? Other words, or a web search for site:awwwards.com/sites.`);
+}
+
 async function compare(ref, target, at) {
   let left = fs.existsSync(ref) && /\.(jpe?g|png|webp)$/i.test(ref) ? ref : null;
   if (!left) { const { all } = screens(), own = all.find((s) => s.mine && s.id === ref); const [site, n = '1'] = ref.split('/'); const fr = facts(site)?.frames.find((x) => x.n === +n); left = own?.file || (fr && path.join(HOME, site, fr.file)); }
@@ -187,6 +205,7 @@ async function main() {
     for (const { s } of got) console.log(`${s.id}  ${s.role || ''}  ${s.name}${s.mine ? '  (yours)' : facts(s.site) ? '  (on this machine)' : ''}\n  ${s.see || '(not described yet)'}\n  ${s.use || ''}`); console.log('\nWords are not enough: node library.mjs look <id> <id>, then open the pictures with Read.');
   } else if (cmd === 'look') { if (!args.length) { console.error('library: which one? node library.mjs look <id>'); process.exit(1); } for (const a of args) await look(a, { fresh: argv.includes('--fresh') });
   } else if (cmd === 'film') { if (!args.length) { console.error('library: which one? node library.mjs film <site | url>'); process.exit(1); } for (const a of args) await film(a, { fresh: argv.includes('--fresh') });
+  } else if (cmd === 'awwwards') { if (!args.length) { console.error('library: what is it for? node library.mjs awwwards "architecture, quiet, one long scroll"'); process.exit(2); } await awwwards(args.join(' '), Math.min(12, Math.max(1, +val('n', 8) || 8)));
   } else if (cmd === 'moves') {
     const { moves: all, seen } = moves(), got = find(args.join(' '), { n: +val('n', 4), from: all.map((m) => ({ ...m, role: m.moment })), fields: [['moment', 4], ['tags', 3.5], ['does', 2], ['use', 1.5], ['name', 4]], spread: 0.4 }).map((x) => x.s);
     if (argv.includes('--json')) { console.log(JSON.stringify(got)); return; }

@@ -44,14 +44,14 @@ class Material(unittest.TestCase):
             "https://ambientcg.com/api/v3/assets?type=material&q=wet%20slate&sort=popular&limit=8&include=downloads,thumbnails,title,tags": {"assets": [{"id": "Slate01", "title": "Slate 01", "downloads": [{"attributes": "1K-JPG", "url": "https://ambientcg.com/get?file=Slate01_1K-JPG.zip", "size": len(self.zip)}]}]},
         }
 
-    def tool(self, *args):
+    def tool(self, *args, **more):
         """assets.mjs with a fetch that knows only the answers above, and writes down who it said it was."""
         raw = {self.BASE + n: d.hex() for n, d in self.files.items()} | {"https://ambientcg.com/get?file=Slate01_1K-JPG.zip": self.zip.hex()}
         Path(self.dir, "net.json").write_text(json.dumps([self.net, raw]), encoding="utf-8")
         stub = Path(self.dir, "stub.mjs")
         stub.write_text("import fs from 'node:fs'; const [json, raw] = JSON.parse(fs.readFileSync(new URL('./net.json', import.meta.url)));\n"
-                        "globalThis.fetch = async (u, o) => { fs.appendFileSync(new URL('./asked.txt', import.meta.url), `${o.headers['user-agent']} ${u}\\n`); if (raw[u]) return new Response(Buffer.from(raw[u], 'hex')); return json[u] ? Response.json(json[u]) : new Response('{}', { status: 404 }); };\n", encoding="utf-8")
-        env = {"FF_PLAYWRIGHT_DIR": "/nonexistent", "FF_NO_BROWSER": "1"}
+                        "globalThis.fetch = async (u, o) => { fs.appendFileSync(new URL('./asked.txt', import.meta.url), `${o.headers['user-agent']} ${u}\\n`); if (process.env.FF_MEANWHILE && raw[u]) fs.writeFileSync('pub/credits.json', process.env.FF_MEANWHILE); if (raw[u]) return new Response(Buffer.from(raw[u], 'hex')); return json[u] ? Response.json(json[u]) : new Response('{}', { status: 404 }); };\n", encoding="utf-8")
+        env = {"FF_PLAYWRIGHT_DIR": "/nonexistent", "FF_NO_BROWSER": "1", **more}
         return run([NODE, "--import", stub.as_uri(), str(SCRIPTS / "assets.mjs"), "material", *args], cwd=self.dir, env={**os.environ, **env})
 
     def test_a_picture_is_listed_at_the_size_that_arrives(self):
@@ -107,6 +107,15 @@ class Material(unittest.TestCase):
         asked = Path(self.dir, "asked.txt").read_text(encoding="utf-8")
         self.assertTrue(all(line.startswith("form-and-force-assets/") for line in asked.splitlines()), "every request says which tool it is")
         self.assertNotIn(self.dir, asked)
+
+    def test_two_that_fetch_at_once_keep_each_other_s_credits(self):
+        """Seen in 0.7.2 with five fetches side by side: the last to finish wrote the file it had read at its start, and four credits were gone."""
+        self.tool("search", "wet slate")
+        Path(self.dir, "pub").mkdir()
+        out = self.tool("get", "polyhaven:slate", "--to", "pub", FF_MEANWHILE=json.dumps([{"id": "ambientcg:Slate01", "credit": "came while the other was loading"}]))
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertEqual([c["id"] for c in load(Path(self.dir, "pub", "credits.json"))], ["ambientcg:Slate01", "polyhaven:slate"])
+        self.assertEqual([p.name for p in Path(self.dir, "pub").glob("credits*")], ["credits.json"])
 
     def test_light_and_a_model_with_its_own_files(self):
         self.tool("search", "road", "--kind", "light")

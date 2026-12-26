@@ -25,6 +25,7 @@ From our own test. The prompt was *"Create a website for my AI company."* Claude
 
 | You want | Say |
 |---|---|
+| A reference, or none | Answer the one question Claude asks before a new site ([References](references.md#a-reference-from-awwwards)), or say it in the prompt |
 | To choose | "Show me three directions first. Build nothing yet." |
 | Something braver | "The third one, and take it further." |
 | Something calmer | "People come here in pain. Calm, and the telephone number first." |
@@ -33,7 +34,7 @@ From our own test. The prompt was *"Create a website for my AI company."* Claude
 
 ## The sequence
 
-The page is planned as a list of screens, one line each: what is there, what it does to the reader, how it differs from the one before. A section is on the page because this subject needs it. If Claude writes "features, testimonials, pricing, questions, call to action", ask what each does for your visitor; the skill tells it to ask the same.
+The page is planned as a list of screens, one line each: what is there, what it does to the reader, how it differs from the one before, what goes on from it into the next. A section is on the page because this subject needs it. If Claude writes "features, testimonials, pricing, questions, call to action", ask what each does for your visitor; the skill tells it to ask the same.
 
 Questions the skill holds against each line:
 

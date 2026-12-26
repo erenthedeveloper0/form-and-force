@@ -172,7 +172,7 @@ window.destroyAll = destroyAll; mountAll();</script>` });
     const gone = (page, ms = 9000) => until(page, () => window.gone > 0, null, ms), state = (page) => page.evaluate(() => { const h = document.querySelector('[data-ff="opening"]'); return { shown: getComputedStyle(h).display !== 'none' && !h.hidden, name: getComputedStyle(document.querySelector('#name')).opacity, h1: document.querySelector('h1').dataset.ffMounted || '', cls: [...document.documentElement.classList].filter((c) => c.startsWith('ff-opening')), piece: document.querySelector('#piece').innerHTML, at: Math.round(window.left || 0) }; });
     const out = {};
     make('waits.html', { least: 0.2, most: 8 }, 'new Promise((r)=>setTimeout(r,1500))');
-    let page = await open('waits.html', { ready: false }); await sleep(500);
+    let page = await open('waits.html', { ready: false }); await sleep(500); await until(page, () => !!document.querySelector('.ff-op-ground'), null, 5000);   // a busy machine takes longer to draw it
     out.during = await page.evaluate(() => ({ cover: getComputedStyle(document.querySelector('[data-ff="opening"]')).display, ground: getComputedStyle(document.querySelector('.ff-op-ground')).backgroundColor, name: getComputedStyle(document.querySelector('#name')).opacity, loaded: +document.querySelector('[data-ff="opening"]').style.getPropertyValue('--ff-loaded'), h1: document.querySelector('h1').dataset.ffMounted || '', hidden: document.querySelector('[data-ff="opening"]').getAttribute('aria-hidden') }));
     out.went = await gone(page); out.after = await state(page);
     await page.reload({ waitUntil: 'load' }); await sleep(500); out.again = await state(page);

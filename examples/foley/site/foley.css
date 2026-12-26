@@ -1,0 +1,88 @@
+@font-face { font-family: "Darker Grotesque"; src: url(fonts/DarkerGrotesque.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --night: #04070d; --paper: #f4f1ea; --ink: #10131a; --edge: 4vw; --say: min(11.2vw, 20svh); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); color: var(--paper); -webkit-text-size-adjust: 100%; }
+body { font: 500 clamp(22px, 1.9vw, 34px)/1.12 "Darker Grotesque", "Arial Narrow", sans-serif; text-wrap: pretty; -webkit-font-smoothing: antialiased; }
+img, canvas { display: block; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+::selection { background: var(--paper); color: var(--night); }
+
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 2.4vw; padding: 2.2svh var(--edge); color: var(--paper); font-size: clamp(20px, 1.6vw, 26px); font-weight: 600; pointer-events: none; transition: color 0.35s; }
+.top.ink { color: var(--ink); }
+.top > *, .top nav a { pointer-events: auto; }
+.top a { text-decoration: none; padding: 8px 0; }
+.top a:hover { text-decoration: underline; }
+.name { font-weight: 800; margin-right: auto; }
+.top nav { display: flex; gap: 2.4vw; }
+.sound { all: unset; cursor: pointer; display: flex; align-items: center; gap: 0.5em; padding: 8px 0; min-width: 8.6em; }
+.sound:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.sound svg { width: 44px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.say { font-size: var(--say); font-weight: 800; line-height: 0.76; letter-spacing: -0.045em; margin-left: -0.055em; text-wrap: nowrap; } .say.open { margin-left: -0.02em; }   /* a stem stands on the edge, a T or an A hangs over it */
+.more { max-width: 16em; }
+
+/* Without the script: every film, then what it was. */
+.cue { position: relative; }
+.cue figure { position: relative; min-height: 100svh; overflow: clip; display: grid; align-items: end; }
+.cue .hold { display: flex; flex-direction: column-reverse; }
+.cue picture { position: absolute; inset: 0; }
+.cue figure img, .cue figure canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cue figcaption { position: relative; padding: 0 calc(var(--edge) + 76px) 5.2svh var(--edge); display: grid; grid-template-columns: 1fr minmax(0, 16em); gap: 3vw; align-items: end; }
+.cue .more { padding-bottom: 0.1em; }
+#fire figcaption { align-self: start; align-items: start; padding-top: 15svh; }
+#fire .more { padding-top: 0.79em; }
+.light figure { color: var(--ink); }
+.steel { background: #59636d; }
+
+/* With it: one screen, two truths, and the edge between them. */
+.moves .cue { height: calc(100svh * var(--long, 2.75) + 100svh); }
+.moves .cue + .cue { margin-top: -100svh; }
+.moves .cue .hold { position: sticky; top: 0; height: 100svh; display: block; overflow: clip; will-change: clip-path; }
+.moves .cue figure { position: absolute; inset: 0; min-height: 0; }
+.moves .film { will-change: clip-path; }
+
+.pull { all: unset; position: absolute; z-index: 3; right: var(--edge); top: 0; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; background: var(--paper); color: var(--night); cursor: ns-resize; touch-action: none; display: grid; place-items: center; will-change: transform; }
+.pull svg { width: 20px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pull:focus-visible { outline: 3px solid var(--paper); outline-offset: 5px; }
+.light .pull { background: var(--ink); color: var(--paper); }
+
+.cues { position: relative; z-index: 2; background: var(--night); }
+.moves .cues { margin-top: -100svh; height: 100svh; min-height: max-content; background: none; }
+.dark { background: var(--night); min-height: 100svh; padding: 15svh var(--edge) 9svh; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3vw; row-gap: 5svh; align-content: space-between; }
+.dark h2, .last h2 { font-size: clamp(40px, 5.2vw, 96px); font-weight: 800; line-height: 0.84; letter-spacing: -0.035em; margin-left: -0.03em; }
+.dark > p { max-width: 21em; align-self: end; }
+.dark ol { grid-column: 1 / -1; list-style: none; padding: 0; }
+.dark li { border-top: 1px solid #f4f1ea40; }
+.dark li:last-child { border-bottom: 1px solid #f4f1ea40; }
+.dark li button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; width: 100%; font-size: clamp(33px, 7.6svh, 5.4vw); font-weight: 700; line-height: 1; letter-spacing: -0.035em; padding: 0.02em 0 0.17em; position: relative; }
+.dark li button:focus-visible { outline: 3px solid var(--paper); outline-offset: -3px; }
+.dark li span { grid-area: 1 / 1; }
+.dark li svg { position: absolute; right: 0; top: 12%; width: 34%; height: 76%; fill: var(--paper); transition: clip-path 0.4s cubic-bezier(.2, .8, .2, 1); clip-path: inset(0); }
+.dark li button:hover svg, .dark li button[data-told] svg { clip-path: inset(0 0 100%); }
+.dark li .was { justify-self: end; opacity: 0.9; clip-path: inset(100% 0 0); transition: clip-path 0.5s cubic-bezier(.2, .8, .2, 1); }
+.dark li button:hover .was, .dark li button[data-told] .was { clip-path: inset(0); }
+html:not(.js) .was { clip-path: none; }
+
+.write { background: var(--night); min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; align-items: end; padding: 14svh var(--edge) 6svh; }
+.small img { width: 100%; height: auto; }
+.small { align-self: center; box-shadow: 0 0 14vw 2vw #2c4d7a66; }
+.last { display: grid; gap: 3.4svh; }
+.last p > a[href^=mailto] { font-size: clamp(28px, 3vw, 56px); font-weight: 700; letter-spacing: -0.02em; }
+.fine { font-size: clamp(18px, 1.25vw, 21px); line-height: 1.2; color: #c9c6bf; max-width: 27em; }
+
+@media (max-aspect-ratio: 1/1) {
+  :root { --edge: 5.5vw; --say: min(16.4vw, 13svh); }
+  body, .top { font-size: 21px; }
+  .cue figcaption { grid-template-columns: 1fr; gap: 2svh; padding: 0 calc(var(--edge) + 60px) 4svh var(--edge); }
+  .dark { align-content: end; }
+  .dark li svg { width: 24%; }
+  #fire figcaption { padding-top: 12svh; }
+  .cue .more { padding-right: 0; min-height: 5.9em; align-self: start; }
+  .top nav { display: none; }
+  .dark { grid-template-columns: 1fr; padding-top: 13svh; }
+  .dark li button { font-size: 7.7vw; padding-bottom: 0.25em; }
+  .dark li .was { justify-self: start; background: var(--night); width: 100%; height: 100%; }
+  .write { grid-template-columns: 1fr; align-content: end; gap: 6svh; }
+  .small { align-self: end; }
+}

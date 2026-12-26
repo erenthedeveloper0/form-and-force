@@ -47,6 +47,7 @@
   {
    "id": "page-transition",
    "name": "A cover from page to page",
+   "does": "Leaving a page, a cover in the page's colour (cloth, wave, strips, closing hole) passes, or the pressed picture itself travels into the next page",
    "kind": "moment",
    "voice": "quiet",
    "place": [
@@ -85,6 +86,7 @@
   {
    "id": "pass-through",
    "name": "Through a hole in the wall",
+   "does": "Scroll carries the reader through a word, logo, window or door cut in a thick wall into the photograph behind it, which is then the next scene; or back out of it",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -142,11 +144,13 @@
   {
    "id": "long-take",
    "name": "One camera move past everything",
+   "does": "Scroll moves a camera sideways along a row of pictures at different depths, near ones faster than far ones",
    "kind": "moment",
    "voice": "loud",
    "place": [
     "work",
-    "story"
+    "story",
+    "between"
    ],
    "job": "A row of work seen in one camera move. The camera travels sideways past pictures that stand at different distances: what is near goes by quickly and in front, what is far drifts behind it, and a line of type can stand between them. Every piece has its own height and its own moment in the middle.",
    "principle": "A set is told as one walk: distance decides what matters, and nothing repeats a cell.",
@@ -198,6 +202,7 @@
   {
    "id": "flow-round",
    "name": "Text that makes room",
+   "does": "A cut-out object falls or is pushed through a paragraph and the lines of text make room round its outline",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -247,6 +252,7 @@
   {
    "id": "hung-line",
    "name": "A line of type on a rope",
+   "does": "A line of type hangs from a rope between two points; it swings with the scroll and can be pulled",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -296,6 +302,7 @@
   {
    "id": "menu-bands",
    "name": "A menu that shares out the screen",
+   "does": "A full-screen menu of coloured bands, one for each chapter; the band under the hand grows and shows its picture",
    "kind": "moment",
    "voice": "quiet",
    "place": [
@@ -342,16 +349,18 @@
   {
    "id": "staged-subject",
    "name": "One picture, many seats",
+   "does": "One picture frame stays on screen through several sections: scroll takes it to a new place and size in each and changes what it shows, so the hero picture becomes the anchor of what follows",
    "kind": "moment",
    "voice": "loud",
    "place": [
     "product",
-    "story"
+    "story",
+    "between"
    ],
    "job": "One picture frame stays with the reader through two to six scenes: between scenes it travels to another seat on the screen, changes what it shows on the way, and the words change around it.",
    "principle": "The subject is the actor and the page is the stage: continuity of one object carries a story that would otherwise be a stack of sections.",
    "needs": "Two to six pictures of one subject and a sentence for each.",
-   "not": "Do not give every scene the same split layout; the seats are the composition",
+   "not": "Do not give every scene the same split layout; the seats are the composition. For one picture and one join, CSS does it: references/motion-craft.md section 10",
    "reduced": "The scenes as ordinary sections, each with its own picture.",
    "narrow": "Runs when every scene fits the screen; otherwise ordinary sections.",
    "cost": "mid",
@@ -395,6 +404,7 @@
   {
    "id": "path-traveller",
    "name": "One thing goes the whole way",
+   "does": "Scroll moves a marker along a drawn route; the line inks in behind it and each stop tells its part",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -449,6 +459,7 @@
   {
    "id": "open-plane",
    "name": "The archive on a table",
+   "does": "Pictures lie scattered on a surface larger than the screen, dragged and thrown in all directions; one button makes a list",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -505,12 +516,14 @@
   {
    "id": "one-of-many",
    "name": "The wall, then the one",
+   "does": "Scroll walks up to one picture in a wall of hundreds until it fills the screen; or it starts full screen and shrinks back to its place among the others",
    "kind": "moment",
    "voice": "loud",
    "place": [
     "work",
     "first",
-    "story"
+    "story",
+    "between"
    ],
    "job": "A wall of pictures fills the screen and scrolling walks straight up to one of them until it is the whole view; run the other way it begins inside one and steps back to show how many there are.",
    "principle": "Scale is shown by moving: how many there are and why this one matters are the same gesture.",
@@ -560,6 +573,7 @@
   {
    "id": "plate-register",
    "name": "Printed in front of you",
+   "does": "A photograph is printed while one watches: yellow, magenta and cyan plates slide into register as one scrolls",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -607,11 +621,13 @@
   {
    "id": "to-drawing",
    "name": "The photograph becomes its drawing",
+   "does": "Scroll traces the outline over a photograph and wipes the photograph away, so that its technical drawing is left",
    "kind": "moment",
    "voice": "loud",
    "place": [
     "story",
-    "product"
+    "product",
+    "between"
    ],
    "job": "The outline is traced over the thing itself while its colour drains, a straight edge passes across and takes the photograph with it, and the measured drawing is left.",
    "principle": "The finished thing and the thinking behind it are the same picture, and they fit.",
@@ -659,6 +675,7 @@
   {
    "id": "part-lines",
    "name": "Names in one paragraph, whose lines part",
+   "does": "Names run on as one large paragraph; pressing one opens the lines and shows its picture and text in the gap",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -704,6 +721,7 @@
   {
    "id": "view-travel",
    "name": "The view travels to a part of one picture",
+   "does": "Pointing at an item in a list moves the view across one large picture to that part of it, close up",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -756,6 +774,7 @@
   {
    "id": "letter-flood",
    "name": "A letter opens the next section",
+   "does": "Scroll zooms into one letter of a line until its ink fills the screen and is the ground of the next section",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -812,6 +831,7 @@
   {
    "id": "through-cloud",
    "name": "Down through the weather",
+   "does": "Scroll descends through two banks of cloud: the picture above disappears in mist and the one below clears",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -866,6 +886,7 @@
   {
    "id": "split-flap",
    "name": "A board that turns once",
+   "does": "Figures turn over once on a departure board and stop at the true value",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -924,6 +945,7 @@
   {
    "id": "read-the-picture",
    "name": "A text that points into its picture",
+   "does": "A picture stays in view beside a text; the phrase being read lights up its place in the picture and a line joins the two",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -976,6 +998,7 @@
   {
    "id": "thumb-index",
    "name": "The edge of the page as its index",
+   "does": "Tabs down the edge of a long page, each as tall as its chapter, show where one is and jump there",
    "kind": "moment",
    "voice": "quiet",
    "place": [
@@ -1023,6 +1046,7 @@
   {
    "id": "live-sentence",
    "name": "A sentence that reckons",
+   "does": "A sentence with values one can change in place; the sum, the words and a drawing answer at once",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -1072,6 +1096,7 @@
   {
    "id": "opening",
    "name": "The opening that becomes the page",
+   "does": "While the page loads, the mark, headline or picture stands there and shows the progress, then goes to its place in the first screen as the cover leaves",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -1115,6 +1140,7 @@
   {
    "id": "procession",
    "name": "Things walking over the name",
+   "does": "Cut-out objects walk one behind the other along a path across the name; the line can be pulled",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -1169,6 +1195,7 @@
   {
    "id": "waterline",
    "name": "The seam between two sections, under tension",
+   "does": "The edge between two coloured sections behaves like a taut string: it swings when scrolled past or plucked",
    "kind": "moment",
    "voice": "quiet",
    "place": [
@@ -1213,6 +1240,7 @@
   {
    "id": "tall-lines",
    "name": "Lines that share one height",
+   "does": "Two to five words as wide as the page share one height; scroll stretches one tall and presses the others flat",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -1263,6 +1291,7 @@
   {
    "id": "hand-label",
    "name": "The word the pointer carries",
+   "does": "The pointer carries a small word that says what a press does here (view, drag, read)",
    "kind": "moment",
    "voice": "quiet",
    "place": [
@@ -1304,6 +1333,7 @@
   {
    "id": "standpoint",
    "name": "One picture on slabs that stand apart",
+   "does": "A photograph is spread over slabs at different depths; scroll moves the viewpoint until they close into one picture",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -1355,12 +1385,14 @@
   {
    "id": "two-halves",
    "name": "A sky from one place, a ground from another",
+   "does": "Top half of one photograph, bottom half of another; scroll moves them against each other until they match",
    "kind": "moment",
    "voice": "loud",
    "place": [
     "first",
     "story",
-    "work"
+    "work",
+    "between"
    ],
    "job": "The screen is cut along the horizon. The upper half belongs to one photograph and the lower to another; scrolling moves the halves through the set in opposite directions, and at the last stop both show the same picture and the seam is gone.",
    "principle": "Two true halves make a place that does not exist, so the reader looks for the join; when the halves agree, the real place arrives with weight.",
@@ -1406,6 +1438,7 @@
   {
    "id": "from-the-edge",
    "name": "The line that was a thing seen from its side",
+   "does": "The thin loading line turns and is a record, plate, coin or card seen from its edge; in a list, things turn to face the hand",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -1450,6 +1483,7 @@
   {
    "id": "dots-to-works",
    "name": "Every work that has loaded is a dot",
+   "does": "Each project that has loaded is a coloured dot; the row of dots turns, grows into pictures and is the list of works",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -1493,6 +1527,7 @@
   {
    "id": "word-on-the-line",
    "name": "A word as long as the line runs deep",
+   "does": "A word whose letters reach down to a real curve (a mountain, a tide, a price); scroll draws them up and leaves the curve",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -1539,6 +1574,7 @@
   {
    "id": "hand-over",
    "name": "What the sentence names lands in the tool",
+   "does": "Small pictures among the words of a sentence fly out as one scrolls and land in their slots in the product or grid below",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -1583,6 +1619,7 @@
   {
    "id": "bar-to-end",
    "name": "The small bar is the last screen",
+   "does": "A small bar fixed at the foot of the screen grows on the last screen into the whole footer; pressed, it is the menu",
    "kind": "moment",
    "voice": "scene",
    "place": [
@@ -1625,6 +1662,7 @@
   {
    "id": "drawer",
    "name": "A drawer of folders",
+   "does": "A drawer of coloured folders; one is pulled out, turns and opens as the project's page, with the other tabs at its side",
    "kind": "moment",
    "voice": "loud",
    "place": [
@@ -1668,6 +1706,7 @@
   {
    "id": "studio",
    "name": "A lit 3D stage",
+   "does": "A real 3D object in studio light; the camera moves and the object turns from shot to shot as the texts beside it are scrolled",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -1719,6 +1758,7 @@
   {
    "id": "image-dissolve",
    "name": "Image dissolve transition",
+   "does": "One frame melts from picture to picture through noise, by itself, on hover of a list, or with the scroll",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -1764,6 +1804,7 @@
   {
    "id": "liquid-reveal",
    "name": "Liquid opening under the hand",
+   "does": "The pointer spreads a liquid opening over a picture, like ink in water, and a second picture shows through it",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -1818,6 +1859,7 @@
   {
    "id": "lens",
    "name": "Loupe on the picture",
+   "does": "A glass disc dragged over a picture magnifies it or shows a second picture underneath",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -1871,6 +1913,7 @@
   {
    "id": "disperse",
    "name": "A picture comes apart and settles as the next",
+   "does": "A picture breaks into thousands of particles or shards that cross the screen and settle as the next picture",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -1925,6 +1968,7 @@
   {
    "id": "material-seam",
    "name": "The join made of the subject's material",
+   "does": "The lower edge of a picture bleeds, frays, crumbles or tears into the next section, like ink, cloth, earth or paper",
    "kind": "surface",
    "voice": "quiet",
    "place": [
@@ -1971,6 +2015,7 @@
   {
    "id": "hung-prints",
    "name": "Prints hung on the wall, in moving air",
+   "does": "Pictures hang as sheets of paper; the speed of the scroll makes them lift, bend and settle",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2023,11 +2068,13 @@
   {
    "id": "set-in-words",
    "name": "A photograph becomes its own passage",
+   "does": "Scrolling, a photograph is replaced line by line by its own text, each letter in the tone it covers",
    "kind": "surface",
    "voice": "loud",
    "place": [
     "story",
-    "words"
+    "words",
+    "between"
    ],
    "job": "As a photograph passes up the screen it is replaced line by line by the words of a real passage about it, each letter in the tone it covers; the passage stands under it as ordinary text.",
    "principle": "The evidence and the account are one object: from across the room a picture, up close the document.",
@@ -2068,6 +2115,7 @@
   {
    "id": "raking-light",
    "name": "A picture lit from the side",
+   "does": "The pointer is a low lamp over a surface and brings out its weave, chisel marks or brushwork",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2124,6 +2172,7 @@
   {
    "id": "engraving",
    "name": "A picture cut in lines",
+   "does": "The section's picture drawn in fine parallel lines like a banknote; a loupe shows the photograph",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2173,6 +2222,7 @@
   {
    "id": "halftone",
    "name": "A picture in printed dots",
+   "does": "The section's picture as printed dots in one or two inks",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2221,6 +2271,7 @@
   {
    "id": "reeded-glass",
    "name": "Behind ribbed glass",
+   "does": "The section's picture seen through ribbed glass that bends each strip of it",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2272,6 +2323,7 @@
   {
    "id": "pool-light",
    "name": "Sun on the floor of a pool",
+   "does": "Ground of moving light on the floor of a pool, in the page's colour",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2317,6 +2369,7 @@
   {
    "id": "window-light",
    "name": "A window's light on the wall",
+   "does": "Ground of sunlight through a window on a plain wall, with moving leaf shadows or blinds",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2360,6 +2413,7 @@
   {
    "id": "unfold",
    "name": "A folded sheet opens",
+   "does": "Scroll opens a folded sheet, panel by panel: a map, a plan, a programme",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -2404,6 +2458,7 @@
   {
    "id": "growth-rings",
    "name": "Years as rings",
+   "does": "Years as the rings of a cut tree, each as wide as what happened; the hand reads them one by one",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -2451,6 +2506,7 @@
   {
    "id": "cut-and-whole",
    "name": "A turned thing, whole and cut open",
+   "does": "A turned vessel in 3D; scroll cuts a slice out of it and shows the inside, and a chosen glaze climbs it",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -2501,6 +2557,7 @@
   {
    "id": "woven-name",
    "name": "A cloth drafted from a name",
+   "does": "A cloth whose pattern is computed from the letters of a name, woven row by row as it comes into view",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -2546,6 +2603,7 @@
   {
    "id": "liquid-mark",
    "name": "A word or mark made of liquid",
+   "does": "A logo or word made of liquid grows out of one drop, can be pulled, and flows into other words",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -2600,6 +2658,7 @@
   {
    "id": "written",
    "name": "Words written by a hand",
+   "does": "A name, note or signature is written by a pen, stroke by stroke, at a hand's pace",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2648,6 +2707,7 @@
   {
    "id": "coil",
    "name": "Pictures on a coil in the room",
+   "does": "Pictures on a turning spiral, ring or round room, dragged, thrown or scrolled",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -2706,6 +2766,7 @@
   {
    "id": "cut-paper",
    "name": "A photograph as sheets of cut paper",
+   "does": "A photograph rebuilt from layers of cut coloured paper that are laid down one by one and cast shadows",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2755,6 +2816,7 @@
   {
    "id": "cast-glass",
    "name": "A word of solid glass on a photograph",
+   "does": "A word in solid clear glass lies on a photograph and bends the picture that passes beneath it",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -2802,6 +2864,7 @@
   {
    "id": "darkroom",
    "name": "A photograph comes up in the tray",
+   "does": "A photograph comes up slowly on blank paper under red light, dark parts first, while it loads or is reached",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2849,6 +2912,7 @@
   {
    "id": "held-to-light",
    "name": "A sheet held up to the light",
+   "does": "A paper ground; a lamp behind it follows the hand and shows a hidden watermark and writing",
    "kind": "surface",
    "voice": "scene",
    "place": [
@@ -2898,6 +2962,7 @@
   {
    "id": "marbled",
    "name": "Paper marbled while one watches",
+   "does": "Ground of marbled paper, made from ink drops and a comb while one watches, different for every name",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -2946,6 +3011,7 @@
   {
    "id": "slit-sheet",
    "name": "A striped sheet makes it run",
+   "does": "Scroll pulls a striped sheet over an image and the figure in it walks, gallops or turns like a flip book",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -2991,6 +3057,7 @@
   {
    "id": "wood-type",
    "name": "Words printed from wood",
+   "does": "Headline printed from wooden letters: grain, uneven ink and a dark edge, pressed on as it comes into view",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -3035,6 +3102,7 @@
   {
    "id": "hanging-threads",
    "name": "A picture that runs out into threads",
+   "does": "The bottom edge of a photograph runs down through the next section as threads in its own colours, which swing",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -3083,6 +3151,7 @@
   {
    "id": "carved-bar",
    "name": "The name cut out of its own loading bar",
+   "does": "The loading bar thickens into stone, ice or wood and the name is cut out of it, offcuts falling",
    "kind": "surface",
    "voice": "loud",
    "place": [
@@ -3129,6 +3198,7 @@
   {
    "id": "parting-lines",
    "name": "What we make, as one paragraph",
+   "does": "A studio's services as one paragraph across the screen; each opens in its place with a picture",
    "kind": "section",
    "place": [
     "words",
@@ -3171,6 +3241,7 @@
   {
    "id": "camera-on-the-thing",
    "name": "One thing, and a camera that goes to its parts",
+   "does": "One object as wide as the screen and its parts named in a line below; naming a part flies the view to it",
    "kind": "section",
    "place": [
     "product"
@@ -3216,6 +3287,7 @@
   {
    "id": "the-sentence-is-the-control",
    "name": "An order said in one sentence",
+   "does": "An order written as one large sentence; changing a word changes the object beside it and its price",
    "kind": "section",
    "place": [
     "product",
@@ -3263,6 +3335,7 @@
   {
    "id": "a-ring-for-every-year",
    "name": "The years as a cross-section",
+   "does": "A company's history as one huge set of tree rings that runs off the page",
    "kind": "section",
    "place": [
     "data",
@@ -3308,6 +3381,7 @@
   {
    "id": "stands-on-its-choices",
    "name": "The thing stands on what it can be",
+   "does": "A large vessel stands on its possible glazes; pressing one colours it",
    "kind": "section",
    "place": [
     "product"
@@ -3353,6 +3427,7 @@
   {
    "id": "cloth-from-a-name",
    "name": "A cloth out of a name",
+   "does": "First screen filled by a cloth woven from the brand's name; visitors weave their own",
    "kind": "section",
    "place": [
     "first",
@@ -3396,6 +3471,7 @@
   {
    "id": "folded-plan",
    "name": "The sheet from the gate, unfolded",
+   "does": "A folded paper plan opens as one arrives, with visiting facts beside it",
    "kind": "section",
    "place": [
     "way",
@@ -3439,6 +3515,7 @@
   {
    "id": "name-as-doors",
    "name": "A name whose letters are windows",
+   "does": "First screen of giant letters, each a window onto one chapter's photograph; hovering opens it to the whole screen",
    "kind": "section",
    "place": [
     "first",
@@ -3483,6 +3560,7 @@
   {
    "id": "billing-block",
    "name": "Key art with its billing block",
+   "does": "First screen as a film poster: key art to the edges, tall title, and the credits at the foot",
    "kind": "section",
    "place": [
     "first"
@@ -3527,6 +3605,7 @@
   {
    "id": "one-horizon",
    "name": "Five places on one line",
+   "does": "Five photographs side by side with their horizons in one line; the one under the hand widens",
    "kind": "section",
    "place": [
     "work",
@@ -3569,6 +3648,7 @@
   {
    "id": "before-and-behind",
    "name": "A thing standing in its own name",
+   "does": "A cut-out object stands in front of a giant word and behind the small text, moving at three depths",
    "kind": "section",
    "place": [
     "first",
@@ -3613,6 +3693,7 @@
   {
    "id": "light-table",
    "name": "Film on a lit table, and a loupe",
+   "does": "Strips of film on a light table with a loupe and grease-pencil marks round the chosen frames",
    "kind": "section",
    "place": [
     "work",
@@ -3655,6 +3736,7 @@
   {
    "id": "the-hang",
    "name": "Work as large as it is",
+   "does": "Works hang on a museum wall at their true size with a chair for scale; scroll walks along it",
    "kind": "section",
    "place": [
     "work"
@@ -3696,6 +3778,7 @@
   {
    "id": "sky-from-elsewhere",
    "name": "Countries that do not exist, until one does",
+   "does": "The sky of one place over the ground of another; scroll shifts them until they agree and the place is named",
    "kind": "section",
    "place": [
     "first",
@@ -3740,6 +3823,7 @@
   {
    "id": "lit-windows",
    "name": "The end of the page, with somebody at home",
+   "does": "A footer that is a house at night; windows light up one by one, each a link",
    "kind": "section",
    "place": [
     "end",
@@ -3782,6 +3866,7 @@
   {
    "id": "test-strip",
    "name": "Eight chapters in eight exposures",
+   "does": "One photograph in eight upright bands of different exposure; each band leads to a chapter",
    "kind": "section",
    "place": [
     "way",
@@ -3826,6 +3911,7 @@
   {
    "id": "tracing-sheets",
    "name": "The drawings that were laid on the place",
+   "does": "Sheets of tracing paper with drawings lie over an aerial photograph and are lifted off one by one",
    "kind": "section",
    "place": [
     "story",
@@ -3870,7 +3956,7 @@
  ],
  "ordinary": {
   "was": "An ordinary part of a site",
-  "words": "contact form, order form, form with validation, newsletter, signup, sign up form, login, log in, sign in, password, checkout, shopping cart, search field, search with filters, filters and results, sortable table, invoices, pricing table, pricing plans, three plans, date picker, book an appointment, cookie banner, consent, faq, accordion, dropdown, modal, toast, chat widget, testimonials, customer quotes, logo wall, blog post, code block, dashboard, settings page, breadcrumbs, pagination, star rating, dark mode, theme switch, light and dark mode, switch from dark to light",
+  "words": "contact form, order form, form with validation, newsletter, signup, sign up form, login, log in, sign in, password, checkout, shopping cart, search field, search with filters, filters and results, sortable table, invoices, pricing table, pricing plans, three plans, date picker, book an appointment, cookie banner, consent, faq, accordion, dropdown, modal, toast, chat widget, testimonials, customer quotes, logo wall, blog post, code block, dashboard, settings page, breadcrumbs, pagination, star rating, dark mode, theme switch, light and dark mode, switch from dark to light, team page, team members, about the team, staff portraits, user profile, account settings, sticky header, header that hides, back to top, tabs, tabbed content, comparison table, data table, client logos, partner logos, file upload, drag and drop upload, progress steps, blog index, article list, store locator, pop-up, notification, dark mode switch, language switcher, video player, social links, share buttons, product filter, wishlist, reviews",
   "now": "It has to work before it is beautiful, and it is beautiful when it speaks the page's own type, line and colour: write it by hand (references/component-craft.md)."
  },
  "retired": {
@@ -4116,8 +4202,8 @@
   },
   "chapters-pass-over": {
    "was": "One view, chapters pass over it",
-   "words": "sticky sections, stacked sections, cards that stack, sections slide over each other",
-   "now": "Write it: sticky chapters, references/motion-craft.md section 10."
+   "words": "sticky sections, stacked sections, cards that stack, sections slide over each other, sections overlap, the next section covers the last one",
+   "now": "Write it: the next one is laid over, references/motion-craft.md section 10."
   },
   "strips-that-open": {
    "was": "Strips that open under the hand",

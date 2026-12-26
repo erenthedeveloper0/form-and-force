@@ -12,14 +12,14 @@ What to do with your hands once the direction stands. Numbers marked * were meas
 - **Two pictures are never the same size** unless being a set is the point. Then make them truly a set: one light, one camera, one crop.
 - **Overlap makes space**: type behind an object, a caption on the seam, a picture that enters before its section does.
 - **Emptiness is placed, not left over.** An empty half beside a full one is composition; 200 px of nothing above every heading is padding, and so is the blank stretch where a pinned scene has let go.
-- **Sections meet.** Decide each seam: a cut, one ground sliding over another, a picture that belongs to both, a line that goes on.
+- **Sections meet.** Decide each seam: a cut, one ground sliding over another, a picture that belongs to both, a line that goes on ([motion §6](motion.md)).
 
 ## Type
 
 - **Two or three sizes on the first screen***, few more on the page. Far apart: a large one, a reading size, a small one. A ladder of middle sizes (22, 28, 32, 40 all in use) makes a page look like a document.
 - **Large is a choice, not a virtue.** The median headline on those first screens is 3.3vw, the upper quarter starts at 5vw and wordmarks go to 17vw and beyond*. Large type needs little company.
 - **Set display type tight**: leading 0.85 to 1.0*, tracking 0 to -0.04em*; the larger, the tighter. Capitals and small sizes the other way.
-- **Break headlines by hand**, by sense, at each width. `text-wrap: balance` for the rest. No single word on a last line.
+- **Break headlines by hand**, by sense, at each width. `text-wrap: balance` for the rest.
 - **Choose the face for its voice**, then test it with the real words: some names look wonderful in a face and some do not. Load only the weights in use, as WOFF2 in the project, with a metric-matched fallback.
 - **Text**: 17 to 21 px on a desktop, 16 to 18 on a phone, 50 to 70 characters, leading 1.4 to 1.6, real quotation marks and dashes, figures that align in tables. In full ink, not grey.
 - **Words beside a great picture must hold their own.** There are few of them, so set them larger: the sentence under a headline at 22 to 30 px on a desktop, in a column that belongs to the composition and is not a note in its margin. Small, timid text was named by blind judges on every page of ours they saw.
@@ -40,6 +40,19 @@ What to do with your hands once the direction stands. Numbers marked * were meas
 - Vary the distance: place, person or thing, detail. Three medium shots in a row are a catalogue.
 - One treatment for all found pictures (a common grade, one tint, grain, a duotone from the palette) makes strangers into a series.
 - Compress to AVIF or WebP, width and height set, `fetchpriority="high"` on the first one, the rest lazy. Useful `alt`, or empty when it says nothing new.
+
+## Precision
+
+The difference between good and made with care is a few pixels, in twenty places. `look.mjs` measures the first four and lists them under DETAILS; each is a question, and a yes to all of them takes ten minutes.
+
+- **Things agree or they differ.** Two edges 6 px apart, a caption one line below the picture's foot, sizes of 17 and 18: make them the same, or make the difference plain.
+- **Large letters stand on the line by eye.** A display face carries white at its left: pull it back (`margin-left: -0.04em`, whatever the letter needs) until its stem is over the text below.
+- **Baselines meet.** Words beside words share a baseline or a cap height; words beside a picture share its top or its foot.
+- **Line ends are chosen** at each width: no word alone, no name or number broken, no "of" left hanging in a headline.
+- **Every crop has a point.** Set `object-position` for each picture at each width, to what the picture is about. Look at the phone: the subject is often outside.
+- **Distances say what belongs together**: nearer inside a group than around it, and three or four distances in the whole page.
+- **An answer changes one thing** in the thing itself, at once, in the site's character, and its neighbours keep still or make room.
+- **What overlaps obeys one light**: the same side, softness and darkness for every shadow, or none.
 
 ## Words
 

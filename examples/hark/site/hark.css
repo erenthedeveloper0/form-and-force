@@ -1,0 +1,56 @@
+@font-face { font-family: Overpass; src: url(fonts/Overpass.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --night: #0d0f12; --paint: #ece9e0; --blue: #2f8dff; --edge: 4.2vw; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); color: var(--paint); -webkit-text-size-adjust: 100%; }
+body { font: 500 clamp(18px, 1.45vw, 25px)/1.38 Overpass, "Highway Gothic", "Arial Narrow", sans-serif; text-wrap: pretty; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+h1, h2 { font-weight: 800; line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(38px, 4.5vw, 82px); margin-left: -0.05em; } .slant { margin-left: 0; }   /* a W has no white at its left */
+#ground { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1; display: none; }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: baseline; padding: 2.6svh var(--edge); font-weight: 600; }
+.top a { text-decoration: none; padding: 8px 0; } .top a:hover { text-decoration: underline; }
+.name { font-weight: 800; } .deep { font-feature-settings: "tnum"; display: none; position: fixed; right: 0; top: 73svh; translate: 0 -50%; padding: 0.3em var(--edge) 0.2em 0.7em; border-bottom: 2px solid; }
+
+section { position: relative; padding: 14svh var(--edge); }
+section > p, .note p, .ears p { max-width: 25em; }
+.note { display: grid; gap: 2.4svh; max-width: min(41vw, 720px); padding: 8svh 0; }
+#street { min-height: 100svh; display: grid; align-content: end; gap: 3svh; padding-bottom: 9svh; }
+#street h1 { font-size: clamp(52px, 8.6vw, 150px); max-width: 8em; }
+.hold { display: grid; gap: 5svh; }
+.tracks { position: relative; height: 26svh; } #tracks { width: 100%; height: 100%; display: block; }
+.slide { all: unset; position: absolute; left: 50%; top: 75%; width: 88px; height: 48px; margin: -24px 0 0 -44px; border-radius: 6px; background: var(--paint); display: grid; place-items: center; cursor: ew-resize; touch-action: none; }
+.slide svg { width: 40px; fill: none; stroke: var(--night); stroke-width: 3.2; } .slide:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+dl { display: flex; gap: 4vw; margin-top: 1.6svh; } dt { font-size: 0.86em; } dd { margin: 0; font-weight: 800; font-size: clamp(24px, 2.3vw, 40px); line-height: 1.1; letter-spacing: -0.01em; font-feature-settings: "tnum"; }
+.found { font-weight: 800; }
+#dig { min-height: 100svh; display: grid; align-content: end; gap: 2.4svh; }
+#order { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6svh 6vw; align-items: end; padding-bottom: 6svh; }
+#order > div { display: grid; gap: 2.4svh; } #order p { max-width: 27em; } #order ul { list-style: none; padding: 0; } #order li { border-top: 1.5px solid #ece9e055; padding: 0.62em 0 0.5em; }
+.how a { font-weight: 800; font-size: clamp(26px, 2.6vw, 46px); letter-spacing: -0.015em; }
+.fine { grid-column: 1 / -1; font-size: clamp(16px, 1.02vw, 18px); line-height: 1.4; } #order .fine { max-width: 34em; }
+
+/* With the ground drawn, the page is one trench: words stand at the depth they speak of. */
+.digs #ground, .digs .deep { display: block; }
+.digs #street { height: 100svh; padding-bottom: 14svh; }
+.digs #street h1 { color: transparent; position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.digs #street p { max-width: 21em; font-weight: 560; }
+.digs #down { height: 345svh; padding: 0; } .digs #down .note { position: absolute; left: var(--edge); top: calc(var(--at) * 100svh); padding: 0; }
+.digs #listen { height: 225svh; padding: 0; }
+.digs .hold { position: sticky; top: 0; height: 100svh; padding: 12svh var(--edge) 0; display: block; }
+.digs .ears { position: absolute; left: var(--edge); top: 12.5svh; width: 33vw; display: grid; gap: 1.8svh; } .digs .ears h2 { font-size: clamp(34px, 3.6vw, 64px); }
+.digs .bench { position: absolute; right: var(--edge); top: 12.5svh; width: 53vw; } .digs .tracks { height: 25svh; }
+.digs .found { position: absolute; left: var(--edge); bottom: 3.6svh; font-size: clamp(24px, 2.3vw, 40px); line-height: 1.12; max-width: 32em; }
+.digs #up { height: 260svh; padding: 0 0 125svh; } .digs #up .note { position: sticky; top: 42svh; margin-left: var(--edge); max-width: 15em; font-weight: 700; font-size: clamp(24px, 2.3vw, 40px); line-height: 1.15; padding: 0; }
+.digs #dig { padding-bottom: 12svh; } .digs #dig h2 { max-width: 7.6em; } .digs #dig p { max-width: 19em; font-weight: 560; }
+.digs #order { background: linear-gradient(#0d0f1200 8%, #0d0f12d0 46%); padding-top: 30svh; min-height: 100svh; align-content: end; }
+
+@media (max-aspect-ratio: 1/1) {
+  :root { --edge: 5.4vw; }
+  h2 { font-size: min(10vw, 5.6svh); }
+  .note { max-width: none; } .digs #down .note { right: var(--edge); }
+  .digs .hold { padding-top: 5svh; } .digs .ears { top: 5.5svh; width: auto; right: var(--edge); gap: 1.2svh; } .digs .ears h2 { font-size: min(9vw, 4.6svh); }
+  .digs .bench { left: var(--edge); right: var(--edge); width: auto; top: 33.5svh; } .digs .tracks { height: 16svh; } dt { white-space: nowrap; font-size: 15px; } dd { font-size: 19px; white-space: nowrap; }
+  dl { justify-content: space-between; } .digs .found { bottom: 4svh; right: var(--edge); }
+  #order { grid-template-columns: 1fr; } .digs #up .note { margin-right: var(--edge); }
+}
+html:not(.js) :is(.bench, .do) { display: none; }

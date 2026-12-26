@@ -10,7 +10,7 @@ import unittest
 import zlib
 from pathlib import Path
 
-from support import NODE, ROOT, SKILL, load, module, node, require
+from support import NODE, ROOT, SCRIPTS, SKILL, load, module, node, require, run
 
 INDEX = load(SKILL / "library" / "index.json")
 SCREENS = [(s, x) for s in INDEX["sites"] for x in s["screens"]]
@@ -44,6 +44,77 @@ class Index(unittest.TestCase):
     def test_no_picture_of_somebody_elses_site_is_in_the_repository(self):
         self.assertEqual(sorted(p.name for p in (SKILL / "library").iterdir()), ["index.json", "moves.json"])
         self.assertIn("research/captures/*/*.jpg", Path(ROOT, ".gitignore").read_text(encoding="utf-8"))
+
+
+CARD = """<li class="col-3 js-collectable" data-controller="collectable" data-collectable-model-value="{model}">
+<a class="figure-rollover__link" href="/sites/{slug}"></a><a
+            class="figure-rollover__bt"
+            href="{url}"
+            target="_blank"></a></li>"""
+ASK_AWWWARDS = """
+import fs from 'node:fs';
+const { search } = await import(process.argv[1]), { words, find } = await import(process.argv[2]), { said, home, pages, stop } = JSON.parse(fs.readFileSync(0, 'utf8')), asked = [];
+const get = async (url) => { const at = new URL(url); asked.push(at.pathname + at.search); if (at.origin !== 'https://www.awwwards.com') throw new Error('another host'); if (stop) throw new Error('answered 403'); return pages[at.pathname] || (() => { throw new Error('answered 404'); })(); };
+const go = () => search(said, { words, find, home, n: 3, get, pause: 0 }), first = await go(), times = asked.length; await go();
+console.log(JSON.stringify({ ...first, asked: asked.slice(0, times), again: asked.length - times }));
+"""
+
+
+@require(NODE, "node")
+class Awwwards(unittest.TestCase):
+    """The way to a reference there, played with recorded answers: no test asks the site itself."""
+
+    def card(self, slug, title, *tags, url="https://example.com/"):
+        model = json.dumps({"slug": slug, "title": title, "tags": tags, "type": "submission", "createdAt": 1798281989, "images": {"thumbnail": f"submissions/2026/12/{slug}.png"}})
+        return CARD.format(model=model.replace("&", "&amp;").replace('"', "&quot;"), slug=slug, url=url)
+
+    def ask(self, said, pages, stop=False):
+        home = tempfile.mkdtemp(prefix="ff-awwwards-")
+        self.addCleanup(shutil.rmtree, home, True)
+        out = run([NODE, "--input-type=module", "-e", ASK_AWWWARDS, (SCRIPTS / "awwwards.mjs").as_uri(), (SCRIPTS / "library.mjs").as_uri()], input=json.dumps({"said": said, "home": home, "pages": pages, "stop": stop}))
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        return json.loads(out.stdout)
+
+    PAGE = '<title>{0}</title><meta property="og:description" content="Houses &amp; light" /><script>Site of the Year - Jan 1, 2020</script><nav>Nominees</nav><div>{1}</div>'
+
+    def pages(self):
+        house, shop, other = self.card("house", "Stone & Light", "Architecture", "Minimal"), self.card("shop", "Socks", "E-Commerce"), self.card("hut", "Hut", "Architecture", "Storytelling", url="https://hut.example/?a=1&amp;b=2")
+        return {"/websites/sites_of_the_year/": shop, "/websites/sites_of_the_month/": house + shop, "/websites/sites_of_the_day/": house, "/websites/architecture/": house + other, "/websites/minimal/": house,
+                "/sites/house": self.PAGE.format("Stone", "SOTD <b>Site of the Day - Nov 10, 2025</b>"), "/sites/hut": self.PAGE.format("Hut", "a place to vote")}
+
+    def test_it_finds_by_trade_and_manner_and_says_only_what_a_page_says(self):
+        got = self.ask("a quiet architecture studio", self.pages())
+        self.assertEqual([g["id"] for g in got["got"]][:2], ["house", "hut"], "the sock shop has the higher honour and nothing to do with it")
+        first, second = got["got"][:2]
+        self.assertEqual((first["name"], first["honour"], first["about"]), ("Stone & Light", "Site of the Day, Nov 10, 2025", "Houses & light"))
+        self.assertEqual(first["lists"], ["sites_of_the_month", "sites_of_the_day", "architecture", "minimal"])
+        self.assertIsNone(second["honour"], "no honour on the page, none is claimed")
+        self.assertEqual(second["url"], "https://hut.example/?a=1&b=2")
+
+    def test_it_asks_only_for_pages_that_are_open_to_it_and_once(self):
+        got = self.ask("a quiet architecture studio", self.pages())
+        for path in got["asked"]:
+            self.assertRegex(path, r"^/(websites/[a-z0-9_-]+/|sites/[\w.-]+)$", "robots.txt closes the search, tags, votes and galleries")
+        self.assertLessEqual(len(got["asked"]), 6 + 3)
+        self.assertLessEqual(got["again"], len(got["missed"]), "what was read today is not asked for again; only what failed is")
+
+    def test_a_refusal_is_taken_as_one(self):
+        got = self.ask("a bakery", {}, stop=True)
+        self.assertEqual((got["got"], len(got["asked"])), ([], 1))
+        self.assertIn("answered 403", got["missed"][0])
+
+    def test_a_page_made_of_something_else_breaks_nothing(self):
+        bad = self.card("x", "X", "Architecture").replace("&quot;", "'") + self.card("../../x", "Y", "Architecture") + self.card("z", "Z", "Architecture", url="javascript:alert(1)")
+        self.assertEqual(self.ask("architecture", {"/websites/sites_of_the_day/": bad})["seen"], 0)
+
+    def test_it_is_only_ever_asked_for_by_name(self):
+        """Neither the library's own commands nor the kit reach for Awwwards by themselves."""
+        for script in SCRIPTS.glob("*.mjs"):
+            if script.name not in ("awwwards.mjs", "library.mjs"):
+                self.assertNotIn("awwwards.com", script.read_text(encoding="utf-8").lower(), script.name)
+        said = (SCRIPTS / "library.mjs").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"await awwwards\(", said)), 1)
+        self.assertIn("cmd === 'awwwards'", said)
 
 
 class Moves(unittest.TestCase):

@@ -72,7 +72,7 @@ class LookAtAPage(Rendered):
     """look.mjs: the pictures the agent works from, the faults a script can be sure of, and questions for the rest."""
 
     def look(self, page, *args):
-        out = run([NODE, str(SCRIPTS / "look.mjs"), str(PAGES / page), "--out", str(Path(self.tmp, page)), *args], env={**os.environ, "FF_PLAYWRIGHT_DIR": PW or ""}, cwd=self.tmp)
+        out = run([NODE, str(SCRIPTS / "look.mjs"), str(PAGES / page), "--out", str(Path(self.tmp, Path(page).name)), *args], env={**os.environ, "FF_PLAYWRIGHT_DIR": PW or ""}, cwd=self.tmp)
         self.assertEqual(out.returncode, 0, out.stderr[-600:])
         return out.stdout
 
@@ -85,7 +85,7 @@ class LookAtAPage(Rendered):
 
     def test_what_is_broken_is_a_fault_and_what_is_common_is_a_question(self):
         said = self.look("defects.html", "--only", "desktop,phone")
-        faults = said.split("\nFAULTS\n", 1)[1].split("\nASKS\n")[0]
+        faults = re.split(r"\n(?:DETAILS|ASKS)\n", said.split("\nFAULTS\n", 1)[1])[0]
         self.assertIn("scrolls sideways", faults)
         self.assertRegex(faults, r"did not load|broken")
         habits = self.look("generic.html", "--only", "desktop")
@@ -94,11 +94,66 @@ class LookAtAPage(Rendered):
 
     def test_what_only_the_pictures_show_is_found_in_the_pictures(self):
         said = self.look("seen-in-pixels.html", "--only", "phone")
-        faults = said.split("\nFAULTS\n", 1)[1].split("\nASKS\n")[0]
+        faults = re.split(r"\n(?:DETAILS|ASKS)\n", said.split("\nFAULTS\n", 1)[1])[0]
         self.assertRegex(faults, r'cannot be read where they stand: "Lost on the light half" 1(\.\d)?:1')
         self.assertNotIn("Read on the dark half", faults)
+        self.assertNotIn("Cut away just now", faults, "what a wipe hides at this moment is not judged")
         self.assertRegex(faults, r"becomes \d+ px wide on the way down .*: i#rod", "and by which element")
         self.assertNotIn("without a name", faults, "a drawing with a label names its link")
+
+    def joins(self, said):
+        return dict(re.findall(r"^  (\S+ → \S+): (.+)$", said.split("\nJOINS\n", 1)[1].split("\n\n")[0], re.M))
+
+    def test_what_happens_between_two_sections_is_filmed_and_named(self):
+        said = self.look("joins.html", "--only", "scroll")
+        got = self.joins(said)
+        self.assertIn("belongs to both", got["first → second"], "a drawing that stays while the sections change")
+        self.assertEqual((got["below → above"], got["above → cut"]), ("one lies over the other", "a cut"))
+        self.assertRegex(said, r'the held scene "held" stands still for 2\.\d screens')
+        self.assertEqual(got["lifts → last"], "one lies over the other", "a section that sticks to the foot is measured where it lives")
+        self.assertRegex(said, r'the held scene "stage" stands still for 6\.\d screens', "a stage and the empty stretch it is held over are one scene")
+        self.assertNotIn("way", " ".join(got), "an empty stretch is no section")
+        self.assertGreater(jpeg_size(Path(self.tmp, "joins.html", "scroll-1.jpg"))[0], 1500, "five moments of each, side by side")
+
+    def test_what_is_nearly_right_is_measured(self):
+        said = self.look("details.html", "--only", "desktop").split("\nDETAILS\n", 1)[1].split("\nASKS\n")[0]
+        self.assertRegex(said, r'"Bread is slow work and we " begins at 100 px, "This paragraph starts six " at 106')
+        self.assertNotIn("This one stands clearly", said, "what is plainly apart is no question")
+        self.assertRegex(said, r"more than 80 letters to a line: \"This line runs on")
+        self.assertIn("large lines far apart", said)
+        self.assertRegex(said, r"\.bar stays on the screen and lies over words on screens 1, 2")
+
+    def test_a_large_letter_is_held_against_the_letter_below_it(self):
+        """Small letters carry white at their left too: under larger text the headline has less to be pulled out."""
+        pulled = {}
+        for size in (20, 90):
+            page = Path(tempfile.mkdtemp(dir=self.tmp), f"letters-{size}.html")
+            page.write_text(f"<!doctype html><title>Letters</title><style>*{{margin:0}}body{{padding:80px;font-family:Helvetica,Arial,sans-serif}}h1{{font-size:200px}}p{{font-size:{size}px}}</style><section><h1>Hold</h1><p>Hold still</p></section>", encoding="utf-8")
+            pulled[size] = float(re.search(r'"Hold" \(200 px\) stands \d+ px in from "Hold still": pull it out by -(0\.\d+)em', self.look(str(page), "--only", "desktop"))[1])
+        self.assertAlmostEqual(pulled[90] / pulled[20], (200 - 90) / (200 - 20), delta=0.03)
+
+    def test_the_joins_in_the_reference_work_as_they_are_printed(self):
+        """The three recipes of motion-craft section 10, taken out of the file and put into a page."""
+        text = (SCRIPTS.parent / "references" / "motion-craft.md").read_text(encoding="utf-8")
+        css = [re.search(rf"\*{name}\*.*?```css\n(.*?)```", text, re.S)[1] for name in ("The picture goes on\\.", "The next one is laid over\\.", "The next one opens inside this one\\.")]
+        drawn = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Crect width='160' height='90' fill='%23223'/%3E%3Ccircle cx='80' cy='45' r='20' fill='%23e63'/%3E%3C/svg%3E"
+        folder = Path(self.tmp, "recipes")
+        folder.mkdir()
+        page = folder / "recipes.html"
+        page.write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Recipes</title><style>
+* {{ box-sizing: border-box; margin: 0 }} body {{ font: 20px/1.5 serif; background: #efece4; color: #111 }} h1, h2 {{ font-size: 8vw; line-height: 1 }}
+section {{ min-height: 100svh; position: relative }} .under {{ background: #234; color: #fff }} .over {{ background: #db3 }} .inner {{ background: #a43; color: #fff; padding: 8vw }} .opens img {{ width: 100%; height: 100% }}
+.hero > img, .seat {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }}
+@supports (animation-timeline: view()) {{ @media (prefers-reduced-motion: no-preference) {{ {" ".join(css)} }} }}</style><main>
+<div class="goes-on"><div class="carried" aria-hidden="true"><img src="{drawn}" alt=""></div><section class="hero" id="hero"><img src="{drawn}" alt="A disc"><h1>One</h1></section><section class="next" id="next"><h2>Two</h2><img class="seat" src="{drawn}" alt=""></section></div>
+<div class="pair"><section class="under" id="under"><h2>Three</h2></section><section class="over" id="over"><h2>Four</h2></section></div>
+<section class="opens" id="opens"><div><img src="{drawn}" alt=""><div class="inner"><h2>Five</h2></div></div></section></main></html>""", encoding="utf-8")
+        said = self.look(page, "--only", "scroll,scroll-phone")
+        got = self.joins(said)
+        self.assertIn("img belongs to both", got["hero → next"])
+        self.assertEqual(got["next → under"], "a cut", "the picture is let go with its section")
+        self.assertEqual(got["under → over"], "one lies over the other")
+        self.assertNotIn("stands still", said, "the held scene opens while one scrolls")
 
     def test_one_section_can_be_seen_alone(self):
         self.look("directed.html", "--only", "desktop", "--at", "footer")

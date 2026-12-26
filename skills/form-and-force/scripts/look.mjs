@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
-// Look at the page you are building: every screen at three widths, as pictures to open with Read, then what is broken and
-// what a jury would ask about. Fast enough to run after every round of work (10 to 25 seconds).
+// Look at the page you are building: every screen at three widths and every join between its sections, as pictures to open with
+// Read; then what is broken, what is nearly right, and what a jury would ask about. Fast enough for every round of work (10 to 40 s).
 //
 // Usage:
-//   node look.mjs <file | folder | url> [--out <folder>] [--only desktop,phone] [--stops 12] [--at <css selector>]
+//   node look.mjs <file | folder | url> [--out <folder>] [--only desktop,phone,scroll] [--stops 12] [--at <css selector>]
 //
-// Writes desktop.jpg, tablet.jpg and phone.jpg into --out (default .ff/look). --at photographs one section only.
-// Prints FAULTS (broken for somebody: fix them) and ASKS (patterns worth a reason: decide). An ask is never an order.
+// Writes desktop.jpg, tablet.jpg, phone.jpg and scroll.jpg into --out (default .ff/look). In scroll.jpg each row is one join, or one
+// scene that is held, in five moments of the way down; --only scroll-phone films them on a phone. --at photographs one section only.
+// Prints FAULTS (broken for somebody: fix them), DETAILS (nearly right, measured: make it exact, or make it clearly different)
+// and ASKS (patterns worth a reason: decide). An ask is never an order.
 // The pictures are the point; the list is not a verdict. Exit code 0 even when there are faults, 2 when nothing was seen.
 
 import fs from 'node:fs';
@@ -15,9 +17,12 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launch, SCENE_GL, openTarget, sleep } from './browser.mjs';
 import { walk, montage, unreadable } from './capture.mjs';
-import { waitSettled, CLIPPED_TEXT } from './page_probes.mjs';
+import { waitSettled, CLIPPED_TEXT, IMAGE_FACTS } from './page_probes.mjs';
+import { DETAILS } from './details.mjs';
+import { filmJoins } from './joins.mjs';
 import { optionError } from './input.mjs';
 
+const JOINS = { scroll: 'desktop', 'scroll-phone': 'phone' };
 const SIZES = { desktop: { width: 1440, height: 900 }, tablet: { width: 834, height: 1112 }, phone: { width: 390, height: 844 } };
 
 // Read once the page has been walked, so that whatever comes in on scroll has come in. Runs in the page.
@@ -88,6 +93,9 @@ async function one(browser, url, kind, out, { stops, at }) {
   } else shot = await walk(page, { stops, dir, every: 0.92, wait: 550, ink: true });
   const facts = await page.evaluate(READ, { phone: kind === 'phone' });
   const cut = await page.evaluate(CLIPPED_TEXT).catch(() => null), cutList = Array.isArray(cut) ? cut : cut?.samples || []; if (cutList.length) facts.faults.push(`letters cut off: ${cutList.slice(0, 3).map((c) => (typeof c === 'string' ? c : c.text || JSON.stringify(c))).join('; ').slice(0, 200)}`);
+  facts.details = await page.evaluate(DETAILS, at).catch(() => []);
+  const pics = await page.evaluate(IMAGE_FACTS).catch(() => ({ soft: [], distorted: [] })); if (pics.distorted.length) facts.faults.push(`pictures out of proportion: ${pics.distorted.slice(0, 2).join('; ')}`); if (pics.soft.length) facts.details.push(`pictures shown larger than their files, so they are soft: ${pics.soft.slice(0, 2).join('; ')}`);
+  const over = new Map(); for (const f of shot.frames) for (const c of f.covered || []) over.set(c, [...(over.get(c) || []), f.n]); for (const [c, n] of over) if (n.length > 1) facts.details.push(`${c} stays on the screen and lies over words on screens ${n.slice(0, 5).join(', ')}`);
   const grown = shot.frames.filter((f) => f.grown); if (grown.length && !facts.faults.some((f) => /scrolls sideways/.test(f))) facts.faults.push(`the page becomes ${grown[0].grown.w} px wide on the way down (screen ${grown.map((f) => f.n).slice(0, 4).join(', ')}), and the phone zooms out to fit it${grown[0].grown.by ? `: ${grown[0].grown.by}` : ''}`);
   const faint = await unreadable(browser, shot.frames).catch(() => []), plain = facts.faults.find((f) => /too faint/.test(f)) || '', lost = [...new Map(faint.filter((l) => !plain.includes(l.t.slice(0, 24))).map((l) => [l.t, l])).values()].sort((a, b) => a.k - b.k);
   if (lost.length) facts.faults.push(`${lost.length} text(s) cannot be read where they stand: ${lost.slice(0, 3).map((l) => `"${l.t.slice(0, 24)}" ${l.k}:1 (screen ${l.n})`).join(', ')}`);
@@ -113,12 +121,14 @@ async function still(browser, url) {
   return out;
 }
 
-export async function look(target, { out = path.join('.ff', 'look'), only = Object.keys(SIZES), stops = 14, at = null } = {}) {
+export async function look(target, { out = path.join('.ff', 'look'), only = [...Object.keys(SIZES), 'scroll'], stops = 14, at = null } = {}) {
   const open = await openTarget(target), browser = await launch('look', undefined, { args: SCENE_GL });
   try {
     fs.mkdirSync(out, { recursive: true });
-    const [views, reduced] = await Promise.all([Promise.all(only.map((k) => one(browser, open.url, k, out, { stops, at }))), at ? [] : still(browser, open.url)]);
-    return { views, reduced };
+    const joined = at ? [] : only.filter((k) => JOINS[k]);
+    const [views, reduced, films] = await Promise.all([Promise.all(only.filter((k) => SIZES[k]).map((k) => one(browser, open.url, k, out, { stops, at }))), at ? [] : still(browser, open.url),
+      Promise.all(joined.map((k) => filmJoins(browser, open.url, out, { size: SIZES[JOINS[k]], phone: JOINS[k] === 'phone', name: k }).catch((e) => ({ files: [], joins: [], asks: [], faults: [], missed: `${k}: the joins could not be filmed (${String(e.message).split('\n')[0]})` }))))]);
+    return { views, reduced, films };
   } finally { await browser.close(); await open.close(); }
 }
 
@@ -128,16 +138,21 @@ async function main() {
   const bad = optionError(argv, { values: ['out', 'only', 'stops', 'at'] }); if (bad) { console.error('look: ' + bad); process.exit(2); }
   const val = (k, d) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : d);
   const target = argv.find((a, i) => !a.startsWith('--') && !String(argv[i - 1] || '').startsWith('--')), out = val('--out', path.join('.ff', 'look'));
-  const only = val('--only', 'desktop,tablet,phone').split(',').filter((k) => SIZES[k]);
-  if (!target || !only.length) { console.error('Usage: node look.mjs <file | folder | url> [--only desktop,tablet,phone]'); process.exit(1); }
+  const only = val('--only', 'desktop,tablet,phone,scroll').split(',').filter((k) => SIZES[k] || (JOINS[k] && !val('--at')));
+  if (!target || !only.length) { console.error('Usage: node look.mjs <file | folder | url> [--only desktop,tablet,phone,scroll,scroll-phone]'); process.exit(1); }
   let r; try { r = await look(target, { out, only, stops: +val('--stops', 14), at: val('--at', null) }); } catch (e) { console.error(`look: could not see ${target}: ${String(e.message).split('\n')[0]}`); process.exit(2); }
-  console.log(`OPEN THESE WITH READ, then judge:\n${only.map((k) => `  ${path.join(out, `${k}.jpg`)}`).join('\n')}`);
-  const wide = r.views[0];
-  if (!val('--at')) console.log(`\n${wide.frames.length} screens at ${wide.size.width}; ${wide.words} words; type: ${wide.fonts.join(', ')}; largest headline ${wide.largest} px`);
-  if (wide.opened && !val('--at')) console.log(`The page has an opening, which these pictures leave out. See it: node motion_strip.mjs ${target} --trigger load --span 4000 --rate 1 --frames 12`);
-  const empty = wide.frames.filter((f) => bare(f, wide.size.width)).map((f) => f.n); const asks = [...new Set(wide.asks)]; if (empty.length > 1 && !val('--at')) asks.unshift(`screens ${empty.join(', ')} have neither a picture nor any large type. Pauses, or holes?`);
-  const faults = new Map(); for (const v of r.views) for (const f of v.faults) faults.set(f, [...(faults.get(f) || []), v.kind]); for (const f of r.reduced) faults.set(f, []);
-  console.log(faults.size ? `\nFAULTS\n${[...faults].map(([f, k]) => `  ${k.length && k.length < only.length ? `[${k.join(', ')}] ` : ''}${f}`).join('\n')}` : '\nNo faults found by these checks.');
+  const seen = only.filter((k) => SIZES[k]), films = r.films.flatMap((f) => f.files), pair = (a, b) => [...a].map(([f, k]) => `  ${k.length && k.length < seen.length ? `[${k.join(', ')}] ` : ''}${f}`).join('\n') + b;
+  console.log(`OPEN THESE WITH READ, then judge:\n${[...seen.map((k) => path.join(out, `${k}.jpg`)), ...films].map((f) => `  ${f}`).join('\n')}`);
+  const wide = r.views[0], asks = [], faults = new Map(), details = new Map(), add = (to, f, k) => to.set(f, [...(to.get(f) || []), k]);
+  if (wide) {
+    if (!val('--at')) console.log(`\n${wide.frames.length} screens at ${wide.size.width}; ${wide.words} words; type: ${wide.fonts.join(', ')}; largest headline ${wide.largest} px`);
+    if (wide.opened && !val('--at')) console.log(`The page has an opening, which these pictures leave out. See it: node motion_strip.mjs ${target} --trigger load --span 4000 --rate 1 --frames 12`);
+    const empty = wide.frames.filter((f) => bare(f, wide.size.width)).map((f) => f.n); asks.push(...new Set(wide.asks)); if (empty.length > 1) asks.unshift(`screens ${empty.join(', ')} have neither a picture nor any large type. Pauses, or holes?`);
+  }
+  for (const f of r.films) { if (f.missed) console.log(`\n${f.missed}`); if (f.joins.length) console.log(`\nJOINS\n${f.joins.map((j) => `  ${j.from} → ${j.to}: ${j.kind}`).join('\n')}`); asks.unshift(...f.asks); for (const x of f.faults) faults.set(x, []); }
+  for (const v of r.views) { for (const f of v.faults) add(faults, f, v.kind); for (const d of v.details) add(details, d, v.kind); } for (const f of r.reduced) faults.set(f, []);
+  if (wide || faults.size) console.log(faults.size ? `\nFAULTS\n${pair(faults, '')}` : '\nNo faults found by these checks.');
+  if (details.size) console.log(`\nDETAILS\n${pair(details, '')}`);
   if (asks.length && !val('--at')) console.log(`\nASKS\n${asks.map((a) => `  ${a}`).join('\n')}`);
 }
 if (process.argv[1] && fs.existsSync(process.argv[1]) && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) await main();

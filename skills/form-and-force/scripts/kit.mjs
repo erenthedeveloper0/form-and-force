@@ -8,9 +8,10 @@
 // one file: open it, look at it, take what serves. Nothing here has a look: words, pictures, type and colour are yours.
 //
 // Usage:
-//   node kit.mjs look                              the whole kit at a glance: every entry by its place in a page, and pictures
-//   node kit.mjs find "<what is needed>" [--n 6] [--kind moment|surface|section] [--json]
-//   node kit.mjs show <id>                         what it does, markup, options, needs, still and narrow behaviour
+//   node kit.mjs look                              the whole kit at a glance: what every entry does, by its place in a page, and pictures
+//   node kit.mjs find "<what should happen>" ["<the next one>" …] [--n 6] [--kind moment|surface|section] [--json]
+//                                                  the nearest entries, a line each; several needs at once: every screen and seam of a plan
+//   node kit.mjs show <id>                         what it does, markup, options, needs, still and narrow behaviour, and the file to read
 //   node kit.mjs look <id…> [--fresh]              it moving, as a row of pictures from the kit's own page: look before you take
 //   node kit.mjs add <part…> [--to <dir>]          copy the loader and these parts (default: public/ff-kit, else ff-kit)
 //   node kit.mjs check <url|file|dir> [--widths 1440,390] [--json] [--out <dir>]
@@ -54,7 +55,8 @@ const sharedBy = (p) => { const own = usedIn(relOf(p), p.from); return SHARED.fi
 const licencesOf = (ps) => [...new Set(ps.filter((p) => p.origin).map((p) => `licenses/${p.origin.kit}.txt`))];
 const fileOf = (p) => path.join(KIT, p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
 
-const line = (e) => `${e.id.padEnd(24)} ${e.kind.padEnd(12)}${e.job}`;
+const line = (e) => `${e.id.padEnd(24)} ${e.kind.padEnd(12)}${e.does}`;
+const brief = (e) => `${e.id}${e.voice ? ` (${e.voice})` : ' (a page to read)'}: ${e.does}`;
 function list() {
   const all = CATALOG.entries.filter((e) => !opt('kind') || e.kind === opt('kind'));
   if (flag('json')) return console.log(JSON.stringify(all, null, 1));
@@ -64,7 +66,7 @@ function list() {
 
 // A word search always finds something. An answer is only given when it covers enough of what was asked (by the weight of
 // the words, so that "gallery" counts less than "conveyor") and comes near the best one; the rest is named, not offered.
-const FIELDS = [['id', 4], ['name', 4], ['idea', 4], ['use', 2], ['see', 2], ['also', 3.5], ['asks', 3], ['tags', 1.5]];
+const FIELDS = [['id', 4], ['name', 4], ['does', 4], ['idea', 4], ['use', 2], ['see', 2], ['also', 3.5], ['asks', 3], ['tags', 1.5]];
 // What people call a thing is worth more than its words one by one: "page transitions", "image trail".
 const say = (t) => ` ${String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').map((w) => (w.length > 3 ? w.replace(/s$/, '') : w)).join(' ')} `;
 // Where and how many says nothing about what: "water seen from above" is about water.
@@ -80,9 +82,9 @@ export const PLACES = {
 export const placeOf = (need) => Object.keys(PLACES).find((k) => PLACES[k][1].test(need)) || null;
 export const at = (place) => CATALOG.entries.filter((e) => e.place.includes(place)).sort((a, b) => a.place.indexOf(place) - b.place.indexOf(place) || (b.voice === 'loud') - (a.voice === 'loud'));
 export function answers(need, { kind = null, n = 5 } = {}) {
-  const from = [...CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also, idea: e.job, use: e.principle, see: e.needs, asks: e.asks, e })),
-    ...(kind ? [] : Object.entries(CATALOG.retired).map(([id, r]) => ({ id, name: r.was, role: 'retired', tags: [], also: r.words, idea: '', use: '', see: '', asks: '', r }))),
-    { id: 'ordinary', name: CATALOG.ordinary.was, role: 'retired', tags: [], also: CATALOG.ordinary.words, idea: '', use: '', see: '', asks: '', r: CATALOG.ordinary }];
+  const from = [...CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also, does: e.does, idea: e.job, use: e.principle, see: e.needs, asks: e.asks, e })),
+    ...(kind ? [] : Object.entries(CATALOG.retired).map(([id, r]) => ({ id, name: r.was, role: 'retired', tags: [], also: r.words, does: '', idea: '', use: '', see: '', asks: '', r }))),
+    { id: 'ordinary', name: CATALOG.ordinary.was, role: 'retired', tags: [], also: CATALOG.ordinary.words, does: '', idea: '', use: '', see: '', asks: '', r: CATALOG.ordinary }];
   const place = placeOf(need);
   const asked = say(need), called = (s) => [s.id, s.name, ...s.also.split(',')].some((t) => { const own = say(t); return own === asked || ((s.id === 'ordinary' || own.trim().includes(' ')) && asked.includes(own)) || (asked.trim().includes(' ') && own.includes(asked)); });
   const bare = need.replace(LOOSE, ' '), core = words(bare).length ? bare : need, said = core.split(/\s+/).map((w) => words(w)).filter((w) => w.length);
@@ -91,22 +93,36 @@ export function answers(need, { kind = null, n = 5 } = {}) {
   const full = got.length ? got[0].full : 1, here = got.filter((x) => x.s.e), plain = got.find((x) => x.s.r), byHand = !!plain && plain.meets && plain.score >= full * 0.6 && plain.score >= (here[0]?.score || 0);
   // An ordinary thing named in passing ("a bar that becomes the contact section") does not hide a part that meets most of the wish.
   const most = (x) => x && x.meets && x.score > full * 0.5 && said.filter((w) => w.some((k) => x.hit.includes(k))).length > 2;
-  if (byHand && plain.s.id === 'ordinary' && plain.named && !here.some((x) => x.named) && !most(here[0])) return { good: [], near: [], byHand: { id: 'ordinary', ...plain.s.r }, place };
+  if (byHand && plain.s.id === 'ordinary' && plain.named && !here.some((x) => x.named) && !most(here[0])) return { good: [], near: [], floor: new Set(), byHand: { id: 'ordinary', ...plain.s.r }, place };
   const top = byHand && !most(here[0]) ? plain.score : here[0]?.score || 0, good = here.filter((x) => x.meets && x.score >= full * (said.length > 4 ? 0.33 : 0.36) && x.score >= top * 0.6), near = here.filter((x) => !good.includes(x));
-  return { good: good.slice(0, n).map((x) => x.s.e), near: [...good.slice(n), ...near].slice(0, 12).map((x) => x.s.e), byHand: byHand ? { id: plain.s.id, ...plain.s.r } : null, place };
+  return { good: good.slice(0, n).map((x) => x.s.e), near: [...good.slice(n), ...near].slice(0, 12).map((x) => x.s.e), floor: new Set([...good, ...near.filter((x) => x.score >= full * 0.14)].map((x) => x.s.e.id)), byHand: byHand ? { id: plain.s.id, ...plain.s.r } : null,
+    // Something one writes in a few lines that came near: named beside the parts, because it is often the better way.
+    orByHand: !byHand && plain?.meets && plain.s.id !== 'ordinary' && plain.score >= full * 0.3 ? { id: plain.s.id, ...plain.s.r } : null, place };
+}
+// The search compares words; what is meant only the reader knows. So it names enough candidates, says of each in one line what
+// one would see, and leaves the choice to whoever asked. Several quoted needs are several questions: the screens of a plan.
+export const needsOf = (said) => (said.some((x) => /\s/.test(x.trim())) ? said : [said.join(' ')]).map((x) => x.trim()).filter(Boolean);
+export function candidates(need, { kind = null, n = 6 } = {}) {
+  const { good, near, byHand, orByHand = null, place, floor } = answers(need, { kind, n: Math.min(n, 5) });
+  if (byHand && !good.length) return { good, more: [], byHand, orByHand, place };
+  // A wish for a place ("an ending", "between these two") gets what works there; any other gets what its words came near to.
+  const there = place ? [...near.filter((e) => e.place.includes(place)), ...at(place)].filter((e) => !kind || e.kind === kind) : near.filter((e) => floor.has(e.id));
+  return { good, more: [...new Set(there)].filter((e) => !good.includes(e)).slice(0, Math.max(place ? 3 : 0, n - good.length)), byHand, orByHand, place };
 }
 function search() {
-  const need = positional().join(' '); if (!need) die('say what is needed: node kit.mjs find "one product, turned while it is explained"');
-  const { good, near, byHand, place } = answers(need, { kind: opt('kind'), n: Number(opt('n', 5)) });
-  if (flag('json')) return console.log(JSON.stringify(good, null, 1));
-  if (byHand) console.log(`What this says most plainly (${byHand.was.toLowerCase()}) is not kept here on purpose. ${byHand.now}\n`);
-  if (!good.length) console.log(`Nothing in the kit is made for that. Write it yourself: references/motion-craft.md, references/creative-coding.md.${byHand ? '' : ' That is often the better page. (Ask for what should happen or be shown, not for the trade: "see a glaze up close", not "pottery".)'}`);
-  for (const e of good) console.log(`${e.id}  (${e.kind}${e.voice ? `, ${VOICE[e.voice]}` : ''}${e.cost ? `, cost ${e.cost}` : ''})\n  ${e.job}\n  why it works: ${e.principle}\n  needs: ${e.needs}${e.not ? `\n  not: ${e.not}` : ''}${e.known ? `\n  ${e.known}` : ''}\n`);
-  // The search knows words, the reader knows what is meant: the next ones by name alone.
-  if (near.length && !(place && good.length)) console.log(`Further off, by name: ${near.map((e) => `${e.id} (${e.name})`).join('; ')}\n`);
-  if (place) { const more = at(place).filter((e) => !good.includes(e)); if (more.length) console.log(`${PLACES[place][0]}, whatever it is called:\n${more.slice(0, good.length ? 8 : 14).map((e) => (good.length ? `  ${e.id}: ${e.name}` : `  ${e.id}: ${e.name}. ${e.principle}`)).join('\n')}\n`); }
-  if (!good.length && !byHand) console.log('A word search misses meanings. The whole kit at a glance, in words and pictures: node kit.mjs look');
-  if (good.length) console.log('See it move before choosing: node kit.mjs look <id>. Then show <id> for the markup. Take it, change it, put two together, take only its idea, or make your own: whichever serves this page best.');
+  const needs = needsOf(positional()); if (!needs.length) die('say what should happen: node kit.mjs find "the picture of the first screen goes on into the next section"');
+  const n = Number(opt('n', needs.length > 1 ? 5 : 8)), all = needs.map((need) => ({ need, ...candidates(need, { kind: opt('kind'), n }) }));
+  if (flag('json')) return console.log(JSON.stringify(needs.length > 1 ? all.map(({ need, good, more }) => ({ need, good, more })) : all[0].good, null, 1));
+  for (const { need, good, more, byHand, orByHand, place } of all) {
+    if (needs.length > 1) console.log(`"${need}"`);
+    if (byHand) console.log(`  Not kept here on purpose (${byHand.was.toLowerCase()}). ${byHand.now}`);
+    for (const e of good) console.log(`  ${brief(e)}${needs.length === 1 ? `\n      needs: ${e.needs}${e.not ? `\n      not: ${e.not}` : ''}${e.known ? `\n      ${e.known}` : ''}` : ''}`);
+    if (more.length) console.log(`${place ? `  ${PLACES[place][0]}, ${good.length ? 'also' : 'whatever it is called'}:` : good.length ? '  Further off, by its words:' : '  Nothing answers to these words. Nearest, if one of them is what is meant:'}\n${more.map((e) => `    ${brief(e)}`).join('\n')}`);
+    if (orByHand) console.log(`  Or in a few lines of your own (${orByHand.was.toLowerCase()}): ${orByHand.now}`);
+    if (!good.length && !more.length && !byHand && !orByHand) console.log('  Nothing in the kit is made for that. It is yours to make: references/motion-craft.md, references/creative-coding.md.');
+    console.log('');
+  }
+  if (all.some((x) => x.good.length || x.more.length)) console.log('The order is a guess from words; judge by the lines. Then see the likely ones move (node kit.mjs look <id> <id>), and read one before you decide (show <id>: limits, options, the source).\nTake it, change it, join two, take only its idea, or make your own, whichever makes the better screen. None of them fits? The whole kit on one page: node kit.mjs look');
 }
 
 // What a part does cannot be read from a sentence. Its page in the kit is played once and filmed: as it arrives, as the page
@@ -146,9 +162,9 @@ export async function played(id, { page, base, dir }) {
 // Without a name: the whole kit at a glance, sorted by where in a page a thing does its work.
 const SHEETS = path.join(KIT, 'overview'), sheets = () => (fs.existsSync(SHEETS) ? fs.readdirSync(SHEETS).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(SHEETS, f)) : []);
 function glance() {
-  for (const place of Object.keys(PLACES)) { const all = CATALOG.entries.filter((e) => e.place[0] === place); if (all.length) console.log(`${PLACES[place][0]}\n${all.map((e) => `  ${e.id}: ${e.name}${e.voice === 'loud' ? ' (loud)' : ''}${FOLDER[e.kind] ? '' : ' [a page to read]'}`).join('\n')}\n`); }
+  for (const place of Object.keys(PLACES)) { const all = CATALOG.entries.filter((e) => e.place[0] === place); if (all.length) console.log(`${PLACES[place][0]}\n${all.map((e) => `  ${brief(e)}`).join('\n')}\n`); }
   for (const f of sheets()) console.log(`OPEN WITH READ: ${f}`);
-  console.log(`\n${CATALOG.entries.length} things, three moments of each in the pictures. Look at them the way one walks through a workshop: for what this page could be, and for what it should not be like. Nothing here has to be used. One of them moving: node kit.mjs look <id>`);
+  console.log(`\n${CATALOG.entries.length} things; the pictures show three moments of each. Read them for what this page could be, and for what it should not be like. Nothing here has to be used. Two of them moving: node kit.mjs look <id> <id>`);
 }
 async function look() {
   const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) return glance();
@@ -167,7 +183,7 @@ async function look() {
     };
     try { while (todo.length) await Promise.all(todo.splice(0, 3).map(one)); } finally { await browser.close(); await server.close(); }
   }
-  for (const id of ids) if (fs.existsSync(outOf(id))) console.log(`OPEN WITH READ: ${outOf(id)}\n  ${id}: ${entry(id).principle}`);
+  for (const id of ids) if (fs.existsSync(outOf(id))) console.log(`OPEN WITH READ: ${outOf(id)}\n  ${id}: ${entry(id).does}. ${entry(id).principle}`);
   console.log("The words, pictures, type and colours are the kit's example. Judge the movement: would it do this page's work better than what you would make?");
 }
 
@@ -178,7 +194,7 @@ function show() {
   const said = () => { console.log(`Needs:    ${e.needs}`); if (e.not) console.log(`Not:      ${e.not}`); if (e.voice) console.log(`Voice:    ${VOICE[e.voice]}${e.known ? `. ${e.known}` : ''}`); console.log(`Reduced:  ${e.reduced}\nNarrow:   ${e.narrow}`); };
   if (!FOLDER[e.kind]) {
     const file = path.resolve(HERE, '..', e.source);
-    console.log(`${e.id} (${e.kind}): ${e.name}\n\n${e.job}\n${e.principle}\n`); said();
+    console.log(`${e.id} (${e.kind}): ${e.does}\n\n${e.job}\n${e.principle}\n`); said();
     console.log(`\nRead it:  ${file}\nSee it:   node kit.mjs look ${e.id}`);
     if (e.uses?.length) console.log(`Parts:    node kit.mjs add ${e.uses.join(' ')}`);
     return console.log('Take how it is put together. Its words, colours, faces and drawings belong to an example.');
@@ -186,11 +202,12 @@ function show() {
   const p = e, src = fs.readFileSync(fileOf(p), 'utf8');
   const lines = src.split('\n'), first = lines.findIndex((l) => l.startsWith('//') && !l.includes('SPDX'));
   const head = lines.slice(first, lines.findIndex((l, i) => i > first && !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
-  console.log(`${head}\n`); said();
+  console.log(`${e.does}.\n\n${head}\n`); said();
   if (p.dpr) console.log(`Pixels:   ${p.dpr}`);
   if (p.avoidWith?.length) console.log(`Not with: ${p.avoidWith.join(', ')}`);
   if (p.origin) console.log(`From:     ${p.origin.path} in ${p.origin.kit} (${p.origin.licence}), ${p.origin.how}; keep licenses/${p.origin.kit}.txt beside it`);
   console.log(`Loads:    ${p.id === 'studio' ? 'Three.js' : p.gsap?.length ? `GSAP with ${p.gsap.join(', ')}` : p.kind === 'surface' ? 'nothing (WebGL or canvas)' : 'GSAP'}`);
+  console.log(`Read it:  ${fileOf(p)} (${lines.length} lines${sharedBy(p).length ? `, with ${sharedBy(p).map((x) => x.file).join(', ')}` : ''}). Its numbers, paths and shapes are there to be changed, or to be taken into something of your own`);
   console.log(`See it:   node kit.mjs look ${p.id}\n\nnode kit.mjs add ${p.id}, then in plain HTML\n  <link rel="stylesheet" href="ff-kit/ff-kit.css">  <script src="ff-kit/ff-kit.bundle.js" defer></script>\n  ${p.markup}`);
   const name = p.id.replace(/-(\w)/g, (_, c) => c.toUpperCase()), libs = p.id === 'studio' ? ['THREE', 'GLTFLoader'] : p.kind === 'surface' && !p.gsap?.length ? [] : ['gsap', ...(p.gsap || [])];
   console.log(`In React, Vue or Svelte, in a client component:\n  import { configure, scope } from './ff-kit/ff-kit.js';\n  import * as ${name} from './ff-kit/${FOLDER[p.kind]}/${p.id}.js';\n  configure({ ${libs.length ? `${libs.join(', ')}, ` : ''}parts: { '${p.id}': ${name} } });${libs.length ? '   // from your own packages' : ''}\n  useLayoutEffect(() => scope(ref.current), []);          // scope() returns the clean-up`);

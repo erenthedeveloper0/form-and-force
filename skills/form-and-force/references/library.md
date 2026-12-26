@@ -30,6 +30,23 @@ A still says nothing about the second that made somebody remember the site. Two 
 
 Take the reason and find another form for it: what would do the same work for *this* subject? A movement copied with its form is somebody else's signature.
 
+## An Awwwards reference
+
+Only for a user who has asked for one ([the question](../SKILL.md)), never by yourself, and not for a section or a fix.
+
+```bash
+library.mjs awwwards "architecture, quiet, one long scroll"      # the trade, then the manner; again in other words if it is poor
+```
+
+It reads the lists Awwwards leaves open to programs, and makes one sheet of what fits. Its own search is closed to programs; for free words, search the web for `site:awwwards.com/sites <words>`, and give the site's address to `look`.
+
+1. **Look at several, live.** Open the sheet, then `look <address>` and `film <address>` for the two or three that could teach this project something: by how near they are to its question, by composition, type, interaction, the way they tell, what they do nobody else does. An honour is no reason, and a list of new entries holds many ordinary pages. If none is good, ask again; if there is still none, say so and go on without.
+2. **Choose one, two at most, and tell the user** which, why, and its address, in two lines. Keep apart what a page *says* (the honour, word for word, as the command prints it), what you *saw* in the pictures, and what you *think*. No honour printed means none is claimed.
+3. **Write down what you take**: three relations (what fills the screen, how one thing leads to the next, what was left out) and what you will not take: its composition as a whole, its pictures, words, faces, colours, code.
+4. **Close it** and design from your own idea of step 2. The reference sharpens that idea; it does not replace it. At the end put both side by side: if one knows where yours comes from, change yours.
+
+After **Original direction** nothing in this file is used, and no web search for design: every command here shows somebody else's site. Pictures the user gave, the project's own pages and the kit are still there.
+
 ## The user's own references
 
 `library.mjs add <picture or folder>` takes screenshots in. Open each once with Read, then `library.mjs describe <id> --role … --see "…" --use "…" --tags …`, so that later jobs can find it by content. Their pictures rank above the library's.
