@@ -1,0 +1,14 @@
+{
+  "$comment": "What the site adds to brand/source/tokens.json. The grounds are the brand's own colours used flat, as a printed sheet is; force is the site's one colour of its own, and it marks only what something is acting on: the hand, the place one is at, what can be pressed. tests/test_site.py checks every pair of text and ground.",
+  "force": "#ff3b14",
+  "theme": {
+    "light": { "accent": "#bd2806", "accent-quiet": "#ff3b14", "selection": "#ffb9a8", "code": "#0d0c16", "key": "#07060a", "key-on": "#bcbbe6" },
+    "dark": { "accent": "#ff7452", "accent-quiet": "#ff3b14", "selection": "#7a1f0b", "code": "#17161f", "key": "#bcbbe6", "key-on": "#07060a" }
+  },
+  "grounds": {
+    "lavender": { "light": { "ground": "#bcbbe6", "on": "#07060a", "soft": "#2d2b45" }, "dark": { "ground": "#1b1a33", "on": "#d9d8f7", "soft": "#a9a8cf" } },
+    "force": { "light": { "ground": "#ff3b14", "on": "#07060a", "soft": "#1c0803" }, "dark": { "ground": "#34100a", "on": "#ffc4b5", "soft": "#e39a87" } },
+    "ink": { "light": { "ground": "#07060a", "on": "#bcbbe6", "soft": "#979aaa" }, "dark": { "ground": "#020204", "on": "#bcbbe6", "soft": "#979aaa" } },
+    "silver": { "light": { "ground": "#d3d2df", "on": "#07060a", "soft": "#34334a" }, "dark": { "ground": "#17161f", "on": "#e8e7eb", "soft": "#a3a2b3" } }
+  }
+}

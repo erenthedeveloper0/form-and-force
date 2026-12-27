@@ -1,0 +1,234 @@
+{
+ "dab": {
+  "character": "dab (light, quick and exact: a tap that lands precisely), bound flow",
+  "factors": {
+   "weight": 0.18,
+   "time": 0.14,
+   "space": 0.1,
+   "flow": 0.15
+  },
+  "durations": {
+   "press": 90,
+   "quick": 140,
+   "move": 200,
+   "scene": 480,
+   "moveOut": 140
+  },
+  "easings": {
+   "enter": "cubic-bezier(0.241, 1, 0.458, 1)",
+   "exit": "cubic-bezier(0.306, 1, 0.626, 1)",
+   "move": "cubic-bezier(0.781, 0, 0.219, 1)",
+   "leave": "cubic-bezier(0.542, 0, 0.759, 0)"
+  },
+  "distance": {
+   "travel": 14
+  },
+  "spring": {
+   "durationMs": 290,
+   "overshoot": 0
+  }
+ },
+ "flick": {
+  "character": "flick (light and quick with a loose path: a flick of the wrist), bound flow",
+  "factors": {
+   "weight": 0.18,
+   "time": 0.14,
+   "space": 0.82,
+   "flow": 0.15
+  },
+  "durations": {
+   "press": 90,
+   "quick": 140,
+   "move": 200,
+   "scene": 480,
+   "moveOut": 140
+  },
+  "easings": {
+   "enter": "cubic-bezier(0.241, 1, 0.458, 1)",
+   "exit": "cubic-bezier(0.306, 1, 0.626, 1)",
+   "move": "cubic-bezier(0.781, 0, 0.219, 1)",
+   "leave": "cubic-bezier(0.542, 0, 0.759, 0)"
+  },
+  "distance": {
+   "travel": 14
+  },
+  "spring": {
+   "durationMs": 290,
+   "overshoot": 0
+  }
+ },
+ "glide": {
+  "character": "glide (light and unhurried on a straight path: sliding on ice), bound flow",
+  "factors": {
+   "weight": 0.18,
+   "time": 0.82,
+   "space": 0.1,
+   "flow": 0.15
+  },
+  "durations": {
+   "press": 140,
+   "quick": 220,
+   "move": 300,
+   "scene": 910,
+   "moveOut": 210
+  },
+  "easings": {
+   "enter": "cubic-bezier(0.313, 1, 0.642, 1)",
+   "exit": "cubic-bezier(0.464, 1, 0.845, 1)",
+   "move": "cubic-bezier(0.673, 0, 0.327, 1)",
+   "leave": "cubic-bezier(0.358, 0, 0.687, 0)"
+  },
+  "distance": {
+   "travel": 14
+  },
+  "spring": {
+   "durationMs": 440,
+   "overshoot": 0
+  }
+ },
+ "float": {
+  "character": "float (light, slow and drifting: something carried by air or water), bound flow",
+  "factors": {
+   "weight": 0.18,
+   "time": 0.82,
+   "space": 0.82,
+   "flow": 0.15
+  },
+  "durations": {
+   "press": 140,
+   "quick": 220,
+   "move": 300,
+   "scene": 910,
+   "moveOut": 210
+  },
+  "easings": {
+   "enter": "cubic-bezier(0.313, 1, 0.642, 1)",
+   "exit": "cubic-bezier(0.464, 1, 0.845, 1)",
+   "move": "cubic-bezier(0.673, 0, 0.327, 1)",
+   "leave": "cubic-bezier(0.358, 0, 0.687, 0)"
+  },
+  "distance": {
+   "travel": 14
+  },
+  "spring": {
+   "durationMs": 440,
+   "overshoot": 0
+  }
+ },
+ "punch": {
+  "character": "punch (forceful, fast and straight: a stamp, a cut, a slammed door), bound flow",
+  "factors": {
+   "weight": 0.86,
+   "time": 0.14,
+   "space": 0.1,
+   "flow": 0.15
+  },
+  "durations": {
+   "press": 90,
+   "quick": 140,
+   "move": 220,
+   "scene": 550,
+   "moveOut": 150
+  },
+  "easings": {
+   "enter": "cubic-bezier(0.189, 1, 0.329, 1)",
+   "exit": "cubic-bezier(0.234, 1, 0.427, 1)",
+   "move": "cubic-bezier(0.851, 0, 0.149, 1)",
+   "leave": "cubic-bezier(0.671, 0, 0.811, 0)"
+  },
+  "distance": {
+   "travel": 42
+  },
+  "spring": {
+   "durationMs": 320,
+   "overshoot": 0
+  }
+ },
+ "slash": {
+  "character": "slash (forceful and fast along a sweeping path: a brush stroke, a whip), bound flow",
+  "factors": {
+   "weight": 0.86,
+   "time": 0.14,
+   "space": 0.82,
+   "flow": 0.15
+  },
+  "durations": {
+   "press": 90,
+   "quick": 140,
+   "move": 220,
+   "scene": 550,
+   "moveOut": 150
+  },
+  "easings": {
+   "enter": "cubic-bezier(0.189, 1, 0.329, 1)",
+   "exit": "cubic-bezier(0.234, 1, 0.427, 1)",
+   "move": "cubic-bezier(0.851, 0, 0.149, 1)",
+   "leave": "cubic-bezier(0.671, 0, 0.811, 0)"
+  },
+  "distance": {
+   "travel": 42
+  },
+  "spring": {
+   "durationMs": 320,
+   "overshoot": 0
+  }
+ },
+ "press": {
+  "character": "press (heavy, slow and direct: a vault door, a hydraulic press), bound flow",
+  "factors": {
+   "weight": 0.86,
+   "time": 0.82,
+   "space": 0.1,
+   "flow": 0.15
+  },
+  "durations": {
+   "press": 140,
+   "quick": 220,
+   "move": 320,
+   "scene": 970,
+   "moveOut": 220
+  },
+  "easings": {
+   "enter": "cubic-bezier(0.237, 1, 0.439, 1)",
+   "exit": "cubic-bezier(0.295, 1, 0.602, 1)",
+   "move": "cubic-bezier(0.791, 0, 0.209, 1)",
+   "leave": "cubic-bezier(0.561, 0, 0.763, 0)"
+  },
+  "distance": {
+   "travel": 42
+  },
+  "spring": {
+   "durationMs": 470,
+   "overshoot": 0
+  }
+ },
+ "wring": {
+  "character": "wring (heavy and slow with torsion: something twisted under load), bound flow",
+  "factors": {
+   "weight": 0.86,
+   "time": 0.82,
+   "space": 0.82,
+   "flow": 0.15
+  },
+  "durations": {
+   "press": 140,
+   "quick": 220,
+   "move": 320,
+   "scene": 970,
+   "moveOut": 220
+  },
+  "easings": {
+   "enter": "cubic-bezier(0.237, 1, 0.439, 1)",
+   "exit": "cubic-bezier(0.295, 1, 0.602, 1)",
+   "move": "cubic-bezier(0.791, 0, 0.209, 1)",
+   "leave": "cubic-bezier(0.561, 0, 0.763, 0)"
+  },
+  "distance": {
+   "travel": 42
+  },
+  "spring": {
+   "durationMs": 470,
+   "overshoot": 0
+  }
+ }
+}

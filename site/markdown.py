@@ -75,6 +75,10 @@ class Renderer:
                     i = end
                     continue
             if c == "<":
+                m = re.match(r"<!--.*?-->", text[i:], re.S)      # a note to whoever edits the file, not to its reader
+                if m:
+                    i += m.end()
+                    continue
                 m = re.match(r"<(https?://[^>\s]+)>", text[i:])
                 if m:
                     url = html.escape(m.group(1), quote=True)
@@ -237,7 +241,9 @@ class Renderer:
                 i += 1
             text = "\n".join(para)
             text = re.sub(r"(\\|  )\n", "<br>\n", text)
-            out.append(f"<p>{self.inline(text)}</p>")
+            said = self.inline(text)
+            if said.strip():
+                out.append(f"<p>{said}</p>")
         return "\n".join(out)
 
     def _raw_html_block(self, block):

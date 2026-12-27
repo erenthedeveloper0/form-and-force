@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+The documentation website, made new with the skill itself. The skill, its kit and its tools are unchanged.
+
+### Changed
+- **The whole site is redesigned** around one idea, a line under load: everything on it is a straight line that something has pressed on. The landing page opens on a field of lines in which a wave leaves the name; a page's title is exactly as wide as the page; the edge under it is the page's own contour, one rise for each section, and goes on in the bar as one reads. There is no photograph and no raster picture in the design.
+- **Every page is one press away**, in a menu whose bands share the screen, and the pages of a section stand beside its text.
+
+### Added
+- **The kit runs on the site.** Seven parts as they ship, on the landing page and on [the kit's page](docs/reference/kit.md), and the eight characters of motion played by one weight on one line in the [motion guide](docs/guides/motion.md).
+- **Search finds a part, or any named row of a long table, by its name** and leads to its row. Tables of twenty rows and more can be filtered.
+
+### Fixed
+- Comments meant for editors (`<!-- generated:… -->`) were printed as text on five pages.
+- Search found most parts of the kit only where another page mentioned them, because it kept the first 600 characters of a section.
+- Texts under 12 px, and controls without a name, on the documentation pages.
+
 ## [0.7.3] - 2026-12-26
 
 What runs through a whole site. The kit was strong in single screens and had little for what every page of a site shares: the way round, the light, the mark, the letter at the end. A round of research among sites of 2025 and 2026 proposed parts for exactly that. Each proposal was held against the kit, most of what was taken was rebuilt, and three websites of different kinds were made with the result.

@@ -1,5 +1,5 @@
 {
-  "$comment": "The documentation's information architecture: every page, in reading order, and where its source lives. Pages are published under docs/; the site's root is the landing page, built by site/landing.py, and every address the documentation used before it moved under docs/ still answers, with a redirect. site/build.py fails if a listed source is missing, or if a Markdown file under docs/ is not listed here. A section or page may set a layout: doc (the default) or source (a file the agent reads, shown as it ships). site is the published address, used for canonical links, Open Graph and the sitemap.",
+  "$comment": "The documentation's information architecture: every page, in reading order, and where its source lives. Pages are published under docs/; the site's root is the landing page, built by site/landing.py, and every address the documentation used before it moved under docs/ still answers, with a redirect. site/build.py fails if a listed source is missing, or if a Markdown file under docs/ is not listed here. say is the one line the menu gives a section, and ground the colour its pages open on (lavender, force, ink, silver). A section or page may set a layout: doc (the default) or source (a file the agent reads, shown as it ships). site is the published address, used for canonical links, Open Graph and the sitemap.",
   "repository": "https://github.com/erenthedeveloper0/form-and-force",
   "branch": "main",
   "base": "/form-and-force/",
@@ -7,6 +7,8 @@
   "sections": [
     {
       "title": "Start",
+      "say": "What it is, how to install it, what happens",
+      "ground": "lavender",
       "pages": [
         { "source": "docs/README.md", "url": "docs/index.html", "title": "Documentation" },
         { "source": "docs/introduction.md", "url": "docs/introduction.html" },
@@ -17,6 +19,8 @@
     },
     {
       "title": "Guides",
+      "say": "How to ask, and what to expect",
+      "ground": "lavender",
       "pages": [
         { "source": "docs/guides/direction.md", "url": "docs/guides/direction.html" },
         { "source": "docs/guides/references.md", "url": "docs/guides/references.html" },
@@ -28,6 +32,8 @@
     },
     {
       "title": "Reference",
+      "say": "Every tool, part, screen and setting",
+      "ground": "force",
       "pages": [
         { "source": "docs/reference/tools.md", "url": "docs/reference/tools.html" },
         { "source": "docs/reference/library.md", "url": "docs/reference/library.html" },
@@ -40,6 +46,8 @@
     },
     {
       "title": "The skill",
+      "say": "The files the agent reads, as they ship",
+      "ground": "ink",
       "collapsed": true,
       "layout": "source",
       "description": "What the agent reads, rendered as it ships.",
@@ -70,6 +78,8 @@
     },
     {
       "title": "Development",
+      "say": "How it is built, tested and measured",
+      "ground": "silver",
       "pages": [
         { "source": "CONTRIBUTING.md", "url": "docs/development/contributing.html", "title": "Contributing" },
         { "source": "ARCHITECTURE.md", "url": "docs/development/architecture.html", "title": "Architecture" },
@@ -84,6 +94,8 @@
     },
     {
       "title": "Project",
+      "say": "Changes, plans and people",
+      "ground": "silver",
       "pages": [
         { "source": "CHANGELOG.md", "url": "docs/project/changelog.html", "title": "Changelog" },
         { "source": "ROADMAP.md", "url": "docs/project/roadmap.html", "title": "Roadmap" },
@@ -96,6 +108,8 @@
     },
     {
       "title": "Research",
+      "say": "What was studied before it was written",
+      "ground": "silver",
       "collapsed": true,
       "pages": [
         { "source": "research/README.md", "url": "docs/research/index.html", "title": "Research" },
@@ -107,6 +121,8 @@
     },
     {
       "title": "Brand",
+      "say": "The mark, the colours, the type",
+      "ground": "silver",
       "collapsed": true,
       "pages": [
         { "source": "brand/README.md", "url": "docs/brand/index.html", "title": "Brand" },
