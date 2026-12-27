@@ -1,26 +1,22 @@
 // SPDX-License-Identifier: MIT
-// The site's behaviour, on the landing page and in the documentation. No
-// dependencies. Every page is complete without it: the rail opens as a :target
-// sheet. Search is the only feature that needs script to exist at all.
+// What every page does. No dependencies, and every page is complete without it: the menu is then the list of all
+// pages at the end. Search is the only thing that needs a script to exist at all.
 //
-//   theme      system → light → dark, remembered in localStorage (documentation)
-//   rail       the sheet on narrow screens: focus, inert, Escape
-//   here       the section in view, lit in the rail and named in the band
-//   code       copy buttons; scrollable tables become focusable regions
+//   colours    as the system, light, dark; remembered in localStorage
+//   index      the menu: every page, in bands that share the screen (after the kit's menu-bands, without its library)
+//   string     the edge of the bar: it gives way under what is pointed at, and on a page it is the page's own contour
+//   here       the section in view, in the contents, on the string and in the bar
+//   code       copy buttons; tables that scroll become focusable regions, long ones get a filter
 //   search     a combobox over assets/search-index.json
-//   landing    the top bar, the fold's slabs answering the pointer
 //
-// Motion follows the generated tokens in site.css. Under reduced motion nothing
-// travels: states change in place.
+// Under reduced motion nothing travels: states change in place.
 (() => {
   const doc = document.documentElement;
   const body = document.body;
   const root = body.dataset.root || './';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const wide = matchMedia('(min-width: 64rem)');
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const ms = (name) => parseFloat(getComputedStyle(doc).getPropertyValue(name)) || 0;
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
   const announcer = el('p', 'visually-hidden');
@@ -28,20 +24,13 @@
   body.append(announcer);
   const announce = (text) => { announcer.textContent = ''; requestAnimationFrame(() => { announcer.textContent = text; }); };
 
-  // ------------------------------------------------------------ theme
+  // ------------------------------------------------------------ colours
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch { /* storage refused */ } },
   };
-  const themeNames = { light: 'Light', dark: 'Dark' };
-  const showTheme = () => {
-    const name = themeNames[doc.dataset.theme] || 'System';
-    for (const b of $$('.theme-button')) {
-      b.setAttribute('aria-label', `Colour theme: ${name}`);
-      const label = $('.theme-label', b);
-      if (label) label.textContent = name;
-    }
-  };
+  const themeNames = { light: 'light', dark: 'dark' };
+  const showTheme = () => { for (const l of $$('.theme-label')) l.textContent = themeNames[doc.dataset.theme] || 'as the system'; };
   for (const b of $$('.theme-button')) {
     b.addEventListener('click', () => {
       const order = [undefined, 'light', 'dark'];
@@ -49,84 +38,122 @@
       if (next) doc.dataset.theme = next; else delete doc.dataset.theme;
       store.set('ff-theme', next);
       showTheme();
-      announce(`Colour theme: ${themeNames[next] || 'follows the system'}`);
     });
   }
-  showTheme();
+  if (!body.classList.contains('layout-landing')) showTheme();
 
-  // ------------------------------------------------------------ rail: in flow on wide doc pages, a sheet everywhere else
-  const rail = $('#rail');
-  const scrim = $('.scrim');
-  const band = $('.band');
+  // ------------------------------------------------------------ index: the bands
+  const index_ = $('#all-pages');
+  const opener = $('.index-open');
   const main = $('#content');
-  const openers = $$('.rail-open');
-  const isSheet = () => !wide.matches;
-  let lastFocus = null;
-
-  const setOpen = (open, { restore = true } = {}) => {
-    if (!rail) return;
-    const was = rail.classList.contains('open');
-    rail.classList.toggle('open', open);
-    if (scrim) scrim.hidden = !open;
-    doc.classList.toggle('sheet-open', open);
-    for (const o of openers) o.setAttribute('aria-expanded', String(open));
-    if (band) band.inert = open;
-    if (main) main.inert = open;
-    if (location.hash === '#rail') history.replaceState(null, '', location.pathname + location.search);
-    if (open && !was) {
-      lastFocus = document.activeElement;
-      const current = $('[aria-current="page"]', rail) || $('a, button', rail);
-      current?.focus({ preventScroll: true });
-      centreInRail(current, false);
-    } else if (!open && was && restore) {
-      (lastFocus && document.contains(lastFocus) ? lastFocus : openers.find((o) => o.offsetParent))?.focus({ preventScroll: true });
-    }
+  const chapters = $$('.chapter', index_ || document);
+  let open = false;
+  const choose = (chapter) => {
+    for (const c of chapters) { const on = c === chapter; c.classList.toggle('is-on', on); $('button', c).setAttribute('aria-expanded', String(on)); }
   };
-  for (const o of openers) o.addEventListener('click', (e) => { e.preventDefault(); setOpen(true); });
-  $('.rail-close')?.addEventListener('click', (e) => { e.preventDefault(); setOpen(false); });
-  scrim?.addEventListener('click', () => setOpen(false));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rail?.classList.contains('open') && !$('dialog[open]')) setOpen(false); });
-  // A link to a part of this page closes the sheet on its way there.
-  rail?.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href]');
-    if (a && rail.classList.contains('open') && a.pathname === location.pathname && a.hash) setOpen(false, { restore: false });
-  });
-  const fromHash = () => { if (location.hash === '#rail' && isSheet()) setOpen(true); };
-  addEventListener('hashchange', fromHash);
-  fromHash();
-  wide.addEventListener('change', () => { if (!isSheet() && rail?.classList.contains('open')) setOpen(false, { restore: false }); });
-
-  // Scroll the rail itself, never the page, so a link is in view inside it.
-  function centreInRail(link, smooth) {
-    if (!rail || !link) return;
-    const r = rail.getBoundingClientRect();
-    const l = link.getBoundingClientRect();
-    if (l.top >= r.top + 96 && l.bottom <= r.bottom - 96) return;
-    rail.scrollTo({ top: rail.scrollTop + l.top - r.top - r.height / 2, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+  function setOpen(v, { restore = true } = {}) {
+    if (!index_ || v === open) return;
+    open = v;
+    index_.classList.toggle('is-open', v);
+    doc.classList.toggle('menu-open', v);
+    opener.setAttribute('aria-expanded', String(v));
+    opener.textContent = v ? 'Close' : 'Menu';
+    for (const n of [main, $('.end')]) if (n) n.inert = v;
+    if (v) { choose($('.chapter.is-here') || chapters[0]); index_.scrollTop = 0; } else if (restore) opener.focus({ preventScroll: true });
   }
-  if (rail && !isSheet()) centreInRail($('[aria-current="page"]', rail), false);
+  if (index_ && opener) {
+    opener.setAttribute('role', 'button');
+    opener.setAttribute('aria-expanded', 'false');
+    opener.addEventListener('click', (e) => { e.preventDefault(); setOpen(!open); });
+    opener.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); setOpen(!open); } });
+    for (const c of chapters) {
+      $('button', c).addEventListener('click', () => { const on = c.classList.contains('is-on'); choose(on && matchMedia('(max-width: 62rem)').matches ? null : c); });
+      c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && innerWidth > 992) choose(c); });
+      $('button', c).addEventListener('keydown', (e) => {
+        const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = chapters[(chapters.indexOf(c) + step + chapters.length) % chapters.length];
+        choose(next); $('button', next).focus();
+      });
+    }
+    index_.addEventListener('click', (e) => { if (e.target.closest('a[href]')) setOpen(false, { restore: false }); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && !$('dialog[open]')) setOpen(false); });
+    // The menu lies over the page and comes last in it: Tab goes from the button into it, and from its end back to the bar.
+    opener.addEventListener('keydown', (e) => { if (open && e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); $('button', chapters[0]).focus(); } });
+    if (location.hash === '#all-pages') { history.replaceState(null, '', location.pathname + location.search); setOpen(true); }
+  }
+
+  // ------------------------------------------------------------ string: the bar's lower edge
+  // A row of points under tension. Rest is a straight line, or the page's contour once its head has gone by.
+  const string = $('.string');
+  const bar = $('.bar');
+  const contour = $('.contour');
+  const plate = $('.plate');
+  const marks = contour ? $$('a', contour).map((a) => ({ x: parseFloat(a.style.left) / 100, w: parseFloat(a.style.width) / 100 })) : [];
+  let readTo = 0;
+  if (string && bar) {
+    const [edge, force] = $$('path', string);
+    const P = 160, y = new Float32Array(P + 1), v = new Float32Array(P + 1), rest = new Float32Array(P + 1);
+    let W = 1, raf = 0, last = 0, hand = null, shown = false;
+    const longest = Math.max(0.001, ...marks.map((m) => m.w));
+    const aim = () => {
+      for (let i = 0; i <= P; i++) {
+        const u = i / P; let r = 0;
+        if (shown) for (const m of marks) r = Math.max(r, (4 + 9 * Math.sqrt(m.w / longest)) * Math.exp(-(((u - m.x - m.w / 2) / Math.max(0.006, m.w * 0.27)) ** 2)));
+        if (hand !== null) r = Math.max(r * 0.35, 15 * Math.exp(-(((u * W - hand.x) / hand.w) ** 2)));
+        rest[i] = r;
+      }
+    };
+    const line = (from, to) => { let d = `M${((from / P) * W).toFixed(1)} ${y[from].toFixed(2)}`; for (let i = from + 1; i <= to; i++) d += `L${((i / P) * W).toFixed(1)} ${y[i].toFixed(2)}`; return d; };
+    const draw = () => {
+      edge.setAttribute('d', `${line(0, P)}V-2H0Z`);
+      if (hand !== null) { const a = Math.max(0, Math.round(((hand.x - hand.w * 2) / W) * P)), b = Math.min(P, Math.round(((hand.x + hand.w * 2) / W) * P)); force.setAttribute('d', b > a ? line(a, b) : ''); } else { const b = Math.round(readTo * P); force.setAttribute('d', shown && b > 0 ? line(0, b) : ''); }
+    };
+    const step = (now) => {
+      raf = 0; const dt = Math.min(0.03, last ? (now - last) / 1000 : 0.016) / 3; last = now; let e = 0;
+      for (let s = 0; s < 3; s++) for (let i = 0; i <= P; i++) { v[i] += ((rest[i] - y[i]) * 420 - v[i] * 34) * dt; y[i] += v[i] * dt; e = Math.max(e, Math.abs(rest[i] - y[i]), Math.abs(v[i]) * 0.03); }
+      if (reduce.matches || e < 0.04) { y.set(rest); v.fill(0); draw(); last = 0; return; }
+      draw(); raf = requestAnimationFrame(step);
+    };
+    const go = () => { aim(); if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
+    const size = () => { W = bar.clientWidth || 1; string.setAttribute('viewBox', `0 0 ${W} 30`); go(); };
+    const under = (t) => { const a = t.closest?.('a, button'); if (!a || !bar.contains(a)) return null; const b = a.getBoundingClientRect(); return { x: b.left + b.width / 2, w: Math.max(26, b.width * 0.5) }; };
+    bar.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { hand = under(e.target); go(); } });
+    bar.addEventListener('pointerleave', () => { hand = null; go(); });
+    bar.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { hand = under(e.target); go(); } });
+    bar.addEventListener('focusout', () => { hand = null; go(); });
+    if (contour) {
+      let was = -1;
+      const look = () => { const now = contour.getBoundingClientRect().bottom < bar.offsetHeight + 8; if (now !== shown || readTo !== was) { shown = now; was = readTo; go(); } };
+      addEventListener('scroll', () => requestAnimationFrame(look), { passive: true }); look();
+    }
+    new ResizeObserver(size).observe(bar); size();
+  }
 
   // ------------------------------------------------------------ here: the section in view
-  const bandNow = $('.band-now');
-  const tocLinks = $$('.toc a', rail || document);
-  const live = tocLinks.map((a) => ({ a, h: document.getElementById(decodeURIComponent(a.hash.slice(1))), text: a.textContent }))
-    .filter((m) => m.h);
+  const now = $('.bar-now');
+  const live = $$('.toc a').map((a, i) => ({ a, h: document.getElementById(decodeURIComponent(a.hash.slice(1))), mark: contour && $$('a', contour)[i], text: a.textContent })).filter((m) => m.h);
   if (live.length) {
+    const clip = $('.contour-read');
     let current = null;
     const pick = () => {
-      const line = innerHeight * 0.3;
-      let found = null;
-      for (const m of live) { if (m.h.getBoundingClientRect().top <= line) found = m; else break; }
-      if (found === current) return;
-      current?.a?.classList.remove('here');
-      current?.a?.removeAttribute('aria-current');
-      current = found;
-      if (current?.a) {
-        current.a.classList.add('here');
-        current.a.setAttribute('aria-current', 'location');
-        if (!isSheet()) centreInRail(current.a, true);
-      }
-      if (bandNow) bandNow.textContent = current ? current.text : '';
+      const lineAt = innerHeight * 0.3;
+      let found = -1;
+      for (let i = 0; i < live.length; i++) { if (live[i].h.getBoundingClientRect().top <= lineAt) found = i; else break; }
+      if (scrollY + innerHeight >= doc.scrollHeight - 4) found = Math.max(found, found < 0 ? -1 : found);
+      // How far into the page, in the contour's own measure.
+      if (found >= 0) {
+        const a = live[found].h.getBoundingClientRect().top, b = found + 1 < live.length ? live[found + 1].h.getBoundingClientRect().top : $('.doc-foot')?.getBoundingClientRect().top ?? a + 1;
+        readTo = Math.min(1, marks[found].x + marks[found].w * Math.min(1, Math.max(0, (lineAt - a) / Math.max(1, b - a))));
+      } else readTo = 0;
+      clip?.setAttribute('width', String(readTo * 1000));
+      const next = live[found] || null;
+      if (next === current) return;
+      current?.a.removeAttribute('aria-current');
+      current = next;
+      current?.a.setAttribute('aria-current', 'location');
+      if (now) now.textContent = current ? current.text : '';
     };
     // Read on scroll, once a frame: an observer misses a heading that a long jump carries straight past the line.
     let queued = false;
@@ -134,6 +161,8 @@
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue, { passive: true });
     pick();
+    // A rise in the contour and its name in the contents are the same thing: pointing at one shows the other.
+    for (const m of live) if (m.mark) for (const [from, to] of [[m.a, m.mark], [m.mark, m.a]]) { from.addEventListener('pointerenter', () => to.classList.add('is-on')); from.addEventListener('pointerleave', () => to.classList.remove('is-on')); }
   }
 
   // ------------------------------------------------------------ code and tables
@@ -141,13 +170,13 @@
     let wrap = pre.parentElement;
     if (!wrap.classList.contains('command')) {
       wrap = el('div', 'code');
+      if (pre.dataset.lang && pre.dataset.lang !== 'text') wrap.dataset.lang = pre.dataset.lang;
       pre.replaceWith(wrap);
       wrap.append(pre);
     }
     const button = el('button', 'copy', 'Copy');
     button.type = 'button';
-    const lang = pre.dataset.lang && pre.dataset.lang !== 'text' ? pre.dataset.lang : 'code';
-    button.setAttribute('aria-label', `Copy ${lang}`);
+    button.setAttribute('aria-label', `Copy ${pre.dataset.lang && pre.dataset.lang !== 'text' ? pre.dataset.lang : 'code'}`);
     let reset = 0;
     button.addEventListener('click', async () => {
       const code = $('code', pre).cloneNode(true);
@@ -157,32 +186,47 @@
       let ok = true;
       try { await navigator.clipboard.writeText(text); } catch { ok = false; }
       button.textContent = ok ? 'Copied' : 'Select to copy';
+      button.classList.toggle('is-done', ok);
       announce(ok ? 'Copied to the clipboard' : 'Copying was refused by the browser. Select the text to copy it.');
       clearTimeout(reset);
-      reset = setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+      reset = setTimeout(() => { button.textContent = 'Copy'; button.classList.remove('is-done'); }, 1800);
     });
     wrap.append(button);
   }
 
   // A region that scrolls sideways must be reachable from the keyboard, and named.
-  const regions = $$('.prose .table, .status .table, .hand');
+  const regions = $$('.prose .table, .code pre, .command pre');
   const nameOf = (r) => {
+    if (r.matches('pre')) return 'Code';
     for (let p = r.previousElementSibling; p; p = p.previousElementSibling) if (/^H[2-4]$/.test(p.tagName)) return p.textContent.replace(/^#/, '').trim();
-    return r.classList.contains('hand') ? 'Three screens of the library' : 'Table';
+    return 'Table';
   };
   const checkRegions = () => {
     for (const r of regions) {
-      if (r.hasAttribute('data-static')) continue;
       const scrolls = r.scrollWidth > r.clientWidth + 1;
       if (scrolls && !r.hasAttribute('tabindex')) { r.tabIndex = 0; r.setAttribute('role', 'region'); r.setAttribute('aria-label', `${nameOf(r)} (scrolls sideways)`); }
-      if (!scrolls && r.hasAttribute('tabindex') && r.getAttribute('role') === 'region' && !r.hasAttribute('data-keep')) { r.removeAttribute('tabindex'); r.removeAttribute('role'); r.removeAttribute('aria-label'); }
+      if (!scrolls && r.hasAttribute('tabindex')) { r.removeAttribute('tabindex'); r.removeAttribute('role'); r.removeAttribute('aria-label'); }
     }
   };
-  for (const r of regions) if (r.hasAttribute('tabindex')) r.setAttribute('data-keep', '');
   if (regions.length) {
     checkRegions();
-    if ('ResizeObserver' in window) { let t = 0; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(checkRegions, 120); }).observe(body); }
+    let t = 0; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(checkRegions, 120); }).observe(body);
   }
+  // A table one looks something up in can be narrowed to what one is after.
+  $$('.layout-doc .prose .table').forEach((table) => {
+    const rows = $$('tbody tr', table);
+    if (rows.length < 20) return;
+    const label = el('label', 'filter'), input = el('input'), count = el('output', null, `${rows.length} rows`);
+    input.type = 'search'; input.autocomplete = 'off'; input.spellcheck = false;
+    label.append(el('span', null, 'Filter'), input, count);
+    table.before(label);
+    const texts = rows.map((r) => r.textContent.toLowerCase());
+    input.addEventListener('input', () => {
+      const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+      rows.forEach((r, i) => { const hit = terms.every((q) => texts[i].includes(q)); r.hidden = !hit; if (hit) n++; });
+      count.textContent = terms.length ? `${n} of ${rows.length}` : `${rows.length} rows`;
+    });
+  });
 
   // ------------------------------------------------------------ search
   const dialog = $('dialog.search');
@@ -309,33 +353,7 @@
     const a = e.target.closest('a[href]');
     if (!a) return;
     dialog.close();
-    if (rail?.classList.contains('open')) setOpen(false, { restore: false });
+    setOpen(false, { restore: false });
   });
   dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-
-  // ------------------------------------------------------------ landing
-  const top = $('.top');
-  if (top) {
-    const set = () => top.classList.toggle('scrolled', scrollY > 8);
-    addEventListener('scroll', set, { passive: true });
-    set();
-  }
-  // The shortcut as this keyboard writes it.
-  const apple = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform || '');
-  if (!apple) for (const k of $$('.shortcut')) k.textContent = 'Ctrl K';
-  // The fold's slabs answer a fine pointer, each by its own amount: the force moves; the form follows.
-  const art = $('.hero-art');
-  const hero = art?.closest('.hero');
-  if (art && hero && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let frame = 0;
-    hero.addEventListener('pointermove', (e) => {
-      if (reduce.matches) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const r = hero.getBoundingClientRect();
-        art.style.setProperty('--py', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
-      });
-    });
-    hero.addEventListener('pointerleave', () => { cancelAnimationFrame(frame); art.style.setProperty('--py', '0'); });
-  }
 })();

@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -85,6 +86,15 @@ class Build(unittest.TestCase):
                     self.assertTrue(Path(out, page["url"]).is_file(), page["url"])
             index = json.loads(Path(out, "assets", "search-index.json").read_text(encoding="utf-8"))
             self.assertTrue(any(r["s"] == "Pricing tables" for r in index), "atlas entries must be searchable")
+            # Everything in the kit is found under its name, and the address leads to its own row.
+            kit_page = Path(out, "docs", "reference", "kit.html").read_text(encoding="utf-8")
+            catalogue = json.loads(Path(ROOT, "skills", "form-and-force", "scripts", "catalog.json").read_text(encoding="utf-8"))["entries"]
+            found = {r["s"]: r["u"] for r in index if r["u"].startswith("docs/reference/kit.html#row-")}
+            for entry in catalogue:
+                self.assertIn(entry["id"], found)
+                self.assertIn(f'id="{found[entry["id"]].split("#")[1]}"', kit_page)
+            for page in Path(out).rglob("*.html"):
+                self.assertNotIn("<p>&lt;!--", page.read_text(encoding="utf-8"), f"{page.name} prints a comment meant for editors")
             css = Path(out, "assets", "site.css").read_text(encoding="utf-8")
             self.assertNotIn("/* TOKENS */", css)
             self.assertIn("--accent:", css)
@@ -110,8 +120,6 @@ class Build(unittest.TestCase):
             self.assertEqual(scripts, tools - {"activate.mjs", "contact_sheet.mjs"}, "the hook's script and the sheet the others draw with are not offered")
             for brief in json.loads(Path(ROOT, "evals", "side-by-side", "results.json").read_text(encoding="utf-8"))["briefs"]:
                 self.assertIn(brief["verdict"].split(".")[0], landing.replace("&#x27;", "'").replace("&quot;", '"'))
-                for arm in ("alone", "with"):
-                    self.assertTrue(Path(out, "assets", "compare", f"{brief['id']}-{arm}.webp").is_file())
             for name in scripts:
                 self.assertRegex(landing, rf"<code>[^<]*\b{re.escape(name)}\b")
             docs_home = Path(out, "docs", "index.html").read_text(encoding="utf-8")
@@ -134,8 +142,8 @@ class Build(unittest.TestCase):
 
     def test_every_asset_reference_carries_its_files_hash(self):
         # GitHub Pages lets browsers keep a file for ten minutes under one name. Without a version in
-        # each address, a deploy can pair new pages with the old stylesheet: no colour tokens, no fold
-        # image, a black crest. Each reference must name the hash of the file it gets.
+        # each address, a deploy can pair new pages with the old stylesheet: no colours and no type.
+        # Each reference must name the hash of the file it gets.
         with tempfile.TemporaryDirectory() as out:
             result = run([sys.executable, os.path.join(ROOT, "site", "build.py"), "--out", out])
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -154,7 +162,7 @@ class Build(unittest.TestCase):
             checked = 0
             for page in Path(out).rglob("*.html"):
                 rel = page.relative_to(out).as_posix()
-                for ref in re.findall(r'(?:href|src|srcset|data-deck)="([^"#]+)', page.read_text(encoding="utf-8")):
+                for ref in re.findall(r'(?:href|src|srcset)="([^"#]+)', page.read_text(encoding="utf-8")):
                     if not re.match(r"[a-z][a-z0-9+.-]*:", ref):
                         checked += check(rel, ref)
             for css in ("assets/site.css", "assets/landing.css"):
@@ -187,6 +195,87 @@ class Build(unittest.TestCase):
             result = run([sys.executable, os.path.join(ROOT, "site", "build.py"), "--out", out])
             self.assertNotEqual(result.returncode, 0)
             self.assertTrue(Path(out, "keep.txt").is_file())
+
+
+def contrast(a, b):
+    def luminance(c):
+        parts = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in parts)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+class Look(unittest.TestCase):
+    """What the site's design promises: legible colours, titles that fit, no photographs, and the kit as it ships."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.palette = json.loads(Path(ROOT, "site", "theme", "palette.json").read_text(encoding="utf-8"))
+        cls.tokens = json.loads(Path(ROOT, "brand", "source", "tokens.json").read_text(encoding="utf-8"))
+
+    def test_text_can_be_read_on_every_ground(self):
+        for name, ground in self.palette["grounds"].items():
+            for theme, c in ground.items():
+                for text in ("on", "soft"):
+                    self.assertGreaterEqual(contrast(c[text], c["ground"]), 4.5, f"{text} on {name}, {theme}")
+        for theme in ("light", "dark"):
+            t = {**self.tokens["theme"][theme], **self.palette["theme"][theme]}
+            for text in ("text", "muted", "accent"):
+                self.assertGreaterEqual(contrast(t[text], t["canvas"]), 4.5, f"{text}, {theme}")
+            self.assertGreaterEqual(contrast(t["key-on"], t["key"]), 4.5, f"buttons, {theme}")
+        ink = self.palette["grounds"]["force"]["light"]
+        self.assertGreaterEqual(contrast(ink["on"], self.palette["force"]), 4.5, "what is pressed")
+
+    def test_titles_are_as_wide_as_the_page_and_never_wider(self):
+        import form
+        nav = json.loads(Path(ROOT, "site", "nav.json").read_text(encoding="utf-8"))
+        first = [re.search(r"^# (.+)$", Path(ROOT, p["source"]).read_text(encoding="utf-8"), re.M) for s in nav["sections"] for p in s["pages"]]
+        titles = [re.sub(r"[`*]", "", m.group(1)) for m in first if m]
+        self.assertGreater(len(titles), 60)
+        for title in titles + ["DECIDE", "BUILD", "JUDGE", "Nothing here"]:
+            axis, size = form.fit(title)
+            self.assertTrue(form.NARROW <= axis <= form.WIDE and size <= form.LARGEST, title)
+            em = sum(a + (b - a) * (axis - form.NARROW) / (form.WIDE - form.NARROW)
+                     for a, b in (form.WIDTHS.get(c, form.WIDTHS["n"]) for c in title)) / 1000 - 2 * form.inset(axis)
+            self.assertLessEqual(em * size, 100, title)
+            if size < form.LARGEST and axis < form.WIDE:
+                self.assertGreater(em * size, 98.5, title)
+
+    def test_the_contour_gives_every_section_its_place(self):
+        import form
+        spans = form.spans([("a", "A", 10), ("b", "B", 4000), ("c", "C", 300)])
+        self.assertAlmostEqual(sum(w for _, w in spans), 1000, places=3)
+        self.assertGreater(min(w for _, w in spans), 20, "a short section can still be pointed at")
+        self.assertGreater(spans[1][1], spans[2][1])
+
+    def test_there_is_no_photograph_in_the_design(self):
+        with tempfile.TemporaryDirectory() as out:
+            result = run([sys.executable, os.path.join(ROOT, "site", "build.py"), "--out", out])
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertNotIn("<img", Path(out, "index.html").read_text(encoding="utf-8"))
+            for css in ("site.css", "landing.css"):
+                self.assertNotRegex(Path(out, "assets", css).read_text(encoding="utf-8"), r"\.(webp|jpe?g|png|avif|gif)")
+            pictures = {p.name for p in Path(out, "assets").rglob("*") if p.suffix in (".webp", ".jpg", ".png", ".avif", ".gif")}
+            self.assertEqual(pictures, {"apple-touch-icon.png", "social-preview.jpg"}, "an icon and the card other sites show")
+            # The parts on the bench are the ones people install, byte for byte.
+            kit = next(Path(out, "assets").glob("kit-*"))
+            parts = [p for p in kit.rglob("*") if p.is_file()]
+            self.assertGreater(len(parts), 9)
+            for part in parts:
+                source = Path(ROOT, "skills", "form-and-force", "assets", "kit", part.relative_to(kit))
+                self.assertEqual(part.read_bytes(), source.read_bytes(), part.name)
+                self.assertNotRegex(part.read_text(encoding="utf-8").split("export default", 1)[0], r"export const meta = \{[^}]*gsap", f"{part.name} would load a library from another host")
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_the_eight_characters_are_what_the_tool_prints(self):
+        shown = json.loads(Path(ROOT, "site", "theme", "characters.json").read_text(encoding="utf-8"))
+        tool = os.path.join(ROOT, "skills", "form-and-force", "scripts", "motion_tokens.mjs")
+        for action, values in shown.items():
+            printed = json.loads(run(["node", tool, "--action", action, "--json"]).stdout)
+            for key, value in values.items():
+                got = {k: printed[key][k] for k in value} if isinstance(value, dict) else printed[key]
+                self.assertEqual(got, value, f"{action}: {key}")
 
 
 class DocsSync(unittest.TestCase):

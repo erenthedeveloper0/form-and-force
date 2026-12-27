@@ -1,0 +1,53 @@
+<!-- @bar -->
+<header class="bar">
+  <a class="bar-mark" href="{{home}}" aria-label="Form &amp; Force home">{{logo}}</a>
+  <p class="bar-where"><span class="bar-section">{{section}}</span><span class="bar-now" aria-hidden="true"></span></p>
+  <nav class="bar-nav" aria-label="Main"><ul>
+    <li><a href="{{docs}}">Documentation</a></li>
+    <li><a href="{{root}}docs/installation.html">Install</a></li>
+    <li><a href="{{root}}docs/reference/kit.html">The kit</a></li>
+  </ul></nav>
+  <button class="search-open bar-search" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /"><span>Search</span> <kbd aria-hidden="true">/</kbd></button>
+  <a class="index-open" href="#all-pages" aria-controls="all-pages">Menu</a>
+  <svg class="string" aria-hidden="true" preserveAspectRatio="none"><path/><path class="string-force"/></svg>
+</header>
+<!-- @index -->
+<nav class="index" id="all-pages" aria-label="Every page">
+  <ol class="chapters">{{index}}</ol>
+  <div class="index-foot">
+    <button class="theme-button" type="button">Colours: <span class="theme-label">as the system</span></button>
+    <a href="{{changelog}}">Version {{version}}</a>
+    <a href="{{repository}}" rel="noopener">GitHub</a>
+  </div>
+</nav>
+<!-- @search -->
+<dialog class="search" aria-label="Search the documentation">
+  <form method="dialog" class="search-form" role="search">
+    <input type="search" placeholder="Search" aria-label="Search every page" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-autocomplete="list">
+    <button type="submit" class="search-close" value="close">Close</button>
+  </form>
+  <p class="search-status" role="status" aria-live="polite"></p>
+  <ol class="search-results" id="site-search-results" role="listbox" aria-label="Results"></ol>
+</dialog>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:site_name" content="Form &amp; Force">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image}}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Form &amp; Force: Decide. Build. Judge.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{root}}assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="{{root}}assets/apple-touch-icon.png">
+<link rel="preload" href="{{root}}assets/fonts/Anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}assets/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/site.css">

@@ -34,7 +34,7 @@ On Windows, use `py` in place of `python3`.
 | The component atlas | `skills/form-and-force/references/component-atlas.md` | Every entry has the same fields in the same order, and the index at the top lists it. `tests/test_references.py` checks both |
 | The tools | `skills/form-and-force/scripts/*.mjs` | Node built-ins only (Playwright is resolved at run time, never imported statically). `--help` prints the header comment; usage errors exit 2. No network calls of their own; never read secret files. Keep the SPDX line |
 | Documentation | `docs/`, listed in `site/nav.json` | Every page reads on GitHub and builds into the site. Generated tables sit between `<!-- generated:… -->` markers; run `python3 tooling/sync_docs.py` instead of editing them |
-| The site's look and behaviour | `site/theme/`, `site/build.py`, `site/landing.py`, `site/markdown.py` | Colours and fonts come from `brand/`, not from the theme |
+| The site's look and behaviour | `site/theme/`, `site/build.py`, `site/landing.py`, `site/form.py`, `site/live.py`, `site/markdown.py` | Text faces and neutral colours come from `brand/`; what the site adds is in `site/theme/palette.json`. One idea runs through it ([how the site is designed](docs/development/brand-and-site.md#how-the-site-is-designed)) |
 | The brand | `brand/source/`, `brand/build.mjs`, `brand/guidelines/` | Never edit a generated file by hand; rebuild it ([brand and site](docs/development/brand-and-site.md)) |
 | Research | `research/` | See below |
 | Repository tooling | `tooling/*.py` | Standard library only, Python 3.11 syntax |

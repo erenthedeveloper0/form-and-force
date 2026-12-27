@@ -8,8 +8,10 @@ the project documents. site/nav.json orders them, and they are published under
 docs/. Links between Markdown files become links between pages; links to other
 repository files go to GitHub. The site's root is a landing page, built by
 site/landing.py from the same sources. Every address the documentation had
-before it moved under docs/ answers with a redirect. The theme's colours and
-fonts come from brand/. Standard library only.
+before it moved under docs/ answers with a redirect. The interface colours, the
+logo and two typefaces come from brand/; the display face is the one examples/pegs
+ships. What the lines on the site do is worked out in site/form.py, and the live
+demonstrations are in site/live.py. Standard library only.
 
 Usage:
   python3 site/build.py                 build into dist/site/
@@ -43,6 +45,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from markdown import Renderer  # noqa: E402
 from landing import Landing  # noqa: E402
+import form  # noqa: E402
+import live  # noqa: E402
 
 MARKER = ".form-and-force-site"
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".ico"}
@@ -57,10 +61,16 @@ ASSETS = {
     "brand/identity/icon/favicon.ico": "assets/favicon.ico",
     "brand/identity/icon/apple-touch-icon.png": "assets/apple-touch-icon.png",
     "brand/applications/github/form-and-force-social-preview.jpg": "assets/social-preview.jpg",
-    "brand/graphics/form-and-force-fold-dark.webp": "assets/fold-dark.webp",
-    "brand/graphics/form-and-force-fold-drift.webp": "assets/fold-drift.webp",
+    "examples/pegs/site/fonts/Anybody-latin.woff2": "assets/fonts/Anybody.woff2",
 }
-COMPARISON = "evals/side-by-side/results.json"   # each pair it lists is shown on the landing page
+# Where a live demonstration stands in a documentation page: after the first block that follows this heading, or, with
+# no heading, before the page's first section. The Markdown on GitHub stays as it is.
+DEMONSTRATIONS = {"docs/guides/motion.md": ("character", "characters"), "docs/reference/kit.md": (None, "bench")}
+LONG_TABLE = 14        # rows from which a table is something one looks things up in
+HERE = ' aria-current="page"'
+DARK = ':root[data-theme="dark"]'
+THEME = ("site.css", "landing.css")
+SCRIPTS = ("site.js", "landing.js", "field.js", "live.js")
 INSTALL = ("claude plugin marketplace add erenthedeveloper0/form-and-force\n"
            "claude plugin install form-and-force@form-and-force")
 
@@ -126,22 +136,21 @@ def highlight(code, lang):
 
 
 def tokens_css():
-    """Custom properties for both themes, from brand/source/tokens.json."""
+    """Custom properties for both themes, from brand/source/tokens.json and the site's own site/theme/palette.json."""
     tokens = json.loads(read("brand/source/tokens.json"))
-    pal = {k: v["value"] for k, v in tokens["palette"].items()}
+    own = json.loads(read("site/theme/palette.json"))
+    palette = "".join(f"--{k}:{v['value']};" for k, v in tokens["palette"].items())
 
     def block(theme):
-        return "".join(f"--{k}:{v};" for k, v in tokens["theme"][theme].items())
-    # A crest runs from its colour in shadow to its brightest point: violet, lavender, glint on dark; silver,
-    # violet, ultramarine on light. --string colours strings in code.
-    dark = f"--crest-a:{pal['violet']};--crest-b:{pal['lavender']};--crest-c:{pal['glint']};--string:{pal['lavender']};"
-    light = f"--crest-a:{pal['silver']};--crest-b:{pal['violet']};--crest-c:{pal['ultramarine']};--string:{pal['slate']};"
-    palette = "".join(f"--{k}:{v};" for k, v in pal.items())
-    return (f":root{{{palette}}}\n"
-            f":root{{color-scheme:light;{block('light')}{light}}}\n"
-            f"@media (prefers-color-scheme: dark){{:root:not([data-theme=\"light\"]){{color-scheme:dark;{block('dark')}{dark}}}}}\n"
-            f":root[data-theme=\"dark\"]{{color-scheme:dark;{block('dark')}{dark}}}\n"
-            f":root[data-theme=\"light\"]{{color-scheme:light;{block('light')}{light}}}\n")
+        return "".join(f"--{k}:{v};" for k, v in {**tokens["theme"][theme], **own["theme"][theme]}.items())
+    grounds = "".join(f".ground-{name}{{" + "".join(f"--{k}:{v};" for k, v in g["light"].items()) + "}\n" for name, g in own["grounds"].items())
+    dark = "".join(f"{{at}} .ground-{name}{{" + "".join(f"--{k}:{v};" for k, v in g["dark"].items()) + "}\n" for name, g in own["grounds"].items())
+    system = ':root:not([data-theme="light"])'
+    return (f":root{{{palette}--force:{own['force']};}}\n"
+            f":root{{color-scheme:light;{block('light')}}}\n{grounds}"
+            f"@media (prefers-color-scheme: dark){{\n{system}{{color-scheme:dark;{block('dark')}}}\n{dark.replace('{at}', system)}}}\n"
+            f":root[data-theme=\"dark\"]{{color-scheme:dark;{block('dark')}}}\n{dark.replace('{at}', DARK)}"
+            f":root[data-theme=\"light\"]{{color-scheme:light;{block('light')}}}\n")
 
 
 class Site:
@@ -159,6 +168,7 @@ class Site:
         self.files = {}         # site path -> repository path, for images a page uses
         self.search = []
         self.headings = {}      # url -> [(level, anchor, text)]
+        self.kit = live.copy_kit(ROOT, None)
 
     # ------------------------------------------------------------ checks before building
 
@@ -209,35 +219,44 @@ class Site:
             return url
         return resolve
 
-    # ------------------------------------------------------------ the rail: navigation, with the current page's sections
+    # ------------------------------------------------------------ the way round: every page, the section's pages, this page's parts
 
-    def rail(self, current):
+    def index(self, current):
+        """Every page of the documentation, by section. The menu on every page, and without a script the end of it."""
         out = []
-        for s, pages in self.sections:
+        for n, (s, pages) in enumerate(self.sections):
             here = any(p["url"] == current["url"] for p in pages)
-            is_open = "" if s.get("collapsed") and not here else " open"
-            items = []
-            for p in pages:
-                href = rel_url(current["url"], p["url"])
-                cls = ' class="file"' if p["layout"] == "source" else ""
-                if p["url"] == current["url"]:
-                    items.append(f'<li class="current"><a href="{href}" aria-current="page"{cls}>{esc(p["title"])}</a>{self.toc(current)}</li>')
-                else:
-                    items.append(f'<li><a href="{href}"{cls}>{esc(p["title"])}</a></li>')
-            note = f'<p class="section-note">{esc(s["description"])}</p>' if s.get("description") else ""
-            out.append(f'<details{is_open}><summary>{esc(s["title"])}</summary>{note}<ul>{"".join(items)}</ul></details>')
+            items = "".join(f'<li><a href="{rel_url(current["url"], p["url"])}"{HERE if p["url"] == current["url"] else ""}>{esc(p["title"])}</a></li>' for p in pages)
+            few = " is-few" if len(pages) <= 8 else ""
+            out.append(f'<li class="chapter ground-{s["ground"]}{" is-here" if here else ""}"><h2 class="chapter-name"><button type="button" aria-expanded="false" aria-controls="chapter-{n}">'
+                       f'<span>{esc(s["title"])}</span> <small>{esc(s["say"])}</small></button></h2><ul class="chapter-pages{few}" id="chapter-{n}">{items}</ul></li>')
         return "".join(out)
 
-    def toc(self, page):
+    def beside(self, current):
+        """The pages of the section one is in, beside the text."""
+        section, pages = next((s, pages) for s, pages in self.sections if any(p["url"] == current["url"] for p in pages))
+        items = "".join(f'<li><a href="{rel_url(current["url"], p["url"])}"{HERE if p["url"] == current["url"] else ""}>{esc(p["title"])}</a></li>' for p in pages)
+        return f'<nav class="beside" aria-label="{esc(section["title"])}"><p class="beside-name">{esc(section["title"])}</p><ul>{items}</ul></nav>'
+
+    def parts(self, page, body):
+        """The page's own sections and how long each is: (anchor, text, words)."""
         heads = self.headings.get(page["url"], [])
-        rows = [h for h in heads if h[0] == 2]
-        if len(rows) < 2:
-            rows = [h for h in heads if h[0] in (2, 3)]
-        if len(rows) < 2:
-            return ""
-        # Heading text arrives as rendered HTML: strip the tags and entities before escaping it once.
-        items = "".join(f'<li><a href="#{a}">{esc(html.unescape(re.sub(r"<[^>]+>", "", t)))}</a></li>' for _, a, t in rows)
-        return f'<ol class="toc" aria-label="On this page">{items}</ol>'
+        level = 2 if sum(h[0] == 2 for h in heads) > 1 else 3
+        chosen = [h for h in heads if h[0] == level]
+        if len(chosen) < 2:
+            return []
+        out = []
+        for k, (_, anchor, text) in enumerate(chosen):
+            start = body.index(f'id="{anchor}"')
+            end = body.index(f'id="{chosen[k + 1][1]}"') if k + 1 < len(chosen) else len(body)
+            words = len(re.sub(r"<[^>]+>", " ", body[start:end]).split())
+            out.append((anchor, html.unescape(re.sub(r"<[^>]+>", "", text)), words))
+        return out
+
+    @staticmethod
+    def toc(parts):
+        # Heading text arrives as rendered HTML, already stripped of tags and entities: escape it once.
+        return "".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t, _ in parts)
 
     def pager(self, i):
         out = []
@@ -261,10 +280,30 @@ class Site:
         r = Renderer(self.resolver(page, source), highlight)
         return r.render(text if text is not None else front_matter(read(page["source"]))[1]), r.headings
 
+    def demonstrate(self, page, body):
+        """Put the page's live demonstration in its place."""
+        after, kind = DEMONSTRATIONS.get(page["source"], (None, None))
+        if not kind:
+            return body
+        root = "../" * page["url"].count("/")
+        demo = live.characters(read) if kind == "characters" else live.bench(read, root, self.kit, self.kit_source)
+        demo = f'<div class="wide">{demo}</div>'
+        if after is None:
+            at = body.index("<h2 ")
+        else:
+            head = re.search(rf'<h2 id="{after}">', body)
+            if not head:
+                self.errors.append(f"{page['source']}: no section '{after}' for its demonstration (site/build.py)")
+                return body
+            at = body.index("</pre>", head.end()) + len("</pre>")
+        return body[:at] + demo + body[at:]
+
+    def kit_source(self, file):
+        return f"{self.repo}/blob/{self.branch}/{live.KIT}/{file}"
+
     def doc_main(self, i, body):
         page = self.pages[i]
-        section_pages = next(pages for _, pages in self.sections if any(p["url"] == page["url"] for p in pages))
-        pos = next(k for k, p in enumerate(section_pages) if p["url"] == page["url"]) + 1
+        section, section_pages = next((s, pages) for s, pages in self.sections if any(p["url"] == page["url"] for p in pages))
         h1 = re.match(r'\s*<h1 id="[^"]*">(?:<a class="anchor"[^>]*>#</a>)?(.*?)</h1>\s*', body, re.S)
         title = h1.group(1) if h1 else esc(page["title"])
         rest = body[h1.end():] if h1 else body
@@ -272,28 +311,26 @@ class Site:
         m = re.match(r"<p>(.*?)</p>\s*", rest, re.S)
         if m:
             lead, rest = f'<p class="lead">{m.group(1)}</p>', rest[m.end():]
+        source = f'{self.repo}/blob/{self.branch}/{page["source"]}'
+        origin = ""
         if page["layout"] == "source":
             front = front_matter(read(page["source"]))[0]
             if front:
                 rest = (f'<pre data-lang="front matter"><code class="language-yaml">{highlight(front, "yaml")}</code></pre>' + rest)
             lines = read(page["source"]).count("\n")
-            kicker = (f'<p class="kicker"><span class="kicker-section">{esc(page["section"])}</span>'
-                      f'<span>What the agent reads, rendered as it ships</span></p>'
-                      f'<p class="source-path"><a href="{self.repo}/blob/{self.branch}/{page["source"]}" rel="noopener">{esc(page["source"])}</a>'
-                      f'<span>{lines:,} lines</span></p>')
-        else:
-            kicker = (f'<p class="kicker"><span class="kicker-section">{esc(page["section"])}</span>'
-                      f'<span>{pos} of {len(section_pages)}</span></p>')
-        foot = (f'<footer class="doc-foot">{self.pager(i)}<div class="meta">'
-                f'<a href="{self.repo}/edit/{self.branch}/{page["source"]}" rel="noopener">Edit this page on GitHub</a>'
-                f'<span class="meta-source">{esc(page["source"])}</span>'
-                f'<span>Form &amp; Force {esc(self.version)} · MIT License</span></div></footer>')
-        return (f'<article class="doc"><header class="doc-head">{kicker}<h1>{title}</h1>{lead}</header>'
-                f'<div class="prose">{rest}</div></article>{foot}')
+            origin = f'<p class="origin"><a href="{source}" rel="noopener">{esc(page["source"])}</a>, {lines:,} lines, as it ships</p>'
+        parts = self.parts(page, rest)
+        contents = (f'<nav class="contents" aria-label="On this page">{form.profile(parts)}<ol class="toc{" is-long" if len(parts) > 12 else ""}">{self.toc(parts)}</ol></nav>') if parts else ""
+        shown = html.unescape(re.sub(r"<[^>]+>", "", title))
+        foot = (f'<footer class="doc-foot">{self.pager(i)}<p class="meta">'
+                f'<a href="{self.repo}/edit/{self.branch}/{page["source"]}" rel="noopener">Edit this page on GitHub</a></p></footer>')
+        return (f'<article class="doc"><header class="plate ground-{section["ground"]}"><h1 style="{form.fit_style(shown)}">{title}</h1><div class="plate-say">{lead}{origin}</div>{contents}</header>'
+                f'<div class="sheet">{self.beside(page)}<div class="prose">{self.demonstrate(page, rest)}</div></div></article>{foot}')
 
-    def render_page(self, i, template, chrome):
+    def render_page(self, i, page_template, chrome):
         page = self.pages[i]
         body, heads = self.render_markdown(page)
+        body = self.name_rows(page, body)
         main = self.doc_main(i, body)
         title = f'{page["title"]} · Form & Force'
         first = re.search(r"<p>(.*?)</p>", body, re.S)
@@ -303,15 +340,33 @@ class Site:
         values = {
             "title": esc(title), "description": esc(desc or "Form & Force documentation"), "canonical": esc(self.canonical(page)),
             "og_image": esc(self.origin + "assets/social-preview.jpg"), "jsonld": "",
-            "root": root, "layout": page["layout"], "version": self.version, "repository": self.repo,
-            "rail": self.rail(page), "main": main, "section": esc(page["section"]), "home": rel_url(page["url"], "index.html"),
-            "changelog": rel_url(page["url"], "docs/project/changelog.html"), **chrome,
+            "root": root, "layout": "home" if page["source"] == "docs/README.md" else page["layout"], "version": self.version, "repository": self.repo,
+            "index": self.index(page), "main": main, "section": esc(page["section"]), "home": rel_url(page["url"], "index.html"),
+            "docs": rel_url(page["url"], "docs/index.html"), "changelog": rel_url(page["url"], "docs/project/changelog.html"), **chrome,
         }
-        out = template
+        out = page_template
         for k, v in values.items():
             out = out.replace("{{" + k + "}}", v)
         self.index_page(page, body)
         return out
+
+    def name_rows(self, page, body):
+        """A row of a long table that is headed by a name in code can be linked to, and is found by the search under its name."""
+        taken = set(re.findall(r'id="([^"]+)"', body))
+
+        def name(m):
+            anchor = "row-" + re.sub(r"[^a-z0-9]+", "-", html.unescape(m.group(1)).lower()).strip("-")
+            if anchor in taken:
+                return m.group(0)
+            taken.add(anchor)
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", m.group(2), re.S)
+            text = ". ".join(html.unescape(re.sub(r"<[^>]+>", "", c)).strip().rstrip(".") for c in cells)
+            self.search.append({"p": page["title"], "g": page["section"], "s": html.unescape(m.group(1)), "u": f'{page["url"]}#{anchor}', "t": text[:320]})
+            return f'<tr id="{anchor}"><td><code>{m.group(1)}</code></td>{m.group(2)}</tr>'
+
+        def table(m):
+            return re.sub(r"<tr><td><code>([^<]+)</code></td>(.*?)</tr>", name, m.group(0), flags=re.S) if m.group(0).count("<tr>") > LONG_TABLE else m.group(0)
+        return re.sub(r"<table>.*?</table>", table, body, flags=re.S)
 
     def index_page(self, page, body):
         parts = re.split(r'<h([1-3]) id="([^"]+)">(.*?)</h\1>', body, flags=re.S)
@@ -335,6 +390,7 @@ class Site:
         def inline(text, source):
             return Renderer(self.resolver(page, source), highlight).inline(text)
         main = Landing(self, read, inline).render(INSTALL)
+        index = self.index(page)
         desc = ("Form & Force is an open-source Agent Skill and Claude Code plugin for websites people remember: the best screens to look at, "
                 "real pictures and 3D, a small kit, and sight of the page while it is built.")
         jsonld = json.dumps({
@@ -342,14 +398,14 @@ class Site:
             "description": desc, "url": self.origin, "codeRepository": self.repo, "version": self.version,
             "license": "https://opensource.org/license/mit", "isAccessibleForFree": True,
         }, ensure_ascii=False)
-        lockup = re.sub(r"<title>.*?</title>", "", read("brand/identity/lockup/form-and-force-horizontal-currentcolor.svg").strip())
         values = {
             "title": "Form &amp; Force: art direction and frontend craft for coding agents",
             "description": esc(desc), "canonical": esc(self.origin), "og_image": esc(self.origin + "assets/social-preview.jpg"),
             "jsonld": f'<script type="application/ld+json">{jsonld}</script>', "repository": self.repo,
-            "version": esc(self.version), "main": main, "logo": chrome["logo"], "lockup": lockup,
+            "version": esc(self.version), "main": main, "index": index, "section": "", "home": "./", "root": "", "docs": "docs/index.html",
+            "changelog": "docs/project/changelog.html", **chrome,
         }
-        out = read("site/theme/landing.html")
+        out = template("landing.html")
         for k, v in values.items():
             out = out.replace("{{" + k + "}}", v)
         return out
@@ -386,7 +442,7 @@ class Site:
         self.check_sources()
         if self.errors:
             return
-        template = read("site/theme/page.html")
+        page_template = template("page.html")
         chrome = self.chrome()
         # First pass: every title and every page's headings, so the rail can list sections and later pages.
         for p in self.pages:
@@ -398,23 +454,22 @@ class Site:
             r.render(front_matter(read(p["source"]))[1])
             self.headings[p["url"]] = r.headings
         for i, page in enumerate(self.pages):
-            write(out, page["url"], self.render_page(i, template, chrome))
+            write(out, page["url"], self.render_page(i, page_template, chrome))
         write(out, "index.html", self.landing(chrome))
         for old, text in self.redirects().items():
             write(out, old, text)
         css = read("site/theme/site.css").replace("/* TOKENS */", tokens_css())
         write(out, "assets/site.css", css)
         write(out, "assets/landing.css", read("site/theme/landing.css"))
-        write(out, "assets/site.js", read("site/theme/site.js"))
+        for name in SCRIPTS:
+            write(out, f"assets/{name}", read(f"site/theme/{name}"))
+        live.copy_kit(ROOT, out)
         write(out, "assets/search-index.json", json.dumps(self.search, ensure_ascii=False, separators=(",", ":")))
-        # A picture may be needed twice: by the landing page, and by the documentation page that shows it.
-        pairs = [(f"evals/side-by-side/pictures/{b['id']}-{arm}.webp", f"assets/compare/{b['id']}-{arm}.webp")
-                 for b in json.loads(read(COMPARISON))["briefs"] for arm in ("alone", "with")]
-        for src, dst in [*ASSETS.items(), *pairs, *((s, d) for d, s in self.files.items())]:
+        for src, dst in [*ASSETS.items(), *((s, d) for d, s in self.files.items())]:
             target = os.path.join(out, dst)
             os.makedirs(os.path.dirname(target), exist_ok=True)
             shutil.copyfile(os.path.join(ROOT, src), target)
-        write(out, "404.html", self.not_found(template, chrome))
+        write(out, "404.html", self.not_found(page_template, chrome))
         write(out, "sitemap.xml", self.sitemap())
         write(out, ".nojekyll", "")
         write(out, MARKER, "built by site/build.py\n")
@@ -438,7 +493,7 @@ class Site:
                     rel = os.path.relpath(os.path.join(dirpath, n), out).replace(os.sep, "/")
                     if not rel.endswith((".css", ".js")):
                         hashes[rel] = digest(os.path.join(out, rel))
-        for css in ("assets/site.css", "assets/landing.css"):
+        for css in (f"assets/{name}" for name in THEME):
             def versioned(m, css=css):
                 target = posixpath.normpath(posixpath.join(posixpath.dirname(css), m.group(2)))
                 return f"url({m.group(1)}{m.group(2)}?v={hashes[target]}{m.group(1)})" if target in hashes else m.group(0)
@@ -450,7 +505,8 @@ class Site:
         if script.count(index) != 1:
             self.errors.append(f"site/theme/site.js: expected one fetch of {index[:-1]}, found {script.count(index)}")
         write(out, "assets/site.js", script.replace(index, f"assets/search-index.json?v={hashes['assets/search-index.json']}`"))
-        hashes["assets/site.js"] = digest(os.path.join(out, "assets/site.js"))
+        for name in SCRIPTS:
+            hashes[f"assets/{name}"] = digest(os.path.join(out, f"assets/{name}"))
         base = re.escape(self.nav.get("base", "/"))
         ref = re.compile(r'((?:href|src|srcset)=")((?:\.\./)*|' + base + r')((?:assets|files)/[^"?#\s]+)"')
         for dirpath, _, names in os.walk(out):
@@ -463,19 +519,20 @@ class Site:
                     if new != text:
                         write(out, rel, new)
 
-    def not_found(self, template, chrome):
+    def not_found(self, page_template, chrome):
         base = self.nav.get("base", "/")
         page = {"url": "404.html", "section": "", "layout": "doc", "title": "Not found"}
-        main = (f'<article class="doc missing"><header class="doc-head"><p class="kicker"><span class="kicker-section">404</span></p>'
-                f'<h1>There is no page at this address.</h1><p class="lead">It may have moved when the documentation was reorganised. '
-                f'Search every page, or start from the <a href="{base}docs/index.html">documentation home</a>.</p></header>'
-                f'<p><button type="button" class="search-open lit-link">Search the documentation</button></p></article>')
-        rail = self.rail({"url": "404.html"}).replace('href="', f'href="{base}')
+        title = "Nothing here"
+        main = (f'<article class="doc missing"><header class="plate ground-force">'
+                f'<h1 style="{form.fit_style(title)}">{title}</h1><div class="plate-say"><p class="lead">There is no page at this address (404). It may have moved when the documentation was reorganised. '
+                f'<button type="button" class="search-open as-link">Search every page</button>, or start from the <a href="{base}docs/index.html">documentation home</a>.</p>'
+                f'</div></header></article>')
+        index = self.index({"url": "404.html"}).replace('href="', f'href="{base}')
         values = {"title": "Not found · Form &amp; Force", "description": "This page does not exist.", "canonical": "",
-                  "og_image": esc(self.origin + "assets/social-preview.jpg"), "jsonld": "", "root": base, "layout": "doc missing",
-                  "version": self.version, "repository": self.repo, "rail": rail, "main": main, "section": "Not found",
-                  "home": f"{base}index.html", "changelog": f"{base}docs/project/changelog.html", **chrome}
-        out = template.replace('<link rel="canonical" href="{{canonical}}">\n', "")
+                  "og_image": esc(self.origin + "assets/social-preview.jpg"), "jsonld": "", "root": base, "layout": "doc",
+                  "version": self.version, "repository": self.repo, "index": index, "main": main, "section": "Not found",
+                  "home": f"{base}index.html", "docs": f"{base}docs/index.html", "changelog": f"{base}docs/project/changelog.html", **chrome}
+        out = page_template.replace('<link rel="canonical" href="{{canonical}}">\n', "")
         out = out.replace('<meta property="og:url" content="{{canonical}}">\n', "")
         for k, v in values.items():
             out = out.replace("{{" + k + "}}", v)
@@ -537,6 +594,15 @@ class Collector(HTMLParser):
                 self.refs.append(a[key])
         if a.get("srcset"):
             self.refs.append(a["srcset"].split()[0])
+
+
+def template(name):
+    """A page's template with the pieces every page shares (site/theme/shell.html) put in their places."""
+    pieces = re.split(r"<!-- (@\w+) -->\n", read("site/theme/shell.html"))
+    out = read(f"site/theme/{name}")
+    for key, piece in zip(pieces[1::2], pieces[2::2]):
+        out = out.replace("{{" + key + "}}\n", piece)
+    return out
 
 
 def digest(path):
