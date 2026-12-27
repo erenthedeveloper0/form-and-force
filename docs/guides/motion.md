@@ -13,7 +13,7 @@ Movement is designed with the screen, not added to it. The agent's texts are [mo
 
 If a movement does none of these, it stays still. A block that fades up as it enters does none of them, hides content, and is the commonest sign of a page nobody directed.
 
-**A budget:** one great scene, two or three supporting ones, quiet answers everywhere, and a still screen after each scene. In something people use all day, almost nothing moves.
+**A budget:** one great scene, or one great behaviour that is in everything; two or three supporting ones; quiet answers everywhere; and a still screen after each scene. In something people use all day, almost nothing moves.
 
 ## Before the code
 
@@ -21,7 +21,11 @@ The agent is asked to work as a motion designer first. It writes two short lists
 
 ## The opening
 
-A loader is worth having when something really has to arrive. Then it is the first form of something that stays: a drop that becomes the name, an outline that becomes the product. It follows what has really loaded, has a longest time, ends at a key or a click, and comes once in a session. `kit.mjs look opening` shows one built this way.
+A loader is worth having when something really has to arrive. Then it is the first form of something that stays: a drop that becomes the name, an outline that becomes the product. It follows what has really loaded, has a longest time, runs by the clock and not by frames, ends at a key or a click, and comes once in a session. `kit.mjs look opening` shows one built this way.
+
+## What the scroll is
+
+Before any single join the skill asks for one answer for the whole page: what does the wheel do here? It can be a **walk** through one place, a **clock** in which time passes, a **depth** one goes down into, a **hand** that takes away or unfolds, a **making** in which one thing is put together, a **line of thought** that runs through every section, or **only a page** that is read. Each has its own care: a depth needs a way back up, and what a hand has done has to come undone when one scrolls back. Five effects in five sections are none of these.
 
 ## From one thing to the next
 
@@ -39,7 +43,7 @@ Two or three such joins carry a page, and cuts are the rests between them. [moti
 
 ## The means
 
-The simplest one that carries the idea is the right one.
+The idea chooses the means. Where two of them carry it equally well, the simpler one is right.
 
 | Wanted | Used |
 |---|---|

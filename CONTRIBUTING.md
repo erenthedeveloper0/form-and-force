@@ -27,7 +27,7 @@ On Windows, use `py` in place of `python3`.
 
 | You want to change | Edit | Notes |
 |---|---|---|
-| What Claude does | `skills/form-and-force/SKILL.md` | The core, read in every session: a test fails if it grows past about 1,600 words. Move detail into a reference. Its frontmatter may use only portable keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) |
+| What Claude does | `skills/form-and-force/SKILL.md` | The core, read in every session: it has about 1,900 words, and a test fails at 2,000. Move detail into a reference. Its frontmatter may use only portable keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) |
 | Guidance | `skills/form-and-force/references/*.md` | Every file has a question of its own and is linked. No example palettes, typeface pairings or token values: examples become a house style |
 | The reference library | `skills/form-and-force/library/index.json` | Words only, written with the picture open. Never commit a picture of somebody's site |
 | The kit | `skills/form-and-force/assets/kit/`, `scripts/catalog.json` | Hard things that have no look of their own. Play them with `kit.mjs check` |

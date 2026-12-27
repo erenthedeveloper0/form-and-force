@@ -29,7 +29,7 @@ The OFL allows the fonts to be used, embedded in documents such as the documenta
 
 ### Typefaces of the other examples
 
-Used only by the [example pages](examples/README.md); the skill package does not contain them. Federo, Mona Sans and Marcellus are the complete fonts from google/fonts, compressed to WOFF2 and otherwise unchanged, because their names are reserved. Schibsted Grotesk, Archivo, Shrikhand, Familjen Grotesk, Darker Grotesque, Ysabeau and Overpass are the Latin subsets as [Fontsource](https://fontsource.org) packages them, and those of Sofia Sans, Hedvig Letters, Rozha One, Rethink Sans and Climate Crisis, and the Ysabeau and Schibsted Grotesk of the examples of 0.7.3, as Google Fonts serves them; none of them reserves its name. Licence of all: SIL Open Font License 1.1, with the full text beside the files.
+Used only by the [example pages](examples/README.md); the skill package does not contain them. Federo, Mona Sans and Marcellus are the complete fonts from google/fonts, compressed to WOFF2 and otherwise unchanged, because their names are reserved. Schibsted Grotesk, Archivo, Shrikhand, Familjen Grotesk, Darker Grotesque, Ysabeau and Overpass are the Latin subsets as [Fontsource](https://fontsource.org) packages them, and those of Sofia Sans, Hedvig Letters, Rozha One, Rethink Sans and Climate Crisis, the Ysabeau and Schibsted Grotesk of the examples of 0.7.3, and all six of the examples of 0.8.0, as Google Fonts serves them; none of them reserves its name. Licence of all: SIL Open Font License 1.1, with the full text beside the files.
 
 | Typeface | Files | Copyright | Full text |
 |---|---|---|---|
@@ -52,6 +52,12 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | Ysabeau | `examples/rook/site/fonts/Ysabeau-1-1000.woff2` | 2023 The Ysabeau Project Authors | [`Ysabeau-OFL.txt`](examples/rook/site/fonts/Ysabeau-OFL.txt) |
 | Climate Crisis | `examples/foul-weather/site/fonts/ClimateCrisis-YEAR.woff2` | 2020 The Climate Crisis Project Authors | [`ClimateCrisis-OFL.txt`](examples/foul-weather/site/fonts/ClimateCrisis-OFL.txt) |
 | Schibsted Grotesk | `examples/foul-weather/site/fonts/SchibstedGrotesk-400-900.woff2` | 2023 The Schibsted-Grotesk Project Authors | [`SchibstedGrotesk-OFL.txt`](examples/foul-weather/site/fonts/SchibstedGrotesk-OFL.txt) |
+| Literata | `examples/amsel/site/fonts/Literata-400-900.woff2` | 2017 The Literata Project Authors | [`Literata-OFL.txt`](examples/amsel/site/fonts/Literata-OFL.txt) |
+| Courier Prime | `examples/amsel/site/fonts/CourierPrime-400.woff2` | 2015 The Courier Prime Project Authors | [`CourierPrime-OFL.txt`](examples/amsel/site/fonts/CourierPrime-OFL.txt) |
+| Bagel Fat One | `examples/okay/site/fonts/BagelFatOne-400.woff2` | 2022 The Bagel Fat Project Authors | [`BagelFatOne-OFL.txt`](examples/okay/site/fonts/BagelFatOne-OFL.txt) |
+| Gabarito | `examples/okay/site/fonts/Gabarito-400-900.woff2` | 2023 The Gabarito Project Authors | [`Gabarito-OFL.txt`](examples/okay/site/fonts/Gabarito-OFL.txt) |
+| Big Shoulders Display | `examples/eggen/site/fonts/BigShouldersDisplay-100-900.woff2` | 2019 The Big Shoulders Project Authors | [`BigShouldersDisplay-OFL.txt`](examples/eggen/site/fonts/BigShouldersDisplay-OFL.txt) |
+| Wittgenstein | `examples/eggen/site/fonts/Wittgenstein-400-900.woff2` | 2023 The Wittgenstein Project Authors | [`Wittgenstein-OFL.txt`](examples/eggen/site/fonts/Wittgenstein-OFL.txt) |
 
 ### Photographs in the kit
 
@@ -59,7 +65,7 @@ The kit's own pages play its parts with 33 photographs, `skills/form-and-force/a
 
 ### Photographs and scanned surfaces in the examples
 
-Used only by the [example pages](examples/README.md); the skill package does not contain them. All were made smaller and saved as WebP. `examples/skur/first-screen.webp`, the picture of the page, shows the second one, and the first screens of the other examples show theirs. Where a photograph is under CC BY-SA, what was made from it stays under the same licence: the copies in `img/`, and `examples/low-light/first-screen.webp` and `examples/foul-weather/first-screen.webp`. The surfaces of Hark and of Hester Rook are scans from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com). The MIT licence of this repository does not cover them.
+Used only by the [example pages](examples/README.md); the skill package does not contain them. All were made smaller and saved as WebP. `examples/skur/first-screen.webp`, the picture of the page, shows the second one, and the first screens of the other examples show theirs. Where a photograph is under CC BY-SA, what was made from it stays under the same licence: the copies in `img/`, and `examples/low-light/first-screen.webp` and `examples/foul-weather/first-screen.webp`. The surfaces of Hark and of Hester Rook, and the wood and the paper of Eggen, are scans from [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com). The MIT licence of this repository does not cover them.
 
 | File | Work | Licence |
 |---|---|---|
@@ -113,6 +119,9 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | `thunder-later.webp` in `examples/foul-weather/site/img/` | [Nighttime rooftop view of Kathmandu city, showing densely packed buildings and glowing c](<https://wordpress.org/photos/photo/5756aacbeb/>), poudelaman4; cropped | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `low-cloud.webp` in `examples/foul-weather/site/img/` | [A foggy forest with tall pine trees lines a winding road.](<https://wordpress.org/photos/photo/266a532f5b/>), niku1141; cropped | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `standing-water.webp` in `examples/foul-weather/site/img/` | [Flooded paddy fields separated by a narrow earthen path beneath dark storm clouds, with ](<https://wordpress.org/photos/photo/1196ad1b59/>), Md. Meahadi Hasan; cropped | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `gyuto.webp`, `nakiri.webp`, `bread.webp` in `examples/eggen/site/img/` | [Natural Walnut Veneer](<https://polyhaven.com/a/natural_walnut_veneer>), Jenelle van Heerden; tinted, for the handles only: the knives were rendered for the page | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `petty.webp` in `examples/eggen/site/img/` | [Black Walnut Veneer 02](<https://polyhaven.com/a/black_walnut_veneer_02>), Jenelle van Heerden; tinted, for the handle only | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `paper.webp` in `examples/eggen/site/img/` | [Paper 003](<https://ambientcg.com/a/Paper003>), ambientCG; made smaller, without its colour | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ### Taste Skill
 

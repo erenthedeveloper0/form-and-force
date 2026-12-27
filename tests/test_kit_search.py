@@ -72,7 +72,7 @@ class Plans(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.got = {}
-        for name in ("scroll", "plans"):
+        for name in ("scroll", "plans", "signature"):
             out = run([NODE, "--input-type=module", "-e", DESCRIBED, (SCRIPTS / "kit.mjs").as_uri()], input=json.dumps([w["need"] for w in NEEDS[name]]))
             assert out.returncode == 0, out.stderr
             cls.got[name] = list(zip(NEEDS[name], json.loads(out.stdout)))

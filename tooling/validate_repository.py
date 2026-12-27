@@ -138,6 +138,13 @@ ALLOWED_MEDIA = {
     **{f"examples/foley/site/img/{file}.webp": "drawn for the page by a script: crumpled foil" for file in ("foil", "foil-tall")},
     **{f"examples/hark/site/img/{layer}{part}.webp": "CC0 1.0, a scanned surface from Poly Haven or ambientCG, made smaller; author and page in examples/hark/site/img/credits.json"
        for layer in ("road", "gravel", "sand", "clay", "rust") for part in ("", "-form")},
+    **{f"examples/{site}/{shot}.webp": f"examples/{site}/site, photographed here: its first screen, or its signature in use" for site in ("amsel", "okay", "eggen") for shot in ("first-screen", "in-use")},
+    **{f"examples/{site}/site/fonts/{file}.woff2": f"{name}, SIL OFL 1.1 (examples/{site}/site/fonts/{file.split('-')[0]}-OFL.txt), the Latin subset as served by Google Fonts"
+       for site, file, name in (("amsel", "Literata-400-900", "Literata"), ("amsel", "CourierPrime-400", "Courier Prime"), ("okay", "BagelFatOne-400", "Bagel Fat One"),
+                                ("okay", "Gabarito-400-900", "Gabarito"), ("eggen", "BigShouldersDisplay-100-900", "Big Shoulders Display"), ("eggen", "Wittgenstein-400-900", "Wittgenstein"))},
+    **{f"examples/eggen/site/img/{knife}{part}.webp": "rendered for the page from the knife's measures, by a script; the wood of its handle is a CC0 scan from Poly Haven (examples/eggen/site/img/credits.json)"
+       for knife in ("gyuto", "nakiri", "petty", "bread") for part in ("", "-shadow")},
+    "examples/eggen/site/img/paper.webp": "CC0 1.0, a scanned surface from ambientCG; page and changes in examples/eggen/site/img/credits.json",
     **{f"examples/{site}/first-screen.webp": f"the first screen of examples/{site}/site, photographed here; its photographs in examples/{site}/site/img/credits.json" for site in ("low-light", "rook", "foul-weather")},
     **{f"examples/{site}/site/fonts/{file}.woff2": f"{name}, SIL OFL 1.1 (examples/{site}/site/fonts/{file.split('-')[0]}-OFL.txt), the Latin subset as served by Google Fonts"
        for site, file, name in (("low-light", "RozhaOne-400", "Rozha One"), ("low-light", "RethinkSans-400-800", "Rethink Sans"), ("rook", "Ysabeau-1-1000", "Ysabeau"),

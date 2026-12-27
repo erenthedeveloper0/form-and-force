@@ -56,7 +56,8 @@ const licencesOf = (ps) => [...new Set(ps.filter((p) => p.origin).map((p) => `li
 const fileOf = (p) => path.join(KIT, p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
 
 const line = (e) => `${e.id.padEnd(24)} ${e.kind.padEnd(12)}${e.does}`;
-const brief = (e) => `${e.id} (${e.voice || 'a page to read'}${e.reach === 'site' ? ', through the whole site' : ''}): ${e.does}`;
+const REACH = { site: ', through the whole site', page: ', can be how the whole site works' };
+const brief = (e) => `${e.id} (${e.voice || 'a whole screen to take apart'}${REACH[e.reach] || ''}): ${e.does}`;
 function list() {
   const all = CATALOG.entries.filter((e) => !opt('kind') || e.kind === opt('kind'));
   if (flag('json')) return console.log(JSON.stringify(all, null, 1));
@@ -74,30 +75,36 @@ const LOOSE = /\b(above|below|between|through|into|under|over|behind|beside|seen
 // A wide wish ("something unforgettable for the first screen") names no part, but it does name a place in the page.
 export const PLACES = {
   opening: ['While it loads', /\b(pre-?load\w*|load(er|ing)|splash|intro|entrance|wait(ing)?)\b/i], end: ['The end of the page', /\b(footer|foot|last (screen|scene|section)|(end|bottom) of the (page|site)|closing|farewell)\b/i],
-  way: ['Ways round the site', /\b(menu|navigation|nav|table of contents|wayfinding|ways? (a?round|through) the (site|page|pages))\b/i], between: ['Between two sections', /\b(transitions?|seam|next (scene|section|chapter|picture)|between (two|the|sections|chapters|pages))\b/i],
+  way: ['Ways round the site', /\b(menu|navigation|navigate|nav|table of contents|wayfinding|ways? (a?round|through) the (site|page|pages))\b/i], between: ['Between two sections', /\b(transitions?|seam|next (scene|section|chapter|picture)|between (two|the|sections|chapters|pages))\b/i],
   first: ['The first screen', /\b(hero|first (screen|impression|view)|above the fold|home ?page|landing|opening (screen|image|scene))\b/i], ground: ['What lies behind', /\b(background|backdrop|ground|wallpaper)\b/i],
-  product: ['One thing, shown', /\b(product|features?|configurator|object)\b/i], work: ['A body of work', /\b(gallery|projects?|portfolio|archive|works|collection|exhibits?|case stud(y|ies))\b/i],
+  product: ['One thing, shown', /\b(product|features?|configurator|object)\b/i], work: ['A body of work', /\b(gallery|projects?|portfolio|archive|works|collection|exhibits?|case stud(y|ies)|team|people|members|staff|crew|services|menu of)\b/i],
   data: ['Figures and years', /\b(numbers|figures|data|statistics|timeline|history|years|charts?)\b/i], words: ['Words alone', /\b(headline|typograph\w*|lettering|manifesto|quote|paragraph|statement|type)\b/i], story: ['Told along the way', /\b(story\w*|narrat\w*|chapters?|scroll\w*)\b/i],
 };
+// Turns of phrase whose words, taken one by one, mean nothing here or something else.
+const MEANT = [[/\b(get|gets|getting|find|finds|finding|move|moving|go|going) (their |your |one's |a |the )?(way )?(a?round|about|through) (the |a )?(web)?(site|pages)\b/gi, 'navigation'], [/\bfrom (one )?page to (the )?(page|next)\b/gi, 'page transition'], [/\b(from top to bottom|from (the )?(first|start|beginning)( \w+)? to (the )?(last|end)|all the way down|(down|through(out)?) the (whole |entire )?page|the whole way)\b/gi, 'through sections stays'],
+  [/\b(visible|seen|shown|there) (all )?at once\b/gi, 'side by side'], [/\b(depending on when|whenever|different (each|every) (time|visit|hour))\b/gi, 'time of day hour'], [/\bwhile (you|one|they|people|we) waits?\b/gi, 'loading'], [/\b(rummag\w+|leaf(s|ing)? through|flip(s|ping)? through)\b/gi, 'archive folders'], [/\bpick\w* up\b/gi, 'drag'], [/\blike (a |an )?(talk|talking|chat|conversation)\b|\bas a conversation\b/gi, 'conversation answer sentence'], [/\b(secret|for the curious|easter egg|rewards? curiosity)\b/gi, 'hidden'], [/\b(everything|the whole (site|page)|the (site|page) itself) is (one|a single)\b/gi, 'whole site one']];
+// Somebody who asks for the unusual has said that the ordinary answer is not wanted. The word itself names nothing in the kit.
+const BOLD = /\b(unusual|unexpected|unconventional|unforgettable|memorable|surprising|striking|signature|distinctive|original|radical|experimental|remarkable|extraordinary|never seen|nobody has seen( before)?|not the usual|unlike any\w*|new way|worth opening)\b/gi;
 export const placeOf = (need) => Object.keys(PLACES).find((k) => PLACES[k][1].test(need)) || null;
 export const at = (place) => CATALOG.entries.filter((e) => e.place.includes(place)).sort((a, b) => a.place.indexOf(place) - b.place.indexOf(place) || (b.voice === 'loud') - (a.voice === 'loud'));
-export function answers(need, { kind = null, n = 5 } = {}) {
+export function answers(wish, { kind = null, n = 5 } = {}) {
+  const bold = wish.search(BOLD) >= 0, need = MEANT.reduce((t, [from, to]) => t.replace(from, to), bold && words(wish.replace(BOLD, ' ')).length ? wish.replace(BOLD, ' ') : wish);
   const from = [...CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also, does: e.does, idea: e.job, use: e.principle, see: e.needs, asks: e.asks, e })),
     ...(kind ? [] : Object.entries(CATALOG.retired).map(([id, r]) => ({ id, name: r.was, role: 'retired', tags: [], also: r.words, does: '', idea: '', use: '', see: '', asks: '', r }))),
     { id: 'ordinary', name: CATALOG.ordinary.was, role: 'retired', tags: [], also: CATALOG.ordinary.words, does: '', idea: '', use: '', see: '', asks: '', r: CATALOG.ordinary }];
-  const place = placeOf(need);
+  const place = placeOf(need) || placeOf(wish);
   const asked = say(need), called = (s) => [s.id, s.name, ...s.also.split(',')].some((t) => { const own = say(t); return own === asked || ((s.id === 'ordinary' || own.trim().includes(' ')) && asked.includes(own)) || (asked.trim().includes(' ') && own.includes(asked)); });
   const bare = need.replace(LOOSE, ' '), core = words(bare).length ? bare : need, said = core.split(/\s+/).map((w) => words(w)).filter((w) => w.length);
   // One word of three is a coincidence: an entry has to meet at least two of them, unless it goes by the name that was said.
-  const got = find(core, { role: kind, n: from.length, from, fields: FIELDS, spread: 0 }).map((x) => { const named = called(x.s); return { ...x, named, score: x.score + (named ? x.full * 0.8 : 0) + (place && x.s.e?.place.includes(place) ? x.full * 0.14 : 0), meets: named || said.length < 3 || said.filter((w) => w.some((k) => x.hit.includes(k))).length > 1 }; }).sort((a, b) => b.score - a.score);
+  const got = find(core, { role: kind, n: from.length, from, fields: FIELDS, spread: 0 }).map((x) => { const named = called(x.s); return { ...x, named, score: x.score + (named ? x.full * 0.8 : 0) + (place && x.s.e?.place.includes(place) ? x.full * 0.14 : 0) + (bold && x.s.e && (x.s.e.reach || x.s.e.voice !== 'quiet') ? x.full * 0.06 : 0), meets: named || said.length < 3 || said.filter((w) => w.some((k) => x.hit.includes(k))).length > 1 }; }).sort((a, b) => b.score - a.score);
   const full = got.length ? got[0].full : 1, here = got.filter((x) => x.s.e), plain = got.find((x) => x.s.r), byHand = !!plain && plain.meets && plain.score >= full * 0.6 && plain.score >= (here[0]?.score || 0);
   // An ordinary thing named in passing ("a bar that becomes the contact section") does not hide a part that meets most of the wish.
   const most = (x) => x && x.meets && x.score > full * 0.5 && said.filter((w) => w.some((k) => x.hit.includes(k))).length > 2;
   // It does when the wish says hardly anything else ("sticky header that hides on scroll").
   const plainly = new Set(CATALOG.ordinary.words.split(',').filter((t) => asked.includes(say(t))).flatMap((t) => words(t))), besides = said.filter((w) => !w.some((k) => plainly.has(k))).length;
-  if (byHand && plain.s.id === 'ordinary' && plain.named && !here.some((x) => x.named) && (besides < 2 || !most(here[0]))) return { good: [], near: [], floor: new Set(), byHand: { id: 'ordinary', ...plain.s.r }, place };
+  if (byHand && !bold && plain.s.id === 'ordinary' && plain.named && !here.some((x) => x.named) && (besides < 2 || !most(here[0]))) return { good: [], near: [], floor: new Set(), byHand: { id: 'ordinary', ...plain.s.r }, place };
   const top = byHand && !most(here[0]) ? plain.score : here[0]?.score || 0, good = here.filter((x) => x.meets && x.score >= full * (said.length > 4 ? 0.33 : 0.36) && x.score >= top * 0.6), near = here.filter((x) => !good.includes(x));
-  return { good: good.slice(0, n).map((x) => x.s.e), near: [...good.slice(n), ...near].slice(0, 12).map((x) => x.s.e), floor: new Set([...good, ...near.filter((x) => x.score >= full * 0.14)].map((x) => x.s.e.id)), byHand: byHand ? { id: plain.s.id, ...plain.s.r } : null,
+  return { good: good.slice(0, n).map((x) => x.s.e), near: [...good.slice(n), ...near].slice(0, 12).map((x) => x.s.e), floor: new Set([...good, ...near.filter((x) => x.score >= full * 0.14)].map((x) => x.s.e.id)), byHand: byHand && !bold ? { id: plain.s.id, ...plain.s.r } : null,
     // Something one writes in a few lines that came near: named beside the parts, because it is often the better way.
     orByHand: !byHand && plain?.meets && plain.s.id !== 'ordinary' && plain.score >= full * 0.28 ? { id: plain.s.id, ...plain.s.r } : null, place };
 }
@@ -124,7 +131,7 @@ function search() {
     if (!good.length && !more.length && !byHand && !orByHand) console.log('  Nothing in the kit is made for that. It is yours to make: references/motion-craft.md, references/creative-coding.md.');
     console.log('');
   }
-  if (all.some((x) => x.good.length || x.more.length)) console.log('The order is a guess from words; judge by the lines. Then see the likely ones move (node kit.mjs look <id> <id>), and read one before you decide (show <id>: limits, options, the source).\nTake it, change it, join two, take only its idea, or make your own, whichever makes the better screen. None of them fits? The whole kit on one page: node kit.mjs look');
+  if (all.some((x) => x.good.length || x.more.length)) console.log('The order is a guess from words; judge by the lines. Then see the likely ones move (node kit.mjs look <id> <id>), and read one before you decide (show <id>: limits, options, the source).\nTake it, change it, join two, take only its idea, or make your own, whichever makes the better screen. Which of these would somebody tell a friend about? None? Then draw that one yourself, and use the kit for what stands round it. Words find words: what you mean may stand under others in the whole list, a line for each: node kit.mjs look');
 }
 
 // What a part does cannot be read from a sentence. Its page in the kit is played once and filmed: as it arrives, as the page
@@ -174,10 +181,11 @@ export async function played(id, { page, base, dir }) {
 // Without a name: the whole kit at a glance, sorted by where in a page a thing does its work.
 const SHEETS = path.join(KIT, 'overview'), sheets = () => (fs.existsSync(SHEETS) ? fs.readdirSync(SHEETS).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(SHEETS, f)) : []);
 function glance() {
-  console.log(`Through the whole site, so decided before its first screen: ${CATALOG.entries.filter((e) => e.reach === 'site').map((e) => e.id).join(', ')}.\n`);
-  for (const place of Object.keys(PLACES)) { const all = CATALOG.entries.filter((e) => e.place[0] === place); if (all.length) console.log(`${PLACES[place][0]}\n${all.map((e) => `  ${brief({ ...e, reach: '' })}`).join('\n')}\n`); }
+  const first = CATALOG.entries.filter((e) => e.reach), group = (name, all) => all.length && console.log(`${name}\n${all.map((e) => `  ${brief({ ...e, reach: '' })}`).join('\n')}\n`);
+  group('Can be how the whole site works, and is then decided before any screen (its way round, its scroll, its frame)', first);
+  for (const place of Object.keys(PLACES)) group(PLACES[place][0], CATALOG.entries.filter((e) => !e.reach && e.place[0] === place).sort((a, b) => (b.voice === 'loud') - (a.voice === 'loud')));
   for (const f of sheets()) console.log(`OPEN WITH READ: ${f}`);
-  console.log(`\n${CATALOG.entries.length} things; the pictures show three moments of each. Read them for what this page could be, and for what it should not be like. Nothing here has to be used. Two of them moving: node kit.mjs look <id> <id>`);
+  console.log(`\n${CATALOG.entries.length} things; the pictures show three moments of each. Hold each of your three sites against them: which gets stronger by one of these, by two joined, by one changed? What had you not thought possible? Nothing here has to be used, and what the site is remembered by may be made for it alone. Two of them moving: node kit.mjs look <id> <id>`);
 }
 async function look() {
   const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) return glance();
@@ -204,7 +212,7 @@ function show() {
   const id = positional()[0], e = entry(id);
   if (!e) die(noPart(id));
   if (flag('json')) return console.log(JSON.stringify(e, null, 1));
-  const said = () => { console.log(`Needs:    ${e.needs}`); if (e.not) console.log(`Not:      ${e.not}`); if (e.voice) console.log(`Voice:    ${VOICE[e.voice]}${e.known ? `. ${e.known}` : ''}`); if (e.reach === 'site') console.log('Reach:    the whole site. Every page and every screen has to agree with it, so it is decided before the first of them'); console.log(`Reduced:  ${e.reduced}\nNarrow:   ${e.narrow}`); if (e.access) console.log(`Access:   ${e.access}`); for (const [id, when] of Object.entries(e.rather || {})) console.log(`Rather:   ${id}, if ${when}`); };
+  const said = () => { console.log(`Needs:    ${e.needs}`); if (e.not) console.log(`Not:      ${e.not}`); if (e.voice) console.log(`Voice:    ${VOICE[e.voice]}${e.known ? `. ${e.known}` : ''}`); if (e.reach) console.log(e.reach === 'site' ? 'Reach:    the whole site. Every page and every screen has to agree with it, so it is decided before the first of them' : 'Reach:    a section, or the way the whole site works: its index, its scroll and its way round in one. The second is the stronger use'); console.log(`Reduced:  ${e.reduced}\nNarrow:   ${e.narrow}`); if (e.access) console.log(`Access:   ${e.access}`); for (const [id, when] of Object.entries(e.rather || {})) console.log(`Rather:   ${id}, if ${when}`); for (const [id, then] of Object.entries(e.joins || {})) console.log(`Joined:   with ${id}: ${then}`); };
   if (!FOLDER[e.kind]) {
     const file = path.resolve(HERE, '..', e.source);
     console.log(`${e.id} (${e.kind}): ${e.does}\n\n${e.job}\n${e.principle}\n`); said();

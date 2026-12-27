@@ -6,16 +6,19 @@ The page is judged from its pictures. Not from the code, not from the intention,
 
 1. `look.mjs <page>`; open `desktop.jpg`, `phone.jpg` and `scroll.jpg`, the joins between the sections. For the opening and the great scene, `motion_strip.mjs`: motion that nobody has seen as frames has not been judged, and the report says so.
 2. **First glance**, two seconds, before reading: what is it, and do I want it? Write down the answer you got, not the one you planned.
-3. **Beside the best**: `library.mjs compare <id/n> <page>`. What does theirs have at this size that yours has not? Usually it is one of these: something real to look at, contrast in scale or tone, fewer things, better type details, a braver crop.
-4. **Rank the screens.** The weakest one is the next piece of work.
-5. **Say what is wrong as a picture would show it**: "the text floats between two edges", "three things of the same weight", "the photograph is grey and the page is warm". Then the change. "Could be more dynamic" is not a finding.
-6. Change it, look again. Fix large things while they are large: idea, picture, composition; then type and colour; then the joins; then DETAILS, line by line ([craft](craft.md), Precision). Do not polish a screen that ought to go, and do not leave the last one out: it is the round in which a page stops looking generated.
+3. **The day after.** What would somebody remember of this page tomorrow, and how would they say it? "There is this site where you…" Finish the sentence from the pictures. If it ends in colours, a typeface, a mood or the name of an effect, there is no signature yet, however good the page looks. Correct, fast, responsive and polished is where judging begins, not what it finds.
+4. **The move.** Go down `desktop.jpg` and ask of every screen: could it stand on ten other companies' sites if the words were changed? Mark each *only here*, *with changes* or *anywhere*. `look.mjs` prints how each is built, with the subject taken away; that list reads like most sites, or it does not. A screen marked *anywhere* is drawn again, unless the visitor needs exactly that form; two of them one after the other never stay.
+5. **Beside the best**: `library.mjs compare <id/n> <page>`. What does theirs have at this size that yours has not? Usually it is one of these: something real to look at, contrast in scale or tone, fewer things, better type details, a braver crop.
+6. **Rank the screens.** The weakest one is the next piece of work.
+7. **Say what is wrong as a picture would show it**: "the text floats between two edges", "three things of the same weight", "the photograph is grey and the page is warm". Then the change. "Could be more dynamic" is not a finding.
+8. Change it, look again. Fix large things while they are large: idea, picture, composition; then type and colour; then the joins; then DETAILS, line by line ([craft](craft.md), Precision). Do not polish a screen that ought to go, and do not leave the last one out: it is the round in which a page stops looking generated.
 
 Your own work looks better to you than it is: assume you are two points too kind. If the user has asked for a second opinion, or agrees to one, a fresh agent that gets only the pictures, the brief and the scale below sees more than you do. It should not be told what was intended.
 
 ## The moment, the parts, the movement
 
-- **The moment.** Which second of this page would somebody describe to a friend, and in which words? If the words are the name of an effect ("the liquid thing", "the 3D gallery"), it is decoration; if they are about the subject, it is a signature.
+- **The signature.** Is it about the subject, or is it "the liquid thing", "the 3D gallery"? The second is decoration. Is it in one place, or do the way round, the scroll and the end belong to it? Take it out in your mind: if the rest is still a whole site, it was put on.
+- **The signature in use.** Pictures do not show whether it answers. In a short script drag it to both ends, let go half way, type what nobody expects, go through it with keys and with a thumb, scroll back. In the three sites of 0.8.0 the worst faults were found this way and stood in no picture: a word that could not be dragged to the top, a menu under a giant headline that could not be pressed, a stage pushed sideways by the focus.
 - **The parts.** Does any screen look like the example it was taken from? Same path, same type, same order as the kit's gallery is a part that was placed and not used.
 - **The composition.** Is a screen a picture, or components one under another? Cover the content and look at the masses.
 - **The opening.** Does something of it stay? Does it wait for something real? Would a second visit be glad to be spared it?
@@ -29,6 +32,7 @@ Score from 1 to 10, for the page as rendered. **5** is a competent template, **6
 | | Ask |
 |---|---|
 | **Concept** | Is there an idea one can see, that belongs to this subject? |
+| **Form** | Does the site *work* in a way of its own, or only look new? |
 | **Art direction** | Do picture, type, colour and words come from one world? |
 | **Identity** | Would I recognise a random screen of it tomorrow? |
 | **Composition** | Does each screen have one leader, a weight and an emptiness? |
@@ -38,13 +42,13 @@ Score from 1 to 10, for the page as rendered. **5** is a competent template, **6
 | **Sequence** | Does the middle hold? Is every section needed, and does the end close? |
 | **Interaction** | Do controls and scenes answer well, by hand, thumb and keyboard? |
 | **Motion** | Does it tell or join something? Has it weight, overlap and a rest? Is there a still place too? |
-| **The moment** | Is there one, does it come from this subject, and is it as well made as the best you have looked at? |
+| **The signature** | Would it be told? Does it come from this subject, reach through the page, and stand beside the best you have looked at? |
 | **Implementation** | No faults, quick to load, clean on leaving? |
 | **Small screens** | Composed for the phone, not squeezed? |
 | **Access** | Contrast, focus, names, structure, reduced motion? |
 | **Coherence** | One hand from the first screen to the last? |
 
-Do not average the weaknesses away. **It is not ready** while concept, art direction, composition, imagery or the moment is under 7, access or implementation has an open fault, or a screen is there that you would skip when showing it to somebody. If time or material does not allow better, say so plainly in the report instead of raising the mark.
+Do not average the weaknesses away. **It is not ready** while concept, form, art direction, composition, imagery or the signature is under 7, access or implementation has an open fault, or a screen is there that you would skip when showing it to somebody. If time or material does not allow better, say so plainly in the report instead of raising the mark. More effects do not raise it either: a page that has become more complicated and not more worth telling has got worse.
 
 ## Reviewing somebody else's page
 

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "polyhaven:natural_walnut_veneer",
+    "files": [
+      {
+        "file": "gyuto.webp",
+        "width": 1982,
+        "height": 362
+      },
+      {
+        "file": "nakiri.webp",
+        "width": 1739,
+        "height": 389
+      },
+      {
+        "file": "bread.webp",
+        "width": 2144,
+        "height": 308
+      }
+    ],
+    "title": "Natural Walnut Veneer",
+    "creator": "Jenelle van Heerden",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://polyhaven.com/a/natural_walnut_veneer",
+    "credit": "“Natural Walnut Veneer” by Jenelle van Heerden, CC0 1.0, via Poly Haven",
+    "generated": false,
+    "query": "walnut wood",
+    "changes": "Grain and colour of the handles, tinted. The knives themselves were rendered for this page from their measures; blade, ferrule and maker’s mark are not from a photograph."
+  },
+  {
+    "id": "polyhaven:black_walnut_veneer_02",
+    "files": [
+      {
+        "file": "petty.webp",
+        "width": 1496,
+        "height": 259
+      }
+    ],
+    "title": "Black Walnut Veneer 02",
+    "creator": "Jenelle van Heerden",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://polyhaven.com/a/black_walnut_veneer_02",
+    "credit": "“Black Walnut Veneer 02” by Jenelle van Heerden, CC0 1.0, via Poly Haven",
+    "generated": false,
+    "query": "walnut wood",
+    "changes": "Grain and colour of the handle, tinted red. The knife itself was rendered for this page from its measures."
+  },
+  {
+    "id": "ambientcg:Paper003",
+    "files": [
+      {
+        "file": "paper.webp",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "title": "Paper 003",
+    "creator": "ambientCG",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://ambientcg.com/a/Paper003",
+    "credit": "“Paper 003” by ambientCG, CC0 1.0, via ambientCG.com",
+    "generated": false,
+    "query": "paper",
+    "changes": "Made smaller, its colour taken away and its creases kept, so that it lies over any colour of sheet."
+  }
+]

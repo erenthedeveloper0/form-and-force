@@ -12,7 +12,7 @@ Ask a capable agent for a website and you often get good ideas drawn in flat col
 | **The best was never seen** | The model designs from memory, and memory is an average |
 | **Hard things are avoided** | A lit object, a dissolve, a scene that follows the scroll take an afternoon to get right, so a card takes their place |
 | **Nobody looked** | The page is judged from its code, or from one screenshot. The weak screen in the middle stays, because no one saw it |
-| **It stops early** | The first version that works is delivered |
+| **It stops early** | The first good idea is taken, and the first version that works is delivered |
 
 Instructions do not fix this. This skill tried: its [execution study](../research/EXECUTION_STUDY.md) measured that 0.4.0 built much the same page as Claude without it, and by 0.5.3 the answer had grown to nine mandatory stages, fifty-five scripts and a gate at the end. [Decisions](development/decisions.md) has the account.
 
@@ -24,9 +24,9 @@ Instructions do not fix this. This skill tried: its [execution study](../researc
 | **The best was never seen** | A **library** of <span data-count="screens">125</span> screens from <span data-count="sites">54</span> sites, found in words in a second, opened as pictures, measured so that one can be rebuilt; and <span data-count="moves">19</span> movements, with a command that films a live site |
 | **Hard things are avoided** | A small **kit** of parts that already work: liquid and handwritten type, galleries with weight, openings that become the page, a lit stage. One looks at a part moving, then takes it, changes it, joins two, keeps only its idea, or makes something else |
 | **Nobody looked** | **Eyes**: one command photographs every screen at three widths, for the agent to open and judge |
-| **It stops early** | A **second look**: a short text says what a jury would say, and asks for another round |
+| **It stops early** | A way to go past the first good idea: three sites that *work* differently before one is chosen. And a **second look**: a short text says what a jury would say, asks what one would remember tomorrow, and asks for another round |
 
-Everything is optional. The core instructions are about 1,600 words; the rest is read when its question comes up.
+Everything is optional. The core instructions are about 1,900 words; the rest is read when its question comes up.
 
 ## What it is not
 

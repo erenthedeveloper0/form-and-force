@@ -9,17 +9,19 @@
 // Writes desktop.jpg, tablet.jpg, phone.jpg and scroll.jpg into --out (default .ff/look). In scroll.jpg each row is one join, or one
 // scene that is held, in five moments of the way down; --only scroll-phone films them on a phone. --at photographs one section only.
 // Prints FAULTS (broken for somebody: fix them), DETAILS (nearly right, measured: make it exact, or make it clearly different)
-// and ASKS (patterns worth a reason: decide). An ask is never an order.
+// and ASKS (patterns worth a reason: decide). An ask is never an order. BUILT says how each screen is made with its subject
+// taken away, which is how a visitor who has seen many sites sees it.
 // The pictures are the point; the list is not a verdict. Exit code 0 even when there are faults, 2 when nothing was seen.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launch, SCENE_GL, openTarget, sleep } from './browser.mjs';
-import { walk, montage, unreadable } from './capture.mjs';
+import { FLAT, walk, montage, unreadable } from './capture.mjs';
 import { waitSettled, CLIPPED_TEXT, IMAGE_FACTS } from './page_probes.mjs';
 import { DETAILS } from './details.mjs';
 import { filmJoins } from './joins.mjs';
+import { readSkeleton, WAY_ROUND } from './skeleton.mjs';
 import { optionError } from './input.mjs';
 
 const JOINS = { scroll: 'desktop', 'scroll-phone': 'phone' };
@@ -78,7 +80,7 @@ const bare = (f, W) => !f.media.some((m) => m.w * m.h > 900) && !f.type.some((t)
 
 async function one(browser, url, kind, out, { stops, at }) {
   const size = SIZES[kind], ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, hasTouch: kind !== 'desktop', isMobile: kind === 'phone' });
-  const page = await ctx.newPage(), errors = [];
+  const page = await ctx.newPage(), errors = []; await page.addInitScript(FLAT);
   page.on('pageerror', (e) => errors.push(`script error: ${e.message.split('\n')[0]}`));
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url().slice(0, 90)}`); });
   page.on('requestfailed', (r) => { if (!/ERR_ABORTED/.test(r.failure()?.errorText || '')) errors.push(`${r.failure()?.errorText} ${r.url().slice(0, 90)}`); });
@@ -86,12 +88,13 @@ async function one(browser, url, kind, out, { stops, at }) {
   await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))])); await sleep(1800); await waitSettled(page, 4000);
   const opened = await page.evaluate(() => !!document.querySelector('[data-ff="opening"]')).catch(() => false);
   const dir = path.join(out, kind); fs.rmSync(dir, { recursive: true, force: true });
-  let shot;
+  let shot, way = 0;
   if (at) {
     const el = page.locator(at).first(); await el.scrollIntoViewIfNeeded({ timeout: 5000 }); await sleep(1200); await waitSettled(page, 2000);
     fs.mkdirSync(dir, { recursive: true }); const file = path.join(dir, '01.jpg'); await page.screenshot({ path: file, type: 'jpeg', quality: 84 }); shot = { height: size.height, frames: [{ n: 1, file, type: [], media: [{ w: 100, h: 100 }] }] };
-  } else shot = await walk(page, { stops, dir, every: 0.92, wait: 550, ink: true });
+  } else { way = kind === 'desktop' ? await page.evaluate(WAY_ROUND).catch(() => 0) : 0; shot = await walk(page, { stops, dir, every: 0.92, wait: 550, ink: true }); }
   const facts = await page.evaluate(READ, { phone: kind === 'phone' });
+  if (kind === 'desktop' && !at) { const s = readSkeleton(shot.frames, way); facts.built = s.list; facts.asks.unshift(...s.asks); }
   const cut = await page.evaluate(CLIPPED_TEXT).catch(() => null), cutList = Array.isArray(cut) ? cut : cut?.samples || []; if (cutList.length) facts.faults.push(`letters cut off: ${cutList.slice(0, 3).map((c) => (typeof c === 'string' ? c : c.text || JSON.stringify(c))).join('; ').slice(0, 200)}`);
   facts.details = await page.evaluate(DETAILS, at).catch(() => []);
   const pics = await page.evaluate(IMAGE_FACTS).catch(() => ({ soft: [], distorted: [] })); if (pics.distorted.length) facts.faults.push(`pictures out of proportion: ${pics.distorted.slice(0, 2).join('; ')}`); if (pics.soft.length) facts.details.push(`pictures shown larger than their files, so they are soft: ${pics.soft.slice(0, 2).join('; ')}`);
@@ -146,6 +149,7 @@ async function main() {
   const wide = r.views[0], asks = [], faults = new Map(), details = new Map(), add = (to, f, k) => to.set(f, [...(to.get(f) || []), k]);
   if (wide) {
     if (!val('--at')) console.log(`\n${wide.frames.length} screens at ${wide.size.width}; ${wide.words} words; type: ${wide.fonts.join(', ')}; largest headline ${wide.largest} px`);
+    if (wide.built?.length) { const runs = []; wide.built.forEach((t, i) => { const last = runs.at(-1); if (last && last.t === t) last.to = i + 1; else runs.push({ t, from: i + 1, to: i + 1 }); }); console.log(`\nBUILT, without its subject\n${runs.map((r) => `  ${r.from === r.to ? r.from : `${r.from}-${r.to}`}  ${r.t}`).join('\n')}`); }
     if (wide.opened && !val('--at')) console.log(`The page has an opening, which these pictures leave out. See it: node motion_strip.mjs ${target} --trigger load --span 4000 --rate 1 --frames 12`);
     const empty = wide.frames.filter((f) => bare(f, wide.size.width)).map((f) => f.n); asks.push(...new Set(wide.asks)); if (empty.length > 1) asks.unshift(`screens ${empty.join(', ')} have neither a picture nor any large type. Pauses, or holes?`);
   }

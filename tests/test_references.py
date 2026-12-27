@@ -6,6 +6,7 @@ fields in the same order, so `grep -A 16 "^### Name"` returns a whole entry.
 The other references are pointed at by section number, so their Contents
 lists must match their numbered sections.
 """
+import json
 import re
 import unittest
 from pathlib import Path
@@ -91,6 +92,29 @@ class References(unittest.TestCase):
             with self.subTest(reference=ref.name):
                 self.assertEqual(re.findall(r"^(\d+)\. ", contents, re.M), heads)
                 self.assertEqual(heads, [str(i) for i in range(1, len(heads) + 1)], "sections must be numbered 1..n")
+
+
+class Core(unittest.TestCase):
+    """SKILL.md is read in every session, so it stays short, and what it and the references point at is there."""
+
+    SKILL = Path(ROOT, "skills", "form-and-force")
+    TEXTS = [SKILL / "SKILL.md", *sorted(REFS.glob("*.md"))]
+
+    def test_the_core_stays_short_and_has_its_eight_steps(self):
+        text = self.TEXTS[0].read_text(encoding="utf-8")
+        self.assertLess(len(text.split()), 2000, "move detail into a reference")
+        self.assertEqual(re.findall(r"^\*\*(\d+)\. .+?\*\*", text, re.M), [str(i) for i in range(1, 9)], "the site's landing page shows these eight")
+
+    def test_every_tool_part_and_section_named_exists(self):
+        kit = {e["id"] for e in json.loads((self.SKILL / "scripts" / "catalog.json").read_text(encoding="utf-8"))["entries"]}
+        for f in self.TEXTS:
+            text = f.read_text(encoding="utf-8")
+            with self.subTest(text=f.name):
+                self.assertEqual({t for t in re.findall(r"\b([a-z_]+\.mjs)\b", text) if not (self.SKILL / "scripts" / t).is_file()}, set(), "a tool that is not there")
+                for ids in re.findall(r"kit\.mjs (?:look|show|add) ((?:[a-z]+(?:-[a-z]+)*[ `]?)+)`", text):
+                    self.assertEqual(set(ids.split()) - kit, set(), "a part the kit does not have")
+                for number, ref in re.findall(r"\[[^\]]*§(\d+)\]\((?:references/)?([a-z-]+\.md)\)", text):
+                    self.assertRegex((REFS / ref).read_text(encoding="utf-8"), rf"(?m)^## {number}\. ", f"{ref} has no section {number}")
 
 
 if __name__ == "__main__":

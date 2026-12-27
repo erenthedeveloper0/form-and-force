@@ -8,6 +8,10 @@ import { sleep, dataUri, renderHtml, esc } from './browser.mjs';
 import { waitSettled } from './page_probes.mjs';
 import { COVERED } from './details.mjs';
 
+// Installed before the page loads: remembers which canvases are flat, because only of those one may ask later whether anything
+// is drawn on them (a WebGL canvas looks empty between two frames, and asking an unused one for a context would claim it).
+export const FLAT = () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { const c = get.call(this, kind, ...more); if (kind === '2d' && c) this.__flat = true; return c; }; };
+
 // What stands on the screen now, in shares of the screen, so a layout can be rebuilt at any size: the lines of type that
 // carry it, and the pictures, films and canvases. Runs in the page.
 export const SCREEN = () => {
@@ -17,6 +21,8 @@ export const SCREEN = () => {
     for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); if (c.visibility === 'hidden' || c.display === 'none' || +c.opacity < 0.1) return false; }
     return true;
   };
+  // A canvas kept ready for sparks or crumbs, with nothing on it, is no picture.
+  const blank = (el) => { if (!el.__flat || !el.width || !el.height) return false; const c = document.createElement('canvas'), n = 24; c.width = c.height = n; const x = c.getContext('2d'); try { x.drawImage(el, 0, 0, n, n); return x.getImageData(0, 0, n, n).data.every((v, k) => k % 4 !== 3 || v < 6); } catch { return false; } };
   const type = [], media = [];
   for (const el of document.querySelectorAll('body *')) {
     const tag = el.tagName.toLowerCase();
@@ -24,13 +30,13 @@ export const SCREEN = () => {
     const r = el.getBoundingClientRect(); const c = getComputedStyle(el);
     const bg = /url\(/.test(c.backgroundImage);
     if (['img', 'video', 'canvas', 'svg', 'iframe'].includes(tag) || bg) {
-      if (r.width * r.height > W * H * 0.004 && seen(el, r)) media.push({ what: bg ? 'background' : tag, x: pc(r.left, W), y: pc(r.top, H), w: pc(r.width, W), h: pc(r.height, H), ratio: Math.round((r.width / r.height) * 100) / 100, radius: parseFloat(c.borderRadius) || 0 });
+      if (r.width * r.height > W * H * 0.004 && seen(el, r) && !(tag === 'canvas' && blank(el))) media.push({ what: bg ? 'background' : tag, x: pc(r.left, W), y: pc(r.top, H), w: pc(r.width, W), h: pc(r.height, H), ratio: Math.round((r.width / r.height) * 100) / 100, radius: parseFloat(c.borderRadius) || 0 });
       continue;
     }
     const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').replace(/\s+/g, ' ').trim();
     if (!own || !seen(el, r)) continue;
     const size = parseFloat(c.fontSize);
-    type.push({ text: own.slice(0, 60), font: c.fontFamily.split(',')[0].replace(/["']/g, ''), size: Math.round(size), vw: pc(size, W), weight: +c.fontWeight, leading: c.lineHeight === 'normal' ? 'normal' : Math.round((parseFloat(c.lineHeight) / size) * 100) / 100, tracking: Math.round((parseFloat(c.letterSpacing) || 0) / size * 1000) / 1000, x: pc(r.left, W), y: pc(r.top, H), w: pc(r.width, W), colour: c.color });
+    type.push({ text: own.slice(0, 60), font: c.fontFamily.split(',')[0].replace(/["']/g, ''), size: Math.round(size), vw: pc(size, W), weight: +c.fontWeight, leading: c.lineHeight === 'normal' ? 'normal' : Math.round((parseFloat(c.lineHeight) / size) * 100) / 100, tracking: Math.round((parseFloat(c.letterSpacing) || 0) / size * 1000) / 1000, x: pc(r.left, W), y: pc(r.top, H), w: pc(r.width, W), align: c.textAlign, colour: c.color });
   }
   const at = document.elementsFromPoint(W * 0.5, H * 0.5).map((e) => getComputedStyle(e).backgroundColor).find((x) => x && !/, 0\)$|transparent/.test(x));
   type.sort((a, b) => b.size - a.size); media.sort((a, b) => b.w * b.h - a.w * a.h);

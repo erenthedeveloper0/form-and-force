@@ -1,9 +1,12 @@
 # Examples
 
-Thirteen pages. They were not made in the same way, and each says how it was made and what is weak in it.
+Sixteen pages. They were not made in the same way, and each says how it was made and what is weak in it.
 
 | Page | What it is | How it was made | From the kit |
 |---|---|---|---|
+| [Hedda Amsel](#hedda-amsel) | A translator, and one sentence in five drafts | By hand, while 0.8.0 was developed | Nothing |
+| [Okay](#okay) | An agency whose page does what one says | By hand, while 0.8.0 was developed | Nothing |
+| [Eggen](#eggen) | Four kitchen knives, and a page they go through | By hand, while 0.8.0 was developed | Nothing |
 | [Low Light](#low-light) | A lighthouse to sleep in, four pages | By hand, while 0.7.3 was developed | Three parts, two of them joined |
 | [Hester Rook](#hester-rook) | A woman who cuts letters in stone | By hand, while 0.7.3 was developed | One part as it is, and one function of another |
 | [Foul Weather](#foul-weather) | A film company that needs bad weather | By hand, while 0.7.3 was developed | One part, as it is |
@@ -18,7 +21,7 @@ Thirteen pages. They were not made in the same way, and each says how it was mad
 | [Vakt](#vakt) | An AI product for coast radio stations | By hand, while 0.6.1 was developed | Nothing |
 | [Skur](#skur) | A brand with one raincoat | By hand, while 0.6.1 was developed | Five parts, joined, and one thing made for it |
 
-**What "by hand" means.** All but Pegs were made on 2026-12-25 and 26 by the model that was working on the skill, following the skill, and looked at and corrected many times. They were used to find faults in it, and found many. The three of 0.7.2 were made to try the skill's optional question, one for each answer, and every command they ran was written down: the first and the third never touched the library or the web's galleries, the second asked Awwwards once and filmed three of the sites it named. The three of 0.7.3 were made to try its new parts on sites that need different things, and each says what became of every part the kit named. All of them show what the skill's method and parts can lead to. They do not show what one sentence gives you, nobody but their maker has judged them, and they are not part of the [comparison with Claude alone](../docs/development/evaluation.md).
+**What "by hand" means.** All but Pegs were made between 2026-12-25 and 27 by the model that was working on the skill, following the skill, and looked at and corrected many times. They were used to find faults in it, and found many. The three of 0.7.2 were made to try the skill's optional question, one for each answer, and every command they ran was written down: the first and the third never touched the library or the web's galleries, the second asked Awwwards once and filmed three of the sites it named. The three of 0.7.3 were made to try its new parts on sites that need different things, and each says what became of every part the kit named. The three of 0.8.0 were made to try its way to a direction, on subjects none of the others had: each had to *work* in another way than sites of its trade do, and not only look different. Their first row says what that usual site would be. All of them show what the skill's method and parts can lead to. They do not show what one sentence gives you, nobody but their maker has judged them, and they are not part of the [comparison with Claude alone](../docs/development/evaluation.md).
 
 All are samples: the people, companies, products and prices are invented, and the pages say so.
 
@@ -29,6 +32,59 @@ The pages use JavaScript modules, which a browser does not load from disk:
 ```bash
 python3 -m http.server --directory examples 8000   # then http://localhost:8000/austre/site/
 ```
+
+## Hedda Amsel
+
+![Nine bands of colour run across the screen like the stripes of a flag. On each stands one word of a German sentence at the left and its English word at the right](amsel/first-screen.webp)
+
+![The same bands later: they cross in the middle and arrive in another order. The black band, trotzdem, ends in the air as a full stop](amsel/in-use.webp)
+
+| | |
+|---|---|
+| The site everybody would get | A quiet page with a serif, a portrait, a list of books with their covers, a quotation, and "Let’s work together" |
+| The idea | Translating is putting things in another order until nothing is lost. The page is one sentence, and every word of it is a band |
+| The signature | One scrolls through five drafts, and the bands cross, part, get thinner and find their place. In the last one *trotzdem* has no word any more: it is the full stop. Then the visitor drags the words into an order of their own, and is told what that order says |
+| How far it reaches | The titles further down are ribbons of the same kind, whose words change sides. Her page of text is a true standard page, thirty lines of sixty characters, and costs what such a page costs. At the end all bands run into one full stop. The way round stands in the footnote |
+| Found in the kit | `live-sentence`, `the-sentence-is-the-control` and `ghost-answer-form`, for a sentence the visitor changes. In them one changes a *value*, and here one changes the order. For bands that run through the whole page and for an end that gathers them it had nothing |
+| Taken | Nothing |
+| Seen and mended | Words ran over each other while a draft changed. A word could not be dragged to the first place. The opening counted frames and left a slow machine in front of a white page for seconds; it runs by the clock now. Without JavaScript the sample page was empty |
+| Weak in it | Who reads no German gets half of it, and only the footnotes help. After the drafts the page becomes a well-set page and no more. On a phone, in the middle of a change, a word is hard to read for a moment |
+
+## Okay
+
+![A green screen with enormous round letters: You say it. We do it. Below them a black bar with a field in the same letters: Say something](okay/first-screen.webp)
+
+![The letters have run together into a ring that turns round a white hole. In the field stands: Let's circle back](okay/in-use.webp)
+
+| | |
+|---|---|
+| The site everybody would get | A large claim, a film of the work, a grid of cases, four values, the logos of clients, faces, and "Let’s talk" |
+| The idea | The agency does what clients say, to the letter. So does the page |
+| The signature | A field at the foot of the screen in which remarks are typed as one scrolls: the logo gets bigger, everything pops, moves a bit to the left, makes room for white space, circles back, folds. Then it is the visitor's turn, and the page obeys: any colour that CSS knows, bigger, upside down, Comic Sans, less. What it does not know becomes a letter to the agency |
+| How far it reaches | The field stays to the end. The three jobs do what their sentence says: heads turn after a hat, a lolly stops the traffic until it has melted, a bar is raised by eleven metres. Each of the six people has the sentence they hear most, and pressing it does it to the page |
+| Found in the kit | `unfold` and `folded-plan`, for the page that folds: right for a sheet with something on it, and here the page itself folds at the edge of the screen. For a page that obeys a sentence it named `part-lines` and `beds-from-above`, which is a miss: there is nothing for it |
+| Taken | Nothing |
+| Seen and mended | Long remarks did not fit into their own field. "Less" left an empty page. On a phone there was no way round at all. Without JavaScript the jobs were empty boxes |
+| Weak in it | It is a joke, and somebody who does not work with clients gets only the outside of it. The jobs are drawn, simply, and are no proof that anybody can do anything. The field knows some hundred words and twenty-six things to do, and turns the rest into a letter |
+
+## Eggen
+
+![A sheet of salmon-coloured paper printed with the word PAPER as high as half the screen. A forged knife with a hammered blade and a walnut handle lies across it](eggen/first-screen.webp)
+
+![The knife has been pulled to the right. Behind its tip the sheet has come apart along a slanting line, and the next sheet, violet, shows through the cut](eggen/in-use.webp)
+
+| | |
+|---|---|
+| The site everybody would get | A knife on black, turning slowly; sparks from the forge; a portrait of the smith; steel, angle and hardness in three columns; add to basket |
+| The idea | None of her knives leaves before it has gone through a sheet of paper. This is the paper |
+| The signature | The way to the next knife is through the sheet that lies on top. One takes the knife by its handle and pulls, or scrolls, or presses Enter, and the page parts where the blade was. The tip follows the hand as a cart follows its shaft |
+| How far it reaches | It is how the site is built: without the cut there is no second sheet. Each knife cuts in its own way: one long slant, falling chops, thin slices, a wave with crumbs. The menu is printed on the sheet and is cut with it. The last sheet, FINGERS, stays whole, and on it lie the remains of the others with the lines the visitor cut |
+| Found in the kit | For "the visitor cuts the page in two" the search named `ghost-answer-form`, which is a miss, and further off `lens` and `cut-and-whole`: one shows a second picture underneath, the other cuts a vase. `the-hang` would show the knives at their true size on a wall, which is a shop window and not this |
+| Taken | Nothing |
+| Seen and mended | The giant word lay over the menu, which could not be pressed. The keyboard pushed the whole stage sideways. Between the uncut pieces of a sheet there were hairlines, and under them shadows that nothing threw |
+| Weak in it | The header is an ordinary row of links until it is cut. The knives are rendered, and a smith would see it at the edge. After the third sheet one knows what comes, and only the way of cutting is new. On a phone most of the first knife's handle is off the screen, and the second lies on the C of CABBAGE |
+
+Eggen's knives are drawn by a script from their length, height and grind in millimetres. The wood of the handles and the paper are scans under CC0 from Poly Haven and ambientCG. Amsel and Okay hold no picture at all; everything in them is drawn by the page.
 
 ## Low Light
 

@@ -22,7 +22,7 @@ Work as a motion designer first and an engineer second: decide what moves, why, 
 
 A movement that does none of these is left out. Fading up every block as it enters is the commonest sign of a page nobody directed; it also hides content. Text may simply be there.
 
-**A budget.** One great scene, two or three supporting ones, quiet answers everywhere. The great one gets the pin, the timeline and most of the time. After a scene, a still screen: what follows a movement is seen against it. On some subjects the budget is nothing but good answers, and that is a decision too.
+**A budget.** One great scene, or one great behaviour that is in everything; two or three supporting ones; quiet answers everywhere. The great one gets the pin, the timeline and most of the time. After a scene, a still screen: what follows a movement is seen against it. On some subjects the budget is nothing but good answers, and that is a decision too.
 
 ## 2. The cast and the score
 
@@ -90,11 +90,25 @@ What strong ones have in common:
 - **It comes back.** The gesture of the opening is used once more in the page: in a list, in a hover, at the end.
 - **A number only if it means something** where it stops: the weight, the year, the pieces that have arrived.
 
-**It is honest and short.** Its state follows what has truly arrived, a failure counts as done, there is a longest time, and a key or a click ends it. From the first movement to a page one can use: about two and a half seconds when everything is there at once, three and a half as a rule. Once in a session, and not at all when the page is ready anyway or people come back daily.
+**It is honest and short.** Its state follows what has truly arrived, a failure counts as done, there is a longest time, and a key or a click ends it. From the first movement to a page one can use: about two and a half seconds when everything is there at once, three and a half as a rule. It runs by the clock and not by frames, or a slow machine waits longest. Once in a session, and not at all when the page is ready anyway or people come back daily.
 
 `opening` in the kit does the honest part and the way to the place; what stands inside it is yours. `carved-bar`, `from-the-edge`, `liquid-mark`, `marbled`, `darkroom`, `held-to-light` and `slit-sheet` can stand there and are finished when the page is; `dots-to-works` is an opening by itself. `kit.mjs look opening carved-bar from-the-edge dots-to-works` shows them as the page loads. `--ff-loaded` runs from 0 to 1 for whatever you draw yourself.
 
 ## 6. From one thing to the next
+
+**First decide what the scroll is on this page.** One answer for the whole of it, before any single join: the wheel means something here, as a handle does.
+
+| The scroll is | So on the way down | Take care |
+|---|---|---|
+| **A walk** | One place, a camera that goes through it; sections are stops | Words stand still while they are read |
+| **A clock** | Time passes in one frame: light, growth, wear, years | Something must be different at every stop, also in a still |
+| **A depth** | Down, in, under; the ground is the same all the way | Say how deep one is, and give a way back up |
+| **A hand** | It takes away, unfolds, winds up, sorts, lays down | What has been done stays done, and scrolling back undoes it |
+| **A making** | One thing is assembled from the first screen to the last | Each part must be worth its own screen |
+| **A line of thought** | One sentence or drawing goes on through every section | The line never waits for the pictures |
+| **Only a page** | It is read; cuts, and one great scene | Then the signature lies elsewhere, and is stronger for it |
+
+What the scroll does at the first screen it does at the last, further on. Five effects in five sections are none.
 
 A transition is made of what both sides have in common. Find that first; the effect follows. If there is nothing in common, cut.
 
@@ -133,7 +147,7 @@ Between pages: one shared picture (`@view-transition { navigation: auto }`) tell
 | An object or a place | Three.js |
 | A hand that throws, drags, pulls | Pointer events and a spring; real inertia, real limits |
 
-The lowest row that carries the idea is the right one.
+Go down the list as far as the idea asks, and no further. Choosing the idea by the row one can write quickest is how pages come to look alike.
 
 ## 8. Held in every scene
 

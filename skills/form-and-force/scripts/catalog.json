@@ -81,7 +81,7 @@
     "gsap"
    ],
    "also": "route change, page change, curtain, wipe, barba, view transition, leaving a page, between two pages, from one page to the next, page transitions",
-   "asks": "the site feels like one continuous place; seamless navigation from page to page; no white flash between pages",
+   "asks": "the site feels like one continuous place; seamless navigation from page to page; no white flash between pages; turning from page to page is a movement one feels; doors, curtains, shutters between pages",
    "reach": "site"
   },
   {
@@ -140,7 +140,11 @@
     "canvas2d"
    ],
    "also": "zoom through letters, fly through the logo, window, door, porthole, text as a mask, zoom into, enter the picture, pull back, camera moves out, keyhole, cut-out letters, reveal through a word, through a wall, walk through a wall, into the room, enter a building, step inside",
-   "asks": "something unforgettable for the first screen; go through the picture into the next scene; enter the building; cinematic scroll; depth; a threshold"
+   "asks": "something unforgettable for the first screen; go through the picture into the next scene; enter the building; cinematic scroll; depth; a threshold; the scroll is a walk through walls and doors; letters large enough to go through",
+   "joins": {
+    "staged-subject": "the picture one enters goes on as the subject of the page",
+    "liquid-mark": "the hole is the mark, and it closes again behind the reader"
+   }
   },
   {
    "id": "long-take",
@@ -198,10 +202,11 @@
     "scrolltrigger"
    ],
    "also": "horizontal scroll, sideways, horizontal project gallery, tracking shot, parallax gallery, dolly, timeline of a year, filmstrip, walk past the work, side scrolling",
-   "asks": "show projects in an unusual way; depth and camera movement between pictures; one continuous shot; not a grid; walk along the work",
+   "asks": "show projects in an unusual way; depth and camera movement between pictures; one continuous shot; not a grid; walk along the work; the scroll is a walk past things; the site goes sideways like a street",
    "rather": {
     "crossing-names": "there are few works, each with a picture that fills a screen, and the names matter"
-   }
+   },
+   "reach": "page"
   },
   {
    "id": "flow-round",
@@ -251,7 +256,7 @@
     "scrolltrigger"
    ],
    "also": "text wrap, wrap around an object, shape-outside, falling product, magazine layout, type and image together, drop the product through the text, runaround, lines move away, text moves aside",
-   "asks": "layered images and type; editorial layout where text and object touch; the paragraph makes room for the thing; playful, magazine; an insect, a fish or a leaf goes through the text"
+   "asks": "layered images and type; editorial layout where text and object touch; the paragraph makes room for the thing; playful, magazine; an insect, a fish or a leaf goes through the text; an animal walks through the poem and the words make way"
   },
   {
    "id": "hung-line",
@@ -301,7 +306,7 @@
     "handwriting"
    ],
    "also": "curved text, text on a path, wavy text, swinging, rope, string, banner, washing line, bunting, elastic type, physics text, living type, headline that is alive, letters that move",
-   "asks": "typography with weight; type that hangs, swings and answers to the hand; playful headline; festival, circus, laundry, sailing"
+   "asks": "typography with weight; type that hangs, swings and answers to the hand; playful headline; festival, circus, laundry, sailing; the headline answers what the visitor does; words with weight that react to a touch"
   },
   {
    "id": "menu-bands",
@@ -348,7 +353,7 @@
     "css"
    ],
    "also": "menu overlay, fullscreen menu, full screen navigation, burger menu, hamburger, site navigation, accordion menu",
-   "asks": "a menu that is an experience of its own; navigation with pictures; opening the menu is a moment",
+   "asks": "a menu that is an experience of its own; navigation with pictures; opening the menu is a moment; a menu worth opening for its own sake; the way round is as strong as the pages",
    "reach": "site",
    "rather": {
     "live-covers": "the pages exist and each has a first screen worth showing",
@@ -408,7 +413,12 @@
     "scrolltrigger"
    ],
    "also": "product travels between sections, sticky picture, moving image, persistent object, picture that follows the reader, one image through several scenes",
-   "asks": "one thing stays while the page changes around it; tell what a product does in chapters; the object is the main character"
+   "asks": "one thing stays while the page changes around it; tell what a product does in chapters; the object is the main character; one image goes with the reader from the first screen to the last; the whole page happens to one picture",
+   "reach": "page",
+   "joins": {
+    "to-drawing": "on its last seat the picture is its own drawing",
+    "disperse": "the subject goes to pieces and arrives as the next one"
+   }
   },
   {
    "id": "path-traveller",
@@ -463,7 +473,8 @@
     "svg"
    ],
    "also": "route, journey, moving marker, delivery, trip, travel map, hike, walk, mountain, river, supply chain, from farm to table, map of a route, ferry, race, a line that follows the reader, progress along a line",
-   "asks": "follow one thing on its way; from far to near; a journey told by scrolling; supply chain, expedition, river, delivery"
+   "asks": "follow one thing on its way; from far to near; a journey told by scrolling; supply chain, expedition, river, delivery; the scroll is a journey with stops; the site is a road",
+   "reach": "page"
   },
   {
    "id": "open-plane",
@@ -520,7 +531,8 @@
     "flip"
    ],
    "also": "infinite canvas, moodboard, pan around, drag in all directions, scattered pictures",
-   "asks": "an archive one can wander through; explore freely; no order; a table full of things; gallery with weight; curiosity, collection"
+   "asks": "an archive one can wander through; explore freely; no order; a table full of things; gallery with weight; curiosity, collection; visitors find their own way and no two visits are the same; the site is a surface and not a list",
+   "reach": "page"
   },
   {
    "id": "one-of-many",
@@ -577,7 +589,11 @@
     "scrolltrigger"
    ],
    "also": "photo wall, zoom into one picture, mosaic, crowd to one, zoom out from a picture, wall of photographs",
-   "asks": "from the many to the one; scale; a crowd of pictures and then a person; the size of an archive made felt; cinematic camera move"
+   "asks": "from the many to the one; scale; a crowd of pictures and then a person; the size of an archive made felt; cinematic camera move; fall into one picture; find the one among all of them",
+   "reach": "page",
+   "joins": {
+    "coil": "the wall one steps out of is a round one"
+   }
   },
   {
    "id": "plate-register",
@@ -625,7 +641,7 @@
     "css"
    ],
    "also": "print, cmyk, riso, misregistration, screen print, press",
-   "asks": "feels printed; made by a press; colours that come together; print shop, poster, magazine, risograph"
+   "asks": "feels printed; made by a press; colours that come together; print shop, poster, magazine, risograph; the page is a printed thing; it is printed while one looks"
   },
   {
    "id": "to-drawing",
@@ -725,7 +741,7 @@
     "css"
    ],
    "also": "inline list, accordion in text, expanding names, clients in a paragraph, text that opens, paragraph with pictures inside",
-   "asks": "a list of services that is beautiful to look at; clients or names without logos; the text opens where one asks"
+   "asks": "a list of services that is beautiful to look at; clients or names without logos; the text opens where one asks; an unexpected way to set out services, people or clients; the list is one paragraph"
   },
   {
    "id": "view-travel",
@@ -778,7 +794,8 @@
     "css"
    ],
    "also": "hotspots, parts of a product, annotated picture, features on a photo, anatomy",
-   "asks": "present features without feature cards; explain one thing in one picture; go close to each part; technical and calm"
+   "asks": "present features without feature cards; explain one thing in one picture; go close to each part; technical and calm; the text takes one to places in one enormous photograph",
+   "reach": "page"
   },
   {
    "id": "letter-flood",
@@ -890,7 +907,7 @@
     "scrolltrigger"
    ],
    "also": "sky, clouds, descend, plane, weather, fog, flying down, landing from above",
-   "asks": "arrive from above; weather between two chapters; airy, vast, quiet; aviation, mountains, travel, an island"
+   "asks": "arrive from above; weather between two chapters; airy, vast, quiet; aviation, mountains, travel, an island; the scroll is a descent; sink through layers of weather"
   },
   {
    "id": "split-flap",
@@ -1104,9 +1121,13 @@
     "css"
    ],
    "also": "calculator, fill in the blanks, quote, estimate, mad libs, natural language form, price calculator, price for so many people and nights, booking request in a sentence",
-   "asks": "ask for a quote without a form; price that answers; conversational; booking a room, a crew, a van; a price or a saving that depends on how large it is",
+   "asks": "ask for a quote without a form; price that answers; conversational; booking a room, a crew, a van; a price or a saving that depends on how large it is; the price is a sentence one can change; the offer answers as one talks; say what one wants in words and the thing changes",
    "rather": {
     "ghost-answer-form": "something has to be sent"
+   },
+   "joins": {
+    "cut-and-whole": "a word changed in the sentence changes the thing",
+    "studio": "a word changed in the sentence changes the thing under the lamp"
    }
   },
   {
@@ -1152,7 +1173,12 @@
    ],
    "also": "intro, intro animation, first visit, splash screen, loading screen, page load, percent counter, logo reveal, entrance, start of the site, welcome screen, spinner, before the site appears",
    "asks": "a loading screen that turns into the first screen; preloader that becomes the hero; the wait is part of the page; an entrance with a beginning and an end; fashion brand preloader with photographs",
-   "reach": "site"
+   "reach": "site",
+   "joins": {
+    "carved-bar": "the wait cuts the name",
+    "marbled": "the wait mixes the ground the page then stands on",
+    "darkroom": "the wait develops the first picture"
+   }
   },
   {
    "id": "procession",
@@ -1207,7 +1233,7 @@
     "slider"
    ],
    "also": "parade, conveyor belt, floating objects, products moving past, one after another, cut-out objects, clothes line, things float across the logo, marching, hero carousel, rolling past, carousel of products",
-   "asks": "products that walk through the picture; a parade of things; humour; food, toys, kitchen, fashion looks; surreal and light"
+   "asks": "products that walk through the picture; a parade of things; humour; food, toys, kitchen, fashion looks; surreal and light; the people or things of a house walk past; a team as a parade"
   },
   {
    "id": "waterline",
@@ -1450,7 +1476,7 @@
     "css"
    ],
    "also": "split screen gallery, exquisite corpse, mix and match pictures, halves that slide in opposite directions, split slider, horizon, collage of landscapes, two places in one image, two photographs joined",
-   "asks": "impossible landscapes; two places in one picture; surprise on scroll; travel, climate, architecture, fashion top and bottom; cinematic"
+   "asks": "impossible landscapes; two places in one picture; surprise on scroll; travel, climate, architecture, fashion top and bottom; cinematic; two worlds that meet; what belongs together finds itself while one scrolls"
   },
   {
    "id": "from-the-edge",
@@ -1539,7 +1565,7 @@
     "gsap"
    ],
    "also": "dots, circles, dot grid, dotted loader, colour samples, swatches, points, bubbles, morph into images, image preloader, thumbnails, from dots to pictures, rotate row to column",
-   "asks": "a preloader for a photographer, an illustrator, a design studio, a gallery; the loader becomes the list of projects; portfolio entrance with many pictures; progress shown by the images that arrived; colourful but quiet"
+   "asks": "a preloader for a photographer, an illustrator, a design studio, a gallery; the loader becomes the list of projects; portfolio entrance with many pictures; progress shown by the images that arrived; colourful but quiet; the wait is already the index"
   },
   {
    "id": "word-on-the-line",
@@ -1586,7 +1612,10 @@
     "gsap"
    ],
    "also": "stretched letters, long letters, elastic type, variable height letters, kinetic typography, tide, elevation profile, waveform, curve, line chart headline, graph, temperature, sound wave, letters like bars, chart made of type, mountain ridge, hill, hillside, slope, roof line, skyline, letters standing on something",
-   "asks": "a harbour, a mountain railway, a bike race, a weather service, an energy company, a music label; data as the hero; a headline driven by a real measurement; numbers people can feel; type that means something; a first screen nobody has seen; letters or houses standing on the ridge of a photograph; steep ground"
+   "asks": "a harbour, a mountain railway, a bike race, a weather service, an energy company, a music label; data as the hero; a headline driven by a real measurement; numbers people can feel; type that means something; a first screen nobody has seen; letters or houses standing on the ridge of a photograph; steep ground",
+   "joins": {
+    "path-traveller": "the curve the word stands on is then the way down the page"
+   }
   },
   {
    "id": "hand-over",
@@ -1631,7 +1660,11 @@
     "gsap"
    ],
    "also": "objects fly into the interface, inline images in text, drop into place, land in slots, from chaos to order, sorted into, scattered things get organised, calendar, planner, board, basket, dashboard filled, sentence with pictures, falling objects",
-   "asks": "software that brings order into real things; show what the product does without a feature grid; between the claim and the interface; a planner, a warehouse app, a meal box, a removal firm; problem then solution in one movement; how it works in one look"
+   "asks": "software that brings order into real things; show what the product does without a feature grid; between the claim and the interface; a planner, a warehouse app, a meal box, a removal firm; problem then solution in one movement; how it works in one look; the ingredients leave the recipe and land on the plate",
+   "joins": {
+    "procession": "the things leave the sentence and walk on",
+    "drawer": "the things of the sentence go into their folders"
+   }
   },
   {
    "id": "bar-to-end",
@@ -1674,7 +1707,7 @@
     "gsap"
    ],
    "also": "sticky bar, floating bar, pill navigation, dock, floating button, bottom bar, call to action, contact, closing screen, big footer, giant wordmark, mobile menu, expands into footer, booking bar, full screen menu",
-   "asks": "an ending people remember; the footer as a last scene; booking that is always at hand; navigation that does not cover the page; menu and footer are the same thing; close the page with one action",
+   "asks": "an ending people remember; the footer as a last scene; booking that is always at hand; navigation that does not cover the page; menu and footer are the same thing; close the page with one action; an ending that was there all along; the footer is the menu grown up",
    "reach": "site",
    "rather": {
     "track-mark": "the name itself should become the ending"
@@ -1722,7 +1755,11 @@
     "gsap"
    ],
    "also": "folder, folders, file, files, dossier, filing cabinet, archive, records, tabs, case file, index cards, binder, stack of cards, accordion alternative, documents, evidence, register",
-   "asks": "an archive, a museum, a detective story, a law firm, a research group; case studies one opens like files; long reads behind an index; a few projects with a lot to say each; services told as dossiers; a menu that feels like an object"
+   "asks": "an archive, a museum, a detective story, a law firm, a research group; case studies one opens like files; long reads behind an index; a few projects with a lot to say each; services told as dossiers; a menu that feels like an object; rummage through an archive; the site is a piece of furniture one opens",
+   "reach": "page",
+   "joins": {
+    "light-table": "what one takes out of the folder lies on the table"
+   }
   },
   {
    "id": "studio",
@@ -1774,7 +1811,8 @@
     "webgl"
    ],
    "also": "3d object turning, rotate, spin a product, photo studio, turntable, three.js scene, render, showroom, product turned while it is explained, 360, product viewer, spinning product, 3d product, 3d object",
-   "asks": "one object in beautiful light; hero with a single object; a product nobody has photographed yet; turn it while it is explained; hardware, furniture, a bottle, a watch; launch of a device"
+   "asks": "one object in beautiful light; hero with a single object; a product nobody has photographed yet; turn it while it is explained; hardware, furniture, a bottle, a watch; launch of a device",
+   "reach": "page"
   },
   {
    "id": "image-dissolve",
@@ -1875,7 +1913,7 @@
     "webgl"
    ],
    "also": "brush away, scratch, reveal under the cursor, x-ray, second picture underneath, before and after, night and day, compare two pictures, two states of one view, fog on a window",
-   "asks": "an organic reveal under the hand; one photograph melts into another; a hero that answers to touch; what lies under the surface; restoration, skin, water, day and night"
+   "asks": "an organic reveal under the hand; one photograph melts into another; a hero that answers to touch; what lies under the surface; restoration, skin, water, day and night; a reveal for the curious; the first touch does something unexpected"
   },
   {
    "id": "lens",
@@ -1929,7 +1967,7 @@
     "webgl"
    ],
    "also": "magnifier, zoom in, detail, loupe, inspect, look closely, magnify, zoom on a painting, x-ray, see the detail",
-   "asks": "look closely; the craft is in the detail; let people inspect a painting, a fabric, a map; precision; a secret in a picture for those who look closely"
+   "asks": "look closely; the craft is in the detail; let people inspect a painting, a fabric, a map; precision; a secret in a picture for those who look closely; a hidden layer for those who look closer; look inside the thing"
   },
   {
    "id": "disperse",
@@ -2477,7 +2515,12 @@
     "webgl"
    ],
    "also": "folded map, folding paper, leaflet, brochure, origami",
-   "asks": "paper that unfolds; a map, a letter, an invitation; tactile opening; something one is handed"
+   "asks": "paper that unfolds; a map, a letter, an invitation; tactile opening; something one is handed; the site is one sheet that is opened; it behaves like something printed and folded",
+   "reach": "page",
+   "joins": {
+    "tracing-sheets": "each fold is a sheet that can be lifted off",
+    "path-traveller": "the opened sheet is the map and the route runs over it"
+   }
   },
   {
    "id": "growth-rings",
@@ -2525,7 +2568,7 @@
     "observer"
    ],
    "also": "tree rings, wood, age, history as circles, cross-section",
-   "asks": "tell the history of a company without a timeline; age one can see; heritage, vineyard, forest, joinery"
+   "asks": "tell the history of a company without a timeline; age one can see; heritage, vineyard, forest, joinery; the years of a house as something one can touch"
   },
   {
    "id": "cut-and-whole",
@@ -2576,7 +2619,7 @@
     "observer"
    ],
    "also": "section drawing, cutaway, pottery, bowl, bottle, turned object",
-   "asks": "what is inside; honest about how it is made; pottery, glass, lamps; turn and cut open"
+   "asks": "what is inside; honest about how it is made; pottery, glass, lamps; turn and cut open; see inside the thing without opening it"
   },
   {
    "id": "woven-name",
@@ -2622,7 +2665,7 @@
     "observer"
    ],
    "also": "textile, weaving, fabric pattern, loom, threads, rug, carpet",
-   "asks": "identity made from a name; textile brand; a pattern that belongs to one person; personal, made to order"
+   "asks": "identity made from a name; textile brand; a pattern that belongs to one person; personal, made to order; the site is made of the maker's own material"
   },
   {
    "id": "liquid-mark",
@@ -2726,7 +2769,10 @@
     "script"
    ],
    "also": "autograph, handwritten note, signing, pen, cursive, calligraphy, brush lettering, letter, thank you note",
-   "asks": "a human hand; signed by somebody; intimate, personal; a dedication, a signature under a promise; perfume house, tailor, author, restaurant"
+   "asks": "a human hand; signed by somebody; intimate, personal; a dedication, a signature under a promise; perfume house, tailor, author, restaurant",
+   "joins": {
+    "ghost-answer-form": "the thanks are written by hand"
+   }
   },
   {
    "id": "coil",
@@ -2785,7 +2831,8 @@
     "slider"
    ],
    "also": "cylinder gallery, helix, 3d carousel, circular gallery, spinning photographs, endless gallery, wheel of pictures, curved wall, panorama, the cursor turns the gallery",
-   "asks": "a gallery with weight and physics; pictures in space that turn under the hand; immersive portfolio; fashion lookbook, record covers"
+   "asks": "a gallery with weight and physics; pictures in space that turn under the hand; immersive portfolio; fashion lookbook, record covers; walk round among the works; the index is a room one stands in the middle of",
+   "reach": "page"
   },
   {
    "id": "cut-paper",
@@ -2981,7 +3028,7 @@
     "layered"
    ],
    "also": "watermark, handmade paper, laid paper, backlit paper, hold to the light, translucent paper, banknote, authenticity, hidden drawing, see-through page, letterhead, secret message, paper texture",
-   "asks": "stationery, a paper mill, a notary, an archive, a letter; something hidden in the page; proof that it is genuine; an opening that is quiet and still a surprise; paper as the ground of a whole site; something only curious people find; an easter egg",
+   "asks": "stationery, a paper mill, a notary, an archive, a letter; something hidden in the page; proof that it is genuine; an opening that is quiet and still a surprise; paper as the ground of a whole site; something only curious people find; an easter egg; a hidden layer for those who look closer; the page has a back",
    "reach": "site",
    "rather": {
     "blind-relief": "the material is a wall and not a sheet"
@@ -3034,7 +3081,7 @@
     "webgl"
    ],
    "also": "marbled paper, marbling, ebru, suminagashi, endpaper, bookbinding, ink drops, ink in water, combed pattern, generative pattern, pattern from a name, book cover, psychedelic ground, paint pour",
-   "asks": "a book, a binder, a publisher, a sweet shop, a record sleeve; a preloader that makes something; each customer or each chapter gets a pattern of its own; colourful ground that is not a gradient; pattern for packaging"
+   "asks": "a book, a binder, a publisher, a sweet shop, a record sleeve; a preloader that makes something; each customer or each chapter gets a pattern of its own; colourful ground that is not a gradient; pattern for packaging; the visitor makes something of their own; a ground that exists only once"
   },
   {
    "id": "slit-sheet",
@@ -3080,7 +3127,10 @@
     "webgl"
    ],
    "also": "barrier grid, scanimation, kinegram, moiré animation, stripes, optical illusion, flip book, running horse, muybridge, zoetrope, animation driven by scrolling, op art",
-   "asks": "something runs while one scrolls; a festival, a race, a film club, a toy; an animation from a few drawings; black and white and still full of movement; a loader that runs"
+   "asks": "something runs while one scrolls; a festival, a race, a film club, a toy; an animation from a few drawings; black and white and still full of movement; a loader that runs; a dancer, a horse, a runner that moves only when one scrolls",
+   "joins": {
+    "long-take": "the figure walks while the street goes by"
+   }
   },
   {
    "id": "wood-type",
@@ -3125,7 +3175,7 @@
     "webgl"
    ],
    "also": "letterpress, woodblock, wood type poster, ink texture, distressed type, printed headline, grain in letters, circus poster, handbill, linocut, rubber stamp, worn print, risograph type",
-   "asks": "a poster for a fair, a concert, a bar, a brewery, a market; type that looks printed and not typed; heavy headline with ink; hand-made without a drawing"
+   "asks": "a poster for a fair, a concert, a bar, a brewery, a market; type that looks printed and not typed; heavy headline with ink; hand-made without a drawing; the page is a printed thing; ink, pressure, paper"
   },
   {
    "id": "hanging-threads",
@@ -3220,7 +3270,7 @@
     "canvas2d"
    ],
    "also": "progress bar, loading bar, carving, sculpt, chisel, cut out letters, letters from stone, marble name, ice, slab, block, offcuts, debris, shatter, break off, wordmark reveal, material lettering, text filled with an image, masked text",
-   "asks": "a preloader for a quarry, a stonemason, a joiner, an ice house, a chocolate maker; the loading bar turns into the logo; the name is made out of the material; an entrance with weight; something being made while one waits",
+   "asks": "a preloader for a quarry, a stonemason, a joiner, an ice house, a chocolate maker; the loading bar turns into the logo; the name is made out of the material; an entrance with weight; something being made while one waits; the wait is the best part; loading makes the name",
    "dpr": "2 device pixels per CSS pixel, not 1.5: what stays is a word at display size, beside the type of the page",
    "rather": {
     "blind-relief": "the name should be in the page and not in front of it",
@@ -3268,7 +3318,7 @@
     "gsap"
    ],
    "also": "services list, what we do, list of services, accordion, faq",
-   "asks": "what we do, without cards; services as one great text; an accordion nobody recognises as one; studio, workshop, law firm, kitchen"
+   "asks": "what we do, without cards; services as one great text; an accordion nobody recognises as one; studio, workshop, law firm, kitchen; an unexpected way to set out services, people or clients"
   },
   {
    "id": "camera-on-the-thing",
@@ -3314,7 +3364,8 @@
     "gsap"
    ],
    "also": "product features, features without cards, hotspots, anatomy, specs, parts of a product, zoom into details, how it is made, instrument, watch, machine, close-up",
-   "asks": "present a product's features without feature cards; explain a machine, an instrument, a building in one picture; precise, calm, proud of the detail"
+   "asks": "present a product's features without feature cards; explain a machine, an instrument, a building in one picture; precise, calm, proud of the detail",
+   "reach": "page"
   },
   {
    "id": "the-sentence-is-the-control",
@@ -3362,7 +3413,8 @@
     "css"
    ],
    "also": "configurator, product configurator, booking form, calculator, form in a sentence, quote, order form, made to measure, custom size, print shop, choose size and material, see it on the wall",
-   "asks": "order something made to measure; a configurator that does not look like software; pricing without a table; see it at its real size before buying"
+   "asks": "order something made to measure; a configurator that does not look like software; pricing without a table; see it at its real size before buying",
+   "reach": "page"
   },
   {
    "id": "a-ring-for-every-year",
@@ -3498,7 +3550,7 @@
     "canvas2d"
    ],
    "also": "personalised product, made to order, textile, type your name, gift",
-   "asks": "the visitor makes the picture; personal; textile, tailoring, gifts; a first screen one plays with"
+   "asks": "the visitor makes the picture; personal; textile, tailoring, gifts; a first screen one plays with; the visitor makes something of their own and keeps it"
   },
   {
    "id": "folded-plan",
@@ -3542,10 +3594,11 @@
     "webgl"
    ],
    "also": "map, festival map, venue plan, city map, how to get there, directions",
-   "asks": "how to get there; a festival, an island, a campus, a trail; practical and beautiful; a sheet one is handed at the gate",
+   "asks": "how to get there; a festival, an island, a campus, a trail; practical and beautiful; a sheet one is handed at the gate; the site is one sheet that is opened; it behaves like something printed and folded",
    "rather": {
     "beds-from-above": "there is no real map and the way about should look like one"
-   }
+   },
+   "reach": "page"
   },
   {
    "id": "name-as-doors",
@@ -3590,10 +3643,14 @@
     "css"
    ],
    "also": "portfolio hero, navigation in the name, studio hero, first screen with links, image inside letters, text mask with photographs, letters as windows, interactive logo, hover reveals a picture",
-   "asks": "interactive brand identity; a studio whose name shows the work; navigation is the hero; layered images and type; experimental homepage",
+   "asks": "interactive brand identity; a studio whose name shows the work; navigation is the hero; layered images and type; experimental homepage; the name of the firm is the way into the site; the first screen is the index",
    "rather": {
     "track-mark": "the name should go on through the whole page",
     "beds-from-above": "the chapters can be drawn and there are more of them than letters"
+   },
+   "reach": "page",
+   "joins": {
+    "live-covers": "the letters open to the pages themselves"
    }
   },
   {
@@ -3682,7 +3739,7 @@
     "css"
    ],
    "also": "image accordion, expanding columns, picture strips, projects side by side, destinations, triptych, panorama from several photos, places, hotels, series",
-   "asks": "show projects side by side, not in a grid; several places as one landscape; calm, wide, precise; hotels, architecture, travel, photographers"
+   "asks": "show projects side by side, not in a grid; several places as one landscape; calm, wide, precise; hotels, architecture, travel, photographers; people or places side by side as one line; a family of pictures"
   },
   {
    "id": "before-and-behind",
@@ -3770,7 +3827,8 @@
     "css"
    ],
    "also": "contact sheet, film strip, negatives, photographer portfolio, loupe, magnifier over photographs, selection, picture editing, analogue photography, archive one can look through, behind the scenes, shortlist, rejects, rejected frames, chosen and not chosen",
-   "asks": "an archive one can look through; photographer's portfolio that is not a grid; the process and the choice; editorial, analogue, tactile; behind the scenes of a shoot"
+   "asks": "an archive one can look through; photographer's portfolio that is not a grid; the process and the choice; editorial, analogue, tactile; behind the scenes of a shoot",
+   "reach": "page"
   },
   {
    "id": "the-hang",
@@ -3812,7 +3870,8 @@
     "css"
    ],
    "also": "exhibition, art gallery, museum wall, gallery room, artworks to scale, prints for sale, hanging pictures, walk through an exhibition, horizontal gallery, real size, true scale",
-   "asks": "show works as they are in a room; gallery, painter, print shop, furniture; experience the size; slow walk; exhibition online"
+   "asks": "show works as they are in a room; gallery, painter, print shop, furniture; experience the size; slow walk; exhibition online; the site is a room one walks along; people or works on a wall at true size",
+   "reach": "page"
   },
   {
    "id": "sky-from-elsewhere",
@@ -3857,7 +3916,7 @@
     "gsap"
    ],
    "also": "travel hero, landscape mix, split screen story, destination reveal, surreal landscapes, film opening",
-   "asks": "cinematic scroll through landscapes; an opening that puzzles and then resolves; travel, climate, architecture, outdoor"
+   "asks": "cinematic scroll through landscapes; an opening that puzzles and then resolves; travel, climate, architecture, outdoor; two worlds that meet; one place under the light of another"
   },
   {
    "id": "lit-windows",
@@ -3900,7 +3959,7 @@
     "css"
    ],
    "also": "footer, big footer, unforgettable footer, closing section, contact, next pages, where to go next, house at night, facade, building, windows, hotel, neighbourhood, team",
-   "asks": "a footer people remember; a warm goodbye; say who is there; the way on is worth looking at; hotel, studio, housing, community, publisher; an end that is warm, coming home, good night",
+   "asks": "a footer people remember; a warm goodbye; say who is there; the way on is worth looking at; hotel, studio, housing, community, publisher; an end that is warm, coming home, good night; an ending people stay with; the footer is a place",
    "rather": {
     "ghost-answer-form": "the page ends with a question to the visitor"
    }
@@ -3993,7 +4052,7 @@
     "css"
    ],
    "also": "tracing paper, vellum, blueprint, site plan, architectural drawing, overlay, layers, sketch over a photo, how a project developed, iterations, design process, contour lines, floor plan, sketches over the site photo, sheets to lift off",
-   "asks": "an architecture studio explains a project; the process of a design, step by step; one house told by its decisions; layers one can take off; landscape, engineering, town planning; the thinking behind it; how a building was designed"
+   "asks": "an architecture studio explains a project; the process of a design, step by step; one house told by its decisions; layers one can take off; landscape, engineering, town planning; the thinking behind it; how a building was designed; go down through layers, each lifted off by the scroll"
   },
   {
    "id": "track-mark",
@@ -4050,10 +4109,13 @@
     "css"
    ],
    "also": "stretching logo, logo that stretches, kinetic logo, responsive logo, elastic wordmark, squeezed letters, wordmark that takes any shape, header logo, giant footer logo, giant footer wordmark, full-width wordmark, logo header, sidebar logo, block letters, modular type, wordmark preloader",
-   "asks": "the logo is the header and the footer; the name fills the whole width; one mark that goes through the whole site; the brand name as architecture; a footer with a gigantic name; an identity made of one heavy word for a festival, a label or a studio",
+   "asks": "the logo is the header and the footer; the name fills the whole width; one mark that goes through the whole site; the brand name as architecture; a footer with a gigantic name; an identity made of one heavy word for a festival, a label or a studio; the brand's name holds the site together from the wait to the last line",
    "webgl": 0,
    "cost": "low",
-   "access": "One link with the name as its text; the drawing is hidden from screen readers."
+   "access": "One link with the name as its text; the drawing is hidden from screen readers.",
+   "joins": {
+    "necked-tabs": "the bar of the mark parts where one is"
+   }
   },
   {
    "id": "live-covers",
@@ -4104,10 +4166,13 @@
     "css"
    ],
    "also": "menu overlay, fullscreen menu, page previews, live preview menu, menu with thumbnails, page thumbnails, mission control, app switcher, card view of pages, zoom out menu, hamburger menu, menu with screenshots",
-   "asks": "a menu that shows the pages; navigation that previews where it leads; step back and see the whole site; opening the menu should feel like leaving the page and seeing all of them; pick a page like a magazine on a table",
+   "asks": "a menu that shows the pages; navigation that previews where it leads; step back and see the whole site; opening the menu should feel like leaving the page and seeing all of them; pick a page like a magazine on a table; the page itself becomes the menu; every page of the site stands there at once and one steps into it; choosing a page like choosing a book by its cover; the way round the site is its pages",
    "webgl": 0,
    "cost": "low",
-   "access": "A button with aria-expanded, real links, Escape and arrow keys, the page behind is inert, the covers are hidden from screen readers."
+   "access": "A button with aria-expanded, real links, Escape and arrow keys, the page behind is inert, the covers are hidden from screen readers.",
+   "joins": {
+    "page-hours": "every page in the menu stands in the same evening"
+   }
   },
   {
    "id": "ghost-answer-form",
@@ -4157,7 +4222,7 @@
     "css"
    ],
    "also": "contact form, inquiry form, enquiry form, application form, booking request, rsvp, reservation request, apply form, project brief form, contact page, large inputs, typographic form, form with big type, floating placeholder",
-   "asks": "a contact page that is not boring; people should apply for a residency or a place, enquire, invite themselves or tell us about their project; a form that belongs to the design, or that feels like writing a letter; ask for a night, a room or a week; the last screen asks something; a thank-you that remembers what one wrote",
+   "asks": "a contact page that is not boring; people should apply for a residency or a place, enquire, invite themselves or tell us about their project; a form that belongs to the design, or that feels like writing a letter; ask for a night, a room or a week; the last screen asks something; a thank-you that remembers what one wrote; the contact page is a conversation; writing to somebody instead of filling in a form",
    "webgl": 0,
    "cost": "low",
    "access": "Every field keeps its label; the ghost is hidden from screen readers; what is wrong is tied to its field and spoken; the thanks take the focus.",
@@ -4314,7 +4379,7 @@
     "css"
    ],
    "also": "time of day theme, day and night, sunrise and sunset, dawn to dusk, light and dark mode, dark mode, theme switch, dark mode switch, theme toggle, light and dark theme, local time, colour of the hour, ambient colour, clock dial, golden hour",
-   "asks": "the site changes with the time of day; the page should feel like evening; it is always the hour of that place; a hotel, a bar, a lighthouse; morning in the morning and night at night; dark mode that is more than a switch; the background colour follows the sun",
+   "asks": "the site changes with the time of day; the page should feel like evening; it is always the hour of that place; a hotel, a bar, a lighthouse; morning in the morning and night at night; dark mode that is more than a switch; the background colour follows the sun; a site that is different whenever one comes back; time passes in the design itself; the hour of the visit changes the page",
    "webgl": 0,
    "cost": "low",
    "access": "The dial is a range input: arrow keys, spoken as a time. Ink and ground are kept at 4.5 to 1 at every minute.",
@@ -4337,7 +4402,11 @@
      "[data-ff-dial] input",
      1380
     ]
-   ]
+   ],
+   "joins": {
+    "live-covers": "every page in the menu stands in the same evening",
+    "lit-windows": "the windows of the last screen come on when it is dark there"
+   }
   },
   {
    "id": "crossing-names",
@@ -4388,9 +4457,13 @@
     "cinematic"
    ],
    "also": "project index, project list, full screen project list, project scroller, scrolling titles, film index, film showreel, showreel index, films full screen, title sequence, credits, clip-path wipe, colour changing text, text changes colour over images",
-   "asks": "show our films or projects one after another, full screen; the list of works is the experience; a portfolio of six projects with strong photographs; the titles of the films do something; the next title turns into the headline; a director, a production company, an architect; the next project comes up from below",
+   "asks": "show our films or projects one after another, full screen; the list of works is the experience; a portfolio of six projects with strong photographs; the titles of the films do something; the next title turns into the headline; a director, a production company, an architect; the next project comes up from below; the titles are larger than the pictures; the list of works is the scroll itself",
    "webgl": 0,
-   "access": "The list of links stays in the page and has the focus; a focused name is scrolled to. The drawn names are hidden from screen readers."
+   "access": "The list of links stays in the page and has the focus; a focused name is scrolled to. The drawn names are hidden from screen readers.",
+   "reach": "page",
+   "joins": {
+    "image-dissolve": "the pictures under the names melt instead of rising"
+   }
   },
   {
    "id": "blind-relief",
@@ -4447,8 +4520,11 @@
     "webgl"
    ],
    "also": "emboss, embossed, deboss, debossed logo, letterpress, blind stamp, blind embossing, plaster, stucco, moulding, bas-relief, engraved in stone, pressed paper, tone on tone, monogram pattern, monogram wallpaper, material samples, swatches, logo mask with images",
-   "asks": "a preloader for an interior architect, a stonemason, a stationer or a perfume; the footer is a wall; quiet luxury without gold; show the materials we work with inside the logo; the background should feel like a real wall; tactile, but without a texture picture",
-   "access": "The letters stay text; sheets are decoration. Words on the wall keep their contrast: it adds or takes a tenth of the light at most."
+   "asks": "a preloader for an interior architect, a stonemason, a stationer or a perfume; the footer is a wall; quiet luxury without gold; show the materials we work with inside the logo; the background should feel like a real wall; tactile, but without a texture picture; the interface is made of the subject's own material",
+   "access": "The letters stay text; sheets are decoration. Words on the wall keep their contrast: it adds or takes a tenth of the light at most.",
+   "joins": {
+    "raking-light": "one lamp for the letters and the wall"
+   }
   },
   {
    "id": "beds-from-above",
@@ -4497,9 +4573,10 @@
     "css"
    ],
    "also": "tile map, bento grid, mosaic, coloured tiles, brand guidelines index, illustrated grid, patterns, map of sections, block grid, tiles that close in, colour blocks, puzzle, jigsaw",
-   "asks": "an index that is a picture; brand guidelines with eight chapters; sections shown as illustrations; an overview of everything we do, without cards; a garden, a market, a school, a neighbourhood; the home page is a map of the site",
+   "asks": "an index that is a picture; brand guidelines with eight chapters; sections shown as illustrations; an overview of everything we do, without cards; a garden, a market, a school, a neighbourhood; the home page is a map of the site; the first screen is the index; the site is a map of itself",
    "cost": "low",
-   "access": "Eight buttons with aria-expanded, Escape and the gate lead back."
+   "access": "Eight buttons with aria-expanded, Escape and the gate lead back.",
+   "reach": "page"
   }
  ],
  "ordinary": {
