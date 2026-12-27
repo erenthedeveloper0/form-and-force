@@ -2,6 +2,36 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] - 2026-12-27
+
+How a site works, before what it looks like. The skill made pages that were well made and expected, and this release looks for the reason in its own texts. It was there: three directions had to look different and never to *work* differently, the kit was read after the choice had been made, and what could be made safely decided what was made. All thirteen example sites open with one picture to the edges. This release changes the point at which a direction is chosen, and adds no stage, no gate and no part.
+
+What was found, what was decided and what was given up is in [decisions](docs/development/decisions.md#080-how-a-site-works-before-what-it-looks-like). **It has not been compared blind**, neither with 0.7.3 nor with Claude alone.
+
+### Added
+- **The site everybody would get**, said in a line before anything is designed, so that it is not made by accident. The skill's own habit stands there too.
+- **What the scroll is**: one answer for the whole page (a walk, a clock, a depth, a hand, a making, a line of thought, or only a page) before any join between two sections.
+- **Two questions for the finished page**: what would somebody remember of it tomorrow, and which screens could stand on ten other companies' sites?
+- **`look.mjs` says how each screen is built with its subject taken away** ("a picture to the edges, large words at the left"), and asks about a first screen that is one picture under large words.
+- **18 entries of the kit say that a whole site can be built on them, and 17 what they can be joined with.** `kit.mjs show` prints both.
+- **Three websites** made with this version ([examples](examples/README.md)): Hedda Amsel, one sentence in five drafts whose words cross as it is translated; Okay, an agency whose page does what one says to it; Eggen, four knives and a page they cut open. Each says which site everybody would have got, what it found in the kit, and what is weak in it. None took a part.
+- **A test that the core text stays short** and that every tool, part and section it names exists. The documentation had promised it since 0.6.0, and it was not there.
+
+### Changed
+- **Three directions have to work differently**, in at least two of six things: the way round, the scroll, the first touch, the type, the pictures, what a visitor keeps. One of them goes as far as the subject can bear. Before, they had to differ in what one sees.
+- **The kit is walked through with three directions in hand and none chosen.** `kit.mjs look` begins with what can carry a whole site.
+- **How hard an idea is decides how much of it is made, not whether.** It used to decide which idea was taken.
+- **The signature is built first, alone**, and has to reach into the way round, the opening, the scroll and the end. It is used by hand, by keys and by thumb before the page is called finished.
+- **`kit.mjs find` understands wishes for an experience** ("a way round the site made of its own pages") and no longer sends an unusual wish to the ordinary answer. Of 24 new wishes the right part was described in 19 answers (0.7.3: 16) and stood among the first three in 14 (14).
+- **The list of generated habits is read over the plan**, when a screen costs a sentence, and once more at the end.
+- The core text has about 1,900 words. The documentation still said 1,600.
+
+### Fixed
+- `look.mjs` took an empty transparent canvas for a picture.
+
+### Upgrading
+Nothing to do. Whoever wants the usual page, very well made, can say so in the prompt, and gets it.
+
 ## [0.7.3] - 2026-12-26
 
 What runs through a whole site. The kit was strong in single screens and had little for what every page of a site shares: the way round, the light, the mark, the letter at the end. A round of research among sites of 2025 and 2026 proposed parts for exactly that. Each proposal was held against the kit, most of what was taken was rebuilt, and three websites of different kinds were made with the result.

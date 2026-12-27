@@ -17,7 +17,7 @@ The same pages are published as a website, built from this folder by [`site/buil
 
 | Guide | Covers |
 |---|---|
-| [Direction](guides/direction.md) | From one line of brief to an idea: three worlds, how one is chosen, the sequence of screens |
+| [Direction](guides/direction.md) | From one line of brief to an idea: three sites that work differently, how one is chosen, its signature, the sequence of screens |
 | [References](guides/references.md) | The library of screens: searching, opening, adding your own, rebuilding a section closely |
 | [Building](guides/building.md) | Pictures and 3D before layout, the kit, working in your stack |
 | [Motion](guides/motion.md) | What movement is for, choosing the means, GSAP, WebGL and Three.js, reduced motion |

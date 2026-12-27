@@ -43,7 +43,7 @@ What each part costs in a session decided its shape:
 | Layer | Cost | Holds |
 |---|---|---|
 | The description, in the front matter | A hundred words, in every session | When to load the skill |
-| `SKILL.md` | About 1,600 words, whenever it is loaded | The method, what is held throughout, two tables that say where everything is |
+| `SKILL.md` | About 1,900 words, whenever it is loaded | The method, what is held throughout, two tables that say where everything is |
 | `references/*.md` | One file, when its question comes up | Direction, library, material, craft, motion, critique, the habits of generated pages, the floor; and the engineering files |
 | `library/index.json`, `library/moves.json` | Nothing until searched; a few hundred tokens per search | Each screen by role, what is there, what it teaches, tags. Each movement by what one sees, why it works and when not |
 | Pictures | About a thousand tokens each, when one is opened | Screens and films of live sites taken on the user's machine, kit parts in motion, and the page being built |

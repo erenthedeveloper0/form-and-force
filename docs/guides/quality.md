@@ -8,7 +8,7 @@ A page is judged from its pictures, by looking. Scripts say what is broken, and 
 node look.mjs index.html
 ```
 
-In 10 to 40 seconds this writes `desktop.jpg`, `tablet.jpg` and `phone.jpg`, each with every screen of the page as a visitor meets it, and `scroll.jpg` with every way from one section into the next. Then it prints three lists.
+In 10 to 40 seconds this writes `desktop.jpg`, `tablet.jpg` and `phone.jpg`, each with every screen of the page as a visitor meets it, and `scroll.jpg` with every way from one section into the next. Then it says how each screen is built with its subject taken away ("no picture, large words in the middle"), and prints three lists.
 
 - **Faults** are broken for somebody: a script error, a picture that did not load, text too faint, words that cannot be read on the picture or canvas behind them (measured in the pixels), a page that scrolls sideways or that a phone has to zoom out for, a link that goes nowhere, a target too small for a thumb. They are fixed.
 - **Details** are nearly right: two edges six pixels apart, a large letter that stands in from the text below it, a baseline that just misses its neighbour's, one word alone on its line. Each is measured and named, and each may be meant. They are made exact, or clearly different.
@@ -17,22 +17,25 @@ In 10 to 40 seconds this writes `desktop.jpg`, `tablet.jpg` and `phone.jpg`, eac
 ## Improving
 
 1. **First glance**: two seconds, before reading. What is it, and do I want it?
-2. **Beside the best**: the first screen next to a reference. What does theirs have at this size that ours has not?
-3. **The weakest screen** is the next piece of work. It gets better or goes.
-4. **Say it as the picture shows it**, then change it: large things first (idea, picture, composition), then type and colour, then the joins between the sections, and last the details, line by line.
-5. Look again. Two rounds at least, until a round finds nothing one would be embarrassed by.
+2. **The day after**: what would somebody remember of this page tomorrow, and in which words? "There is this site where you…" If the sentence ends in a colour, a typeface or a mood, there is no signature yet, however good the page looks.
+3. **The move**: could this screen stand on ten other companies' sites with the words changed? Each is marked *only here*, *with changes* or *anywhere*. What could stand anywhere is drawn again, unless the visitor needs exactly that form.
+4. **Beside the best**: the first screen next to a reference. What does theirs have at this size that ours has not?
+5. **The signature, in use**: dragged to both ends, let go half way, taken by keys and by thumb, given what nobody expects. In the three sites made for 0.8.0 the worst faults were found this way and were in no picture.
+6. **The weakest screen** is the next piece of work. It gets better or goes.
+7. **Say it as the picture shows it**, then change it: large things first (idea, picture, composition), then type and colour, then the joins between the sections, and last the details, line by line.
+8. Look again. Two rounds at least, until a round finds nothing one would be embarrassed by and something one would show to a friend. A page that has become more complicated and not more worth telling has got worse.
 
 Movement is judged from frames, never from code: `scroll.jpg` for the joins, `motion_strip.mjs` for a scene and for the opening, `kit.mjs look` for a part. What leads, what follows because of it, where is the rest, and would anything be lost if it stood still?
 
 ## The scale
 
-Fifteen questions, from concept to coherence, are marked from 1 to 10 for the page as rendered. 5 is a competent template, 6.5 what a good freelancer delivers, 8 would be shortlisted by a design jury. Most first versions are a 5 or a 6. A page is not ready while concept, art direction, composition, imagery or the moment is under 7, or while a fault is open. If time or material allows no better, the report says so instead of raising the mark.
+Sixteen questions, from concept to coherence, are marked from 1 to 10 for the page as rendered. 5 is a competent template, 6.5 what a good freelancer delivers, 8 would be shortlisted by a design jury. Most first versions are a 5 or a 6. A page is not ready while concept, form (does it *work* in a way of its own?), art direction, composition, imagery or the signature is under 7, or while a fault is open. If time or material allows no better, the report says so instead of raising the mark.
 
 The model marks its own work here, and is too kind to it. For something that matters, ask for a second pair of eyes: *"Have a fresh agent judge this from the pictures and the brief only."*
 
 ## Looking generated
 
-[generic.md](../../skills/form-and-force/references/generic.md) names the habits, why each appears, and what to do about it. It bans none. The question it ends with: if the logo were covered, would anybody know whose page this is?
+[generic.md](../../skills/form-and-force/references/generic.md) names the habits, why each appears, and what to do about it. It bans none, and names the skill's own habit among them. It is read over the plan, when a screen costs a sentence to change, and once more at the end. The question it ends with: if the logo were covered, would anybody know whose page this is?
 
 `slop_scan.mjs` reads the source for the same habits and for real defects, and says which files it could not read. It is useful in a review of an existing codebase and in CI:
 

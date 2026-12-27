@@ -25,7 +25,7 @@ In an existing project Claude reads before it writes: framework, components, tok
 
 ## The kit
 
-<span data-count="kit">88</span> entries: <span data-count="moments">39</span> moments in GSAP and the DOM and <span data-count="surfaces">31</span> surfaces in WebGL and canvas, which are installed, and <span data-count="sections">18</span> sections, whole screens, which are read. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, when it has an idea and not yet a plan, to see what is possible, and asks it for the whole plan at once, screens and joins alike. The kit never says what a page should be.
+<span data-count="kit">88</span> entries: <span data-count="moments">39</span> moments in GSAP and the DOM and <span data-count="surfaces">31</span> surfaces in WebGL and canvas, which are installed, and <span data-count="sections">18</span> sections, whole screens, which are read. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, with three directions in hand and none chosen, to see what is possible while that can still change the choice. Later it asks for the whole plan at once, screens and joins alike. The kit never says what a page should be.
 
 ```bash
 kit.mjs look                              # the whole kit: a line each, and four pictures of all of it
@@ -36,7 +36,7 @@ kit.mjs add coil --to public/ff-kit
 kit.mjs check index.html
 ```
 
-`find` names few, with a line on what each does. Its order is a guess from words, so Claude judges by the lines. It says so when the kit has nothing for a need, and when something is better written by hand. Behind each part it prints how much of a page it asks for: `loud` parts are what a page is remembered by, so one of them is enough; a `scene` fills a section; `quiet` ones can stand anywhere.
+`find` names few, with a line on what each does. Its order is a guess from words, so Claude judges by the lines. It says so when the kit has nothing for a need, and when something is better written by hand. Behind each part it prints how much of a page it asks for: `loud` parts are what a page is remembered by, so one of them is enough; a `scene` fills a section; `quiet` ones can stand anywhere. Some say more: that they run through the whole site, or that a site can be built on them (a drawer that is the archive, a wall one walks along). `kit.mjs look` begins with those. `show` names what a part has been joined with, and its neighbours with the case in which each is better.
 
 `add` copies the files into your project, where they are yours to change. Each part shows everything it hides after 2.5 seconds whatever fails, stands still under reduced motion, stops off screen, and cleans up after itself. The complete list is in [the kit](../reference/kit.md).
 
@@ -53,7 +53,7 @@ What to do with a part is a decision of its own:
 
 The [examples](../../examples/README.md) say for each site what it took, what it turned down and what was made for it.
 
-Examples of what is worth a look: `liquid-mark`, `written` and `tall-lines` for a name or a headline that lives, `coil` and `procession` for work and products, `opening` for a page that has to load something, `studio` for a lit object, `pass-through` and `long-take` for a place one goes into or along, `raking-light` and `window-light` for a surface or a room, `live-sentence` for a price that depends on the visitor, `page-transition` for a site with several pages. The [examples](../../examples/README.md) show one page that joins five parts and two that use none.
+Examples of what is worth a look: `liquid-mark`, `written` and `tall-lines` for a name or a headline that lives, `coil` and `procession` for work and products, `opening` for a page that has to load something, `studio` for a lit object, `pass-through` and `long-take` for a place one goes into or along, `raking-light` and `window-light` for a surface or a room, `live-sentence` for a price that depends on the visitor, `page-transition` for a site with several pages. The [examples](../../examples/README.md) show one page that joins five parts and several that use none.
 
 ## Craft
 

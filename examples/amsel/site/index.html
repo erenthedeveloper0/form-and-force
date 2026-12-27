@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hedda Amsel translates German into English</title>
+<meta name="description" content="One German sentence, five drafts, and then it is your turn. Hedda Amsel translates novels, plays and letters from German into English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 3h10c8 0 6 16 12 16h10v9H20C12 28 14 12 8 12H0z' fill='%231f55ff'/%3E%3Cpath d='M0 20h10C18 20 14 4 22 4h10v9H24c-8 0-6 16-14 16H0z' fill='%23ff4a2e' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Literata-400-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="amsel.css">
+</head>
+<body>
+<a class="skip" href="#books">Past the sentence, to the books</a>
+<main>
+<section class="drafts" id="sentence" aria-labelledby="who">
+  <h1 id="who" class="unseen">Hedda Amsel translates German into English</h1>
+  <!-- Without script, and for whoever listens to the page, the drafts are a list. The stage below draws the same list. -->
+  <div class="told">
+    <p lang="de">Sie hat den Brief, den er nie geschrieben hat, trotzdem beantwortet.</p>
+    <ol>
+      <li><b>She has the letter, that he never written has, nevertheless answered.</b> Word for word. Every word is right, and nobody has ever said it.</li>
+      <li><b>She has answered the letter that he has never written nevertheless.</b> Now it is English. It is also a letter from the tax office.</li>
+      <li><b>She answered the letter he never wrote all the same.</b> It flows. But now it is he who did something all the same.</li>
+      <li><b>All the same, she answered the letter he never wrote.</b> Nothing wrong with it. The German keeps what she did for the last word, and here it comes third.</li>
+      <li><b>He never wrote the letter. She answered it.</b> And <i lang="de">trotzdem</i>? It is still there. It is the full stop.</li>
+    </ol>
+  </div>
+  <div class="stage" hidden>
+    <svg class="bands" aria-hidden="true"></svg>
+    <ol class="de" lang="de" aria-hidden="true"></ol>
+    <div class="en" role="group" aria-label="The English sentence, a word on each line. Enter changes a word, the arrow keys move it."></div>
+  </div>
+</section>
+
+<section class="books" id="books" aria-labelledby="books-h">
+  <h2 id="books-h">Titles are the shortest sentences, and take the longest.</h2>
+  <article class="book" data-note="Lore Brandt, novel, 412 pages. German has to say <i>the mother of my mother</i>. English turns the family round."><h3><span class="t de" lang="de"><i data-k="0">Die</i> <i data-k="1">Mutter</i> <i data-k="2">meiner</i> <i data-k="3">Mutter</i></span><span class="t en"><i data-k="2">My</i> <i data-k="3">Mother’s</i> <i data-k="1">Mother</i></span></h3></article>
+  <article class="book" data-note="Jonas Vey, stories, 188 pages. The evening after work, the beer that goes with it, and the right to both. One word."><h3><span class="t de" lang="de"><i data-k="6">Feierabend</i></span><span class="t en"><i data-k="6">After</i> <i data-k="6">Work,</i> <i data-k="6">Nothing</i></span></h3></article>
+  <article class="book" data-note="Mila Kranz, novel, 260 pages. In German the boast comes first. In English it is better as an afterthought."><h3><span class="t de" lang="de"><i data-k="8">Ohne mich</i> <i data-k="4">wäre das</i> <i data-k="7">nicht</i> <i data-k="5">passiert</i></span><span class="t en"><i data-k="7">None</i> <i data-k="4">of this</i> <i data-k="5">happens</i> <i data-k="8">without me</i></span></h3></article>
+  <article class="book" data-note="Anselm Roth, a play. The answer to a no that was wrong. English has no such word, so I left it. Four weeks."><h3><span class="t de" lang="de"><i data-k="2">Doch</i></span><span class="t en"><i data-k="2">Doch</i></span></h3></article>
+</section>
+
+<section class="page" id="rates" aria-labelledby="rates-h" data-note="A standard page: thirty lines of sixty characters. German publishers have counted in it since typewriters.">
+  <h2 id="rates-h">This is one page. It would cost you <strong>€28</strong>.</h2>
+  <div class="sheet"><p id="norm">I was a proofreader for nine years. Proofreaders look for what is wrong, translators for what is missing, and it is the same chair. My mother spoke German when she counted and English when she lost count. That is all the background I have. I read the book once without a pencil. Then I read it aloud, in the kitchen, and mark every place where I run out of breath, because the author did as well. The first draft is fast and bad and takes a month. The second takes three. In the third I put the German away and do not look at it again, and wherever the English still leans, I find that I had been polite. I do not make a text simpler than it is. If a sentence is a page long, you will get a page. If a joke only works in German, I owe you a joke, and I keep a list of my debts. There are eleven on it at the moment, and one is from 2016. Puns are cheap to lose and dear to replace. Names I leave alone, unless they mean something, and then I lie awake. I write to the author with questions, usually about furniture. Is the chair in the hall the chair from chapter two? If it is, she is sitting in his place, and I have to choose another verb. I do not translate from other translations, I do not translate what I would not read, and I do not improve anybody. If the author repeats a word four times, it is there four times, and the copy editor and I will have our yearly conversation. I answer within two days. If I am late, I am looking for a word, and you may ring and suggest one. People sometimes ask whether a machine could do it. It can do the first draft, and it is faster at it than I am, and it never writes to the author about the furniture. If you have read this far, you have read one page. It took me a morning, and I would like to change the ending.</p></div>
+  <ul class="facts">
+    <li>Novels and plays, <b>€28</b> a page</li>
+    <li>Letters and wills, <b>€36</b>. They matter more</li>
+    <li>Eight pages a day, on a good day</li>
+    <li>The first page is free, so that we both know</li>
+  </ul>
+</section>
+
+<section class="end" id="write" aria-labelledby="write-h" data-note="Everything here is a sample: the translator, the authors, the books. The German is real.">
+  <svg class="bands" aria-hidden="true"></svg>
+  <div class="stop"><h2 id="write-h">Write to me in&nbsp;German. I&nbsp;answer in&nbsp;English.</h2><p><a class="mail" href="mailto:hedda@amsel.example">hedda@amsel.example</a></p><p class="yours" hidden></p></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="note" aria-live="polite"><span class="n">1</span> <span class="text">Hedda Amsel translates German into English, mostly novels. Scroll through five drafts of one sentence.</span></p>
+  <nav aria-label="This page"><a href="#sentence">Hedda Amsel</a><a href="#books">Books</a><a href="#rates">Rates</a><a href="#write">Write</a></nav>
+</footer>
+<script src="amsel.js" defer></script>
+</body>
+</html>

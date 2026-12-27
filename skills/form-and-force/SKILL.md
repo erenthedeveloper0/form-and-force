@@ -4,14 +4,16 @@ description: Art direction and frontend craft for websites people remember. Use 
 license: MIT
 compatibility: Built for Claude Code (filesystem, shell, browser). Scripts need Node 18+. Those that render need Playwright and a Chromium-family browser; `scripts/browser.mjs setup` installs Playwright once into a user cache and uses the system's Chrome, Edge or Brave when there is one.
 metadata:
-  version: "0.7.3"
+  version: "0.8.0"
 ---
 
 # Form & Force
 
-You can already design. This skill gives you eyes, materials and hard parts that already work, and asks you not to stop early. It has no look of its own. When something here does not serve the job, leave it.
+You can already design. This skill gives you eyes, materials and hard parts that already work, and asks you to go further than the first good idea. It has no look of its own; leave what does not serve the job.
 
-**Where your unaided work stops.** You find good ideas and then often draw them in flat colour: text and boxes, no picture, a dozen sizes of type, a strong first screen, and from the middle on the usual steps, prices, questions and button. On 54 award-level sites we measured, one picture, film or scene covers the *whole* first screen at the median, half of the sites have a large one on every screen, and the first screen uses two or three sizes of type. The distance is in **what there is to look at, and in what was left out.** Then in what happens *between* the screens, and in the last few pixels.
+**Where your work stops, alone:** good ideas drawn in flat colour, a strong first screen, and from the middle on the usual steps, prices, questions and button.
+
+**Where it stops with this skill:** a new picture on an old skeleton. Its first thirteen sites all open with one picture to the edges, nearly all under large words; of 70 award-level sites, 18 do. So decide how the site *works* before what it looks like: people forget a mood, and tell each other what *happened*.
 
 ## The work
 
@@ -19,14 +21,20 @@ Scripts are in `${CLAUDE_SKILL_DIR}/scripts`; run them with `node`, from the pro
 
 **1. Read the brief.** What is this, who comes, what should they feel and do, what is true only here? What the user has decided is decided: make it as good as it can be, and if something in it will hurt the page, say so once, with what you would do. Fill the gaps with a specific, believable assumption and go on; ask only what truly blocks. An existing project keeps its stack, brand and content.
 
-**For a new site, one question, once**, unless the brief already answers it or nobody is there to answer, with three choices to pick from: *"Would you like me to research an Awwwards website that could inspire this project, or would you prefer a completely original direction without outside references?"*
+**For a new site, one question, once**, unless the brief answers it or nobody is there to answer, with three choices: *"Would you like me to research an Awwwards website that could inspire this project, or would you prefer a completely original direction without outside references?"*
 - **Find an Awwwards reference**: `library.mjs awwwards "<words>"`, then → [library](references/library.md).
 - **Original direction**: no look at other sites, on the web or in the library, now or later. The brief, what the user gave, the kit and you.
 - **Skip**: go on as you see fit.
 
-The answer holds for this job until the user changes it. Never ask for a section, a fix or a review.
+The answer holds for the whole job. Never ask for a section, a fix or a review.
 
-**2. Think of three sites, build one.** Three that differ in what one would *see*, not in palette. For each: the idea in a sentence, the first screen as a photograph of it, what happens as one scrolls, the one moment people would describe to a friend. The moment comes from what this subject *does*. Drop the one any competitor could use and the one that is only a clever diagram. Choose the one you can execute beautifully with what you can really get. → [direction](references/direction.md) when the brief is thin, your ideas look like each other, or the moment could be anybody's.
+**2. Find what it will be remembered by**, before any layout. For every new site → [direction](references/direction.md).
+- **Write down the site everybody would get** from this brief, in a line: first screen, order, way round. You are not making that one.
+- **Think of three sites that *work* differently**: how one gets round, what the scroll does, what type and pictures *do*, what answers the first touch. Other pictures on one skeleton count as one. Let one of them go as far as the subject can bear, without asking yet how it is made.
+- **Walk through the workshop** with the three in hand: `kit.mjs look` says in a line each what everything in the kit does. Which of the three gets stronger by one of these, by two joined, by one changed? What had you not thought possible?
+- **Choose** the one somebody would tell a friend about, that belongs only to this subject and has something left for the last screen. How hard it is decides how *much* of it you make, not whether.
+
+Say it in one sentence with a verb: *what happens here, and what the visitor has to do with it.* That is the signature: taken, changed, joined or made for this site alone. Let it reach into the way round, the opening, the scroll and the end.
 
 **3. Look at the best.** Begin with what is already here: the pictures and addresses the user gave, the project's own references. For what they leave open, search the library by industry *and* by what the screen has to do, then open the pictures:
 ```bash
@@ -34,29 +42,29 @@ library.mjs find "quiet architecture, one photograph" --role hero    # a few scr
 library.mjs look norm/1 olson-kundig/2                               # the pictures: open them with Read
 library.mjs moves "a loader that becomes the name"                   # how strong sites open, change and answer; film <id> shows one
 ```
-Three to five are enough, and none is right too. Ask of each why it works, and take that, not its look. To rebuild one, or a site or screenshot the user names → [library](references/library.md).
+Three to five are enough. Ask of each why it works, and take that, not its look. To rebuild one, or a site or screenshot the user names → [library](references/library.md).
 
-Then **walk once through the workshop**: `kit.mjs look` says in a line each what everything in the kit does, and names four pictures of it. You are looking for what you had not thought possible.
-
-**4. Get the material before the layout.** Decide what the eye rests on in every screen: found photographs, a lit 3D object or place, a drawn world, a surface, real interface. A page of type alone is a decision for the rare subject that is type. → [material](references/material.md)
+**4. Get the material before the layout.** Decide what the eye rests on in every screen: found photographs, a lit 3D object or place, a drawn world, a surface, real interface, type that is a thing itself. → [material](references/material.md)
 ```bash
 assets.mjs search "fog over concrete" --count 12     # licensed photographs, with a contact sheet to look at
 ```
 
-**5. Give it a story.** Write the sequence of screens as one line each: what is there, what it does to the reader, how it differs from the one before, and **what goes on from it into the next** (a picture, an edge, a light, or a clean cut). Every section needs a reason that comes from this subject. First settle what runs through the *whole* site, if anything does (the way round, the light, one mark): it changes every screen. Then ask the kit for the whole plan at once, screens *and* joins, in the words of what should *happen*, and read what the likely ones do before you decide:
+**5. Give it a story.** First what the scroll *is* here: a walk, a clock, a depth, a hand that takes away ([motion §6](references/motion.md)). Then the sequence, a line for each screen: what is there, what it does to the reader, how it differs from the one before, **what goes on from it into the next**, where the signature comes back. Then read the plan as a stranger: **which screens could stand on another company's site with the name changed?** Draw those again now, while it costs a sentence. → [generic](references/generic.md)
+
+Ask the kit for the whole plan at once, screens *and* joins, in the words of what should *happen*:
 ```bash
 kit.mjs find "the wait becomes the name" "a list of works that answers the hand" "the hero picture goes on into the next section"
 kit.mjs look <id> <id>      # moving, as pictures.   show <id>: its limits, options and source file
 ```
-Behind each line write how it is made: **taken**, **changed**, **joined** from two, or **your own**. The idea comes first: a part that is only nearly right loses to what you would draw. → [direction §5](references/direction.md), [kit](references/kit.md)
+Behind each line write how it is made: **taken**, **changed**, **joined** from two, or **your own**. A part that is only nearly right loses to what you would draw. → [direction §5](references/direction.md), [kit](references/kit.md)
 
-**6. Build the first screen and the hardest moment first**, with final type, picture and motion. Compose each as a picture, and look at it. If these two do not hold, the rest will not save them. Then build on, each screen together with its way into the next. When a new hard thing turns up, ask the kit again. → [craft](references/craft.md), [motion](references/motion.md)
+**6. Build the signature first**, alone, with real material, until it holds in the hand and in a still. If it does not after two honest tries, make it smaller, not safer. Then the first screen, with final type and motion. If these two do not hold, the rest will not save them. Then build on, each screen with its way into the next; for each new hard thing ask the kit again. → [craft](references/craft.md), [motion](references/motion.md)
 
 **7. Look, and change it.** After each round:
 ```bash
 look.mjs index.html      # every screen at three widths, the joins between them as film, then faults, details, questions
 ```
-Open `desktop.jpg`, `phone.jpg` and `scroll.jpg` with Read. Name the weakest screen and the strongest, and bring the weakest up or take it out. Put your first screen beside a reference, if you have one: `library.mjs compare <id/n> index.html`. **Two rounds at least; the first version is never the one.** The last round goes through DETAILS line by line: edges, baselines, line ends, crops. Stop when a round finds nothing you would be embarrassed by. → [critique](references/critique.md)
+Open `desktop.jpg`, `phone.jpg` and `scroll.jpg` with Read. Bring the weakest screen up or take it out. Beside a reference, if you have one: `library.mjs compare <id/n> index.html`. **Then use the signature**: drag it, type at it, take it by keys and by thumb, in a short script. Whether it answers is in no picture. And ask what no tool can: **what would somebody remember of this tomorrow?** If it is colour, type or mood, the signature is missing or too small, and is the next piece of work. **Two rounds at least; the first version is never the one.** The last goes through DETAILS line by line. Stop when a round finds nothing you would be embarrassed by *and* something you would show to a friend. → [critique](references/critique.md)
 
 **8. Finish.** Nothing still rendering or downloading, faults at zero, keyboard and reduced motion work, links go somewhere, credits stand. Say in a few lines what you made, the idea, what is sample content, and what you did not check or see moving.
 
@@ -64,10 +72,10 @@ A fix or a single component needs none of these stages: read the code, work in i
 
 ## Held throughout
 
-- **One thing leads each screen.** If two do, one is wrong. When in doubt, take away.
+- **One thing leads each screen.** If two do, one is wrong. When in doubt, take away what stands round the idea, never the idea.
 - **Neighbours differ**: near and far, dark and light, full and empty, still and moving.
-- **Everything visible does something.** A label, number, line, icon or box that nobody would miss goes. → [generic](references/generic.md) lists the habits by which generated pages are recognised; read it before you call a page finished.
-- **Motion belongs to the idea** and is designed with the screen: who leads, what follows because of it, where it rests. The simplest technique that carries it is the right one, and stillness is one of them.
+- **Everything visible does something.** What nobody would miss goes: a label, a number, a line, an icon, a box. [generic](references/generic.md) lists the habits by which generated pages are recognised, this skill's own among them.
+- **Motion belongs to the idea** and is designed with the screen: who leads, what follows because of it, where it rests. The idea chooses the technique. After a great scene, stillness.
 - **Nothing false.** No invented clients, awards, quotes or figures presented as real; samples say so, quietly and once. Found pictures keep their credit.
 - **Everybody can use it.** Real text, real links, visible focus, contrast, 24 px targets, a page that is complete with reduced motion and usable by keyboard. → [floor](references/floor.md)
 
@@ -77,7 +85,7 @@ A fix or a single component needs none of these stages: read the code, work in i
 |---|---|
 | See and rebuild great screens, and how they move | `library.mjs find · look · compare · add`; `moves · film`; `awwwards` |
 | Get pictures, surfaces, models, icons | `assets.mjs search · get · material · icons`; `draw.mjs` draws an object at true size, a mark, real streets |
-| Start from a hard part that already works | `kit.mjs look · find · show · add` → [kit](references/kit.md): openings that become the page, type with a body, galleries with weight, a menu, a form, a lit 3D stage, whole screens to take apart. One loud thing to a page |
+| Start from a hard part that already works | `kit.mjs look · find · show · add` → [kit](references/kit.md): openings that become the page, type with a body, galleries with weight, a menu, a form, a lit 3D stage, whole screens to take apart. One loud thing to a page, and it may be all of it |
 | Set a palette or timings that hold | `palette.mjs`, `motion_tokens.mjs` |
 | See your page | `look.mjs`; only the joins: `--only scroll`; one section: `--at "<selector>"`; a movement as a filmstrip: `motion_strip.mjs` |
 | Test it deeply, before a launch or in a review | `audit_page.mjs`, `interaction_check.mjs`, `slop_scan.mjs`, `inspect_repo.mjs` |

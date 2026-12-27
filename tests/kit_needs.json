@@ -1,6 +1,6 @@
 {
- "about": "What people ask a kit for, in their own words, and what should come up. 'any' is enough when one of them is among the first three; 'none' means that the kit has no business there and has to say so; 'place' means the wish is wide and the answer is a place in the page with everything that works there. 'tuned' was looked at while the search was made. 'held' and 'fresh' were each written afterwards and measured once before anything was changed because of them; 'sites' holds what the test websites of 0.7.1 and 0.7.3 asked for while they were made. 'first_look' keeps those numbers, which are the honest ones. Since then their faults have been mended, so all three sets now guard against getting worse. To know how good the search is, write a new set. 'scroll' and 'plans' are from 0.7.2 and are measured otherwise: the reader ranks, so what counts is that the right entry is *described* somewhere in the answer. 'scroll' was looked at while that was built, 'plans' was written afterwards; its words were not put into the catalogue. 'whole' is from 0.7.3, about its eight new entries and what lies near them; it was written before the entries were first asked. 'still_wrong' lists wishes that should be refused and are not: their words are the right ones and their meaning is another, which a word search cannot tell.",
- "first_look": {"held": {"wanted": 31, "in_first_three": 21, "first": 16, "refusals": 8, "refused": 5}, "fresh": {"wanted": 29, "in_first_three": 23, "first": 19, "refusals": 9, "refused": 9}, "sites": {"wanted": 13, "in_first_three": 8, "first": 8, "refusals": 3, "refused": 1}, "plans": {"wanted": 33, "in_first_three": 26, "first": 19, "described": 30, "refusals": 7, "refused": 6, "with_the_search_of_0.7.1": {"in_first_three": 21, "first": 16, "described": 23, "refused": 5}}, "whole": {"wanted": 26, "in_first_three": 20, "first": 16, "described": 25, "refusals": 7, "refused": 6}},
+ "about": "What people ask a kit for, in their own words, and what should come up. 'any' is enough when one of them is among the first three; 'none' means that the kit has no business there and has to say so; 'place' means the wish is wide and the answer is a place in the page with everything that works there. 'tuned' was looked at while the search was made. 'held' and 'fresh' were each written afterwards and measured once before anything was changed because of them; 'sites' holds what the test websites of 0.7.1 and 0.7.3 asked for while they were made. 'first_look' keeps those numbers, which are the honest ones. Since then their faults have been mended, so all three sets now guard against getting worse. To know how good the search is, write a new set. 'scroll' and 'plans' are from 0.7.2 and are measured otherwise: the reader ranks, so what counts is that the right entry is *described* somewhere in the answer. 'scroll' was looked at while that was built, 'plans' was written afterwards; its words were not put into the catalogue. 'whole' is from 0.7.3, about its eight new entries and what lies near them; it was written before the entries were first asked. 'still_wrong' lists wishes that should be refused and are not: their words are the right ones and their meaning is another, which a word search cannot tell. 'signature' is from 0.8.0: 24 wishes about how a whole site should behave, written after the work on the search was done and measured once, with the search of 0.7.3 beside it. More of what was meant is described, no more of it is among the first three. A search by words does not find an experience; the list read before the direction is chosen does that.",
+ "first_look": {"held": {"wanted": 31, "in_first_three": 21, "first": 16, "refusals": 8, "refused": 5}, "fresh": {"wanted": 29, "in_first_three": 23, "first": 19, "refusals": 9, "refused": 9}, "sites": {"wanted": 13, "in_first_three": 8, "first": 8, "refusals": 3, "refused": 1}, "plans": {"wanted": 33, "in_first_three": 26, "first": 19, "described": 30, "refusals": 7, "refused": 6, "with_the_search_of_0.7.1": {"in_first_three": 21, "first": 16, "described": 23, "refused": 5}}, "whole": {"wanted": 26, "in_first_three": 20, "first": 16, "described": 25, "refusals": 7, "refused": 6}, "signature": {"wanted": 24, "in_first_three": 14, "first": 12, "described": 19, "refusals": 6, "refused": 6, "with_the_search_of_0.7.3": {"in_first_three": 14, "first": 13, "described": 16, "refused": 6}}},
  "tuned": [
   {"need": "an organic reveal where one photograph melts into another under the hand", "any": ["liquid-reveal", "image-dissolve"], "group": "surface"},
   {"need": "a loading screen that turns into the first screen instead of disappearing", "any": ["opening"], "group": "opening"},
@@ -270,6 +270,38 @@
   {"need": "a search page with filters for used cars", "none": true},
   {"need": "a time zone converter", "none": true},
   {"need": "clock-in terminal for shift workers", "none": true}
+ ],
+ "signature": [
+  {"need": "our five restaurants, and choosing one should feel like deciding where to go tonight", "any": ["live-covers", "menu-bands", "name-as-doors", "test-strip", "page-hours", "beds-from-above"]},
+  {"need": "the reader should lose the sense of where one section stops", "any": ["material-seam", "hanging-threads", "waterline", "staged-subject", "hand-over", "page-hours"]},
+  {"need": "a portfolio where the works circle the visitor", "any": ["coil"]},
+  {"need": "one enormous photograph, and the text takes you to places in it", "any": ["view-travel", "read-the-picture", "camera-on-the-thing"]},
+  {"need": "our logo should be the architecture of every page", "any": ["track-mark", "blind-relief", "name-as-doors", "bar-to-end"]},
+  {"need": "customers tell us what they want in their own words and the watch changes", "any": ["live-sentence", "the-sentence-is-the-control"]},
+  {"need": "I want the shop to be like opening a cabinet", "any": ["drawer"]},
+  {"need": "the site should be calm by day and dark when people read it in bed", "any": ["page-hours"]},
+  {"need": "a memorable list of clients without logos", "any": ["part-lines", "parting-lines", "billing-block"]},
+  {"need": "scrolling should peel the building floor by floor", "any": ["tracing-sheets", "standpoint", "cut-paper"]},
+  {"need": "the dancer moves only when you move", "any": ["slit-sheet"]},
+  {"need": "the chair appears from nothing as a drawing and ends as a photo", "any": ["to-drawing", "cut-paper", "darkroom", "engraving"]},
+  {"need": "a striking way to present six wines", "any": ["procession", "crossing-names", "coil", "studio", "cut-and-whole", "one-horizon", "stands-on-its-choices", "from-the-edge"]},
+  {"need": "the poet's page where words make way for an animal", "any": ["flow-round"]},
+  {"need": "an extraordinary contact page", "any": ["ghost-answer-form", "live-sentence", "lit-windows", "bar-to-end", "written", "the-sentence-is-the-control"]},
+  {"need": "a festival programme people unfold on their phone", "any": ["unfold", "folded-plan"]},
+  {"need": "the headline should look carved, but alive in the light", "any": ["blind-relief", "raking-light", "carved-bar"]},
+  {"need": "walking past the shop windows of a street", "any": ["long-take"]},
+  {"need": "from a crowd to one patient", "any": ["one-of-many"]},
+  {"need": "something between the pages so the visit never breaks", "any": ["page-transition", "live-covers"]},
+  {"need": "a museum site that starts in the dark with a torch", "any": ["held-to-light", "raking-light", "liquid-reveal", "darkroom", "lens"]},
+  {"need": "the whole company told by its river", "any": ["path-traveller", "word-on-the-line"]},
+  {"need": "a navigation nobody expects from a law firm", "any": ["part-lines", "parting-lines", "track-mark", "necked-tabs", "menu-bands", "live-covers", "name-as-doors", "thumb-index", "bar-to-end", "beds-from-above", "test-strip", "folded-plan", "light-table"]},
+  {"need": "the ingredients leap out of the recipe onto the plate", "any": ["hand-over"]},
+  {"need": "a login page with two-factor codes", "none": true},
+  {"need": "an admin area with user roles", "none": true},
+  {"need": "a search box with autocomplete", "none": true},
+  {"need": "a cookie banner that is legal in Germany", "none": true},
+  {"need": "a pricing table with three plans", "none": true},
+  {"need": "a chat support widget", "none": true}
  ],
  "still_wrong": [
   {"need": "a moth flies to the light", "none": true, "answers": "pass-through"}

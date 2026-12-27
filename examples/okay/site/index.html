@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okay. You say it, we do it</title>
+<meta name="description" content="Okay is an agency of six in Rotterdam. Say something to this page and it does it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2315c45c'/%3E%3Cellipse cx='16' cy='16' rx='9.5' ry='10' fill='%23101010'/%3E%3Cellipse cx='16' cy='16' rx='3.2' ry='4' fill='%2315c45c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="okay.css">
+</head>
+<body>
+<a class="skip" href="#say">Say something to the page</a>
+<main>
+<section class="first" id="top" data-say="">
+  <div class="stage">
+    <div class="under" aria-hidden="true"><p>This is below the fold. Nobody ever comes here.</p></div>
+    <div class="half top" aria-hidden="true"></div><div class="half low" aria-hidden="true"></div>
+    <div class="space" aria-hidden="true"></div>
+    <h1 class="unseen">Okay. You say it. We do it. An agency of six, in Rotterdam.</h1>
+    <div class="actors" aria-hidden="true"><span class="logo"><b>O</b><b>k</b><b>a</b><b>y</b><b>.</b></span> <span class="line"><b>You</b> <b>say</b> <b>it.</b> <b>We</b> <b>do</b> <b>it.</b></span> <span class="tiny"><b class="small">An</b> <b class="small">agency</b> <b class="small">of</b> <b class="small">six,</b> <b class="small">in</b> <b class="small">Rotterdam</b></span></div>
+    <canvas class="bits" aria-hidden="true"></canvas>
+  </div>
+  <div class="told">
+    <h2>What people say to us, and what this page then does</h2>
+    <ol><li>Make the logo bigger.</li><li>Can it pop?</li><li>A bit more to the left.</li><li>More white space.</li><li>Let’s circle back.</li><li>It has to be above the fold.</li><li>The first version was better.</li></ol>
+  </div>
+</section>
+
+<section class="job heads" id="work" data-say="It should turn heads.">
+  <div class="hold"><canvas role="img" aria-label="Forty people in a stand. All of them turn their heads after a large green hat."></canvas>
+  <p class="for"><b>Halm, hats.</b> One hat, one afternoon, one football ground. They had come for the match.</p></div>
+</section>
+
+<section class="job traffic" data-say="It has to stop traffic.">
+  <div class="hold"><canvas tabindex="0" role="img" aria-label="A motorway from above. An ice lolly as long as the road is wide lies across it, and all the cars wait until it has melted. The arrow keys move it."></canvas>
+  <p class="for"><b>Pom, ice lollies.</b> Twenty-two metres, raspberry and lime. The A13 was closed until it had melted. You can push it.</p></div>
+</section>
+
+<section class="job bar" data-say="Can you raise the bar?">
+  <svg aria-hidden="true"></svg>
+  <p class="for"><b>Café Modern.</b> Raised by eleven metres. The beer is the same, and people now stay until they have worked out how to get down.</p>
+</section>
+
+<section class="six" id="people" aria-labelledby="six-h" data-say="Who are you, anyway?">
+  <h2 id="six-h">Six people, and what they hear most. Press it.</h2>
+  <ul>
+    <li><button type="button">Can we try it in Comic Sans?</button><p><b>Noor Dekker</b> type</p></li>
+    <li><button type="button">What if it was blue?</button><p><b>Idris Bell</b> colour</p></li>
+    <li><button type="button">It looks upside down to me.</button><p><b>Mae Lind</b> layout</p></li>
+    <li><button type="button">My husband would like it smaller.</button><p><b>Ama Boateng</b> clients</p></li>
+    <li><button type="button">Could it move more?</button><p><b>Jun Arai</b> motion</p></li>
+    <li><button type="button">Can we go back to the first one?</button><p><b>Tobias Oort</b> patience</p></li>
+  </ul>
+</section>
+
+<section class="end" id="write" data-say="">
+  <h2>What can we do for&nbsp;you?</h2>
+  <p>Say it below. If the page can’t do it, we can: <a href="mailto:say@okay.example">say@okay.example</a></p>
+  <p class="sample">Okay, its people and its clients are a sample. The hat, the lolly and the bar are drawn by the page.</p>
+</section>
+</main>
+
+<form class="dock" id="dock" autocomplete="off">
+  <label class="unseen" for="say">Say something to this page</label>
+  <input id="say" name="say" type="text" placeholder="Say something" spellcheck="false" enterkeyhint="go" maxlength="80">
+  <button type="submit">Okay</button>
+  <p class="reply" aria-live="polite">Scroll, or say something yourself: <i>bigger</i>, <i>pink</i>, <i>upside down</i>.</p>
+  <nav aria-label="This page"><a href="#work">Work</a><a href="#people">People</a><a href="#write">Write</a></nav>
+</form>
+<script src="okay.js" defer></script>
+</body>
+</html>

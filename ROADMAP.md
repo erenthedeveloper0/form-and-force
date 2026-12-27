@@ -4,7 +4,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 ## Now: more evidence
 
-- **0.7.3 against Claude alone, and against 0.6.0.** Movement, the moment, a smaller kit, its new surfaces and sections, the joins between them, and the parts that run through a whole site were made by building and looking, and have not been compared blind yet. The commands are in [evaluation](docs/development/evaluation.md#going-on).
+- **0.8.0 against 0.7.3, and against Claude alone.** First of all whether sessions now choose directions that work differently, or only say so. Movement, the signature, a smaller kit, its new surfaces and sections, the joins between them, and the parts that run through a whole site were made by building and looking, and have not been compared blind yet. The commands are in [evaluation](docs/development/evaluation.md#going-on).
 - **The other briefs.** The [comparison](docs/development/evaluation.md) has eight, and only some of them have been built. The rest, and a second run of each, say whether the first results hold.
 - **People as judges.** The judge is a model. The same pairs, without names, shown to designers and to people who are not.
 - **What the second round is worth.** A page with the skill costs more. The same briefs with one round and with two show how much of the gain comes from looking again.
@@ -22,7 +22,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 - **The browser's own**: three joins between sections are written with scroll-driven animation. View transitions, and kit parts that use either where the browser has them, are still to do.
 - **More on the lit stage**: 3D models from open collections with fitting materials, and a camera that follows the scroll.
-- **Kit parts that nobody takes.** The kit was chosen by its maker's judgement, and of the last six test sites two took nothing from it and two took a single part. What real sessions use and what they leave is the better argument for the next cut.
+- **Kit parts that nobody takes.** The kit was chosen by its maker's judgement, and of the last nine test sites five took nothing from it and two took a single part. What real sessions use and what they leave is the better argument for the next cut.
 
 ## Next: coverage
 

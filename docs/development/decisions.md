@@ -223,10 +223,61 @@ The paper was taken as what it says it is. Its descriptions are of pages that we
 
 They were made by whoever made the release, looked at and corrected many times. They show what the skill can lead to, and not that a sentence gives a better page than before.
 
+## 0.8.0: how a site works, before what it looks like
+
+The request behind 0.8.0 said that the skill plays safe: the kit, the library and the method are strong, and the sites that come out are well made and expected. It asked for the cause to be found and not guessed, and for the method to be changed there and nowhere else.
+
+**What was found**, by following a brief through the texts, the search and one real session, and by photographing the first screens of all thirteen examples and of 70 award-level sites:
+
+| Cause | Evidence |
+|---|---|
+| **How a site works was never a decision.** Three "worlds" had to differ in what one would *see*. So they differed in scenery and shared a skeleton | All 13 examples open with one picture or canvas to the edges, 11 of them under large words. Of the 70, 43 open to the edges and 18 with large words over it |
+| **The kit was read too late.** The walk through it came after the direction had been chosen | It could fill a plan and never change one |
+| **Feasibility chose the idea.** "Choose the one you can execute beautifully", "the smallest that is unforgettable", "the lowest row that carries the idea is the right one" | A rough count of the texts: 17 sentences that hold back, 4 that ask to go further |
+| **The search sent bold wishes away.** Words like *unusual* named nothing, and a wish for an unusual team page was answered with "write it by hand, it is ordinary" | The wish for a menu made of the site's own pages, in the words of the request, did not find `live-covers` |
+| **Nobody asked what is remembered.** The work stopped when nothing was embarrassing any more, and the list of generated habits was read at the end, when a new screen costs a day | |
+| **The atlas ruled out the unusual**: an alternative must never be more complex than the original | Right for a combobox, wrong for an index of works |
+
+**What was decided:**
+
+| Decision | Because | Given up |
+|---|---|---|
+| **First the site everybody would get, in one line; then three that work differently**, in at least two of six things (way round, scroll, first touch, type, pictures, what is kept). One goes as far as the subject can bear | What one tells a friend is what happened, and that is decided by how a site works. Naming the usual one makes it visible, also when it is the skill's own | The shorter step |
+| **The kit is walked through between imagining and choosing** | There it can still widen or change the choice. Before the ideas it would make them | |
+| **Feasibility is asked last and decides the size, not the idea** | "Can you make it?" is answered with yes by every safe idea, so as the first question it picks one of them | More first tries that fail. The text says when to stop: two honest tries, then smaller and not safer |
+| **"Signature" for "moment"**, with a question how far it reaches: a moment, a behaviour, or the way the site is built | A moment in one section of eight is a component, and the other seven are the site everybody would get | |
+| **No new stage, file, gate or agent** | The method was taken apart once for having nine. The eight steps are still eight; four of them say something else now, and the core text grew by 104 words | |
+| **What the scroll *is*, one answer for the page**, before any join | Joins were good and had no common sense. A page with five fine effects has none | |
+| **The jury asks two things no script can**: what would one remember tomorrow, and could this screen stand on ten other sites. `look.mjs` helps by saying how each screen is built with its subject taken away | No number is made of it. A question about repeated skeletons was tried and thrown out: it fired on 45 of the 70 admired sites | |
+| **The signature has to be used, not only photographed** | See below: the worst faults of the three sites were found by hand | A short script for each site |
+| **The conventional stays where the visitor needs it**, and can be asked for | A clinic, a form, a table. Without that sentence the change would push every page towards a trick | |
+
+**The search.** Entries that a site can be built on say so (`reach: page`, 18 of them), 17 name what they can be joined with, wishes for an experience have their own words, and asking for something unusual no longer brings the ordinary answer. Then 24 wishes and 6 refusals were written that nobody had tuned for, and asked of both versions:
+
+| | First | Among the first three | Described in the answer | Refused, of 6 |
+|---|---|---|---|---|
+| 0.7.3 | 13 | 14 | 16 | 6 |
+| 0.8.0 | 12 | 14 | 19 | 6 |
+
+That is a small gain and no more. On the 40 wishes that were used for the work it looks much better (first three: 23 before, 36 after), which says how little such numbers are worth on one's own wishes. So the text relies on something else: `kit.mjs look` prints all 88 entries in a line each, those that can carry a site first, and Claude reads them itself. A sentence like "the site feels like being let into an archive" means something to a reader and nothing to a search.
+
+**Tried on three sites** of kinds that the examples did not have: [Hedda Amsel, Okay and Eggen](../../examples/README.md#hedda-amsel), a person, an agency and a small shop. What they showed:
+
+- **None of them opens with a picture under large words, and none could be told by its look.** They are told by what one does there: a sentence is translated, a page obeys, a page is cut. The earlier thirteen include some that can be told as well (letters cut in stone as one types); there it is one scene, and here it is how the page is built.
+- **All three took nothing from the kit.** It had been searched for each. Twice it named the right neighbour for another job (`unfold` for a page that folds, `lens` for a second sheet under the first), and for the three signatures themselves it had nothing. This is what the kit is supposed to allow, and it is also three sites out of three. Whether the kit now gets used too little is an open question.
+- **The worst faults were found by using the pages, and stood in none of their pictures**: a word that could not be dragged to the first place, a menu that a giant word covered, a stage that the keyboard pushed sideways, an opening that kept a slow machine waiting because it counted frames. That is why the seventh step now says to use the signature.
+- **`look.mjs` took an empty transparent canvas for a picture**, and so asked its new question of a page that had none. It looks into the canvas now.
+
+**No part was added to the kit.** The knife that cuts the page along a line one draws is the likeliest candidate. It stays with Eggen: outside a page about cutting it would be the trick this release argues against. If another subject asks for it, it can be taken from there.
+
+These sites were made by whoever made the release, and looked at and used many times. They show that the changed method leads somewhere else than before. They do not show that a one-line prompt does.
+
 ## Open questions
 
+- **Does 0.8.0 take the skill out of its safe picks when nobody guides it?** The three sites say that the text can lead there. A session that starts from one line may still choose the usual site and call it bold. The same briefs with 0.7.3 and with 0.8.0, judged blind and with the question "what do you remember?", would answer it.
+- Asking for more can produce pages that are only stranger, slower or harder to use. The text names that as a fault. Whether it holds is not known.
 - None of the versions since 0.6.0 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
-- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, and 0.7.3 adds eight about which the same is true.
+- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, 0.7.3 adds eight about which the same is true, and the three sites of 0.8.0 took none.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?
 - The library is one reviewer's reading, most of it studios and products. Shops, public services and long texts are thin.

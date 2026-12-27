@@ -78,11 +78,16 @@ class Entries(unittest.TestCase):
                 self.assertGreater(len(when), 12, f'{e["id"]} -> {other}')
 
     def test_reach_access_and_play_have_their_form(self):
-        site = [e["id"] for e in self.entries if e.get("reach")]
-        self.assertTrue(site)
-        self.assertLess(len(site), 12, "what goes through the whole site is the exception")
+        ids = {e["id"] for e in self.entries}
+        for reach, most in (("site", 12), ("page", 22)):   # through the whole site, or able to be how the site works
+            named = [e["id"] for e in self.entries if e.get("reach") == reach]
+            self.assertTrue(named)
+            self.assertLess(len(named), most, f"{reach}: a mark that everything has says nothing")
         for e in self.entries:
-            self.assertIn(e.get("reach", "site"), ("site",), e["id"])
+            self.assertIn(e.get("reach", "site"), ("site", "page"), e["id"])
+            for other, how in e.get("joins", {}).items():
+                self.assertIn(other, ids - {e["id"]}, e["id"])
+                self.assertGreater(len(how), 12, f'{e["id"]} + {other}')
             self.assertTrue(e.get("access", "x").strip(), e["id"])
             for step in e.get("play", []):
                 self.assertIn(step[0], ("top", "set", "type", "click", "hover", "wait"), e["id"])

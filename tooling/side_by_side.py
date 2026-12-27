@@ -131,7 +131,7 @@ Each folder has desktop.jpg (the page at 1440 px, screen by screen, in reading o
 Mark each site from 1 to 10 on: {criteria}. 5 is a competent template, 8 would be shortlisted, 10 is among the best of the year. Be exact and severe; do not split the difference.
 Then say which one you would put forward, and the one thing that decided it.
 
-Answer with JSON only: {{"A": {{<criterion>: n, ...}}, "B": {{...}}, "winner": "A" or "B" or "neither is better", "why": "...", "worst_of_A": "...", "worst_of_B": "...", "generic": {{"A": 0-10 how much it could belong to a thousand other sites, "B": 0-10}}}}"""
+Answer with JSON only: {{"A": {{<criterion>: n, ...}}, "B": {{...}}, "winner": "A" or "B" or "neither is better", "why": "...", "worst_of_A": "...", "worst_of_B": "...", "remember": {{"A": "what somebody would still tell a friend about it tomorrow, in one sentence, or nothing", "B": "..."}}, "generic": {{"A": 0-10 how much it could belong to a thousand other sites, "B": 0-10}}}}"""
 
 
 def judge(args):
@@ -160,7 +160,7 @@ def judge(args):
             names = {"A": a, "B": b}
             votes.append({"winner": names.get(v.get("winner"), "draw"), "why": v.get("why"),
                           "marks": {names[k]: v[k] for k in "AB"}, "generic": {names[k]: v["generic"][k] for k in "AB"},
-                          "worst": {a: v.get("worst_of_A"), b: v.get("worst_of_B")}})
+                          "worst": {a: v.get("worst_of_A"), b: v.get("worst_of_B")}, "remember": {names[k]: (v.get("remember") or {}).get(k) for k in "AB"}})
         won = {v["winner"] for v in votes}
         verdict = {"brief": bid, "pair": sorted(pair), "winner": won.pop() if len(won) == 1 and len(votes) == 2 else "draw", "votes": votes}
         with (args.out / "verdicts.jsonl").open("a") as f:

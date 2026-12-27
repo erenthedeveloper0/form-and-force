@@ -6,16 +6,16 @@ What happens between your sentence and the finished page, and which part of Form
 your prompt
    │  hook: "this is design work, load the skill"
    ▼
-SKILL.md ── about 1,600 words, always read
+SKILL.md ── about 1,900 words, always read
    │
    ├─ one question   a new site only: a reference from Awwwards, a direction of its own, or skip
-   ├─ direction      read the brief, imagine three sites, choose one; find its moment
+   ├─ direction      the site everybody would get, then three that work in other ways; a walk through the kit; one is chosen
    ├─ references     search the library, open a few screens, watch a movement
    ├─ material       photographs, surfaces, models, drawings, a lit stage
-   ├─ plan           screens, what goes on from each into the next, how each is made; the kit is asked
-   ├─ build          first screen and hardest moment first; the kit when a part is better
-   ├─ look           every screen at three widths and every join, as pictures
-   └─ change         the weakest screen goes up or goes out; again
+   ├─ plan           what the scroll is, screens, what goes on from each into the next; the kit is asked
+   ├─ build          the signature first, alone, until it holds; then the first screen; then the rest
+   ├─ look           every screen at three widths and every join, as pictures; the signature is used
+   └─ change         the weakest screen goes up or goes out; what would one remember tomorrow? again
 ```
 
 The order is a habit, not a gate. Nothing has to be written down, no step has to be proved, and a small fix uses none of it.
@@ -28,7 +28,7 @@ The core text is read then. The other files under `references/` are read one at 
 
 ## Direction
 
-Claude imagines three sites that differ in what one would *see*, and drops the one a competitor could use and the one that is only clever. What makes a direction usable is a first screen that can be described like a photograph, and one moment that comes from what the subject does. This happens in its head; ask for it if you want to choose yourself. What you have already decided is the direction: a doubt about it is said once, and then it is built as well as it can be. → [Direction](guides/direction.md)
+Claude first says to itself which site everybody would get from this brief, and does not make that one. Then it thinks of three that *work* differently: how one gets round, what the scroll does, what type and pictures do, what answers the first touch. One of the three goes as far as the subject can bear. With all three in hand and none chosen it reads through the kit, a line for each entry, because a part can make a direction stronger or show that something is possible. It chooses the one somebody would tell a friend about. What happens there and nowhere else is the **signature**. This happens in its head; ask for it if you want to choose yourself. What you have already decided is the direction: a doubt about it is said once, and then it is built as well as it can be. → [Direction](guides/direction.md)
 
 ## References
 
@@ -44,11 +44,11 @@ Before there is a layout there is something to look at. `assets.mjs` searches op
 
 ## Building
 
-Claude writes the page in your stack, the first screen and the hardest moment first. The kit is asked while the page is planned, all screens and joins at once: living type, a gallery with weight, an opening, a wall one goes through. It says in a line each what the likely parts do. It is small, and `kit.mjs find` says so when it has nothing. `kit.mjs look` shows the parts moving, as pictures. Then it does whichever makes the better page: take the part, change it, put two together, keep only its idea, or write its own. A part is never used because it is there, and what a page is remembered for is often made for that page alone. → [The kit](reference/kit.md), [Motion](guides/motion.md)
+Claude writes the page in your stack, and the signature before anything else, alone, with real material. If it does not hold after two honest tries it is made smaller, not safer. The kit has been walked through for the direction; while the page is planned it is asked again, for all screens and joins at once: living type, a gallery with weight, an opening, a wall one goes through. It says in a line each what the likely parts do. It is small, and `kit.mjs find` says so when it has nothing. `kit.mjs look` shows the parts moving, as pictures. Then it does whichever makes the better page: take the part, change it, put two together, keep only its idea, or write its own. A part is never used because it is there, and what a page is remembered for is often made for that page alone. → [The kit](reference/kit.md), [Motion](guides/motion.md)
 
 ## Looking
 
-`look.mjs` opens the page at 1440, 834 and 390 px, scrolls it as a visitor would, and writes one picture per width with every screen on it, and one that shows each way from a section into the next in five moments. Under the pictures it lists **faults**, which are broken for somebody (a picture that did not load, words that cannot be read on the picture behind them, a page that a phone has to zoom out for), **details**, which are nearly right (two edges six pixels apart, a word alone on its line), and **questions**, which are habits of generated pages that may be right (a row of equal boxes, ten sizes of type). Claude opens the pictures, names the weakest screen, and improves it or takes it out. Two rounds at least. → [Quality](guides/quality.md)
+`look.mjs` opens the page at 1440, 834 and 390 px, scrolls it as a visitor would, and writes one picture per width with every screen on it, and one that shows each way from a section into the next in five moments. Under the pictures it says how each screen is built once its subject is taken away ("a picture to the edges, large words at the left"), which shows at once when a page is a new picture on an old skeleton. Then it lists **faults**, which are broken for somebody (a picture that did not load, words that cannot be read on the picture behind them, a page that a phone has to zoom out for), **details**, which are nearly right (two edges six pixels apart, a word alone on its line), and **questions**, which are habits of generated pages that may be right (a row of equal boxes, ten sizes of type). Claude opens the pictures and improves the weakest screen or takes it out. It uses the signature by hand, by keys and by thumb, because whether it answers is in no picture. And it asks what somebody would remember of the page tomorrow: if that is only a colour or a mood, the signature is the next piece of work. Two rounds at least. → [Quality](guides/quality.md)
 
 Before a launch or in a review, `audit_page.mjs` and `interaction_check.mjs` go deeper: keyboard, names, focus, reduced motion, weight, layout shift, triggers that leak.
 

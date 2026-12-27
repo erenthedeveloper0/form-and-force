@@ -7,6 +7,7 @@ What is wrong or limited, and known. Fixed things are in the [changelog](../../C
 | What | Note |
 |---|---|
 | The comparison with Claude alone is small: a few briefs, one run each, judged by a model. It was made with 0.6.0; the versions since have none | [Evaluation](evaluation.md) says exactly what was done |
+| Whether sessions choose braver directions by themselves since 0.8.0 is not known. The three sites made with it were guided and corrected by its maker | If the page you get is the usual one, say so: "This could be anybody's. Which three sites did you think of, and which is the one you are afraid of?" |
 | The model marks its own pages too kindly | A fresh agent with only the pictures sees more. The skill offers it and does not start one uninvited |
 | Pages with a large scene are heavy | Three.js alone is about 180 KB compressed. The scene should be worth it |
 
@@ -15,12 +16,13 @@ What is wrong or limited, and known. Fixed things are in the [changelog](../../C
 | Where | What happens | What to do |
 |---|---|---|
 | `library.mjs look`, `film` | Some sites refuse automated visits, or show a loader or a notice. A film shows what happens by itself and by scrolling, not what answers a hand | The message says so. Add a screenshot by hand, or open the site |
-| `kit.mjs find`, `library.mjs find` | They compare words, not meanings. Of 33 new needs that the kit has a part for, the answer described the right one in 30 and put it first in 19; one of seven wishes it cannot serve got an answer all the same | Read what each line does and rank them yourself, or ask again by what one sees |
+| `kit.mjs find`, `library.mjs find` | They compare words, not meanings. Of 33 new needs that the kit has a part for, the answer described the right one in 30 and put it first in 19; of 24 wishes for a whole experience, in 19 and 12 | Read what each line does and rank them yourself, or ask again by what one sees. For a direction, read the whole list (`kit.mjs look`) |
 | `library.mjs awwwards` | It reads the public lists only, because the site's search is closed to programs, and those lists favour what is new. A subject nobody files under a trade is found poorly, and the first search of a day takes about 15 seconds | Ask with the trade and the manner, or search the web for `site:awwwards.com/sites …` and give the address to `look` |
 | `assets.mjs search` | Openverse allows a limited number of searches a day without a key, and Wikimedia Commons refuses several at once | The message says so, and the WordPress Photo Directory answers in the meantime. Search one after another, or with `--source wordpress` |
 | `look.mjs` | Words over pictures, film and canvas are measured in the moment that was photographed, and reported only when they are clearly unreadable. Words covered by another painted block are not found | Look at the picture. For a ground that changes, film it |
 | `look.mjs` | A join is shown in five moments and a long held scene in ten. That shows what one sees and not how evenly it runs, and what moves by itself or under a hand is not filmed | `motion_strip.mjs` for one movement, `audit_page.mjs` for uneven scrolling |
 | `look.mjs` | DETAILS are measured in the settled page at 1440 px. An edge that a shape or a picture makes is not known to it, and an offset may be meant | Each is a question. On a phone, look |
+| `look.mjs` | BUILT is read from the boxes of a screen. One picture that is cut into pieces side by side is called a row of pictures, and what is covered by something else may be counted | It is a hint about what is usual. The picture decides |
 | `motion_strip.mjs` | A strip of a page load begins when the server answers. When many run at once, one can miss an entrance | One moment at a time, or a longer `--span` |
 | `kit.mjs check` | On a busy machine a picture in a long gallery can still be arriving when the page is read, and is reported as hidden | Run it again by itself |
 | `audit_page.mjs` | Words covered by a coloured panel are not found, only words under pictures, film, canvas and drawings | Look at the picture |

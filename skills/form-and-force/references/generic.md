@@ -1,6 +1,6 @@
 # Generic
 
-A page looks generated when it could be anybody's. Every element below has been right somewhere; the fault is reaching for it without deciding. So this is a list of questions, not of bans.
+A page looks generated when it could be anybody's. Every element below has been right somewhere; the fault is reaching for it without deciding. So this is a list of questions, not of bans. Read it over the plan, when a screen costs a sentence to change, and once more before you finish.
 
 ## Four questions for each screen
 
@@ -13,7 +13,9 @@ A page looks generated when it could be anybody's. Every element below has been 
 
 | The habit | Ask, or try |
 |---|---|
-| Centred headline, a line of text, two buttons, over a gradient | Let the subject fill the screen and set the words where its composition leaves room |
+| Centred headline, a line of text, two buttons, over a gradient | What could the visitor *do* here, or see happen, that needs no headline to explain it? |
+| **This skill's own**: one picture to the edges, large words over it, small text in a corner, and the next screen the same | Take the words off the picture: is it still a first screen? Let something happen between the two, or build it without either |
+| A new subject on an old skeleton: opening, statement, three examples, a detail, facts, large last line | In what order does *this* subject happen? What if the list were the whole site? |
 | Small capitals or a monospace label above every heading; "01 / 02 / 03" | Delete them all. Put back the one that is missed |
 | A row of three equal cards; a bento of equal boxes | Which matters most? Make it large. Say the others in a sentence, or inside the picture |
 | Everything in rounded boxes with a hairline or a shadow | Take the boxes away; space and alignment group well enough |

@@ -193,7 +193,7 @@ class Command(unittest.TestCase):
         out = node("kit.mjs", "look")
         self.assertEqual(out.returncode, 0, out.stderr)
         for e in CATALOG:
-            self.assertIn(f"  {e['id']} ({'a page to read' if e['kind'] == 'section' else e['voice']}): {e['does']}", out.stdout)
+            self.assertIn(f"  {e['id']} ({'a whole screen to take apart' if e['kind'] == 'section' else e['voice']}): {e['does']}", out.stdout)
         self.assertEqual(out.stdout.count("OPEN WITH READ: "), len(list((KIT / "overview").glob("*.jpg"))))
 
     def test_what_the_kit_cannot_do_is_said(self):
