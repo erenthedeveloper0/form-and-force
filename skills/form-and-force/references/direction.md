@@ -44,6 +44,7 @@ Everything follows from the world, so decide once, in a few lines, and hold it:
 - **Type**: the voice of this subject. A display face with a character you can defend in half a sentence, and a plain one. Pass over the first three faces that come to mind; they came to mind last time as well.
 - **Space**: the one compositional habit of the site (everything hangs from the left edge; pictures always touch the frame; words stand on a horizon).
 - **Motion**: how things in this world move: heavy, elastic, drifting, mechanical, not at all.
+- **What runs through the whole site**: how one gets about, the light it is seen in, a mark that is there from the loader to the last line. Each of them changes every screen, so it is settled here and not added when the screens are done. `kit.mjs look` names in its first line the parts that work like this. Three plain links and one steady light are the right answer more often than not; what is wrong is a header that nobody decided.
 - **The moment**: the one thing people will tell somebody about. §4.
 - **Never**: two things this site will not do.
 

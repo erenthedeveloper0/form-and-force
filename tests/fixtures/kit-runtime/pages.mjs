@@ -236,6 +236,51 @@ window.destroyAll = destroyAll; mountAll();</script>` });
     out.phone = await read(await open('flow.html', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }));
     return out;
   },
+  // The menu made of the pages: another page is shown in this page's light and without its scripts, and Escape puts everything back.
+  async covers() {
+    const nav = (here) => `<nav data-ff="live-covers" aria-label="Main"><button type="button" data-ff-menu-toggle>Menu</button><ul>${[['one', 'Lamp'], ['two', 'Rooms'], ['three', 'Letters']].map(([f, w]) => `<li><a href="covers-${f}.html"${f === here ? ' aria-current="page"' : ''}>${w}</a></li>`).join('')}</ul></nav>`;
+    const css = ':root{--ff-ground:#fff;--ff-ink:#111}body{background:var(--ff-ground);color:var(--ff-ink)}[data-hour="night"] h1{color:rgb(255,200,90)}h1{font-size:120px}';
+    for (const f of ['one', 'two', 'three']) html(`covers-${f}.html`, `${nav(f)}<main><h1 onclick="window.top.ran=1">Page ${f}</h1></main><div class="gap"></div>`, { css, script: `<script>if(window.top!==window)window.top.ran=1</script><script type="module" src="ff-kit/ff-kit.js"></script>` });
+    const look = async (ctx) => {
+      const page = await open('covers-one.html', ctx); await page.evaluate(() => { document.documentElement.dataset.hour = 'night'; document.documentElement.style.setProperty('--ff-ground', '#102030'); });
+      const button = page.locator('[data-ff-menu-toggle]').first(); await button.click();
+      const came = await until(page, () => { const f = [...document.querySelectorAll('iframe')]; return f.length === 2 && f.every((x) => x.contentDocument?.querySelector('h1') && !x.style.opacity); });
+      const out = { came, ...await page.evaluate(() => ({ expanded: document.querySelector('[data-ff-menu-toggle]').getAttribute('aria-expanded'), ran: window.ran || 0, inert: document.querySelector('main').inert || !!document.querySelector('main').closest('[inert]'),
+        inside: [...document.querySelectorAll('iframe')].map((f) => { const d = f.contentDocument, h = d.querySelector('h1'); return { says: h.textContent, ink: getComputedStyle(h).color, ground: getComputedStyle(d.body).backgroundColor, scripts: d.querySelectorAll('script, [onclick]').length }; }) })) };
+      await page.keyboard.press('Escape'); await until(page, () => document.querySelector('[data-ff-menu-toggle]').getAttribute('aria-expanded') === 'false' && !document.querySelector('main').closest('[inert]') && !document.querySelector('main').inert);
+      out.after = await page.evaluate(() => ({ expanded: document.querySelector('[data-ff-menu-toggle]').getAttribute('aria-expanded'), inert: !!document.querySelector('main').closest('[inert]') || document.querySelector('main').inert, focus: document.activeElement.hasAttribute('data-ff-menu-toggle') }));
+      await page.context().close(); return out;
+    };
+    const [moving, calm, phone] = await Promise.all([look({}), look({ reducedMotion: 'reduce' }), look({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })]);
+    return { moving, calm, phone };
+  },
+  // The form somebody has answered: wrong is said on leaving, a refusal keeps every word, and thanks take the place of a form that has a display of its own.
+  async letter() {
+    html('letter.html', `<form data-ff="ghost-answer-form" action="/send" method="post" data-ff-thanks="Thank you, {name}. We write to {email}." style="display:grid"><p data-ff-field><label for="n">Name</label><input id="n" name="name" required data-ff-ghost="Ines Aurell"></p><p data-ff-field><label for="e">E-mail</label><input id="e" name="email" type="email" required data-ff-ghost="ines@example.com"></p><p data-ff-field><label for="b">What came before?</label><input id="b" name="before" data-ff-ghost="A long winter"></p><button>Send it</button></form><div class="gap"></div>`);
+    const run = async (ctx) => {
+      const page = await open('letter.html', ctx), sent = []; let answer = 500; await page.route('**/send', (r) => { sent.push(r.request().postData()); return r.fulfill({ status: answer, body: '' }); });
+      const wrong = () => page.$$eval('[data-ff-field]', (all) => all.map((b) => b.classList.contains('is-wrong'))), out = { ghosts: await page.$$eval('.ff-gf-ghost', (g) => g.map((x) => [x.textContent, x.getAttribute('aria-hidden')])) };
+      await page.click('#e'); await page.keyboard.type('ines@'); out.writing = await wrong(); await page.click('#b'); await sleep(150); out.left = await wrong();
+      await page.fill('#e', 'ada@example.com'); await page.fill('#n', 'Ada'); await page.fill('#b', 'A short one'); await page.click('button'); await until(page, () => !document.querySelector('form').classList.contains('is-sending')); await sleep(300);
+      out.refused = await page.evaluate(() => ({ thanks: !!document.querySelector('.ff-gf-thanks'), kept: [...document.querySelectorAll('input')].map((i) => i.value), said: document.querySelector('form').innerText.length > 60 }));
+      answer = 200; await page.click('button'); await until(page, () => document.querySelector('.ff-gf-thanks') && !document.querySelector('form').getClientRects().length); await sleep(ctx.reducedMotion ? 200 : 2600);
+      out.sent = await page.evaluate(() => { const t = document.querySelector('.ff-gf-thanks'); return { text: t?.textContent.replace(/\s+/g, ' ').trim(), role: t?.getAttribute('role'), form: getComputedStyle(document.querySelector('form')).display, focus: document.activeElement === t }; });
+      out.posts = sent.length; out.body = /name="before"[^]*A short one|before=A/.test(sent[1] || ''); await page.context().close(); return out;
+    };
+    const [moving, calm] = await Promise.all([run({}), run({ reducedMotion: 'reduce' })]); return { moving, calm };
+  },
+  // The hour of the page: a key turns the dial by a quarter, it holds on the next page, and "now" gives the clock back.
+  async hours() {
+    const body = '<h1>Hour</h1><div data-ff="page-hours"><div data-ff-dial aria-label="Time of day"></div><output data-ff-time></output><button type="button" data-ff-now>Now</button></div>', css = ':root{--ff-ground:#f4efe6;--ff-ink:#1d1a16;--ff-accent:#b4502f}body{background:var(--ff-ground);color:var(--ff-ink)}';
+    html('hours.html', body, { css }); html('hours-two.html', body, { css });
+    const page = await open('hours.html', { reducedMotion: 'reduce' }), read = () => page.evaluate(() => ({ time: document.querySelector('[data-ff-time]').textContent, light: document.documentElement.dataset.ffLight, spoken: document.querySelector('[data-ff-dial] input').getAttribute('aria-valuetext'), now: document.querySelector('[data-ff-now]').hidden, ground: getComputedStyle(document.body).backgroundColor }));
+    await page.evaluate(() => document.querySelector('[data-ff="page-hours"]').ffPart.set('23:00')); await sleep(60); const out = { night: await read() };
+    await page.focus('[data-ff-dial] input'); await page.keyboard.press('ArrowUp'); await sleep(60); out.later = await read();
+    await page.goto(`${srv.origin}/hours-two.html`, { waitUntil: 'load' }); await until(page, () => document.querySelector('[data-ff-dial] input')); await sleep(60); out.next = await read();
+    await page.click('[data-ff-now]'); await sleep(120); out.back = await read();
+    out.gone = await page.evaluate(() => { document.querySelector('[data-ff="page-hours"]').ffPart.destroy(); return { light: document.documentElement.dataset.ffLight || '', ground: getComputedStyle(document.body).backgroundColor, dial: document.querySelector('[data-ff-dial]').children.length }; });
+    return out;
+  },
 };
 
 const out = await SCENARIOS[scenario]();

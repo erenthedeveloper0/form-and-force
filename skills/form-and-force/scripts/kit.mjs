@@ -56,7 +56,7 @@ const licencesOf = (ps) => [...new Set(ps.filter((p) => p.origin).map((p) => `li
 const fileOf = (p) => path.join(KIT, p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
 
 const line = (e) => `${e.id.padEnd(24)} ${e.kind.padEnd(12)}${e.does}`;
-const brief = (e) => `${e.id}${e.voice ? ` (${e.voice})` : ' (a page to read)'}: ${e.does}`;
+const brief = (e) => `${e.id} (${e.voice || 'a page to read'}${e.reach === 'site' ? ', through the whole site' : ''}): ${e.does}`;
 function list() {
   const all = CATALOG.entries.filter((e) => !opt('kind') || e.kind === opt('kind'));
   if (flag('json')) return console.log(JSON.stringify(all, null, 1));
@@ -74,7 +74,7 @@ const LOOSE = /\b(above|below|between|through|into|under|over|behind|beside|seen
 // A wide wish ("something unforgettable for the first screen") names no part, but it does name a place in the page.
 export const PLACES = {
   opening: ['While it loads', /\b(pre-?load\w*|load(er|ing)|splash|intro|entrance|wait(ing)?)\b/i], end: ['The end of the page', /\b(footer|foot|last (screen|scene|section)|(end|bottom) of the (page|site)|closing|farewell)\b/i],
-  way: ['Ways round the site', /\b(menu|navigation|nav|table of contents|wayfinding)\b/i], between: ['Between two sections', /\b(transitions?|seam|next (scene|section|chapter|picture)|between (two|the|sections|chapters|pages))\b/i],
+  way: ['Ways round the site', /\b(menu|navigation|nav|table of contents|wayfinding|ways? (a?round|through) the (site|page|pages))\b/i], between: ['Between two sections', /\b(transitions?|seam|next (scene|section|chapter|picture)|between (two|the|sections|chapters|pages))\b/i],
   first: ['The first screen', /\b(hero|first (screen|impression|view)|above the fold|home ?page|landing|opening (screen|image|scene))\b/i], ground: ['What lies behind', /\b(background|backdrop|ground|wallpaper)\b/i],
   product: ['One thing, shown', /\b(product|features?|configurator|object)\b/i], work: ['A body of work', /\b(gallery|projects?|portfolio|archive|works|collection|exhibits?|case stud(y|ies))\b/i],
   data: ['Figures and years', /\b(numbers|figures|data|statistics|timeline|history|years|charts?)\b/i], words: ['Words alone', /\b(headline|typograph\w*|lettering|manifesto|quote|paragraph|statement|type)\b/i], story: ['Told along the way', /\b(story\w*|narrat\w*|chapters?|scroll\w*)\b/i],
@@ -93,11 +93,13 @@ export function answers(need, { kind = null, n = 5 } = {}) {
   const full = got.length ? got[0].full : 1, here = got.filter((x) => x.s.e), plain = got.find((x) => x.s.r), byHand = !!plain && plain.meets && plain.score >= full * 0.6 && plain.score >= (here[0]?.score || 0);
   // An ordinary thing named in passing ("a bar that becomes the contact section") does not hide a part that meets most of the wish.
   const most = (x) => x && x.meets && x.score > full * 0.5 && said.filter((w) => w.some((k) => x.hit.includes(k))).length > 2;
-  if (byHand && plain.s.id === 'ordinary' && plain.named && !here.some((x) => x.named) && !most(here[0])) return { good: [], near: [], floor: new Set(), byHand: { id: 'ordinary', ...plain.s.r }, place };
+  // It does when the wish says hardly anything else ("sticky header that hides on scroll").
+  const plainly = new Set(CATALOG.ordinary.words.split(',').filter((t) => asked.includes(say(t))).flatMap((t) => words(t))), besides = said.filter((w) => !w.some((k) => plainly.has(k))).length;
+  if (byHand && plain.s.id === 'ordinary' && plain.named && !here.some((x) => x.named) && (besides < 2 || !most(here[0]))) return { good: [], near: [], floor: new Set(), byHand: { id: 'ordinary', ...plain.s.r }, place };
   const top = byHand && !most(here[0]) ? plain.score : here[0]?.score || 0, good = here.filter((x) => x.meets && x.score >= full * (said.length > 4 ? 0.33 : 0.36) && x.score >= top * 0.6), near = here.filter((x) => !good.includes(x));
   return { good: good.slice(0, n).map((x) => x.s.e), near: [...good.slice(n), ...near].slice(0, 12).map((x) => x.s.e), floor: new Set([...good, ...near.filter((x) => x.score >= full * 0.14)].map((x) => x.s.e.id)), byHand: byHand ? { id: plain.s.id, ...plain.s.r } : null,
     // Something one writes in a few lines that came near: named beside the parts, because it is often the better way.
-    orByHand: !byHand && plain?.meets && plain.s.id !== 'ordinary' && plain.score >= full * 0.3 ? { id: plain.s.id, ...plain.s.r } : null, place };
+    orByHand: !byHand && plain?.meets && plain.s.id !== 'ordinary' && plain.score >= full * 0.28 ? { id: plain.s.id, ...plain.s.r } : null, place };
 }
 // The search compares words; what is meant only the reader knows. So it names enough candidates, says of each in one line what
 // one would see, and leaves the choice to whoever asked. Several quoted needs are several questions: the screens of a plan.
@@ -134,7 +136,7 @@ export async function played(id, { page, base, dir }) {
   const { sleep } = await import('./browser.mjs'), { filmHand, filmScroll, filmTime } = await import('./film.mjs'), p = entry(id), own = !FOLDER[p.kind], file = pageOf(id), tags = new Set(p.tags);
     const url = new URL(path.relative(KIT, file).split(path.sep).join('/'), base).href, strips = [];
     // What stands inside the opening on its page is played as the page loads; everything else where it stands.
-    if (tags.has('loader') && (p.kind === 'moment' || new RegExp(`data-ff="opening"[^]{0,400}?data-ff="${id}"`).test(fs.readFileSync(file, 'utf8')))) { await page.goto(url, { waitUntil: 'commit' }); strips.push({ label: 'as the page loads', frames: await filmTime(page, { dir, name: 'load', frames: 18, gap: 260 }) }); }
+    if (tags.has('loader') && (p.kind === 'moment' || new RegExp(`data-ff="opening"[^]{0,400}?data-ff="${id}"`).test(fs.readFileSync(file, 'utf8')))) { await page.goto(url, { waitUntil: 'commit' }); strips.push({ label: 'as the page loads', frames: await filmTime(page, { dir, name: 'load', frames: 18, gap: 260 }) }); if (p.reach === 'site' && tags.has('scroll') && p.kind === 'moment') { const long = await page.evaluate(() => document.documentElement.scrollHeight); strips.push({ label: 'down the whole page', frames: await filmScroll(page, { dir, name: 'scroll', frames: 12, from: 0, to: long - 800 }) }); } }
     else if (own) {                                        // a layout to read: the screen as it stands, what a hand changes in it, the rest of it, and the same on a phone
       await page.goto(url, { waitUntil: 'load' }); await page.waitForFunction(() => !document.querySelector('[data-ff]') || document.documentElement.classList.contains('ff-ready'), null, { timeout: 15000 }).catch(() => null); await sleep(500);
       strips.push({ label: 'as it stands', frames: await filmTime(page, { dir, name: 'time', frames: 3, gap: 500 }) });
@@ -152,17 +154,28 @@ export async function played(id, { page, base, dir }) {
       await go(); if (p.kind === 'surface') await page.waitForFunction(() => !document.querySelector('[data-ff-waiting]'), null, { timeout: 2500 }).catch(() => null);
       strips.push({ label: 'arriving', frames: await filmTime(page, { dir, name: 'time', frames: 6, gap: 380 }) });
       if (tags.has('scroll') || (p.gsap || []).includes('ScrollTrigger')) { const pinned = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), s = n && n.closest('.pin-spacer'); return s ? s.getBoundingClientRect().height : 0; }, id); strips.push({ label: 'scrolled past', frames: await filmScroll(page, { dir, name: 'scroll', frames: 12, from: Math.max(0, at.top - (pinned ? 0 : 640)), to: at.top + (pinned ? pinned - 800 : Math.max(200, at.h - 160)) }) }); }
-      if (['hover', 'pointer', 'drag'].some((t) => tags.has(t))) { await go(); await sleep(700); const r = await place(), y0 = await page.evaluate(() => scrollY), top = Math.max(0, r.top - y0), box = { x: r.left, y: top, width: r.w, height: Math.min(r.top - y0 + r.h, 800) - top }; strips.push({ label: tags.has('drag') ? 'pulled by a hand' : 'under a hand', frames: await filmHand(page, box, { dir, name: 'hand', frames: 6, drag: tags.has('drag') }) }); }
+      // What only shows itself when it is used in a certain way says so in the catalogue ("play"): written in, sent, turned.
+      if (p.play) {
+        const frames = [], first = (x) => page.locator(x).filter({ visible: true }).first();
+        for (const [k, [how, where, what]] of p.play.entries()) {
+          if (how === 'top') { await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await sleep(300); continue; }
+          if (how === 'set') await page.locator(where).first().evaluate((n, v) => { n.value = v; n.dispatchEvent(new Event('input', { bubbles: true })); }, what);
+          else if (how === 'type') { await first(where).click(); await page.keyboard.type(String(what), { delay: 14 }); } else if (where) await first(where)[how]();
+          frames.push(...await filmTime(page, { dir, name: `use-${k}`, frames: 3, gap: 420 }));
+        }
+        strips.push({ label: 'in use', frames });
+      } else if (['hover', 'pointer', 'drag'].some((t) => tags.has(t))) { await go(); await sleep(700); const r = await place(), y0 = await page.evaluate(() => scrollY), top = Math.max(0, r.top - y0), box = { x: r.left, y: top, width: r.w, height: Math.min(r.top - y0 + r.h, 800) - top }; strips.push({ label: tags.has('drag') ? 'pulled by a hand' : 'under a hand', frames: await filmHand(page, box, { dir, name: 'hand', frames: 6, drag: tags.has('drag') }) }); }
       const turns = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), f = n && n.ffPart && n.ffPart.turn; if (f) f(() => new Promise((r) => setTimeout(r, 60))); return !!f; }, id);
       if (turns) strips.push({ label: 'between two pages', frames: await filmTime(page, { dir, name: 'turn', frames: 12, gap: 110 }) });
-      else if (tags.has('click')) { await go(); await sleep(400); const key = await page.evaluate((x) => { const n = [...document.querySelectorAll(`[data-ff="${x}"]`)].find((k) => k.getClientRects().length || k.querySelector('button, a[href]')?.getClientRects().length), all = n ? [...n.querySelectorAll('button, a[href], summary, [role="button"]')].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 4 && r.bottom > 0 && r.top < innerHeight && !k.classList.contains('ff-pause'); }) : [], b = all[Math.min(1, all.length - 1)]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, id); if (key) { await page.mouse.click(key.x, key.y); strips.push({ label: 'pressed', frames: await filmTime(page, { dir, name: 'press', frames: 12, gap: 190 }) }); } }
+      else if (tags.has('click') && !p.play) { await go(); await sleep(400); const key = await page.evaluate((x) => { const n = [...document.querySelectorAll(`[data-ff="${x}"]`)].find((k) => k.getClientRects().length || k.querySelector('button, a[href]')?.getClientRects().length), all = n ? [...n.querySelectorAll('button, a[href], summary, [role="button"]')].filter((k) => { const r = k.getBoundingClientRect(); return r.width > 4 && r.bottom > 0 && r.top < innerHeight && !k.classList.contains('ff-pause'); }) : [], b = all[Math.min(1, all.length - 1)]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, id); if (key) { await page.mouse.click(key.x, key.y); strips.push({ label: 'pressed', frames: await filmTime(page, { dir, name: 'press', frames: 12, gap: 190 }) }); } }
     }
   return strips;
 }
 // Without a name: the whole kit at a glance, sorted by where in a page a thing does its work.
 const SHEETS = path.join(KIT, 'overview'), sheets = () => (fs.existsSync(SHEETS) ? fs.readdirSync(SHEETS).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(SHEETS, f)) : []);
 function glance() {
-  for (const place of Object.keys(PLACES)) { const all = CATALOG.entries.filter((e) => e.place[0] === place); if (all.length) console.log(`${PLACES[place][0]}\n${all.map((e) => `  ${brief(e)}`).join('\n')}\n`); }
+  console.log(`Through the whole site, so decided before its first screen: ${CATALOG.entries.filter((e) => e.reach === 'site').map((e) => e.id).join(', ')}.\n`);
+  for (const place of Object.keys(PLACES)) { const all = CATALOG.entries.filter((e) => e.place[0] === place); if (all.length) console.log(`${PLACES[place][0]}\n${all.map((e) => `  ${brief({ ...e, reach: '' })}`).join('\n')}\n`); }
   for (const f of sheets()) console.log(`OPEN WITH READ: ${f}`);
   console.log(`\n${CATALOG.entries.length} things; the pictures show three moments of each. Read them for what this page could be, and for what it should not be like. Nothing here has to be used. Two of them moving: node kit.mjs look <id> <id>`);
 }
@@ -191,7 +204,7 @@ function show() {
   const id = positional()[0], e = entry(id);
   if (!e) die(noPart(id));
   if (flag('json')) return console.log(JSON.stringify(e, null, 1));
-  const said = () => { console.log(`Needs:    ${e.needs}`); if (e.not) console.log(`Not:      ${e.not}`); if (e.voice) console.log(`Voice:    ${VOICE[e.voice]}${e.known ? `. ${e.known}` : ''}`); console.log(`Reduced:  ${e.reduced}\nNarrow:   ${e.narrow}`); };
+  const said = () => { console.log(`Needs:    ${e.needs}`); if (e.not) console.log(`Not:      ${e.not}`); if (e.voice) console.log(`Voice:    ${VOICE[e.voice]}${e.known ? `. ${e.known}` : ''}`); if (e.reach === 'site') console.log('Reach:    the whole site. Every page and every screen has to agree with it, so it is decided before the first of them'); console.log(`Reduced:  ${e.reduced}\nNarrow:   ${e.narrow}`); if (e.access) console.log(`Access:   ${e.access}`); for (const [id, when] of Object.entries(e.rather || {})) console.log(`Rather:   ${id}, if ${when}`); };
   if (!FOLDER[e.kind]) {
     const file = path.resolve(HERE, '..', e.source);
     console.log(`${e.id} (${e.kind}): ${e.does}\n\n${e.job}\n${e.principle}\n`); said();
@@ -203,13 +216,14 @@ function show() {
   const lines = src.split('\n'), first = lines.findIndex((l) => l.startsWith('//') && !l.includes('SPDX'));
   const head = lines.slice(first, lines.findIndex((l, i) => i > first && !l.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n');
   console.log(`${e.does}.\n\n${head}\n`); said();
+  const bare = !/^export const meta = \{[^}]*\bgsap:/m.test(src);      // the loader brings GSAP only to a part whose meta names it
   if (p.dpr) console.log(`Pixels:   ${p.dpr}`);
   if (p.avoidWith?.length) console.log(`Not with: ${p.avoidWith.join(', ')}`);
   if (p.origin) console.log(`From:     ${p.origin.path} in ${p.origin.kit} (${p.origin.licence}), ${p.origin.how}; keep licenses/${p.origin.kit}.txt beside it`);
-  console.log(`Loads:    ${p.id === 'studio' ? 'Three.js' : p.gsap?.length ? `GSAP with ${p.gsap.join(', ')}` : p.kind === 'surface' ? 'nothing (WebGL or canvas)' : 'GSAP'}`);
+  console.log(`Loads:    ${p.id === 'studio' ? 'Three.js' : p.gsap?.length ? `GSAP with ${p.gsap.join(', ')}` : p.kind === 'surface' ? 'nothing (WebGL or canvas)' : bare ? 'nothing' : 'GSAP'}`);
   console.log(`Read it:  ${fileOf(p)} (${lines.length} lines${sharedBy(p).length ? `, with ${sharedBy(p).map((x) => x.file).join(', ')}` : ''}). Its numbers, paths and shapes are there to be changed, or to be taken into something of your own`);
   console.log(`See it:   node kit.mjs look ${p.id}\n\nnode kit.mjs add ${p.id}, then in plain HTML\n  <link rel="stylesheet" href="ff-kit/ff-kit.css">  <script src="ff-kit/ff-kit.bundle.js" defer></script>\n  ${p.markup}`);
-  const name = p.id.replace(/-(\w)/g, (_, c) => c.toUpperCase()), libs = p.id === 'studio' ? ['THREE', 'GLTFLoader'] : p.kind === 'surface' && !p.gsap?.length ? [] : ['gsap', ...(p.gsap || [])];
+  const name = p.id.replace(/-(\w)/g, (_, c) => c.toUpperCase()), libs = p.id === 'studio' ? ['THREE', 'GLTFLoader'] : (p.kind === 'surface' || bare) && !p.gsap?.length ? [] : ['gsap', ...(p.gsap || [])];
   console.log(`In React, Vue or Svelte, in a client component:\n  import { configure, scope } from './ff-kit/ff-kit.js';\n  import * as ${name} from './ff-kit/${FOLDER[p.kind]}/${p.id}.js';\n  configure({ ${libs.length ? `${libs.join(', ')}, ` : ''}parts: { '${p.id}': ${name} } });${libs.length ? '   // from your own packages' : ''}\n  useLayoutEffect(() => scope(ref.current), []);          // scope() returns the clean-up`);
 }
 

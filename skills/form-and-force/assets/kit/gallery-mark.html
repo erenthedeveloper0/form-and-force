@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: a name that is loader, header, rail and last wall</title>
+<!-- One name does all the framing: it stands as a wall while the page loads, goes up to be the header, turns into a rail to read
+     beside, and is the last screen. The words are samples, the photographs are CC0 (photographs/credits.json) and hold the place of yours. -->
+<script>try{sessionStorage.ffOpened||matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('ff-opening')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #d8a631; --ff-ink: #1b1509; --gut: clamp(14px, 1.9vw, 34px); --dur-scene: 1100ms; --ease-move: cubic-bezier(0.76, 0, 0.14, 1); --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 450 clamp(17px, 1.25vw, 22px)/1.36 Archivo, system-ui, sans-serif; } body { margin: 0; overflow-x: clip; } h1, h2, p, dl, dd, figure { margin: 0; } a { color: inherit; } img { display: block; width: 100%; }
+  main { padding: var(--ff-mark-high) 0 0 var(--ff-mark-rail); }
+  .first { position: relative; height: calc(100svh - var(--ff-mark-high)); min-height: 30rem; padding: var(--gut); display: grid; grid-template-columns: 5fr 7fr; gap: var(--gut); }
+  .first h1 { font: 500 clamp(1.9rem, 3.3vw, 4rem)/1.02 Archivo, sans-serif; font-stretch: 88%; letter-spacing: -0.025em; max-width: 11em; text-wrap: balance; } .first p { align-self: end; max-width: 19em; } .first img { grid-area: 1 / 2 / 3 / 3; height: 100%; object-fit: cover; object-position: 50% 30%; min-height: 0; }
+  .nights { padding: 12vw var(--gut) 10vw; } .nights h2 { font: 500 clamp(1.9rem, 3.3vw, 4rem)/1.02 Archivo, sans-serif; font-stretch: 88%; letter-spacing: -0.025em; max-width: 14em; margin-bottom: 7vw; }
+  .nights dl { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--gut); } .nights dt, .nights dd { padding: 1.1em 0 1.3em; border-top: 2px solid; } .nights dt { font: 500 clamp(1.4rem, 2.3vw, 2.8rem)/1.05 Archivo, sans-serif; font-stretch: 88%; letter-spacing: -0.02em; } .nights dd { max-width: none; } .nights dd span { display: block; max-width: 30em; }
+  .wide { padding: 0 var(--gut); } .wide img { height: 92svh; object-fit: cover; } .wide figcaption { padding: 0.9em 0 0; max-width: 30em; }
+  .how { padding: 14vw var(--gut) 16vw; display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--gut); } .how h2 { font: 500 clamp(1.9rem, 3.3vw, 4rem)/1.02 Archivo, sans-serif; font-stretch: 88%; letter-spacing: -0.025em; } .how p + p { margin-top: 1em; } .how div { max-width: 31em; }
+  footer .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6em 3em; padding: 1.1em var(--gut) 1.3em; }
+  @media (max-width: 700px) { .first { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; } .first img { grid-area: 2 / 1; } .nights dl { grid-template-columns: 1fr; } .nights dd { border: 0; padding-top: 0; } .how { grid-template-columns: 1fr; row-gap: 1.4em; } .wide img { height: 70svh; } }
+</style>
+</head>
+<body>
+<header data-ff="track-mark" data-ff-opts='{"start":"wait"}'><a href="gallery-mark.html">Silo</a></header>
+<main>
+<section class="first"><h1>Three nights of low sound in an empty grain tower</h1><img src="photographs/sample-oculus.webp" alt="Looking up the inside of a round concrete tower to the open sky"><p>Forty metres of concrete answer every note for eleven seconds. The players were told to leave gaps.</p></section>
+<section class="nights" id="nights"><h2>One instrument a night. Bring a coat, it is nine degrees in there.</h2><dl><dt>Thursday</dt><dd><span>Contrabass tuba. Ida Strand plays four notes, and then waits for each of them to come down again.</span></dd><dt>Friday</dt><dd><span>Bass voices, nine of them, one on each landing of the stair.</span></dd><dt>Saturday</dt><dd><span>The tower itself. The conveyor is switched on for the first time since the last harvest was moved.</span></dd></dl></section>
+<figure class="wide"><img src="photographs/sample-spiral.webp" alt="A stone stair winding down, seen from the top"><figcaption>One hundred and sixty people, on the stair. There are no seats, and nobody has asked for one yet.</figcaption></figure>
+<section class="how"><h2>How to get in</h2><div><p>The door is at the foot of the tower, on the side of the river. It opens at eight and is shut at half past, because the hinge can be heard.</p><p>Children are welcome on Friday. The stair has one hundred and ninety steps and no lift.</p></div></section>
+</main>
+<footer data-ff-mark-end><div class="foot"><span>Elevator Quay 2</span><a href="#nights">All three nights</a><a href="mailto:door@example.com">door@example.com</a></div></footer>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

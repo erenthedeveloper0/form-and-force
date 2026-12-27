@@ -485,3 +485,78 @@ html.ff-opening [data-ff="dots-to-works"]:not(.is-waiting) [data-ff-work], html.
 .ff-dr-own, .ff-dr-side > a { --w: clamp(120px, 24svh, 220px); left: calc(100% - 1px); top: calc(28px + var(--s) * (var(--w) + 10px)); width: var(--ff-tab); height: var(--w); line-height: var(--ff-tab); padding: 1.4em 0; writing-mode: vertical-rl; clip-path: polygon(0 0, 88% 8%, 100% 11%, 100% 89%, 88% 92%, 0 100%); }
 .ff-dr-side > .ff-dr-back { position: absolute; background: none; clip-path: none; color: inherit; writing-mode: initial; top: auto; bottom: 100%; left: auto; right: 0; width: auto; height: auto; line-height: 1.2; padding: 0.8em 0; text-decoration: underline; text-underline-offset: 0.2em; }
 @media (max-width: 760px) { [data-ff="drawer"] { --ff-side: 8px; --ff-tab: 36px; } [data-ff="drawer"].is-live [data-ff-folder] > a { --w: 30%; left: calc(12px + var(--s) * (var(--w) + 1%)); padding: 0 0.7em; } [data-ff="drawer"].is-live [data-ff-name] { padding-right: 48px; } }
+
+/* track-mark: a link in a strip until it is drawn. The two lengths are the page's as well: it leaves this much room for the mark, so nothing moves when it comes. */
+:root:has([data-ff="track-mark"]) { --ff-mark-high: 8.3vw; --ff-mark-rail: 6.2vw; }
+@media (max-width: 700px) { :root:has([data-ff="track-mark"]) { --ff-mark-high: 15vw; --ff-mark-rail: 0px; } }
+[data-ff="track-mark"] { position: absolute; z-index: 40; left: 0; top: 0; width: 100%; height: var(--ff-mark-high, 8.3vw); min-width: var(--ff-mark-rail, 0px); overflow: hidden; background: var(--ff-mark-ground, var(--ff-ground, Canvas)); color: var(--ff-mark-ink, var(--ff-ink, inherit)); }
+[data-ff="track-mark"].is-live:not(.is-still) { position: fixed; }
+[data-ff="track-mark"] a { display: grid; align-items: center; width: 100%; height: 100%; padding-inline: 0.5em; color: inherit; text-decoration: none; }
+[data-ff="track-mark"].is-live a { display: block; padding: 0; font-size: 0; }
+[data-ff="track-mark"] svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+[data-ff="track-mark"] a:focus-visible { outline: 3px solid var(--ff-accent, Highlight); outline-offset: -3px; }
+[data-ff-mark-end] { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; }
+.ff-tm-wall { display: block; flex: 1 1 0; min-height: 40svh; width: 100%; background: var(--ff-mark-ground, var(--ff-ground, Canvas)); color: var(--ff-mark-ink, var(--ff-ink, inherit)); }
+html.ff-opening [data-ff="track-mark"]:not(.is-live) { position: fixed; height: 100svh; animation: ff-opening-over 0s linear 7s forwards; } html.ff-opening [data-ff="track-mark"]:not(.is-live) > * { opacity: 0; }
+
+/* necked-tabs: tabs side by side until the one outline is drawn behind them. Colours and type are the page's. */
+[data-ff="necked-tabs"] { --ff-nt-high: var(--ff-tab-high, 2.5em); max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } [data-ff="necked-tabs"]::-webkit-scrollbar { display: none; }
+[data-ff="necked-tabs"] > :is(ul, ol) { position: relative; list-style: none; margin: 0; padding: 0; display: flex; height: var(--ff-nt-high); color: var(--ff-tab-ink, inherit); }
+[data-ff="necked-tabs"] li { flex: none; height: 100%; margin: 0; }
+[data-ff="necked-tabs"] li > :is(a, button, label) { position: relative; display: flex; align-items: center; height: 100%; padding: 0 var(--ff-tab-pad, 1.4em); border: 0; border-radius: calc(var(--ff-nt-high) / 3); background: var(--ff-tab, var(--ff-surface, Canvas)); color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+[data-ff="necked-tabs"] input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+[data-ff="necked-tabs"].is-live li { position: absolute; left: 0; top: 0; will-change: transform; } [data-ff="necked-tabs"].is-live li > :is(a, button, label) { background: none; border-radius: 0; }
+[data-ff="necked-tabs"] li > :is(a, button, label)::after { content: ''; position: absolute; left: 50%; bottom: calc(var(--ff-nt-high) * 0.13); width: var(--ff-dot, 4px); height: var(--ff-dot, 4px); translate: -50% 0; border-radius: 50%; background: currentColor; opacity: 0; transition: opacity var(--dur-quick, 0.22s); }
+[data-ff="necked-tabs"] li > :is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-selected="true"], :has(input:checked))::after { opacity: 1; }
+[data-ff="necked-tabs"] li > :is(a, button):focus-visible, [data-ff="necked-tabs"] li > label:has(:focus-visible) { outline: 2px solid var(--ff-accent, currentColor); outline-offset: -4px; border-radius: calc(var(--ff-nt-high) / 3); }
+[data-ff="necked-tabs"] > * > svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ff-nt-shape { fill: var(--ff-tab, var(--ff-surface, Canvas)); } .ff-nt-glow { fill: var(--ff-tab-glow, transparent); opacity: 0; transition: opacity var(--dur-quick, 0.22s); } .is-under .ff-nt-glow { opacity: 1; }
+[data-ff="necked-tabs"] [data-ff-grows] { max-width: var(--ff-tab-grows, 26em); } [data-ff="necked-tabs"] [data-ff-grows] input { width: 100%; height: 100%; padding: 0 var(--ff-tab-pad, 1.4em); border: 0; background: none; color: inherit; font: inherit; outline: none; } [data-ff="necked-tabs"].is-live [data-ff-grows] { visibility: hidden; opacity: 0; transition: opacity var(--dur-quick, 0.22s); } [data-ff="necked-tabs"].is-live [data-ff-grows].is-out { visibility: visible; opacity: 1; transition-delay: 0.12s; }
+@media (forced-colors: active) { [data-ff="necked-tabs"] li > :is(a, button, label) { border: 1px solid; } }
+
+/* ghost-answer-form: a plain form until it runs. Then every field has an answer lying out of focus where one's own will stand. */
+[data-ff="ghost-answer-form"] [data-ff-field] { position: relative; margin: 0; } [data-ff="ghost-answer-form"] [data-ff-field]::after { content: ''; position: absolute; inset: auto 0 0; height: var(--ff-rule, 1px); background: currentColor; opacity: 0.32; transform-origin: 0 50%; transition: opacity var(--dur-quick, 0.22s); }
+[data-ff="ghost-answer-form"] [data-ff-field]:focus-within::after { opacity: 1; }
+:where([data-ff="ghost-answer-form"]) :where(input:not([type="checkbox"], [type="radio"]), textarea, select) { box-sizing: border-box; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; line-height: 1.15; resize: none; outline: none; display: block; }
+[data-ff="ghost-answer-form"] textarea { overflow: hidden; } [data-ff="ghost-answer-form"] input:-webkit-autofill { -webkit-text-fill-color: currentColor; transition: background-color 99999s; }
+.ff-gf-cell { position: relative; display: block; min-width: 0; } .ff-gf-cell > :is(input, textarea) { position: relative; }
+.ff-gf-ghost { position: absolute; inset: 0; box-sizing: border-box; pointer-events: none; user-select: none; color: color-mix(in oklab, currentColor var(--ff-ghost, 20%), transparent); filter: blur(var(--ff-ghost-blur, 0.046em)); transition: filter 0.5s cubic-bezier(0.4, 0, 1, 1), opacity 0.5s cubic-bezier(0.4, 0, 1, 1), transform 0.5s cubic-bezier(0.4, 0, 1, 1); }
+.is-written > .ff-gf-cell > .ff-gf-ghost, .is-written .ff-gf-ghost, .ff-gf-cell:has(:autofill) > .ff-gf-ghost { filter: blur(0.24em); opacity: 0; transform: translateX(0.35em); }
+.ff-gf-say { display: block; position: absolute; top: calc(100% + 0.35em); right: 0; font-size: max(0.8em, 14px); line-height: 1.2; color: var(--ff-wrong, #a3271a); } .ff-gf-say:empty { display: none; }
+[data-ff="ghost-answer-form"] [data-ff-field].is-wrong::after { background: var(--ff-wrong, #a3271a); opacity: 1; }
+[data-ff="ghost-answer-form"].is-coming [data-ff-field]::after { transform: scaleX(0); } [data-ff="ghost-answer-form"].is-coming .ff-gf-ghost { filter: blur(0.34em); opacity: 0; }
+[data-ff="ghost-answer-form"].is-coming.is-here [data-ff-field]::after { transform: none; transition: transform var(--dur-scene, 0.9s) var(--ease-enter, cubic-bezier(0.16, 1, 0.3, 1)) calc(var(--ff-i, 0) * 80ms), opacity var(--dur-quick, 0.22s); }
+[data-ff="ghost-answer-form"].is-coming.is-here [data-ff-field]:not(.is-written) .ff-gf-ghost { filter: blur(var(--ff-ghost-blur, 0.046em)); opacity: 1; transition: filter 1.2s ease-out calc(0.35s + var(--ff-i, 0) * 0.12s), opacity 1.2s ease-out calc(0.35s + var(--ff-i, 0) * 0.12s); }
+:where(.ff-gf-thanks) { margin: 0; font: var(--ff-gf-type); letter-spacing: var(--ff-gf-space); padding: var(--ff-gf-pad); } [data-ff="ghost-answer-form"][hidden] { display: none !important; } .ff-gf-thanks:focus { outline: none; } .ff-gf-thanks { text-wrap: pretty; scroll-margin-top: 1.2em; } .ff-gf-thanks b { font-weight: inherit; } .ff-gf-note { color: var(--ff-wrong, #a3271a); }
+@media (prefers-reduced-motion: reduce) { .ff-gf-ghost, [data-ff="ghost-answer-form"] [data-ff-field]::after { transition: none !important; } }
+html[data-motion="reduce"] :is(.ff-gf-ghost, [data-ff="ghost-answer-form"] [data-ff-field]::after) { transition: none !important; }
+
+/* page-hours: a dial of one circle and one dot over a range input, which has the keyboard and the name. */
+[data-ff="page-hours"]:not(.is-live) { visibility: hidden; }
+[data-ff-dial] { position: relative; width: var(--ff-dial, 4.6em); min-width: 44px; aspect-ratio: 1; border-radius: 50%; touch-action: none; cursor: grab; } [data-ff-dial]:active { cursor: grabbing; } [data-ff-dial] svg { display: block; width: 100%; height: 100%; overflow: visible; }
+[data-ff-dial] input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } [data-ff-dial]:has(input:focus-visible) { outline: 2px solid currentColor; outline-offset: 5px; }
+[data-ff="page-hours"] [data-ff-time] { font-variant-numeric: tabular-nums; }
+
+/* crossing-names: a list of links, each with its picture, until it is held. Then every picture has all the names in its own ink. */
+[data-ff="crossing-names"] :is(ol, ul) { list-style: none; margin: 0; padding: 0; } [data-ff="crossing-names"] li :is(img, video) { display: block; max-width: 100%; }
+[data-ff="crossing-names"]:not(.is-live) li { margin-bottom: 1.5em; } [data-ff="crossing-names"]:not(.is-live) li :is(img, video) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 0.4em; }
+[data-ff="crossing-names"].is-live { position: relative; height: 100vh; height: 100svh; overflow: clip; } [data-ff="crossing-names"].is-live li { position: absolute; inset: 0; margin: 0; overflow: hidden; color: var(--ff-cn-ink, var(--ff-cn-light, #fff)); }
+[data-ff="crossing-names"].is-live li > :is(img, video, picture), [data-ff="crossing-names"].is-live li picture img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+[data-ff="crossing-names"].is-live li > a { position: absolute; z-index: 2; overflow: hidden; color: transparent; } [data-ff="crossing-names"].is-live li > a:focus-visible { outline: 3px solid var(--ff-cn-ink, #fff); outline-offset: 4px; } [data-ff="crossing-names"].is-live > [data-ff-line] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ff-cn-type { position: absolute; inset: 0; } .ff-cn-name { position: absolute; left: 0; top: 0; font-size: var(--ff-cn-size, 8vw); line-height: 1; white-space: nowrap; transform-origin: 0 0; cursor: pointer; will-change: transform; } .ff-cn-word { position: absolute; top: 50%; white-space: nowrap; line-height: 1; font-size: var(--ff-cn-small, 1.4vw); letter-spacing: -0.01em; translate: 0 -50%; } .ff-cn-word[data-at="start"] { left: max(14px, 1.6vw); } .ff-cn-word[data-at="mid"] { left: 50%; translate: -50% -50%; } .ff-cn-word[data-at="end"] { right: max(14px, 1.6vw); }
+
+/* live-covers: a list of links until it runs. Then the button alone, and a room in which the pages stand. */
+[data-ff="live-covers"]:not(.is-live) [data-ff-menu-toggle], [data-ff="live-covers"].is-live > :is(ul, ol), [data-ff="live-covers"] li img { display: none; }
+.ff-lc-room { position: fixed; inset: 0; z-index: 900; overflow: hidden; background: var(--ff-lc-ground); color: var(--ff-room-ink, var(--ff-ink, inherit)); transition: background-color var(--dur-scene, 0.9s) ease-out; } .ff-lc-room[hidden] { display: block; visibility: hidden; pointer-events: none; }
+.ff-lc-room.is-open { background: var(--ff-room, color-mix(in oklab, var(--ff-lc-ground) 82%, #000)); }
+.ff-lc-room > ul { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; overflow: hidden; } .ff-lc-room li { position: absolute; left: 0; top: 0; margin: 0; }
+.ff-lc-room li > a { position: absolute; z-index: 1; inset: 0; color: inherit; text-decoration: none; } .ff-lc-room li > a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; } .ff-lc-name { position: absolute; left: 0; bottom: calc(100% + 0.6em); white-space: nowrap; line-height: 1.2; } [aria-current] > .ff-lc-name::after { content: ''; display: inline-block; width: 0.34em; height: 0.34em; margin-left: 0.5em; border-radius: 50%; background: currentColor; vertical-align: 0.14em; }
+.ff-lc-win { position: relative; overflow: hidden; background: var(--ff-lc-ground); contain: strict; } .ff-lc-view { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; background: var(--ff-lc-ground); color: var(--ff-ink, inherit); will-change: transform; } .ff-lc-view > iframe { display: block; width: 100%; height: 100%; border: 0; transition: opacity var(--dur-quick, 0.22s); } .ff-lc-body { position: relative; min-height: 100%; box-sizing: border-box; }
+.ff-lc-plain { display: grid; place-items: center; } .ff-lc-plain img { width: 100%; height: 100%; object-fit: cover; } .ff-lc-close { position: absolute; z-index: 5; margin: 0; color: inherit; } .ff-lc-room.is-leaving .ff-lc-close { opacity: 0; transition: opacity var(--dur-quick, 0.22s) 0.3s; }
+@media (max-width: 699px) { .ff-lc-room.is-open:not(.is-leaving) > ul { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 8vw; } .ff-lc-room li { scroll-snap-align: start; } .ff-lc-room > ul::after { content: ''; position: absolute; left: 0; top: 0; width: var(--ff-lc-end, 100%); height: 1px; } }
+@media (prefers-reduced-motion: reduce) { .ff-lc-room { transition: none; } }
+
+/* blind-relief: light and shade over the page's own ground. The letters of a mark stay in the page and are not painted. */
+[data-ff="blind-relief"] { position: relative; isolation: isolate; } .ff-br > .ff-canvas { pointer-events: none; } .ff-br-wall > .ff-canvas { z-index: -1; } .ff-br-wall > [data-ff-mark] { position: absolute; opacity: 0; pointer-events: none; } [data-ff="blind-relief"]:not(.is-live) > [data-ff-mark][aria-hidden] { position: absolute; opacity: 0; }
+[data-ff="blind-relief"]:is(span, b, strong, p, h1, h2, a) { display: block; width: fit-content; padding: 0.16em; line-height: 1; } .ff-br-mark.is-live { -webkit-text-fill-color: transparent; } .ff-br-mark.is-live > svg { opacity: 0; } img[data-ff-sheet] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+:where(figure[data-ff="blind-relief"], .ff-br-frame) { margin: 0; padding: clamp(14px, 1.7vw, 28px); } .ff-br-frame > :not(.ff-canvas) { position: relative; display: block; } .ff-br-frame > img { width: 100%; }

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The lamp, Low Light</title>
+<meta name="description" content="A lens cut into rings, and why it had to be.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1324'/%3E%3Cpath d='M12 13 0 7v13l12-4z' fill='%23ffd98a'/%3E%3Cpath d='M11 30l2-17h6l2 17z' fill='%23f1dcbd'/%3E%3Cpath d='M12 11h8l-4-6z' fill='%23f1dcbd'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/RozhaOne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ff-kit/ff-kit.css"><link rel="stylesheet" href="low.css">
+<script>(h=>{var d=new Date,m=sessionStorage.ffHour??d.getHours()*60+d.getMinutes(),t=x=>{var p=x[0].split(':');return p[0]*60+ +p[1]},s=h.filter(x=>t(x)<=m).pop()||h[h.length-1],r=document.documentElement.style;r.setProperty('--ff-ground',s[1]);r.setProperty('--ff-ink',s[2])})(window.ffHours=[["04:40","#8f7f92","#171320"],["07:30","#d5b9b4","#2a1a20"],["10:00","#c6d6da","#12212b"],["14:00","#a9c4cf","#10202a"],["17:30","#e6b98f","#2b1712"],["19:30","#b4727a","#1a0a10"],["21:00","#2b3152","#f4dcbc"],["23:30","#0e1324","#f1dcbd"]])</script>
+</head>
+<body>
+<a class="skip" href="#main">To the page</a>
+<a class="home" href="index.html">Low Light</a>
+<nav class="way" data-ff="live-covers" aria-label="Main"><button type="button" data-ff-menu-toggle>Menu</button><ul><li><a href="index.html">Arrive</a></li> <li><a href="rooms.html" data-ff-at=0.42>Rooms</a></li> <li><a href="lamp.html" aria-current=page>The lamp</a></li> <li><a href="ask.html">Ask</a></li></ul></nav>
+<main id="main">
+<section><div class="glass-room"><img src="img/lens-close.webp" width="2000" height="1290" alt="The lens close up: rings of glass round a bright middle, held in dark iron, with small rainbows"></div>
+<div class="turns"><h1>Two tonnes, and it turns at the push of a finger</h1></div></section>
+<section class="cut"><h2>Leave out the glass that only makes it heavy</h2>
+<div class="bench"><svg viewBox="0 0 1000 500" role="img" aria-label="Rays from a lamp go through a lens cut into rings and leave it side by side"></svg><div><label for="rings">How many rings?</label><input id="rings" type="range" min="1" max="9" value="1"><output for="rings"></output></div></div></section>
+<section class="drive"><figure><img src="img/drive.webp" width="1300" height="1500" loading="lazy" alt="The toothed ring under an iron lens carriage, on a worn black table"></figure><div><h2>It runs on this ring</h2><p>A clockwork drove it, and somebody had to climb up every four hours to wind it. Now a motor the size of a loaf does. The ring is the old one. Put your hand on the carriage and you can still stop the light for the whole coast. Please do not.</p><p><a href="rooms.html">See who sleeps underneath</a></p></div></section>
+</main>
+<footer class="foot"><p>Low Light is a sample: the house, the island and the other lights are invented. “Fresnel Lens Sankaty Lighthouse” by <a href="https://commons.wikimedia.org/wiki/File:Fresnel_Lens_Sankaty_Lighthouse.jpg">Asknha1894</a>, CC BY-SA 4.0, cropped. “Fresnel lens from Farallon lighthouse gearing” by <a href="https://commons.wikimedia.org/wiki/File:Fresnel_lens_from_Farallon_lighthouse_gearing.agr.jpg">ArnoldReinhold</a>, CC BY-SA 4.0, cropped.</p></footer>
+<aside class="hour" data-ff="page-hours" data-ff-opts='{"place":"Europe/Oslo"}' aria-label="The hour on the island"><div data-ff-dial aria-label="The hour on the island"></div><output data-ff-time></output><button type="button" data-ff-now>Now</button></aside>
+<script src="ff-kit/ff-kit.bundle.js" defer></script><script src="low.js" defer></script>
+</body>
+</html>

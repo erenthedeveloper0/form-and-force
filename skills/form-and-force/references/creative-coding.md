@@ -106,7 +106,7 @@ export function mountCanvas(canvas, draw) {
 }
 ```
 
-- The canvas is sized by CSS; the backing store follows it, capped at a device pixel ratio of 1.5; 2 only where fine text or hairlines need it (in the kit: `set-in-words`, `written`, `carved-bar` and `hanging-threads`).
+- The canvas is sized by CSS; the backing store follows it, capped at a device pixel ratio of 1.5; 2 only where fine text or hairlines need it (in the kit: `set-in-words`, `written`, `carved-bar`, `hanging-threads` and the mark of `blind-relief`).
 - The loop stops when the canvas is off screen, when the tab is hidden, and under reduced motion (one still frame is drawn).
 - Keep allocations out of `draw`. Batch by style: one `beginPath`, many segments, one `stroke`.
 - For a static result (a generated poster, a dithered image), draw once and stop. Most "generative" work does not need to move.

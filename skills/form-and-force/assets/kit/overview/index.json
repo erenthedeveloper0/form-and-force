@@ -24,7 +24,8 @@
   "name-as-doors",
   "billing-block",
   "before-and-behind",
-  "sky-from-elsewhere"
+  "sky-from-elsewhere",
+  "blind-relief"
  ],
  "2-work-story.jpg": [
   "long-take",
@@ -42,7 +43,8 @@
   "one-horizon",
   "light-table",
   "the-hang",
-  "tracing-sheets"
+  "tracing-sheets",
+  "crossing-names"
  ],
  "3-product-data-words.jpg": [
   "flow-round",
@@ -85,6 +87,12 @@
   "cut-paper",
   "folded-plan",
   "lit-windows",
-  "test-strip"
+  "test-strip",
+  "track-mark",
+  "live-covers",
+  "ghost-answer-form",
+  "necked-tabs",
+  "page-hours",
+  "beds-from-above"
  ]
 }

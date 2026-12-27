@@ -25,7 +25,7 @@ In an existing project Claude reads before it writes: framework, components, tok
 
 ## The kit
 
-<span data-count="kit">80</span> entries: <span data-count="moments">33</span> moments in GSAP and the DOM and <span data-count="surfaces">30</span> surfaces in WebGL and canvas, which are installed, and <span data-count="sections">17</span> sections, whole screens, which are read. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, when it has an idea and not yet a plan, to see what is possible, and asks it for the whole plan at once, screens and joins alike. The kit never says what a page should be.
+<span data-count="kit">88</span> entries: <span data-count="moments">39</span> moments in GSAP and the DOM and <span data-count="surfaces">31</span> surfaces in WebGL and canvas, which are installed, and <span data-count="sections">18</span> sections, whole screens, which are read. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, when it has an idea and not yet a plan, to see what is possible, and asks it for the whole plan at once, screens and joins alike. The kit never says what a page should be.
 
 ```bash
 kit.mjs look                              # the whole kit: a line each, and four pictures of all of it

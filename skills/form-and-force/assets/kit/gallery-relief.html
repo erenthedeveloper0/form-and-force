@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit gallery: pressed into the wall, with no ink</title>
+<!-- The preloader is the firm's mark let into the wall; what it works in goes by inside the letters. The same hand presses the
+     frames, and the wall at the end. The words are samples, the photographs are CC0 (photographs/credits.json) and hold the place of yours. -->
+<script>try{sessionStorage.ffOpened||matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('ff-opening')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&amp;family=Unbounded:wght@800;900&amp;display=swap">
+<link rel="stylesheet" href="ff-kit.css">
+<style>
+  :root { --ff-ground: #cfc6bd; --ff-ink: #2b2019; --gut: clamp(16px, 3vw, 56px); --dur-scene: 1100ms; --ease-move: cubic-bezier(0.7, 0, 0.2, 1); --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); }
+  * { box-sizing: border-box; } html { background: var(--ff-ground); color: var(--ff-ink); font: 450 clamp(17px, 1.25vw, 22px)/1.4 'Familjen Grotesk', system-ui, sans-serif; } body { margin: 0; overflow-x: clip; } h1, h2, p, figure { margin: 0; } a { color: inherit; }
+  .mark { font: 900 clamp(7rem, 24vw, 30rem)/1 Unbounded, sans-serif !important; letter-spacing: -0.045em; }
+  .top { min-height: 100svh; padding: var(--gut); display: grid; grid-template-rows: 1fr auto; } .top .mark { place-self: center; } .top h1 { font: 450 clamp(1.7rem, 2.9vw, 3.6rem)/1.08 'Familjen Grotesk', sans-serif; letter-spacing: -0.02em; max-width: 17em; }
+  .rooms { padding: 8vw var(--gut) 12vw; display: grid; grid-template-columns: repeat(12, 1fr); gap: 7vw var(--gut); } .rooms figure { grid-column: 1 / 8; } .rooms figure + figure { grid-column: 7 / 13; } .rooms figure:nth-of-type(3) { grid-column: 2 / 7; } .rooms figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; } .rooms figure:nth-of-type(3) img { aspect-ratio: 4 / 5; } .rooms p { grid-column: 8 / 13; align-self: end; max-width: 20em; } .rooms p + figure + p { grid-column: 2 / 6; }
+  .wall { min-height: 100svh; padding: var(--gut); display: grid; place-items: center; } .wall b { font: 900 100px/1 Unbounded, sans-serif; letter-spacing: -0.045em; } .card { background: #cfc6bd; padding: 26px; width: min(100%, 46rem); } .card > div { padding: clamp(1.4rem, 3.4vw, 4.2rem); } .card h2 { font: 450 clamp(1.7rem, 2.9vw, 3.6rem)/1.08 'Familjen Grotesk', sans-serif; letter-spacing: -0.02em; margin-bottom: 1.6em; } .card p + p { margin-top: 0.5em; }
+  @media (max-width: 700px) { .rooms > * { grid-column: 1 / 13 !important; } .mark { font-size: 36vw !important; } .rooms { row-gap: 9vw; } }
+</style>
+</head>
+<body>
+<div data-ff="opening" data-ff-opts='{"least":2.6}'><span class="mark" data-ff-into="#mark" data-ff="blind-relief">OD<img data-ff-sheet src="photographs/sample-crest.webp" alt=""><img data-ff-sheet src="photographs/sample-metal.webp" alt=""><img data-ff-sheet src="photographs/sample-leaf.webp" alt=""><img data-ff-sheet src="photographs/sample-wood.webp" alt=""></span></div>
+<main>
+<section class="top"><span class="mark" id="mark" data-ff="blind-relief" data-ff-opts='{"start":"done"}'>OD<img data-ff-sheet src="photographs/sample-crest.webp" alt=""><img data-ff-sheet src="photographs/sample-metal.webp" alt=""><img data-ff-sheet src="photographs/sample-leaf.webp" alt=""><img data-ff-sheet src="photographs/sample-wood.webp" alt=""></span><h1>Olm and Dray build rooms out of one material at a time, and stop when it is enough.</h1></section>
+<section class="rooms"><figure data-ff="blind-relief" data-ff-opts='{"as":"frame"}'><img src="photographs/sample-wood.webp" alt="A stair in bent oak, lit from below"></figure><p>The oak stair took nineteen months. Every board was bent on site, over steam from the kitchen next door.</p><figure data-ff="blind-relief" data-ff-opts='{"as":"frame"}'><img src="photographs/sample-metal.webp" alt="A wall of curved steel sheets against a pale sky"></figure><p>The steel was left the colour the mill gave it.</p><figure data-ff="blind-relief" data-ff-opts='{"as":"frame"}'><img src="photographs/sample-chair.webp" alt="A leather chair by tall windows with white curtains"></figure></section>
+</main>
+<footer class="wall" data-ff="blind-relief" data-ff-opts='{"as":"wall"}'><b data-ff-mark aria-hidden="true">OD</b><div class="card" data-ff="blind-relief" data-ff-opts='{"as":"frame","edge":22}'><div><h2>We are two people and a van. Write before you buy anything.</h2><p><a href="mailto:van@example.com">van@example.com</a></p><p>Tilers' Yard 9, behind the baths</p></div></div></footer>
+<script type="module" src="ff-kit.js"></script>
+</body>
+</html>

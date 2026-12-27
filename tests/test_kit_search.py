@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""How well `kit.mjs find` understands people. tests/kit_needs.json holds some hundred and thirty wishes in plain words, what should
+"""How well `kit.mjs find` understands people. tests/kit_needs.json holds some hundred and sixty wishes in plain words, what should
 come up for each, and the ones that must be refused. Prints what was missed, so that the catalogue can be mended by its words."""
 import json
 import unittest
@@ -8,7 +8,7 @@ from pathlib import Path
 from support import NODE, ROOT, SCRIPTS, load, require, run
 
 NEEDS = load(Path(ROOT, "tests", "kit_needs.json"))
-SETS = ("tuned", "held", "fresh", "sites")
+SETS = ("tuned", "held", "fresh", "sites", "whole")
 ASK = """
 import fs from 'node:fs';
 const { answers } = await import(process.argv[1]);

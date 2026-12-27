@@ -1,9 +1,12 @@
 # Examples
 
-Ten pages. They were not made in the same way, and each says how it was made and what is weak in it.
+Thirteen pages. They were not made in the same way, and each says how it was made and what is weak in it.
 
 | Page | What it is | How it was made | From the kit |
 |---|---|---|---|
+| [Low Light](#low-light) | A lighthouse to sleep in, four pages | By hand, while 0.7.3 was developed | Three parts, two of them joined |
+| [Hester Rook](#hester-rook) | A woman who cuts letters in stone | By hand, while 0.7.3 was developed | One part as it is, and one function of another |
+| [Foul Weather](#foul-weather) | A film company that needs bad weather | By hand, while 0.7.3 was developed | One part, as it is |
 | [Tilde Marsh](#tilde-marsh) | A foley artist: the sounds of films | By hand, while 0.7.2 was developed. *Original direction* | Nothing |
 | [Halden Row](#halden-row) | An architecture practice that begins with the doors | By hand, while 0.7.2 was developed. *Find an Awwwards reference* | Nothing |
 | [Hark](#hark) | A device that finds leaking pipes | By hand, while 0.7.2 was developed. *Skip* | The light of one part, taken from its source |
@@ -15,7 +18,7 @@ Ten pages. They were not made in the same way, and each says how it was made and
 | [Vakt](#vakt) | An AI product for coast radio stations | By hand, while 0.6.1 was developed | Nothing |
 | [Skur](#skur) | A brand with one raincoat | By hand, while 0.6.1 was developed | Five parts, joined, and one thing made for it |
 
-**What "by hand" means.** All but Pegs were made on 2026-12-25 and 26 by the model that was working on the skill, following the skill, and looked at and corrected many times. They were used to find faults in it, and found many. The three of 0.7.2 were made to try the skill's optional question, one for each answer, and every command they ran was written down: the first and the third never touched the library or the web's galleries, the second asked Awwwards once and filmed three of the sites it named. They show what the skill's method and parts can lead to. They do not show what one sentence gives you, nobody but their maker has judged them, and they are not part of the [comparison with Claude alone](../docs/development/evaluation.md).
+**What "by hand" means.** All but Pegs were made on 2026-12-25 and 26 by the model that was working on the skill, following the skill, and looked at and corrected many times. They were used to find faults in it, and found many. The three of 0.7.2 were made to try the skill's optional question, one for each answer, and every command they ran was written down: the first and the third never touched the library or the web's galleries, the second asked Awwwards once and filmed three of the sites it named. The three of 0.7.3 were made to try its new parts on sites that need different things, and each says what became of every part the kit named. All of them show what the skill's method and parts can lead to. They do not show what one sentence gives you, nobody but their maker has judged them, and they are not part of the [comparison with Claude alone](../docs/development/evaluation.md).
 
 All are samples: the people, companies, products and prices are invented, and the pages say so.
 
@@ -26,6 +29,55 @@ The pages use JavaScript modules, which a browser does not load from disk:
 ```bash
 python3 -m http.server --directory examples 8000   # then http://localhost:8000/austre/site/
 ```
+
+## Low Light
+
+![Night over a lighthouse with lit windows. Two beams from its lamp go out to the left and light the giant letters Low Light where they cross them](low-light/first-screen.webp)
+
+| | |
+|---|---|
+| The idea | A lighthouse with three beds. The page has the hour of the island: by day the name is dark on a pale sky, and at night only the beam makes it readable |
+| The moment | The lamp's two beams go round and light the letters they cross. Then the house sinks, the sea comes up, and six lights blink, each in the rhythm a real light could have: "One of these is us". The visitor presses the one to steer for |
+| Found in the kit | `page-hours` first, for the evening; `menu-bands` and `live-covers` for the menu; `blind-relief` and `cast-glass` for the beam; `lens` for the lens; nothing that fits for the house that sinks into the sea. The form had to be looked for by its name, which was a fault of the search and is mended |
+| Taken | `ghost-answer-form` as it is, for the letter to the island |
+| Joined | `live-covers` under `page-hours`, with moods mixed for this sky: open the menu at half past ten and all four pages stand there at half past ten |
+| Turned down | `menu-bands` (four pages that look this different can show themselves), `blind-relief` and `cast-glass` (another light than a beam), `lens` (it magnifies a picture, and here a lens is explained) |
+| Made for it | The beam; the walk from the house down to the sea; the lights and their game; the tower drawn as a section, in which the lamps of the rooms come on in the evening; a slider that cuts a lens into rings and says how much glass is left |
+| Seen and mended | The covers of the menu stood in daylight while the page was dark. A form that had been sent did not leave. On a phone the tower's walls did not meet. All but the last were faults of the kit |
+| Weak in it | The house is one photograph with evening in its walls, darkened for the night and not lit from its windows. By day the page is a pleasant one and no more: it was thought from the night |
+
+## Hester Rook
+
+![Grey slate in low light, and in it, cut with a chisel, SAY LESS in letters half a screen high](rook/first-screen.webp)
+
+| | |
+|---|---|
+| The idea | Letters cut in stone are paid for one by one, so people find out what they mean |
+| The moment | The visitor types, and each letter is cut into the slab as it comes, stroke after stroke. What is cut is cut: take a letter back and a new slab is pushed in, and the bill says so |
+| Found in the kit | `blind-relief` first, for letters seen by light only; `carved-bar`, `cloth-from-a-name` and `ghost-answer-form` for the visitor's own word; `the-sentence-is-the-control` for the choice of a stone |
+| Taken | `necked-tabs` for the four stones, as it is. The search had not named it for "choose between four stones"; it does now |
+| Opened for one function | `blind-relief`: its letters are a distance field, and so are these. What is done with it is new: a cut in the shape of a V, whose depth follows the width of the stroke, with the shadow that a lamp from the left throws into it |
+| Turned down | `blind-relief` as it is (a moulding pressed into a wall, and a chisel leaves something else), `carved-bar` (it carves while a page loads, and this one has nothing to wait for), `cloth-from-a-name` (a cloth) |
+| Made for it | The stone: one drawing behind the whole page, so that no section begins or ends in it. The chisel, gold leaf, a mistake with the forgotten letter set small above the line, as scribes did it |
+| Seen and mended | Two words whose boxes overlapped rubbed each other out. Pale stones looked dirty, so each has its own lamp. A screen of bare stone lay between the last two sentences |
+| Weak in it | Thin strokes at a small size look scratched and not cut. Without WebGL 2 or JavaScript it is a dark page of plain type. Everything is one grey on slate, which is the point, and is still a lot of grey |
+
+## Foul Weather
+
+![A storm sea under a dark sky with the title Force Nine at the upper left, and at the lower right five more titles in heavy round letters: Burn Off, Swell, Thunder Later, Low Cloud, Standing Water](foul-weather/first-screen.webp)
+
+| | |
+|---|---|
+| The idea | They only film in bad weather, so most of their work is waiting |
+| The moment | After six films in storm and fog the page turns blue and stays blue. Day 1, day 2, day 9: "Blue sky." The sun goes over once a day, and the letters melt in it, until on day 23 the storm comes. The letters are Climate Crisis, a typeface whose one axis is the melting of the Arctic ice from 1979 to 2050 |
+| Found in the kit | `crossing-names` first, for "six films, each fills the screen and its name is huge"; `liquid-mark` for "letters that melt"; for "how many days we waited" it said that nothing answers |
+| Taken | `crossing-names`, as it is, with a larger word on the line and three inks set by hand |
+| Turned down | `liquid-mark`: letters of water are another thing than letters that lose their substance, and a second loud part beside the first. `track-mark` for the name, for the same reason |
+| Made for it | The 23 days; a call sheet on which every day of waiting is a tick and every day of weather a bar, 212 to 14; an ending that is day 24 |
+| Seen and mended | The number of the day ran out of the screen from day 10. The names on the storm were dark on dark water on a phone. The company's own name on the line was too small |
+| Weak in it | The films are single photographs. Over the trees of Low Cloud and the city of Thunder Later the names are hard to read for a moment. The blue stretch is five screens of one joke, and some will scroll past it |
+
+The photographs of Low Light and three of Foul Weather's are under CC BY-SA or CC BY and named at the foot of each page; the stones are scans under CC0 from Poly Haven and ambientCG.
 
 ## Tilde Marsh
 

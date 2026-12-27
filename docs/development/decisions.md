@@ -179,10 +179,54 @@ The request behind 0.7.2 came in an order: first find out why a good kit is so o
 
 They were made by whoever made the release. They show what the skill can lead to, and not that a sentence gives a better page than before. The skill's texts grew by about a tenth in the part that is always read (1,480 to 1,610 words); the search gives some of it back.
 
+## 0.7.3: what runs through a whole site
+
+The request behind 0.7.3 brought research with it: a paper that proposed eight parts, seen while looking at sites of 2025 and 2026, and a page on which each of them ran as a sketch. It asked for both to be read, for every proposal to be judged against the present kit, and for the best to be made into real parts that are found when they are wanted.
+
+The paper was taken as what it says it is. Its descriptions are of pages that were watched, not read in their code. How those pages are made is a guess. Four awards it names are marked in it as not verified, and none is repeated here.
+
+**What the proposals had in common** was more useful than any of them. The kit was full of screens and had almost nothing that runs through a site: no menu but `menu-bands`, no form at all, no header that goes anywhere but `bar-to-end`, no light that changes. So the question was what to have for the frame of a site, and then which of the eight answers it.
+
+| Proposed | Decided | Because |
+|---|---|---|
+| `track-mark`, one word as header, rail and last screen | **Rebuilt** | Nothing here did it. The sketch had one word and one page. It now draws any word from letters on tracks, is the loader as well, leaves the footer its room, has no rail on a phone, and no seam between two letters is grey |
+| `live-covers`, a menu made of the pages | **Rebuilt** | The sketch kept its pages in one document. A site does not: other pages are fetched and shown without their scripts, in the light of the page one is on. The kit's other menu, `menu-bands`, stays for sites whose pages look alike |
+| `ghost-answer-form`, example answers out of focus | **Rebuilt** | The kit had no form, and most sites end in one. The sketch sent nothing. The part sends, says what is wrong late, keeps every word when the server refuses, and makes its thanks from the answers |
+| `necked-tabs`, a shape that parts where one is | **Taken**, with its geometry | The outline of the sketch was worked out and not filtered, and was right. Added: choices in a form, a field that grows out of its button, touch, and the page's own state as the only truth |
+| `page-hours`, ground and ink by the clock | **Rebuilt** | The sketch had one fixed day. A day is now mixed for each site, or made from its colours, in any time zone, and never passes a grey on which nothing can be read |
+| `blind-relief`, a mark without ink | **Rebuilt** as a surface | The sketch worked out one picture. It is now lit while one looks, by one lamp for the whole page, and holds the subject's own materials. `raking-light` has light on a found surface; this one has letters in the page's own ground |
+| `crossing-names`, names that cross the screen | **Rebuilt** | The best answer the kit now has to "six works, each fills the screen". Each letter changes its ink exactly where one picture ends, and the ink is measured and not set |
+| `tile-map`, one map as opening, index and menu | **A section**, `beds-from-above` | A map is about its own ground. As a part it would have been a box of options, and every site with it would have had the same tiles. As a page to read it shows how a plan can answer |
+| A pearl that carries the name | **Put off** | Its one test drawing came close and not there. A ball that is nearly lit well is worse than none |
+| A header on the middle line | **Turned down** | Some twenty lines of CSS, which Claude writes |
+| An index that counts | **Turned down** | It lives from real plans and true numbers. Without them it is a filter with a large figure |
+| Facing pages | **Turned down** | `two-halves` does it |
+| A timeline that plays the page | **Turned down** | It suits films and editors, and hardly anybody else |
+
+| Decision | Because | Given up |
+|---|---|---|
+| **What runs through the site is settled in the plan**, in one sentence of the fifth step | It changes every screen. A menu made of the pages wants pages that look different; an hour of the day wants every colour to come from two | |
+| **"None" is a full answer there** | Three plain links and one steady light are right more often than not | A chance to show the new parts |
+| **A part names its neighbours** (`rather`), each with the case in which it is better | New parts must not hide old ones that serve better, and a search by words cannot weigh that. `show` prints it when somebody is about to choose | A line for each neighbour |
+| **No list of favourites and no marks out of ten** | The request wished that weaker parts should not outrank stronger ones. Weaker ones are not kept (0.7.0). Among strong ones the best is the one that fits | |
+| **Five of the seven parts load no library** | What they do is a few numbers in each frame. `crossing-names` and `live-covers` use GSAP | |
+| **The sketches were not copied into the kit** | They have the looks of the sites they were seen at: colours, type, words. The kit's own pages show each part on an invented subject of its own | |
+
+**Whether it is found.** Twenty-six wishes, and seven that the kit has no business with, were written before the new entries were first asked. 16 came first and 20 among the first three, 25 were described somewhere in the answer, and 6 of the 7 were refused. Then the words were mended, and all of them pass; they now guard against getting worse and prove nothing more. The older sets moved by one wish at most.
+
+**Tried on three sites**: [Low Light, Hester Rook and Foul Weather](../../examples/README.md#low-light), a place, a trade and a film company. What they showed:
+
+- **One of the three plans missed a part that was there.** "A form to ask for a night that feels like a letter" did not bring up the form. Its entry spoke of residencies and enquiries. The words are in now, and so is the wish.
+- **Half of each site is not in the kit.** The beam that lights the headline, the stone that is cut as one types, the 23 days of blue sky: the search said that it had nothing, or named parts that were turned down for a reason. These are what one remembers of the three.
+- **Parts were taken in three ways**: as they are (`crossing-names`, `ghost-answer-form`), joined (`live-covers` under `page-hours`: every page in the menu has the same evening), and opened for one function (the slope of the letters in Hester Rook starts from the distance field that `blind-relief` uses).
+- **The real sites found what the parts' own pages had not.** The covers stood in daylight while the page was dark, because its night hung on an attribute; scripts of the fetched pages reported errors; the first cover could stay empty. A form that the page lays out as a grid was not hidden after it was sent. `look` could not film a page on which a drawing is a section by itself. All are mended and tested.
+
+They were made by whoever made the release, looked at and corrected many times. They show what the skill can lead to, and not that a sentence gives a better page than before.
+
 ## Open questions
 
 - None of the versions since 0.6.0 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
-- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often.
+- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, and 0.7.3 adds eight about which the same is true.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?
 - The library is one reviewer's reading, most of it studios and products. Shops, public services and long texts are thin.
