@@ -28,7 +28,7 @@ Form & Force is a skill: a folder an agent loads, with a short text, references 
 | **Delivery** | `.claude-plugin/`, `hooks/` | The plugin manifest, the one-plugin marketplace, the listing icon, and the one hook that loads the skill | Yes: in the plugin (the ZIP has no hook) |
 | **Evidence** | `research/` | Sources, measurements and reasoning, including those of earlier versions | No |
 | **Verification** | `tests/`, `evals/` | Free tests; the published comparison with Claude alone; paid, opt-in evaluations | No |
-| **Examples** | `examples/` | Ten pages: one as a paid session left it, nine made by hand while a version was developed. Each says which it is | No |
+| **Examples** | `examples/` | Pages made with the skill: one as a paid session left it, the others by hand while a version was developed. Each says which it is. `0.9.0/` stands by itself. The skill knows none of them, and a test keeps it so | No |
 | **Documentation** | `docs/`, root `*.md` | Guides, references and development documents, readable on GitHub | No |
 | **Site** | `site/` | Builds the documentation website from the Markdown | No (published to GitHub Pages on every push to `main`) |
 | **Identity** | `brand/` | Sources, guidelines, generated assets | No |
@@ -43,7 +43,7 @@ What each part costs in a session decided its shape:
 | Layer | Cost | Holds |
 |---|---|---|
 | The description, in the front matter | A hundred words, in every session | When to load the skill |
-| `SKILL.md` | About 1,900 words, whenever it is loaded | The method, what is held throughout, two tables that say where everything is |
+| `SKILL.md` | Just under 2,000 words, whenever it is loaded | The method, what is held throughout, two tables that say where everything is |
 | `references/*.md` | One file, when its question comes up | Direction, library, material, craft, motion, critique, the habits of generated pages, the floor; and the engineering files |
 | `library/index.json`, `library/moves.json` | Nothing until searched; a few hundred tokens per search | Each screen by role, what is there, what it teaches, tags. Each movement by what one sees, why it works and when not |
 | Pictures | About a thousand tokens each, when one is opened | Screens and films of live sites taken on the user's machine, kit parts in motion, and the page being built |
@@ -52,7 +52,7 @@ What each part costs in a session decided its shape:
 - **The references are flat.** Every file is one link from `SKILL.md`. The component atlas is one file because it is searched by heading, one entry at a time.
 - **The library holds words, not pictures.** The pictures show other people's work, so they stay out of the repository and the package. `library.mjs look` photographs the live site into `~/.form-and-force/library`. A capture a user adds is described there too, so a private library grows beside the shipped one.
 - **The tools are optional and independent.** None reads another's state, writes a plan or blocks a session. Each prints its usage with `--help` and exits with 0, 1 or 2. Shared modules hold what several need: `browser.mjs` (finding and starting a browser), `capture.mjs` (photographing a page as a visitor scrolls it, and measuring in the pixels what the code cannot tell), `film.mjs` (a page or a part moving, as a sheet of pictures), `joins.mjs` (what happens between the sections), `details.mjs` (what is nearly right), `awwwards.mjs` (reading that site's public lists), `page_probes.mjs` and `text_probes.mjs` (what a page's script-readable faults are), `input.mjs` (refusing a wrong option in one sentence).
-- **The kit is code to take, not a style to follow.** `catalog.json` describes every entry: what it does, what it is not for, the everyday words for it, how loud it is, whether it goes through the whole site, which neighbour is better when, its files, its needs, its origin. What left the kit keeps a line there that says what to do instead. `kit.mjs look` shows a part moving before anybody decides about it. A part mounts by a `data-ff` attribute through one loader, or is a page to read. Its pictures are drawn for its own pages, and no command copies them into a project.
+- **The kit is code to take, not a style to follow.** `catalog.json` describes every entry: what it does, what it is not for, the everyday words for it, how loud it is, whether it goes through the whole site, which neighbour is better when, its files, its needs, its origin. What left the kit keeps a line there that says what to do instead. `kinds` says how far each kind has come: a checked part, a complete section, or an experiment. `kit.mjs look` shows a part moving before anybody decides about it. A part mounts by a `data-ff` attribute through one loader, or is a page to read. An experiment (`ideas/`) is one file for one idea: it is found and shown, and never installed. Its pictures are drawn for its own pages, and no command copies them into a project.
 
 ## Two roles
 

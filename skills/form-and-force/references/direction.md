@@ -2,6 +2,13 @@
 
 How to get from one line of brief to a site that could not be anybody else's. Work through it in your head or in a few notes; nobody needs a document.
 
+## Contents
+1. What is true only here
+2. Three sites that work differently
+3. Turn it into decisions
+4. The signature
+5. The sequence
+
 ## 1. What is true only here
 
 Before any idea, find five or six concrete facts: things one could photograph, count, touch or hear. A studio does not "create spaces"; it draws on tracing paper, waits for concrete to cure for 28 days, argues about where the light comes in. If the brief gives nothing, choose a specific subject and say that it is a sample: not "an AI company" but "it reads the handwriting on old land registers". The specific version is always easier to design.
@@ -67,20 +74,38 @@ What happens on this site and on no other. It is about the subject, it works by 
 
 The last row counts: a still screen can be it. So can one line of type, or silence where the trade shouts.
 
+**When the verb gives nothing, try a turn.** These are what is left of the kit's strongest experiments when their objects are taken away. Each is an answer to an ordinary piece of a page, and each has room for a thousand others:
+
+| Turn | In place of | For instance |
+|---|---|---|
+| The page's own furniture does the subject's work | A decoration beside the content | The awning closes over the screen and leaves the maker's name open |
+| The wait is an attitude, not an amount | A bar, a percentage | What loads turns round to look at the visitor |
+| What was needed to make it stays, and is used | A loader that is thrown away | The construction lines are the grid the text hangs on |
+| One thing stays while everything in it changes | A timeline, a slider | The same room, furnished again for every decade |
+| The proof is the picture of the offer | Offer here, logos there | Every finished job is one stem of the flower, and can be counted |
+| The words do it | A picture beside a text | The colour comes with the word that names it |
+| Where two meet is the content | Three equal cards | What the firm does lies where its trades overlap |
+| What the visitor did stays in the thing | "Thank you", confetti | One more token goes round under the clock's hands |
+| It has weight, and falls back | A panel that slides | The end of the page is a shutter one pulls up |
+
+`kit.mjs show` names the turn of each experiment and three other things it could be ([kit §2](kit.md)).
+
 **How far does it reach?** The same idea can be a *moment* (one scene does it), a *behaviour* (everything here answers in this way: the menu, the list, the form, the end) or *the way the site is built* (there is no page without it). Ask for the widest it can carry without being stretched. In one section of eight it is a component, and the other seven are the site everybody would get.
 
 **Ask it four things.** Does the still picture of it hold? Does it delay what somebody came for? Is it still pleasant the tenth time? Does a thumb get something of the same worth?
 
 **The right size** is as far as this subject and this visitor can bear, made perfectly. A clinic's may be how calmly the telephone number stands there; a festival's is the whole page. When time or skill runs short, cut the number of things and never the idea.
 
-Then make it: take a part, change it, join two, use only the technique, or build a system nobody has built ([kit §1](kit.md)). The verb decides which. What has no equal in the kit is often the best reason to make it: a component of your own, a drawing that answers, a shader, a way of getting about.
+Then make it: take a part, change it, join two, think an experiment further, use only the technique, or build a system nobody has built ([kit §1](kit.md)). The verb decides which, and nothing from the kit at all is a good answer.
+
+**Before the plan, one gate.** *Is there one thing here that is truly distinctive, belongs to this subject and is met early?* A usual hero, a menu, a gallery, a row of features and a reveal on scroll may stand round it. If they are all there is, go back to §2 with a bolder question; a plan does not repair it.
 
 ## 5. The sequence
 
 Write the page as a list of screens, each one line: *what is there → what it does to the reader → how it differs from the last one → what goes on into the next → how it is made*. The last is written after the others and never decides them. Then question every line: could this screen stand on another company's site with the name changed? Then it is not designed yet.
 
 - **The opening** answers what this is within a breath, and gives a reason to move. It need not say everything.
-- **The middle** is where generated pages die. Put the second-best idea there, or the signature again, doing something it has not done before. Change the distance: after a wide view a detail, after a full screen an empty one, after reading something to do.
+- **The middle** is where generated pages die, and where a good signature is thinned out by the sections everybody knows. Put the second-best idea there, or the signature again, doing something it has not done before. Change the distance: after a wide view a detail, after a full screen an empty one, after reading something to do.
 - **Facts people came for** (work, price, place, hours, how it works) come as part of the world, at the point where the reader wants them, in their most useful form. A price can be a sentence, a list of works can be a strip of slits, a team can be one photograph.
 - **The end** closes what the opening opened: the same object from behind, the same place at night, the last line as large as the first. Then the way to act.
 

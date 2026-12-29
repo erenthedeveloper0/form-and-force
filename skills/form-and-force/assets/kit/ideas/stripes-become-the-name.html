@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: stripes-become-the-name</title>
+<!-- Kit idea "stripes-become-the-name", an experiment to think from and not a part to install. Awning stripes close over the screen and leave the company's name open between them; then the stripes in the letters part and a photograph of the shore stands in the name.
+     The engine: Three masks in 2D canvas: the stripes, the same letters cut out of all of them at once (destination-out), and the picture shown only through the letters. Each stripe has one number for its width, set by its distance from the middle, then by the hand.
+     A step on from Siena Film Foundation, by Niccolò Miranda, seen in the first and last frame of its opening. The cloth, its hem and its wind are made here. node kit.mjs show stripes-become-the-name says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Karla:wght@400;600&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#f3eddf;color:#0c4a33;font:400 18px/1.4 Karla,sans-serif}
+h1{position:absolute;opacity:0;pointer-events:none}canvas{position:fixed;inset:0;width:100%;height:100%}.f{position:fixed;left:30px;right:30px;bottom:22px;display:flex;justify-content:space-between;gap:24px;align-items:center;transition:.8s cubic-bezier(.16,1,.3,1)}.js .f{opacity:0;transform:translateY(20px)}.js .on .f{opacity:1;transform:none}.f p{margin:0;max-width:36ch}a{color:inherit;font-weight:600;text-underline-offset:5px;padding:8px 0}a:focus-visible{outline:3px solid #ec5b2a;outline-offset:3px}.f div{display:flex;gap:26px}
+@media(max-width:700px){.f{left:18px;right:18px;flex-direction:column;align-items:start;gap:4px;bottom:14px}.f p{font-size:17px}}
+</style></head>
+<body data-ff-idea="stripes-become-the-name">
+<h1>Halyard awnings</h1><canvas aria-hidden="true"></canvas><div class="f"><p>Awnings, sails and windbreaks, cut and sewn by the water in Aveiro.</p><div><a href="#cloth">Cloth</a><a href="#measure">Have us measure</a></div></div>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('canvas'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d'),A=document.createElement('canvas'),a=A.getContext('2d'),T=document.createElement('canvas'),x=T.getContext('2d'),im=new Image;
+let W,H,d,N,B,ph,mx=-9,mk=0,mt=0,w=[],t0=0;const G='#0e5a3e',G2='#0b4a33',LN='#f3eddf';
+function fit(){d=Math.min(2,devicePixelRatio);W=innerWidth;H=innerHeight;ph=W<700;for(const k of[cv,A,T]){k.width=W*d;k.height=H*d}N=ph?11:27;B=H*(ph?.74:.8);x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);x.fillStyle='#000';x.textAlign='center';x.textBaseline='alphabetic';const L=ph?['Hal','yard']:['Halyard'];let s=400;x.font=`${s}px "Bowlby One"`;s*=W*.93/Math.max(...L.map(l=>x.measureText(l).width));s=Math.min(s,B*(ph?.5:.8));x.font=`${s}px "Bowlby One"`;const lh=s*.86,mid=B*.5;L.forEach((l,i)=>x.fillText(l,W/2,mid+(i-(L.length-1)/2)*lh+s*.3));w=Array(N).fill(1)}
+const E=k=>{k=Math.min(1,Math.max(0,k));return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
+function draw(t){const m=still?9e3:t-t0,P=W/N;a.setTransform(d,0,0,d,0,0);a.globalCompositeOperation='source-over';a.clearRect(0,0,W,H);
+ // each stripe has its own width; the letters are cut out of all of them at once
+ const flap=[];for(let i=0;i<N;i++){const o=Math.abs(i-(N-1)/2)/(N/2),k=E((m-350-o*620)/1250),near=mk*Math.exp(-Math.pow((i+.5-mx/P)/1.5,2)),base=.17+.83*k-near*.66;w[i]+=(base-w[i])*(still?1:.2);const bw=P*w[i]+.6*(k>.98&&near<.01),X=(i+.5)*P-bw/2,sag=(still?0:Math.sin(t/1100+i*.55)*3.2*k),b=B+sag;
+  a.fillStyle=i%2?G:G2;a.fillRect(X,0,bw,b);a.beginPath();a.ellipse(X+bw/2,b-.5,Math.max(0,bw/2),Math.max(0,P*.42*k+4),0,0,Math.PI);a.fill();flap.push([X,bw,b,k])}
+ a.globalCompositeOperation='destination-out';a.setTransform(1,0,0,1,0,0);a.drawImage(T,0,0);
+ // second beat: inside the letters the cloth parts again and the shore shows
+ c.setTransform(1,0,0,1,0,0);c.fillStyle=LN;c.fillRect(0,0,cv.width,cv.height);c.save();c.scale(d,d);
+ if(im.naturalWidth)for(let i=0;i<N;i++){const o=Math.abs(i-(N-1)/2)/(N/2),k=E((m-2150-o*420)/900);if(k<=0)continue;const bw=P*k,X=(i+.5)*P-bw/2;c.save();c.beginPath();c.rect(X,0,bw+.6,B+P);c.clip();const r=Math.max(W/im.naturalWidth,(B+P)/im.naturalHeight)*1.12,iw=im.naturalWidth*r,ih=im.naturalHeight*r,sh=still?0:Math.sin(t/5200)*W*.03;c.drawImage(im,(W-iw)/2+sh,(B+P-ih)/2,iw,ih);c.restore()}
+ // linen between the stripes covers the shore outside the letters
+ c.restore();const M=M_();c.drawImage(M,0,0);c.drawImage(A,0,0);
+ c.setTransform(d,0,0,d,0,0);for(const[X,bw,b,k]of flap){if(k<.9)continue;c.strokeStyle='#ffffff1f';c.lineWidth=1;c.setLineDash([5,4]);c.beginPath();c.moveTo(X+5,0);c.lineTo(X+5,b);c.stroke();c.setLineDash([]);c.fillStyle='#ec5b2a';c.globalAlpha=(k-.9)*10;c.fillRect(X+2,b-P*.06-3,bw-4,4);c.globalAlpha=1}
+ if(m>3000)document.body.classList.add('on')}
+let mc,mw=0;function M_(){if(mw!==cv.width+cv.height){mw=cv.width+cv.height;mc=document.createElement('canvas');mc.width=cv.width;mc.height=cv.height;const g=mc.getContext('2d');g.fillStyle=LN;g.fillRect(0,0,mc.width,mc.height);g.globalCompositeOperation='destination-out';g.drawImage(T,0,0)}return mc}
+im.src='../photographs/sample-pinkshore.webp';document.fonts.load('100px "Bowlby One"').then(()=>{fit();if(still){im.complete?draw(0):im.onload=()=>draw(0);addEventListener('resize',()=>{fit();mw=0;draw(0)})}else{addEventListener('resize',()=>{fit();mw=0});requestAnimationFrame(function f(t){t0||=t;mk+=(mt-mk)*.1;draw(t);requestAnimationFrame(f)})}});
+addEventListener('pointermove',e=>{mt=e.clientY<innerHeight*.8?1:0;mx=mx<-1?e.clientX:mx+(e.clientX-mx)*.35});document.addEventListener('pointerleave',()=>mt=0);
+}</script>
+<!-- Photographs: CC0 or public domain, see photographs/credits.json. -->
+</body>
+</html>

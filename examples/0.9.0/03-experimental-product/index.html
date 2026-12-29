@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One metre: a wire that you bend yourself</title>
+<meta name="description" content="One metre of soft aluminium wire, sold straight. It becomes an egg cup, a candlestick or whatever you need, and it is always one metre.">
+<meta name="theme-color" content="#5f7dff">
+<link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ff-kit/ff-kit.css">
+<link rel="stylesheet" href="style.css">
+<script src="wire.js"></script>
+<script src="ff-kit/ff-kit.bundle.js" defer></script>
+</head>
+<body>
+<nav aria-label="What one metre can be"><ol>
+  <li><a href="#metre">One metre</a></li><li><a href="#egg">Egg cup</a></li><li><a href="#candle">Candlestick</a></li><li><a href="#note">Note holder</a></li><li><a href="#pear">Pear stand</a></li><li><a href="#yours">Yours</a></li><li><a href="#order">£6</a></li>
+</ol></nav>
+
+<main data-ff="studio" data-ff-opts='{"scene":"wire","light":[{"turn":-42,"up":52,"w":3.2,"h":2.4,"power":13},{"turn":78,"up":16,"w":0.6,"h":4.6,"power":12},{"turn":-104,"up":10,"w":0.5,"h":4,"power":7},{"turn":180,"up":60,"w":5,"h":1.4,"power":3.5}],"room":"#39407a","fit":false,"sway":5,"shadow":0.62,"shadowColor":"#0b1150"}'>
+  <img src="metre.svg" alt="One metre of silver wire, bent into the thing that the text beside it names">
+  <article id="metre" data-ff-shot='{"turn":0,"up":13,"away":"W","at":[0,0.62,0],"lens":50,"put":[0,-0.03],"narrow":{"turn":66,"up":28,"away":6,"at":[0.45,0.2,0],"put":[0,0.04]}}'>
+    <h1 class="full">One metre</h1>
+    <p>of soft aluminium wire, four millimetres thick. You bend it with your hands and nothing else.</p>
+  </article>
+  <article id="egg" data-ff-shot='{"turn":-24,"up":20,"away":1.72,"at":[0.02,0.22,0],"put":[0.05,-0.08],"narrow":{"away":1.7,"put":[0,0]}}'>
+    <h2 class="full">Egg cup</h2>
+    <p>Twice round the table, twice round the egg. What is left over is the handle.</p>
+  </article>
+  <article id="candle" data-ff-shot='{"turn":22,"up":13,"away":3,"at":[0.05,0.55,0],"put":[-0.07,-0.02],"glow":0.62,"narrow":{"away":2.8,"put":[0,0.03]}}'>
+    <h2 class="full">Candlestick</h2>
+    <p>Four turns hold the candle. The others lie on the table, so that it does not fall over.</p>
+  </article>
+  <article id="note" data-ff-shot='{"turn":-18,"up":9,"away":4,"at":[0,0.8,0],"put":[0.09,-0.03],"glow":1,"narrow":{"away":3,"put":[0,0.03]}}'>
+    <h2 class="full">Note holder</h2>
+    <p>A flat curl at the top grips a card. It is for whatever you keep forgetting.</p>
+  </article>
+  <article id="pear" data-ff-shot='{"turn":14,"up":30,"away":2.25,"at":[0,0.24,0],"put":[0.04,-0.05],"narrow":{"away":2.3,"put":[0,0.02]}}'>
+    <h2 class="full">Pear stand</h2>
+    <p>It holds one pear. We tried two.</p>
+  </article>
+  <article id="yours" data-ff-shot='{"turn":0,"up":4,"away":5.2,"at":[0,0.8,0],"put":[0.07,-0.04],"narrow":{"away":5.2,"at":[0,0.8,0],"put":[0,0.02]}}'>
+    <h2 class="full">Yours</h2>
+    <p><span id="was">This is a fish.</span> Take hold of it and pull, and it is something else. It is always <output id="length">100.0 cm</output>.</p>
+    <div class="hands" tabindex="0" role="application" aria-label="The wire. Left and right arrows choose a place on it, up and down arrows bend it there." aria-describedby="spoken"></div>
+    <div class="do"><button type="button" id="straight">Straighten it</button><button type="button" id="keep">Copy a link</button><span id="spoken" role="status"></span></div>
+  </article>
+  <article id="order" data-ff-shot='{"turn":0,"up":7,"away":"W","at":[0,0.5,0],"put":[0,-0.03],"narrow":{"turn":66,"up":24,"away":6,"at":[0.45,0.2,0],"put":[0,0.12]}}'>
+    <h2 class="full">Six pounds</h2>
+    <form>
+      <p>It comes straight, in a long tube, with no instructions.</p>
+      <p class="row"><label for="many">Metres</label> <input id="many" name="many" type="number" min="1" max="50" value="1" inputmode="numeric"> <button type="submit">Order for <span id="sum">£6</span></button></p>
+      <p id="done" role="status"></p>
+      <p class="note">One metre is a sample, made to show Form &amp; Force. Nothing is sold here.</p>
+    </form>
+  </article>
+</main>
+<script>
+// The straight wire is to be exactly as long as the titles: how far away one has to stand for that depends on the window.
+for (const a of document.querySelectorAll('article')) { const e = parseFloat(getComputedStyle(a).paddingLeft), w = document.documentElement.clientWidth; a.dataset.ffShot = a.dataset.ffShot.replace('"W"', (2.5 / ((w - 2 * e) / w) / (innerWidth / innerHeight) / .24).toFixed(3)); }
+</script>
+</body>
+</html>

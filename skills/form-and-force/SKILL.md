@@ -1,19 +1,19 @@
 ---
 name: form-and-force
-description: Art direction and frontend craft for websites people remember. Use when the user asks to make, build, design, redesign or restyle a website, landing page, portfolio, studio or agency site, SaaS or product page, shop, editorial page, hero, section or component; to recreate a reference or screenshot; to make a page look better, more premium or less generic and AI-looking; to add motion, a preloader, page transitions, scroll storytelling, GSAP, WebGL, shaders or Three.js; or to review a page's design. A one-line request such as "make me a portfolio website" is enough. It brings what a model lacks on its own - a library of award-level screens to look at and rebuild, real photographs and materials, a kit of hard motion, type, gallery and WebGL parts, and pictures of the page being built - and leaves the design to you.
+description: Art direction and frontend craft for websites people remember. Use when the user asks to make, build, design, redesign or restyle a website, landing page, portfolio, studio or agency site, SaaS or product page, shop, editorial page, hero, section or component; to recreate a reference or screenshot; to make a page look better, more premium or less generic and AI-looking; to add motion, a preloader, page transitions, scroll storytelling, GSAP, WebGL, shaders or Three.js; or to review a page's design. A one-line request such as "make me a portfolio website" is enough. It brings what a model lacks on its own - a library of award-level screens to look at and rebuild, real photographs and materials, a kit of hard motion, type, gallery and WebGL parts, experiments to think further, and pictures of the page being built - and leaves the design to you.
 license: MIT
 compatibility: Built for Claude Code (filesystem, shell, browser). Scripts need Node 18+. Those that render need Playwright and a Chromium-family browser; `scripts/browser.mjs setup` installs Playwright once into a user cache and uses the system's Chrome, Edge or Brave when there is one.
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # Form & Force
 
-You can already design. This skill gives you eyes, materials and hard parts that already work, and asks you to go further than the first good idea. It has no look of its own; leave what does not serve the job.
+You can already design. This skill gives you eyes, materials, hard parts that already work and experiments to think further, and asks you to go further than the first good idea. It has no look of its own; leave what does not serve the job.
 
 **Where your work stops, alone:** good ideas drawn in flat colour, a strong first screen, and from the middle on the usual steps, prices, questions and button.
 
-**Where it stops with this skill:** a new picture on an old skeleton. Its first thirteen sites all open with one picture to the edges, nearly all under large words; of 70 award-level sites, 18 do. So decide how the site *works* before what it looks like: people forget a mood, and tell each other what *happened*.
+**Where it stops with this skill:** a new picture on an old skeleton. Its first thirteen sites all open with one picture to the edges; of 70 award-level sites, 18 do. So decide how the site *works* before what it looks like: people forget a mood, and tell each other what *happened*.
 
 ## The work
 
@@ -31,32 +31,32 @@ The answer holds for the whole job. Never ask for a section, a fix or a review.
 **2. Find what it will be remembered by**, before any layout. For every new site → [direction](references/direction.md).
 - **Write down the site everybody would get** from this brief, in a line: first screen, order, way round. You are not making that one.
 - **Think of three sites that *work* differently**: how one gets round, what the scroll does, what type and pictures *do*, what answers the first touch. Other pictures on one skeleton count as one. Let one of them go as far as the subject can bear, without asking yet how it is made.
-- **Walk through the workshop** with the three in hand: `kit.mjs look` says in a line each what everything in the kit does. Which of the three gets stronger by one of these, by two joined, by one changed? What had you not thought possible?
+- **Walk through the workshop** with the three in hand: `kit.mjs look` has a line for each thing there: parts that are ready, and *experiments*, tried once. Which of the three gets stronger by one of these, by two joined, by one turned on this subject? What had you not thought possible?
 - **Choose** the one somebody would tell a friend about, that belongs only to this subject and has something left for the last screen. How hard it is decides how *much* of it you make, not whether.
 
-Say it in one sentence with a verb: *what happens here, and what the visitor has to do with it.* That is the signature: taken, changed, joined or made for this site alone. Let it reach into the way round, the opening, the scroll and the end.
+Say it in one sentence with a verb: *what happens here, and what the visitor has to do with it.* That is the signature: taken, changed, joined or made for this site alone. Let it reach into the way round, the opening, the scroll and the end. **Is it truly distinctive, about this subject, and met early? If not, stay here.** A usual hero, menu, gallery or reveal may stand round a signature; it is never one.
 
-**3. Look at the best.** Begin with what is already here: the pictures and addresses the user gave, the project's own references. For what they leave open, search the library by industry *and* by what the screen has to do, then open the pictures:
+**3. Look at the best.** Begin with what the user gave and the project has. For what that leaves open, search the library by industry *and* by what the screen has to do, then open the pictures:
 ```bash
 library.mjs find "quiet architecture, one photograph" --role hero    # a few screens in words
 library.mjs look norm/1 olson-kundig/2                               # the pictures: open them with Read
 library.mjs moves "a loader that becomes the name"                   # how strong sites open, change and answer; film <id> shows one
 ```
-Three to five are enough. Ask of each why it works, and take that, not its look. To rebuild one, or a site or screenshot the user names → [library](references/library.md).
+Three to five are enough. Take why each works, not its look. To rebuild one, or a site or screenshot the user names → [library](references/library.md).
 
 **4. Get the material before the layout.** Decide what the eye rests on in every screen: found photographs, a lit 3D object or place, a drawn world, a surface, real interface, type that is a thing itself. → [material](references/material.md)
 ```bash
 assets.mjs search "fog over concrete" --count 12     # licensed photographs, with a contact sheet to look at
 ```
 
-**5. Give it a story.** First what the scroll *is* here: a walk, a clock, a depth, a hand that takes away ([motion §6](references/motion.md)). Then the sequence, a line for each screen: what is there, what it does to the reader, how it differs from the one before, **what goes on from it into the next**, where the signature comes back. Then read the plan as a stranger: **which screens could stand on another company's site with the name changed?** Draw those again now, while it costs a sentence. → [generic](references/generic.md)
+**5. Give it a story.** First what the scroll *is* here: a walk, a clock, a depth, a hand that takes away ([motion §6](references/motion.md)). Then the sequence, a line for each screen: what is there, what it does to the reader, how it differs from the one before, **what goes on from it into the next**, where the signature comes back. Then read it as a stranger: **which screens could stand on another company's site with the name changed?** Draw those again now, while it costs a sentence. → [generic](references/generic.md)
 
 Ask the kit for the whole plan at once, screens *and* joins, in the words of what should *happen*:
 ```bash
 kit.mjs find "the wait becomes the name" "a list of works that answers the hand" "the hero picture goes on into the next section"
 kit.mjs look <id> <id>      # moving, as pictures.   show <id>: its limits, options and source file
 ```
-Behind each line write how it is made: **taken**, **changed**, **joined** from two, or **your own**. A part that is only nearly right loses to what you would draw. → [direction §5](references/direction.md), [kit](references/kit.md)
+Behind each line write how it is made: **taken**, **changed**, **joined** from two, **grown** from an experiment, or **your own**. A plan with nothing from the kit is a good plan; a part that is only nearly right loses to what you would draw. → [direction §5](references/direction.md), [kit](references/kit.md)
 
 **6. Build the signature first**, alone, with real material, until it holds in the hand and in a still. If it does not after two honest tries, make it smaller, not safer. Then the first screen, with final type and motion. If these two do not hold, the rest will not save them. Then build on, each screen with its way into the next; for each new hard thing ask the kit again. → [craft](references/craft.md), [motion](references/motion.md)
 
@@ -85,7 +85,7 @@ A fix or a single component needs none of these stages: read the code, work in i
 |---|---|
 | See and rebuild great screens, and how they move | `library.mjs find · look · compare · add`; `moves · film`; `awwwards` |
 | Get pictures, surfaces, models, icons | `assets.mjs search · get · material · icons`; `draw.mjs` draws an object at true size, a mark, real streets |
-| Start from a hard part that already works | `kit.mjs look · find · show · add` → [kit](references/kit.md): openings that become the page, type with a body, galleries with weight, a menu, a form, a lit 3D stage, whole screens to take apart. One loud thing to a page, and it may be all of it |
+| Widen the idea, or start from a hard part | `kit.mjs look · find · show · add` → [kit](references/kit.md): openings that become the page, type with a body, galleries with weight, a menu, a form, a lit 3D stage; whole screens to take apart; experiments to build anew. One loud thing to a page, and it may be all of it |
 | Set a palette or timings that hold | `palette.mjs`, `motion_tokens.mjs` |
 | See your page | `look.mjs`; only the joins: `--only scroll`; one section: `--at "<selector>"`; a movement as a filmstrip: `motion_strip.mjs` |
 | Test it deeply, before a launch or in a review | `audit_page.mjs`, `interaction_check.mjs`, `slop_scan.mjs`, `inspect_repo.mjs` |

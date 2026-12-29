@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: two-wheels</title>
+<!-- Kit idea "two-wheels", an experiment to think from and not a part to install. Two big wheels, what and for whom, spin and stop in one frame: a mural for a dog. That pair is the first line of the enquiry.
+     The engine: Each wheel is an angle and a speed: friction while it is quick, a spring to the nearest slice when it is slow. The hand takes it by the angle about its middle and lets go with its speed. What stands in the frame is read from the angle and goes into the link.
+     A step on from Fine Acts, by HOLOGRAPHIK, whose button "Spin the wheels" was read and not followed. The wheels and the brief they give are made here. node kit.mjs show two-wheels says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:opsz,wght@6..12,600;6..12,800&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#ffd9e4;color:#2a0d2e;font:600 19px/1.35 "Nunito Sans",sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+h2{position:fixed;left:50%;translate:-50% 0;width:6.2em;top:18px;margin:0;text-align:center;font:400 min(2.9vw,5.2vh)/1 "Lilita One",sans-serif;letter-spacing:-.01em;pointer-events:none}#f{position:fixed;left:50%;bottom:20px;translate:-50% 0;display:flex;gap:12px;align-items:center;white-space:nowrap}button,a{font:800 21px/1 "Nunito Sans",sans-serif;border:0;padding:20px 28px;cursor:pointer;text-decoration:none;border-radius:99px;background:#2a0d2e;color:#ffd9e4}a{background:#fff;color:#2a0d2e}button:hover,a:hover{background:#ff3d2e;color:#fff}:focus-visible{outline:4px solid #2f5bea;outline-offset:3px}
+/* the two fields behind the wheels come into sight for whoever arrives there by keyboard */
+#k{position:absolute;clip-path:inset(50%)}#k:focus-within{clip-path:none;left:50%;bottom:96px;translate:-50% 0;display:flex;gap:16px;padding:14px 18px;background:#fff}#k label{display:grid;gap:4px}#k select{font:inherit;padding:6px}@media(max-width:700px){h2{font-size:9vw;top:18px;width:auto;white-space:nowrap}button,a{font-size:17px;padding:18px 18px}}
+</style></head>
+<body data-ff-idea="two-wheels">
+<canvas aria-hidden="true"></canvas><h2>Not sure what to ask for?</h2><div id="f"><button>Spin both</button><a href="#start">Start this one</a></div><div id="k"><label>What<select></select></label><label>Where<select></select></label><span role="status"></span></div>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('canvas'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d');
+const A=['A mural','A giant fish','A sign','A tiny house','A slide','A clock','A curtain','A monster','A bench','A kiosk'],B=['for a pool','for a ferry','for a school','for a cinema','for a roof','for one night','for a bakery','for a circus','for a dog','for a queue'],N=10,q=Math.PI*2/N;
+const PA=[['#ff3d2e','#fff'],['#ffc41f','#2a0d2e'],['#2f5bea','#fff'],['#ffffff','#2a0d2e'],['#14a06f','#fff']],PB=[['#2a0d2e','#ffd9e4'],['#ff7eb0','#2a0d2e'],['#ffc41f','#2a0d2e'],['#ff3d2e','#fff'],['#2f5bea','#fff']];
+let W,H,ph,R,cy,gap,ws=[{a:.35*q,v:0,d:-1,L:A,P:PA},{a:-1.6*q,v:0,d:1,L:B,P:PB}],drag=null,tl=0,last='',hit=[0,0];
+function fit(){const d=Math.min(2,devicePixelRatio);W=innerWidth;H=innerHeight;ph=W<700;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);R=ph?Math.min(H*.36,W*.88):Math.max(H*.62,W*.37);cy=H*(ph?.47:.5);gap=ph?3:6;ws[0].x=W/2-R-gap;ws[1].x=W/2+R+gap}
+const idx=w=>((Math.round(-w.a*w.d/q)%N)+N)%N;
+function wheel(w,t){const s=-w.d;c.save();c.translate(w.x,cy);c.fillStyle='#e79ab155';c.beginPath();c.arc(8,14,R,0,7);c.fill();c.rotate(w.a);
+ // the slice that is read lies on the line where the two wheels touch
+ const face=w.d<0?0:Math.PI,on=idx(w);for(let i=0;i<N;i++){const m=face+i*q*w.d,p=w.P[i%5];c.fillStyle=p[0];c.beginPath();c.moveTo(0,0);c.arc(0,0,R,m-q/2,m+q/2);c.closePath();c.fill();c.strokeStyle='#ffd9e4';c.lineWidth=ph?3:5;c.stroke();c.save();c.rotate(m);if(w.d>0)c.rotate(Math.PI);c.fillStyle=p[1];const fs=Math.min(R*.128,ph?31:74);c.font=`400 ${fs}px "Lilita One"`;c.textBaseline='middle';c.textAlign=w.d<0?'right':'left';c.fillText(w.L[i],w.d<0?R*.93:-R*.93,fs*.04);c.restore();
+  c.save();c.rotate(m+q/2);c.fillStyle='#2a0d2e';c.beginPath();c.arc(R*.975,0,R*.011,0,7);c.fill();c.restore()}
+ c.fillStyle='#fff';c.beginPath();c.arc(0,0,R*.16,0,7);c.fill();c.strokeStyle='#2a0d2e';c.lineWidth=ph?4:7;c.stroke();c.fillStyle='#2a0d2e';c.beginPath();c.arc(0,0,R*.05,0,7);c.fill();c.restore();c.strokeStyle='#2a0d2e';c.lineWidth=ph?4:7;c.beginPath();c.arc(w.x,cy,R,0,7);c.stroke()}
+function draw(t){c.clearRect(0,0,W,H);ws.forEach(w=>wheel(w,t));
+ // both slices are joined by one frame
+ const h=R*Math.sin(q/2)*.8,wd=Math.min(R*.84,W/2-(ph?4:20)),b=(Math.abs(ws[0].v)+Math.abs(ws[1].v))<.25&&!drag;c.strokeStyle='#2a0d2e';c.lineWidth=ph?5:9;c.lineJoin='round';const g=b?0:(ph?5:12);c.beginPath();c.moveTo(W/2-wd,cy-h*.9-g);c.lineTo(W/2+wd,cy-h*.9-g);c.lineTo(W/2+wd,cy+h*.9+g);c.lineTo(W/2-wd,cy+h*.9+g);c.closePath();c.stroke();
+ for(const s of[-1,1]){const k=ws[0],fl=hit[0]*.4;c.save();c.translate(W/2,cy+s*(h*.9+g));c.rotate(s*fl);c.fillStyle='#2a0d2e';c.beginPath();c.moveTo(-R*.05,0);c.lineTo(R*.05,0);c.lineTo(0,-s*R*.07);c.fill();c.restore()}}
+const tell=()=>{const s=A[idx(ws[0])]+' '+B[idx(ws[1])];if(s!==last){last=s;$('[role=status]').textContent=s;$('a').setAttribute('aria-label','Start this one: '+s);const[x,y]=document.querySelectorAll('select');x.value=idx(ws[0]);y.value=idx(ws[1])}};
+document.querySelectorAll('select').forEach((s,i)=>{s.innerHTML=[A,B][i].map((l,j)=>`<option value="${j}">${l}</option>`).join('');s.onchange=()=>{const w=ws[i];w.tgt=-s.value*q*w.d;w.v=0;if(still){w.a=w.tgt;draw(0);tell()}}});
+const spin=()=>{if(still){ws.forEach(w=>{w.a=-Math.floor(Math.random()*N)*q*w.d});draw(0);tell();return}ws.forEach((w,i)=>{w.tgt=null;w.v=w.d*(11+Math.random()*8)*(i?1:1.12)})};$('button').onclick=spin;
+const ang=(e,w)=>Math.atan2(e.clientY-cy,e.clientX-w.x);cv.onpointerdown=e=>{const w=ws[e.clientX<W/2?0:1];w.tgt=null;w.v=0;drag={w,p:ang(e,w),t:performance.now()};cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;const w=drag.w,n=ang(e,w);let d=n-drag.p;if(d>3)d-=6.283;if(d<-3)d+=6.283;w.a+=d;const now=performance.now();w.v=w.v*.6+.4*d/Math.max(.008,(now-drag.t)/1000);drag.t=now;drag.p=n;if(still){draw(0)}};cv.onpointerup=()=>{if(!drag)return;const w=drag.w;w.v=Math.max(-22,Math.min(22,w.v));drag=null;if(still){w.v=0;w.a=Math.round(w.a/q)*q;draw(0);tell()}};
+fit();document.fonts.load('40px "Lilita One"').then(()=>{if(still){ws.forEach(w=>w.a=Math.round(w.a/q)*q);draw(0);tell();addEventListener('resize',()=>{fit();draw(0)})}else{addEventListener('resize',fit);ws[0].v=-7;ws[1].v=8.4;requestAnimationFrame(function f(t){const dt=Math.min(.03,(t-tl)/1000);tl=t;ws.forEach((w,i)=>{if(drag&&drag.w===w)return;const o=Math.floor(w.a/q+.5);if(w.tgt!=null){let d=w.tgt-w.a;d=((d+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;w.v+=(d*60-w.v*12)*dt}else{w.v*=Math.exp(-dt*(Math.abs(w.v)>1.4?.75:1.6));const n=Math.round(w.a/q)*q;if(Math.abs(w.v)<2.2)w.v+=((n-w.a)*70-w.v*5.5)*dt}w.a+=w.v*dt;if(Math.floor(w.a/q+.5)!==o)hit[i]=Math.sign(w.v);hit[i]*=Math.exp(-dt*16)});draw(t);if(Math.abs(ws[0].v)+Math.abs(ws[1].v)<.2)tell();requestAnimationFrame(f)})}});
+}</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+@font-face{font-family:Federo;src:url(fonts/Federo-400.woff2) format('woff2');font-display:swap}
+:root{--ink:#16323a;--m:145px;--edge:clamp(18px,3.4vw,56px)}
+*{box-sizing:border-box}
+html{background:#d9ddd3;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 clamp(19px,1.62vw,27px)/1.32 Federo,"Trebuchet MS",sans-serif}
+h1,h2,p,dl,dd,ul{margin:0;padding:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.07em}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px;border-radius:2px}
+#building{position:fixed;inset:0;width:100%;height:100%;display:none}
+h1,h2{font-weight:400;letter-spacing:-.025em;line-height:.86}
+h1{font-size:112px;position:relative}h2{font-size:88px}
+section{padding:12vh var(--edge)}
+.wall p+p{margin-top:.8em}
+.wall h2+p{margin-top:1.15em}
+.wall+.wall{margin-top:1.2em}
+
+/* Without the building every room is a sheet in the colour of its tiles */
+#entrance{background:#d9ddd3}#wash{background:#9cc3b3}#long{background:#1f7f82;color:#f4f7f0}#warm{background:#d29a35}#salt{background:#e58a70}#hot{background:#7c191c;color:#ffe9d6}#steam{background:#f1e6d2}#yard{background:#0e1c2c;color:#eaf1f6}
+.wall{max-width:30em}
+
+/* A breath of nothing while the building is made; if it is never made, the sheets come */
+.wait :is(main,nav){animation:come 0s 3s both}@keyframes come{from{visibility:hidden}to{visibility:visible}}
+
+/* With it, the sections only measure the way, and the words hang on the walls */
+.built{height:100%}
+.built #building{display:block}
+.built section{height:135vh;padding:0;background:none}
+.built #steam{height:230vh}
+.built #yard{height:100vh;height:100svh}
+.built :is(.words,.snow){position:fixed;left:0;top:0;visibility:hidden}
+.built .wall{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}
+.built .snow{left:var(--edge);right:calc(var(--edge) + 110px);top:auto;bottom:clamp(22px,4.4vh,46px);display:grid;grid-template-columns:minmax(0,20em) minmax(0,27em);gap:.6em 5vw;align-items:end;justify-content:start}
+.snow h2{grid-column:1}.snow h2+p{grid-column:1}.snow dl{grid-column:2;grid-row:1/4;display:grid;gap:.3em}.snow dl div{display:grid;grid-template-columns:5.2em 1fr}.snow dt{opacity:.72}.snow .note{grid-column:1/-1;font-size:max(16px,.74em);opacity:.8;margin-top:.6em}
+.built .left{width:calc(var(--lcol)*var(--m))}
+.built .right{width:calc(var(--rcol)*var(--m))}
+.built h1{font-size:calc(var(--m)*.96)}
+.built #entrance .right{padding-top:calc(var(--m)*1.68)}
+.built #entrance .right p+p{margin-top:calc(var(--m)*.27)}
+.built #entrance .right p:last-child{margin-top:.5em}
+.built #wash .right{padding-top:calc(var(--m)*.12)}
+.built h2{font-size:calc(var(--m)*.78)}
+.built .wall p{font-size:max(18px,calc(var(--m)*.162))}
+.built h1 span{position:absolute;left:calc(var(--over)*var(--m));bottom:0}
+
+/* The thermometer: every room stands at its own degree */
+.glass{display:none}
+.built .glass{display:block;position:fixed;z-index:3;right:var(--edge);top:50%;translate:0 -50%;height:min(72vh,680px);width:66px;border-radius:33px;background:#f7f5ec;color:#16323a;box-shadow:0 1px 0 #fff inset,0 -2px 0 #c9c7b8 inset,0 10px 26px -8px #0007}
+.glass ul{list-style:none;position:absolute;inset:26px 0 40px}
+.glass ul::before{content:"";position:absolute;right:17px;width:9px;inset-block:-8px -30px;border-radius:5px;background:#dcdacb;box-shadow:inset 1px 0 2px #0003}
+.glass li{position:absolute;left:0;right:0;bottom:calc(var(--t)/50*100%);height:0}
+.glass a{position:absolute;right:0;top:-14px;width:66px;height:28px;text-decoration:none;font-size:17px;line-height:28px;white-space:nowrap}
+.glass b{font-weight:400;position:absolute;left:6px;top:3px;font-size:16px;line-height:22px;padding:0 0 0 4px;width:32px;border-radius:11px}
+.glass span{position:absolute;right:calc(100% + 8px);padding:0 10px;border-radius:14px;background:#f7f5ec;opacity:0;translate:6px 0;transition:opacity .16s,translate .16s;pointer-events:none}
+.glass a:is(:hover,:focus-visible) span{opacity:1;translate:0 0}
+.glass a[aria-current] b{background:#16323a;color:#f7f5ec}
+.glass a:focus-visible{outline-offset:-2px;border-radius:14px}
+.mercury{position:absolute;right:17px;bottom:10px;width:9px;height:calc(30px + (100% - 66px)*var(--now,18)/50);border-radius:5px;background:linear-gradient(90deg,#8f1418,#d8322f 45%,#a5181b)}
+.mercury::before{content:"";position:absolute;left:50%;bottom:-4px;width:26px;height:26px;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ff8a7a,#cf2b2a 38%,#8f1418)}
+
+/* A phone: the door above, the words below it on the floor or the water */
+.narrow .words{top:auto;bottom:0;right:0;padding:110px 74px max(26px,env(safe-area-inset-bottom)) 20px;background:linear-gradient(#0000,var(--under) 46%)}
+.narrow .wall{position:static;width:auto!important;padding:0!important}.narrow .right{margin-top:.7em}
+.narrow h1{font-size:min(17.5vw,76px)}.narrow h1 span{position:static}.narrow h2{font-size:min(16vw,68px)}
+.narrow .wall p{font-size:18px}.narrow .wall h2+p{margin-top:.7em}.narrow #entrance .right p+p{margin-top:.6em}
+.narrow #entrance{--under:#e3e8e0e6}.narrow #wash{--under:#8fc4b0e6}.narrow #long{--under:#0d5a62e0}.narrow #warm{--under:#cf952ce6}.narrow #salt{--under:#e58a70e6}.narrow #hot{--under:#5d1012e6}.narrow #steam{--under:#0000}
+.narrow .glass{width:52px;border-radius:26px;right:10px;top:16px;translate:none;height:min(66vh,560px)}
+.narrow .glass a{width:52px}.narrow .glass ul::before,.narrow .mercury{right:9px;width:8px}.narrow .mercury::before{width:22px;height:22px}.narrow .glass b{left:3px;font-size:15px;width:31px}
+.narrow .snow{right:74px;display:block;font-size:16.5px;line-height:1.26;bottom:18px}.narrow .snow>*+*{margin-top:.7em}.narrow .snow dl div{grid-template-columns:4.6em 1fr}

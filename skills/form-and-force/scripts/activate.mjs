@@ -110,6 +110,8 @@ const NAMED_SECTION = new RegExp(String.raw`^\s*(?:(?:please\s+)?(?:design|build
 // "Add a testimonials section to my homepage", "Redesign the pricing on our landing page": the page is where the part goes, not what
 // is asked for. The words between the verb and the part (group 1) may not name a page: "a landing page with a hero" is a page.
 const PART_OF_PAGE = new RegExp(String.raw`\b(?:add|insert|put|place|include|design|build|make|create|give|${IMPROVE})\b([^.!?]{0,60}?)\b(?:section|hero|header|footer|nav(?:igation|bar)?|menu|gallery|faqs?|testimonials?|pricing(?:\s+table)?|timeline)\b[^.!?]{0,40}?\b(?:to|on|in|into|of|for)\s+(?:my|our|the|this|their)\s+(?:[\w'’-]+\s+){0,4}?${SURFACE}\b`, 'i');
+// "Add a testimonials section to src/pages/index.astro", "Add a pricing section": the page is a file, or goes without saying.
+const ADDED_SECTION = new RegExp(String.raw`\b(?:add|insert|put|place|include)\s+(?:(?:a|an|the|our|my|one|another)\s+)?(?:[\w-]+\s+){0,2}?(?:${KINDS}|cta|call[\s-]to[\s-]action|newsletter|logos?)\s+section\b(?:\s*[.!]?\s*$|[^.!?]{0,30}?\b(?:to|on|in|into|of)\s+\S*\.(?:html?|astro|[jt]sx|vue|svelte|php|liquid|erb)\b)`, 'i');
 const LONG = 1200;   // characters; past this a prompt is a document, and documents mention everything
 
 // Classify one prompt. Returns { kind, scope, why, sure }: sure is false when the words only raise the question.
@@ -159,6 +161,7 @@ function classifyWords(prompt) {
   if (NAMED_SECTION.test(p) && !whole && !has('improve')) return { kind: 'section', scope: 'M', why: 'one section, named' };
   const into = PART_OF_PAGE.exec(p);
   if (into && !RX.surface.test(into[1]) && !has('doc')) return { kind: 'section', scope: 'M', why: 'one part, for a page that is there' };
+  if (ADDED_SECTION.test(p) && !has('doc')) return { kind: 'section', scope: 'M', why: 'one section, for a page that is there' };
   if ((has('make') || opens) && has('surface') && !existing && !has('improve')) {
     if (has('part') && !whole) return { kind: 'section', scope: 'M', why: 'one part of a page' };
     return { kind: 'site', scope: scopeFor(), why: 'a site or page from scratch' };

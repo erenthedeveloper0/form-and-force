@@ -58,6 +58,14 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | Gabarito | `examples/okay/site/fonts/Gabarito-400-900.woff2` | 2023 The Gabarito Project Authors | [`Gabarito-OFL.txt`](examples/okay/site/fonts/Gabarito-OFL.txt) |
 | Big Shoulders Display | `examples/eggen/site/fonts/BigShouldersDisplay-100-900.woff2` | 2019 The Big Shoulders Project Authors | [`BigShouldersDisplay-OFL.txt`](examples/eggen/site/fonts/BigShouldersDisplay-OFL.txt) |
 | Wittgenstein | `examples/eggen/site/fonts/Wittgenstein-400-900.woff2` | 2023 The Wittgenstein Project Authors | [`Wittgenstein-OFL.txt`](examples/eggen/site/fonts/Wittgenstein-OFL.txt) |
+| Federo | `examples/0.9.0/01-spatial/fonts/Federo-400.woff2` | 2011 Cyreal, with the Reserved Font Name "Federo" | [`Federo-OFL.txt`](examples/0.9.0/01-spatial/fonts/Federo-OFL.txt) |
+| Piazzolla | `examples/0.9.0/02-editorial/fonts/Piazzolla-var.woff2` | 2018 The Piazzolla Project Authors | [`Piazzolla-OFL.txt`](examples/0.9.0/02-editorial/fonts/Piazzolla-OFL.txt) |
+| Fredoka | `examples/0.9.0/02-editorial/fonts/Fredoka-var.woff2` | 2016 The Fredoka Project Authors | [`Fredoka-OFL.txt`](examples/0.9.0/02-editorial/fonts/Fredoka-OFL.txt) |
+| Archivo | `examples/0.9.0/03-experimental-product/fonts/Archivo-var.woff2` | 2020 The Archivo Project Authors | [`Archivo-OFL.txt`](examples/0.9.0/03-experimental-product/fonts/Archivo-OFL.txt) |
+
+### The kit's experiments
+
+`skills/form-and-force/assets/kit/ideas/*.html` were made for this project, with their drawings. Many started from an idea seen on somebody's website: the catalogue names it under `after`, with what was made here. No code, picture or text of those sites is included. One, `leader-is-the-film`, and others with photographs use the samples below. Their typefaces are loaded from Google Fonts and are not part of the package.
 
 ### Photographs in the kit
 

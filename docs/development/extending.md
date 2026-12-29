@@ -24,16 +24,25 @@ A screen earns its place when it shows a solution the index does not have yet. A
 
 Worth it when the thing is hard to get right, when more than one kind of site could use it, and when it has no look of its own. The question is not whether it works, but whether a page would be better for having it than for what Claude writes without it. One in, and look whether one can go out.
 
-1. Write `assets/kit/moments/<id>.js` or `surfaces/<id>.js` by the contract in [kit.md §6](../../skills/form-and-force/references/kit.md#6-adding-to-the-kit).
+1. Write `assets/kit/moments/<id>.js` or `surfaces/<id>.js` by the contract in [kit.md §7](../../skills/form-and-force/references/kit.md#7-adding-to-the-kit).
 2. Add its entry to `scripts/catalog.json`: `job` (what a visitor sees), `principle` (why it works), `needs`, `not`, `reduced`, `narrow`, `markup`, `tags`, `voice` (`loud`, `scene` or `quiet`: how much of a page it asks for), `known` when visitors have met it on other sites, `reach` when it is more than a section (`site`: every page has to agree with it; `page`: a whole site can be built on it, and few can), `joins` (what it has been put together with, each with what comes out), `rather` (its neighbours, each with the case in which it is the better choice), `access` when there is something to say about who can use it, `play` when it only shows itself in use (steps such as `["type", "#name", "Ada"]` for the film), and `also`: the words somebody would use who has never seen the part. Try them with `kit.mjs find`, and try needs it should *not* answer.
-3. Put it on the gallery page it fits, as a piece of that page and not as a sample, and run `node kit.mjs check` there, in a browser. A picture it needs is drawn in `tooling/draw_kit_pictures.py`; the kit holds no photographs.
+3. Put it on the gallery page it fits, as a piece of that page and not as a sample, and run `node kit.mjs check` there, in a browser. A drawing it needs is made in `tooling/draw_kit_pictures.py`; a photograph has to be one of the free samples below.
 4. Look at it, at both widths, and moving: `kit.mjs look <id>`. A part that works and is ugly does not go in.
    Put it in a real page as well: several faults of the parts made for 0.6.1 showed only there.
 5. Code from elsewhere keeps its `origin` in the catalogue, its header, and its licence in `assets/kit/licenses/`. Run `sync_docs.py`, which writes the [notices](../../THIRD_PARTY_NOTICES.md).
 
-A page to read (`sections/`) shows one construction one would not think of. A well-made ordinary section is not worth an entry. After any change to the entries run `node tooling/kit_overview.mjs`: it plays them all again and draws the four pictures that `kit.mjs look` names.
+A page to read (`sections/`) shows one construction one would not think of. A well-made ordinary section is not worth an entry. After any change to the entries run `node tooling/kit_overview.mjs`: it plays them all again and draws the five pictures that `kit.mjs look` names.
 
 A sample photograph goes into `photographs/` only when anybody may use it for anything, with nobody recognisable in it. Its name begins with `sample-`, and `credits.json` says who made it and where it is.
+
+### An experiment in the kit
+
+An idea that was tried once, and shows how far an ordinary piece of a page can go. It is no half-finished part: it is there to be thought further. It earns its place when its thought is still good with its objects taken away, and when no other entry has that thought.
+
+1. Write `assets/kit/ideas/<id>.html`: one file that plays by itself, with `data-ff-idea="<id>"` on its root and a first comment that says what it is. It is complete without JavaScript or says what is missing, shows its finished picture with reduced motion, and draws nothing out of sight.
+2. Add its entry with `kind: idea`. Beside the fields above it has `build` (how the engine works, so that it can carry something else), `elsewhere` (what the idea could be for three other subjects), `weak`, `flat` (what makes it dull), `prove` (how to see that it works), `leave` (what in it is only an example), `after` (whose work the idea started from, and what was made here) and `cost`. It has no `voice` and no `markup`: nobody installs it.
+3. Say in `elsewhere` nothing that is the same picture with another object. If three subjects do not come to mind, the idea is a drawing and not a thought.
+4. `python3 -m unittest test_kit_ideas`, with a browser. When a page has made a real part of one, take the part in and the experiment out.
 
 To take a part out, move it from `entries` to `retired` in the catalogue: what it `was`, the `words` people ask for it with, and what to do `now`. Delete its files, its styles and its place on the gallery page. `test_kit.py` finds what is left of it.
 

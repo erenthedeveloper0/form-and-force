@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: lamp-reads-the-name</title>
+<!-- Kit idea "lamp-reads-the-name", an experiment to think from and not a part to install. Scroll drives a tram along the foot of the screen; its lamp lights the giant letters of the name one after another, and all of it lies mirrored in the wet street.
+     The engine: A cone and a glow are painted in light, then kept only where the letters are (destination-in), and laid over the dark letters. The reflection is the finished picture drawn again upside down in thirty-four strips that slip sideways a little. The progress is a first stretch by itself and the rest by the scroll.
+     A step on from Terminal Industries, by REJOUICE: a truck before dawn whose lamp lights the scene. The tram and the letters it lights are made here. node kit.mjs show lamp-reads-the-name says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sora:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#05070f}body{margin:0;color:#ffe3b0;font:400 17px/1.4 Sora,sans-serif}#run{height:320vh}#s{position:sticky;top:0;height:100vh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}h1{position:absolute;opacity:0;pointer-events:none}
+.t{position:absolute;left:30px;right:30px;top:22px;display:flex;justify-content:space-between}.b{position:absolute;right:30px;bottom:24px;text-align:right;opacity:0;transform:translateX(30px);transition:.7s cubic-bezier(.16,1,.3,1)}.b.on{opacity:1;transform:none}a{color:inherit;text-underline-offset:5px;padding:8px 0;font-weight:600}a:focus-visible{outline:2px solid;outline-offset:4px}.h{position:absolute;left:30px;bottom:24px;margin:0;max-width:26ch}
+@media(max-width:700px){.t,.b,.h{left:18px;right:18px}.b{bottom:14px;text-align:left}.h{bottom:52px}}
+</style></head>
+<body data-ff-idea="lamp-reads-the-name">
+<div id="run"><div id="s"><canvas aria-hidden="true"></canvas><h1>Homeward, the all-night tram</h1><div class="t"><span>Linha 28, all night</span><a href="#map">Map</a></div><p class="h">Every forty minutes until the bakeries open.</p><div class="b"><a href="#times">See tonight’s times</a></div></div></div>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('#run'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d'),mk=()=>{const k=document.createElement('canvas');return[k,k.getContext('2d')]},[S,s]=mk(),[LT,l]=mk();
+const[QC,qc]=mk();let SY=1,W,H,d,ph,f,L=[],base,rail,tw,th,p=0,q=0,intro=0,tl=0,sp=[];
+function fit(){d=Math.min(1.5,devicePixelRatio);W=innerWidth;H=innerHeight;ph=W<700;for(const k of[cv,S,LT]){k.width=W*d;k.height=H*d}SY=ph?1.2:1.62;QC.width=W/10;QC.height=H/10;rail=H*(ph?.62:.74);base=rail-H*.035;
+ const word='HOMEWARD';c.font='100px "Dela Gothic One"';const w=c.measureText(word).width;f=Math.min(W*(ph?1.86:.955)/w*100,H*.36);c.font=`${f}px "Dela Gothic One"`;
+ const rows=ph?['HOME','WARD']:[word];if(ph)f=Math.min(W*.93/Math.max(...rows.map(r=>c.measureText(r).width))*f,H*.26);c.font=`${f}px "Dela Gothic One"`;L=[];rows.forEach((r,j)=>{const tot=c.measureText(r).width;let x=(W-tot)/2;for(const ch of r){const cw=c.measureText(ch).width;L.push({ch,x,w:cw,y:base-(rows.length-1-j)*f*.92*SY,on:L.length<99?0:0});x+=cw}});th=ph?H*.15:H*.215;tw=th*2.45}
+const rr=(g,x,y,w,h,r,col)=>{g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+function tram(x,t){const y=rail,u=th/100,bob=still?0:Math.sin(t/90)*.35;s.save();s.translate(x,y+bob);s.scale(u,u);
+ rr(s,-245,-86,240,66,[12,16,4,4],'#f2b632');s.fillStyle='#f7efdd';s.fillRect(-243,-82,236,30);rr(s,-238,-98,226,13,[9,9,0,0],'#c9c2b2');s.fillStyle='#8f2217';s.fillRect(-245,-34,240,5);
+ for(let i=0;i<6;i++){const g=s.createLinearGradient(0,-80,0,-52);g.addColorStop(0,'#fff6cf');g.addColorStop(1,'#ffcb62');rr(s,-232+i*37,-80,31,27,3,g);if(i%2===0||i===3){s.fillStyle='#4a2a18';s.beginPath();s.arc(-216+i*37,-66,5.4,0,7);s.fill();s.fillRect(-223+i*37,-61,14.5,9)}}
+ rr(s,-16,-80,11,29,[2,6,2,2],'#cfe6ee');s.fillStyle='#1b1512';s.fillRect(-222,-20,196,8);for(const X of[-196,-166,-84,-54]){s.fillStyle='#0d0b0a';s.beginPath();s.arc(X,-9,9.5,0,7);s.fill();s.fillStyle='#4b4541';s.beginPath();s.arc(X,-9,3.6,0,7);s.fill()}
+ rr(s,-7,-47,8,14,3,'#fffbe8');s.strokeStyle='#6d665c';s.lineWidth=2;s.beginPath();s.moveTo(-150,-98);s.lineTo(-206,-138);s.stroke();s.font='600 12px Sora';s.fillStyle='#1b1512';s.textAlign='center';s.fillText('28',-125,-23.5);s.restore()}
+function draw(t){const lx=-tw*.1+p*(W*(ph?1.12:1.02)+tw*.1),X=still?W*.97:lx,ly=rail-th*.4;
+ s.setTransform(d,0,0,d,0,0);const g=s.createLinearGradient(0,0,0,rail);g.addColorStop(0,'#060a1a');g.addColorStop(1,'#121b3d');s.fillStyle=g;s.fillRect(0,0,W,rail);
+ // sleeping houses
+ for(let i=0;i<16;i++){const w=W/11,x=i*w*.8-20,hh=H*(.2+((i*37)%11)/38);s.fillStyle='#0b1128';s.fillRect(x,rail-hh-H*.13,w*.82,hh+H*.13);s.beginPath();s.moveTo(x-4,rail-hh-H*.13);s.lineTo(x+w*.41,rail-hh-H*.18);s.lineTo(x+w*.86,rail-hh-H*.13);s.fill();if(i%5===2){s.fillStyle='#ffce6f66';s.fillRect(x+w*.3,rail-hh-H*.08,w*.1,H*.03)}}
+ s.strokeStyle='#2a3566';s.lineWidth=1.4;const wy=rail-th*1.38;s.beginPath();s.moveTo(0,wy);s.lineTo(W,wy);s.stroke();
+ // unlit letters
+ s.font=`${f}px "Dela Gothic One"`;s.textAlign='left';for(const o of L){s.fillStyle='#1a2450';s.save();s.translate(o.x,o.y);s.scale(1,SY);s.fillText(o.ch,0,0);s.strokeStyle='#33417e';s.lineWidth=1.2;s.strokeText(o.ch,0,0);s.restore()}
+ // letters lit by the cone, cut by the letters themselves
+ l.setTransform(d,0,0,d,0,0);l.globalCompositeOperation='source-over';l.clearRect(0,0,W,H);const R=W*(ph?1.3:.78),up=ph?-.62:-.42;let cg=l.createRadialGradient(X,ly,0,X,ly,R);cg.addColorStop(0,'#fffdf0');cg.addColorStop(.25,'#ffe9ab');cg.addColorStop(.7,'#ffb84a55');cg.addColorStop(1,'#ffb84a00');l.fillStyle=cg;l.beginPath();l.moveTo(X,ly);l.arc(X,ly,R,up,.1);l.closePath();l.fill();
+ const wg=l.createRadialGradient(X-tw*.5,rail-th*.6,th*.2,X-tw*.5,rail-th*.6,tw*1.05);wg.addColorStop(0,'#ffcf74');wg.addColorStop(1,'#ffcf7400');l.fillStyle=wg;l.fillRect(X-tw*1.7,0,tw*2.4,rail);
+ for(const o of L){if(o.on<=0)continue;l.globalAlpha=Math.min(1,o.on);const k=l.createLinearGradient(0,o.y-f*.8*SY,0,o.y);k.addColorStop(0,'#ffe2a0');k.addColorStop(1,'#ff9d2e');l.fillStyle=k;l.fillRect(o.x-1,o.y-f*SY,o.w+2,f*1.2*SY)}l.globalAlpha=1;
+ l.globalCompositeOperation='destination-in';l.font=s.font;l.fillStyle='#000';l.beginPath();const[TM,tm]=mask();l.setTransform(1,0,0,1,0,0);l.drawImage(TM,0,0);
+ const any=L.reduce((a,o)=>a+Math.min(1,o.on),0)/L.length;s.setTransform(1,0,0,1,0,0);if(any>0){qc.clearRect(0,0,QC.width,QC.height);qc.drawImage(LT,0,0,QC.width,QC.height);s.globalAlpha=.5;s.globalCompositeOperation='lighter';for(const[a,b]of[[0,0],[-14,0],[14,0],[0,-14],[0,14]]){s.globalAlpha=.2;s.drawImage(QC,a*d,b*d,LT.width,LT.height)}s.globalCompositeOperation='source-over';s.globalAlpha=1}s.drawImage(LT,0,0);s.setTransform(d,0,0,d,0,0);
+ // the beam in the damp air
+ s.globalCompositeOperation='lighter';const bg=s.createRadialGradient(X,ly,0,X,ly,R);bg.addColorStop(0,'#ffe9b0aa');bg.addColorStop(.2,'#ffdc8e44');bg.addColorStop(1,'#ffcf6a00');s.fillStyle=bg;s.beginPath();s.moveTo(X,ly);s.arc(X,ly,R,up*.72,.05);s.closePath();s.fill();s.globalCompositeOperation='source-over';
+ tram(X,t);const fg=s.createRadialGradient(X,ly,0,X,ly,th*.62);fg.addColorStop(0,'#fff');fg.addColorStop(.14,'#fff3c4');fg.addColorStop(.3,'#ffd98055');fg.addColorStop(1,'#ffd98000');s.globalCompositeOperation='lighter';s.fillStyle=fg;s.fillRect(X-th,ly-th,th*2,th*2);
+ const sx=X-206*th/100,sy=wy;if(!still&&Math.random()<.2&&Math.abs(v)>.02)for(let i=0;i<6;i++)sp.push({x:sx,y:sy,a:(Math.random()-.7)*200,b:-Math.random()*90,k:1});sp=sp.filter(o=>(o.k-=.035)>0);for(const o of sp){o.x+=o.a/60;o.y+=o.b/60;o.b+=7;s.fillStyle=`rgba(190,220,255,${o.k})`;s.fillRect(o.x,o.y,2.4,2.4)}s.globalCompositeOperation='source-over';
+ // wet street: the same picture, upside down and stretched
+ s.fillStyle='#080c1c';s.fillRect(0,rail,W,H-rail);s.fillStyle='#39426b';s.fillRect(0,rail,W,2);
+ c.setTransform(1,0,0,1,0,0);c.drawImage(S,0,0);c.save();c.beginPath();c.rect(0,rail*d+2*d,W*d,H*d);c.clip();for(let i=0;i<34;i++){const y0=rail+2+(H-rail)*i/34,hh=(H-rail)/34+1,sy=rail-(i+1)*(rail*.62/34)*1.0;c.globalAlpha=.62*(1-i/36);c.drawImage(S,0,sy*d,W*d,rail*.62/34*d,(still?0:Math.sin(i*1.3+t/420)*(1+i*.32))*d,y0*d,W*d,hh*d)}c.restore();
+ c.setTransform(d,0,0,d,0,0);c.fillStyle='#4b5584';c.fillRect(0,rail+(H-rail)*.12,W,1.6);
+ for(const o of L){const hit=X+W*.02>o.x+o.w*.35?1:0,row=!ph||1;o.on+=((still||hit?1:0)-o.on)*(still?1:.09)}$('.b').classList.toggle('on',still||p>.9)}
+let mCan,mg,mw=0;function mask(){const k=W+H+f+d;if(mw!==k){[mCan,mg]=mk();mCan.width=W*d;mCan.height=H*d;mg.setTransform(d,0,0,d,0,0);mg.font=`${f}px "Dela Gothic One"`;for(const o of L){mg.save();mg.translate(o.x,o.y);mg.scale(1,SY);mg.fillText(o.ch,0,0);mg.restore()}mw=k}return[mCan,mg]}
+let v=0;const read=()=>q=Math.min(1,Math.max(0,scrollY/($('#run').offsetHeight-innerHeight)));addEventListener('scroll',read,{passive:true});
+document.fonts.load('100px "Dela Gothic One"').then(()=>document.fonts.ready).then(()=>{fit();read();if(still){for(let i=0;i<2;i++)draw(0);addEventListener('resize',()=>{fit();draw(0);draw(0)})}else{addEventListener('resize',fit);requestAnimationFrame(function fr(t){const dt=Math.min(.04,(t-tl)/1000);tl=t;intro=Math.min(1,intro+dt/2.6);const goal=.27*(1-Math.pow(1-intro,3))+.73*q,o=p;p+=(goal-p)*(1-Math.exp(-dt*4));v=(p-o)/dt;draw(t);requestAnimationFrame(fr)})}});
+}</script>
+</body>
+</html>

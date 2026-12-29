@@ -27,10 +27,10 @@ On Windows, use `py` in place of `python3`.
 
 | You want to change | Edit | Notes |
 |---|---|---|
-| What Claude does | `skills/form-and-force/SKILL.md` | The core, read in every session: it has about 1,900 words, and a test fails at 2,000. Move detail into a reference. Its frontmatter may use only portable keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) |
+| What Claude does | `skills/form-and-force/SKILL.md` | The core, read in every session: it has just under 2,000 words, and a test fails at 2,000: a sentence that comes in takes the place of another. Move detail into a reference. Its frontmatter may use only portable keys (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) |
 | Guidance | `skills/form-and-force/references/*.md` | Every file has a question of its own and is linked. No example palettes, typeface pairings or token values: examples become a house style |
 | The reference library | `skills/form-and-force/library/index.json` | Words only, written with the picture open. Never commit a picture of somebody's site |
-| The kit | `skills/form-and-force/assets/kit/`, `scripts/catalog.json` | Hard things that have no look of their own. Play them with `kit.mjs check` |
+| The kit | `skills/form-and-force/assets/kit/`, `scripts/catalog.json` | Hard things that have no look of their own. Play them with `kit.mjs check`. An idea that was tried once goes into `ideas/` and says so ([extending](docs/development/extending.md#an-experiment-in-the-kit)) |
 | The component atlas | `skills/form-and-force/references/component-atlas.md` | Every entry has the same fields in the same order, and the index at the top lists it. `tests/test_references.py` checks both |
 | The tools | `skills/form-and-force/scripts/*.mjs` | Node built-ins only (Playwright is resolved at run time, never imported statically). `--help` prints the header comment; usage errors exit 2. No network calls of their own; never read secret files. Keep the SPDX line |
 | Documentation | `docs/`, listed in `site/nav.json` | Every page reads on GitHub and builds into the site. Generated tables sit between `<!-- generated:… -->` markers; run `python3 tooling/sync_docs.py` instead of editing them |
@@ -46,7 +46,7 @@ Everything under `skills/form-and-force/` ships to users. Keep development notes
 1. Record each source in [research/RESEARCH_LEDGER.md](research/RESEARCH_LEDGER.md): the question, a link, the source type, the date, the finding, its status (Verified, Inferred or Disputed), and the skill file it informs.
 2. Describe only what you observed. If you inspected loading and scrolling but not hover or drag, say so, and mark the rest *(inferred)*.
 3. When a source is dead or blocked, follow the procedure in [research/SOURCE_STATUS.md](research/SOURCE_STATUS.md): check the original, look for an official successor and for an archive, and record what you found and when. Never invent a URL or an archive.
-4. Do not commit third-party screenshots, images, fonts or copied articles. The validator rejects media files that lack recorded licence provenance. Link to the source instead. The kit holds no photograph or film at all: its own pages are shown with pictures drawn by `tooling/draw_kit_pictures.py`.
+4. Do not commit third-party screenshots, images, fonts or copied articles. The validator rejects media files that lack recorded licence provenance. Link to the source instead. The kit's own pages are shown with pictures drawn by `tooling/draw_kit_pictures.py`, and with a few photographs that anybody may use for anything, each named in `photographs/credits.json`.
 
 ## Checks before you push
 

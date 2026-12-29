@@ -272,12 +272,55 @@ That is a small gain and no more. On the 40 wishes that were used for the work i
 
 These sites were made by whoever made the release, and looked at and used many times. They show that the changed method leads somewhere else than before. They do not show that a one-line prompt does.
 
+## 0.9.0: experiments to think further
+
+The owner brought thirty pieces, made outside the project: preloaders, bars, first screens, ways to say who somebody is and what they offer, lists of work, proof, calls to action, ends of a page. Each took an ordinary part of a site and let the subject do its work. The request was to make them part of the skill **without making the skill a box of templates**, and to keep everything that 0.8.0 does well.
+
+All thirty were read as code and filmed as they arrive, are scrolled, are used, and stand on a telephone. Six were left out by the owner. The other twenty-four hold.
+
+**What was found:**
+
+| Question | Answer |
+|---|---|
+| Are they parts of the kit? | No. Each is one drawing for one invented company, with its words in its script. As parts they would be the same cat on every bar. The kit's own rule, that a part has no look, shuts them out |
+| Does the kit have them already? | Their places hardly. It had much for the opening, the first screen and the work, a form for what a visitor should do, and nothing under "testimonials", "what we offer" or "who we are" but the advice to write it by hand |
+| What is worth keeping, then? | The thought, once the objects are taken away. *What was needed to make it stays, and is used. The proof is the picture of the offer. What the visitor did stays in the thing.* And some engines that can carry another picture |
+
+**What was decided:**
+
+| Decision | Because | Given up |
+|---|---|---|
+| **A third kind of entry: the experiment.** It is found, shown and filmed like the others, and never installed. `add` refuses it, and `check` fails on a page that still is one | Only so can it widen what Claude thinks possible without becoming what every page looks like | Speed. A part is in a page in a minute, and an experiment has to be built anew |
+| **Every kind says how far it has come**: a checked part, a complete section, an experiment | They were played at two widths and with reduced motion, and that is all. Nobody should take them for more | |
+| **Each names three other things it could be**, what is weak in it, what makes it dull and how to prove it | A cat on a bar teaches cats. "The furniture notices what one is about to do", with a gull in a harbour, a follow spot in a theatre and a metronome in a music school beside it, teaches the thought | Longer entries. They are read one at a time |
+| **They stand apart in every answer**, under the parts | What somebody tried must never push out what has been checked. 267 of the 285 older wishes are answered exactly as before, and none has lost a right answer | |
+| **Nine turns, in [direction.md §4](../../skills/form-and-force/references/direction.md)**: what the experiments have in common, as a table for the moment when the subject's verb gives nothing | The thoughts are worth more than the pages. Whoever reads them need not open one | |
+| **One question before the plan**: is there one thing here that is truly distinctive, about this subject, and met early? If not, back to the directions | 0.8.0 builds the signature first and did not ask whether there is one. A plan does not repair a page that has none | It is a question and no gate in a script, so it can be answered too kindly |
+| **`find` knows four more places of a page**: what is offered, who they are, the proof, what to do | A brief has those words in it, and the kit had answers under other names | |
+| **No new stage, no agent, no question to the user** | 0.8.0's reasons still hold. The core text grew by 47 words, and what came in took the place of something | |
+
+**What the audit of the skill found**, beside the kit, and what was done:
+
+| Found | Done |
+|---|---|
+| "Add a testimonials section to our homepage" woke the skill, and the same with a file name in place of "our homepage" did not | The hook knows a named section for a page that is a file |
+| A wish with *people* in it was taken for a page about a team; "nobody else has" was not heard as asking for the unusual; a wedding whose guests say whether they come found no way to answer | Mended in the search, and the wishes are in its tests |
+| `assets.mjs get` gave up on every picture when one was refused, waited too shortly when a collection said "too many requests", and its contact sheet cut the pictures it was there to show | One failure costs one picture, the wait is the one that was asked for, and the sheet shows each picture whole |
+| `studio` could stand still or move all the time, and not move only when somebody touches it | The scene is handed `wake()` |
+| `direction.md` had grown past the length from which a table of contents is asked for | It has one |
+| [Architecture](../../ARCHITECTURE.md) counted ten example pages where there were sixteen, and [Contributing](../../CONTRIBUTING.md) said that the kit holds no photograph, which stopped being true when its pages got some | Corrected |
+
+**Tried on three sites**, one for each kind of answer the skill may give ([examples](../../examples/0.9.0/README.md)). A bath one walks through took nothing from anywhere, and is one drawing from the first screen to the last. An essay with holes in it had two near neighbours in the kit and needed another thing: there the text turns into a picture, and here it is one from the start and breaks. A metre of wire lies on `studio` and thinks an experiment further: there one drawn line becomes five things, and here one real length is bent into them, the titles are equally long too, and the visitor bends it. The experiment's drawing, springs and code are not in it. That is what an experiment is for, and it is one case.
+
+They also say what the skill still does not do by itself. The search did not find that experiment when it was asked for. The first marble head could not be recognised, the lamps of the bath hung in the air, and the titles stood over the wire. All of it was seen in pictures and by hand, and nothing of it would have been reported by a script.
+
 ## Open questions
 
-- **Does 0.8.0 take the skill out of its safe picks when nobody guides it?** The three sites say that the text can lead there. A session that starts from one line may still choose the usual site and call it bold. The same briefs with 0.7.3 and with 0.8.0, judged blind and with the question "what do you remember?", would answer it.
+- **Do experiments widen, or do they tempt?** They are in the list that is read before a direction is chosen. A session may think one further, and it may rebuild it with another word on it. The text calls the second a failure; only sessions show which happens.
+- **Has 0.8.0 taken the skill out of its safe picks when nobody guides it?** Its three sites say that the text can lead there. A session that starts from one line may still choose the usual site and call it bold. The same briefs with 0.7.3 and with 0.8.0, judged blind and with the question "what do you remember?", would answer it.
 - Asking for more can produce pages that are only stranger, slower or harder to use. The text names that as a fault. Whether it holds is not known.
 - None of the versions since 0.6.0 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
-- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, 0.7.3 adds eight about which the same is true, and the three sites of 0.8.0 took none.
+- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, 0.7.3 adds eight about which the same is true, the three sites of 0.8.0 took none, and those of 0.9.0 one.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?
 - The library is one reviewer's reading, most of it studios and products. Shops, public services and long texts are thin.

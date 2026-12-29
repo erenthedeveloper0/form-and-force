@@ -28,6 +28,10 @@ ACTIVATES = [
     ("Build a WebGL hero with a shader background", "motion", "M"),
     ("Review the design of my landing page", "review", "review"),
     ("Critique this website's accessibility", "review", "review"),
+    # The page is a file, or goes without saying.
+    ("Add a testimonials section to src/pages/index.astro", "section", "M"),
+    ("add a pricing section to src/app/page.tsx", "section", "M"),
+    ("Add a testimonials section", "section", "M"),
     # The examples the 0.5.0 brief gave, word for word.
     ("Make me a portfolio site.", "site", "L"),
     ("Build a creative studio website.", "site", "L"),
@@ -78,6 +82,10 @@ STAYS_SILENT = [
     "Add a loading spinner to the submit button",
     "Improve the developer experience of our CLI",
     "An about section for the README",
+    "Add a pricing section to the README",
+    "Add a features section to docs/index.html",
+    "Add a history section to the config parser",
+    "Add a section to the test file",
     "Write a features section of the documentation",
     "The specs section of the config parser throws",
     "Create an interactive prompt for the setup script",

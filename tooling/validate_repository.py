@@ -157,6 +157,13 @@ ALLOWED_MEDIA = {
     **{f"examples/rook/site/img/{file}.webp": "CC0 1.0, a scanned surface from Poly Haven or ambientCG; author, page and changes in examples/rook/site/img/credits.json" for file in ("slate", "limestone", "marble", "granite")},
     "examples/firn/site/fonts/MonaSans.woff2": "Mona Sans, SIL OFL 1.1 (examples/firn/site/fonts/MonaSans-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
     **{f"examples/firn/site/img/{file}.webp": "computed for the page: when the frost reaches each point (upper half) and how thick it is (lower half)" for file in ("frost", "frost-tall")},
+    **{f"examples/0.9.0/{site}/{shot}.webp": f"examples/0.9.0/{site}, photographed here" for site, shots in (
+        ("01-spatial", ("first-screen", "in-use", "the-end")), ("02-editorial", ("first-screen", "in-use")), ("03-experimental-product", ("first-screen", "in-use"))) for shot in shots},
+    "examples/0.9.0/01-spatial/fonts/Federo-400.woff2": "Federo, SIL OFL 1.1 (examples/0.9.0/01-spatial/fonts/Federo-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
+    **{f"examples/0.9.0/{site}/fonts/{face}-var.woff2": f"{face}, SIL OFL 1.1 (examples/0.9.0/{site}/fonts/{face}-OFL.txt), the Latin subset as served by Google Fonts"
+       for site, face in (("02-editorial", "Piazzolla"), ("02-editorial", "Fredoka"), ("03-experimental-product", "Archivo"))},
+    **{f"examples/0.9.0/02-editorial/img/{head}.webp": "CC0 1.0, The Metropolitan Museum of Art by way of Wikimedia Commons; page and changes in examples/0.9.0/02-editorial/img/credits.json"
+       for head in ("elder", "woman", "man", "wound")},
     "examples/austre/site/img/stair.webp": "CC0 1.0, https://www.rawpixel.com/image/6049570/free-public-domain-cc0-photo",
     "examples/austre/site/img/walls.webp": "CC0 1.0, https://www.rawpixel.com/image/3287689/free-photo-image-automobile-abies-architecture",
     "examples/austre/site/img/steps.webp": "Manjil Aryal, CC0 1.0, https://wordpress.org/photos/photo/476695e5be/",

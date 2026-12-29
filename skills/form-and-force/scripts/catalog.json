@@ -1,6 +1,24 @@
 {
  "version": 3,
- "about": "The kit: hard parts that already work, and sections worth reading. A moment or a surface is a file the project takes over (kit.mjs add); a section is a page to read, to look at and to take from. voice says how much of a page a part asks for: loud is the one thing a page is remembered by, scene carries its section, quiet stands beside anything. place says where in a page it does its work. reach says that a part goes through the whole site and is decided before its first screen. rather names a neighbour and when it is the better choice. also is what people call it, asks is how a brief puts the need. retired says what left the kit and what to do instead. No entry carries a look.",
+ "about": "The kit: hard parts that already work, sections worth reading, and experiments to think from. kinds says how far each has come: a moment or a surface is a checked file the project takes over (kit.mjs add); a section is a finished page to read, to look at and to take from; an idea is an experiment that was built once to see whether it holds, and is there to be thought further. voice says how much of a page a part asks for: loud is the one thing a page is remembered by, scene carries its section, quiet stands beside anything. place says where in a page it does its work. reach says that a thing goes through the whole site and is decided before its first screen. rather names a neighbour and when it is the better choice. also is what people call it, asks is how a brief puts the need. An idea also says how its engine works (build), what else it could be (elsewhere), what in it is only an example (leave), what is still weak, what makes it flat and how to prove it, and whose site it is a step on from (after). retired says what left the kit and what to do instead. No entry carries a look.",
+ "kinds": {
+  "moment": {
+   "state": "checked part",
+   "means": "A file to take over. Played at two widths, with reduced motion and after it was taken down, by the test suite."
+  },
+  "surface": {
+   "state": "checked part",
+   "means": "The same, drawn in WebGL or on a canvas."
+  },
+  "section": {
+   "state": "complete section",
+   "means": "A whole screen, played at two widths. Read it and take how it is put together; its words and pictures are an example."
+  },
+  "idea": {
+   "state": "experiment",
+   "means": "Built once to see whether the idea holds: it was played at two widths and with reduced motion, and that is all. It has no clean-up and no variants, and its script writes its words, which on a page belong in the markup. Build your own from it."
+  }
+ },
  "origins": {
   "taste-skill": {
    "repo": "https://github.com/Leonxlnx/taste-skill",
@@ -705,7 +723,8 @@
    "voice": "scene",
    "place": [
     "words",
-    "way"
+    "way",
+    "services"
    ],
    "job": "The things somebody makes or does run on as one paragraph at display size; pressing a name opens the paragraph under its line and sets what it stands for in the gap.",
    "principle": "The list and its details are one text: the reader never leaves the sentence to find out more, and every name keeps its place.",
@@ -1082,7 +1101,8 @@
    "place": [
     "product",
     "words",
-    "end"
+    "end",
+    "action"
    ],
    "job": "A sentence whose values can be changed where they stand, and that answers in the same breath: with a sum, with other words, and with a drawing, because every value is handed to the page as a number CSS can use.",
    "principle": "The question, the control and the answer are one sentence, so nobody has to learn a form.",
@@ -2530,7 +2550,8 @@
    "voice": "loud",
    "place": [
     "data",
-    "story"
+    "story",
+    "about"
    ],
    "job": "A run of years drawn as a cross-section. Every year is one ring, as wide as what happened in it, and a dry year stays a dry year. The rings are cut as an engraver would: fine lines that close up toward the end of each year. The hand (or the arrow keys) goes through the years, and the page says what that one was.",
    "principle": "A long time is seen at once, and a thin year is a fact and not a gap.",
@@ -3284,7 +3305,8 @@
    "kind": "section",
    "place": [
     "words",
-    "way"
+    "way",
+    "services"
    ],
    "job": "The things a workshop or a studio does, set as one running paragraph across the whole width; each opens where it stands.",
    "principle": "A list of equals becomes one object: the paragraph is the picture, and the details live inside it.",
@@ -3423,7 +3445,8 @@
    "kind": "section",
    "place": [
     "data",
-    "story"
+    "story",
+    "about"
    ],
    "job": "A life or a firm as a cross-section: one ring for each year, as wide as what happened in it, and running off the page. The hand or the arrow keys read it.",
    "principle": "A long life is seen as one thing, with its thin years in it.",
@@ -4182,7 +4205,8 @@
    "voice": "scene",
    "place": [
     "end",
-    "words"
+    "words",
+    "action"
    ],
    "job": "Every question is as large as a headline, and in its field an answer already lies there, blurred, as if somebody had been here before. With the first key the ghost goes like breath and one's own words stand in its place. A mistake is said on leaving the field, never while one writes. When it has been sent, the visitor's own words travel into the sentence that thanks them.",
    "principle": "An example answer says how much and in what tone to write, which no label and no asterisk does.",
@@ -4577,6 +4601,1646 @@
    "cost": "low",
    "access": "Eight buttons with aria-expanded, Escape and the gate lead back.",
    "reach": "page"
+  },
+  {
+   "id": "turns-to-meet-you",
+   "name": "The wait is a head that turns",
+   "does": "While the page loads a drawn owl turns from profile to face you, as far as the load has come; afterwards its eyes follow the pointer and the link in focus",
+   "kind": "idea",
+   "place": [
+    "opening",
+    "first"
+   ],
+   "job": "The page is a small window in the dark. An owl sits in it and looks away. What has loaded turns its head: with nothing there it is in profile, with everything there it looks straight at you, the window opens to the edges and the name has risen behind it. From then on it looks at whatever you are about to press.",
+   "principle": "The wait ends in a meeting: progress is an attitude towards the visitor and not an amount.",
+   "needs": "A creature, a person or a thing with a front that belongs to the subject, simple enough to draw in flat shapes.",
+   "not": "Not where being watched is unpleasant: a clinic, a bank, a lawyer",
+   "reduced": "The finished page, the face turned to the front.",
+   "narrow": "The head takes half the width; the words stand under it.",
+   "cost": "medium",
+   "access": "The drawing is hidden from screen readers; the gaze follows keyboard focus as it follows the pointer.",
+   "source": "assets/kit/ideas/turns-to-meet-you.html",
+   "build": "One angle carries everything. Each mark on the face is a longitude and a latitude on a ball, turned as points, so eyes, beak and disc foreshorten rightly in plain 2D canvas; the angle follows the load through a spring. The window is a clip-path that grows, so nothing at its edge is scaled. Keep the ball and the spring and draw your own face on it.",
+   "weak": "The load is played from a list of steps. In a page take it from the real one: needs() and follow() in moments/loading.js.",
+   "flat": [
+    "a picture that flips from profile to front: the turn needs every angle between",
+    "a big percentage in the middle; here it is one small line"
+   ],
+   "prove": [
+    "slow the network down: the head has to pause where the download pauses",
+    "with reduced motion the finished page stands there at once"
+   ],
+   "elsewhere": {
+    "a lighthouse, a ferry line": "the lamp comes round while it loads, stops on the visitor, and then lights what is pointed at",
+    "a radio telescope": "the dish swings up from the horizon until it points straight out of the screen",
+    "a tailor": "the coat on its stand turns from back to front, and afterwards leans a little towards the hand"
+   },
+   "leave": "The owl, the green night, the name rising behind the head.",
+   "after": "VONDER, by REJOUICE: a figure turns while the page loads. The owl and its gaze afterwards are made here",
+   "rather": {
+    "opening": "what loads is the picture or the headline itself",
+    "from-the-edge": "a flat thing is to turn out of a line",
+    "face-in-the-bar": "the creature is to stay with the whole site"
+   },
+   "tags": [
+    "loader",
+    "preloader",
+    "opening",
+    "hero",
+    "pointer",
+    "keyboard",
+    "character",
+    "illustration",
+    "canvas",
+    "nature",
+    "culture",
+    "warm",
+    "playful"
+   ],
+   "also": "mascot, animated character, eyes that follow the cursor, head that turns, looks at you, gaze, animal, bird, owl, creature, face, preloader with a character",
+   "asks": "the loading is a meeting; something that looks at the visitor; a character that reacts to what one points at; a loader with a personality; the wait ends in eye contact; wildlife, refuge, zoo, night"
+  },
+  {
+   "id": "drawn-on-guides",
+   "name": "Built in front of you",
+   "does": "While it loads, red construction lines, points and circles are drawn in a draughtsman's order until a violin stands on them; then the lines stay, paler, as the grid the text hangs on",
+   "kind": "idea",
+   "place": [
+    "opening",
+    "first",
+    "ground"
+   ],
+   "reach": "site",
+   "job": "Straight lines cross the empty sheet, small squares fall onto their crossings, four circles are struck from them and the outline of a violin follows the circles. Colour comes last. The lines fade to a third and stay, and headline, note and link hang from them: the grid of the page is the construction of the thing.",
+   "principle": "Nothing of the loader is thrown away: the way the thing is made is also the way the page is laid out.",
+   "needs": "A thing whose outline really comes from circles, axes or a module: an instrument, a letter, a hull, a chair, a building.",
+   "not": "Not with guides that touch nothing: each circle has to meet the outline somewhere",
+   "reduced": "The finished drawing on its lines.",
+   "narrow": "The drawing under the headline; lines only where it touches them.",
+   "cost": "low",
+   "access": "The drawing is hidden from screen readers; headline and links are text on top of it.",
+   "source": "assets/kit/ideas/drawn-on-guides.html",
+   "build": "One number from 0 to 1 draws all of it, each kind of mark in its own overlapping stretch of it: pathLength=\"1\" on every line and circle, stroke-dashoffset from it, both halves of the body at once. The text is placed from the same coordinates as the lines, so it still hangs on them after a resize.",
+   "weak": "The count is played by a clock; tie it to the real load. The violin is drawn by hand in twelve paths, so a new subject is a new drawing.",
+   "flat": [
+    "every line starting at once, which reads as a fade",
+    "guides that have nothing to do with the shape"
+   ],
+   "prove": [
+    "stop it half way: it should look like a drawing on a table",
+    "resize after the load: the text still sits on the lines"
+   ],
+   "elsewhere": {
+    "a type foundry": "the arcs of one letter are struck, and its baseline, x-height and stem lines are the grid of the whole site",
+    "a boatyard": "the hull lines are drawn station by station, and the sections of the site hang from the stations",
+    "an architect": "the regulating lines of one facade come first and carry every page after it"
+   },
+   "leave": "The violin, the grey sheet with the red lines, the four circles in the headline.",
+   "after": "Loopsii, by Stas Bondar: a logo is constructed on guides. The violin and the maker's circles are made here",
+   "rather": {
+    "to-drawing": "a photograph is to become its drawing",
+    "track-mark": "what stays is the name and not the lines",
+    "part-lines": "only words are to be arranged"
+   },
+   "joins": {
+    "tracing-sheets": "the sheets lie on the same lines the loader drew"
+   },
+   "tags": [
+    "loader",
+    "preloader",
+    "opening",
+    "hero",
+    "line",
+    "svg",
+    "grid",
+    "craft",
+    "architecture",
+    "music",
+    "product",
+    "technical",
+    "swiss"
+   ],
+   "also": "construction lines, blueprint, technical drawing, guides, grid lines, line drawing animation, draws itself, svg path drawing, logo construction, golden ratio, geometry, compass and ruler",
+   "asks": "show how the thing is built while it loads; one sees how it is made before anything else; instrument maker; the grid of the site is visible and means something; the drawing constructs itself; precision, maker, workshop, engineering; a preloader that leaves something behind"
+  },
+  {
+   "id": "one-letter-out",
+   "name": "The slip that puts itself right",
+   "does": "The name loads with one wrong letter; the right one rolls in over the others and knocks it out: STONE becomes SCONE, and the ground warms with it",
+   "kind": "idea",
+   "place": [
+    "opening",
+    "words",
+    "first"
+   ],
+   "job": "The letters of a word stand up one after another as the page loads, and it is the wrong word. A pause. Then the right letter comes rolling over the tops of the others, drops on the wrong one, which is knocked out of the line and falls, the neighbours hop, crumbs jump, and the ground changes colour.",
+   "principle": "Everybody reads the name twice: once wrong, once right. The pause between the two is the joke.",
+   "needs": "A real word one letter away from the name, that says something about it. Look for it before anything else.",
+   "not": "Not with two letters changing; not for a name nobody knows yet, if the wrong word could stay in the head",
+   "reduced": "The right word on the warm ground.",
+   "narrow": "The same, higher on the screen.",
+   "cost": "low",
+   "access": "Screen readers hear only the right name.",
+   "source": "assets/kit/ideas/one-letter-out.html",
+   "build": "A FLIP on type: measure the slot, let the new letter roll on a circle (its turn is the distance divided by the radius), land it with a squash of a tenth, and change the width of the slot under it. The neighbours answer 45 ms apart, away from the hit. The Web Animations API does all of it.",
+   "weak": "The oven count is played, not measured. The parts of the word have to be five separate letters, so no ligatures and no script face.",
+   "flat": [
+    "two letters changing; the joke needs one",
+    "a bounce that goes on after the landing"
+   ],
+   "prove": [
+    "somebody reading it aloud while it plays says both words",
+    "a screen reader hears only the right name"
+   ],
+   "elsewhere": {
+    "an optician": "a letter of the chart is wrong until the lens slides over it",
+    "an editor, a translator": "the slip in the headline is struck out by hand and the right word is written above it",
+    "a locksmith": "one key of the row does not fit; it is pulled and the right one goes home"
+   },
+   "leave": "The scone, the oven degrees, the yellow.",
+   "after": "Fine Acts, by HOLOGRAPHIK: Fine Arts, whose R gives way to a C. The rolling letter and its weight are made here",
+   "rather": {
+    "carved-bar": "the name is to be an object with weight from the start",
+    "liquid-mark": "the letters are to flow into each other",
+    "split-flap": "figures turn and not letters"
+   },
+   "tags": [
+    "loader",
+    "preloader",
+    "opening",
+    "type",
+    "typographic",
+    "oversized-type",
+    "brand",
+    "food",
+    "playful",
+    "bold",
+    "css"
+   ],
+   "also": "wordplay, pun, word change, letter swap, typo, spelling mistake, letter falls, kinetic type, animated wordmark, animated logo, bouncing letters, letter by letter, one letter changes",
+   "asks": "a joke in the name; people remember how it is spelt; the word corrects itself; a playful brand name; a loader with a punch line; bakery, café, food, small brand"
+  },
+  {
+   "id": "face-in-the-bar",
+   "name": "Somebody lives on the bar",
+   "does": "A cat lies on the navigation bar, looks at the link one is about to press, lays its ears back when one scrolls and falls asleep when nothing happens",
+   "kind": "idea",
+   "place": [
+    "way"
+   ],
+   "reach": "site",
+   "job": "The bar is a good plain bar, and somebody lives on it. The cat turns its head to the pointer or the link in focus, blinks when a menu opens, lays back its ears in the wind of the scroll, and after nine quiet seconds lowers its head and sleeps with its tail over the edge.",
+   "principle": "Attention is returned: the navigation notices what one is about to do.",
+   "needs": "A creature that belongs to the place, a bar with one end free, and restraint: it is still nine seconds in ten.",
+   "not": "Not as a decoration on a serious service; not with eyes that merely slide in white circles",
+   "reduced": "It sits still and turns its head in one step to what is in focus.",
+   "narrow": "Smaller, over the right end of the bar.",
+   "cost": "low",
+   "access": "Real buttons with aria-expanded, closed by Escape. The cat is hidden from screen readers and follows keyboard focus.",
+   "source": "assets/kit/ideas/face-in-the-bar.html",
+   "build": "The head is the same ball of points as in turns-to-meet-you, with yaw and pitch on two springs, so the eyes lead and the head follows. A few numbers are its whole temper: seconds since the last movement (sleep), speed of the scroll (ears), time of the last blink. A canvas lies over the end of the bar and takes no clicks; the bar keeps room for it.",
+   "weak": "The bar stands a hand below the top so that the cat has room. The menus are filled by script; put them in the markup.",
+   "flat": [
+    "eyes as two dots that slide in white circles",
+    "a creature that never keeps still; nine seconds out of ten it does nothing"
+   ],
+   "prove": [
+    "tab through the links and watch the gaze",
+    "cover the creature with a hand: what is left is still a good bar"
+   ],
+   "elsewhere": {
+    "a harbour, a pilot": "a gull on the bar walks to the link in hand and flies up when the page turns",
+    "a theatre": "a follow spot sits on the rail and lights the name one points at",
+    "a music school": "the metronome on the bar keeps the pace one scrolls in and stops with it"
+   },
+   "leave": "The cat, the sleeper train, plum and cream.",
+   "after": "MindMarket, by Louis Paquet: faces in the bar. The cat, its sleep and its ears are made here",
+   "play": [
+    [
+     "hover",
+     "nav button:nth-of-type(3)"
+    ],
+    [
+     "click",
+     "nav button"
+    ]
+   ],
+   "rather": {
+    "hand-label": "the pointer itself is to say what a press does",
+    "necked-tabs": "the shape of the bar should answer and nothing be added",
+    "turns-to-meet-you": "the meeting belongs to the opening"
+   },
+   "tags": [
+    "navigation",
+    "menu",
+    "header",
+    "character",
+    "illustration",
+    "pointer",
+    "scroll",
+    "keyboard",
+    "canvas",
+    "hospitality",
+    "travel",
+    "playful",
+    "warm"
+   ],
+   "also": "mascot in the header, animated navbar, cat, pet, character in the navigation, sticky bar with a character, eyes that follow the cursor, idle animation, falls asleep, dropdown menu with a character",
+   "asks": "a navigation people talk about; a bar with somebody in it; the site feels inhabited; something that reacts to the scroll and stays with one; a companion through the whole site; a small animal on the header"
+  },
+  {
+   "id": "footnote-bar",
+   "name": "The sentence is the contents",
+   "does": "The headline is one sentence with a footnote number on every part of the site; the bar repeats the numbers, and pointing at either end draws a thread between the two",
+   "kind": "idea",
+   "place": [
+    "way",
+    "first",
+    "words"
+   ],
+   "reach": "site",
+   "job": "The first screen is a single large sentence that says what the firm does. Four of its words carry a number. The bar at the top is the list of those footnotes, one word each. Point at a number, above or below, and the rest of the sentence steps back while one thin line joins the two. Below, the sections are the footnotes themselves, their numbers as tall as a wall.",
+   "principle": "The menu explains the headline and the headline explains the menu, so neither needs a second line.",
+   "needs": "A sentence that already names every part of the site and reads well aloud with the numbers taken out. Three to five of them.",
+   "not": "Not with a sentence written to hold links; not with six parts or more",
+   "reduced": "The thread is there at once.",
+   "narrow": "No thread: number and word light up together, the bar keeps its four words.",
+   "cost": "low",
+   "access": "Two lists of real links to the same places; the section in view carries aria-current in the bar.",
+   "source": "assets/kit/ideas/footnote-bar.html",
+   "build": "Links in the sentence and links in the bar share a data-n. One SVG path is laid between their two numbers from their boxes on every frame, so it holds while the page moves, and is drawn with a dash over a third of a second. The number stays with its word by white-space: nowrap.",
+   "weak": "The sections are written by script here; in a page they are markup.",
+   "flat": [
+    "a sentence written to hold links; it has to read well with the numbers taken out",
+    "more than five numbers"
+   ],
+   "prove": [
+    "read the headline aloud",
+    "narrow the window: no number starts a line alone"
+   ],
+   "elsewhere": {
+    "a law firm": "the clause on the first screen carries the numbers, and each opens the commentary on it",
+    "a cook": "a dish in one sentence, each ingredient a door to its grower",
+    "a museum": "the title of the exhibition, each word a room"
+   },
+   "leave": "The pink page, the river books, the serif as tall as the screen.",
+   "after": "Watson: a numbered sentence and a bar that repeats the numbers. The thread and the sections set as footnotes are made here",
+   "play": [
+    [
+     "hover",
+     "h1 a:nth-of-type(3)"
+    ]
+   ],
+   "rather": {
+    "read-the-picture": "the line is to join words to a picture",
+    "the-sentence-is-the-control": "the words are to change something",
+    "part-lines": "each name is to open in its place"
+   },
+   "joins": {
+    "thumb-index": "the same numbers stand down the edge while one reads"
+   },
+   "tags": [
+    "navigation",
+    "menu",
+    "header",
+    "hero",
+    "type",
+    "typographic",
+    "editorial",
+    "line",
+    "svg",
+    "hover",
+    "keyboard",
+    "publishing",
+    "studio",
+    "brand",
+    "quiet"
+   ],
+   "also": "footnotes, numbered headline, annotated sentence, sentence navigation, links in the headline, superscript numbers, table of contents in a sentence, connecting line, thread between words",
+   "asks": "the headline is the menu; navigation made of the text itself; an editorial site without a usual hero; one sentence explains the whole firm; a quiet clever way round the site; publisher, studio, writer, lawyer"
+  },
+  {
+   "id": "sky-to-table",
+   "name": "One view from the sky to the desk",
+   "does": "The first screen and what follows are one tall drawn place; scroll lowers the view from the sky past ship and roofs to the table at the window, where the button lies on the chart",
+   "kind": "idea",
+   "place": [
+    "first",
+    "story",
+    "action"
+   ],
+   "reach": "page",
+   "job": "The name stands in a wide sky over the sea. Scrolling lowers the eye: the name goes up, the waiting ship passes, then the roofs of the quay, then a window sill, and one looks down at a table with a chart, a mug, a pair of dividers, and a red round of paper on the route: the button. A switch turns the whole place to night, and the windows light.",
+   "principle": "The page is a place with a height, and the call to act is found at the bottom of it as a thing among things.",
+   "needs": "A subject with a true vertical order, far to near or high to low, that ends at somebody's hand; and a drawing hand that can keep it to flat shapes.",
+   "not": "Not with photographs cut into layers: the edges give it away",
+   "reduced": "Two views, the sky and the table, changed at the middle of the scroll.",
+   "narrow": "The same drawing, taller, without the dividers.",
+   "cost": "medium",
+   "access": "A real heading, a real link and a button with aria-pressed for the night; the drawing is hidden from screen readers.",
+   "source": "assets/kit/ideas/sky-to-table.html",
+   "build": "Seven layers in one canvas, each with its own depth: its y is minus the progress times the height times its factor, so the table comes more than twice as far as the sky. Every colour is a pair, day and night, mixed by one number. The button is a real link moved with the table.",
+   "weak": "The whole place is drawn again on every frame. For a long page hold each layer in its own canvas.",
+   "flat": [
+    "two pictures with a fade between them",
+    "layers that all move at nearly the same speed"
+   ],
+   "prove": [
+    "stop at five places by chance: each is a good picture",
+    "change to night half way down"
+   ],
+   "elsewhere": {
+    "a well, a winery, a mine": "the way down is through the ground: grass, roots, clay, rock, and the glass at the bottom",
+    "a mountain hut": "from the summit down the path to the door, and the bell beside it is the booking",
+    "a tall house": "the lift goes down past every floor of the shop and stops at the counter"
+   },
+   "leave": "The harbour, the red ship, the chart on the table.",
+   "after": "ERA Residence, by The First The Last: a view that goes down by layers, by day and by night. The pilot's table and the button on the chart are made here",
+   "play": [
+    [
+     "top"
+    ],
+    [
+     "click",
+     "button"
+    ]
+   ],
+   "rather": {
+    "through-cloud": "two photographs are to be joined by a descent",
+    "long-take": "the way leads sideways",
+    "pass-through": "one goes through something and not down"
+   },
+   "joins": {
+    "page-hours": "the hour of the page decides whether the place lies in the light or in the dark"
+   },
+   "tags": [
+    "hero",
+    "opening",
+    "scroll",
+    "parallax",
+    "illustration",
+    "place",
+    "travel",
+    "canvas",
+    "story",
+    "cta",
+    "day-night",
+    "graphic",
+    "cinematic",
+    "warm"
+   ],
+   "also": "parallax illustration, vertical journey, camera moves down, layered landscape, day and night toggle, dark mode as a scene, depth layers, harbour, illustrated hero, descent, one long picture",
+   "asks": "the page is one place one goes down through; from the sky to the ground; the button is an object in the scene; an illustrated world for the first screen; dark mode that means something; harbour, travel, weather, logistics"
+  },
+  {
+   "id": "stripes-become-the-name",
+   "name": "Cut out of the trade's own cloth",
+   "does": "Awning stripes close over the screen and leave the company's name open between them; then the stripes in the letters part and a photograph of the shore stands in the name",
+   "kind": "idea",
+   "place": [
+    "first",
+    "opening"
+   ],
+   "job": "Green stripes widen from the middle until they touch, and what they leave uncovered is the name, right across the screen. A breath later the linen inside the letters parts, stripe by stripe, and the shore is there behind the cloth. The lower edge hangs in the wind; the stripes under the hand draw together and let more of it through.",
+   "principle": "The material the firm works in does the unveiling, so the first thing one sees of it is what it does.",
+   "needs": "A short name in a very heavy face, a material that comes in strips, folds or rows, and one photograph that is worth looking through at.",
+   "not": "Not with a light face: the letters have to be windows",
+   "reduced": "The stripes closed, the picture in the name.",
+   "narrow": "The name breaks into two lines, eleven stripes in place of twenty-seven.",
+   "cost": "medium",
+   "access": "The name is a real heading; the canvas is hidden from screen readers.",
+   "source": "assets/kit/ideas/stripes-become-the-name.html",
+   "build": "Three masks in 2D canvas: the stripes, the same letters cut out of all of them at once (destination-out), and the picture shown only through the letters. Each stripe has one number for its width, set by its distance from the middle, then by the hand.",
+   "weak": "All three masks are drawn again on every frame, for the sake of the wind on the lower edge.",
+   "flat": [
+    "letters filled with a photograph on a plain ground: without the cloth it is a clipping mask",
+    "a thin face, whose counters close"
+   ],
+   "prove": [
+    "freeze it at a third: one sees stripes and no name yet",
+    "the name reads in a second at arm's length"
+   ],
+   "elsewhere": {
+    "a florist": "stems lie side by side and part round the name",
+    "a printer": "sheets of type rules close up until only the title is left white",
+    "a railway": "the slats of the departure board leave the name of the line open to the landscape"
+   },
+   "leave": "The green awning, the linen, the shore.",
+   "after": "Siena Film Foundation, by Niccolò Miranda, seen in the first and last frame of its opening. The cloth, its hem and its wind are made here",
+   "rather": {
+    "pass-through": "one is to go through the letters",
+    "cloth-from-a-name": "the name is to be the pattern and not the hole",
+    "slit-sheet": "the stripes are to make a picture move"
+   },
+   "joins": {
+    "hanging-threads": "the hem runs on into the next section as threads"
+   },
+   "tags": [
+    "hero",
+    "opening",
+    "type",
+    "typographic",
+    "oversized-type",
+    "photo",
+    "mask",
+    "canvas",
+    "pointer",
+    "brand",
+    "craft",
+    "bold",
+    "graphic",
+    "full-bleed"
+   ],
+   "also": "text mask, photo in letters, picture inside the text, knockout type, stripes, awning, blinds, bars reveal a word, curtain of strips, image clipped to text, stripes animation",
+   "asks": "the name is a window; the material of the firm opens the page; a picture inside giant letters that is not the usual one; stripes, slats, cloth, textile, sunshade; a bold graphic first screen"
+  },
+  {
+   "id": "lamp-reads-the-name",
+   "name": "Read by its own lamp",
+   "does": "Scroll drives a tram along the foot of the screen; its lamp lights the giant letters of the name one after another, and all of it lies mirrored in the wet street",
+   "kind": "idea",
+   "place": [
+    "first",
+    "story",
+    "opening"
+   ],
+   "job": "Night. The name of the all-night line stands unlit, as large as the screen, behind the rails. A tram comes in from the left and the visitor drives it on by scrolling. Its lamp throws a cone along the letters: each one it has passed stays warm. Sparks jump at the wire, and the street below repeats everything, broken by the wet.",
+   "principle": "The thing the firm runs is what makes its name legible, and the visitor is the one who moves it.",
+   "needs": "A subject with a light that travels: a tram, a lighthouse, a miner, a projector, a cyclist, a night watch.",
+   "not": "Not with a long name: every letter has to be a large thing that is lit",
+   "reduced": "All letters lit, the tram at the end of the line.",
+   "narrow": "The name in two rows, the lamp passes both.",
+   "cost": "medium",
+   "access": "A real heading; the canvas is hidden from screen readers. The link at the end can be reached before the way is driven.",
+   "source": "assets/kit/ideas/lamp-reads-the-name.html",
+   "build": "A cone and a glow are painted in light, then kept only where the letters are (destination-in), and laid over the dark letters. The reflection is the finished picture drawn again upside down in thirty-four strips that slip sideways a little. The progress is a first stretch by itself and the rest by the scroll.",
+   "weak": "Three canvases as large as the screen, held at 1.5 pixels per point for that reason.",
+   "flat": [
+    "a white glow round everything",
+    "a lamp that shines through the vehicle"
+   ],
+   "prove": [
+    "squint: only one thing is the brightest",
+    "scroll back: the letters go dark again"
+   ],
+   "elsewhere": {
+    "a cinema": "the beam from the booth finds the title in the dust of the air",
+    "a lighthouse trust": "the beam sweeps, and letters go dark again behind it",
+    "a cave tour": "a head lamp follows the hand and the name is written on the rock"
+   },
+   "leave": "The tram, the blue night, the warm letters.",
+   "after": "Terminal Industries, by REJOUICE: a truck before dawn whose lamp lights the scene. The tram and the letters it lights are made here",
+   "rather": {
+    "held-to-light": "the light is a lamp behind paper",
+    "raking-light": "the light is to show a surface",
+    "procession": "things are to walk past and not light anything"
+   },
+   "tags": [
+    "hero",
+    "opening",
+    "scroll",
+    "type",
+    "typographic",
+    "oversized-type",
+    "light",
+    "night",
+    "canvas",
+    "travel",
+    "culture",
+    "cinematic",
+    "dark"
+   ],
+   "also": "headlights, spotlight on text, light beam, light cone, letters light up, reflection, wet street, night scene, vehicle drives across, tram, train, mirrored type, neon alternative",
+   "asks": "the name is lit as one scrolls; a night scene for the first screen; the visitor drives something; reflection in the wet ground; light tells the story; transport, city, nightlife, festival"
+  },
+  {
+   "id": "same-room-new-life",
+   "name": "The place stays, its life changes",
+   "does": "A hall is drawn once and never moves; scroll changes the year, and the furniture of one time is hoisted out on ropes while that of the next comes down",
+   "kind": "idea",
+   "place": [
+    "about",
+    "story",
+    "data"
+   ],
+   "reach": "page",
+   "job": "One tall room with arched windows. In 1911 it holds two presses and a man to feed them. One scrolls, ropes tighten, everything is lifted out through the top of the screen, and a dance floor comes down in its place, lands, raises dust. Then a garage, then a reading room. The one word in the headline changes with it: a room for printing, dancing, mending, reading.",
+   "principle": "What stays tells more about a place than what changes, and one can see it only if it truly does not move.",
+   "needs": "A place, a tool, a table, a body or a form that has truly stayed the same through three to five times, with a true sentence for each.",
+   "not": "Not for a history in which only the numbers changed: that is a list",
+   "reduced": "The things of each time stand there at once.",
+   "narrow": "Three things to an era, the room cut at both sides.",
+   "cost": "medium",
+   "access": "The years are real buttons with aria-pressed; the word and the sentence of the year are text.",
+   "source": "assets/kit/ideas/same-room-new-life.html",
+   "build": "The room is one drawing; every piece of furniture is another, standing on 0,0, with a spring for its height. A list of eras says who is on. Things fall with a spring and settle on the floor, leave with an acceleration, a tenth of a second apart. The scroll chooses the era and nothing else.",
+   "weak": "Each era has to be as well drawn as the first, and that is most of the work.",
+   "flat": [
+    "a crossfade between four pictures",
+    "a timeline with dots and dates as the main thing"
+   ],
+   "prove": [
+    "jump from the first year to the last: nothing is left hanging",
+    "take the furniture away: the room alone looks finished"
+   ],
+   "elsewhere": {
+    "a family table": "one table, four generations of dinners laid and cleared",
+    "a football ground": "the pitch stays; stands, shirts and floodlights come and go",
+    "a hospital": "one bed, and what stood round it in each decade"
+   },
+   "leave": "The hall, the mint wall, the drawn furniture.",
+   "after": "PDA Architecture, by Thomas Monavon: a film in which the building stays and its use changes. The hoist and the word that changes with it are made here",
+   "play": [
+    [
+     "click",
+     ".y button:nth-of-type(3)"
+    ]
+   ],
+   "rather": {
+    "growth-rings": "the years matter by how much happened in them",
+    "a-ring-for-every-year": "the history is long and has no pictures",
+    "same-form-every-year": "one object is to change its skin"
+   },
+   "joins": {
+    "window-light": "the sun in the room moves with the hour"
+   },
+   "tags": [
+    "about",
+    "timeline",
+    "history",
+    "scroll",
+    "illustration",
+    "canvas",
+    "story",
+    "place",
+    "heritage",
+    "architecture",
+    "culture",
+    "graphic",
+    "playful",
+    "physics"
+   ],
+   "also": "company history, timeline, then and now, eras, decades, room through time, before and after of a place, heritage, illustrated history, stage set change, furniture falls into place, years",
+   "asks": "tell the history without a timeline; one place through the years; what stayed and what changed; about page of an old building or a family firm; a century in four pictures; reuse, renovation, heritage"
+  },
+  {
+   "id": "colour-with-the-words",
+   "name": "Colour has to be read",
+   "does": "A grey still life beside a text: reading the name of a pigment lets its colour run into the picture, and pressing the word takes it out again",
+   "kind": "idea",
+   "place": [
+    "about",
+    "story",
+    "words",
+    "product"
+   ],
+   "job": "On the right hangs a still life with no colour in it. On the left stands a text about five pigments, grey until it is read. The word madder is reached and turns red, and from its side of the frame red runs into the two pots that are painted with it. Weld, woad, malachite, ochre follow, and with the last line the picture is whole. Press a word and its colour drains out again.",
+   "principle": "The text does to the picture what it says: one reads on because reading is what makes it appear.",
+   "needs": "Three to six named things, each with its place in one picture, and a text good enough to be read for its own sake.",
+   "not": "Not with colours that mean nothing in the text; not for one who only wants to look something up",
+   "reduced": "All colours in; the words still switch them.",
+   "narrow": "The picture holds the upper half, the text runs under it.",
+   "cost": "low",
+   "access": "The words are real buttons with aria-pressed in running text; the picture repeats what they say.",
+   "source": "assets/kit/ideas/colour-with-the-words.html",
+   "build": "The picture is held once in grey and once more for each pigment with everything else cut away. A ragged front, a circle with four waves on its edge, grows from the side the word stands on and uncovers that layer. Words are marked by a line across the window, two thirds down. With a photograph the layers come from its hues, in a small shader.",
+   "weak": "The vessels are drawn. The unread words are lighter than running text should be, so keep them large.",
+   "flat": [
+    "a saturation slider: all colours arriving at once say nothing",
+    "a flat grey picture; it has to be good before the colour comes"
+   ],
+   "prove": [
+    "press one pigment at the end: exactly its things go grey",
+    "the words are buttons and answer the keyboard"
+   ],
+   "elsewhere": {
+    "a perfumer": "each note that is named lets its plant grow into the still life",
+    "an orchestra": "each instrument named in the text joins the sound and takes its place on the drawing of the stage",
+    "a cook": "the plate fills with what the recipe has just asked for"
+   },
+   "leave": "The pots, the pigment names, the pale ground.",
+   "after": "Monet 100, by übernatural: a grey picture, then a coloured one. The words that each release one pigment are made here",
+   "play": [
+    [
+     "end"
+    ],
+    [
+     "click",
+     "#p button:last-of-type"
+    ]
+   ],
+   "rather": {
+    "read-the-picture": "the words are to point at places in the picture",
+    "set-in-words": "the picture is to be made of the text",
+    "liquid-reveal": "the hand and not the text uncovers it"
+   },
+   "tags": [
+    "about",
+    "scroll",
+    "colour",
+    "text",
+    "story",
+    "canvas",
+    "editorial",
+    "craft",
+    "product",
+    "click",
+    "keyboard",
+    "quiet",
+    "art"
+   ],
+   "also": "black and white to colour, greyscale to colour on scroll, colourise, ink spreads, colour bleeds in, words control the picture, interactive text, scrollytelling with a picture, pigment, dye, paint, reading reveals",
+   "asks": "the picture gets its colour as one reads; words that do something; a text that is worth reading to the end; explain materials or ingredients; makers of colour, textile, paint, food; sticky picture beside a text that is not the usual one"
+  },
+  {
+   "id": "one-line-many-verbs",
+   "name": "The line that does everything",
+   "does": "One unbroken line is a kettle; with the next phrase it springs into spectacles, a boat, a roof, a gull, and never breaks between them",
+   "kind": "idea",
+   "place": [
+    "about",
+    "services",
+    "story"
+   ],
+   "reach": "page",
+   "job": "A repair shop says what it mends, one phrase at a time: we mend the kettle, find the glasses, caulk the boat, fix the roof, feed the gull. A single white line comes in at the left edge, is the thing, and leaves at the right. With the next phrase it lets go, whips and is the next thing. Under the hand it bends away.",
+   "principle": "One line for all of it says that one pair of hands does all of it.",
+   "needs": "Three to six things that can each be drawn in one stroke without lifting the pen. If one cannot, choose another thing.",
+   "not": "Not with icons traced afterwards: the line has to have been one line from the start",
+   "reduced": "Each drawing stands there with its phrase.",
+   "narrow": "The line under the phrase, thicker.",
+   "cost": "low",
+   "access": "The heading holds all the phrases for screen readers; the drawing is hidden from them.",
+   "source": "assets/kit/ideas/one-line-many-verbs.html",
+   "build": "Every drawing is a list of points from edge to edge, resampled to the same 420 points at equal steps along its length, so point 200 of the kettle knows its place in the boat. Each point is a spring with its own stiffness along the line, which is what makes it whip. The hand pushes points aside when they are drawn, not where they rest.",
+   "weak": "Drawing in one stroke is the difficulty; the engine takes any list of points.",
+   "flat": [
+    "icons in outline style; the line runs off both edges",
+    "points paired without resampling, so that the line tears itself inside out"
+   ],
+   "prove": [
+    "follow the line with a finger from left to right in each drawing",
+    "scroll fast through all of them: it untangles itself every time"
+   ],
+   "elsewhere": {
+    "a yarn or cable maker": "the thread itself comes off the spool and is hat, net, bridge",
+    "a river trust": "the course of the river is the otter, the mill, the bridge",
+    "a physiotherapist": "one line stands, bends, lifts, runs"
+   },
+   "leave": "The kettle, the flat bright grounds that change with it, the phrases that begin with a verb.",
+   "after": "Fine Acts, by HOLOGRAPHIK: one short verb to a screen. The single line and all of its drawings are made here",
+   "rather": {
+    "path-traveller": "the line is a route with stops",
+    "waterline": "the line is the edge between two grounds",
+    "written": "the line is handwriting"
+   },
+   "tags": [
+    "about",
+    "services",
+    "scroll",
+    "line",
+    "illustration",
+    "canvas",
+    "morph",
+    "story",
+    "process",
+    "playful",
+    "graphic",
+    "physics",
+    "pointer",
+    "flat"
+   ],
+   "also": "single line drawing, line drawings that change, one line art, continuous line, line morphing, shape morph, line animation on scroll, path morph, string, wire, thread, bends into shapes, turns from one thing into another, line illustration that changes",
+   "asks": "one line that becomes each thing we do; one wire that is bent into one thing after another; a single piece that turns into the next object; services without icons; a drawing that turns into the next one; a small shop that does everything; the thread that runs through the page; a line that goes from section to section"
+  },
+  {
+   "id": "stem-fan",
+   "name": "Every job a stem",
+   "does": "Each finished garden is one thin stem of a great umbel; choosing a service makes its own stems stand up and name themselves while the others lean away",
+   "kind": "idea",
+   "place": [
+    "services",
+    "work",
+    "data"
+   ],
+   "job": "Four services in large type on the left. On the right a flower head of fifty-nine stems, one for every garden the firm has finished, the number in its heart. Point at Roofs: ten stems rise to the middle, take colour and name their addresses, the rest fall aside like a bunch of grass, and the number runs to ten.",
+   "principle": "The proof is not beside the list of services, it is the picture of it: one can count it.",
+   "needs": "Twenty to a hundred real jobs that belong to three to five services, and a natural form that has many equal parts.",
+   "not": "Not with invented projects; not with six jobs: then show the six",
+   "reduced": "The stems stand in their new places at once.",
+   "narrow": "The list on top, the flower under it, every second name left out.",
+   "cost": "low",
+   "access": "Four real buttons with aria-pressed; the sentence about each is announced. The names in the drawing are not read out: give them as a list as well.",
+   "source": "assets/kit/ideas/stem-fan.html",
+   "build": "Every stem has three numbers, angle, length and bend, with a home for each and a second goal when its service is chosen. The angle is a spring of its own stiffness, so the bunch opens unevenly. The names are drawn along the last direction of the stem and turned over on the left half.",
+   "weak": "The stems cannot be pressed; if each job has a page, make them links.",
+   "flat": [
+    "equal lengths and equal gaps, which make a chart",
+    "invented numbers; every stem has a name"
+   ],
+   "prove": [
+    "count the stems of the smallest trade",
+    "no name on the left side stands on its head"
+   ],
+   "elsewhere": {
+    "a choir, an orchestra": "every voice a pipe of the organ; choosing a part raises its pipes",
+    "a mountain rescue": "every call-out a line on the slope, the year that is chosen stays lit",
+    "an archive": "every letter a feather of one wing"
+   },
+   "leave": "The umbel, the cream and the dark green.",
+   "after": "Quynh Folio, by Quynh Cao: a fan of stems that is a clock. Services, jobs and their names at the tips are made here",
+   "play": [
+    [
+     "hover",
+     "li:nth-child(2) button"
+    ],
+    [
+     "hover",
+     "li:nth-child(3) button"
+    ]
+   ],
+   "rather": {
+    "view-travel": "the services lie in one photograph",
+    "growth-rings": "the jobs are to be read by year",
+    "parting-lines": "each service has a picture and a text of its own"
+   },
+   "tags": [
+    "services",
+    "work-index",
+    "data",
+    "hover",
+    "click",
+    "keyboard",
+    "canvas",
+    "illustration",
+    "nature",
+    "garden",
+    "physics",
+    "quiet",
+    "warm"
+   ],
+   "also": "services list with a visual, project count, every project shown, fan, radial chart, flower, dandelion, data as a plant, list hover animation, organic data visualisation, statistics as a drawing",
+   "asks": "show how many jobs we have done; services that prove themselves; a list that moves a drawing; landscape, garden, forest, agriculture; numbers people can see; something grows out of the list"
+  },
+  {
+   "id": "shared-ground",
+   "name": "What lies in the overlap",
+   "does": "Three coloured sheets can be slid about; where two or all three overlap the inks mix and the service that lives there writes its name in the middle",
+   "kind": "idea",
+   "place": [
+    "services",
+    "about"
+   ],
+   "job": "Drawing, building, writing: three sheets of ink as large as half the screen. They slide in and come to rest over each other. Where drawing lies on building stands Interfaces, where all three meet stands Whole products. Push a sheet away and its services go with it; push it back and they write themselves into whatever ground is shared just now.",
+   "principle": "A firm that does three things sells what happens between them, and one finds that out with one's own hand.",
+   "needs": "Two or three crafts whose combinations have real names of their own.",
+   "not": "Not with four or more sheets; not when one of the seven would have to be invented",
+   "reduced": "The sheets lie still and can be moved in steps.",
+   "narrow": "The sheets stand one above the other and still share their middle.",
+   "cost": "low",
+   "access": "Each sheet is a button moved with the arrow keys; the sentence is announced when it is focused.",
+   "source": "assets/kit/ideas/shared-ground.html",
+   "build": "Real elements with mix-blend-mode: multiply, turned a little and moved by springs. A coarse grid of points asks which sheets cover it; each combination keeps its points, and its name goes to the point of it that lies deepest, smaller if the ground is small. With three sheets there are seven combinations, and all seven need a true name.",
+   "weak": "The sheets take the touch, so on a phone the section must leave a margin to scroll by.",
+   "flat": [
+    "circles, which are a school diagram",
+    "labels that stay where they are while their field moves away"
+   ],
+   "prove": [
+    "pull one sheet off completely: its four names go with it",
+    "white words on the dark fields, black on the light ones"
+   ],
+   "elsewhere": {
+    "a cocktail bar": "three spirits, and the drink in each overlap",
+    "a language school": "three languages, and the words they share",
+    "a school of music": "jazz, dance and opera, and what is played where they meet"
+   },
+   "leave": "The three inks, the white page, the three trades.",
+   "after": "Where Opportunity Takes Root, by Gladeye: photographs that multiply where they meet. The sheets one moves and the offer in the overlaps are made here",
+   "play": [
+    [
+     "drag",
+     [
+      500,
+      350
+     ],
+     [
+      250,
+      200
+     ]
+    ],
+    [
+     "drag",
+     [
+      900,
+      300
+     ],
+     [
+      700,
+      500
+     ]
+    ]
+   ],
+   "rather": {
+    "tracing-sheets": "the sheets carry drawings of one place",
+    "plate-register": "the inks are to make one photograph",
+    "part-lines": "the services are many and stand alone"
+   },
+   "tags": [
+    "services",
+    "about",
+    "drag",
+    "keyboard",
+    "colour",
+    "css",
+    "physics",
+    "studio",
+    "agency",
+    "graphic",
+    "bold",
+    "flat",
+    "playful",
+    "touch"
+   ],
+   "also": "venn diagram, overlapping shapes, multiply blend, overprint, mixing colours, transparent sheets, draggable shapes, intersection, capabilities, disciplines, riso",
+   "asks": "what we do lies between the disciplines; services of a studio that does several things; capabilities without icons or cards; something to push about; colours that mix; the visitor finds the offer by hand"
+  },
+  {
+   "id": "squared-sheets",
+   "name": "Straightened, then trimmed",
+   "does": "Each project lands as a crooked press sheet with crop marks, is pushed square against a steel edge, and its margins fall away until the picture fills the screen",
+   "kind": "idea",
+   "place": [
+    "work",
+    "between",
+    "story"
+   ],
+   "job": "A steel lay edge stands at the left. The next sheet falls onto the pile at an angle, touches the steel with one corner, is pushed square. Now it lies there as a printer sees it: marks at the corners, bleed and trim noted, a bar of inks. Then the knife: four strips drop away and the picture runs to the edges, the title over it, until the next sheet lands.",
+   "principle": "The work is shown by doing the last thing the trade does to it, so the full screen is earned.",
+   "needs": "Three to six works with one picture each that can bear the whole screen, and a trade with a last gesture.",
+   "not": "Not for work that is never printed, cut or mounted: find its own last gesture",
+   "reduced": "Each sheet appears squared, then full.",
+   "narrow": "The sheet nearly as wide as the screen, title above it.",
+   "cost": "low",
+   "access": "Real headings and links in reading order; the marks are hidden from screen readers.",
+   "source": "assets/kit/ideas/squared-sheets.html",
+   "build": "One progress for each sheet, cut into stretches: fall, square up (a cosine that dies away about the corner it touches), rest, trim. The picture is held at full size all the time behind a clip-path whose four insets go to nothing, so it never jumps. The offcuts are four plain boxes that turn and fall.",
+   "weak": "The page is long: about two screens to a work.",
+   "flat": [
+    "cards with rounded corners and a tilt",
+    "a trim without falling strips, which is a zoom"
+   ],
+   "prove": [
+    "scroll backwards: the strips fly back to their places",
+    "the picture is sharp at the size it ends in"
+   ],
+   "elsewhere": {
+    "a framer": "the glass goes on, the clips are pressed home, the picture is hung",
+    "a tailor": "the basting threads are pulled and the jacket falls right",
+    "a stonemason": "the slab arrives in its crate and the boards are taken off"
+   },
+   "leave": "The crop marks, the sheet sizes, the bar of inks.",
+   "after": "The Line Studio, seen in four steps down its page. The printer's table, the steel edge and the knife are made here",
+   "rather": {
+    "one-of-many": "the full screen comes out of a wall of works",
+    "plate-register": "the printing itself is to be watched",
+    "staged-subject": "one picture is to go through all sections"
+   },
+   "joins": {
+    "plate-register": "the first sheet is printed while the page loads"
+   },
+   "tags": [
+    "work-index",
+    "portfolio",
+    "gallery",
+    "scroll",
+    "photo",
+    "full-bleed",
+    "print",
+    "studio",
+    "agency",
+    "graphic",
+    "css",
+    "craft",
+    "transition"
+   ],
+   "also": "stacked cards, stacking sections, cards on scroll, print sheet, crop marks, registration marks, poster portfolio, image goes full screen on scroll, paper stack, sticky project cards",
+   "asks": "projects that arrive one after another without cards; a portfolio for a printer or a poster studio; the picture grows to the whole screen for a reason; a pile of work; show the craft behind the result"
+  },
+  {
+   "id": "leader-is-the-film",
+   "name": "The dots between the names",
+   "does": "In a list of client and title the dotted line between them is cut from the film itself; under the hand its bars grow tall, and pressed they widen until the picture is the screen",
+   "kind": "idea",
+   "place": [
+    "work"
+   ],
+   "reach": "page",
+   "job": "Eight lines as in the contents of a book: client on the left, title on the right, dots between. The dots of the line in hand grow into tall bars, dense at the left and thin at the right, and through them one sees the film, breathing. Press, and the bars spread from the left until they touch: the film fills the screen under its title.",
+   "principle": "The space between two names is where the work is, so the list needs no thumbnails and no hover card.",
+   "needs": "Five to ten works with two short names each and a picture or film that is good in slices.",
+   "not": "Not for a list whose lines are longer than half the width",
+   "reduced": "The bars stand tall at once, the picture is there at once.",
+   "narrow": "Thirteen bars, the chosen line taller; a press opens it.",
+   "cost": "medium",
+   "access": "Every line is a button, up and down move through them, Escape closes and gives the focus back.",
+   "source": "assets/kit/ideas/leader-is-the-film.html",
+   "build": "Every row is a set of bars used as one clip over the same picture, which stays where it is and drifts. A row has three springs, place, height and growth. To open, the bars go to equal columns of the whole window one after another; the picture does not change size, only what one sees of it.",
+   "weak": "The pictures here are photographs that drift; with films draw the video into the same clip and play only the one in hand.",
+   "flat": [
+    "a thumbnail that follows the pointer, which everybody has",
+    "bars of one width"
+   ],
+   "prove": [
+    "go down the whole list: no row jumps under the pointer",
+    "Escape closes it and gives the same row back"
+   ],
+   "elsewhere": {
+    "a radio station": "the line between hour and programme is the sound of it",
+    "a restaurant": "the dots between dish and price are cut from the dish",
+    "a school of dance": "between teacher and class one sees the step in slices"
+   },
+   "leave": "The production company, the grey page, the film titles.",
+   "after": "Inkfish, by DashDigital: bars cut from the film between client and title. The leader that grows into them and opens is made here",
+   "play": [
+    [
+     "hover",
+     "li:nth-child(4) button"
+    ],
+    [
+     "click",
+     "li:nth-child(4) button"
+    ]
+   ],
+   "rather": {
+    "view-travel": "all works lie in one picture",
+    "image-dissolve": "one frame beside the list is enough",
+    "dots-to-works": "the works are to come out of the loader",
+    "part-lines": "each name opens a text as well"
+   },
+   "tags": [
+    "work-index",
+    "portfolio",
+    "gallery",
+    "list",
+    "hover",
+    "click",
+    "keyboard",
+    "photo",
+    "video",
+    "canvas",
+    "studio",
+    "agency",
+    "typographic",
+    "transition",
+    "swiss"
+   ],
+   "also": "project list with image preview, hover reveal list, dot leaders, table of contents, index of works, film list, showreel, slices, strips, bars, client list, text list with pictures, list to full screen",
+   "asks": "a list of works that shows the pictures without thumbnails; film production, director, photographer; pressing a project makes it fill the screen; quiet typographic portfolio with one strong gesture; the list is all there is"
+  },
+  {
+   "id": "same-form-every-year",
+   "name": "One form, a new skin each year",
+   "does": "One great bell hangs in the middle; dragging the years wraps it in another skin, copper, verdigris, enamel, gold, with the prize of that year beside it",
+   "kind": "idea",
+   "place": [
+    "proof",
+    "data",
+    "product",
+    "story"
+   ],
+   "job": "A bell as tall as the screen. Along the foot runs a line of years. Pull it, or turn the bell itself, and the next skin comes round the edge of the form: new copper, old copper, striped enamel, worn gold leaf, cobalt with cream dots, black with a cut line. The year stands at the left, what was won at the right.",
+   "principle": "One form that never changes makes the years comparable, and each still gets a face of its own.",
+   "needs": "One turned form that belongs to the subject and three to eight years, editions or finishes that differ in material.",
+   "not": "Not for figures that have to be compared exactly; not for twenty prizes",
+   "reduced": "The skin changes in one step.",
+   "narrow": "The year above, the form in the middle, two of the years left out of the line.",
+   "cost": "medium",
+   "access": "The years are a slider with arrow keys and the year as its value; year, prize and link are text.",
+   "source": "assets/kit/ideas/same-form-every-year.html",
+   "build": "No model: a fragment shader knows the outline as one formula, radius over height, and works out the angle, the normal and the light from it. The years are laid round the form as one long skin; turning goes from one to the next, and the seam between them is drawn. Another turned form is another line of formula.",
+   "weak": "The wheel changes the year too: take that away where the section stands in a longer page. Without WebGL only the texts are left.",
+   "flat": [
+    "six photographs of six different objects",
+    "a shiny skin without a dark side; metal needs black"
+   ],
+   "prove": [
+    "stop half way between two years: both patterns meet in a clean seam",
+    "look at it in grey: the form still holds"
+   ],
+   "elsewhere": {
+    "a vineyard": "one bottle, and every vintage a different glass, dust and label",
+    "a football club": "one shirt on its stand, every season sewn round it",
+    "a pottery": "one jar, and each firing of it"
+   },
+   "leave": "The bell, the dark red room, the prizes.",
+   "after": "Lando Norris, by OFF+BRAND: many helmets in one profile. The one bell that turns from year to year is made here",
+   "play": [
+    [
+     "drag",
+     [
+      700,
+      400
+     ],
+     [
+      1100,
+      400
+     ]
+    ]
+   ],
+   "rather": {
+    "stands-on-its-choices": "the choices are to stay in sight",
+    "cut-and-whole": "the inside of the form is the story",
+    "studio": "there is a real model to light",
+    "same-room-new-life": "a place and not an object is what stayed"
+   },
+   "tags": [
+    "proof",
+    "awards",
+    "data",
+    "timeline",
+    "product",
+    "drag",
+    "wheel",
+    "keyboard",
+    "webgl",
+    "shader",
+    "object",
+    "heritage",
+    "craft",
+    "luxurious",
+    "dark"
+   ],
+   "also": "awards section, prizes, trophies, material switcher, colour variants, limited editions, vintages, one object many finishes, 3d object without a model, turntable, year slider, honours",
+   "asks": "show awards without a list of badges; the same thing through the years; editions, vintages, finishes, colours of one product; a craft firm with a history; an object one turns to see the next year"
+  },
+  {
+   "id": "labels-on-the-trunk",
+   "name": "Under the labels",
+   "does": "A travelled trunk covered in clients' luggage labels; a corner lifts under the hand, and pressed the label peels back and what they said is written beneath",
+   "kind": "idea",
+   "place": [
+    "proof",
+    "about",
+    "work"
+   ],
+   "job": "A leather trunk with brass corners has been everywhere: hotels, ferries, a circus, a museum, each with a label drawn in its own manner. A corner curls when one comes near. Press, and the paper folds back over itself, shows its white back, and under it, on the leather, stands one sentence that this client said.",
+   "principle": "The logo wall and the quotes are one thing: the mark is what one lifts to hear the person.",
+   "needs": "Five to ten clients who agreed to be named and quoted, one short true sentence each, and an object that has truly gathered marks.",
+   "not": "Not with real logos redrawn; not with quotes longer than two lines: the ground under a label is small",
+   "reduced": "The label is open or closed, without the peel.",
+   "narrow": "The trunk stands upright and the labels in two loose rows.",
+   "cost": "low",
+   "access": "Each label is a button with its client's name and aria-expanded; the sentence is in the text all the time.",
+   "source": "assets/kit/ideas/labels-on-the-trunk.html",
+   "build": "One straight fold runs across each label. The outline is a polygon cut in two at that line: the near half stays, the far half is mirrored about it and filled with the light of a bent sheet. A spring moves the line. It works for any outline one can write as points.",
+   "weak": "The words under the smallest labels are small, and the drawn labels are most of the work.",
+   "flat": [
+    "grey logos in a row",
+    "a label that turns over like a playing card; paper bends"
+   ],
+   "prove": [
+    "lift one near the edge: what it says can still be read",
+    "each label is a button with the client's name"
+   ],
+   "elsewhere": {
+    "a surf shop": "the fin of an old board under its stickers",
+    "a band": "the flight case and the venues",
+    "a repair café": "the lid of a toolbox",
+    "a museum of posters": "a wall on which one older poster lies under the other"
+   },
+   "leave": "The trunk, the invented places, the display faces.",
+   "after": "Lando Norris, by OFF+BRAND: partners' names on a helmet. The trunk and the quote under each label are made here",
+   "play": [
+    [
+     "hover",
+     ".lb:nth-of-type(3) button"
+    ],
+    [
+     "click",
+     ".lb:nth-of-type(3) button"
+    ]
+   ],
+   "rather": {
+    "many-mouths": "the words matter more than who said them",
+    "light-table": "the proof is a set of pictures",
+    "drawer": "each client is a whole case to read"
+   },
+   "tags": [
+    "proof",
+    "testimonials",
+    "clients",
+    "hover",
+    "click",
+    "keyboard",
+    "svg",
+    "illustration",
+    "object",
+    "travel",
+    "culture",
+    "event",
+    "playful",
+    "warm",
+    "physics"
+   ],
+   "also": "testimonials, customer quotes, client logos, logo wall, reviews, stickers, luggage labels, peel effect, sticker peel, page curl, lift the corner, travel stamps, badges",
+   "asks": "testimonials nobody has seen before; logos and quotes in one; what clients say, hidden under something; a touring company, crew, band, circus; something to lift and look under; the visitor uncovers the proof"
+  },
+  {
+   "id": "many-mouths",
+   "name": "One sentence, many mouths",
+   "does": "One sentence put together from words of six customers, each piece in its own type; pressing a piece sends its words to their places in that customer's full quote",
+   "kind": "idea",
+   "place": [
+    "proof",
+    "words"
+   ],
+   "job": "They came early, stayed for tea, argued twice, were right both times and the roof has not leaked since. One sentence as large as the screen, and every part of it was said by somebody else. Press were right both times: the rest goes, the ground takes that voice's colour, the four words fly to their places, and what Joy said grows outward from them.",
+   "principle": "Six quotes nobody would read become one sentence everybody finishes, and each can still be checked.",
+   "needs": "Four to seven real quotes that can be cut so that one true sentence comes of them. Read all of them first; the sentence is found and not written.",
+   "not": "Never with invented or bent quotes: each piece has to stand word for word in the whole one",
+   "reduced": "The quote replaces the sentence at once.",
+   "narrow": "The sentence breaks where it must; the quote in smaller type.",
+   "cost": "low",
+   "access": "Each piece is a button named with its words and who said them; Escape goes back and returns the focus.",
+   "source": "assets/kit/ideas/many-mouths.html",
+   "build": "The piece stands in brackets inside the whole quote. When it is pressed, the boxes of its words are measured before and after and each word travels from one to the other; the rest appears outward from the words that were there. Back is the same with stand-ins. No library.",
+   "weak": "Six faces are six downloads. Three do as well, with colour and slant for the rest.",
+   "flat": [
+    "invented quotes; this works only when it is true",
+    "six faces that are nearly the same"
+   ],
+   "prove": [
+    "read the sentence aloud: it is good grammar",
+    "each person has agreed to the cut version"
+   ],
+   "elsewhere": {
+    "a school": "one answer from the first class, a word from each child in its own hand",
+    "a town": "one sentence out of the visitors' book, a century apart",
+    "a housing project": "the brief as the people who live there said it"
+   },
+   "leave": "The lilac, the roofers, the six faces in this mix.",
+   "after": "Inkwell, by Propagande, read about and not seen: many voices in one text. The whole design is made here",
+   "play": [
+    [
+     "hover",
+     "#s button:nth-child(3)"
+    ],
+    [
+     "click",
+     "#s button:nth-child(4)"
+    ],
+    [
+     "wait"
+    ]
+   ],
+   "rather": {
+    "labels-on-the-trunk": "the names of the clients carry the weight",
+    "part-lines": "the people are to be read one by one",
+    "live-sentence": "the visitor is to write the sentence"
+   },
+   "tags": [
+    "proof",
+    "testimonials",
+    "quote",
+    "type",
+    "typographic",
+    "oversized-type",
+    "hover",
+    "click",
+    "keyboard",
+    "css",
+    "service",
+    "craft",
+    "playful",
+    "bold"
+   ],
+   "also": "testimonials, customer quotes, reviews, quote wall, what clients say, collage sentence, mixed typefaces, cut-out letters, words fly into place, text morph, social proof",
+   "asks": "testimonials that people read; customers tell it together; one strong sentence instead of a carousel of quotes; the voices of many people; a trade firm with happy customers; words that rearrange themselves"
+  },
+  {
+   "id": "hands-that-sweep",
+   "name": "The crowd in the clock",
+   "does": "A wall clock with real hands that push a heap of numbered tokens round, one for everybody who is coming; pressing the button drops yours in",
+   "kind": "idea",
+   "place": [
+    "action",
+    "data",
+    "first"
+   ],
+   "job": "Dinner is at eight. Beside the words hangs a clock that tells the true time, and in it lie eighty-four numbered tokens, one for each chair that is taken. The hands go round and push them along, they roll, stack and slide. Take a chair: a red token with the next number falls in at the top and is one of the crowd.",
+   "principle": "Two reasons to act in one picture, that it is soon and that others are coming; and the answer to the press is a place among them.",
+   "needs": "A true number of people between twenty and two hundred, and something with a clock, a date or a limit.",
+   "not": "Never with an invented count: the whole effect is that it is true",
+   "reduced": "The heap at rest; a new token is simply there.",
+   "narrow": "The clock above, words and button under it.",
+   "cost": "medium",
+   "access": "The number is text and is announced when it changes; the clock is hidden from screen readers.",
+   "source": "assets/kit/ideas/hands-that-sweep.html",
+   "build": "Round bodies with position physics at 160 steps a second: move, then push overlapping pairs apart three times. A hand is a line with a thickness that pushes whatever it meets. The second hand is quickened to eleven seconds a round so that something happens while one looks.",
+   "weak": "The count is written into the page; it has to come from the real list. Every pair is compared, so stop at about two hundred.",
+   "flat": [
+    "a countdown; this says now and not hurry",
+    "tokens that go through the hands"
+   ],
+   "prove": [
+    "watch it for a minute: the pile never creeps out of the glass",
+    "with reduced motion the tokens lie at rest and a new one is still added"
+   ],
+   "elsewhere": {
+    "a charity run": "the runners' numbers in the drum they are drawn from",
+    "a ferry": "the cars on deck, moved up by the ramp",
+    "a petition": "the signatures as pebbles in a scale that begins to tip"
+   },
+   "leave": "The clock, the salmon ground, the numbered tokens.",
+   "after": "Loopsii, by Stas Bondar, read about in the maker's article: the hands of a clock push a number. The tokens and the one that is yours are made here",
+   "play": [
+    [
+     "click",
+     "button"
+    ]
+   ],
+   "rather": {
+    "two-wheels": "the visitor does not know yet what to ask for",
+    "sent-into-the-ground": "the answer after the press is the moment",
+    "growth-rings": "the numbers are years"
+   },
+   "tags": [
+    "cta",
+    "event",
+    "booking",
+    "data",
+    "click",
+    "pointer",
+    "canvas",
+    "physics",
+    "object",
+    "hospitality",
+    "community",
+    "warm",
+    "playful"
+   ],
+   "also": "call to action, sign up, rsvp, guest list, wedding invitation, who is coming, seats left, places taken, attendees, countdown, physics, balls, coins, tokens, falling objects, social proof counter, clock, waiting list",
+   "asks": "a call to action people want to press; show that others are coming; the visitor becomes part of it by pressing; a dinner, a course, a run, a meeting; only so many places; the button does something one remembers"
+  },
+  {
+   "id": "sent-into-the-ground",
+   "name": "The answer is in the cloth",
+   "does": "The page is cross-stitched; pressing the button sends a stitched rocket up through the cloth, and the last stitches that fall stay in it as THANK YOU",
+   "kind": "idea",
+   "place": [
+    "action",
+    "end",
+    "ground"
+   ],
+   "job": "An invitation sewn like an old sampler: bands of trees and birds, the title in crosses, one button. Press it. A rocket climbs stitch by stitch, bursts three times in red, blue and green, the stitches fade as they fall, and the last of them do not fade: they settle into the empty cloth and say thank you, for good.",
+   "principle": "The answer to sending is made of the page itself and stays in it, so nobody has to wonder whether it went.",
+   "needs": "A ground made of equal parts: stitches, tiles, bricks, seats, beads, knots, pins. And a real answer, sent before the show begins.",
+   "not": "Not while the form can still fail: first the answer, then the fire",
+   "reduced": "The words are simply in the cloth.",
+   "narrow": "Larger cells, the title in two rows.",
+   "cost": "medium",
+   "access": "The answer is announced as text; title and button are real. The cloth is hidden from screen readers.",
+   "source": "assets/kit/ideas/sent-into-the-ground.html",
+   "build": "The page is one grid of cells, and everything in it is a cell with a colour: borders, title, rocket, sparks. Sparks move freely and light the cell they are in, which cools down; so the picture can never leave the material. The words are a five-by-five alphabet.",
+   "weak": "The burst passes behind the text. The whole field is drawn again on every frame while it burns.",
+   "flat": [
+    "confetti on top of the page",
+    "letters that fade in; they are built from what fell"
+   ],
+   "prove": [
+    "press before the page has settled",
+    "the answer is also there as text for a screen reader"
+   ],
+   "elsewhere": {
+    "a tiler, a swimming bath": "the tiles turn over in a wave and leave the answer in the floor",
+    "a stadium": "the seats are the cells and the stand writes it",
+    "a bakery": "seeds shaken over the loaf come to rest as the word"
+   },
+   "leave": "The sampler, the birds and trees, the red thread.",
+   "after": "Loopsii, by Stas Bondar, read about in the maker's article: fireworks answered a sent form. The cloth and the words that stay in it are made here",
+   "play": [
+    [
+     "click",
+     "button"
+    ],
+    [
+     "wait"
+    ],
+    [
+     "wait"
+    ]
+   ],
+   "rather": {
+    "ghost-answer-form": "the answers themselves are to be the thanks",
+    "hands-that-sweep": "the visitor joins others by pressing",
+    "woven-name": "the cloth is to be woven from a name"
+   },
+   "tags": [
+    "cta",
+    "form",
+    "contact",
+    "event",
+    "click",
+    "canvas",
+    "pattern",
+    "textile",
+    "craft",
+    "community",
+    "warm",
+    "playful",
+    "footer"
+   ],
+   "also": "thank you message, success state, form sent, confirmation, confetti alternative, fireworks, cross stitch, embroidery, pixel grid, mosaic, invitation, submit animation, celebration",
+   "asks": "what happens after the form is sent; a thank you that stays; a confirmation nobody expects; an invitation, a harvest supper, a wedding; the ground of the page is made of something; a button that sets something off"
+  },
+  {
+   "id": "two-wheels",
+   "name": "For those who do not know what to ask",
+   "does": "Two big wheels, what and for whom, spin and stop in one frame: a mural for a dog. That pair is the first line of the enquiry",
+   "kind": "idea",
+   "place": [
+    "action",
+    "services"
+   ],
+   "job": "Not sure what to ask for? Two wheels taller than the screen touch in the middle. The left one holds things the studio can make, the right one whom they could be for. Throw them, by hand or by the button. They run on, click past the frame and stop: A tiny house, for a queue. Start this one, and the enquiry begins with that sentence.",
+   "principle": "The blank form is the obstacle, so the page makes the first, foolish suggestion, and answering it is easy.",
+   "needs": "Ten things and ten recipients in which every pair makes one smile and none is embarrassing: read all hundred.",
+   "not": "Not for a visitor in a hurry or in trouble; not as a lottery with a discount",
+   "reduced": "The pair changes at once.",
+   "narrow": "The wheels are cut by both edges; the frame stays readable.",
+   "cost": "low",
+   "access": "Two select fields, shown when they are focused, set the wheels; the pair is announced when they stop.",
+   "source": "assets/kit/ideas/two-wheels.html",
+   "build": "Each wheel is an angle and a speed: friction while it is quick, a spring to the nearest slice when it is slow. The hand takes it by the angle about its middle and lets go with its speed. What stands in the frame is read from the angle and goes into the link.",
+   "weak": "The link here goes nowhere; in a page it opens the form with the sentence in it.",
+   "flat": [
+    "prizes and the look of a casino",
+    "wheels that end at a place chosen before the spin"
+   ],
+   "prove": [
+    "read ten pairs aloud",
+    "two plain select fields stand behind it for keyboard and screen reader"
+   ],
+   "elsewhere": {
+    "a library": "a mood and a length of train ride, and a book for both",
+    "a kitchen": "what is in the fridge, and who is coming",
+    "a composer": "an instrument, and an occasion"
+   },
+   "leave": "The fairground colours, the round heavy face, the murals.",
+   "after": "Fine Acts, by HOLOGRAPHIK, whose button \"Spin the wheels\" was read and not followed. The wheels and the brief they give are made here",
+   "play": [
+    [
+     "click",
+     "button"
+    ]
+   ],
+   "rather": {
+    "the-sentence-is-the-control": "the visitor knows what he wants and changes the words",
+    "live-sentence": "the sentence has a price",
+    "ghost-answer-form": "the form itself is to be inviting"
+   },
+   "tags": [
+    "cta",
+    "contact",
+    "services",
+    "drag",
+    "click",
+    "touch",
+    "keyboard",
+    "canvas",
+    "physics",
+    "studio",
+    "agency",
+    "playful",
+    "bold",
+    "graphic"
+   ],
+   "also": "spin the wheel, wheel of fortune, spinning wheel, random idea generator, brief generator, contact section, call to action, picker, slot machine, spinner, combination, prompt for clients",
+   "asks": "help people who do not know what they want; a contact section that starts the conversation; the visitor plays and gets a brief; a studio with humour; something to spin; the first line of the enquiry writes itself"
+  },
+  {
+   "id": "the-tick-is-the-hand",
+   "name": "Two towns on one plate",
+   "does": "The footer is a glazed plate with a day of 24 hours; two brush strokes are the time in two towns, and turning the plate finds an hour when both are in",
+   "kind": "idea",
+   "place": [
+    "end",
+    "action",
+    "data"
+   ],
+   "job": "Two potters, one in Faenza and one in Mashiko. The end of the page is a plate with ninety-six brushed ticks, a wash of yellow over the hours when somebody is in the workshop. A blue stroke is the time here, a black one the time there, and the headline says what that means: Both asleep. Turn the plate and it says when to telephone.",
+   "principle": "The contact details answer the question behind them: is anybody there now, and when are we all.",
+   "needs": "People in two places, or one place with hours that matter: true opening hours and time zones.",
+   "not": "Not with three zones or more: the plate is read in one look or not at all",
+   "reduced": "The hands stand at the true time and jump when they are turned.",
+   "narrow": "The plate in the middle, times and links under it.",
+   "cost": "low",
+   "access": "The dial is a slider with arrow keys and both times in its value; the sentence and the times are text.",
+   "source": "assets/kit/ideas/the-tick-is-the-hand.html",
+   "build": "Two real times from Intl.DateTimeFormat laid on a day of twenty-four hours, plus one offset for the hand, which springs back to now. A brush stroke is fourteen thin lines that run dry at different lengths. The plate is painted once and only the hands are drawn again.",
+   "weak": "The hours are the same for both towns and every day; put in weekends and holidays before it is used.",
+   "flat": [
+    "two round clocks side by side with the names of towns",
+    "a dial on which noon and midnight look the same"
+   ],
+   "prove": [
+    "compare it with a phone",
+    "the arrow keys move the hour by a quarter"
+   ],
+   "elsewhere": {
+    "a surgery": "one dial with who is on duty now",
+    "a lighthouse, a tide mill": "the day with its two tides, and when one can cross",
+    "a radio station": "the day of programmes, the hand on what is playing"
+   },
+   "leave": "The plate, the terracotta, the two towns.",
+   "after": "Oui Will: lit ticks in a ring stand for two cities. The plate, the opening hours and the hour in common are made here",
+   "play": [
+    [
+     "drag",
+     [
+      700,
+      200
+     ],
+     [
+      900,
+      450
+     ]
+    ]
+   ],
+   "rather": {
+    "page-hours": "the hour is to colour the whole site",
+    "lit-windows": "the ways on are to be the ending",
+    "live-sentence": "the hours fit into one sentence"
+   },
+   "joins": {
+    "page-hours": "ground and ink of the page keep the hour of the plate"
+   },
+   "tags": [
+    "footer",
+    "ending",
+    "contact",
+    "data",
+    "drag",
+    "keyboard",
+    "canvas",
+    "object",
+    "craft",
+    "place",
+    "studio",
+    "warm",
+    "illustration",
+    "clock"
+   ],
+   "also": "footer with a clock, world clock, time zones, local time, opening hours, office hours, two offices, are you open now, meeting time, dial, 24 hour clock, when to call",
+   "asks": "an ending that says whether somebody is there; two studios in two countries; opening hours as a thing one turns; the footer of a maker; find a time to talk; contact that is alive"
+  },
+  {
+   "id": "pull-the-shutter",
+   "name": "Closing time",
+   "does": "The footer is painted on a shop's steel shutter; pulled up, by hand, wheel or button, it shows the next page behind it, and it falls back with its weight",
+   "kind": "idea",
+   "place": [
+    "end",
+    "between"
+   ],
+   "job": "Closed. Back at seven. The end of a baker's page is his shutter, the words and the loaf painted across its slats and a little worn. Take it anywhere and push: it runs up into its box, the light comes on behind it, and there is the shop next door, umbrellas swinging in the draught. Let go too early and it comes down with a bounce.",
+   "principle": "The end of one page is the front of the next, and one opens it with one's own arm.",
+   "needs": "A closed state that people know from the subject, and a next page that deserves an entrance.",
+   "not": "Not when the footer holds twenty links; not where the only way on is the shutter",
+   "reduced": "Open or closed, by the button.",
+   "narrow": "The words in three rows, the links in a column.",
+   "cost": "medium",
+   "access": "A real button lifts and lowers it; the links lie as real links over the painted ones, and what is hidden is inert.",
+   "source": "assets/kit/ideas/pull-the-shutter.html",
+   "build": "Two layers and one height. The painted footer is drawn once and laid over the slats in strips that are squeezed where the steel turns away, which is what makes it paint and not a print. Weight is an acceleration without a spring: it falls, bounces once at a quarter of its speed, and holds only past two fifths.",
+   "weak": "It is a screen of its own and takes the wheel and the touch: give it the last stretch of the page and leave the button.",
+   "flat": [
+    "a panel that slides up at an even speed",
+    "words that lie perfectly flat on bent steel"
+   ],
+   "prove": [
+    "pull it a little and let go: it feels heavy",
+    "closed, Tab reaches only what is painted on it; open, only what is behind"
+   ],
+   "elsewhere": {
+    "a theatre": "the iron curtain with its painted advertisement",
+    "a garage": "the door goes up and the car stands there",
+    "a ferry": "the bow door opens on the next harbour"
+   },
+   "leave": "The bakery, the green steel, the umbrellas next door.",
+   "after": "Emotion Agency, read about in the maker's article: a footer pulled past its end to the next page. The shutter and the shop behind it are made here",
+   "play": [
+    [
+     "drag",
+     [
+      640,
+      600
+     ],
+     [
+      640,
+      450
+     ]
+    ],
+    [
+     "click",
+     "#bt button"
+    ]
+   ],
+   "rather": {
+    "curtain-call": "the links are to be a cast",
+    "bar-to-end": "the footer is to grow out of the bar",
+    "page-transition": "the change itself is enough"
+   },
+   "tags": [
+    "footer",
+    "ending",
+    "transition",
+    "drag",
+    "wheel",
+    "touch",
+    "click",
+    "canvas",
+    "physics",
+    "shop",
+    "commerce",
+    "food",
+    "object",
+    "playful",
+    "warm"
+   ],
+   "also": "footer reveal, roller shutter, shop shutter, pull to open, next project, curtain footer, drag up, garage door, closed sign, sign painting, page behind the page, next page teaser",
+   "asks": "an ending one opens; the last screen of a shop or a bakery; the way to the next project is a gesture; something with weight one can pull; the page closes like the shop; a footer people play with"
+  },
+  {
+   "id": "curtain-call",
+   "name": "The links take a bow",
+   "does": "At the end the curtain goes up in gathers on a row of figures hand in hand, one for each link; they bow one after another, and the one under the hand bows again",
+   "kind": "idea",
+   "place": [
+    "end",
+    "about",
+    "way"
+   ],
+   "job": "Good night, says a red curtain. One scrolls on and it is hauled up in swags, and there stands the company, hand in hand: a teapot, a moon, a hat, a chair, a fish, a light bulb, each in its costume, each over a card with a name: Tickets, What is on, Hire the hall. They bow from left to right. Point at one and it bows for you; press and roses fly.",
+   "principle": "The end of the page thanks the visitor, and the last list of links is the cast that worked in it.",
+   "needs": "Four to seven ways on, and figures, people or products that have appeared earlier on the page.",
+   "not": "Not with figures that nobody has met: it is a call only for a cast one knows",
+   "reduced": "The curtain is down or up; nobody bows.",
+   "narrow": "Two rows of three.",
+   "cost": "medium",
+   "access": "Six real links with their names; focus brings the curtain up, and the figures are hidden from screen readers.",
+   "source": "assets/kit/ideas/curtain-call.html",
+   "build": "A figure is a flat SVG in two parts, legs that stay and an upper half that folds towards one about the hip with rotateX, on a spring; a row of them eleven hundredths of a second apart is a bow. The curtain is drawn in strips three pixels wide, each with the light of its fold and a hem that rises at the gathers.",
+   "weak": "The curtain is drawn again on every frame, up or down.",
+   "flat": [
+    "red wallpaper that goes up in one piece",
+    "figures that wave all the time"
+   ],
+   "prove": [
+    "scroll up and down fast: the curtain swings after",
+    "on a phone they stand in two rows and no name is cut"
+   ],
+   "elsewhere": {
+    "a restaurant": "the dishes of the evening line up as the lights go on",
+    "a toy maker": "everything one has seen stands on the shelf and nods",
+    "a team": "the people themselves, photographed full length, bow in turn"
+   },
+   "leave": "The red curtain, the object heads, the painted sun.",
+   "after": "Lando Norris, by OFF+BRAND: the first screen's helmet comes back in the footer. The toy theatre and its cast are made here",
+   "play": [
+    [
+     "end"
+    ],
+    [
+     "hover",
+     "ul li:nth-child(3) a"
+    ]
+   ],
+   "rather": {
+    "lit-windows": "the ways on are places",
+    "billing-block": "the names are to be credits",
+    "pull-the-shutter": "the visitor is to open the end by hand"
+   },
+   "tags": [
+    "footer",
+    "ending",
+    "navigation",
+    "scroll",
+    "hover",
+    "keyboard",
+    "illustration",
+    "character",
+    "svg",
+    "canvas",
+    "theatre",
+    "culture",
+    "event",
+    "playful",
+    "warm"
+   ],
+   "also": "theatre curtain, curtain footer, characters in the footer, illustrated footer, bow, cast, puppets, stage, sitemap as characters, goodbye, applause, show, credits",
+   "asks": "an ending that says goodbye; a footer with characters; the links are people; theatre, festival, children, puppet; the page is a show and has a last curtain; a warm playful last screen"
   }
  ],
  "ordinary": {

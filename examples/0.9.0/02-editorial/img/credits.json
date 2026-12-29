@@ -1,0 +1,64 @@
+[
+  {
+    "id": "wikimedia:60409923",
+    "files": [
+      {
+        "file": "elder.webp",
+        "width": 721,
+        "height": 1146
+      },
+      {
+        "file": "wound.webp",
+        "width": 1900,
+        "height": 1188
+      }
+    ],
+    "title": "Marble portrait head of an elderly man",
+    "creator": "The Metropolitan Museum of Art",
+    "date": "Roman, 1st century BC",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/?curid=60409923",
+    "credit": "“Marble portrait head of an elderly man”, The Metropolitan Museum of Art, DP336050, CC0 1.0, via Wikimedia Commons",
+    "generated": false,
+    "changes": "Cut out of its ground; wound.webp is a detail, enlarged and sharpened. The lights and darks of head.js are taken from it."
+  },
+  {
+    "id": "wikimedia:60425276",
+    "files": [
+      {
+        "file": "woman.webp",
+        "width": 777,
+        "height": 1000
+      }
+    ],
+    "title": "Marble portrait head of a woman",
+    "creator": "The Metropolitan Museum of Art",
+    "date": "Roman, about AD 220 to 235",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/?curid=60425276",
+    "credit": "“Marble portrait head of a woman”, The Metropolitan Museum of Art, DP333686, CC0 1.0, via Wikimedia Commons",
+    "generated": false,
+    "changes": "Cut out of its ground; the lower edge of the neck made smooth."
+  },
+  {
+    "id": "wikimedia:60415441",
+    "files": [
+      {
+        "file": "man.webp",
+        "width": 653,
+        "height": 1008
+      }
+    ],
+    "title": "Marble portrait head of a man",
+    "creator": "The Metropolitan Museum of Art",
+    "date": "Roman, 3rd century AD",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/?curid=60415441",
+    "credit": "“Marble portrait head of a man”, The Metropolitan Museum of Art, DP353392, CC0 1.0, via Wikimedia Commons",
+    "generated": false,
+    "changes": "Cut out of its ground, with the plinth under the chin taken away."
+  }
+]

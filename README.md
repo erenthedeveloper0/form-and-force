@@ -70,7 +70,7 @@ What Claude often lacks when it makes a website is not advice:
 | **Having seen the best.** It designs from memory, which is an average | A library of <span data-count="screens">125</span> screens from <span data-count="sites">54</span> award-level sites, searched in words, opened as pictures, measured so that a section can be rebuilt; and <span data-count="moves">19</span> movements, with a command that films a live site |
 | **The hard parts.** Living type, a lit object or a scene that follows the scroll takes an afternoon, so a card takes its place | A small kit of parts that already work, seen moving before one is chosen: to take, to change, to join, or to learn from and make something of one's own |
 | **Eyes.** It judges its page from the code, or from one screenshot | One command that photographs every screen at three widths, films the ways between them, names what is broken and what is nearly right, and asks about habits |
-| **The second idea.** It takes the first good one, on the skeleton every site has | It names the site everybody would get, thinks of three that *work* differently, and chooses the one somebody would tell a friend about |
+| **The second idea.** It takes the first good one, on the skeleton every site has | It names the site everybody would get, thinks of three that *work* differently, and chooses the one somebody would tell a friend about. <span data-count="ideas">24</span> experiments show how far an ordinary piece of a page can go: they are there to be thought further, not to be used |
 | **A second round.** It stops soon after the first version that works | A short text that says what a jury would say, asks what one would remember tomorrow, and asks to look again |
 
 Nothing is mandatory. There are no stages to complete, no files to fill in, no gate, and no look of its
@@ -78,14 +78,14 @@ own: no palette, no typeface, no template.
 
 ## What it gives
 
-`SKILL.md` is about 1,900 words and always read. Everything else is opened when its question comes up.
+`SKILL.md` is just under 2,000 words and always read. Everything else is opened when its question comes up.
 
 | Part | What is in it | Read more |
 | --- | --- | --- |
 | Direction | The site everybody would get, and three that work in other ways: how to find an idea only this subject could have, and the signature people will describe to a friend | [Guide](docs/guides/direction.md) |
 | The library | Each screen by what stands there and what it teaches. `find` costs a few hundred tokens; `look` photographs the live site on your machine, `film` shows it moving; `compare` lays it beside your page. Before a new site you are asked once: a reference from Awwwards, or a direction of its own | [Guide](docs/guides/references.md) |
 | Material | Photographs, surfaces, light, models and icons from open collections with their credits; drawings from real measures and real maps | [Guide](docs/guides/building.md) |
-| The kit | <span data-count="kit">88</span> pieces: <span data-count="moments">39</span> GSAP moments, <span data-count="surfaces">31</span> WebGL and canvas surfaces that give a picture, a word or a page a body (cast glass, wood type, marbled paper, a photograph in cut paper), and <span data-count="sections">18</span> unusual whole screens to take apart | [Reference](docs/reference/kit.md) |
+| The kit | <span data-count="kit">112</span> pieces: <span data-count="moments">39</span> GSAP moments, <span data-count="surfaces">31</span> WebGL and canvas surfaces that give a picture, a word or a page a body (cast glass, wood type, marbled paper, a photograph in cut paper), <span data-count="sections">18</span> unusual whole screens to take apart, and <span data-count="ideas">24</span> experiments to build anew | [Reference](docs/reference/kit.md) |
 | Motion | What moves, why, how heavy it is and in what order; openings that become the page; timings from one decision, GSAP without leaks, a filmstrip of a movement | [Guide](docs/guides/motion.md) |
 | Looking | Every screen as a picture and every join as film, then faults, details and questions; a scale that says what good looks like | [Guide](docs/guides/quality.md) |
 | Depth | <span data-count="references">22</span> references in all, among them typography, creative coding, accessibility, performance and an atlas of <span data-count="patterns">180</span> interface patterns | [Library](docs/reference/library.md) |
@@ -150,10 +150,10 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.8.0, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, 0.7.0 took away nearly half of the
+**0.9.0, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, 0.7.0 took away nearly half of the
 old kit, 0.7.1 gave screens a body, 0.7.2 made the kit easier to find and films what happens between the sections,
-0.7.3 added what runs through a whole site, and 0.8.0 asks how a site *works* before what it looks like, because the pages had become well made and
-expected. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
+0.7.3 added what runs through a whole site, 0.8.0 asks how a site *works* before what it looks like, because the pages had become well made and
+expected, and 0.9.0 adds experiments to think further from, and asks before the plan whether there is a signature at all. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
 three of eight briefs, one run each, judged blind twice. The page made with the skill was preferred in six votes of six (mean marks 8.5, 8.3 and 8.2
 of 10, against 7.9, 6.6 and 7.6). The [evaluation](docs/development/evaluation.md) has everything the judges
 said, also about what was worse. **No version since has been compared**, only looked at by its maker.

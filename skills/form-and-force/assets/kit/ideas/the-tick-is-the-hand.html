@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: the-tick-is-the-hand</title>
+<!-- Kit idea "the-tick-is-the-hand", an experiment to think from and not a part to install. The footer is a glazed plate with a day of 24 hours; two brush strokes are the time in two towns, and turning the plate finds an hour when both are in.
+     The engine: Two real times from Intl.DateTimeFormat laid on a day of twenty-four hours, plus one offset for the hand, which springs back to now. A brush stroke is fourteen thin lines that run dry at different lengths. The plate is painted once and only the hands are drawn again.
+     A step on from Oui Will: lit ticks in a ring stand for two cities. The plate, the opening hours and the hour in common are made here. node kit.mjs show the-tick-is-the-hand says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400,100,1&family=Instrument+Sans:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#b9512c;color:#fbeedd;font:400 18px/1.4 "Instrument Sans",sans-serif}canvas{position:fixed;touch-action:none;cursor:grab;border-radius:50%}canvas:active{cursor:grabbing}canvas:focus-visible{outline:4px solid #fbeedd;outline-offset:6px}
+footer>*{position:fixed}h2{left:32px;top:26px;margin:0;font:400 min(6vw,11.4vh)/.92 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.04em;width:3.9em}
+.t{bottom:28px;left:32px;display:grid;gap:18px}.t div{display:grid;grid-template-columns:18px 1fr;column-gap:12px;align-items:baseline}.t i{width:18px;height:18px;border-radius:50%;translate:0 2px}.t b{font:400 30px/1 Fraunces,serif;letter-spacing:-.02em}.t b span{font-variant-numeric:tabular-nums;margin-left:.3em}.t small{grid-column:2;font-size:17px;color:#fbeedd}
+nav{right:32px;bottom:20px;text-align:right}a{color:inherit;display:block;font-size:20px;padding:8px 0;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}a:focus-visible{outline:2px solid;outline-offset:2px}#c{right:32px;top:32px;text-align:right;margin:0;max-width:11em}
+@media(max-width:760px){h2{left:18px;top:14px;font-size:13vw;width:auto;right:18px}#c{display:none}.t{left:18px;right:18px;bottom:112px;gap:8px}.t b{font-size:24px}.t small{font-size:16px}nav{left:18px;right:18px;bottom:8px;display:grid;grid-template-columns:1fr 1fr;text-align:left}a{font-size:17px;padding:11px 0}}
+</style></head>
+<body data-ff-idea="the-tick-is-the-hand">
+<footer><h2 id="h" aria-live="polite"></h2><canvas tabindex="0" role="slider" aria-label="Turn the time of day" aria-valuemin="0" aria-valuemax="95"></canvas>
+<div class="t"><div><i style="background:#173a8c;box-shadow:0 0 0 2px #fbeedd"></i><b>Faenza<span id="t0"></span></b><small id="s0"></small></div><div><i style="background:#141313;box-shadow:0 0 0 2px #fbeedd"></i><b>Mashiko<span id="t1"></span></b><small id="s1"></small></div></div>
+<p id="c">Oda &amp; Bassi throw, glaze and fire in two towns. Drag the plate to find an hour that suits all of us.</p><nav aria-label="Footer"><a href="#visit">Visit a kiln</a><a href="#order">Order a set</a><a href="#seconds">Seconds sale</a><a href="#write">Write to us</a></nav></footer>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('canvas'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d'),Z=[['Europe/Rome','#173a8c'],['Asia/Tokyo','#141313']],F=Z.map(z=>new Intl.DateTimeFormat('en-GB',{timeZone:z[0],hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})),OP=9,CL=18;
+let S,D,plate,o=0,v=0,to=null,drag=null,tl=0,hold=0,intro=still?1:0;
+const now=i=>{const p=F[i].formatToParts(new Date),g=k=>+p.find(x=>x.type===k).value;return(g('hour')%24)+g('minute')/60+g('second')/3600},an=h=>h/24*Math.PI*2-Math.PI/2,md=h=>((h%24)+24)%24,hm=h=>{const m=Math.floor(md(h)*60+.01);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},rnd=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)};
+// one brush stroke: loaded at the start, dry at the end
+function stroke(g,a,r0,r1,w,col,sd){g.save();g.rotate(a);const n=14;for(let j=0;j<n;j++){const u=(j/(n-1)-.5),dry=rnd(sd+j*3.7);g.strokeStyle=col;g.globalAlpha=.55+.4*rnd(sd+j);g.lineWidth=w/n*2;g.lineCap='round';g.beginPath();const e=r1-(r1-r0)*(.02+.16*dry*Math.abs(u)*2);g.moveTo(r0+(r1-r0)*.04*Math.abs(u)*2,u*w*.75);g.quadraticCurveTo((r0+r1)/2,u*w*1.15+w*.06*(rnd(sd)-.5),e,u*w*.62);g.stroke()}g.restore();g.globalAlpha=1}
+function fit(){const d=Math.min(2,devicePixelRatio),W=innerWidth,H=innerHeight,ph=W<760;S=ph?Math.min(W-12,H-400):Math.min(H*.96,W*.6);D=d;cv.width=cv.height=S*d;cv.style.width=cv.style.height=S+'px';cv.style.left=(W-S)/2+(ph?0:W*.045)+'px';cv.style.top=(ph?96+(H-400-S)/2:(H-S)/2)+'px';
+ plate=document.createElement('canvas');plate.width=plate.height=S*d;const g=plate.getContext('2d');g.scale(d,d);g.translate(S/2,S/2);const R=S*.485;let q=g.createRadialGradient(S*.03,S*.04,R*.86,S*.03,S*.04,R*1.03);q.addColorStop(0,'#3c0f0299');q.addColorStop(1,'#3c0f0200');g.fillStyle=q;g.fillRect(-S/2,-S/2,S,S);
+ // clay, then glaze that pools at the well and thins at the lip
+ g.fillStyle='#a5714a';g.beginPath();for(let i=0;i<=120;i++){const a=i/120*6.2832;const r=R*(.972+.004*Math.sin(a*3+1)+.003*Math.sin(a*7));g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill();q=g.createRadialGradient(-R*.2,-R*.3,R*.05,0,0,R*.96);q.addColorStop(0,'#fbf6ea');q.addColorStop(.62,'#f1e8d5');q.addColorStop(.66,'#ddd0b5');q.addColorStop(.7,'#f6efdf');q.addColorStop(.95,'#efe3cb');q.addColorStop(1,'#d7b88d');g.fillStyle=q;g.beginPath();for(let i=0;i<=120;i++){const a=i/120*6.2832;const r=R*(.953+.004*Math.sin(a*3+1)+.004*Math.sin(a*5));g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill();
+ g.strokeStyle='#8f6d441f';g.lineWidth=1;for(let i=1;i<26;i++){g.beginPath();g.arc(Math.sin(i)*1.4,Math.cos(i)*1.4,R*.036*i,rnd(i)*6,rnd(i)*6+4);g.stroke()}for(let i=0;i<260;i++){const a=rnd(i)*6.28,r=Math.sqrt(rnd(i+500))*R*.94;g.fillStyle=rnd(i+9)>.5?'#6b472355':'#3a241533';g.beginPath();g.arc(Math.cos(a)*r,Math.sin(a)*r,.5+rnd(i+80)*S*.0022,0,7);g.fill()}
+ // a wash of yellow glaze over the hours when somebody is in
+ for(let k=0;k<5;k++){g.strokeStyle='#eda51c';g.globalAlpha=.3;g.lineWidth=R*(.2+.02*k);g.beginPath();g.arc(0,0,R*.80+k,an(OP)-.02+rnd(k)*.03,an(CL)+.02-rnd(k+4)*.03);g.stroke()}g.globalAlpha=1;
+ for(let i=0;i<96;i++){const h=i/4,on=h>=OP&&h<=CL,big=i%4===0;stroke(g,an(h),R*(big?.79:.845),R*.925,R*(on?.02:.011)*(big?1.25:1),'#b9512c',i*13)}
+ g.fillStyle='#9a3d1c';g.font=`400 ${R*.085}px Fraunces`;g.textAlign='center';g.textBaseline='middle';for(let h=0;h<24;h+=3)g.fillText(h,Math.cos(an(h))*R*.715,Math.sin(an(h))*R*.715);
+ q=g.createLinearGradient(-R,-R,R*.4,R*.4);q.addColorStop(0,'#ffffffb0');q.addColorStop(.35,'#ffffff00');g.strokeStyle=q;g.lineWidth=R*.05;g.beginPath();g.arc(0,0,R*.665,3.3,4.9);g.stroke()}
+const left=(a,b)=>{const m=Math.round((b-a)*60);return m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`};
+let said='';function words(h){const op=h.map(x=>x>=OP&&x<CL),t=op[0]&&op[1]?'We are both\u00a0in':op[0]?'Faenza is\u00a0in':op[1]?'Mashiko is\u00a0in':'Both asleep';if(t!==said){said=t;$('#h').textContent=t}h.forEach((x,i)=>{$('#t'+i).textContent=hm(x);const s=op[i]?`Open for another ${left(x,CL)}`:`Opens in ${left(x,x<OP?OP:OP+24)}`;if($('#s'+i).textContent!==s)$('#s'+i).textContent=s});cv.setAttribute('aria-valuenow',Math.floor(h[0]*4));cv.setAttribute('aria-valuetext',`Faenza ${hm(h[0])}, Mashiko ${hm(h[1])}. ${t}`)}
+function draw(){const h=[0,1].map(i=>md(now(i)+o)),R=S*.485;words(h);c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,S,S);c.drawImage(plate,0,0,S,S);c.translate(S/2,S/2);
+ const e=1-Math.pow(1-intro,4);
+ [1,0].forEach(i=>{const a=an(h[i]-(1-e)*(i?9:14)),L=R*(i?.60:.60);c.shadowColor='#3c0f0240';c.shadowBlur=R*.012;c.shadowOffsetY=R*.008;stroke(c,a,R*.03,R*.97,R*.062,Z[i][1],i*91+5);c.shadowColor='transparent';
+  const nm=['Faenza','Mashiko'][i],fl=Math.cos(a)<0;c.save();c.rotate(a);c.translate(R*.36,0);if(fl)c.rotate(Math.PI);c.fillStyle=Z[i][1];c.font=`400 ${R*.105}px Fraunces`;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(nm,0,-R*.055);c.restore()});
+ c.fillStyle='#b9512c';c.beginPath();c.arc(0,0,R*.05,0,7);c.fill();c.fillStyle='#ffffff55';c.beginPath();c.arc(-R*.015,-R*.018,R*.014,0,7);c.fill()}
+const pt=e=>{const r=cv.getBoundingClientRect();return Math.atan2(e.clientY-r.top-S/2,e.clientX-r.left-S/2)};cv.onpointerdown=e=>{drag={a:pt(e),t:performance.now()};v=0;to=null;hold=1;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;const a=pt(e);let d=a-drag.a;if(d>3)d-=6.2832;if(d<-3)d+=6.2832;const n=performance.now();o+=d/6.2832*24;v=v*.7+.3*(d/6.2832*24)/Math.max(.008,(n-drag.t)/1000);drag.a=a;drag.t=n;still&&draw()};cv.onpointerup=()=>{drag=null;hold=2.2;if(still)v=0};
+cv.onkeydown=e=>{const k={ArrowRight:.25,ArrowUp:.25,ArrowLeft:-.25,ArrowDown:-.25,PageUp:3,PageDown:-3}[e.key];if(e.key==='Home'||e.key==='Escape'){hold=0;if(still)o=0;e.preventDefault()}if(k){e.preventDefault();o+=k;v=0;hold=4}still&&draw()};
+Promise.all([document.fonts.load('40px Fraunces'),document.fonts.ready]).then(()=>{fit();draw();addEventListener('resize',()=>{fit();draw()});if(still){setInterval(draw,20000);return}requestAnimationFrame(function f(t){const dt=Math.min(.034,(t-tl)/1000);tl=t;intro=Math.min(1,intro+dt/1.9);if(!drag){if(Math.abs(v)>.05&&hold>0){o+=v*dt;v*=Math.exp(-dt*2.6)}else if(hold>0)hold-=dt;else if(Math.abs(o)>.002){while(o>12)o-=24;while(o<-12)o+=24;v+=(-o*34-v*7.5)*dt;o+=v*dt}else{o=0;v=0}}draw();requestAnimationFrame(f)})});
+}</script>
+</body>
+</html>

@@ -12,7 +12,7 @@ from support import KIT, NODE, SCRIPTS, SKILL, load, node, require, run
 
 BOOK = load(SCRIPTS / "catalog.json")
 CATALOG, RETIRED = BOOK["entries"], BOOK["retired"]
-PLACES = set("opening first work story product words data way between end ground".split())
+PLACES = set("opening first about services work story product words data proof way between action end ground".split())
 PARTS = [e for e in CATALOG if e["kind"] in ("moment", "surface")]
 PAGES = [e for e in CATALOG if e["kind"] == "section"]
 
@@ -38,7 +38,7 @@ class Catalogue(unittest.TestCase):
                 self.assertTrue(e["place"] and set(e["place"]) <= PLACES, "where in a page it does its work")
                 self.assertTrue((SKILL / e["source"]).is_file(), e["source"])
                 self.assertLessEqual(set(e.get("uses", []) + e.get("avoidWith", [])), set(ids))
-        on_disk = {f.stem for d in ("moments", "surfaces", "sections") for f in (KIT / d).iterdir()} - {"gl", "ground", "stage", "shapes", "outline", "loading"}
+        on_disk = {f.stem for d in ("moments", "surfaces", "sections", "ideas") for f in (KIT / d).iterdir()} - {"gl", "ground", "stage", "shapes", "outline", "loading"}
         self.assertEqual(on_disk, set(ids), "nothing lies in the kit that cannot be found, and nothing is promised that is not there")
 
     def test_the_loader_knows_the_surfaces_and_a_page_plays_every_part(self):
@@ -193,7 +193,8 @@ class Command(unittest.TestCase):
         out = node("kit.mjs", "look")
         self.assertEqual(out.returncode, 0, out.stderr)
         for e in CATALOG:
-            self.assertIn(f"  {e['id']} ({'a whole screen to take apart' if e['kind'] == 'section' else e['voice']}): {e['does']}", out.stdout)
+            asks = {"section": "a whole screen to take apart", "idea": f"experiment, {e['place'][0]}"}.get(e["kind"]) or e["voice"]
+            self.assertIn(f"  {e['id']} ({asks}): {e['does']}", out.stdout)
         self.assertEqual(out.stdout.count("OPEN WITH READ: "), len(list((KIT / "overview").glob("*.jpg"))))
 
     def test_what_the_kit_cannot_do_is_said(self):

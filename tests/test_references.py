@@ -113,7 +113,8 @@ class Core(unittest.TestCase):
                 self.assertEqual({t for t in re.findall(r"\b([a-z_]+\.mjs)\b", text) if not (self.SKILL / "scripts" / t).is_file()}, set(), "a tool that is not there")
                 for ids in re.findall(r"kit\.mjs (?:look|show|add) ((?:[a-z]+(?:-[a-z]+)*[ `]?)+)`", text):
                     self.assertEqual(set(ids.split()) - kit, set(), "a part the kit does not have")
-                for number, ref in re.findall(r"\[[^\]]*§(\d+)\]\((?:references/)?([a-z-]+\.md)\)", text):
+                named = re.findall(r"\[[^\]]*§(\d+)\]\((?:references/)?([a-z-]+\.md)\)", text) + [(n, ref) for ref, n in re.findall(r"\]\((?:references/)?([a-z-]+\.md)\),? §(\d+)", text)]
+                for number, ref in named:
                     self.assertRegex((REFS / ref).read_text(encoding="utf-8"), rf"(?m)^## {number}\. ", f"{ref} has no section {number}")
 
 

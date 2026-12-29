@@ -29,7 +29,7 @@ The same pages are published as a website, built from this folder by [`site/buil
 | Page | Covers |
 |---|---|
 | [Tools](reference/tools.md) | Every command-line tool: what it is for, its arguments, its output |
-| [The kit](reference/kit.md) | Every part and every page to read |
+| [The kit](reference/kit.md) | Every part, every page to read, and every experiment |
 | [The library](reference/library.md) | Every site in the reference library, and how an entry is made |
 | [Component atlas](reference/component-atlas.md) | The index of 180 interface patterns |
 | [Configuration](reference/configuration.md) | Environment variables, and what is written where |

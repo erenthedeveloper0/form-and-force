@@ -25,10 +25,10 @@ In an existing project Claude reads before it writes: framework, components, tok
 
 ## The kit
 
-<span data-count="kit">88</span> entries: <span data-count="moments">39</span> moments in GSAP and the DOM and <span data-count="surfaces">31</span> surfaces in WebGL and canvas, which are installed, and <span data-count="sections">18</span> sections, whole screens, which are read. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, with three directions in hand and none chosen, to see what is possible while that can still change the choice. Later it asks for the whole plan at once, screens and joins alike. The kit never says what a page should be.
+<span data-count="kit">112</span> entries: <span data-count="moments">39</span> moments in GSAP and the DOM and <span data-count="surfaces">31</span> surfaces in WebGL and canvas, which are installed, <span data-count="sections">18</span> sections, whole screens, which are read, and <span data-count="ideas">24</span> experiments, which are thought further. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, with three directions in hand and none chosen, to see what is possible while that can still change the choice. Later it asks for the whole plan at once, screens and joins alike. The kit never says what a page should be.
 
 ```bash
-kit.mjs look                              # the whole kit: a line each, and four pictures of all of it
+kit.mjs look                              # the whole kit: a line each, and five pictures of all of it
 kit.mjs find "a gallery one can turn" "the hero picture goes on into the next section"   # what answers each need, in words
 kit.mjs look coil procession              # the parts moving, as pictures
 kit.mjs show coil                         # markup, options, what it is not for, the file to read
@@ -37,6 +37,8 @@ kit.mjs check index.html
 ```
 
 `find` names few, with a line on what each does. Its order is a guess from words, so Claude judges by the lines. It says so when the kit has nothing for a need, and when something is better written by hand. Behind each part it prints how much of a page it asks for: `loud` parts are what a page is remembered by, so one of them is enough; a `scene` fills a section; `quiet` ones can stand anywhere. Some say more: that they run through the whole site, or that a site can be built on them (a drawer that is the archive, a wall one walks along). `kit.mjs look` begins with those. `show` names what a part has been joined with, and its neighbours with the case in which each is better.
+
+**Experiments** are another thing. Each tried one idea for one place in a page, once: a clock whose hands sweep the guests about, a footer that is a shutter one pulls up, a cat that lives on the menu bar. `find` lists them under the parts, with what is left of the idea when its objects are taken away. They have no clean-up and no variants, `add` refuses them, and `check` fails on a page that still is one. Claude says the idea without the cat, asks what *your* subject has that could do it, and builds that. Two sites that show the same experiment would be a failure.
 
 `add` copies the files into your project, where they are yours to change. Each part shows everything it hides after 2.5 seconds whatever fails, stands still under reduced motion, stops off screen, and cleans up after itself. The complete list is in [the kit](../reference/kit.md).
 
@@ -47,6 +49,7 @@ What to do with a part is a decision of its own:
 | **Take it** | It does what the idea needs. It gets the page's type, colour, timing and words |
 | **Change it** | It nearly does. The file is yours |
 | **Put two together** | A `liquid-mark` in an `opening` grows as the page loads. A `waterline` lets one section run into the next |
+| **Think an experiment further** | It tried what your subject does. Its idea is taken to your subject, and built for this page |
 | **Take the idea** | The reason is right and the form is not |
 | **Make your own** | The moment comes from this subject. Often the best answer for the one thing a page is remembered by |
 | **Leave it out** | The still screen is stronger, or another part is already loud |

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: many-mouths</title>
+<!-- Kit idea "many-mouths", an experiment to think from and not a part to install. One sentence put together from words of six customers, each piece in its own type; pressing a piece sends its words to their places in that customer's full quote.
+     The engine: The piece stands in brackets inside the whole quote. When it is pressed, the boxes of its words are measured before and after and each word travels from one to the other; the rest appears outward from the words that were there. Back is the same with stand-ins. No library.
+     A step on from Inkwell, by Propagande, read about and not seen: many voices in one text. The whole design is made here. node kit.mjs show many-mouths says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat+Brush&family=Fjalla+One&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Syne:wght@700&family=Special+Elite&family=Figtree:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#d5c4f4;color:#1d1430;font:400 18px/1.4 Figtree,sans-serif;transition:background .6s}
+header{position:fixed;left:34px;right:34px;top:22px;display:flex;justify-content:space-between}#s{position:fixed;left:34px;right:34px;top:50%;translate:0 -50%;font-size:min(8.3vw,14.6vh);line-height:1.02;letter-spacing:-.025em}.js #s{visibility:hidden}
+#s button{font-size:inherit;line-height:inherit;letter-spacing:inherit;background:none;border:0;padding:0;display:inline;cursor:pointer;text-align:left;transition:opacity .35s}button.f:focus-visible{outline:3px solid #1d1430;outline-offset:4px}
+#s .f0,.f0{font-family:"Alfa Slab One",serif;color:#c4261d;font-size:.86em}#s .f1,.f1{font-family:"Fraunces",serif;font-style:italic;font-weight:500;color:#1b4b2f}#s .f2,.f2{font-family:"Fjalla One",sans-serif;color:#1c37c9;font-size:1.06em}#s .f3,.f3{font-family:"Caveat Brush",cursive;color:#b3157a;font-size:1.22em;letter-spacing:-.01em}#s .f4,.f4{font-family:"Special Elite",monospace;color:#3b2a1a;font-size:.85em;letter-spacing:-.05em}#s .f5,.f5{font-family:Syne,sans-serif;font-weight:700;color:#7a3d00;font-size:.9em;letter-spacing:-.05em}
+#q{position:fixed;left:34px;right:34px;top:50%;translate:0 -52%;font-size:min(5.5vw,9.4vh);line-height:1.12;letter-spacing:-.025em;visibility:hidden;max-width:17.5em}#q i{font-style:inherit;display:inline-block;white-space:pre}.op #s .f{opacity:0;pointer-events:none}.op #q{visibility:visible}
+#w{position:fixed;left:34px;right:34px;bottom:24px;display:flex;justify-content:space-between;align-items:end;min-height:44px}#w b{font-weight:500}#w button{white-space:nowrap;font:500 18px/1 Figtree,sans-serif;color:inherit;background:none;border:0;border-bottom:2px solid;padding:12px 0;cursor:pointer;visibility:hidden}.op #w button{visibility:visible}#w button:focus-visible{outline:2px solid #1d1430;outline-offset:4px}
+.ghost{position:fixed;left:0;top:0;transform-origin:0 0;white-space:pre;line-height:1.02;letter-spacing:-.025em;z-index:4;pointer-events:none}
+@media(max-width:700px){#s{left:18px;right:18px;font-size:13.6vw}#q{left:18px;right:18px;font-size:9.4vw}header,#w{left:18px;right:18px}header span{display:none}}
+</style></head>
+<body data-ff-idea="many-mouths">
+<header><b style="font-weight:500">Ridge &amp; Daughter, roofers</b><span>One sentence, six customers</span></header><div id="s"></div><div id="q" aria-live="polite"></div><div id="w"><span></span><button>Back to the sentence</button></div>
+<script>{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,S=$('#s'),Q=$('#q');
+// each voice owns one piece of the sentence; the piece stands in brackets inside the whole quote
+const V=[['Inês Prado','head of a school','#f2c8be','I have worked with builders for thirty years. [They came early,] which I had never seen, and swept the yard before the children arrived.'],['Tom Abell','keeps the parish church','#c9e2c4','My wife made tea and they [stayed for tea,] all four, and one of them mended the kettle.'],['Mara Lindqvist','architect','#c5d0ff','I sent them the drawing. They [argued twice,] politely, on the telephone, about eleven millimetres.'],['Joy','her first house','#ffc4e2','I did not understand a word of it, but they [were right both times] and they never once made me feel stupid!'],['R. Okafor','insurance','#e2d5bd','File closed. Storm of 9 February: neighbours lost tiles, [and the roof] on our side of the street did not lose one.'],['The Hallorans','a farm above Settle','#f4d8a4','We put a bucket under it every winter for nineteen years. It [has not leaked since.] We kept the bucket.']];
+const parts=V.map(v=>v[3].match(/^(.*?)\[(.*?)\](.*)$/).slice(1));S.innerHTML=V.map((v,i)=>`<button class="f f${i}" aria-label="${parts[i][1]} said by ${v[0]}, read the whole quote">${parts[i][1]}</button>`).join(' ');const B=[...S.children],W=$('#w span');W.innerHTML='Press any part to hear who said it.';let cur=-1,busy=0;
+const words=t=>t.split(/(\s+)/).filter(Boolean).map(w=>w.trim()?`<i>${w}</i>`:w).join('');
+function rects(el){const r=document.createRange();r.selectNodeContents(el);return[...r.getClientRects()].filter(q=>q.width>2)}
+function open(i){if(busy||cur===i)return;const from=wordBoxes(B[i]);cur=i;const[a,m,z]=parts[i];Q.innerHTML=`<span class="f${i}" style="font-size:1em">${words(a)}<span class="me">${words(m)}</span>${words(z)}</span>`;document.body.classList.add('op');document.body.style.background=V[i][2];W.innerHTML=`<b>${V[i][0]}</b>, ${V[i][1]}`;$('#w button').focus({preventScroll:true});S.inert=true;if(still)return;
+ const me=[...Q.querySelectorAll('.me i')],all=[...Q.querySelectorAll('i')],k0=all.indexOf(me[0]);
+ // the words that were already on screen travel to their own place in the quote, the rest is spoken outward from them
+ me.forEach((w,j)=>{const f=from[j],t=w.getBoundingClientRect();if(!f)return;const k=f.height/t.height;w.animate([{transform:`translate(${f.left-t.left}px,${f.top-t.top}px) scale(${k})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:820,delay:j*24,fill:'backwards',easing:'cubic-bezier(.7,0,.15,1)'})});
+ all.forEach((w,j)=>{if(me.includes(w))return;const d=j<k0?k0-j:j-k0-me.length+1;w.animate([{opacity:0,transform:`translateY(${j<k0?-.5:.5}em)`},{opacity:1,transform:'none'}],{duration:480,delay:520+d*42,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'})})}
+function wordBoxes(b){const n=b.firstChild,o=[];let p=0;for(const w of n.data.split(/(\s+)/)){if(w.trim()){const r=document.createRange();r.setStart(n,p);r.setEnd(n,p+w.length);o.push(r.getBoundingClientRect())}p+=w.length}return o}
+function close(){if(cur<0)return;const i=cur,me=[...Q.querySelectorAll('.me i')].map(w=>w.getBoundingClientRect());document.body.classList.remove('op');document.body.style.background='';cur=-1;W.textContent='Press any part to hear who said it.';S.inert=false;B[i].focus({preventScroll:true});if(still)return;const to=wordBoxes(B[i]),fs=getComputedStyle(B[i]);B[i].style.opacity=0;B[i].style.transition='none';busy=1;
+ const g=parts[i][1].split(/\s+/).map((w,j)=>{const e=document.createElement('span');e.className='ghost f'+i;e.textContent=w;e.style.fontSize=fs.fontSize;document.body.append(e);const r=e.getBoundingClientRect(),t=to[j],f=me[j];return e.animate([{transform:`translate(${f.left}px,${f.top}px) scale(${f.height/r.height})`},{transform:`translate(${t.left}px,${t.top+(t.height-r.height)/2}px)`}],{duration:620,fill:'both',easing:'cubic-bezier(.7,0,.15,1)'}).finished.then(()=>e)});Promise.all(g).then(a=>{B[i].style.opacity='';requestAnimationFrame(()=>{B[i].style.transition=''});a.forEach(e=>e.remove());busy=0});B.forEach((b,j)=>j!==i&&b.animate([{opacity:0},{opacity:1}],{duration:500,delay:180+Math.abs(j-i)*60,fill:'backwards'}))}
+B.forEach((b,i)=>{b.onclick=()=>open(i);b.onpointerenter=()=>B.forEach((x,j)=>x.style.opacity=j===i?'':.28);b.onpointerleave=()=>B.forEach(x=>x.style.opacity='')});$('#w button').onclick=close;addEventListener('keydown',e=>e.key==='Escape'&&close());
+document.fonts.ready.then(()=>{S.style.visibility='visible';if(!still)B.forEach((b,i)=>b.animate([{opacity:0,transform:'translateY(.3em)'},{opacity:1,transform:'none'}],{duration:600,delay:i*170,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'}))});
+}</script>
+</body>
+</html>

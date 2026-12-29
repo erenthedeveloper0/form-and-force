@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: shared-ground</title>
+<!-- Kit idea "shared-ground", an experiment to think from and not a part to install. Three coloured sheets can be slid about; where two or all three overlap the inks mix and the service that lives there writes its name in the middle.
+     The engine: Real elements with mix-blend-mode: multiply, turned a little and moved by springs. A coarse grid of points asks which sheets cover it; each combination keeps its points, and its name goes to the point of it that lies deepest, smaller if the ground is small. With three sheets there are seven combinations, and all seven need a true name.
+     A step on from Where Opportunity Takes Root, by Gladeye: photographs that multiply where they meet. The sheets one moves and the offer in the overlaps are made here. node kit.mjs show shared-ground says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#fff;color:#101010;font:400 18px/1.4 "Schibsted Grotesk",sans-serif}
+.sheet{position:fixed;left:0;top:0;mix-blend-mode:multiply;cursor:grab;touch-action:none;border:0;padding:0;will-change:transform}.sheet:active{cursor:grabbing}.sheet:focus-visible{outline:4px solid #101010;outline-offset:-10px}
+.l{position:fixed;left:0;top:0;z-index:3;pointer-events:none;font-weight:700;font-size:clamp(18px,2.5vw,40px);line-height:.98;letter-spacing:-.04em;text-align:center;white-space:pre;transition:opacity .25s,color .2s}.l.one{font-weight:500;font-size:clamp(16px,1.5vw,22px);letter-spacing:-.01em}.l.all{font-size:clamp(24px,3.7vw,62px)}
+p{position:fixed;left:30px;bottom:22px;margin:0;z-index:4;font-size:20px;max-width:32ch;min-height:2.8em;display:flex;align-items:end}b.k{position:fixed;left:30px;top:22px;z-index:4;font-weight:500}
+@media(max-width:700px){p,b.k{left:18px;right:18px}p{font-size:17px;bottom:14px}}
+</style></head>
+<body data-ff-idea="shared-ground">
+<b class="k">Lap, a studio for things that need three trades</b><p aria-live="polite"></p>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('body'));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,N=[['Drawing','#00a0b4',.40,.62,-7],['Building','#ff5a3c',.44,.56,5],['Writing','#ffd400',.52,.40,-2]];
+const L={1:['Drawing','Shapes, letters, colour. The part everyone sees.'],2:['Building','Code, wood or steel. The part that has to hold.'],4:['Writing','The words, and which of them can go.'],3:['Interfaces','Drawing and building: screens that feel made by one hand.'],5:['Books and\nposters','Drawing and writing: print that is read before it is admired.'],6:['Tools','Building and writing: small software that explains itself.'],7:['Whole\nproducts','All three at one table. This is what most people come for.']};
+const S=N.map(([n,c,w,h,r],i)=>{const e=document.createElement('button');e.className='sheet';e.style.background=c;e.setAttribute('aria-label',n+', move with the arrow keys');document.body.append(e);return{e,w,h,r:r*Math.PI/180,x:0,y:0,vx:0,vy:0,hx:0,hy:0,ox:0,oy:0}}),T={};for(const k in L){const s=document.createElement('span');s.className='l'+(k==7?' all':/^[124]$/.test(k)?' one':'');s.textContent=L[k][0];document.body.append(s);T[k]={e:s,x:0,y:0,on:0}}
+const P=document.querySelector('p');let W,H,ph,tl=0,m=null,say=0;
+function fit(){W=innerWidth;H=innerHeight;ph=W<700;const home=ph?[[.4,.36],[.62,.52],[.47,.62]]:[[.35,.42],[.62,.45],[.53,.68]];S.forEach((s,i)=>{s.W=ph?W*[.68,.62,.8][i]:W*s.w;s.H=ph?H*[.42,.4,.32][i]:H*s.h;s.hx=home[i][0]*W;s.hy=home[i][1]*H;s.e.style.width=s.W+'px';s.e.style.height=s.H+'px'})}
+const inside=(s,x,y)=>{const dx=x-s.x,dy=y-s.y,c=Math.cos(s.r),n=Math.sin(s.r);return Math.abs(dx*c+dy*n)<s.W/2&&Math.abs(-dx*n+dy*c)<s.H/2},code=(x,y)=>S.reduce((a,s,i)=>a|(inside(s,x,y)?1<<i:0),0);
+// the names sit in the middle of whatever ground is shared just now
+function place(){const g=ph?13:20,A={};for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g){const k=code(x,y);if(k){const a=A[k]||=[0,0,0,[]];a[0]++;a[1]+=x;a[2]+=y;a[3].push(x,y)}}for(const k in T){const t=T[k],a=A[k],ok=a&&a[0]*g*g>(ph?5200:15000);if(ok){let mx=a[1]/a[0],my=a[2]/a[0];
+   // a bent region: take the point of it that lies deepest
+   // its name is set smaller before it is left out
+   let best=-1,bx=mx,by=my;const pts=a[3];for(t.z of[1,.76,.58]){best=-1;for(let i=0;i<pts.length;i+=2*Math.max(1,Math.floor(pts.length/240))){const x=pts[i],y=pts[i+1];let d=0;const w=t.e.offsetWidth/2*t.z+8,h=t.e.offsetHeight/2*t.z+4;for(const[q,r]of[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]])d+=code(x+q*w,y+r*h)===+k?100:0;d-=Math.hypot(x-mx,y-my)*.14;if(d>best||best<0&&i===0){best=d;bx=x;by=y}}if(best>620)break}t.fit=best>620;const e=still||!t.on?1:.16;t.x+=(bx-t.x)*e;t.y+=(by-t.y)*e;t.on=1}else t.on=0;t.e.style.opacity=ok&&t.fit?(say&&say!=k?.45:1):0;t.e.style.transform=`translate(${t.x}px,${t.y}px) translate(-50%,-50%) scale(${t.z||1})`;t.e.style.color=k==7||k==3||k==5?'#fff':'#101010'}}
+const tell=k=>{if(k===say)return;say=k;P.textContent=k?L[k][1]:'Slide the sheets. What we do for you lies where they overlap.'};
+S.forEach((s,i)=>{let d=null;s.e.onpointerdown=e=>{d=[e.clientX-s.x,e.clientY-s.y];s.e.setPointerCapture(e.pointerId);s.held=1};s.e.onpointermove=e=>{if(d){s.x=e.clientX-d[0];s.y=e.clientY-d[1];s.ox=s.x-s.hx;s.oy=s.y-s.hy;if(still)rend()}};s.e.onpointerup=s.e.onpointercancel=()=>{d=null;s.held=0};s.e.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();s.ox+=k[0]*40;s.oy+=k[1]*40;if(still){s.x=s.hx+s.ox;s.y=s.hy+s.oy;rend()}}};s.e.onfocus=()=>tell(1<<i)});
+addEventListener('pointermove',e=>{m=[e.clientX,e.clientY];tell(code(...m))});tell(1);tell(0);
+const rend=()=>{S.forEach(s=>s.e.style.transform=`translate(${s.x-s.W/2}px,${s.y-s.H/2}px) rotate(${s.r}rad)`);place()};
+fit();if(still){S.forEach(s=>{s.x=s.hx;s.y=s.hy});document.fonts.ready.then(rend);addEventListener('resize',()=>{fit();S.forEach(s=>{s.x=s.hx+s.ox;s.y=s.hy+s.oy});rend()})}else{const from=[[-W*.5,H*.2],[W*1.5,H*.3],[W*.5,H*1.7]];S.forEach((s,i)=>{s.x=from[i][0];s.y=from[i][1]});addEventListener('resize',fit);let t0=0;
+requestAnimationFrame(function f(t){t0||=t;const dt=Math.min(.03,(t-tl)/1000);tl=t;S.forEach((s,i)=>{if(s.held||t-t0<i*260)return;const br=Math.sin(t/2600+i*2)*7;s.vx+=((s.hx+s.ox-s.x)*26-s.vx*7.4)*dt;s.vy+=((s.hy+s.oy+br-s.y)*26-s.vy*7.4)*dt;s.x+=s.vx*dt;s.y+=s.vy*dt});rend();requestAnimationFrame(f)})}
+}</script>
+</body>
+</html>

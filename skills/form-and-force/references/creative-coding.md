@@ -33,7 +33,7 @@ A coded visual belongs when it does one of these jobs better than any still imag
 
 It does not belong when the honest reason is "to look advanced". Test it: replace the canvas with a well-chosen still frame of itself. If nothing is lost that the visitor would feel, ship the still. How a surface answers the hand (its weight, its give, the second state under it) is part of the meaning: judge it from a strip (`motion_strip.mjs`), not from a still. WebGL is a medium. It is not a measure of creativity, and a page with none can outrank a page full of it.
 
-A quiet site almost never needs it; another may be built on it. Either way it needs a job from the table. For an object under good light, begin with the kit's `studio` ([kit.md](kit.md) §4).
+A quiet site almost never needs it; another may be built on it. Either way it needs a job from the table. For an object under good light, begin with the kit's `studio` ([kit.md](kit.md) §5).
 
 ## 2. The ladder of means
 

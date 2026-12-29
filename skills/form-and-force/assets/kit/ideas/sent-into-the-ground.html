@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: sent-into-the-ground</title>
+<!-- Kit idea "sent-into-the-ground", an experiment to think from and not a part to install. The page is cross-stitched; pressing the button sends a stitched rocket up through the cloth, and the last stitches that fall stay in it as THANK YOU.
+     The engine: The page is one grid of cells, and everything in it is a cell with a colour: borders, title, rocket, sparks. Sparks move freely and light the cell they are in, which cools down; so the picture can never leave the material. The words are a five-by-five alphabet.
+     A step on from Loopsii, by Stas Bondar, read about in the maker's article: fireworks answered a sent form. The cloth and the words that stay in it are made here. node kit.mjs show sent-into-the-ground says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#eee3cd}body{color:#7b1426;font:500 21px/1.4 Vollkorn,serif}canvas{position:fixed;inset:0;width:100%;height:100%}h2{position:absolute;clip-path:inset(50%)}
+#b{position:fixed;left:50%;translate:-50% 0;text-align:center}#b p{margin:0 0 18px;background:#eee3cd;padding:4px 12px}button{font:600 24px/1 Vollkorn,serif;color:#fff7e6;background:#b3182f;border:0;padding:20px 30px;cursor:pointer;outline:2px dashed #fff7e6;outline-offset:-8px}button:hover{background:#7b1426}button:focus-visible{box-shadow:0 0 0 4px #1f3d7a}
+@media(max-width:700px){body{font-size:18px}#b{width:92vw}button{font-size:20px;padding:20px 24px}}
+</style></head>
+<body data-ff-idea="sent-into-the-ground">
+<canvas aria-hidden="true"></canvas><h2>Harvest supper</h2><div id="b"><p>Saturday 10 October, one long table in the orchard. Bring your own chair.</p><button>Say you are coming</button><span role="status" style="position:absolute;clip-path:inset(50%)"></span></div>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('canvas'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d'),PAL=['','#b3182f','#1f3d7a','#d98a14','#2c7350'],DK=['','#6e0b1b','#0f2147','#8d5405','#12402b'];
+const FT={A:'0111010001100011111110001',B:'',E:'1111110000111101000011111',H:'1000110001111111000110001',K:'1000110010111001001010001',N:'1000111001101011001110001',O:'0111010001100011000101110',P:'1111010001111101000010000',R:'1111010001111101001010001',S:'0111110000011100000111110',T:'1111100100001000010000100',U:'1000110001100011000101110',V:'1000110001100010101000100',Y:'1000101010001000010000100',' ':'0'.repeat(25)};
+// the band at the foot and head: tree, bird, flower, as in an old sampler
+const M=['................................','.......1.......4......2.2.......','......111.....434....22222......','.....11311...44444...22322......','....1131311.4434344..22222...22.','...111111111.44444....222...2232','..11311311311..4.......4....2222','.1111111111111.4...4.4.4...22222','......414......4....444...222222','......414....4.4.4...4...2222222','......414.....444....4..22222.2.','......414......4.....4....3..3..','.....44444.....4.....4....3..3..','44444444444444444444444444444444','1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.'];
+let W,H,G,cw,ch,base,cloth,st,hot,P=[],T=[],phase=0,tl=0,mx=-99,my=-99,sent=0,rk=null,word=[];
+const put=(x,y,k)=>{if(x>=0&&y>=0&&x<cw&&y<ch)base[y*cw+x]=k};
+function text(s,y,k,z=1){const w=(s.length*6-1)*z,x0=Math.floor((cw-w)/2),o=[];[...s].forEach((l,i)=>{const b=FT[l];for(let r=0;r<5;r++)for(let q=0;q<5;q++)if(b[r*5+q]==='1')for(let u=0;u<z;u++)for(let v=0;v<z;v++)o.push([x0+(i*6+q)*z+u,y+r*z+v,k])});return o}
+function fit(){const d=Math.min(2,devicePixelRatio);W=innerWidth;H=innerHeight;const ph=W<700;G=ph?7:Math.max(10,Math.round(W/112));cw=Math.ceil(W/G);ch=Math.ceil(H/G);cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);base=new Uint8Array(cw*ch);hot=new Float32Array(cw*ch);st=new Uint8Array(cw*ch);
+ const off=Math.floor((cw%32)/2);for(let x=0;x<cw;x++)for(let r=0;r<15;r++){const k=+M[r][((x-off)%32+32)%32]||0;put(x,ch-17+r,k);if(r>12)put(x,ch-17+r,k)}for(let x=0;x<cw;x++){put(x,1,x%2?1:0);put(x,2,1);put(x,3,x%4<2?2:0);put(x,4,x%4>1?2:0);put(x,5,1);put(x,6,x%2?0:1)}
+ const two=cw<96,z=two?1:2,ls=two?['HARVEST','SUPPER']:['HARVEST SUPPER'],zz=two?Math.min(2,Math.floor(cw/42)||1):Math.floor((cw-4)/83);let y=Math.max(9,Math.round(ch*(ph?.13:.17)));const zq=Math.max(1,zz);ls.forEach(l=>{text(l,y,1,zq).forEach(p=>put(...p));y+=6*zq+1});
+ const box=$('#b'),by=(y+2)*G;box.style.top=by+'px';box.style.width=ph?'':'34em';const ty=Math.ceil((by+box.offsetHeight)/G)+3,av=ch-19-ty,tz=(!two&&av>12)?2:1;word=(two&&cw<62?['THANK','YOU']:['THANK YOU']).flatMap((l,i)=>text(l,Math.min(ty+Math.max(0,Math.floor((av-5*tz)/2))+i*7,ch-25),i%2?2:2,tz));
+ cloth=document.createElement('canvas');cloth.width=W*d;cloth.height=H*d;const g=cloth.getContext('2d');g.scale(d,d);g.fillStyle='#eee3cd';g.fillRect(0,0,W,H);for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const n=Math.sin(x*12.9+y*78.2)*43758.5%1;g.fillStyle=n>0?'#fff9':'#c9b58c30';g.fillRect(x*G+1,y*G+1,G-2,G-2);g.fillStyle='#b8a47c';g.beginPath();g.arc(x*G,y*G,G*.09,0,7);g.fill()}
+ for(let i=0;i<base.length;i++)if(base[i])cross(g,i%cw,Math.floor(i/cw),base[i],1);if(sent>1)word.forEach(([x,y,k])=>cross(g,x,y,k,1))}
+// one cross stitch: two threads, the upper one with a light edge
+function cross(g,x,y,k,s){const X=(x+.5)*G,Y=(y+.5)*G,r=G*.4*s,w=G*.3;g.lineCap='round';g.lineWidth=w;g.strokeStyle=DK[k];g.beginPath();g.moveTo(X-r,Y+r);g.lineTo(X+r,Y-r);g.stroke();g.strokeStyle=PAL[k];g.beginPath();g.moveTo(X-r,Y+r*.92);g.lineTo(X+r,Y-r*1.05);g.stroke();g.strokeStyle=DK[k];g.beginPath();g.moveTo(X-r,Y-r*.86);g.lineTo(X+r,Y+r*1.1);g.stroke();g.strokeStyle=PAL[k];g.beginPath();g.moveTo(X-r,Y-r);g.lineTo(X+r,Y+r);g.stroke();g.strokeStyle='#ffffff4d';g.lineWidth=w*.24;g.beginPath();g.moveTo(X-r*.8,Y-r*.95);g.lineTo(X+r*.75,Y+r*.6);g.stroke()}
+const dep=(x,y,k,h)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<cw&&y<ch){const i=y*cw+x;if(h>hot[i]){hot[i]=h;st[i]=k}}};
+function burst(x,y,n,k,v){for(let i=0;i<n;i++){const a=i/n*6.2832;P.push({x,y,vx:Math.cos(a)*v*(i%2?1:.62),vy:Math.sin(a)*v*(i%2?1:.62)*.92-4,k:i%2?k:3,l:1.5+Math.random()*.5})}}
+function go(){if(sent)return;sent=1;const r=$('button').getBoundingClientRect(),x=(r.left+r.width/2)/G,y=r.top/G;$('[role=status]').textContent='Thank you. There is a place for you at the table.';if(still){sent=2;$('button').textContent='You are on the list';fit();draw(0);return}rk={x,y,vy:-ch*.30,vx:0};$('button').textContent='You are on the list'}
+$('button').onclick=go;   // in a page: send first, and call this when the answer has come
+
+function sim(t,dt){for(let i=0;i<hot.length;i++)if(hot[i]>0)hot[i]=Math.max(0,hot[i]-dt*1.7);
+ if(rk){for(let s=0;s<4;s++){rk.y+=rk.vy*dt/4;rk.vy+=ch*.13*dt/4;rk.x+=Math.sin(rk.y*.5)*.12;dep(rk.x,rk.y,3,1);dep(rk.x+(Math.random()*2-1),rk.y+1,1,.8)}if(rk.y<ch*.2||rk.vy>-ch*.06){const{x,y}=rk;rk=null;burst(x,y,34,1,cw*.27);setTimeout(()=>burst(x-cw*.27,y+ch*.08,24,2,cw*.18),260);setTimeout(()=>burst(x+cw*.27,y+ch*.05,24,4,cw*.18),430);
+   // the last stitches to fall are the ones that stay
+   word.forEach(([a,b,k],i)=>T.push({x:x+(Math.random()-.5)*cw*.5,y:y+(Math.random()-.5)*ch*.2,tx:a,ty:b,k,d:1.1+Math.random()*1.2,q:0,s:Math.random()*6}))}}
+ for(const p of P){for(let s=0;s<3;s++){p.x+=p.vx*dt/3;p.y+=p.vy*dt/3;dep(p.x,p.y,p.k,Math.min(1,p.l))}p.vx*=Math.exp(-dt*1.5);p.vy=p.vy*Math.exp(-dt*1.2)+ch*.36*dt;p.l-=dt}P=P.filter(p=>p.l>0&&p.y<ch);
+ let done=T.length>0;for(const p of T){if(p.q>=1){p.x1=p.tx;p.y1=p.ty;continue}done=false;p.d-=dt;if(p.d>0)continue;p.q=Math.min(1,p.q+dt/1.5);const e=p.q*p.q*(3-2*p.q),x=p.x+(p.tx-p.x)*Math.pow(p.q,.8)+Math.sin(p.q*9+p.s)*3*(1-p.q),y=p.y+(p.ty-p.y)*e;p.x1=Math.round(x);p.y1=Math.round(y)}if(done){sent=2;T=[];fit()}}
+function draw(t){c.drawImage(cloth,0,0,W,H);if(!still){const R=6;const cx=Math.floor(mx/G),cy=Math.floor(my/G);for(let y=cy-R;y<=cy+R;y++)for(let x=cx-R;x<=cx+R;x++){if(x<0||y<0||x>=cw||y>=ch)continue;const l=Math.hypot(x-cx,y-cy);if(l>R)continue;const b=base[y*cw+x];if(b){const k=b===1?3:b===3?1:b===2?4:2;cross(c,x,y,k,1.05)}else if((x+y)%2===0&&l<R*.62&&!(sent>1)){c.globalAlpha=.5*(1-l/R);cross(c,x,y,3,.6);c.globalAlpha=1}}}
+ for(let i=0;i<hot.length;i++)if(hot[i]>.05){const h=hot[i];cross(c,i%cw,Math.floor(i/cw),st[i],h>.55?1.06:h>.28?.62:.3)}for(const p of T)if(p.x1!=null)cross(c,p.x1,p.y1,p.k,1)}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('resize',()=>{fit();still&&draw(0)});
+document.fonts.ready.then(()=>{fit();if(still)draw(0);else requestAnimationFrame(function f(t){const dt=Math.min(.033,(t-tl)/1000);tl=t;sim(t,dt);draw(t);requestAnimationFrame(f)})});
+}</script>
+</body>
+</html>

@@ -77,16 +77,29 @@ The six votes cost $1.77. One session was lost when the program around it was cl
 
 ## Since 0.6.0
 
-**Not run.** The changes of 0.6.1 (movement, the moment, the new parts, the stronger `look`), of 0.7.0 (a kit of 70 entries where there were 119, a search that can say "nothing", references that begin with what is there), of 0.7.1 (surfaces, whole screens, a walk through the kit before the plan) of 0.7.2 (a kit that is easier to find, joins and details that `look` shows, the question about a reference), of 0.7.3 (what runs through a whole site) and of 0.8.0 (directions that work differently, a signature that is built first) were judged by their maker from pictures and filmstrips, while pages were built by hand: three each for 0.6.1, 0.7.1, 0.7.2, 0.7.3 and 0.8.0 ([examples](../../examples/README.md)) and three for 0.7.0 ([decisions](decisions.md#070-less-and-better)). That finds faults. It is not evidence that a one-line prompt gives a better page than before. These commands would say:
+**Not run.** The changes of 0.6.1 (movement, the moment, the new parts, the stronger `look`), of 0.7.0 (a kit of 70 entries where there were 119, a search that can say "nothing", references that begin with what is there), of 0.7.1 (surfaces, whole screens, a walk through the kit before the plan) of 0.7.2 (a kit that is easier to find, joins and details that `look` shows, the question about a reference), of 0.7.3 (what runs through a whole site), of 0.8.0 (directions that work differently, a signature that is built first) and of 0.9.0 (experiments, a question before the plan) were judged by their maker from pictures and filmstrips, while pages were built by hand: three each for 0.6.1, 0.7.1, 0.7.2, 0.7.3, 0.8.0 and 0.9.0 ([examples](../../examples/README.md)) and three for 0.7.0 ([decisions](decisions.md#070-less-and-better)). That finds faults. It is not evidence that a one-line prompt gives a better page than before. These commands would say:
 
 ```bash
 python3 tooling/side_by_side.py build --arm vanilla --brief agency --confirm-paid --ceiling 10                # billed
-python3 tooling/side_by_side.py build --arm plugin --tag 0.8.0 --brief agency --confirm-paid --ceiling 10     # billed
+python3 tooling/side_by_side.py build --arm plugin --tag 0.9.0 --brief agency --confirm-paid --ceiling 10     # billed
 python3 tooling/side_by_side.py shoot --brief agency                                                          # free
-python3 tooling/side_by_side.py judge --pair vanilla 0.8.0 --brief agency --confirm-paid --ceiling 10         # billed
+python3 tooling/side_by_side.py judge --pair vanilla 0.9.0 --brief agency --confirm-paid --ceiling 10         # billed
 ```
 
-For 0.8.0 against an older version, build the second page with `--plugin <a copy of 0.7.3> --tag 0.7.3` and judge that pair: it is the one that says whether sessions choose braver directions by themselves. Since 0.8.0 the judges also write down what somebody would still tell a friend about each page tomorrow; the judgements printed above were made without that question. They see still pictures only. A page that is remembered for what one *does* there is judged by half, so for such a pair somebody should open both. Whether the smaller kit helps is asked by a copy of 0.6.1 in the same way, whether its new parts do by one of 0.7.0, and whether a better search and the joins do by one of 0.7.1. In a session without a person nobody answers the question about a reference, and the skill goes on as after *skip*.
+For 0.9.0 against the version before it, build the second page with `--plugin <a copy of 0.8.0> --tag 0.8.0` and judge that pair: it says whether the experiments widen the choice. A copy of 0.7.3 says whether sessions choose braver directions by themselves. Since 0.8.0 the judges also write down what somebody would still tell a friend about each page tomorrow; the judgements printed above were made without that question. They see still pictures only. A page that is remembered for what one *does* there is judged by half, so for such a pair somebody should open both. Whether the smaller kit helps is asked by a copy of 0.6.1 in the same way, whether its new parts do by one of 0.7.0, and whether a better search and the joins do by one of 0.7.1. In a session without a person nobody answers the question about a reference, and the skill goes on as after *skip*.
+
+### What was compared for nothing
+
+Everything about 0.9.0 that can be asked without a paid session was asked of 0.8.0 as well, on the same day, on the same machine:
+
+| Asked | 0.8.0 | 0.9.0 |
+|---|---|---|
+| The 285 wishes of `kit_needs.json` that were there before | | 267 are answered exactly as before. 14 name a place of a page that 0.8.0 did not know (what is offered, who they are, the proof, what to do), and get what stands there. 4 have the word *people* in them, which used to mean a page about a team. No part that was right has left an answer |
+| Reading the whole kit once (`kit.mjs look`) | 2,200 words | 3,000 words |
+| The core text | 1,933 words | 1,980 words |
+| The package | 209 files, 5.0 MB | 234 files, 5.6 MB |
+
+Fourteen requests as people write them, from "make me a portfolio website" to "write a SQL migration", were given to the hook of both versions, and what the sites among them need was asked of the search. The hook answers all fourteen alike, except one that it now hears: "add a testimonials section to src/pages/index.astro". Two wishes missed what was there for them and were mended ([decisions](decisions.md#090-experiments-to-think-further)). That shows what a session would find. What it would make of it, only a session shows.
 
 ## Going on
 

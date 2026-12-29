@@ -6,10 +6,11 @@ What happens between your sentence and the finished page, and which part of Form
 your prompt
    │  hook: "this is design work, load the skill"
    ▼
-SKILL.md ── about 1,900 words, always read
+SKILL.md ── just under 2,000 words, always read
    │
    ├─ one question   a new site only: a reference from Awwwards, a direction of its own, or skip
-   ├─ direction      the site everybody would get, then three that work in other ways; a walk through the kit; one is chosen
+   ├─ direction      the site everybody would get, then three that work in other ways; a walk through the kit;
+   │                 one is chosen, and it has to have a signature
    ├─ references     search the library, open a few screens, watch a movement
    ├─ material       photographs, surfaces, models, drawings, a lit stage
    ├─ plan           what the scroll is, screens, what goes on from each into the next; the kit is asked
@@ -28,7 +29,7 @@ The core text is read then. The other files under `references/` are read one at 
 
 ## Direction
 
-Claude first says to itself which site everybody would get from this brief, and does not make that one. Then it thinks of three that *work* differently: how one gets round, what the scroll does, what type and pictures do, what answers the first touch. One of the three goes as far as the subject can bear. With all three in hand and none chosen it reads through the kit, a line for each entry, because a part can make a direction stronger or show that something is possible. It chooses the one somebody would tell a friend about. What happens there and nowhere else is the **signature**. This happens in its head; ask for it if you want to choose yourself. What you have already decided is the direction: a doubt about it is said once, and then it is built as well as it can be. → [Direction](guides/direction.md)
+Claude first says to itself which site everybody would get from this brief, and does not make that one. Then it thinks of three that *work* differently: how one gets round, what the scroll does, what type and pictures do, what answers the first touch. One of the three goes as far as the subject can bear. With all three in hand and none chosen it reads through the kit, a line for each entry, because a part can make a direction stronger or show that something is possible. It chooses the one somebody would tell a friend about. What happens there and nowhere else is the **signature**. Before the plan it is asked whether there is one: something distinctive, about this subject, that a visitor meets early. If all there is would be a usual hero, a menu, a gallery and a reveal, the plan waits and the directions are thought again. This happens in its head; ask for it if you want to choose yourself. What you have already decided is the direction: a doubt about it is said once, and then it is built as well as it can be. → [Direction](guides/direction.md)
 
 ## References
 
@@ -44,7 +45,7 @@ Before there is a layout there is something to look at. `assets.mjs` searches op
 
 ## Building
 
-Claude writes the page in your stack, and the signature before anything else, alone, with real material. If it does not hold after two honest tries it is made smaller, not safer. The kit has been walked through for the direction; while the page is planned it is asked again, for all screens and joins at once: living type, a gallery with weight, an opening, a wall one goes through. It says in a line each what the likely parts do. It is small, and `kit.mjs find` says so when it has nothing. `kit.mjs look` shows the parts moving, as pictures. Then it does whichever makes the better page: take the part, change it, put two together, keep only its idea, or write its own. A part is never used because it is there, and what a page is remembered for is often made for that page alone. → [The kit](reference/kit.md), [Motion](guides/motion.md)
+Claude writes the page in your stack, and the signature before anything else, alone, with real material. If it does not hold after two honest tries it is made smaller, not safer. The kit has been walked through for the direction; while the page is planned it is asked again, for all screens and joins at once: living type, a gallery with weight, an opening, a wall one goes through. It says in a line each what the likely parts do. It is small, and `kit.mjs find` says so when it has nothing. Under the parts it names experiments that have tried something near: what one takes from those is the thought, and the page gets its own building. `kit.mjs look` shows the parts moving, as pictures. Then it does whichever makes the better page: take the part, change it, put two together, keep only its idea, or write its own. A part is never used because it is there, and what a page is remembered for is often made for that page alone. → [The kit](reference/kit.md), [Motion](guides/motion.md)
 
 ## Looking
 

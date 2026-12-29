@@ -13,6 +13,8 @@ A prompt such as "make a website for my AI company" is underspecified on purpose
 5. **Judge them.** Would somebody tell a friend about it, and what would they say? Is it felt before it is understood? Does it last for a page? Does it fit the visitor? Can it be made to look right? That comes last on purpose: it decides how *much* is made, not which idea.
 6. **Take one, and turn it into decisions** about light, pictures, type, space, movement, the signature, and two things the site will not do.
 
+Then one question stands before the plan: *is there one thing here that is truly distinctive, belongs to this subject and is met early?* A usual hero, a menu, a gallery and a reveal on scroll may stand round it. If they are all there is, Claude goes back to the third step instead of planning, because a plan does not repair it.
+
 ## The signature
 
 What people describe to a friend is what *happened* on a page: "there is this site where you…". It is found, not picked from a list of effects: take the subject's verb (it pours, folds, listens, is weighed), take a piece of the page that has to be there anyway (the name, the price, the list, the seam between two sections), and let the one happen to the other. A piano tuner *listens*, so each line of the list of services is a string that comes true when it is pointed at. A law firm *finds the sentence*, so the page is dense text with one clause underlined, and nothing moves at all.
@@ -21,7 +23,11 @@ It can reach differently far. It can be one **moment**; a **behaviour** that the
 
 It is tested with five questions. Would it make sense for another business? Does the still picture of it hold? Does it delay what somebody came for? Is it still pleasant the tenth time? Does a thumb get something of the same worth? The right size is as far as this subject and this visitor can bear, made perfectly. For a clinic that may be how calmly the telephone number stands there. When time runs short, the number of things is cut and never the idea.
 
-Where it comes from is open. A part of the kit can be it, changed or joined with another, and often nothing in the kit is, and it is made for this site alone. The [three examples of 0.8.0](../../examples/README.md#hedda-amsel) were made that way: a sentence whose words cross as it is translated, a page that does what one says to it, and a page that is cut open with a knife.
+Where it comes from is open. A part of the kit can be it, changed or joined with another, and often nothing in the kit is, and it is made for this site alone. The [three examples of 0.8.0](../../examples/README.md#hedda-amsel) were made that way: a sentence whose words cross as it is translated, a page that does what one says to it, and a page that is cut open with a knife. So were two of the [three sites of 0.9.0](../../examples/0.9.0/README.md), a bath one walks through and an essay with holes in it. The third is one wire that is bent into everything: it lies on a part of the kit, and thinks one of its experiments further.
+
+### When the verb gives nothing
+
+Then it helps to turn round something that every page has. The skill lists nine such turns, taken from the strongest experiments of the kit without their objects: the page's own furniture does the subject's work; the wait is an attitude and not an amount; what was needed to make it stays and is used; one thing stays while everything in it changes; the proof is the picture of the offer; the words do it; where two meet is the content; what the visitor did stays in the thing; it has weight, and falls back. Each has room for a thousand sites, and none says what a site looks like.
 
 ## An example
 

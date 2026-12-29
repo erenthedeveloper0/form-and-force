@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: one-line-many-verbs</title>
+<!-- Kit idea "one-line-many-verbs", an experiment to think from and not a part to install. One unbroken line is a kettle; with the next phrase it springs into spectacles, a boat, a roof, a gull, and never breaks between them.
+     The engine: Every drawing is a list of points from edge to edge, resampled to the same 420 points at equal steps along its length, so point 200 of the kettle knows its place in the boat. Each point is a spring with its own stiffness along the line, which is what makes it whip. The hand pushes points aside when they are drawn, not where they rest.
+     A step on from Fine Acts, by HOLOGRAPHIK: one short verb to a screen. The single line and all of its drawings are made here. node kit.mjs show one-line-many-verbs says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#1a35d6}body{margin:0;color:#fff;font:500 18px/1.4 "Rethink Sans",sans-serif}#run{height:560vh}#s{position:sticky;top:0;height:100vh;overflow:hidden;background:#1a35d6;transition:background .7s cubic-bezier(.4,0,.2,1)}canvas{position:absolute;inset:0;width:100%;height:100%}
+h2{position:absolute;left:34px;top:24px;margin:0;font-weight:700;font-size:min(10.4vw,19vh);line-height:.92;letter-spacing:-.06em;display:grid;grid-template-columns:auto 1fr;column-gap:.24em}h2>span{display:grid}h2 b{font-weight:700;grid-area:1/1;opacity:0;transform:translateY(.5em);transition:opacity .25s,transform .6s cubic-bezier(.16,1,.3,1)}h2 b.on{opacity:1;transform:none;transition-delay:.18s}
+.f{position:absolute;left:36px;right:36px;bottom:22px;display:flex;justify-content:space-between;align-items:center}a{color:inherit;white-space:nowrap;text-underline-offset:5px;padding:8px 0}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:700px){h2{left:18px;right:18px;font-size:15.2vw;grid-template-columns:1fr}.f{left:18px;right:18px;font-size:16px}}
+</style></head>
+<body data-ff-idea="one-line-many-verbs">
+<div id="run"><div id="s"><canvas aria-hidden="true"></canvas><h2><i style="font-style:normal">We</i><span></span></h2><div class="f"><span>Kin &amp; Co., repair shop, Ullapool</span><a href="#bring">Bring something in</a></div></div></div>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('#run'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d');
+// five drawings, each one unbroken line that comes in at the left edge and leaves at the right; a repeated point makes a corner
+const D=[['mend the kettle,','#1a35d6',[-90,85,-20,85,26,85,19,75,18,62,9,55,0,42,-5,35,5,33,13,42,24,46,32,39,41,36,41,36,43,29,50,26,57,29,59,36,59,36,50,38,41,36,30,36,24,26,30,11,50,4,70,11,76,26,68,38,68,38,79,47,86,62,82,77,75,85,75,85,50,85,26,85,75,85,110,85,190,85]],
+['find the glasses,','#e23d1f',[-90,70,-30,66,2,54,10,41,28,35,44,42,49,56,42,70,24,74,9,66,6,52,14,39,30,35,45,42,52,45,60,42,74,35,92,40,99,54,93,68,76,74,59,66,55,52,62,40,78,34,95,40,106,46,130,34,190,30]],
+['caulk the boat,','#0c7a5a',[-90,76,-60,70,-30,77,-8,70,4,64,4,64,18,82,48,88,80,82,97,62,97,62,50,66,46,62,47,34,48,4,48,4,66,20,79,42,82,56,82,56,49,57,48,30,47,8,34,26,22,46,18,57,18,57,45,58,47,66,60,66,97,62,97,62,112,70,136,76,160,69,190,75]],
+['fix the roof,','#7a2bbf',[-90,88,0,88,12,88,12,88,12,48,12,48,0,52,0,52,50,8,50,8,70,26,70,26,70,12,70,12,81,12,81,12,81,36,81,36,100,52,100,52,88,48,88,48,88,88,88,88,62,88,62,88,62,58,62,58,43,58,43,58,43,88,43,88,62,88,110,88,190,88]],
+['feed the gull.','#a86400',[-90,90,20,90,48,90,48,90,47,72,42,65,26,62,4,56,-6,52,-6,52,14,46,34,45,50,52,58,48,44,38,40,34,52,24,58,13,68,8,78,12,80,17,96,21,96,21,80,25,77,34,76,48,68,60,57,67,57,67,58,90,58,90,72,90,120,90,190,90]]];
+$('h2 span').innerHTML=D.map(d=>`<b>${d[0]}</b>`).join('');$('h2').setAttribute('aria-label','We '+D.map(d=>d[0]).join(' '));const bs=[...document.querySelectorAll('b')],N=420;
+// smooth the points, then lay N of them at equal steps along the line
+const S=D.map(([, ,p])=>{const q=[];for(let i=0;i<p.length;i+=2)q.push([p[i],p[i+1]]);const o=[];for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],d=q[i+1],e=q[Math.min(q.length-1,i+2)],k=.5;for(let t=0;t<24;t++){const u=t/24,u2=u*u,u3=u2*u,same=(m,n)=>m[0]===n[0]&&m[1]===n[1];const ta=[0,1].map(j=>same(a,b)?(d[j]-b[j])*.6:(d[j]-a[j])*k*.86),tb=[0,1].map(j=>same(d,e)?(d[j]-b[j])*.6:(e[j]-b[j])*k*.86);o.push([0,1].map(j=>(2*u3-3*u2+1)*b[j]+(u3-2*u2+u)*ta[j]+(-2*u3+3*u2)*d[j]+(u3-u2)*tb[j]))}}o.push(q[q.length-1]);let L=[0];for(let i=1;i<o.length;i++)L.push(L[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]));const T=L[L.length-1],r=[];let j=0;for(let i=0;i<N;i++){const s=i/(N-1)*T;while(j<L.length-2&&L[j+1]<s)j++;const f=(s-L[j])/(L[j+1]-L[j]||1);r.push([0,1].map(k=>o[j][k]+(o[j+1][k]-o[j][k])*f))}return r});
+let W,H,p=0,q=0,cur=-1,intro=still?1:0,tl=0,mx=-1e4,my=0;const P=S[0].map(v=>[...v]),V=P.map(()=>[0,0]);
+const fit=()=>{const d=Math.min(2,devicePixelRatio);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+function draw(t,dt){c.clearRect(0,0,W,H);const ph=W<700,k=(ph?Math.min(W*.0078,H*.0052):Math.min(H*.0066,W*.0044)),ox=ph?W*.5-48*k:W*.6-48*k,oy=(ph?H*.86:H*.9)-88*k,T=S[cur];
+ for(let i=0;i<N;i++){const a=P[i],v=V[i],lag=still?1:46+30*Math.sin(i*.021+cur*2);for(let j=0;j<2;j++){if(still)a[j]=T[i][j];else{v[j]+=((T[i][j]-a[j])*lag-v[j]*(9.5+3*Math.sin(i*.05)))*dt;a[j]+=v[j]*dt}}}
+ c.beginPath();const m=Math.floor(N*intro);let lx,ly;for(let i=0;i<m;i++){let x=ox+P[i][0]*k,y=oy+P[i][1]*k;if(P[i][0]<-20)x=ox-20*k+(P[i][0]+20)*(W/70);if(P[i][0]>112)x=ox+112*k+(P[i][0]-112)*(W/70);const g=Math.exp(-((x-mx)**2+(y-my)**2)/9000)*22,a=Math.atan2(y-my,x-mx);x+=Math.cos(a)*g;y+=Math.sin(a)*g;if(!still)y+=Math.sin(i*.09+t/700)*.8;i?c.lineTo(x,y):c.moveTo(x,y);lx=x;ly=y}
+ c.strokeStyle='#fff';c.lineWidth=Math.max(4,k*1.35);c.lineJoin=c.lineCap='round';c.stroke();if(intro<1){c.fillStyle='#fff';c.beginPath();c.arc(lx,ly,k*2,0,7);c.fill()}
+ if(cur===4){eye=Math.min(1,eye+dt*2+(still?1:0))}else eye=0;if(eye>.5){c.fillStyle='#fff';c.beginPath();c.arc(ox+70*k,oy+16*k,k*1.5,0,7);c.fill()}}
+let eye=0;function set(i){if(i===cur)return;cur=i;bs.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-hidden',j!==i)});$('#s').style.background=D[i][1]}
+const pos=()=>Math.min(D.length-1,Math.floor(Math.max(0,scrollY/($('#run').offsetHeight-innerHeight))*D.length*.999));
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});fit();set(pos());if(still){const f=()=>{set(pos());draw(0,0)};f();addEventListener('scroll',f);addEventListener('resize',()=>{fit();f()})}else{addEventListener('resize',fit);requestAnimationFrame(function f(t){const dt=Math.min(.025,(t-tl)/1000);tl=t;intro=Math.min(1,intro+dt/1.5);set(pos());draw(t,dt);requestAnimationFrame(f)})}
+}</script>
+</body>
+</html>

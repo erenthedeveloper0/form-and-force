@@ -190,7 +190,7 @@ class Loader(unittest.TestCase):
         self.assertIn("useLayoutEffect(() => scope(ref.current), [])", shown)
         self.assertIn("parts: { 'tall-lines': tallLines }", shown)
         self.assertNotIn(".then((", shown, "an effect that waits for a promise leaks when it is left early")
-        section = re.search(r"## 2\. Loading.*?\n## 3", text("references", "kit.md"), re.S).group(0)
+        section = re.search(r"## 3\. Loading.*?\n## 4", text("references", "kit.md"), re.S).group(0)
         self.assertIn("useLayoutEffect(() => scope(", section)
         self.assertNotIn(".then((", section)
 

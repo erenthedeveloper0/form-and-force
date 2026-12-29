@@ -2,6 +2,36 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.9.0] - 2026-12-29
+
+Experiments to think further. The kit held parts that are ready and screens to take apart, and both answer the question *what can I use?* This release adds twenty-four pieces that answer another one: *how far can an ordinary part of a page go when the subject does its work?* A loader that turns round to look at the visitor, a footer that is a shutter one pulls up, a clock whose hands sweep the guests about. None of them is a template, and none can be installed. What is taken from one is its thought, and the page gets a building of its own.
+
+What was found, what was decided and what was given up is in [decisions](docs/development/decisions.md#090-experiments-to-think-further). **It has not been compared blind**, neither with 0.8.0 nor with Claude alone.
+
+### Added
+- **24 experiments**, a third kind of entry in the kit ([the list](docs/reference/kit.md#experiments)), for the opening, the bar, the first screen, who they are, what they offer, the work, the proof, what to do, and the end. Each says how its engine works, three other things it could be, what is weak in it, what makes it dull, and how to prove it.
+- **How far each kind has come** stands in the catalogue and in `kit.mjs show`: a checked part, a complete section, or an experiment. The experiments were played at two widths and with reduced motion, and that is all.
+- **Nine turns** for the moment when a subject's verb gives no idea: what the experiments have in common when their objects are taken away.
+- **A question before the plan**: is there one thing here that is truly distinctive, belongs to this subject and is met early? If all there is would be a usual hero, a menu, a gallery and a reveal, the directions are thought again.
+- **`kit.mjs find` knows four more places of a page**: what is offered, who they are, the proof, and what the visitor should do.
+- **`studio` hands its scene `wake()`**, for a thing that moves only while somebody touches it.
+- **Three websites** made with this version ([examples](examples/0.9.0/README.md)): a public bath whose rooms stand in one line, each warmer than the last, and one walks through; an essay about broken noses that has holes in it; and one metre of wire that is bent into everything the page needs. Two took nothing from the kit. One lies on a part of it and thinks an experiment further. Each says what is weak in it.
+
+### Changed
+- **`kit.mjs look` lists the experiments apart from the parts**, and draws a fifth picture. `find` names them under its answer, never in it.
+- **`kit.mjs add` refuses an experiment**, and `kit.mjs check` fails on a page that still is one.
+- The core text has 1,980 words (0.8.0: 1,933). What came in took the place of something.
+- The package has 5.6 MB (0.8.0: 5.0 MB).
+
+### Fixed
+- **The hook hears "add a testimonials section to src/pages/index.astro"**. It heard "to our homepage" and not the name of a file.
+- `kit.mjs find` took every wish with the word *people* for a page about a team, and did not hear that "a hero nobody else has" asks for something unusual.
+- `assets.mjs get`: one picture that is refused no longer costs all the others, "too many requests" is waited for as long as the collection asks, and the contact sheet shows each picture whole.
+- `ARCHITECTURE.md` counted ten example pages where there were sixteen, and `CONTRIBUTING.md` said that the kit holds no photograph.
+
+### Upgrading
+Nothing to do. Parts and sections are what they were, and parts that a project has keep working. `kit.mjs find --json` with several needs has one more field, `ideas`.
+
 ## [0.8.0] - 2026-12-27
 
 How a site works, before what it looks like. The skill made pages that were well made and expected, and this release looks for the reason in its own texts. It was there: three directions had to look different and never to *work* differently, the kit was read after the choice had been made, and what could be made safely decided what was made. All thirteen example sites open with one picture to the edges. This release changes the point at which a direction is chosen, and adds no stage, no gate and no part.
