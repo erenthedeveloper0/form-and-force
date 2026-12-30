@@ -74,6 +74,10 @@
    ],
    "job": "Leaving a page, a cover in the page's colour comes over it in one of six shapes (a straight edge, cloth, a wave, strips, a hole that closes on what was pressed, a slit); the next page opens under it and it goes. Or the picture that was pressed travels into the next page by itself. Works across documents and, by one call, in an app's router; never waits more than 1.2 s.",
    "principle": "Moving between pages is one movement with one direction, so a site of many pages feels like one place.",
+   "means": "leaves, arrives, passes on, opens, closes, curtain falls; continuity, threshold, direction; calm, composed; theatre, hotel, house of many rooms",
+   "about": [
+    "passage"
+   ],
    "needs": "A site of more than one page, and the one-line head script on every page that should open covered (kit.mjs show page-transition).",
    "not": "Do not add it to a one-page site, or where people go back and forth quickly",
    "reduced": "Links navigate at once; no page opens covered.",
@@ -115,6 +119,11 @@
    ],
    "job": "The page is a wall, and something is cut through it: a word, a mark, a window. The wall has a thickness, its cut edge catches the light, and the scroll carries the reader through the opening into the picture behind; or, played backwards, out of the picture until it is what one sees through the window.",
    "principle": "What is behind is seen first, small and through a shape that means something, and then one is in it.",
+   "means": "enters, crosses, goes inside, opens a door, gets to the other side; threshold, secret behind a wall, curiosity, invitation; grand, slow, solemn; locksmith, museum, architect, cave, cathedral",
+   "about": [
+    "passage",
+    "hidden"
+   ],
    "needs": "One picture that holds up at full screen, and an opening with a reason: the name, the mark, a door that exists.",
    "not": "Not with a long word: the opening gets too small to see anything; Not as decoration for a picture that has no place",
    "reduced": "The word stands on the page in the picture’s own pixels, the picture under it.",
@@ -177,6 +186,10 @@
    ],
    "job": "A row of work seen in one camera move. The camera travels sideways past pictures that stand at different distances: what is near goes by quickly and in front, what is far drifts behind it, and a line of type can stand between them. Every piece has its own height and its own moment in the middle.",
    "principle": "A set is told as one walk: distance decides what matters, and nothing repeats a cell.",
+   "means": "walks, passes by, travels, strolls, accompanies; street, landscape, distance, near and far; cinematic, wide, unhurried; railway, ferry, film maker, market, promenade",
+   "about": [
+    "passage"
+   ],
    "needs": "Five pieces or more that differ in shape, and some that may stand small; a cut-out or two for the front.",
    "not": "Not for a catalogue that has to be compared: use a list; Not beside a second sideways scene",
    "reduced": "A row that is scrolled by hand.",
@@ -238,6 +251,11 @@
    ],
    "job": "A cut-out thing falls, turns and can be pushed through a block of running text, and in every frame the lines are set again round its real outline, left and right of it.",
    "principle": "The words are the material and the thing is what happens to them: both are read as one.",
+   "means": "makes room, gives way, disturbs, swims, crawls, drops in; interruption, guest, nature among words; playful, alive, literary; insects, fish, poetry, magazine",
+   "about": [
+    "voice",
+    "play"
+   ],
    "needs": "A cut-out with a clear outline on a transparent ground, and one text of sixty words or more that is about it.",
    "not": "Not with links inside the text; Not for a text that has to be read quickly; One on a page",
    "reduced": "The thing rests halfway along its path and the text is set round it once, at its full size.",
@@ -288,6 +306,10 @@
    ],
    "job": "A line of type hangs on a rope between two points. The rope is real enough to swing when the page is scrolled, to blow in a wind and to be pulled by the hand, and the letters ride on it.",
    "principle": "One line gets a weight and answers the hand: it is a thing on the page, not a caption.",
+   "means": "hangs, carries, holds, bends under weight, swings, balances, strains; load, tension, gravity, a string; light, physical, playful; structural engineer, circus, sailor, laundry, climber, bridge, instrument",
+   "about": [
+    "weight"
+   ],
    "needs": "A short line, two to five words, in a heavy face; something that hangs, or a voice that may be light.",
    "not": "Not for a sentence that has to be read at once; Not for a serious notice; Three on a page at the most, together",
    "reduced": "The line hangs in its curve, still.",
@@ -337,6 +359,7 @@
    ],
    "job": "The menu divides the whole screen among the chapters. Each is a band from edge to edge; the one under the hand or the focus takes height from the others, and its picture opens along it. The bands are drawn across the page one after another from the side the button is on, and go back into it.",
    "principle": "The site is shown at once, in as many parts as it has, and each part says why one would go there.",
+   "means": "opens out, offers, sorts; choice, variety, a house with several rooms; colourful, clear; hotel, school, festival",
    "needs": "Three to seven chapters, each with one fact worth going for; a colour or a picture for each.",
    "not": "Not for a shop with forty categories; Not where three plain links in the header are enough",
    "reduced": "Opens and closes at once.",
@@ -391,6 +414,11 @@
    ],
    "job": "One picture frame stays with the reader through two to six scenes: between scenes it travels to another seat on the screen, changes what it shows on the way, and the words change around it.",
    "principle": "The subject is the actor and the page is the stage: continuity of one object carries a story that would otherwise be a stack of sections.",
+   "means": "accompanies, travels, plays many parts, changes, returns; main character, loyalty, one thing seen again and again, life of an object; cinematic, focused, elegant; auction house, product, actor, tool, instrument",
+   "about": [
+    "stage",
+    "passage"
+   ],
    "needs": "Two to six pictures of one subject and a sentence for each.",
    "not": "Do not give every scene the same split layout; the seats are the composition. For one picture and one join, CSS does it: references/motion-craft.md section 10",
    "reduced": "The scenes as ordinary sections, each with its own picture.",
@@ -450,6 +478,10 @@
    ],
    "job": "A marker moves along a drawn route as the page is scrolled, the route inks in behind it, each place says what happens there, and the view travels close before drawing back to show the whole way.",
    "principle": "A journey is read in its own order and at its true distances, on the real drawing.",
+   "means": "leads, guides, journeys, follows, delivers, climbs, migrates, arrives; route, stages, patience, origin and destination, step by step; steady, adventurous; mountain guide, courier, river, expedition, supply chain, migration, pilgrimage",
+   "about": [
+    "passage"
+   ],
    "needs": "A route that exists (a river, a delivery, a circuit of air), drawn as one SVG path, with three to seven places on it.",
    "not": "Do not draw a decorative squiggle and hang features on it",
    "reduced": "The whole route drawn, every place listed.",
@@ -506,6 +538,12 @@
    ],
    "job": "A collection is laid out on a surface bigger than the screen; the visitor pushes it about, a throw carries on and settles, the keyboard goes from piece to piece, and one button turns it into a list.",
    "principle": "Things lie where they belong to each other, so looking round is the way in and nothing is below a fold.",
+   "means": "rummages, wanders, collects, spreads out, discovers, forages; curiosity, abundance, disorder, a table full of finds; free, playful, rich; secondhand shop, flea market, archive, collector, workshop",
+   "about": [
+    "keeping",
+    "many",
+    "play"
+   ],
    "needs": "Twelve to sixty pictures with names, and a relation to place them by.",
    "not": "Do not use it for a short list, or where a visitor came to find one known thing quickly",
    "reduced": "The plain grid.",
@@ -566,6 +604,10 @@
    ],
    "job": "A wall of pictures fills the screen and scrolling walks straight up to one of them until it is the whole view; run the other way it begins inside one and steps back to show how many there are.",
    "principle": "Scale is shown by moving: how many there are and why this one matters are the same gesture.",
+   "means": "belongs, stands out, counts, gathers, searches, singles out; crowd and person, one among thousands, scale, swarm, community, universe; grand, moving, humbling; bees, archive, census, stars, charity, city, seeds",
+   "about": [
+    "many"
+   ],
    "needs": "Seven to twenty real pictures, one of them sharp at full screen.",
    "not": "Do not fill the wall with stock or repeats to make it look larger",
    "reduced": "The wall, and the words under it.",
@@ -625,6 +667,10 @@
    ],
    "job": "A photograph's yellow, magenta and cyan plates are laid down one after another, each a little out of place, and pulled into register until the picture is whole.",
    "principle": "The process of the trade is the entrance: the picture is printed and then stands there, clean.",
+   "means": "prints, layers, aligns, adjusts, comes together; ink, pressure, precision, colour, process; crafted, bright, exact; printer, poster, newspaper, risograph",
+   "about": [
+    "hand"
+   ],
    "needs": "One colour photograph with strong hues.",
    "not": "Do not leave the fringes standing: that turns a process into a glitch effect",
    "reduced": "The photograph.",
@@ -674,6 +720,11 @@
    ],
    "job": "The outline is traced over the thing itself while its colour drains, a straight edge passes across and takes the photograph with it, and the measured drawing is left.",
    "principle": "The finished thing and the thinking behind it are the same picture, and they fit.",
+   "means": "plans, measures, designs, draws, thinks through, explains, dissects; precision, idea behind the thing, construction, blueprint; exact, cool, honest; engineer, architect, watchmaker, tailor, boatbuilder, surgeon",
+   "about": [
+    "inside",
+    "loss"
+   ],
    "needs": "One square-on photograph of a building, object or machine, an SVG traced over it, and its real measurements.",
    "not": "Do not lay a stock blueprint over a picture it does not fit, or invent a measurement",
    "reduced": "The drawing over the photograph, with the measurements listed.",
@@ -728,6 +779,10 @@
    ],
    "job": "The things somebody makes or does run on as one paragraph at display size; pressing a name opens the paragraph under its line and sets what it stands for in the gap.",
    "principle": "The list and its details are one text: the reader never leaves the sentence to find out more, and every name keeps its place.",
+   "means": "opens, tells, lists, answers, makes room; many names, community, everything in one breath; literary, dense, calm; law firm, bookshop, choir, publisher, cast",
+   "about": [
+    "many"
+   ],
    "needs": "Four names or more, each with a sentence and a picture or a fact.",
    "not": "Do not use it for names that need explaining before they can be chosen, or for a menu of the site",
    "reduced": "The lines part at once, without moving.",
@@ -773,6 +828,11 @@
    ],
    "job": "One large picture and a list of its parts: the row under the hand, the focus or the finger takes the view to that part, stepping back on the way when the part is far.",
    "principle": "The thing is shown once and looked at closely many times, so its parts keep their place in the whole.",
+   "means": "examines, points out, goes close, inspects, explores; detail and whole, attention, anatomy; calm, exact, scientific; museum, watchmaker, map, garden, machine",
+   "about": [
+    "close",
+    "keeping"
+   ],
    "needs": "One picture of 3000 px or more, or a plain SVG (blur and many gradients make the way there stutter), and three named parts.",
    "not": "Do not blow up a small photograph, and do not point at parts that say nothing",
    "reduced": "The view changes at once.",
@@ -827,6 +887,11 @@
    ],
    "job": "A short line stands on one row; the camera goes at one straight letter in it until the letter's stem is a column of ink, and the column opens into the next section's ground with the next line already standing on it.",
    "principle": "The join between two sections is a letter of the first: nothing has to be cut, faded or wiped.",
+   "means": "overflows, floods, plunges, takes over, changes mood; ink, turning point, contrast; bold, dramatic; publisher, newspaper, music, protest",
+   "about": [
+    "wet",
+    "voice"
+   ],
    "needs": "A line of two to four words with a straight letter, and a second line that answers it.",
    "not": "Not on every join. One page has one door like this; A script or slanted face, whose stem is not a column",
    "reduced": "The finished composition, still: nothing is held.",
@@ -885,6 +950,12 @@
    ],
    "job": "From above the weather to the place under it. Two banks of cloud rise at different speeds until there is nothing but mist and one line in it; then it clears from the foot and the second picture is there.",
    "principle": "Two views of one place are joined by what really lies between them.",
+   "means": "descends, rises, clears, lifts, evaporates, lands, breathes out; mist, vapour, altitude, weather, forgetting and remembering, relief; airy, quiet, vast, soft; pilot, mountain, perfume, sleep, tea, planetarium",
+   "about": [
+    "loss",
+    "passage",
+    "hidden"
+   ],
    "needs": "Two pictures of one place or thing, from far and from near.",
    "not": "Not between two pictures that have nothing to do with each other; A white page: the mist needs a tone to be seen against",
    "reduced": "The finished composition, still: nothing is held.",
@@ -940,6 +1011,11 @@
    ],
    "job": "A board whose figures turn over once, the way departures do, and stop at what is true now. The figure is plain text in the page; the board is drawn over it. For things that are counted, and counted again: arrivals, stock, places left.",
    "principle": "A counted figure arrives the way counted figures used to arrive, once, and then it stands.",
+   "means": "departs, arrives, announces, counts, updates; timetable, waiting, news, anticipation; mechanical, nostalgic, exact; railway, ferry, airport, stock exchange, cinema",
+   "about": [
+    "time",
+    "passage"
+   ],
    "needs": "One to six short figures or words that are true now.",
    "not": "Not on a number that will be the same next year; Lower-case sentences; More than twelve tiles in a row",
    "known": "Readers have met this before: give it a reason, or a turn of its own.",
@@ -999,6 +1075,10 @@
    ],
    "job": "A text that points. A phrase and the place in the picture it speaks of belong together: the phrase under the hand, the focus or the reading line outlines its place, everything else in the picture steps back, and one line runs from the words to it. It works the other way too: a place under the hand finds its phrase in the text.",
    "principle": "Words and place are one thing in two forms: whichever the reader touches shows the other.",
+   "means": "explains, points at, interprets, reads closely, teaches; evidence, attention, context; scholarly, calm; museum, science, journalism, conservator, detective",
+   "about": [
+    "close"
+   ],
    "needs": "One picture with several things in it worth a sentence each, and their corners in percent.",
    "not": "Not numbered hotspots with pop-ups: the sentence is the caption; A picture with one subject; Phrases that are not in the picture",
    "reduced": "The outline stands at once, without the line drawing itself.",
@@ -1051,6 +1131,10 @@
    ],
    "job": "The page's own edge as its navigation, cut like the thumb index of a dictionary. Every chapter has a tab as tall as the chapter is long, so the edge shows how much there is, how much of it lies behind, and where the reader stands; a tab under the hand says its name; a finger laid on the edge runs through the page and reads the names off.",
    "principle": "The navigation is a drawing of the page: every tab is as tall as its chapter is long.",
+   "means": "looks up, orders, finds the place; reference, order, thoroughness; practical, sober; dictionary, handbook, law, catalogue",
+   "about": [
+    "keeping"
+   ],
    "needs": "A long page with three to twelve named chapters.",
    "not": "Not on a page of three screens, and not beside another side navigation; Chapters without ids",
    "reduced": "The same; tabs change without a fade.",
@@ -1106,6 +1190,10 @@
    ],
    "job": "A sentence whose values can be changed where they stand, and that answers in the same breath: with a sum, with other words, and with a drawing, because every value is handed to the page as a number CSS can use.",
    "principle": "The question, the control and the answer are one sentence, so nobody has to learn a form.",
+   "means": "promises, calculates, agrees, answers, asks, translates; conversation, price, honesty, a deal; plain, friendly, clear; insurer, removal firm, workshop, translator",
+   "about": [
+    "voice"
+   ],
    "needs": "A sum with true prices, or a figure that follows from two or three choices.",
    "not": "Not with six fields: then it is a form and should look like one; A price that is not binding, given as if it were",
    "reduced": "The same.",
@@ -1161,6 +1249,11 @@
    ],
    "job": "A preloader that is the first form of something that stays: the mark, the headline or a picture stands there while the page gets ready, shows how far it is, then goes to its own place as the cover leaves in one of seven shapes.",
    "principle": "Waiting that turns into the page is not waiting: the eye is already on the thing when it arrives, so nothing is thrown away.",
+   "means": "greets, begins, prepares, waits, sets the stage, unveils; anticipation, first breath, overture; composed, elegant; fashion house, theatre, concert",
+   "about": [
+    "stage",
+    "time"
+   ],
    "needs": "Something worth waiting for (heavy first pictures, a scene, faces that must be there) and one thing on the first screen that can carry the visitor over.",
    "not": "Not on a page that is ready at once, on a shop, a tool or a document people return to, or as a number counting to a hundred for its own sake",
    "reduced": "No opening: the page is simply there.",
@@ -1213,6 +1306,13 @@
    ],
    "job": "A gallery of cut-out things that walk one behind the other along a drawn path across the first screen, over the name they belong to. They step, rest, lean into the slope and swing when they stop, and the hand can pull the whole line.",
    "principle": "Weight makes them things and not pictures: each answers the one before it a little late, and what is late is what is heavy.",
+   "means": "parades, marches, walks past, dances, follows one another; family, cast, menagerie, rhythm, weight; surreal, humorous, festive, cheeky; toy maker, circus, children, kitchen, dance company",
+   "about": [
+    "play",
+    "stage",
+    "weight",
+    "many"
+   ],
    "needs": "Five to twelve pictures of single objects with a transparent ground, lit from one side, and a path that goes somewhere on this page.",
    "not": "Not for photographs with their backgrounds left on, and not for things whose order or names must be read quickly",
    "reduced": "The things in a row that scrolls sideways, under the name.",
@@ -1267,6 +1367,11 @@
    ],
    "job": "The edge where one ground meets the next behaves like a stretched line: scrolling past sets it swinging, a hand that crosses it plucks it, and it comes to rest straight.",
    "principle": "The page answers the speed the reader brings, at the one place where a page usually does nothing: between two sections.",
+   "means": "trembles, vibrates, floats, answers a touch, sounds, resonates; a string, surface of water, tension, tide; light, alive, quiet; instrument maker, piano tuner, boat, swimming, jelly",
+   "about": [
+    "wet",
+    "weight"
+   ],
    "needs": "Two sections on plain grounds of different colours, and a subject with something soft in it: water, cloth, sound, food, a body.",
    "not": "Not at every seam, not for a hard or exact subject, and not where the ground above is a picture",
    "reduced": "A straight edge.",
@@ -1313,6 +1418,11 @@
    ],
    "job": "Two to five short lines, each as wide as the page, share one height: the one being said stands tall, the others are pressed flat under it, and the scroll or the hand passes the height on.",
    "principle": "Emphasis is taken from somewhere: when one word grows the others have to give, so the order is felt and not only read.",
+   "means": "stretches, rises, swells, squeezes, shouts, breathes, grows, jumps; emphasis, pressure, give and take, voice; loud, rhythmic, bold; dance, bakery, gym, music, manifesto",
+   "about": [
+    "weight",
+    "voice"
+   ],
    "needs": "A few short words that belong together (steps, a claim in parts, what a place does) and a heavy, narrow face without fine strokes.",
    "not": "Not for a sentence, not in a face with contrast, and not on a quiet page: this is a poster",
    "reduced": "All lines at an equal share.",
@@ -1363,6 +1473,7 @@
    ],
    "job": "Inside one region the pointer carries a word that says what a press does here: read, drag, open until six. It hangs a little behind, leans with the speed, and changes its word with a small stretch. The system pointer stays.",
    "principle": "The information is where the eye already is, and only for as long as it is needed.",
+   "means": "hints, guides, whispers; discretion, help; quiet; gallery",
    "needs": "A region where pressing does different things, or where one short fact per row is worth having at the pointer.",
    "not": "Not as the only place something is said, not over a whole page, and not in place of the pointer itself",
    "known": "Readers have met this before: give it a reason, or a turn of its own.",
@@ -1406,6 +1517,11 @@
    ],
    "job": "A photograph is painted over slabs that stand at different distances in a room. From the side it is pieces with air between them; scrolling walks the reader to the one place from which they close into the whole picture, and on again.",
    "principle": "No piece moves, the eye does: the reader finds the place from which it makes sense, which is what a building, an argument or a portrait asks of them.",
+   "means": "agrees, comes together, reconciles, focuses, aligns, finds the right place; point of view, perspective, understanding, mediation, coherence; precise, surprising, architectural; architect, mediator, optician, consultant, therapist",
+   "about": [
+    "two",
+    "inside"
+   ],
    "needs": "One strong photograph with large forms, 1500 px or more, and a dark or an even ground.",
    "not": "Not with a picture one has to read, a face, or a diagram: for half of the way it is in pieces",
    "reduced": "The picture, whole.",
@@ -1459,6 +1575,10 @@
    ],
    "job": "The screen is cut along the horizon. The upper half belongs to one photograph and the lower to another; scrolling moves the halves through the set in opposite directions, and at the last stop both show the same picture and the seam is gone.",
    "principle": "Two true halves make a place that does not exist, so the reader looks for the join; when the halves agree, the real place arrives with weight.",
+   "means": "meets, matches, reconciles, joins, repairs, pairs, translates; two sides, agreement, opposites, encounter, twins, border; surprising, tender, cinematic; mediator, matchmaker, translator, restorer, border region, optician",
+   "about": [
+    "two"
+   ],
    "needs": "Four to seven photographs that share something at one height: a horizon, a table edge, a waistline, the join of a box.",
    "not": "Not with pictures that have nothing at one height, and not with people cut through the face",
    "reduced": "The pictures one after another, whole.",
@@ -1511,6 +1631,11 @@
    ],
    "job": "What loads is a thin line. When all is there it turns, light runs over its face, and it is the record, the plate, the coin or the ticket the page is about. In a list the same things stand on their edge until a hand is on one.",
    "principle": "The eye has taken it for a line, and the line was the thing itself all the time: nothing is replaced, it only turns.",
+   "means": "turns, reveals itself, spins, shows its face; a slight thing that is more, small surprise, attention to one object; quiet, precise, witty; mint, record label, watchmaker, ceramics, auction house",
+   "about": [
+    "close",
+    "hidden"
+   ],
    "needs": "A flat thing with a side people know: a disc, a plate, a card, a book, a tile, a pane.",
    "not": "Not for a photograph of a place or a person: that has no edge, and there it would be a wipe",
    "reduced": "The thing stands open.",
@@ -1556,6 +1681,11 @@
    ],
    "job": "While the page waits, each work that has arrived comes as a dot in its own colours. The row of dots turns a quarter round its middle, every dot grows into its picture on the way, and the row is the column one scrolls.",
    "principle": "The progress is counted in the works themselves, and the visitor has seen the whole collection as a gesture before the first picture is there.",
+   "means": "gathers, counts, ripens, buds, assembles; many small ones, collection, seeds, anticipation; colourful, cheerful, light; photographer, seed bank, illustrator, gallery, sweets",
+   "about": [
+    "many",
+    "time"
+   ],
    "needs": "Seven to fourteen works whose pictures differ in colour, in a list the page shows on its first screen.",
    "not": "Not for one thing, not for thirty, and not for pictures that are all grey: grey dots say nothing",
    "reduced": "The list is simply there.",
@@ -1601,6 +1731,11 @@
    ],
    "job": "The name hangs from the top of the screen, and each of its letters is as long as a real line lies deep under it: the tide of today, a mountain road, a year of rain. The reader scrolls, the letters are drawn up, and the line stays with its figures on it.",
    "principle": "The headline is the diagram. What looked like a whim of the type turns out to be true.",
+   "means": "measures, records, rises and falls, forecasts, carries, climbs; truth of a number, landscape, load, season; factual, bold, surprising; mountain railway, weather service, engineer, harbour, energy, surveyor, tide",
+   "about": [
+    "weight",
+    "inside"
+   ],
    "needs": "A line that is true and has a rise and a fall, a word of five to fourteen letters, a heavy narrow sans.",
    "not": "Not with an invented curve, a face with serifs, or a line so flat that all letters come out alike",
    "reduced": "The word stands on its line.",
@@ -1651,6 +1786,11 @@
    ],
    "job": "A sentence with real things standing among its words. As the reader goes on they leave it, each on its own arc, and drop into the tool below, where they are what it holds. Where they stood in the sentence a faint place is kept.",
    "principle": "The claim fills the product before the eyes of the reader, so nobody has to say that it does what it says.",
+   "means": "hands over, delivers, sorts, packs, puts in its place, distributes; from chaos to order, promise kept, help; brisk, friendly, clear; courier, planner, warehouse, food bank, kitchen, removal firm",
+   "about": [
+    "passage",
+    "inside"
+   ],
    "needs": "Three to seven things people know by sight, cut out, and a tool, a week, a shelf or a plan with a place for each.",
    "not": "Not with icons, and not when the thing below does not truly hold what the sentence names",
    "reduced": "The things are in both places.",
@@ -1698,6 +1838,7 @@
    ],
    "job": "A small bar goes with the reader through the whole page: the name, the one thing to do, the menu. On the last screen it opens, and is the end of the page, with the name as large as the screen. Its button opens it anywhere, as the menu.",
    "principle": "No footer arrives under a bar that says the same: the companion was the destination.",
+   "means": "accompanies, stays, waits, is at hand; companion, reliability, promise; discreet, warm; doctor, concierge, taxi",
    "needs": "One thing to do at the end (book, write, buy) and a name worth showing large.",
    "not": "Not on a page with a full header as well, and not over a page whose foot needs the room for reading",
    "reduced": "A footer like any other, at the end.",
@@ -1747,6 +1888,10 @@
    ],
    "job": "An archive is a drawer of coloured folders. One is chosen and the rest go; it turns a quarter, its front falls away, and it is the page one reads. Its tab is now at the side, with the others under it, so one pulls the next file in by its tab. Each file has an address and the way back works.",
    "principle": "The menu, the way and the page are one object, so nobody asks where they are.",
+   "means": "keeps, stores, files, saves for later, rummages, investigates, preserves; memory, secrets, evidence, order, treasure; tactile, sober, curious; archive, seed bank, lawyer, detective, bookshop, museum, pharmacy",
+   "about": [
+    "keeping"
+   ],
    "needs": "Three to ten files with real text in them, and a colour for each.",
    "not": "Not for teasers of two lines, and not for more than ten: a drawer that full wants a list",
    "reduced": "A list of links with the articles under it.",
@@ -1793,6 +1938,11 @@
    ],
    "job": "A real object, lit with soft boxes the way a photographer lights one, stands on the page's own ground; the camera goes from shot to shot as the texts beside it are read.",
    "principle": "Light and lens do more than geometry: a plain form in excellent light looks made, a complicated one in default light looks like a demo.",
+   "means": "shows, turns, presents, shines, contemplates; one object, devotion, value, material, desire; precious, calm, luxurious; watchmaker, auction house, glassblower, knife maker, perfume, furniture",
+   "about": [
+    "inside",
+    "night"
+   ],
    "needs": "A model (assets.mjs material brings CC0 ones) or a form that can be turned, extruded or built, and the surfaces it is made of.",
    "not": "Floating blobs, knots and glass spheres that stand for nothing; a thing that a photograph shows better.",
    "reduced": "Each text cuts to its shot; no travel.",
@@ -1846,6 +1996,12 @@
    ],
    "job": "One frame that changes between pictures by dissolving through noise; driven by a project list beside it.",
    "principle": "Two states of one subject dissolve into each other through noise, for before and after, day and night, sketch and built.",
+   "means": "becomes, ages, heals, melts, restores, changes with the seasons; before and after, transition, time passing, dream; soft, organic, slow; restorer, dermatologist, garden, therapy, sleep",
+   "about": [
+    "loss",
+    "two",
+    "wet"
+   ],
    "needs": "Two to eight same-origin pictures of one size family, and the list that drives it (data-ff-show).",
    "not": "Do not use it as a slideshow for unrelated pictures",
    "known": "Readers have met this before: give it a reason, or a turn of its own.",
@@ -1892,6 +2048,11 @@
    ],
    "job": "The pointer paints a liquid opening in one picture and a second picture of the same view shows through it, then the opening closes; a button opens the whole picture for everybody else.",
    "principle": "Two states of one view share a frame, and the visitor uncovers the second with their own hand, at the place they are curious about.",
+   "means": "uncovers, washes away, seeps, dives, cleans, evaporates; what lies underneath, curiosity, skin, depth; wet, sensual, organic; restorer, archaeologist, swimming, perfume, diver, cleaning",
+   "about": [
+    "hidden",
+    "wet"
+   ],
    "needs": "Two same-origin pictures with one framing, or one picture that reads in duotone.",
    "not": "Do not pair unrelated pictures, or put it over the only picture a buyer needs to see clearly",
    "reduced": "The two pictures, split down the middle.",
@@ -1947,6 +2108,10 @@
    ],
    "job": "A ground-glass disc lies on a large picture and shows it closer, or shows a second picture through the glass: the works under the casing, the survey under the photograph. It can be dragged and moved with the arrow keys.",
    "principle": "Looking closely is the argument: the visitor inspects the real thing instead of reading that it is well made.",
+   "means": "looks closely, inspects, examines, sharpens, checks, repairs small things; precision, patience, detail, a trace, truth; exact, attentive, quiet; watchmaker, optician, jeweller, detective, conservator, biologist, stamp dealer",
+   "about": [
+    "close"
+   ],
    "needs": "One sharp picture of 2,000 px or more with detail worth finding; optionally a second in the same framing.",
    "not": "Do not put it on a picture with nothing to find, or on more than one picture per page",
    "reduced": "The picture as it is.",
@@ -2001,6 +2166,11 @@
    ],
    "job": "A photograph or a word breaks into tens of thousands of its own pieces (dust, shards or blocks), which cross the space and settle as the next picture, tied to the scroll, a button or the moment it is seen.",
    "principle": "The change is made of the thing itself: what the pieces are says whether it was lost, broken or built.",
+   "means": "breaks apart, scatters, evaporates, burns, dissolves, crumbles, swarms, gathers again; loss, memory, ash, dust, thousands, transformation; dramatic, melancholic, vast; perfume, crematorium, bees, sand, demolition, data, astronomy",
+   "about": [
+    "loss",
+    "many"
+   ],
    "needs": "Two same-origin pictures at one framing, or one short word and a picture; a reason for the change.",
    "not": "Do not use it as decoration between unrelated sections, or on every picture",
    "known": "Readers have met this before: give it a reason, or a turn of its own.",
@@ -2055,6 +2225,12 @@
    ],
    "job": "The line where a large picture ends and the page begins behaves like what the subject is made of: ink wicks into the page, cloth frays, earth crumbles, paper tears.",
    "principle": "The least designed place on most pages, the straight edge under the hero, becomes the one place that says what the subject is made of.",
+   "means": "tears, frays, crumbles, soaks, burns, wears; earth, cloth, erosion, layers of ground, roughness; raw, tactile, natural; potter, geologist, weaver, farmer, paper mill",
+   "about": [
+    "matter",
+    "loss",
+    "wet"
+   ],
    "needs": "One full-width picture with tone along its lower edge, and a flat page colour under it.",
    "not": "Do not pick a material for its looks, or use it on more than one join",
    "reduced": "A straight edge.",
@@ -2103,6 +2279,10 @@
    ],
    "job": "A row or a wall of work hangs as sheets of paper held at two corners; scrolling past stirs the air, so each sheet lifts, bends, catches the light and settles, and the one under the hand lifts its edge.",
    "principle": "The material answers for the work: a picture that behaves like the paper it was printed on is an object somebody made, and the movement comes from the reader's own passing.",
+   "means": "hangs, flutters, dries, airs, swings; wind, laundry, fresh from the press, lightness; handmade, airy, unhurried; photographer, tailor, print shop, laundry",
+   "about": [
+    "hand"
+   ],
    "needs": "Two to eight pictures of real work, from your own origin or one that allows CORS, with 40 px of room around them.",
    "not": "Do not hang screenshots of software, and do not hang everything: one wall on a page, where the work is met for the first time",
    "reduced": "One still frame: the sheets stand a little off the wall, lit, and nothing moves.",
@@ -2157,6 +2337,11 @@
    ],
    "job": "As a photograph passes up the screen it is replaced line by line by the words of a real passage about it, each letter in the tone it covers; the passage stands under it as ordinary text.",
    "principle": "The evidence and the account are one object: from across the room a picture, up close the document.",
+   "means": "testifies, remembers, tells, documents, describes; a life in words, evidence, portrait, voice; serious, literary, intimate; biographer, archive, court, witness, poet, refugees",
+   "about": [
+    "voice",
+    "loss"
+   ],
    "needs": "A same-origin photograph with clear tonal structure and a true passage of forty words or more.",
    "not": "Do not set sample text or marketing lines into it; a reader will read them",
    "reduced": "The photograph, with the passage under it.",
@@ -2203,8 +2388,15 @@
    ],
    "job": "A lamp carried by the hand lies low over a picture of a surface, and its weave, chisel marks, glaze or brushwork stand up in the light.",
    "principle": "The light shows how the thing was made, the way a conservator or a carver looks at it.",
+   "means": "examines, uncovers, carves, chisels, searches, feels the surface, shows traces; wear, wounds, age, skin of a thing, traces of tools, night watch; raw, quiet, serious, tactile; conservator, stonemason, archaeologist, lighthouse, leather, blacksmith, baker",
+   "about": [
+    "close",
+    "matter",
+    "hidden",
+    "night"
+   ],
    "needs": "A picture of a real surface, evenly lit.",
-   "not": "Never on a face, a scene or a picture with words in it: the light would find edges, not form",
+   "not": "Never on a face, a scene or a picture with words in it: the light would find edges, not form. Polished or carved stone needs a map of its heights (data-ff-height), or the grain of the photograph is taken for the surface",
    "reduced": "One lit frame; the lamp still goes where it is put.",
    "narrow": "Runs; a finger or the slider carries the lamp.",
    "cost": "mid",
@@ -2260,6 +2452,10 @@
    ],
    "job": "Tone made only of parallel lines, as on a banknote or an etched plate: they swell in the shadow, thin to hairlines in the light and bend over the form. It cuts the host's own picture, and a loupe under the pointer shows the photograph the plate was made from; without a picture it cuts a form. One ink on paper, a still plate unless drift is set.",
    "principle": "One ink and one kind of mark make every tone; the glass proves that there was a picture.",
+   "means": "certifies, guarantees, engraves, cuts fine lines, preserves; value, trust, heritage, dignity, patience; precise, dignified, old; bank, notary, whisky, tattoo, seal, gunsmith",
+   "about": [
+    "close"
+   ],
    "needs": "A picture with clear light and dark, and a subject that has been printed or could be: money, maps, spirits, plants, places, books.",
    "not": "Not with a photograph beside it that is trying to look old; A page that already has a grain",
    "reduced": "It is a still plate already.",
@@ -2309,6 +2505,10 @@
    ],
    "job": "The host's own picture printed as a screen of round dots, in one ink or in two at their own angles, as a duotone plate is; without a picture, a soft form. For print, press, music, comics and posters; at a large cell it is a graphic, at a small one a grey.",
    "principle": "Size of dot is tone: the page admits that it is printed.",
+   "means": "prints, reproduces, spreads the word, protests; ink, mass, thousands of small ones, news, crowd; loud, graphic, raw; newspaper, press, music, printer, activist",
+   "about": [
+    "many"
+   ],
    "needs": "A picture with large shapes, and print, press, music, comics or posters as a subject.",
    "not": "Not under small text; Not beside another picture treatment; Small text on the dots",
    "known": "Readers have met this before: give it a reason, or a turn of its own.",
@@ -2359,6 +2559,11 @@
    ],
    "job": "A pane of ribbed glass; every rib is a small lens that bends its own slice of what is behind it. Behind it stands the host's own picture when it has one ([data-ff-behind]), else a few firm shapes in the page's colours. A clear strip can be left on the side where the words are.",
    "principle": "What is behind is there and withheld: shapes and colours without the detail.",
+   "means": "hides, veils, blurs, protects, withholds, steams; privacy, discretion, half seen, desire, intimacy; discreet, elegant, sultry; clinic, bar, nightclub, bath, optician, therapist",
+   "about": [
+    "hidden",
+    "wet"
+   ],
    "needs": "One picture that is still good without its detail, or the page's own colours.",
    "not": "Not to hide a poor picture; Faces; A second glass on the page",
    "known": "Readers have met this before: give it a reason, or a turn of its own.",
@@ -2410,6 +2615,10 @@
    ],
    "job": "Sunlight on the floor of a pool: one net of bright curved lines that gather and spread with the water. It takes the page's own colour for the water. For baths, sea, water, glass, a summer; never as a neutral \"tech\" ground.",
    "principle": "Water is known by what it does to light.",
+   "means": "swims, floats, shimmers, refreshes, dives, relaxes; water, summer, weightlessness, first dip; calm, fresh, bright; swimming school, spa, hotel, skin care, aquarium",
+   "about": [
+    "wet"
+   ],
    "needs": "Water, baths, glass or summer as a subject.",
    "not": "Not for a bank or for software; A subject with no water in it",
    "reduced": "One still frame.",
@@ -2457,6 +2666,11 @@
    ],
    "job": "Sun through a window falls across a plain wall: panes, uprights that stay upright and crossbars that slant, every edge softer the further the light has come, and the shadow of leaves that move when the air does. It finds the place the words leave free. With a blind it falls in slats.",
    "principle": "A window is said by its light on the wall, so the room is there without a picture.",
+   "means": "rests, warms, lingers, passes, says goodbye, comforts; afternoon, stillness, home, time passing, peace; warm, calm, gentle, solemn; funeral home, hospice, bed and breakfast, reading room, carpenter, sleep",
+   "about": [
+    "night",
+    "time"
+   ],
    "needs": "A room, a house, a morning or an evening, and a wall colour with some depth.",
    "not": "Not together with a photograph of a window; On a white page, where the sun has nothing to add",
    "reduced": "One still frame.",
@@ -2505,6 +2719,11 @@
    ],
    "job": "A picture printed on a folded sheet opens as the reader comes to it: a map, a plan, a programme, a route. First the long folds, then the cross folds; every panel takes the light at its own angle, the sheet throws a shadow that comes closer as it lies down, and the creases stay in it afterwards, as they do in paper. Scrolling back folds it again.",
    "principle": "The sheet is the thing people hold in their hands there; opening it is the first use of it.",
+   "means": "unfolds, invites, hands over, plans, opens, explores; map, letter, invitation, expedition; tactile, curious, generous; festival, tourist office, mountain guide, wedding, stationer",
+   "about": [
+    "passage",
+    "inside"
+   ],
    "needs": "One wide picture that is a sheet: a map, a plan, a programme, a poster.",
    "not": "Not for a photograph that was never folded; Small type on the sheet as the only place it can be read",
    "reduced": "The sheet lies open, with its creases.",
@@ -2555,6 +2774,10 @@
    ],
    "job": "A run of years drawn as a cross-section. Every year is one ring, as wide as what happened in it, and a dry year stays a dry year. The rings are cut as an engraver would: fine lines that close up toward the end of each year. The hand (or the arrow keys) goes through the years, and the page says what that one was.",
    "principle": "A long time is seen at once, and a thin year is a fact and not a gap.",
+   "means": "grows, ages, ripens, endures, waits, records, remembers; years, patience, generations, thin and fat years, age one can read; slow, steady, venerable; distillery, vineyard, forester, geologist, family firm, joiner",
+   "about": [
+    "time"
+   ],
    "needs": "Eight to a hundred and twenty years with one true number each.",
    "not": "Not with invented figures, and not for fewer than eight years; Data that are not years",
    "reduced": "The rings stand drawn; hand and keys still read them.",
@@ -2602,6 +2825,11 @@
    ],
    "job": "A turned thing (a bowl, a bottle, a spun lamp) drawn from the maker's own section, in centimetres, and lit on the page. A slice opens as it comes to the reading line: outside, inside and the thickness of the wall in one look. The hand turns it, a chosen glaze climbs it from foot to rim, and what the caption says of its size and of what it holds is worked out from the same drawing.",
    "principle": "The thing and its construction drawing are one object, so the figures beside it are measured and not claimed.",
+   "means": "turns, cuts, opens up, shapes, forges, fires, hollows; inside and outside, honesty, construction, anatomy; exact, physical, warm; potter, glassblower, knife maker, watchmaker, surgeon, geologist",
+   "about": [
+    "inside",
+    "matter"
+   ],
    "needs": "The section of a thing that was turned, thrown or spun, as points in centimetres. Nothing with corners or handles.",
    "not": "Not with a profile guessed from a photograph and sold as the product; Things that are not round; A photograph of the real thing exists and shows more",
    "reduced": "It stands cut open at once and turns when the slider is moved.",
@@ -2654,6 +2882,10 @@
    ],
    "job": "A cloth drafted from a word. A weaver's draft has three parts (which thread goes on which shaft, which shafts are tied together, in what order they are lifted) and here all three are read from the letters, so every name gives its own pattern and always the same one. It is woven row by row as it comes into view. Typing another word weaves that.",
    "principle": "The pattern is not decoration: it is the name, by the rules of a loom, and changes when the name does.",
+   "means": "weaves, knits, interlaces, binds, sews; thread, pattern, belonging, patience, identity; tactile, warm, exact; weaver, tailor, carpet maker, basket maker, network",
+   "about": [
+    "hand"
+   ],
    "needs": "A name or a word that matters to the page.",
    "not": "Not as a neutral texture whose word nobody is told; Text straight on two strongly different threads",
    "reduced": "The finished cloth.",
@@ -2701,6 +2933,10 @@
    ],
    "job": "A word or a logo grows out of one drop, opens its counters, comes apart into letters and stands; the hand pulls it like something wet, and it can turn into other words through every shape between them. Flat, wet, or filled with a picture.",
    "principle": "It is one body: letters that come from the same drop belong together, and the shapes between two words are as good as the words.",
+   "means": "melts, flows, pours, drips, gathers, sweats, mixes; drop, transformation, sensuality, one body; wet, sensual, strange, glossy; perfume, glassblower, bar, chocolate maker, nightclub, oil press",
+   "about": [
+    "wet"
+   ],
    "needs": "A heavy, round or wide face, or a mark of solid shapes, and a subject that flows, melts, mixes or grows.",
    "not": "Not for a name set in a fine or narrow face, not for a sentence, and not because liquid is in the kit",
    "known": "Readers have met this before: give it a reason, or a turn of its own.",
@@ -2756,6 +2992,11 @@
    ],
    "job": "A name, a note or a signature is written by a pen as wide as the stroke is at each point: strokes in the order of a hand, slower in the bends, lifted between them. Works with any script face or a picture of a real signature; nothing has to be drawn as a path.",
    "principle": "The order and the pace are a hand's, so it reads as somebody writing and not as a line being uncovered.",
+   "means": "writes, signs, promises, dedicates, confesses, swears; hand, trust, person behind it, for life; intimate, personal, elegant; notary, tattoo artist, author, letter writer, perfume, tailor, marriage registrar",
+   "about": [
+    "voice",
+    "hand"
+   ],
    "needs": "A few words somebody would have written by hand, in a real script face, or a signature on a transparent ground.",
    "not": "Not for headlines in a book face, not for more than a line or two, and not where the words must be read at once",
    "reduced": "The words stand.",
@@ -2807,6 +3048,12 @@
    ],
    "job": "A set of pictures on a curved band one can turn and throw: a spiral without an end, a ring seen from a little above, or a hollow room with the pictures all round. Between the near ones one sees the backs of the far ones.",
    "principle": "The set is one thing in space, so what comes next is already in sight, small, on the far side.",
+   "means": "turns, circles, spins, surrounds, repeats, dances; cycle, orbit, abundance, being in the middle; dizzying, immersive, glamorous; record shop, fashion, carousel, dance company, planetarium",
+   "about": [
+    "play",
+    "keeping",
+    "weight"
+   ],
    "needs": "Five to sixteen pictures that can share one shape, from your own origin or one that allows CORS, and a caption each.",
    "not": "Not where each picture must be studied or compared, and not for two or three pictures",
    "known": "Readers have met this before: give it a reason, or a turn of its own.",
@@ -2868,6 +3115,10 @@
    ],
    "job": "A photograph rebuilt as sheets of coloured paper laid one on another: its lights are the sheet at the back, its shadows the ones on top. Every edge shows the thickness of the paper and throws a shadow; the sheets are laid down as the reader comes, and the lamp follows the hand.",
    "principle": "The picture becomes a thing somebody made, and five colours taken from it can carry the whole page.",
+   "means": "cuts, layers, builds up, glues, arranges, simplifies; depth, childhood, patience, silhouettes; handmade, cheerful, warm; tailor, children's book, theatre, kindergarten, national park, archaeologist",
+   "about": [
+    "hand"
+   ],
    "needs": "A picture with a few large masses and clear light: a ridge, a coast, a head from the side.",
    "not": "Not with a busy street or a small portrait: the knife cannot follow it",
    "reduced": "The finished pile.",
@@ -2917,6 +3168,11 @@
    ],
    "job": "A word or a mark in solid glass lies on a photograph, bends it at every rounded edge, splits it into its colours and gathers its light in the shadow underneath. As the page moves, the picture passes below.",
    "principle": "The name is seen only through the subject and the subject through the name, so neither can be taken for decoration.",
+   "means": "pours, cools, hardens, refracts, magnifies, clarifies; transparency, clarity, soft that became hard, preciousness; cool, luxurious, clear; glassblower, optician, jeweller, perfume, drinks, ice",
+   "about": [
+    "wet",
+    "matter"
+   ],
    "needs": "One short word in a round, heavy face, or a mark of solid shapes, and a photograph with detail everywhere in it.",
    "not": "Not over a flat colour or a gradient: glass over nothing shows nothing. Not for a sentence",
    "reduced": "Drawn once, still.",
@@ -2965,6 +3221,12 @@
    ],
    "job": "Under a red lamp the paper is blank; the developer runs over it, the shadows come first, then the greys, the lights last, and then the light goes on. As a loader inside an opening it follows what has really arrived, and ends as the first picture of the page, at its own place.",
    "principle": "A picture that takes its time to appear is looked at: waiting is what a darkroom is for.",
+   "means": "develops, waits, ripens, comes to light, remembers, appears, gets used to the dark; patience, secret, memory, night work, suspense, blurred then clear; slow, dark, intimate; photographer, film archive, distillery, perfume, cellar, detective",
+   "about": [
+    "hidden",
+    "time",
+    "night"
+   ],
    "needs": "One photograph with real blacks, and a reason that has to do with photographs, with time, or with something that becomes visible.",
    "not": "Not on every picture of a page, and not before a page that is ready at once",
    "reduced": "The photograph.",
@@ -3014,6 +3276,11 @@
    ],
    "job": "The page is a sheet of handmade paper. Where the light falls through it, the fibres show, the lines of the mould, a watermark that is nowhere else on the page, and the writing on the back, the wrong way round. The lamp follows the hand, or fills up behind the sheet as the page loads.",
    "principle": "Something is in the page and cannot be seen until one looks for it, which is how people treat a thing they take to be genuine.",
+   "means": "hides, proves, authenticates, discovers, keeps a secret, whispers; genuineness, trust, hidden sign, letter; quiet, precious, still; notary, paper mill, archive, bank, funeral home, stationer",
+   "about": [
+    "hidden",
+    "matter"
+   ],
    "needs": "One mark or drawing with open lines, and something true to say on the back.",
    "not": "Not where people have to read at once: nothing they need may stand only in the watermark",
    "reduced": "The lamp stands behind the mark.",
@@ -3068,6 +3335,11 @@
    ],
    "job": "Drops of colour fall on a bath and push one another aside, then a comb is drawn through them, and another. What comes out is a real marbled sheet, a different one for every name it is given: it can load a page, stand behind a title, or be the endpaper of each chapter.",
    "principle": "A pattern nobody chose and nobody can repeat, made from a name, belongs to that name.",
+   "means": "mixes, swirls, combs, brews, dances, stirs; chance, uniqueness, veins of stone, intoxication; colourful, lush, psychedelic; bookbinder, geologist, nightclub, sweet shop, ice cream, hairdresser",
+   "about": [
+    "wet",
+    "matter"
+   ],
    "needs": "Three to five flat colours that hold together, and a label or an empty place for the words.",
    "not": "Not with small text laid straight on it, and not with gradients or many tints: a bath has five pots",
    "reduced": "The finished sheet.",
@@ -3117,6 +3389,12 @@
    ],
    "job": "Six drawings are cut into one image that looks like noise; a sheet with slits is pulled across it, and the thing walks, gallops or turns. The reader pulls it by scrolling, the hand can, or time does.",
    "principle": "The animation is a trick of paper one can see through, and that one sees how it is done makes it better.",
+   "means": "runs, gallops, dances, jumps, spins, flickers; movement caught in stills, trick, rhythm, stamina; graphic, playful, fast; dance company, race, cinema, circus, riding school, toy",
+   "about": [
+    "play",
+    "stage",
+    "hidden"
+   ],
    "needs": "Four to eight frames of one dark shape on nothing: a horse, a bird, a machine, a dancer.",
    "not": "Not for photographs with halftones, and not for more than one figure on a screen",
    "known": "It flickers a little by nature: slow it, and never let it fill the screen by itself for long.",
@@ -3166,6 +3444,11 @@
    ],
    "job": "The page's own words as if they had been pulled from a press: the grain of the block runs through the line, the ink is thin where the packing was low, and every letter has the dark edge where it squeezed out. A cylinder goes over the lines when they are first seen.",
    "principle": "Large type gets a body and a moment at which it was made, without a picture and without a trick.",
+   "means": "presses, prints, stamps, hammers, shouts, announces; ink, pressure, weight, market cry; loud, rough, handmade; newspaper, printer, brewery, market, blacksmith, boxing",
+   "about": [
+    "hand",
+    "matter"
+   ],
    "needs": "A few heavy, broad words, sixty pixels high or more.",
    "not": "Not for fine faces, small sizes or running text: there it is dirt",
    "reduced": "The finished print.",
@@ -3212,6 +3495,11 @@
    ],
    "job": "The lower edge of a photograph does not stop: every point of it goes on down the page as a thread in its own colour, over the length of a screen or of the whole page. The words lie in clearings among them, and a hand passing through sets them swinging.",
    "principle": "The picture gives its colours to everything below it, so the page is made of one place.",
+   "means": "weaves, unravels, frays, hangs, bleeds, dyes, plucks; thread, strings, origin of colour, connection; tactile, soft, lush; weaver, carpet maker, harp, dyer, fashion, rain",
+   "about": [
+    "matter",
+    "weight"
+   ],
    "needs": "A photograph with strong colours along its lower edge, and little text beneath it.",
    "not": "Not under long text, and not with a picture that is grey along the bottom",
    "reduced": "The threads hang still.",
@@ -3260,6 +3548,12 @@
    ],
    "job": "A thin bar grows as the page arrives. It is made of something: stone, ice, wood, a photograph. It thickens to a slab, and from one end to the other the name is cut out of it, while all that is not a letter breaks off and falls.",
    "principle": "Loading makes the material, and the material makes the name: three states of one thing, and no cut between them.",
+   "means": "carves, chisels, hews, quarries, forges, hammers, cuts out; block, weight, patience, blow after blow, waste that falls; heavy, solid, raw; stonemason, forge, quarry, joiner, ice, chocolate, archaeologist",
+   "about": [
+    "matter",
+    "weight",
+    "hand"
+   ],
    "needs": "A heavy face, three to sixteen letters, and a picture of the material the business really works with.",
    "not": "Not with a thin face or a long name, and not where nothing in the business is cut, cast or quarried",
    "reduced": "The name stands, filled with the material.",
@@ -3310,6 +3604,11 @@
    ],
    "job": "The things a workshop or a studio does, set as one running paragraph across the whole width; each opens where it stands.",
    "principle": "A list of equals becomes one object: the paragraph is the picture, and the details live inside it.",
+   "means": "tells, opens, lists, answers; everything in one breath, equality; literary, calm, confident; law firm, studio, kitchen, translator",
+   "about": [
+    "many",
+    "voice"
+   ],
    "needs": "Four to fourteen short names, each with a sentence and a picture.",
    "not": "Not the yellow, the narrow face or the words: they are a sample",
    "reduced": "The lines part without moving.",
@@ -3352,6 +3651,11 @@
    ],
    "job": "One thing as wide as the screen, and under it its parts in one line, as large as a title. A part under the hand or the focus takes the camera there; its sentence appears where the title was.",
    "principle": "No cards and no icons: the photograph is the feature list, and the reader always knows where a part belongs.",
+   "means": "inspects, dissects, explains, goes close, names the parts; anatomy, detail, pride, precision, mechanics; precise, calm, technical; watchmaker, instrument maker, machine, bicycle, auction house, conservator",
+   "about": [
+    "close",
+    "inside"
+   ],
    "needs": "One photograph of 3000 px or an SVG, and three to seven named parts.",
    "not": "Not a feature list with a picture beside it: every row has to have a place in the picture",
    "reduced": "The view changes at once.",
@@ -3400,6 +3704,10 @@
    ],
    "job": "What one wants is said as one sentence at display size; each value can be changed where it stands, and the thing itself, beside a chair, takes the size, the picture and the material that were asked for while the sum follows.",
    "principle": "Asking, seeing and paying are one view: the form is a sentence and its answer is the thing.",
+   "means": "orders, tailors, chooses, agrees, commissions; made to measure, conversation, exact fit; clear, friendly, precise; tailor, framer, knife maker, baker",
+   "about": [
+    "voice"
+   ],
    "needs": "Two to four choices that change what one sees, and a true price.",
    "not": "Not with choices that change nothing one can see",
    "reduced": "The thing changes at once.",
@@ -3450,6 +3758,10 @@
    ],
    "job": "A life or a firm as a cross-section: one ring for each year, as wide as what happened in it, and running off the page. The hand or the arrow keys read it.",
    "principle": "A long life is seen as one thing, with its thin years in it.",
+   "means": "grows, ages, endures, ripens, records, remembers; generations, centuries, patience, thin and fat years; slow, venerable, steady; distillery, vineyard, forester, geologist, family firm",
+   "about": [
+    "time"
+   ],
    "needs": "Eight years or more with a true figure each.",
    "not": "Not with a gap closed or a year left out",
    "reduced": "The settled section, still.",
@@ -3495,6 +3807,12 @@
    ],
    "job": "One turned thing, as large as the screen allows, stands on the glazes it can have. Each band at its foot is one of them: press it and the glaze climbs the wall. The slice shows what it is made of, and its size and what it holds come from the maker's drawing.",
    "principle": "A choice is made on the thing itself, and its options are the ground it stands on.",
+   "means": "chooses, glazes, dips, colours, tries on; finish, taste, earth and fire; tactile, calm, confident; potter, paint maker, furniture, tiles",
+   "about": [
+    "keeping",
+    "matter",
+    "hand"
+   ],
    "needs": "One turned thing with its section, and two to five real colours or finishes. For a thing that is not round: one photograph for each finish, from the same place.",
    "not": "Not with more than five options, and not as a row of small round swatches",
    "reduced": "The settled section, still; a choice changes the colour at once.",
@@ -3542,6 +3860,10 @@
    ],
    "job": "A name woven: its letters are the draft, so nobody else has this cloth; the visitor can weave their own. The words stand on a label sewn over it.",
    "principle": "The visitor sees their own name as a thing before anybody has explained the service.",
+   "means": "weaves, makes for you, gives, personalises; thread, belonging, gift, pattern; warm, generous, playful; weaver, tailor, gift shop, wedding",
+   "about": [
+    "hand"
+   ],
    "needs": "Something that is made to a name, a date or a place.",
    "not": "Not a pattern generator with sliders",
    "reduced": "The settled section, still.",
@@ -3586,6 +3908,10 @@
    ],
    "job": "A plan, a map or a programme that opens as the reader comes to it, folded the way the paper one is, with what it is for beside it.",
    "principle": "What one will hold there is held here first.",
+   "means": "guides, unfolds, plans, invites, arrives; map, excursion, orientation; practical, curious, tactile; island, trail, campus, festival, mountain guide",
+   "about": [
+    "passage"
+   ],
    "needs": "A map, a plan or a programme as one wide picture.",
    "not": "Not a poster that is never folded",
    "reduced": "The settled section, still.",
@@ -3634,6 +3960,11 @@
    ],
    "job": "The name of the house is its navigation: every letter is a window onto one chapter's picture, and the picture of the letter under the hand or the focus opens from the letter to the whole screen.",
    "principle": "The name is not a logo over a menu: it is the menu, and behind each letter there is already something to see.",
+   "means": "opens doors, invites, houses, welcomes, enters; several worlds under one name, curiosity, what is behind; bold, generous, layered; locksmith, theatre, hotel, city, school",
+   "about": [
+    "stage",
+    "hidden"
+   ],
    "needs": "A short name or initials, a heavy face, and one photograph for each letter.",
    "not": "Not for a name of more than nine letters, and not with pictures that need their edges",
    "reduced": "The picture changes at once.",
@@ -3686,6 +4017,10 @@
    ],
    "job": "A first screen that is a film poster: key art to all four edges, the title as tall as the picture's calm part, and at the foot everybody who made it, names tall and narrow, set the way a poster sets them. The title burns out of the picture as it arrives.",
    "principle": "Everything on the screen is one picture with a title in its calm part, and the people who made it are set the way a poster sets them.",
+   "means": "premieres, presents, credits, performs, launches; team effort, spectacle, anticipation; cinematic, dramatic, grand; film, theatre, game, orchestra, exhibition",
+   "about": [
+    "stage"
+   ],
    "needs": "Key art made for it, and the names of the people.",
    "not": "Not a photograph with a dark gradient and a play button",
    "reduced": "Static: nothing moves.",
@@ -3732,6 +4067,10 @@
    ],
    "job": "Photographs stand side by side, shifted until their horizons meet, so five places become one line across the screen and the title stands on it. The place under the hand or the focus takes width from the others; the line never moves.",
    "principle": "One line that holds through different pictures makes them one work, and says without words that the places belong together.",
+   "means": "connects, unites, travels, looks out, compares; belonging, wideness, several places as one, family; calm, wide, precise; hotels, coast, ferry, wine region, farms",
+   "about": [
+    "passage"
+   ],
    "needs": "Three to six photographs that share a line: a horizon, a table, a floor, a shoulder.",
    "not": "Not with pictures of different kinds: then it is an accordion",
    "reduced": "The widths change at once.",
@@ -3775,6 +4114,10 @@
    ],
    "job": "One cut-out thing, larger than the frame, stands between two layers of type: the great word behind it, the small text in front, and the shadow it throws falls on the word. Scrolling moves the three at the speeds of near and far.",
    "principle": "The word is a place and the thing stands in it; the shadow is what makes one believe it.",
+   "means": "stands, poses, steps forward, casts a shadow; monument, presence, pride; monumental, bold; museum, sculptor, boxer, fashion, sports",
+   "about": [
+    "stage"
+   ],
    "needs": "One picture cut out cleanly, lit from one side, 900 px high or more, and one short word.",
    "not": "Not with a cut-out lit from everywhere, and not when the word cannot be read past the thing",
    "reduced": "Still, with the shadow.",
@@ -3820,6 +4163,11 @@
    ],
    "job": "A body of photographs the way its maker looks at it: strips of film on a lit table, a loupe one moves over them, and grease pencil round the frames that survive. The line below says what one is looking at.",
    "principle": "What was chosen is shown together with what was not, so the reader sees judgement and not a grid.",
+   "means": "chooses, sorts, edits, judges, compares, decides; selection, eye, doubt, traces of work; analogue, tactile, intelligent; photographer, film archive, editor, curator, bookshop",
+   "about": [
+    "keeping",
+    "night"
+   ],
    "needs": "Twelve to forty pictures from the same hand, among them some that were left out.",
    "not": "Not for goods in a shop, and not with pictures that are all meant to be equally good",
    "reduced": "The loupe jumps from frame to frame.",
@@ -3863,6 +4211,11 @@
    ],
    "job": "The screen is a wall three metres high. Every work hangs on it in its own centimetres, its middle at eye level, and a chair stands there so that one can tell. Scrolling walks along the wall.",
    "principle": "Size is information that every grid throws away: next to a chair, forty centimetres and two metres are different works.",
+   "means": "exhibits, contemplates, strolls, measures by the body; true size, presence, silence, slowness; quiet, respectful, spacious; gallery, painter, auction house, furniture, rug dealer",
+   "about": [
+    "keeping",
+    "stage"
+   ],
    "needs": "Three to nine works with their true measures, photographed square on.",
    "not": "Not for screens, films or anything without a size",
    "reduced": "A wall one pushes sideways.",
@@ -3907,6 +4260,11 @@
    ],
    "job": "Above the horizon the sky of one place, below it the ground of another; scrolling moves the halves against each other, and at the last stop they agree and the place is real, with its name.",
    "principle": "The reader is given impossible places first, so the true one arrives as a relief.",
+   "means": "misleads, displaces, arrives home, travels, migrates, agrees at last; elsewhere, longing, exile, climate, home; dreamy, cinematic, melancholic; travel, migration, climate, embassy, translator",
+   "about": [
+    "two",
+    "passage"
+   ],
    "needs": "Four to seven photographs with a horizon, one of them the subject.",
    "not": "Not as a way to show a set of works: nobody sees one of them whole",
    "reduced": "The pictures one after another.",
@@ -3952,6 +4310,10 @@
    ],
    "job": "The page ends as a house at night: the front is dark, a window is lit for every place one can still go, and the lights come on one after another as it rises into view. The window under the hand or the focus opens wide.",
    "principle": "The way on is shown as places somebody is in, so the end of the page feels like an arrival and not like a list of links.",
+   "means": "comes home, says good night, welcomes, watches, lives together, stays up; evening, neighbours, shelter, farewell, somebody is still awake; warm, quiet, tender; hotel, housing, hospice, sleep, community, night shift, lighthouse",
+   "about": [
+    "night"
+   ],
    "needs": "Three to seven pages or people to lead to, and one picture for each that works small.",
    "not": "Not with twenty links: keep those as text below it",
    "reduced": "All windows lit.",
@@ -3998,6 +4360,11 @@
    ],
    "job": "One photograph across the screen in eight exposures, from bare paper to night, and each band is the way into one chapter. The band under the hand lets its light run over the whole picture.",
    "principle": "The menu is a picture, the picture is a process, and the order of the chapters is the order of the light.",
+   "means": "tests, exposes, compares, develops, graduates; steps of light, method, doubt; analogue, exact, dark; photographer, laboratory, film archive, colourist",
+   "about": [
+    "night",
+    "keeping"
+   ],
    "needs": "One quiet photograph without hard contrast, and five to nine chapters with short, telling names.",
    "not": "Not with a portrait, whose face eight bands would cut up, or for a menu one needs on every page",
    "reduced": "The light changes at once.",
@@ -4044,6 +4411,10 @@
    ],
    "job": "A place seen from above, and over it the sheets of tracing paper on which it was thought through: the heights, the wind, the walls, the red question at the end. Each sheet softens what is beneath it; the list takes them off again, down to the bare rock.",
    "principle": "The reader sees a decision being made on top of a real place, and the last thought is always the sharp one.",
+   "means": "layers, uncovers, revises, designs, peels away, digs; decisions, strata, history of a place, thinking; thoughtful, exact, light; architect, archaeologist, town planner, landscape, historian",
+   "about": [
+    "inside"
+   ],
    "needs": "One photograph or plan from above, and three or four true drawings that fit it line for line.",
    "not": "Not with invented drawings, and not as a decoration of paper: every sheet has to say something the one below did not know",
    "reduced": "The sheets are there or gone, without a way.",
@@ -4092,6 +4463,10 @@
    ],
    "job": "The letters are drawn on columns and rows that have weights, so the name can take any proportion and its stems do not swell. It rises from the foot of the screen while the page loads, goes up to be the header, gives up its width as one scrolls until it is a rail down the side, and on the last screen it is the wall over the address. Letters make room under the hand.",
    "principle": "One thing does all the framing, so the page needs no other ornament and the ending has been there since the first second.",
+   "means": "builds, stacks, stamps, frames, slides; one heavy word, foundation, consistency; heavy, solid, loud, architectural; festival, builder, shipping, brewery, gym",
+   "about": [
+    "weight"
+   ],
    "needs": "A name of three to seven letters that may be drawn in plain blocks, one flat ground under the text, and a page that keeps every other headline light.",
    "not": "Not for a firm whose existing logo has to stand; not beside a second heavy headline or a ghost letter in the background; not for a name of ten letters",
    "reduced": "A plain header that scrolls away, and the wall drawn at the end.",
@@ -4153,6 +4528,7 @@
    ],
    "job": "The page one is on shrinks to a tall cover and the others come in beside it, each showing its own real first screen at a size one can read. The cover under the hand widens and the others give way. Pressed, it grows to the edges and is the page.",
    "principle": "The menu shows where one would go and not a word for it, and it never has to be drawn or kept up to date.",
+   "means": "steps back, chooses, overviews, visits; a house with several rooms, neighbours, where to tonight; clear, generous; restaurants, hotel group, magazine, school",
    "needs": "Two to five pages or chapters whose first screens differ from each other; a first screen that stands without script.",
    "not": "Not for a site whose pages all begin alike, or with more than five; not to cover up weak first screens: it shows them side by side",
    "reduced": "The covers are there at once and a press is a plain link.",
@@ -4210,6 +4586,11 @@
    ],
    "job": "Every question is as large as a headline, and in its field an answer already lies there, blurred, as if somebody had been here before. With the first key the ghost goes like breath and one's own words stand in its place. A mistake is said on leaving the field, never while one writes. When it has been sent, the visitor's own words travel into the sentence that thanks them.",
    "principle": "An example answer says how much and in what tone to write, which no label and no asterisk does.",
+   "means": "asks, listens, invites, blurs and clears, corresponds, applies; letter, encouragement, shyness, dialogue; kind, personal, quiet; residency, therapist, matchmaker, wedding, optician",
+   "about": [
+    "voice",
+    "two"
+   ],
    "needs": "Three to eight questions with a true example answer for each, an address that receives the form, and a sentence of thanks that uses one or two answers.",
    "not": "Not for a login, a checkout or a search, where speed is everything; not with instructions in place of answers",
    "reduced": "The ghost is there or it is not, and the thanks stand at once.",
@@ -4297,6 +4678,7 @@
    ],
    "job": "The header's links share one outline. Where one is, the shape has pulled apart and a neck joins the two halves; the link under the hand does the same and a light follows the pointer inside the shape. A search field grows out of its button on a neck of its own. The same shape serves as a choice in a form or over a product.",
    "principle": "The state is a distance and not a colour, so it can be seen by everybody and belongs to no style but the page's.",
+   "means": "chooses, slips, holds; choice, closeness; neat, precise; shop, hotel, pharmacy",
    "needs": "Two to seven short words of one line, and a ground the shape stands out from.",
    "not": "Not where three plain words in the text's own type are the better header; not with icons and labels in two lines",
    "reduced": "The gaps jump.",
@@ -4368,6 +4750,11 @@
    ],
    "job": "The page takes its colours from a day you mix: a few moods, each a ground and an ink at an hour. It shows the hour it is now, here or at the place it is about. A dial of one circle and one dot turns the day, by hand or by arrow keys, and every colour goes with it. The photographs do not change, so they glow in the evening.",
    "principle": "Light says more about a place than an adjective, and the page is never quite the same twice.",
+   "means": "dawns, fades, waits for the hour, wakes, falls asleep, proves, rests; day and night, opening hours, rhythm, evening, ritual; atmospheric, calm, changing; bakery, bar, hotel, sleep, lighthouse, nightclub, monastery",
+   "about": [
+    "night",
+    "time"
+   ],
    "needs": "Four to six moods mixed out of the subject's own colours, a page whose colours all come from one ground and one ink, and a reason why the hour matters here.",
    "not": "Not over a brand colour that must not move; not for a tool people work in all day",
    "reduced": "The colours are those of the hour and jump when the dial is turned.",
@@ -4445,6 +4832,10 @@
    ],
    "job": "One held screen is the whole index. The names still to come stand large below; the next gets small and crosses beside the firm's own name while its picture comes up from the foot of the screen; at the other side it is large again and names what one sees. Each picture has all the names in its own ink, so the letters change colour exactly at the edge of the picture, in the middle of a letter if need be.",
    "principle": "List, progress and title are the same words, so one always knows what comes next and nothing has to be explained.",
+   "means": "announces, introduces, follows on, screens, takes the stage; programme, titles, sequence, one at a time; cinematic, composed, bold; film company, festival, orchestra, publisher",
+   "about": [
+    "stage"
+   ],
    "needs": "Four to ten works with short names, and for each a picture or a silent film that fills a screen and is calm where the names stand.",
    "not": "Not for works that need a line of explanation each; not with small or upright pictures; not with names of five words",
    "reduced": "A list of links, each with its picture.",
@@ -4504,6 +4895,11 @@
    ],
    "job": "The page's plain ground becomes a wall. A mark of two or three letters is let into it inside a moulded frame, and the materials the business works in open one after another within the letters. The same moulding goes round a photograph. At the end the whole wall is tiled with the mark, blind, and the lamp comes round it as one scrolls and leans to the hand.",
    "principle": "No line and no colour is added: it is the page itself that has a depth, which is how printed matter shows that it cost something.",
+   "means": "presses, embosses, seals, plasters, moulds, engraves; discretion, value, touch, lasting, shadow; quiet, luxurious, solid, understated; notary, stationer, interior architect, perfume, stonemason, tomb",
+   "about": [
+    "matter",
+    "hidden"
+   ],
    "needs": "Two or three bold wide letters or a solid drawing, a mid-toned or pale plain ground, and for the loader two to four close photographs of real materials.",
    "not": "Not on a black or a white ground, where there is no room for light or shade; not with thin letters; not as buttons and cards: that is an old fashion, and it cannot be read",
    "reduced": "The lamp stands still and the last sheet is in.",
@@ -4561,6 +4957,11 @@
    ],
    "job": "An allotment garden from above is first screen, index and menu at once. Every edge meets another edge. Leeks, beans and hives are drawn as they look from the air, in two tones each; the hand takes the colour away and leaves the line. A pressed bed grows over the others and more of its rows come in, because the drawing keeps its size.",
    "principle": "The drawings are made for one subject, so each field shows what it is about before one has read its name, and the middle is always the way back.",
+   "means": "plants, tends, divides, maps, harvests; garden, plots, neighbourhood, variety, seasons; cheerful, ordered, generous; garden, farm, market, school, kindergarten, town",
+   "about": [
+    "keeping",
+    "many"
+   ],
    "needs": "Six to ten subjects that can each be drawn in two tones from two to five shapes, and somebody who draws them.",
    "not": "Not a grid of cards with an icon and two lines of text: one word and one drawing, square corners, almost no gap",
    "reduced": "The plan stands closed from the start.",
@@ -4613,6 +5014,11 @@
    ],
    "job": "The page is a small window in the dark. An owl sits in it and looks away. What has loaded turns its head: with nothing there it is in profile, with everything there it looks straight at you, the window opens to the edges and the name has risen behind it. From then on it looks at whatever you are about to press.",
    "principle": "The wait ends in a meeting: progress is an attitude towards the visitor and not an amount.",
+   "means": "watches, turns round, notices, wakes, recognises, waits up; encounter, eye contact, attention, shyness; alive, witty, warm; zoo, night watch, children's theatre, wildlife, lighthouse, dating",
+   "about": [
+    "play",
+    "close"
+   ],
    "needs": "A creature, a person or a thing with a front that belongs to the subject, simple enough to draw in flat shapes.",
    "not": "Not where being watched is unpleasant: a clinic, a bank, a lawyer",
    "reduced": "The finished page, the face turned to the front.",
@@ -4673,6 +5079,12 @@
    "reach": "site",
    "job": "Straight lines cross the empty sheet, small squares fall onto their crossings, four circles are struck from them and the outline of a violin follows the circles. Colour comes last. The lines fade to a third and stay, and headline, note and link hang from them: the grid of the page is the construction of the thing.",
    "principle": "Nothing of the loader is thrown away: the way the thing is made is also the way the page is laid out.",
+   "means": "constructs, measures, draws up, plans, builds, tunes; geometry, order, method, scaffolding that stays; precise, patient, exact; instrument maker, watchmaker, tailor, boatbuilder, engineer, type foundry",
+   "about": [
+    "inside",
+    "close",
+    "hand"
+   ],
    "needs": "A thing whose outline really comes from circles, axes or a module: an instrument, a letter, a hull, a chair, a building.",
    "not": "Not with guides that touch nothing: each circle has to meet the outline somewhere",
    "reduced": "The finished drawing on its lines.",
@@ -4735,6 +5147,12 @@
    ],
    "job": "The letters of a word stand up one after another as the page loads, and it is the wrong word. A pause. Then the right letter comes rolling over the tops of the others, drops on the wrong one, which is knocked out of the line and falls, the neighbours hop, crumbs jump, and the ground changes colour.",
    "principle": "Everybody reads the name twice: once wrong, once right. The pause between the two is the joke.",
+   "means": "corrects, mistakes, tunes, replaces, puns, edits; the one that is wrong, joke, attention, slip of the tongue; witty, light, cheeky; optician, editor, translator, bakery, piano tuner, proofreader",
+   "about": [
+    "play",
+    "two",
+    "voice"
+   ],
    "needs": "A real word one letter away from the name, that says something about it. Look for it before anything else.",
    "not": "Not with two letters changing; not for a name nobody knows yet, if the wrong word could stay in the head",
    "reduced": "The right word on the warm ground.",
@@ -4791,6 +5209,10 @@
    "reach": "site",
    "job": "The bar is a good plain bar, and somebody lives on it. The cat turns its head to the pointer or the link in focus, blinks when a menu opens, lays back its ears in the wind of the scroll, and after nine quiet seconds lowers its head and sleeps with its tail over the edge.",
    "principle": "Attention is returned: the navigation notices what one is about to do.",
+   "means": "keeps company, notices, naps, plays, is offended, guards; pet, companion, mood; cheeky, playful, warm; children, vet, café, music school, bookshop",
+   "about": [
+    "play"
+   ],
    "needs": "A creature that belongs to the place, a bar with one end free, and restraint: it is still nine seconds in ten.",
    "not": "Not as a decoration on a serious service; not with eyes that merely slide in white circles",
    "reduced": "It sits still and turns its head in one step to what is in focus.",
@@ -4861,6 +5283,10 @@
    "reach": "site",
    "job": "The first screen is a single large sentence that says what the firm does. Four of its words carry a number. The bar at the top is the list of those footnotes, one word each. Point at a number, above or below, and the rest of the sentence steps back while one thin line joins the two. Below, the sections are the footnotes themselves, their numbers as tall as a wall.",
    "principle": "The menu explains the headline and the headline explains the menu, so neither needs a second line.",
+   "means": "explains, annotates, refers, argues, proves; footnote, cross reference, precision, wit; clever, literary, dry; law firm, publisher, scholar, museum, translator",
+   "about": [
+    "voice"
+   ],
    "needs": "A sentence that already names every part of the site and reads well aloud with the numbers taken out. Three to five of them.",
    "not": "Not with a sentence written to hold links; not with six parts or more",
    "reduced": "The thread is there at once.",
@@ -4932,6 +5358,11 @@
    "reach": "page",
    "job": "The name stands in a wide sky over the sea. Scrolling lowers the eye: the name goes up, the waiting ship passes, then the roofs of the quay, then a window sill, and one looks down at a table with a chart, a mug, a pair of dividers, and a red round of paper on the route: the button. A switch turns the whole place to night, and the windows light.",
    "principle": "The page is a place with a height, and the call to act is found at the bottom of it as a thing among things.",
+   "means": "descends, comes home, looks up, sinks, arrives; from the stars to the kitchen, height, depth, weather, scale; dreamy, illustrated, quiet; planetarium, harbour, mine, ferry, winery, mountain hut",
+   "about": [
+    "passage",
+    "night"
+   ],
    "needs": "A subject with a true vertical order, far to near or high to low, that ends at somebody's hand; and a drawing hand that can keep it to flat shapes.",
    "not": "Not with photographs cut into layers: the edges give it away",
    "reduced": "Two views, the sky and the table, changed at the middle of the scroll.",
@@ -5003,6 +5434,10 @@
    ],
    "job": "Green stripes widen from the middle until they touch, and what they leave uncovered is the name, right across the screen. A breath later the linen inside the letters parts, stripe by stripe, and the shore is there behind the cloth. The lower edge hangs in the wind; the stripes under the hand draw together and let more of it through.",
    "principle": "The material the firm works in does the unveiling, so the first thing one sees of it is what it does.",
+   "means": "unveils, shades, rolls out, opens, prints; stripes, summer, shop front; bold, sunny, graphic; awning, florist, beach, market, textile, printer",
+   "about": [
+    "stage"
+   ],
    "needs": "A short name in a very heavy face, a material that comes in strips, folds or rows, and one photograph that is worth looking through at.",
    "not": "Not with a light face: the letters have to be windows",
    "reduced": "The stripes closed, the picture in the name.",
@@ -5066,6 +5501,10 @@
    ],
    "job": "Night. The name of the all-night line stands unlit, as large as the screen, behind the rails. A tram comes in from the left and the visitor drives it on by scrolling. Its lamp throws a cone along the letters: each one it has passed stays warm. Sparks jump at the wire, and the street below repeats everything, broken by the wet.",
    "principle": "The thing the firm runs is what makes its name legible, and the visitor is the one who moves it.",
+   "means": "lights up, passes, searches, drives, guides through the dark, glows; night, city, beam, reflection, lonely light; atmospheric, dark, cinematic; tram, lighthouse, cinema, nightclub, cave, night bus",
+   "about": [
+    "night"
+   ],
    "needs": "A subject with a light that travels: a tram, a lighthouse, a miner, a projector, a cyclist, a night watch.",
    "not": "Not with a long name: every letter has to be a large thing that is lit",
    "reduced": "All letters lit, the tram at the end of the line.",
@@ -5126,6 +5565,11 @@
    "reach": "page",
    "job": "One tall room with arched windows. In 1911 it holds two presses and a man to feed them. One scrolls, ropes tighten, everything is lifted out through the top of the screen, and a dance floor comes down in its place, lands, raises dust. Then a garage, then a reading room. The one word in the headline changes with it: a room for printing, dancing, mending, reading.",
    "principle": "What stays tells more about a place than what changes, and one can see it only if it truly does not move.",
+   "means": "refurnishes, renews, restores, moves in, hands down, reuses; one place through the years, second life, generations, what stays; warm, nostalgic, theatrical; restorer, old house, hospital, family table, conversion, theatre",
+   "about": [
+    "loss",
+    "time"
+   ],
    "needs": "A place, a tool, a table, a body or a form that has truly stayed the same through three to five times, with a true sentence for each.",
    "not": "Not for a history in which only the numbers changed: that is a list",
    "reduced": "The things of each time stand there at once.",
@@ -5196,6 +5640,10 @@
    ],
    "job": "On the right hangs a still life with no colour in it. On the left stands a text about five pigments, grey until it is read. The word madder is reached and turns red, and from its side of the frame red runs into the two pots that are painted with it. Weld, woad, malachite, ochre follow, and with the last line the picture is whole. Press a word and its colour drains out again.",
    "principle": "The text does to the picture what it says: one reads on because reading is what makes it appear.",
+   "means": "names, evokes, tastes, composes, reads aloud, seasons; ingredients, senses, power of words, attention; sensual, slow, literary; perfume, paint maker, cook, orchestra, dyer, tea",
+   "about": [
+    "voice"
+   ],
    "needs": "Three to six named things, each with its place in one picture, and a text good enough to be read for its own sake.",
    "not": "Not with colours that mean nothing in the text; not for one who only wants to look something up",
    "reduced": "All colours in; the words still switch them.",
@@ -5265,6 +5713,12 @@
    "reach": "page",
    "job": "A repair shop says what it mends, one phrase at a time: we mend the kettle, find the glasses, caulk the boat, fix the roof, feed the gull. A single white line comes in at the left edge, is the thing, and leaves at the right. With the next phrase it lets go, whips and is the next thing. Under the hand it bends away.",
    "principle": "One line for all of it says that one pair of hands does all of it.",
+   "means": "mends, bends, turns into, improvises, repairs, does everything, draws; thread, versatility, one pair of hands, line for life; light, witty, quick; repair shop, tattoo artist, wire, yarn, physiotherapist, river, restorer",
+   "about": [
+    "loss",
+    "weight",
+    "hand"
+   ],
    "needs": "Three to six things that can each be drawn in one stroke without lifting the pen. If one cannot, choose another thing.",
    "not": "Not with icons traced afterwards: the line has to have been one line from the start",
    "reduced": "Each drawing stands there with its phrase.",
@@ -5325,6 +5779,11 @@
    ],
    "job": "Four services in large type on the left. On the right a flower head of fifty-nine stems, one for every garden the firm has finished, the number in its heart. Point at Roofs: ten stems rise to the middle, take colour and name their addresses, the rest fall aside like a bunch of grass, and the number runs to ten.",
    "principle": "The proof is not beside the list of services, it is the picture of it: one can count it.",
+   "means": "grows, sows, blooms, proves by counting, tends, sings together; many small ones are one, harvest, seeds, choir; delicate, organic, exact; gardener, seed bank, choir, bees, mountain rescue, agriculture",
+   "about": [
+    "many",
+    "keeping"
+   ],
    "needs": "Twenty to a hundred real jobs that belong to three to five services, and a natural form that has many equal parts.",
    "not": "Not with invented projects; not with six jobs: then show the six",
    "reduced": "The stems stand in their new places at once.",
@@ -5393,6 +5852,10 @@
    ],
    "job": "Drawing, building, writing: three sheets of ink as large as half the screen. They slide in and come to rest over each other. Where drawing lies on building stands Interfaces, where all three meet stands Whole products. Push a sheet away and its services go with it; push it back and they write themselves into whatever ground is shared just now.",
    "principle": "A firm that does three things sells what happens between them, and one finds that out with one's own hand.",
+   "means": "overlaps, mixes, agrees, brings together, blends, negotiates; common ground, two or three parties, harmony, in between; graphic, playful, clear; mediator, choir, matchmaker, cocktail bar, language school, translator",
+   "about": [
+    "two"
+   ],
    "needs": "Two or three crafts whose combinations have real names of their own.",
    "not": "Not with four or more sheets; not when one of the seven would have to be invented",
    "reduced": "The sheets lie still and can be moved in steps.",
@@ -5477,6 +5940,11 @@
    ],
    "job": "A steel lay edge stands at the left. The next sheet falls onto the pile at an angle, touches the steel with one corner, is pushed square. Now it lies there as a printer sees it: marks at the corners, bleed and trim noted, a bar of inks. Then the knife: four strips drop away and the picture runs to the edges, the title over it, until the next sheet lands.",
    "principle": "The work is shown by doing the last thing the trade does to it, so the full screen is earned.",
+   "means": "trims, presses, straightens, squares, finishes, frames; margin, exactness, pile of work, last touch; exact, crafted, brisk; printer, framer, tailor, bookbinder, stonemason",
+   "about": [
+    "close",
+    "hand"
+   ],
    "needs": "Three to six works with one picture each that can bear the whole screen, and a trade with a last gesture.",
    "not": "Not for work that is never printed, cut or mounted: find its own last gesture",
    "reduced": "Each sheet appears squared, then full.",
@@ -5538,6 +6006,10 @@
    "reach": "page",
    "job": "Eight lines as in the contents of a book: client on the left, title on the right, dots between. The dots of the line in hand grow into tall bars, dense at the left and thin at the right, and through them one sees the film, breathing. Press, and the bars spread from the left until they touch: the film fills the screen under its title.",
    "principle": "The space between two names is where the work is, so the list needs no thumbnails and no hover card.",
+   "means": "hides between, screens, widens, plays; interval, list, quiet strip that is more; restrained, cinematic, clever; film company, radio, restaurant, dance",
+   "about": [
+    "hidden"
+   ],
    "needs": "Five to ten works with two short names each and a picture or film that is good in slices.",
    "not": "Not for a list whose lines are longer than half the width",
    "reduced": "The bars stand tall at once, the picture is there at once.",
@@ -5611,6 +6083,10 @@
    ],
    "job": "A bell as tall as the screen. Along the foot runs a line of years. Pull it, or turn the bell itself, and the next skin comes round the edge of the form: new copper, old copper, striped enamel, worn gold leaf, cobalt with cream dots, black with a cut line. The year stands at the left, what was won at the right.",
    "principle": "One form that never changes makes the years comparable, and each still gets a face of its own.",
+   "means": "endures, dresses up, ages, repeats, casts, celebrates; vintage, tradition, one form and many skins, anniversary; proud, festive, solid; bell foundry, distillery, vineyard, football club, pottery",
+   "about": [
+    "time"
+   ],
    "needs": "One turned form that belongs to the subject and three to eight years, editions or finishes that differ in material.",
    "not": "Not for figures that have to be compared exactly; not for twenty prizes",
    "reduced": "The skin changes in one step.",
@@ -5686,6 +6162,12 @@
    ],
    "job": "A leather trunk with brass corners has been everywhere: hotels, ferries, a circus, a museum, each with a label drawn in its own manner. A corner curls when one comes near. Press, and the paper folds back over itself, shows its white back, and under it, on the leather, stands one sentence that this client said.",
    "principle": "The logo wall and the quotes are one thing: the mark is what one lifts to hear the person.",
+   "means": "travels, collects, carries, peels, remembers, tours; souvenirs, where one has been, origins, stories underneath; nostalgic, warm, colourful; migration, band, circus, hotel, removal firm, travel",
+   "about": [
+    "loss",
+    "hidden",
+    "passage"
+   ],
    "needs": "Five to ten clients who agreed to be named and quoted, one short true sentence each, and an object that has truly gathered marks.",
    "not": "Not with real logos redrawn; not with quotes longer than two lines: the ground under a label is small",
    "reduced": "The label is open or closed, without the peel.",
@@ -5757,6 +6239,12 @@
    ],
    "job": "They came early, stayed for tea, argued twice, were right both times and the roof has not leaked since. One sentence as large as the screen, and every part of it was said by somebody else. Press were right both times: the rest goes, the ground takes that voice's colour, the four words fly to their places, and what Joy said grows outward from them.",
    "principle": "Six quotes nobody would read become one sentence everybody finishes, and each can still be checked.",
+   "means": "speaks together, sings, agrees, quotes, joins in, testifies; many voices, chorus, community, solidarity; human, lively, warm; choir, school, town, union, translator, housing project",
+   "about": [
+    "voice",
+    "many",
+    "two"
+   ],
    "needs": "Four to seven real quotes that can be cut so that one true sentence comes of them. Read all of them first; the sentence is found and not written.",
    "not": "Never with invented or bent quotes: each piece has to stand word for word in the whole one",
    "reduced": "The quote replaces the sentence at once.",
@@ -5830,6 +6318,11 @@
    ],
    "job": "Dinner is at eight. Beside the words hangs a clock that tells the true time, and in it lie eighty-four numbered tokens, one for each chair that is taken. The hands go round and push them along, they roll, stack and slide. Take a chair: a red token with the next number falls in at the top and is one of the crowd.",
    "principle": "Two reasons to act in one picture, that it is soon and that others are coming; and the answer to the press is a place among them.",
+   "means": "hurries, gathers, invites, counts down, joins in; clock, places are few, company, being part of it; urgent, warm, witty; supper club, run, ferry, petition, watchmaker, course",
+   "about": [
+    "play",
+    "many"
+   ],
    "needs": "A true number of people between twenty and two hundred, and something with a clock, a date or a limit.",
    "not": "Never with an invented count: the whole effect is that it is true",
    "reduced": "The heap at rest; a new token is simply there.",
@@ -5895,6 +6388,11 @@
    ],
    "job": "An invitation sewn like an old sampler: bands of trees and birds, the title in crosses, one button. Press it. A rocket climbs stitch by stitch, bursts three times in red, blue and green, the stitches fade as they fall, and the last of them do not fade: they settle into the empty cloth and say thank you, for good.",
    "principle": "The answer to sending is made of the page itself and stays in it, so nobody has to wonder whether it went.",
+   "means": "stitches, sews, embroiders, thanks, celebrates, sets off; fireworks, sampler, keepsake, something that stays; festive, homely, handmade; tailor, wedding, harvest supper, weaver, bakery, tiler",
+   "about": [
+    "hand",
+    "stage"
+   ],
    "needs": "A ground made of equal parts: stitches, tiles, bricks, seats, beads, knots, pins. And a real answer, sent before the show begins.",
    "not": "Not while the form can still fail: first the answer, then the fire",
    "reduced": "The words are simply in the cloth.",
@@ -5965,6 +6463,11 @@
    ],
    "job": "Not sure what to ask for? Two wheels taller than the screen touch in the middle. The left one holds things the studio can make, the right one whom they could be for. Throw them, by hand or by the button. They run on, click past the frame and stop: A tiny house, for a queue. Start this one, and the enquiry begins with that sentence.",
    "principle": "The blank form is the obstacle, so the page makes the first, foolish suggestion, and answering it is easy.",
+   "means": "matches, pairs, gambles, suggests, combines, spins; chance, unlikely couple, first move, luck; cheeky, playful, loud; matchmaker, children's theatre, agency, kitchen, library, fair",
+   "about": [
+    "play",
+    "two"
+   ],
    "needs": "Ten things and ten recipients in which every pair makes one smile and none is embarrassing: read all hundred.",
    "not": "Not for a visitor in a hurry or in trouble; not as a lottery with a discount",
    "reduced": "The pair changes at once.",
@@ -6031,6 +6534,12 @@
    ],
    "job": "Two potters, one in Faenza and one in Mashiko. The end of the page is a plate with ninety-six brushed ticks, a wash of yellow over the hours when somebody is in the workshop. A blue stroke is the time here, a black one the time there, and the headline says what that means: Both asleep. Turn the plate and it says when to telephone.",
    "principle": "The contact details answer the question behind them: is anybody there now, and when are we all.",
+   "means": "ticks, keeps time, waits, coincides, is awake; day and night, far away, two towns, opening hours; calm, exact, handmade; watchmaker, sleep, bakery, doctor, radio, tide, monastery",
+   "about": [
+    "two",
+    "night",
+    "time"
+   ],
    "needs": "People in two places, or one place with hours that matter: true opening hours and time zones.",
    "not": "Not with three zones or more: the plate is read in one look or not at all",
    "reduced": "The hands stand at the true time and jump when they are turned.",
@@ -6106,6 +6615,11 @@
    ],
    "job": "Closed. Back at seven. The end of a baker's page is his shutter, the words and the loaf painted across its slats and a little worn. Take it anywhere and push: it runs up into its box, the light comes on behind it, and there is the shop next door, umbrellas swinging in the draught. Let go too early and it comes down with a bounce.",
    "principle": "The end of one page is the front of the next, and one opens it with one's own arm.",
+   "means": "opens up, closes for the day, lifts, unlocks, hides; weight, shop front, what is behind, end of work; physical, rough, playful; locksmith, bakery, garage, market, theatre, night kiosk",
+   "about": [
+    "weight",
+    "hidden"
+   ],
    "needs": "A closed state that people know from the subject, and a next page that deserves an entrance.",
    "not": "Not when the footer holds twenty links; not where the only way on is the shutter",
    "reduced": "Open or closed, by the button.",
@@ -6184,6 +6698,11 @@
    ],
    "job": "Good night, says a red curtain. One scrolls on and it is hauled up in swags, and there stands the company, hand in hand: a teapot, a moon, a hat, a chair, a fish, a light bulb, each in its costume, each over a card with a name: Tickets, What is on, Hire the hall. They bow from left to right. Point at one and it bows for you; press and roses fly.",
    "principle": "The end of the page thanks the visitor, and the last list of links is the cast that worked in it.",
+   "means": "bows, thanks, says goodbye, performs, takes turns; applause, cast, farewell, ensemble; warm, festive, cheeky; children's theatre, circus, restaurant, choir, dance company, puppets",
+   "about": [
+    "stage",
+    "many"
+   ],
    "needs": "Four to seven ways on, and figures, people or products that have appeared earlier on the page.",
    "not": "Not with figures that nobody has met: it is a call only for a cast one knows",
    "reduced": "The curtain is down or up; nobody bows.",

@@ -15,12 +15,15 @@ What was found, what was decided and what was given up is in [decisions](docs/de
 - **A question before the plan**: is there one thing here that is truly distinctive, belongs to this subject and is met early? If all there is would be a usual hero, a menu, a gallery and a reveal, the directions are thought again.
 - **`kit.mjs find` knows four more places of a page**: what is offered, who they are, the proof, and what the visitor should do.
 - **`studio` hands its scene `wake()`**, for a thing that moves only while somebody touches it.
-- **Three websites** made with this version ([examples](examples/0.9.0/README.md)): a public bath whose rooms stand in one line, each warmer than the last, and one walks through; an essay about broken noses that has holes in it; and one metre of wire that is bent into everything the page needs. Two took nothing from the kit. One lies on a part of it and thinks an experiment further. Each says what is weak in it.
+- **Three websites** made with this version ([examples](examples/0.9.0/README.md)): a public bath whose rooms stand in one line, each warmer than the last, and one walks through; an essay about broken noses that has holes in it; and one metre of wire that is bent into everything the page needs. The first took nothing from the kit, the second has a conservator's lamp from it in one chapter, and the third lies on a part of it and thinks an experiment further. Each says what is weak in it.
+- **`kit.mjs for "<subject: what it does, how it feels>"`** finds what already stands for an idea, before there is a plan. Every entry now says which verbs and feelings it embodies: a drawer *keeps and investigates*, a photograph coming up in the tray *waits and remembers*. Without words it prints the seventeen things the kit is about, from waiting to farewell.
+- **Three answers to the strongest direction**: *made* (all Claude's own), *turned* (the best thing in the kit, changed until only this subject could have it) and *set in* (that thing as it is, in a composition of Claude's). The best is taken, and none is the default.
 
 ### Changed
+- **The balance between Claude and the kit.** Some seven parts in ten of the thinking are Claude's and three come from the kit, as a weight and never as a count. The text used to lean one way: it called a plan with nothing from the kit a good plan, and kept the kit for what stands round the memorable thing. Those sentences are gone, and no "kit first" took their place ([decisions](docs/development/decisions.md#the-balance)).
 - **`kit.mjs look` lists the experiments apart from the parts**, and draws a fifth picture. `find` names them under its answer, never in it.
 - **`kit.mjs add` refuses an experiment**, and `kit.mjs check` fails on a page that still is one.
-- The core text has 1,980 words (0.8.0: 1,933). What came in took the place of something.
+- The core text has 1,996 words (0.8.0: 1,933). What came in took the place of something.
 - The package has 5.6 MB (0.8.0: 5.0 MB).
 
 ### Fixed

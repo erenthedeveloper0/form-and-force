@@ -41,6 +41,23 @@ class Catalogue(unittest.TestCase):
         on_disk = {f.stem for d in ("moments", "surfaces", "sections", "ideas") for f in (KIT / d).iterdir()} - {"gl", "ground", "stage", "shapes", "outline", "loading"}
         self.assertEqual(on_disk, set(ids), "nothing lies in the kit that cannot be found, and nothing is promised that is not there")
 
+    def test_every_entry_says_what_it_stands_for(self):
+        """`kit.mjs for` finds by this: what a subject does, how it feels, who it is. An entry without it is overlooked."""
+        kit = (SCRIPTS / "kit.mjs").read_text(encoding="utf-8")
+        about = set(re.findall(r"^  (\w+): \['", kit[kit.index("export const ABOUT"):kit.index("const CARRY")], re.M))
+        self.assertEqual(len(about), 17)
+        for e in CATALOG:
+            with self.subTest(e["id"]):
+                verbs, *rest = [x.strip() for x in e["means"].split(";")]
+                self.assertGreaterEqual(len(rest), 1, "verbs; what it is about and how it feels; for whom")
+                self.assertGreaterEqual(len(e["means"].split()), 6)
+                self.assertLessEqual(len(e["means"].split()), 40, "an entry that means everything means nothing")
+                self.assertLessEqual(set(e.get("about", [])), about)
+                if e.get("voice") == "loud" or e["kind"] == "idea":
+                    self.assertTrue(e.get("about"), "it can carry a page, so it is about something")
+        for k in about:
+            self.assertTrue(8 <= sum(k in e.get("about", []) for e in CATALOG) <= 15, k)
+
     def test_the_loader_knows_the_surfaces_and_a_page_plays_every_part(self):
         loader = (KIT / "ff-kit.js").read_text(encoding="utf-8")
         routed = set(re.findall(r"'([^']+)'", re.search(r"const SURFACES = new Set\(\[([^\]]+)\]\)", loader).group(1)))

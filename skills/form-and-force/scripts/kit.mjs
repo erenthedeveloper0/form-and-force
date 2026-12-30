@@ -13,6 +13,8 @@
 //   node kit.mjs look                              the whole kit at a glance: what every entry does, by its place in a page, and pictures
 //   node kit.mjs find "<what should happen>" ["<the next one>" …] [--n 6] [--kind moment|surface|section|idea] [--json]
 //                                                  the nearest entries, a line each; several needs at once: every screen and seam of a plan
+//   node kit.mjs for "<subject: what it does, how it should feel>" ["<the next direction>" …] [--n 4] [--json]
+//                                                  what here could carry such an idea: found by what a thing stands for, not by what it does
 //   node kit.mjs show <id>                         what it does, markup, options, needs, still and narrow behaviour, and the file to read;
 //                                                  of an experiment its engine, its weak points and what else it could be
 //   node kit.mjs look <id…> [--fresh]              it moving, as a row of pictures from the kit's own page: look before you take
@@ -133,6 +135,71 @@ export function experiments(need, n = 3) {
   const { good, place } = answers(need, { kind: 'idea', n }), plain = answers(need, { n: 1 });
   return [...new Set([...good, ...(place && !(plain.byHand && !plain.good.length) ? at(place, true) : [])])].slice(0, n);
 }
+// The other way to ask. A direction begins with a subject, its verb and a feeling ("a distillery: years of waiting in the dark"),
+// and none of these words says what should happen on a screen. So every entry says what it stands for (`means`), an experiment
+// for whom else it could be (`elsewhere`), and most of them which of these seventeen things they are about (`about`). Words only
+// reach so far; whoever reads the seventeen lines knows that a mediator is two that meet.
+export const ABOUT = {
+  time: ['Time: waiting, ripening, growing old', 'time wait patience patient ripe age old ancient mediaeval medieval year century generation history slow ferment mature grow endure season decade tradition anniversary heritage hour long inherit genealogist ancestor'],
+  loss: ['Loss: what goes, and what comes back', 'loss lost lose vanish disappear evaporate dust ash forget remember memory fade demolish destroy break broken crumble extinct mourn ruin decay erase repair restore mend recycle reuse return again gone thrown smoke mist'],
+  two: ['Two that meet', 'two both pair twin mediate mediator match meet agree opposite face facing between bridge border translate translator language join together partner couple mirror duel neighbour reconcile dialogue'],
+  weight: ['Weight, tension, a force that holds', 'weight heavy carry hold pull push rope tension load strong balance fall gravity force strain lift twist bend muscle anchor crane jump string'],
+  close: ['Looking closely', 'small detail precise precision exact inspect close trace careful fine tiny measure examine eye look patient research sharp diagnose observe microscope hear listen'],
+  inside: ['What is inside, and how it is built', 'inside open cut construct build plan anatomy machine mechanism structure engineer bridge invent develop surgeon layer architecture assemble fit'],
+  hidden: ['What is hidden, and comes to light', 'secret hide hidden uncover reveal discover find dig behind door mystery blur veil under underneath unknown quiet detective trace treasure mask'],
+  passage: ['A way from here to there', 'travel journey cross way road route arrive leave migrate deliver guide map ferry parcel courier ship move walk climb coast harbour sail train flight reach trace send drift balloon tunnel street'],
+  many: ['Many that are one', 'many thousand hundred crowd swarm community together field seed collection town choir ensemble team everybody family everyone neighbourhood crew join share million'],
+  hand: ['Made by hand, before one\'s eyes', 'hand make maker craft tool weave print carve stitch sew knit bake workshop handmade mend twist rope wig basket paint build repair cook tailor'],
+  matter: ['Raw matter', 'earth stone wood paper cloth leather clay sand salt ice snow rough raw metal marble wool crystal glacier bread cheese rock rust mineral skin wax soil'],
+  wet: ['Water, heat, what flows and changes its shape', 'water wet warm warmth bath pool liquid melt flow pour mix drop boil oil wine fire glass sea river sweat steam ice cream drink heat hot wave rain brew oyster swim distil'],
+  night: ['Night, lamps, the hours of a day', 'night dark lamp light dawn dusk evening day moon star shadow sleep candle awake morning hour clear cinema moth glow sun'],
+  voice: ['A voice, a word, a promise', 'voice speak word write sign tell sing promise letter language story poem speech court record report read name talk hear noise sound silence reporter interview'],
+  keeping: ['Keeping, sorting, choosing', 'archive keep store order sort file choose select edit collect collector library museum catalogue preserve locker storage pharmacy curate seed'],
+  play: ['Play, company, a joke', 'play joke funny children child clown toy pet silly cheeky game laugh puzzle crossword magic fun animal dog cat trick humour party'],
+  stage: ['A stage, an entrance, a farewell', 'theatre perform dance opera show stage applause farewell goodbye funeral premiere actor stunt circus concert parade costume wig wedding ceremony launch celebrate'],
+};
+const CARRY = [['means', 4], ['elsewhere', 3.5], ['asks', 2], ['principle', 1.5], ['also', 1], ['does', 1]], bare = (w) => w.replace(/e$/, ''), NEVER = new Set(words('after before later always never other same whole much many more most back down out off away come came go went gone get give take put bring let say one small big new good way maker make made work company tool product table search software app user everything').map(bare));
+const roots = (t, all = false) => new Set(words(t).map(bare).filter((w) => all || !NEVER.has(w))), textOf = (e, f) => (f === 'elsewhere' ? Object.entries(e.elsewhere || {}).flat().join(' ') : e[f] || '');
+const HARDLY = 0.3;    // fewer of its words than that mean anything here: a coincidence, and said as one
+let bags = null, notions = null;
+export function carriers(wish, { n = 4, tried = 2 } = {}) {
+  bags ||= CATALOG.entries.map((e) => ({ e, by: CARRY.map(([f, w]) => [roots(textOf(e, f)), w, f]) })); notions ||= Object.entries(ABOUT).map(([k, [, t]]) => [k, roots(t, true)]);
+  const said = String(wish).split(/[^\p{L}\p{N}'’-]+/u).filter(Boolean).map((w) => ({ w: w.toLowerCase(), k: [...roots(w)], wide: [...roots(w, true)] })).filter((x) => x.wide.length), own = (f) => f === 'means' || f === 'elsewhere';
+  const touched = Object.fromEntries(notions.map(([k, set]) => [k, said.filter((x) => x.wide.some((r) => set.has(r))).map((x) => x.w)]).filter(([, w]) => w.length));
+  const rare = said.map(({ k }) => (k.length ? Math.log(1 + bags.length / (1 + bags.filter((b) => b.by.some(([bag, , f]) => own(f) && k.some((x) => bag.has(x)))).length)) : 0));
+  const all = bags.map(({ e, by }) => {
+    const at = said.map(({ k }) => by.filter(([bag]) => k.some((x) => bag.has(x)))), about = (e.about || []).filter((k) => touched[k]), why = [...said.filter((_, i) => at[i].some(([, , f]) => own(f))).map((x) => x.w), ...about.flatMap((k) => touched[k])];
+    const word = at.reduce((sum, hits, i) => sum + rare[i] * Math.max(0, ...hits.map(([, w]) => w)), 0), idea2 = about.reduce((sum, k) => sum + 6 * touched[k].length / (1 + e.about.indexOf(k) * 0.25), 0);
+    return { e, about, why: [...new Set(why)], score: (word + idea2) * (e.reach || e.voice === 'loud' ? 1.12 : e.voice === 'quiet' ? 0.8 : 1) };   // what can carry a page comes before what stands beside one
+  }).filter((x) => x.why.length).sort((a, b) => b.score - a.score || a.e.id.localeCompare(b.e.id));
+  const known = said.filter((x) => Object.values(touched).flat().includes(x.w) || all.some((a) => a.why.includes(x.w))).length, met = known / (said.length || 1), weak = met < HARDLY || !!answers(wish, { n: 1 }).byHand; if (weak) { n = Math.min(n, 2); tried = 1; }
+  // Five openings are one answer: what works in another place of a page comes before the next of the same.
+  const pick = (from, k) => { const out = [], left = from.filter((x) => x.score >= (all[0]?.score || 0) * 0.4); while (out.length < k && left.length) { const kin = (x) => out.filter((o) => o.e.place[0] === x.e.place[0]).length, worth = (x) => x.score * 0.9 ** kin(x); left.sort((a, b) => worth(b) - worth(a)); out.push(left.shift()); } return out.map((x) => ({ ...x.e, why: x.why })); };
+  return { ready: pick(all.filter((x) => !idea(x.e)), n), tried: pick(all.filter((x) => idea(x.e)), tried), about: Object.keys(touched), met, weak };
+}
+const isAbout = (k) => CATALOG.entries.filter((e) => e.about?.includes(k)).sort((a, b) => a.about.indexOf(k) - b.about.indexOf(k) || (b.voice === 'loud') - (a.voice === 'loud'));
+const aboutLine = (k) => `  ${ABOUT[k][0]}: ${isAbout(k).map((e) => (idea(e) ? `${e.id}*` : e.id)).join(', ')}`;
+function carry() {
+  const needs = needsOf(positional()); if (!needs.length || (needs.length === 1 && !needs[0])) return console.log(`What the things here are about (* an experiment). Which of these is your subject, before it is anything else?\n${Object.keys(ABOUT).map(aboutLine).join('\n')}\n\nThen in its own words: node kit.mjs for "a distillery: years of waiting in the dark"`);
+  const n = Number(opt('n', needs.length > 1 ? 3 : 4)), all = needs.map((need) => ({ need, ...carriers(need, { n }) }));
+  if (flag('json')) return console.log(JSON.stringify(all, null, 1));
+  const tell = (e) => console.log(`    ${brief(e)}\n      answers to: ${e.why.join(', ')}. ${e.principle}${e.known ? ` ${e.known}` : ''}`);
+  for (const { need, ready, tried, weak } of all) {
+    console.log(`"${need}"`);
+    if (weak) console.log(`  Hardly a word of this is known here${ready.length || tried.length ? '; these meet one of them' : ''}. The lines below say what the things here are about.`);
+    if (ready.length) { console.log(weak ? '  Ready:' : '  Ready, and could carry it:'); ready.forEach(tell); }
+    if (tried.length) { console.log('  Tried once, to think further:'); tried.forEach(tell); }
+    console.log('');
+  }
+  const open = all.some((x) => x.weak) ? Object.keys(ABOUT) : [...new Set(all.flatMap((x) => x.about))].slice(0, 6);
+  if (open.length) console.log(`Words find words, and you know better what the subject is about (* an experiment):\n${open.map(aboutLine).join('\n')}\n`);
+  console.log(THREE);
+}
+const THREE = `Now three answers to the strongest direction, a sentence each: what happens, and what the visitor does.
+  made    your own, as if nothing of this were here
+  turned  the best of these, changed until only this subject could have it
+  set in  the best of these as it is, inside a composition that is yours
+See the piece move first (node kit.mjs look <id>). Take the answer somebody would tell a friend about. Neither making nor taking is the better habit: do not draw again, worse, what is here and right, and do not take what the subject does not do.`;
 function search() {
   const needs = needsOf(positional()); if (!needs.length) die('say what should happen: node kit.mjs find "the picture of the first screen goes on into the next section"');
   const n = Number(opt('n', needs.length > 1 ? 5 : 8)), all = needs.map((need) => ({ need, ...candidates(need, { kind: opt('kind'), n }), ideas: opt('kind') ? [] : experiments(need, needs.length > 1 ? 2 : 3) }));
@@ -147,7 +214,7 @@ function search() {
     if (!good.length && !more.length && !byHand && !orByHand && !ideas.length) console.log('  Nothing in the kit is made for that. It is yours to make: references/motion-craft.md, references/creative-coding.md.');
     console.log('');
   }
-  if (all.some((x) => x.good.length || x.more.length || x.ideas.length)) console.log('The order is a guess from words; judge by the lines. Then see the likely ones move (node kit.mjs look <id> <id>), and read one before you decide (show <id>: limits, options, the source).\nTake it, change it, join two, take only its idea, or make your own, whichever makes the better screen. Which of these would somebody tell a friend about? None? Then draw that one yourself, and use the kit for what stands round it. Words find words: what you mean may stand under others in the whole list, a line for each: node kit.mjs look');
+  if (all.some((x) => x.good.length || x.more.length || x.ideas.length)) console.log('The order is a guess from words; judge by the lines. Then see the likely ones move (node kit.mjs look <id> <id>), and read one before you decide (show <id>: limits, options, the source).\nTake it, change it, join two, take only its idea, or make your own, whichever makes the better screen; what the page is remembered by can come from here as well as from you. This finds what a thing does. By what it stands for ("a distillery: years of waiting"): node kit.mjs for. The whole list, a line for each: node kit.mjs look');
 }
 
 // What a part does cannot be read from a sentence. Its page in the kit is played once and filmed: as it arrives, as the page
@@ -218,7 +285,7 @@ function glance() {
   group('Tried once: what a site could be remembered by. To think further, to join, to take one thing from; not to install, and not to repeat', tried);
   for (const place of order) group(PLACES[place][0], parts.filter((e) => !e.reach && e.place[0] === place).sort((a, b) => (b.voice === 'loud') - (a.voice === 'loud')));
   for (const f of sheets()) console.log(`OPEN WITH READ: ${f}`);
-  console.log(`\n${parts.length} things that are ready and ${tried.length} experiments; the pictures show three moments of each. Hold each of your three sites against them: which gets stronger by one of these, by two joined, by one changed? What had you not thought possible? Nothing here has to be used, and what the site is remembered by may be made for it alone. Two of them moving: node kit.mjs look <id> <id>`);
+  console.log(`\n${parts.length} things that are ready and ${tried.length} experiments; the pictures show three moments of each. Hold each of your three sites against them: which gets stronger by one of these, by two joined, by one changed? What had you not thought possible? Then ask for each direction in its own words, its subject, its verb and its feeling: node kit.mjs for "<direction>" "<direction>". Two of them moving: node kit.mjs look <id> <id>`);
 }
 async function look() {
   const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) return glance();
@@ -484,6 +551,7 @@ if (isMain) {
   const wrong = optionError(argv, { values: ['kind', 'n', 'to', 'widths', 'out', 'root'], flags: ['json', 'fresh'] });
   if (wrong) die(wrong);
   if (cmd === 'find') search();
+  else if (cmd === 'for') carry();
   else if (cmd === 'list') list();
   else if (cmd === 'show') show();
   else if (cmd === 'look') await look();

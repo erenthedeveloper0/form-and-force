@@ -5,8 +5,18 @@ They were made on 2026-12-29 while 0.9.0 was developed, by the model that worked
 | Site | What it is | From the kit | From the experiments |
 |---|---|---|---|
 | [Marl Street Baths](#marl-street-baths) | A public bath one walks through | Nothing | Nothing |
-| [Torso](#torso) | An essay with holes in it | Nothing. `set-in-words` was the nearest | Nothing |
+| [Torso](#torso) | An essay with holes in it | `raking-light`, in one place, since 2026-12-30 | Nothing |
 | [One Metre](#one-metre) | A wire that is sold straight | `studio`, as it is | The thought of `one-line-many-verbs` |
+
+### Asked a second time
+
+On 2026-12-30 the three were asked again, after the skill had been told to weigh what is made against what is there ([decisions](../../docs/development/decisions.md#the-balance)). What each is remembered by was held against the strongest thing in the kit:
+
+| Site | The strongest thing in the kit | Answer |
+|---|---|---|
+| Marl Street Baths | `pass-through`, `standpoint` | **Made**, as before. One goes through one door there and through seven rooms here, each warmer than the last |
+| Torso | `set-in-words` for the head; `raking-light` for the wound | **Made**, and one piece **set in**. The kit had a conservator's lamp all along. The first time nobody asked for it, and the chapter had a photograph in which nothing happened |
+| One Metre | `studio`; the experiment `one-line-many-verbs` | **Set in** and **turned**, as before |
 
 All three are samples. The bath, the magazine and the wire do not exist; what the essay says about museums and restorers does, and its sources stand at its foot. Nobody but their maker has judged them, and they are no comparison with Claude alone.
 
@@ -20,7 +30,7 @@ Serve the folder:
 python3 -m http.server --directory examples/0.9.0 8000   # then http://localhost:8000/01-spatial/
 ```
 
-*One Metre* fetches Three.js from jsDelivr. The other two need nothing but their folder. A double click on an `index.html` opens them too, only that in *Torso* the text then does not run round the heads: a browser does not read the outline of a picture from disk.
+*One Metre* fetches Three.js from jsDelivr. The other two need nothing but their folder. A double click on an `index.html` opens them too, only that in *Torso* the text then does not run round the heads and the lamp stays off: a browser does not read a picture's outline or its points from disk.
 
 ## Marl Street Baths
 
@@ -46,6 +56,8 @@ python3 -m http.server --directory examples/0.9.0 8000   # then http://localhost
 
 ![A dark green screen covered in tiny lines of text. At the right the same text forms the marble head of an old man, with a hole where the nose was; the words of the nose lie in a heap below his chin. At the left, large: What goes first](02-editorial/first-screen.webp)
 
+![The wound from very near, lit from below. The skin of the marble is smooth, and the rough break where the nose was throws small shadows upwards](02-editorial/the-lamp.webp)
+
 ![Three shelves in the dark, on which pink words stand like things in a museum: nose, lips, face, accident, building work, present, breathing](02-editorial/in-use.webp)
 
 | | |
@@ -54,9 +66,9 @@ python3 -m http.server --directory examples/0.9.0 8000   # then http://localhost
 | The idea | The essay has the history of the marble it is about. Words are missing, a restorer puts in his own, somebody takes them out again, and they end in a glass case |
 | The signature | A portrait made of the essay's own text, whose nose falls off while one looks, and is replaced in another typeface by words that are too sure of themselves |
 | How far it reaches | Twenty-three words of the text are such holes. They are empty in the first chapter, filled in the second and fall out in the third, and a switch does it for all of them. In the last chapter they stand on shelves: pressing one takes the reader back to its place. The final word of the essay is lost, and the reader puts one in |
-| Found in the kit | `set-in-words`, where a photograph becomes text under the scroll, and `flow-round`. Both are near. But here the text is the picture from the start, and it breaks |
-| Taken | Nothing |
-| Seen and mended | The first head could not be recognised: its lights had to be pulled apart, and the letters set closer. The wall of text cut off his cheek until it ran round each line of the title. Two cut-outs had steps in the neck. The large picture showed the eyes, and shows the wound now |
+| Found in the kit | `set-in-words`, where a photograph becomes text under the scroll, and `flow-round`. Both are near. But here the text is the picture from the start, and it breaks. The second time: `raking-light`, which is how a conservator looks at stone |
+| Taken | `raking-light`, as it is, over the wound in the third chapter. The hand carries a low lamp round the break |
+| Seen and mended | The first head could not be recognised: its lights had to be pulled apart, and the letters set closer. The wall of text cut off his cheek until it ran round each line of the title. Two cut-outs had steps in the neck. The large picture showed the eyes, and shows the wound now. The lamp made sand of the polished marble, because it took the grain of the photograph for stone; it was given a drawing of the heights, in which only the break is rough |
 | Weak in it | A text with holes is harder to read, on purpose; the switch is there for who would rather read. A screen reader reads all words and misses the point, though not the text. The chapters are three heads and a detail, and the last screen is type alone |
 
 ## One Metre

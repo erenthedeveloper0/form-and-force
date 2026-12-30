@@ -81,6 +81,8 @@ One SVG in the page's own colours (`--colours "#ground,#ink,#accent"` or `--toke
 ### kit
 
 ```bash
+node kit.mjs for "<subject: what it does, how it feels>" ["<the next direction>" …] [--n 4]
+node kit.mjs for                                  # what the things in the kit are about, in seventeen lines
 node kit.mjs find "<what is needed>" ["<the next need>" …] [--n 6] [--kind moment|surface|section|idea]
 node kit.mjs look                                 # every entry in a line, and five pictures of all of them
 node kit.mjs look <id> [...] [--fresh]
@@ -89,6 +91,8 @@ node kit.mjs add <part> [...] [--to <folder>]
 node kit.mjs check <page> [--widths 1440,390]
 node kit.mjs list [--kind …]
 ```
+
+`for` answers a direction, before there is a plan. It compares the words with what each entry stands for (its verbs, its character, whom it suits), says which of them it met, and keeps parts and experiments apart. When hardly a word is known it says so. Under it stand the things the kit is about, such as *two that meet* or *what is hidden, and comes to light*, each with its entries, for the reader who knows better than a comparison of words; and last the choice between made, turned and set in.
 
 `find` answers a need in everyday words with what each part does, needs and is not for, and how loud it is. Several needs, each in quotes, are answered one by one. The order is a guess from words: judge by the lines. A part has to share at least two words with a longer need, so the answer is often short, and sometimes that there is none; the names further off are listed. An idea that left the kit, or is better written by hand, is answered with how to do that. Experiments are listed apart, under the parts, each with the thought behind it and never as the answer to a need. `show` names the source file to read, what the part has been joined with, and whether a whole site can be built on it. A wide wish ("something for the first screen") is answered with everything that has its place there. `look` without a name is the whole kit at a glance, beginning with what can carry a whole site; with one it plays a part on the kit's own page and writes it as a row of pictures: in time, along the scroll, or under a hand, whichever moves it. `add` copies the loader and the named parts, by default to `public/ff-kit`, else `ff-kit`; an experiment it refuses, and says how to go on from it. Parts that a project has from an earlier version stay in it and go on working, and two loud parts on one page are questioned. `check` plays the page: every part mounts, nothing fails or stays hidden, also under reduced motion, surfaces draw, and removing them leaves nothing behind. It fails on a page that is still an experiment of the kit. Exit 1: something failed. The entries are listed in [the kit](kit.md).
 

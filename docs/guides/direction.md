@@ -4,14 +4,15 @@ How one line of brief becomes an idea. The agent's own text is [direction.md](..
 
 ## From a sentence to a site that works in its own way
 
-A prompt such as "make a website for my AI company" is underspecified on purpose: you want to be surprised. The skill asks Claude to do six things with it.
+A prompt such as "make a website for my AI company" is underspecified on purpose: you want to be surprised. The skill asks Claude to do seven things with it.
 
 1. **Find what is true only here.** Things one could photograph, count or hear. If the brief gives none, choose a specific subject and say that it is a sample.
 2. **Say which site everybody would get**: its first screen, its order, its way round. That one is not made. The skill names its own habit there too: one picture to the edges with large words over it. All of its first thirteen example sites open with such a picture, and eleven of them with the words.
 3. **Think of three sites that *work* differently.** Not three looks on one skeleton. They have to differ in at least two of six things: the way round, what the scroll does, the first touch, what the type does, what a picture does, and what a visitor keeps. One of the three goes as far as the subject can bear, before anybody asks how it is made.
-4. **Walk through the kit** with the three in hand and none chosen. An entry may be the hard half of the boldest one, and two together may be something nobody has.
-5. **Judge them.** Would somebody tell a friend about it, and what would they say? Is it felt before it is understood? Does it last for a page? Does it fit the visitor? Can it be made to look right? That comes last on purpose: it decides how *much* is made, not which idea.
-6. **Take one, and turn it into decisions** about light, pictures, type, space, movement, the signature, and two things the site will not do.
+4. **Walk through the kit** with the three in hand and none chosen, and ask for each in its own words. An entry may be the hard half of the boldest one, and two together may be something nobody has.
+5. **Give the strongest three answers**: made, turned, set in ([below](#where-it-comes-from)).
+6. **Judge them.** Would somebody tell a friend about it, and what would they say? Is it felt before it is understood? Does it last for a page? Does it fit the visitor? Can it be made to look right? That comes last on purpose: it decides how *much* is made, not which idea.
+7. **Take one, and turn it into decisions** about light, pictures, type, space, movement, the signature, and two things the site will not do.
 
 Then one question stands before the plan: *is there one thing here that is truly distinctive, belongs to this subject and is met early?* A usual hero, a menu, a gallery and a reveal on scroll may stand round it. If they are all there is, Claude goes back to the third step instead of planning, because a plan does not repair it.
 
@@ -23,7 +24,17 @@ It can reach differently far. It can be one **moment**; a **behaviour** that the
 
 It is tested with five questions. Would it make sense for another business? Does the still picture of it hold? Does it delay what somebody came for? Is it still pleasant the tenth time? Does a thumb get something of the same worth? The right size is as far as this subject and this visitor can bear, made perfectly. For a clinic that may be how calmly the telephone number stands there. When time runs short, the number of things is cut and never the idea.
 
-Where it comes from is open. A part of the kit can be it, changed or joined with another, and often nothing in the kit is, and it is made for this site alone. The [three examples of 0.8.0](../../examples/README.md#hedda-amsel) were made that way: a sentence whose words cross as it is translated, a page that does what one says to it, and a page that is cut open with a knife. So were two of the [three sites of 0.9.0](../../examples/0.9.0/README.md), a bath one walks through and an essay with holes in it. The third is one wire that is bent into everything: it lies on a part of the kit, and thinks one of its experiments further.
+### Where it comes from
+
+From Claude, or from the kit. Neither is the better habit, so the same direction gets three answers, a sentence each, and the strongest is taken:
+
+- **Made**: a composition, a component, a drawing, a way round that nobody has built.
+- **Turned**: a strong piece of the kit, changed until only this subject could have it.
+- **Set in**: a piece as it is, inside a composition that is Claude's.
+
+Over many sites most of what is remembered will be made or turned, because subjects differ more than kits do. As a rule of thumb seven parts in ten of the thinking are Claude's and three come from the kit. Nobody counts parts, and a site with nothing from the kit can be as right as one that stands on it. What is not right is to pass over something exceptional without having seen it move, or to draw it again and worse.
+
+The [three examples of 0.8.0](../../examples/README.md#hedda-amsel) were made that way: a sentence whose words cross as it is translated, a page that does what one says to it, and a page that is cut open with a knife. Of the [three sites of 0.9.0](../../examples/0.9.0/README.md), a bath one walks through is made. An essay with holes in it is made too, and one chapter has a conservator's lamp from the kit set in. The third is one wire that is bent into everything: it lies on a part of the kit, and thinks one of its experiments further.
 
 ### When the verb gives nothing
 

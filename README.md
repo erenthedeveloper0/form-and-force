@@ -140,6 +140,7 @@ node look.mjs https://example.com                         # every screen, the wa
 node library.mjs find "one product on black" --role hero  # screens that do it
 node assets.mjs search "fog over concrete"                # licensed photographs on a contact sheet
 node library.mjs awwwards "architecture, quiet"           # sites shown on Awwwards, with the honours their pages name
+node kit.mjs for "a distillery: years of waiting"         # what already stands for such an idea
 node kit.mjs find "a picture that turns into another"     # parts that already work
 node kit.mjs look image-dissolve                          # and one of them moving
 ```
@@ -153,7 +154,8 @@ More in the [Quick start](docs/quick-start.md).
 **0.9.0, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, 0.7.0 took away nearly half of the
 old kit, 0.7.1 gave screens a body, 0.7.2 made the kit easier to find and films what happens between the sections,
 0.7.3 added what runs through a whole site, 0.8.0 asks how a site *works* before what it looks like, because the pages had become well made and
-expected, and 0.9.0 adds experiments to think further from, and asks before the plan whether there is a signature at all. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
+expected, and 0.9.0 adds experiments to think further from, asks before the plan whether there is a signature at all, and weighs
+what Claude would invent against the best thing the kit already holds. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
 three of eight briefs, one run each, judged blind twice. The page made with the skill was preferred in six votes of six (mean marks 8.5, 8.3 and 8.2
 of 10, against 7.9, 6.6 and 7.6). The [evaluation](docs/development/evaluation.md) has everything the judges
 said, also about what was worse. **No version since has been compared**, only looked at by its maker.

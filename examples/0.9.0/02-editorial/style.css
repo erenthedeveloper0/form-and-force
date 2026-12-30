@@ -58,6 +58,8 @@ section::after{content:"";display:block;clear:both}
 .removal{padding-top:14vh}
 .removal figure{margin:0 calc(var(--edge)*-1) 9vh;height:min(100vh,62.6vw);overflow:hidden}
 .removal figure img{width:100%;height:100%;object-fit:cover;display:block}
+.removal .ff-lamp{left:auto;right:var(--edge);bottom:22px;accent-color:var(--stone)}
+.removal .lamp{font-style:italic;text-wrap:pretty;margin-top:-4vh;margin-bottom:9vh}
 .removal p,.removal h2{margin-left:min(38vw,40%);max-width:25em}
 .removal h2{max-width:none}
 

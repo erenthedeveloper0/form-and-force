@@ -8,6 +8,7 @@
 <link rel="preload" href="fonts/Piazzolla-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Fredoka-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="ff-kit/ff-kit.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -51,7 +52,8 @@
 </section>
 
 <section id="removal" class="removal">
-  <figure><img src="img/wound.webp" width="1900" height="1188" alt="The old man of the cover from very near. The smooth skin of the marble ends in a line across the nose, and behind it is a brown, open surface like coarse bread." loading="lazy"></figure>
+  <figure data-ff="raking-light" data-ff-opts='{"from":292,"low":0.7,"depth":0.62,"label":"Direction of the lamp"}'><img src="img/wound.webp" width="1900" height="1188" alt="The old man of the cover from very near. The smooth skin of the marble ends in a line across the nose, and behind it is a brown, open surface like coarse bread." loading="lazy"><img src="img/wound-height.webp" width="1200" height="750" alt="" loading="lazy" data-ff-height></figure>
+  <p class="lamp">Conservators go over a break like this with a lamp held low, so that every mark of a tool throws its shadow. The lamp is yours.</p>
   <h2>Removal</h2>
   <p>In the twentieth century the taste turned round. A museum now wanted to show what was <span class="w">left</span>, and not what a mason had once thought should be there. The noses came <span class="w">off</span> again. Under them was no wound, but a clean cut with a <span class="w">hole</span> in the middle, and that is something no accident has ever made. Some faces had never looked so <span class="w">damaged</span>.</p>
   <p>A marble Herakles in Los Angeles lost his eighteenth-century repairs in the nineteen-seventies. In the nineties he was given them <span class="w">back</span>. By then they were old enough to be <span class="w">history</span> themselves.</p>
@@ -82,5 +84,6 @@
 <div class="say" role="status"></div>
 <script src="head.js"></script>
 <script src="script.js"></script>
+<script src="ff-kit/ff-kit.bundle.js" defer></script>
 </body>
 </html>

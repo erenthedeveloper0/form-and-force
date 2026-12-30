@@ -96,10 +96,21 @@ Everything about 0.9.0 that can be asked without a paid session was asked of 0.8
 |---|---|---|
 | The 285 wishes of `kit_needs.json` that were there before | | 267 are answered exactly as before. 14 name a place of a page that 0.8.0 did not know (what is offered, who they are, the proof, what to do), and get what stands there. 4 have the word *people* in them, which used to mean a page about a team. No part that was right has left an answer |
 | Reading the whole kit once (`kit.mjs look`) | 2,200 words | 3,000 words |
-| The core text | 1,933 words | 1,980 words |
+| The core text | 1,933 words | 1,996 words |
 | The package | 209 files, 5.0 MB | 234 files, 5.6 MB |
 
 Fourteen requests as people write them, from "make me a portfolio website" to "write a SQL migration", were given to the hook of both versions, and what the sites among them need was asked of the search. The hook answers all fourteen alike, except one that it now hears: "add a testimonials section to src/pages/index.astro". Two wishes missed what was there for them and were mended ([decisions](decisions.md#090-experiments-to-think-further)). That shows what a session would find. What it would make of it, only a session shows.
+
+The balance between what is made and what is there was corrected on 2026-12-30, still for 0.9.0. What could be asked for nothing:
+
+| Asked | Before | After |
+|---|---|---|
+| 337 older wishes of `kit_needs.json`, by `find` | | All answered as before, entry for entry |
+| 26 new directions (a subject, its verb, a feeling), measured once: a fitting entry among the first three | 6 by `find` | 13 by `for` |
+| How many entries come first over all 96 directions | | More than 40 different ones, and none for more than one direction in ten |
+| The three sites of 0.9.0, asked again | One uses the kit | Two do. All three are still remembered by something that no part does |
+
+**No session was run.** Whether Claude now recognises what is exceptional in the kit and goes on inventing is what a pair with the commit before (`2f3d2a7`) would show.
 
 ## Going on
 

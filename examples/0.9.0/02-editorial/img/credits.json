@@ -11,6 +11,11 @@
         "file": "wound.webp",
         "width": 1900,
         "height": 1188
+      },
+      {
+        "file": "wound-height.webp",
+        "width": 1200,
+        "height": 750
       }
     ],
     "title": "Marble portrait head of an elderly man",
@@ -21,7 +26,7 @@
     "source": "https://commons.wikimedia.org/?curid=60409923",
     "credit": "“Marble portrait head of an elderly man”, The Metropolitan Museum of Art, DP336050, CC0 1.0, via Wikimedia Commons",
     "generated": false,
-    "changes": "Cut out of its ground; wound.webp is a detail, enlarged and sharpened. The lights and darks of head.js are taken from it."
+    "changes": "Cut out of its ground; wound.webp is a detail, enlarged and sharpened; wound-height.webp says how high its surface lies and is reckoned from it. The lights and darks of head.js are taken from it."
   },
   {
     "id": "wikimedia:60425276",

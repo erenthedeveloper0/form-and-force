@@ -25,16 +25,19 @@ In an existing project Claude reads before it writes: framework, components, tok
 
 ## The kit
 
-<span data-count="kit">112</span> entries: <span data-count="moments">39</span> moments in GSAP and the DOM and <span data-count="surfaces">31</span> surfaces in WebGL and canvas, which are installed, <span data-count="sections">18</span> sections, whole screens, which are read, and <span data-count="ideas">24</span> experiments, which are thought further. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, with three directions in hand and none chosen, to see what is possible while that can still change the choice. Later it asks for the whole plan at once, screens and joins alike. The kit never says what a page should be.
+<span data-count="kit">112</span> entries: <span data-count="moments">39</span> moments in GSAP and the DOM and <span data-count="surfaces">31</span> surfaces in WebGL and canvas, which are installed, <span data-count="sections">18</span> sections, whole screens, which are read, and <span data-count="ideas">24</span> experiments, which are thought further. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, with three directions in hand and none chosen, and asks for each of them in its own words, while that can still change the choice. Later it asks for the whole plan at once, screens and joins alike. The kit never says what a page should be. It gets a fair hearing all the same: some seven parts in ten of the thinking are Claude's and three come from here, which is a weight and not a number of parts.
 
 ```bash
 kit.mjs look                              # the whole kit: a line each, and five pictures of all of it
+kit.mjs for "a distillery: years of waiting in the dark"                                 # what already stands for such an idea
 kit.mjs find "a gallery one can turn" "the hero picture goes on into the next section"   # what answers each need, in words
 kit.mjs look coil procession              # the parts moving, as pictures
 kit.mjs show coil                         # markup, options, what it is not for, the file to read
 kit.mjs add coil --to public/ff-kit
 kit.mjs check index.html
 ```
+
+There are two ways to ask. **`for`** takes a direction: who it is, what it does, how it should feel. Every entry says what it stands for (a drawer *keeps, files, investigates*; a photograph coming up in the tray *waits, ripens, remembers*), and that is what is compared. Under the answer stand short lists of what the things here are about, because words find only words, and then the choice: the same direction **made** (all Claude's own), **turned** (the best thing here, changed until only this subject could have it) and **set in** (that thing as it is, in a composition that is Claude's). **`find`** takes what should happen on a screen.
 
 `find` names few, with a line on what each does. Its order is a guess from words, so Claude judges by the lines. It says so when the kit has nothing for a need, and when something is better written by hand. Behind each part it prints how much of a page it asks for: `loud` parts are what a page is remembered by, so one of them is enough; a `scene` fills a section; `quiet` ones can stand anywhere. Some say more: that they run through the whole site, or that a site can be built on them (a drawer that is the archive, a wall one walks along). `kit.mjs look` begins with those. `show` names what a part has been joined with, and its neighbours with the case in which each is better.
 

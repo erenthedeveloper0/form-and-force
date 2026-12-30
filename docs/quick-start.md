@@ -69,6 +69,7 @@ node library.mjs find "one product on black" --role hero  # screens that do it, 
 node library.mjs look oryzo/1                             # and as a picture
 node assets.mjs search "fog over concrete"                # licensed photographs, with a contact sheet
 node library.mjs film oryzo                               # and moving
+node kit.mjs for "a distillery: years of waiting"         # what already stands for such an idea
 node kit.mjs find "a picture that turns into another"     # parts that already work
 node kit.mjs look image-dissolve                          # and what one does, as pictures
 ```

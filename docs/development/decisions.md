@@ -314,7 +314,46 @@ All thirty were read as code and filmed as they arrive, are scrolled, are used, 
 
 They also say what the skill still does not do by itself. The search did not find that experiment when it was asked for. The first marble head could not be recognised, the lamps of the bath hung in the air, and the titles stood over the wire. All of it was seen in pictures and by hand, and nothing of it would have been reported by a script.
 
+### The balance
+
+Before 0.9.0 was merged the owner asked for a correction: some seven parts in ten of the creative thinking should be Claude's and three should come from the kit, **as a weight and never as a count**. The kit is to be recognised where it holds something exceptional, without becoming the box that pages are put together from. No part was to be added for it.
+
+**What was found:**
+
+| Question | Answer |
+|---|---|
+| Was the kit passed over? | Yes. Of the last twelve test sites seven took nothing. For *Torso*, an essay about broken marble, the kit had `raking-light`, the low lamp by which conservators look at stone. It was not used, and it was not turned down either: the account of the site does not name it |
+| Does the text lean? | Yes, always to the same side. It said that a plan with nothing from the kit is a good plan, that nothing at all is a good answer, that one's own is often the best, and `find` ended with the advice to draw the memorable thing oneself *and use the kit for what stands round it*. Nothing said the opposite |
+| Can the kit be found at that moment? | Hardly. The skill asks for a subject, its verb and a feeling, and `find` only knows what *happens* on a screen. For "a perfume house, slow and dark, something that evaporates" it offered a footer with lit windows, for a piano tuner nothing. Of 40 such wishes 9 had a fitting entry among the first three |
+
+**What was decided:**
+
+| Decision | Because | Given up |
+|---|---|---|
+| **Three answers to the strongest direction**: *made*, *turned*, *set in*. A sentence each, and the best is taken | It puts the kit and the original beside each other at the one moment when both can still win. It took the place of five words for how a thing is made, and is no new stage | It is a comparison in the head. A session can write a weak second and third answer to a choice already made |
+| **Every entry says what it stands for** (`means`), most of them what they are about (`about`), and **`kit.mjs for`** asks for that | A drawer is found by *a seed bank keeps everything for later*, and nobody who thinks of a seed bank types *drawer* | 112 entries have two more fields to keep true |
+| **Seventeen short lists under the answer**: time, loss, two that meet, weight, what is hidden | Words find only words. Whoever reads the lists knows that a tunnel dug from both ends is *two that meet* | Some 300 words when all of them are printed. Usually it is six lines |
+| **The sentences that leaned were taken out**, and none that leans the other way was put in | "Use the kit first" is how pages become the same. Both habits are named now: taking because it is quick, and passing over because making feels more like one's own | |
+| **The numbers stand in the text as a weight**, and no script counts | A count would be met by putting parts in | Nobody can prove that a session keeps to it |
+| **`find` answers as before** | All 337 older wishes get the same answer, entry for entry | Two commands where there was one |
+
+**How well `for` finds.** Three sets were written, one after the other. The middle column is the search as it was:
+
+| Wishes | `find` | `for`, when first asked | What the number is worth |
+|---|---|---|---|
+| 40, looked at while the index was made | 9 | 36 | Little: whoever wrote them wrote the index |
+| 30, written when the index was frozen | 0 | 11 | It showed that words alone do not reach. The seventeen things were made because of it, and the set was used up for that (20 since) |
+| 26, written last and measured once | 6 | 13 | This is the honest one: twice as often as before, and still only half |
+
+Three of three ordinary wishes in the last set (a sign-in, a price table, a list of invoices) were refused.
+
+**Tried on what was there.** The three sites of 0.9.0 were asked again ([examples](../../examples/0.9.0/README.md#asked-a-second-time)). The bath stays all its own, the wire stays set in and turned, and the essay got its lamp. The lamp was not right as it came. It took the grain of the photograph for the surface of the stone and made sand of the polished skin, and the plain photograph was better until it was given a drawing of the heights. *As it is* means the part, and never its material.
+
+Then the eight briefs of the [comparison](evaluation.md) were taken through the choice on paper, one direction each: five were better made, two turned (construction lines that stay for the architect; the line of the tide for the magazine about the sea) and one set in (the speaker on the lit stage). That was done by whoever made the change and says that the choice can come out in all three ways. It says nothing about what sessions will choose.
+
 ## Open questions
+
+- **Does the balance hold when nobody guides it?** The text no longer leans and the kit can be found by what a subject means. Whether sessions now use what is exceptional, or begin to put pages together from parts, only sessions show. The second would be the worse outcome.
 
 - **Do experiments widen, or do they tempt?** They are in the list that is read before a direction is chosen. A session may think one further, and it may rebuild it with another word on it. The text calls the second a failure; only sessions show which happens.
 - **Has 0.8.0 taken the skill out of its safe picks when nobody guides it?** Its three sites say that the text can lead there. A session that starts from one line may still choose the usual site and call it bold. The same briefs with 0.7.3 and with 0.8.0, judged blind and with the question "what do you remember?", would answer it.
