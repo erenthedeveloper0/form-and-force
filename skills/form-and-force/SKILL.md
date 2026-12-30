@@ -52,7 +52,7 @@ Three to five are enough. Take why each works, not its look. To rebuild one, or 
 assets.mjs search "fog over concrete" --count 12     # licensed photographs, with a contact sheet to look at
 ```
 
-**5. Give it a story.** First what the scroll *is* here: a walk, a clock, a depth, a hand that takes away ([motion §6](references/motion.md)). Then the sequence, a line for each screen: what is there, what it does to the reader, how it differs from the one before, **what goes on from it into the next**, where the signature comes back. Then read it as a stranger: **which screens could stand on another company's site with the name changed?** Draw those again now. → [generic](references/generic.md)
+**5. Give it a story.** First what the scroll *is* here: a walk, a clock, a depth, a hand that takes away ([motion §6](references/motion.md)). Then the sequence, a line for each screen: what is there, what it does to the reader, how it differs from the one before, **what goes on from it into the next**, where the signature comes back **and does something new**. Read it as a stranger: **which screens could stand on another company's site with the name changed?** Draw those again now. → [generic](references/generic.md)
 
 Ask the kit for the whole plan at once, screens *and* joins, in the words of what should *happen*:
 ```bash

@@ -158,7 +158,8 @@ export const ABOUT = {
   play: ['Play, company, a joke', 'play joke funny children child clown toy pet silly cheeky game laugh puzzle crossword magic fun animal dog cat trick humour party'],
   stage: ['A stage, an entrance, a farewell', 'theatre perform dance opera show stage applause farewell goodbye funeral premiere actor stunt circus concert parade costume wig wedding ceremony launch celebrate'],
 };
-const CARRY = [['means', 4], ['elsewhere', 3.5], ['asks', 2], ['principle', 1.5], ['also', 1], ['does', 1]], bare = (w) => w.replace(/e$/, ''), NEVER = new Set(words('after before later always never other same whole much many more most back down out off away come came go went gone get give take put bring let say one small big new good way maker make made work company tool product table search software app user everything').map(bare));
+// Tides are a tide, knives a knife, and cutting is a cut: `words` leaves short ones as they are, and a direction is full of them.
+const CARRY = [['means', 4], ['elsewhere', 3.5], ['asks', 2], ['principle', 1.5], ['also', 1], ['does', 1]], bare = (w) => w.replace(/^(.{3,})s$/, (m, r) => (r.endsWith('s') ? m : r)).replace(/e$/, '').replace(/([^aeiou])\1$/, '$1').replace(/^(kni|wol|shel|loa|thie|hoo)v$/, '$1f'), NEVER = new Set(words('after before later always never other same whole much many more most back down out off away come came go went gone get give take put bring let say one small big new good way maker make made work company tool product table search software app user everything').map(bare));
 const roots = (t, all = false) => new Set(words(t).map(bare).filter((w) => all || !NEVER.has(w))), textOf = (e, f) => (f === 'elsewhere' ? Object.entries(e.elsewhere || {}).flat().join(' ') : e[f] || '');
 const HARDLY = 0.3;    // fewer of its words than that mean anything here: a coincidence, and said as one
 let bags = null, notions = null;

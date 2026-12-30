@@ -51,6 +51,8 @@ const ABROAD = new RegExp([
   String.raw`\b(?:sitios?\s+web|p[áa]ginas?\s+(?:web|de\s+(?:inicio|aterrizaje|destino))|tienda\s+(?:online|en\s+l[íi]nea)|portafolio)\b`,               // Spanish
   String.raw`\b(?:sites?\s+(?:web|internet|vitrine)|pages?\s+(?:web|d['’]accueil|d['’]atterrissage)|boutique\s+en\s+ligne)\b`,                           // French
   String.raw`\b(?:webseiten?|webauftritt|internetseiten?|internetauftritt|startseite|landingpages?|onlineshops?)\b`,                                    // German
+  // Many write "website" or "site" in their own language: "Mach mir eine Website", "Maak een website", "Fais-moi un site". The small word before it tells.
+  String.raw`(?<!\p{L})(?:(?:m?ein|uns(?:er)?)(?:e[nrms]?)?|een|mijn|onze|une?|mon|notre|uma?|meu|nosso)\s+(?:\p{L}+\s+){0,2}?(?:web\s?sites?|web\s?shops?|home\s?pages?|landing\s?pages?|portfolios?|sites?)(?!\p{L})`,
   String.raw`\b(?:sit[oi]\s+(?:web|internet)|sito|pagin[ae]\s+web|negozio\s+online|portfolio\s+online)\b`,                                            // Italian
   String.raw`\b(?:p[áa]ginas?\s+(?:web|inicial|de\s+(?:destino|entrada))|loja\s+(?:online|virtual)|s[íi]tio\s+web|webwinkel|websites?je)\b`,            // Portuguese, Dutch
   String.raw`\b(?:webbplats|webbsida|hemsida|hjemmesider?|nettsider?|nettsted|verkkosivu\p{L}*|kotisivu\p{L}*)`,                                         // Nordic

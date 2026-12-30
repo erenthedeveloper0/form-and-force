@@ -182,6 +182,13 @@ class PlainRequests(unittest.TestCase):
         here = json.loads(node("activate.mjs", self.STARTS[-1], "--json").stdout)
         self.assertEqual(here["kind"], "site", '"this folder" is not a page to redesign')
 
+    def test_website_is_a_word_in_other_languages_too(self):
+        for prompt in ("Mach mir eine Website für mein Café", "Erstelle eine moderne Website", "Ich brauche ein Portfolio", "Maak een website voor mijn bakkerij", "Fais-moi un site pour mon café", "Faça um site para o meu café"):
+            got = json.loads(node("activate.mjs", prompt, "--json").stdout)
+            self.assertEqual((got["kind"], got["sure"]), ("site", False), prompt)
+        for prompt in ("Schreibe eine SQL-Migration", "Was ist eine API?", "count requests per site", "un-minify the site bundle"):
+            self.assertEqual(json.loads(node("activate.mjs", prompt, "--json").stdout)["kind"], "none", prompt)
+
     def test_engineering_does_not(self):
         for prompt in self.SILENT:
             self.assertEqual(json.loads(node("activate.mjs", prompt, "--json").stdout)["kind"], "none", prompt)

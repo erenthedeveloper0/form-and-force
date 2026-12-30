@@ -86,7 +86,7 @@ python3 tooling/evals.py                                               # free: e
 python3 tooling/evals.py run --case 'review-*' --runs 1 --confirm-paid --max-cost-usd 5
 ```
 
-These cases have **not been run** on 0.6.0 or any version since. Anthropic's API is the only service contacted, with your Claude Code login or `ANTHROPIC_API_KEY`. The HTML report stays local unless you add `--publish`.
+One of them, `does-not-trigger-on-backend`, was run once on 0.9.0 and passed. The others have **not been run** on 0.6.0 or any version since. Where no terminal can answer the question whether the folder is trusted, add `--trust-plugin`. Anthropic's API is the only service contacted, with your Claude Code login or `ANTHROPIC_API_KEY`. The HTML report stays local unless you add `--publish`.
 
 ## External link audit (on demand)
 

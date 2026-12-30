@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 Experiments to think further. The kit held parts that are ready and screens to take apart, and both answer the question *what can I use?* This release adds twenty-four pieces that answer another one: *how far can an ordinary part of a page go when the subject does its work?* A loader that turns round to look at the visitor, a footer that is a shutter one pulls up, a clock whose hands sweep the guests about. None of them is a template, and none can be installed. What is taken from one is its thought, and the page gets a building of its own.
 
-What was found, what was decided and what was given up is in [decisions](docs/development/decisions.md#090-experiments-to-think-further). **It has not been compared blind**, neither with 0.8.0 nor with Claude alone.
+What was found, what was decided and what was given up is in [decisions](docs/development/decisions.md#090-experiments-to-think-further). **It has been compared blind with 0.8.0, on two briefs, and not with Claude alone**: as first proposed it lost both, and after the correction below it won the one that was built again, by little ([evaluation](docs/development/evaluation.md#090-against-080)). That does not show that it makes better pages.
 
 ### Added
 - **24 experiments**, a third kind of entry in the kit ([the list](docs/reference/kit.md#experiments)), for the opening, the bar, the first screen, who they are, what they offer, the work, the proof, what to do, and the end. Each says how its engine works, three other things it could be, what is weak in it, what makes it dull, and how to prove it.
@@ -23,11 +23,15 @@ What was found, what was decided and what was given up is in [decisions](docs/de
 - **The balance between Claude and the kit.** Some seven parts in ten of the thinking are Claude's and three come from the kit, as a weight and never as a count. The text used to lean one way: it called a plan with nothing from the kit a good plan, and kept the kit for what stands round the memorable thing. Those sentences are gone, and no "kit first" took their place ([decisions](docs/development/decisions.md#the-balance)).
 - **`kit.mjs look` lists the experiments apart from the parts**, and draws a fifth picture. `find` names them under its answer, never in it.
 - **`kit.mjs add` refuses an experiment**, and `kit.mjs check` fails on a page that still is one.
-- The core text has 1,996 words (0.8.0: 1,933). What came in took the place of something.
+- **How far a signature has to reach is the first thing `direction.md` says about it**: into the middle, where it does something it has not done before, and to the end. A paid session had stopped reading before it came to that passage, and its idea was over after the first screen. The nine turns stand last in the file.
+- The core text has 1,999 words (0.8.0: 1,933). What came in took the place of something.
 - The package has 5.6 MB (0.8.0: 5.0 MB).
 
 ### Fixed
 - **The hook hears "add a testimonials section to src/pages/index.astro"**. It heard "to our homepage" and not the name of a file.
+- **The hook hears "Mach mir eine Website"**, "Maak een website" and "Fais-moi un site". It knew the German words for a website and not that Germans say *Website*.
+- **`kit.mjs for` knows one and many of a thing**: *tides* are a tide, *knives* a knife, and *cutting* is a cut. No wish of its tests has lost its answer.
+- **The tools for paid runs**: `side_by_side.py shoot` says when a page gave it only one screen, and `evals.py run --trust-plugin` starts where no terminal can answer whether the folder is trusted.
 - `kit.mjs find` took every wish with the word *people* for a page about a team, and did not hear that "a hero nobody else has" asks for something unusual.
 - `assets.mjs get`: one picture that is refused no longer costs all the others, "too many requests" is waited for as long as the collection asks, and the contact sheet shows each picture whole.
 - `ARCHITECTURE.md` counted ten example pages where there were sixteen, and `CONTRIBUTING.md` said that the kit holds no photograph.

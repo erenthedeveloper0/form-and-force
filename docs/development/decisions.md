@@ -294,7 +294,7 @@ All thirty were read as code and filmed as they arrive, are scrolled, are used, 
 | **Every kind says how far it has come**: a checked part, a complete section, an experiment | They were played at two widths and with reduced motion, and that is all. Nobody should take them for more | |
 | **Each names three other things it could be**, what is weak in it, what makes it dull and how to prove it | A cat on a bar teaches cats. "The furniture notices what one is about to do", with a gull in a harbour, a follow spot in a theatre and a metronome in a music school beside it, teaches the thought | Longer entries. They are read one at a time |
 | **They stand apart in every answer**, under the parts | What somebody tried must never push out what has been checked. 267 of the 285 older wishes are answered exactly as before, and none has lost a right answer | |
-| **Nine turns, in [direction.md §4](../../skills/form-and-force/references/direction.md)**: what the experiments have in common, as a table for the moment when the subject's verb gives nothing | The thoughts are worth more than the pages. Whoever reads them need not open one | |
+| **Nine turns, in [direction.md §6](../../skills/form-and-force/references/direction.md)**: what the experiments have in common, as a table for the moment when the subject's verb gives nothing | The thoughts are worth more than the pages. Whoever reads them need not open one | |
 | **One question before the plan**: is there one thing here that is truly distinctive, about this subject, and met early? If not, back to the directions | 0.8.0 builds the signature first and did not ask whether there is one. A plan does not repair a page that has none | It is a question and no gate in a script, so it can be answered too kindly |
 | **`find` knows four more places of a page**: what is offered, who they are, the proof, what to do | A brief has those words in it, and the kit had answers under other names | |
 | **No new stage, no agent, no question to the user** | 0.8.0's reasons still hold. The core text grew by 47 words, and what came in took the place of something | |
@@ -351,15 +351,27 @@ Three of three ordinary wishes in the last set (a sign-in, a price table, a list
 
 Then the eight briefs of the [comparison](evaluation.md) were taken through the choice on paper, one direction each: five were better made, two turned (construction lines that stay for the architect; the line of the tide for the magazine about the sea) and one set in (the speaker on the lit stage). That was done by whoever made the change and says that the choice can come out in all three ways. It says nothing about what sessions will choose.
 
+### What the first paid comparison changed
+
+Before the merge 0.9.0 was built against 0.8.0 on two briefs and judged blind. It lost both ([the numbers](evaluation.md#090-against-080)). What followed from it:
+
+| Found | Decision | Given up |
+|---|---|---|
+| A session read the first 7,000 characters of `direction.md` and never came to how far a signature has to reach. Its idea was spent after the first screen, and both judges said so. 0.9.0 had put nine turns in front of that passage | **What every page needs stands first, what only the odd one needs stands last.** The reach opens the section on the signature and says what is owed to the middle and the end; the turns are the last section of the file. A test holds the order | The turns are met by fewer sessions |
+| Five pages of five took nothing from the kit | **Nothing.** No page was worse for it by the judges' word, and a sentence that pushes would be met by putting parts in | The kit's three parts in ten are thinking and not yet building |
+| *tides* did not find the line of the tide, nor *knives* the turned vessel that is cut open | `for` knows one and many of a thing, and *cutting* for *cut*. Not *filing* for *file*: that sent a tax adviser to the drawer | *baking* still does not find what *bake* does |
+| "Mach mir eine Website" did not wake the skill, in 0.8.0 either | The hook hears *website*, *site* and *portfolio* after the small words of German, Dutch, French and Portuguese. It asks, and leaves the decision to the model | |
+| The tools for paid runs photographed one of six pages, and could not start where nobody can say yes to a question | `shoot` says when it has one screen only, and `evals.py` takes `--trust-plugin` | |
+
 ## Open questions
 
-- **Does the balance hold when nobody guides it?** The text no longer leans and the kit can be found by what a subject means. Whether sessions now use what is exceptional, or begin to put pages together from parts, only sessions show. The second would be the worse outcome.
-
-- **Do experiments widen, or do they tempt?** They are in the list that is read before a direction is chosen. A session may think one further, and it may rebuild it with another word on it. The text calls the second a failure; only sessions show which happens.
-- **Has 0.8.0 taken the skill out of its safe picks when nobody guides it?** Its three sites say that the text can lead there. A session that starts from one line may still choose the usual site and call it bold. The same briefs with 0.7.3 and with 0.8.0, judged blind and with the question "what do you remember?", would answer it.
+- **Is 0.9.0 better than 0.8.0?** Not shown. It lost twice as first proposed and won once after the correction. Four more builds of the same two briefs would say whether that was the correction or luck.
+- **How does the kit come to be used where it is stronger?** Unguided sessions ask it, read a line or two and make their own, and none has watched a part move first. That may have been right for these two briefs. It may also be that one's own always looks better in words.
+- **Do experiments widen, or do they tempt?** They do not tempt, as far as three sessions show: none rebuilt one. Whether they made anybody think further cannot be seen in the pages.
+- **One idea for one trade.** Three of four pages for a knife shop cut the page open. The site everybody would get is written down first so as not to make it; the *idea* everybody would have is not.
 - Asking for more can produce pages that are only stranger, slower or harder to use. The text names that as a fault. Whether it holds is not known.
-- None of the versions since 0.6.0 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
-- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, 0.7.3 adds eight about which the same is true, the three sites of 0.8.0 took none, and those of 0.9.0 one.
+- None of the versions since 0.6.0 has been compared blind with Claude alone, and only 0.9.0 with the version before it. Whether they make better pages is an expectation.
+- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, 0.7.3 adds eight about which the same is true, the three sites of 0.8.0 took none, two of the three of 0.9.0 took one each, and the five that nobody guided took none.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?
 - The library is one reviewer's reading, most of it studios and products. Shops, public services and long texts are thin.

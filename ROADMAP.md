@@ -4,7 +4,8 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 ## Now: more evidence
 
-- **0.9.0 against 0.8.0, and against Claude alone.** First of all whether sessions choose directions that work differently since 0.8.0, or only say so; then whether the experiments make them think further, or copy. Movement, the signature, a smaller kit, its new surfaces and sections, the joins between them, and the parts that run through a whole site were made by building and looking, and have not been compared blind yet. The commands are in [evaluation](docs/development/evaluation.md#going-on).
+- **0.9.0 against 0.8.0 once more, and against Claude alone.** The [first comparison](docs/development/evaluation.md#090-against-080) had two briefs: 0.9.0 lost both as first proposed, and won one of them after a correction. A second build of each brief with each version says whether the correction holds. No version since 0.6.0 has been compared with Claude alone.
+- **A kit that is seen before it is refused.** Sessions that nobody guides ask the kit and make their own without having watched a part move. Whether a page gets better when they do look is worth a pair.
 - **The other briefs.** The [comparison](docs/development/evaluation.md) has eight, and only some of them have been built. The rest, and a second run of each, say whether the first results hold.
 - **People as judges.** The judge is a model. The same pairs, without names, shown to designers and to people who are not.
 - **What the second round is worth.** A page with the skill costs more. The same briefs with one round and with two show how much of the gain comes from looking again.

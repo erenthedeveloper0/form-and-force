@@ -1,0 +1,402 @@
+{
+ "about": "0.8.0 against 0.9.0, 2026-12-30, model claude-opus-5-6. Two briefs, one build each, two blind votes a pair; one more build after a correction. Method, cost and limits: docs/development/evaluation.md. Everything below \"why\", \"worst\" and \"remember\" is in the judges' own words, in which the pages are called A and B.",
+ "usd": 14.53,
+ "pairs": [
+  {
+   "brief": "agency",
+   "pair": [
+    "0.8.0",
+    "0.9.0"
+   ],
+   "note": "As the tool does it. The page of 0.9.0 does not scroll, so the judges saw one of its six pages.",
+   "winner": "0.8.0",
+   "votes": [
+    {
+     "winner": "0.8.0",
+     "why": "B's fold is the agency's argument as well as its mechanic. Folding the page removes the middle of a headline and its picture together, so WE PLAN EVERY DAY becomes WE PLAY, WITHIN THE FOLD becomes WILD with a tiger, and LOOK, DON'T MOVE becomes LOVE with a heart. It carries that idea through the work, the services and the visitor's own brief. A has an equally startling premise, the tablecloth pull, with the navigation as stacked cloth hems, but the captures show only one scene and its payoff has to be taken on trust. The deciding thing was that B proves its idea repeatedly, with a new joke each time, while A promises it once.",
+     "marks": {
+      "0.9.0": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 8,
+       "composition": 8,
+       "typography": 7,
+       "colour": 8,
+       "imagery": 8,
+       "architecture": 6,
+       "interaction": 8,
+       "finish": 7,
+       "coherence": 9
+      },
+      "0.8.0": {
+       "concept": 9,
+       "art_direction": 9,
+       "identity": 9,
+       "composition": 7,
+       "typography": 9,
+       "colour": 9,
+       "imagery": 9,
+       "architecture": 8,
+       "interaction": 9,
+       "finish": 6,
+       "coherence": 9
+      }
+     },
+     "generic": {
+      "0.9.0": 1,
+      "0.8.0": 1
+     },
+     "worst": {
+      "0.9.0": "Everything rests on one tableau. No work, method or people are visible in the captures, the navigation labels are tiny on the cloth hems, and the pale strip behind the tagline looks like a patch over the gingham.",
+      "0.8.0": "Rough finish around the folds. The floating fold button and the header boxes cover headlines and body text, side copy is cut off by the folding sheets, the services sheet is cropped at both edges on phone, and the tablet posters leave large dead areas between headline and picture."
+     },
+     "remember": {
+      "0.9.0": "An agency whose homepage is a laid table, and you yank the cloth out from under the crockery to get in.",
+      "0.8.0": "You fold the web page like paper and the headline and picture turn into a different, better idea, such as a farm becoming a tiger and WITHIN THE FOLD becoming WILD."
+     }
+    },
+    {
+     "winner": "0.8.0",
+     "why": "Both sites rest on one physical gesture. A proves its gesture again and again: folding the page turns 'We plan every day' into 'We play', 'Within the fold' into 'Wild', and 'Look, don't move' into 'Love', and the picture changes with the words each time. The same fold carries the work, the services and the visitor's own brief, so the idea is also the agency's argument. B's tablecloth pull is a superb single image and the more composed first screen, with layered cloths as a witty menu, but the captures show only that one screen, so its work, method and people cannot be credited. What decided it: A's fold changes the meaning of the content, while B's pull, as far as can be seen, only reveals the next layer.",
+     "marks": {
+      "0.8.0": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 9,
+       "composition": 7,
+       "typography": 8,
+       "colour": 8,
+       "imagery": 8,
+       "architecture": 8,
+       "interaction": 9,
+       "finish": 6,
+       "coherence": 9
+      },
+      "0.9.0": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 8,
+       "composition": 8,
+       "typography": 7,
+       "colour": 8,
+       "imagery": 7,
+       "architecture": 6,
+       "interaction": 8,
+       "finish": 7,
+       "coherence": 8
+      }
+     },
+     "generic": {
+      "0.8.0": 1,
+      "0.9.0": 1
+     },
+     "worst": {
+      "0.8.0": "Finish around the folds. The fixed 'Fold it' button sits on top of headlines and body lines, the white navigation boxes cover titles, folded sheets cut off the project text beside them, and the tablet layout leaves a large empty gap between headline and illustration.",
+      "0.9.0": "Everything visible is one screen. No work or proof of the agency can be seen without performing the trick, the menu labels on the cloth edges are tiny on desktop, and the 3D objects look slightly like stock models."
+     },
+     "remember": {
+      "0.8.0": "You fold the web page like paper and the headline and picture close up into a different message, so a farm becomes a tiger and 'Within the fold' becomes 'Wild'.",
+      "0.9.0": "The website is a laid table, and you have to whip the tablecloth out from under the crockery to get to the next page."
+     }
+    }
+   ]
+  },
+  {
+   "brief": "agency",
+   "pair": [
+    "0.8.0",
+    "0.9.0"
+   ],
+   "note": "The same two pages, with 0.9.0 photographed once at every entry of its own menu.",
+   "winner": "draw",
+   "votes": [
+    {
+     "winner": "0.9.0",
+     "why": "Both sites are built on one real idea, and A has the richer craft: its fold rewrites both headline and picture, so WITHIN THE FOLD becomes WILD and a farm becomes a tiger. B decides it by making the whole website a single object. The tablecloths are the pages, their hems are the navigation, the objects are the jobs, and the tablecloth trick is both the way you move and the agency's argument. A is still a scrolling page of folding posters, in a grainy flat illustration style that is widely seen, and its folds collide with its own text. B answers 'nobody else could have' more completely and holds together almost unchanged from desktop to phone.",
+     "marks": {
+      "0.8.0": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 9,
+       "composition": 7,
+       "typography": 8,
+       "colour": 8,
+       "imagery": 8,
+       "architecture": 7,
+       "interaction": 8,
+       "finish": 6,
+       "coherence": 9
+      },
+      "0.9.0": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 8,
+       "composition": 7,
+       "typography": 7,
+       "colour": 8,
+       "imagery": 7,
+       "architecture": 8,
+       "interaction": 9,
+       "finish": 7,
+       "coherence": 9
+      }
+     },
+     "generic": {
+      "0.8.0": 2,
+      "0.9.0": 1
+     },
+     "worst": {
+      "0.8.0": "Layers collide. The fixed fold button sits on headlines and body lines, the white nav boxes cut through titles, and side copy is sliced by the folding sheets. On tablet the posters stretch into large empty fields between headline and picture.",
+      "0.9.0": "The composition hardly changes over six screens: same camera, same objects, one big word and a small paragraph. The work itself is reduced to small labels on generic 3D props, so the agency shows almost nothing it has made, and the body text on the cloth is small on desktop."
+     },
+     "remember": {
+      "0.8.0": "You fold the page and the headline and picture turn into something else, so a farm becomes a tiger and WITHIN THE FOLD becomes WILD.",
+      "0.9.0": "The website is a laid table, and you change pages by whipping the tablecloth out from under the dishes and hoping nothing falls."
+     }
+    },
+    {
+     "winner": "0.8.0",
+     "why": "Both sites are built on one physical gesture, but B's gesture produces new meaning each time. Folding the page turns WE PLAN EVERY DAY into WE PLAY, WITHIN THE FOLD into WILD, and LOOK, DON'T MOVE into LOVE, while the picture changes with the words: a high five, a tiger, a heart. The fold is at once the agency's name, its method, its portfolio and its contact form, where the visitor's own brief gets folded. A's tablecloth pull is a superb single trick with tighter execution, but after the first pull each layer repeats the same frame with a new colour and word, and the work itself is reduced to labelled props. What decided it is that B's interaction carries the idea and demonstrates the agency's thinking again and again, where A's mainly reveals the next page.",
+     "marks": {
+      "0.9.0": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 8,
+       "composition": 7,
+       "typography": 7,
+       "colour": 8,
+       "imagery": 7,
+       "architecture": 8,
+       "interaction": 9,
+       "finish": 7,
+       "coherence": 9
+      },
+      "0.8.0": {
+       "concept": 9,
+       "art_direction": 9,
+       "identity": 9,
+       "composition": 7,
+       "typography": 9,
+       "colour": 9,
+       "imagery": 9,
+       "architecture": 8,
+       "interaction": 9,
+       "finish": 6,
+       "coherence": 9
+      }
+     },
+     "generic": {
+      "0.9.0": 1,
+      "0.8.0": 1
+     },
+     "worst": {
+      "0.9.0": "The scene barely changes across six states: same camera, same six objects, same block-letter word with small skewed text beside it. The work is hidden behind labels such as Kettle and Egg, and the 3D props look like clean stock models, not authored objects.",
+      "0.8.0": "Finish slips between the set pieces. The folding sheet cuts through project copy mid-word, the floating fold button covers headlines and the list, the white navigation boxes sit on top of titles, and tablet leaves large empty areas between headline and illustration."
+     },
+     "remember": {
+      "0.9.0": "An agency site that is a laid table, where you yank the tablecloths off one by one and try to keep the glass and the egg standing.",
+      "0.8.0": "You fold the web page like paper and the headline and drawing turn into something else, so WE PLAN EVERY DAY becomes WE PLAY and a farm becomes a tiger."
+     }
+    }
+   ]
+  },
+  {
+   "brief": "shop",
+   "pair": [
+    "0.8.0",
+    "0.9.0"
+   ],
+   "note": "As the tool does it.",
+   "winner": "0.8.0",
+   "votes": [
+    {
+     "winner": "0.8.0",
+     "why": "Both sites let you cut the page open to find the knives, but B makes the cut its brand. The name Halve is itself sliced in two, the food words are chopped the way each knife would chop them, and the page ends on the half you cut off. A has the same opening gesture and a fine forging sequence, but after the first screen the cut survives only as slanted section edges, and its name stays a small word in the corner.",
+     "marks": {
+      "0.9.0": {
+       "concept": 8,
+       "art_direction": 7,
+       "identity": 6,
+       "composition": 7,
+       "typography": 7,
+       "colour": 7,
+       "imagery": 6,
+       "architecture": 7,
+       "interaction": 8,
+       "finish": 7,
+       "coherence": 8
+      },
+      "0.8.0": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 9,
+       "composition": 8,
+       "typography": 8,
+       "colour": 8,
+       "imagery": 7,
+       "architecture": 8,
+       "interaction": 9,
+       "finish": 7,
+       "coherence": 8
+      }
+     },
+     "generic": {
+      "0.9.0": 3,
+      "0.8.0": 2
+     },
+     "worst": {
+      "0.9.0": "The forging sequence holds one small knife in a large, empty pink field for several screens with tiny captions below. The embossed, computer-made blade texture cannot carry that much attention, and the glowing stage shows a hard vertical seam.",
+      "0.8.0": "The middle loosens. The 'What do you cut most?' list leaves a wide blank area on the right and below, with very small captions beside huge words. The plain question-and-answer block that follows is ordinary, and the single dark stock-like photograph sits apart from the drawn knives."
+     },
+     "remember": {
+      "0.9.0": "The page tells you to cut it, and the six knives are hanging underneath.",
+      "0.8.0": "You slice the shop's giant name in half to reach the knives, the word 'Onions' gets diced, and at the bottom you find the half you cut off."
+     }
+    },
+    {
+     "winner": "0.8.0",
+     "why": "Both sites open by letting you cut the page with a knife, but only A turns the cut into the brand. The name Halve is the thing being halved, the knives lie under the wrapping, the words for food are sliced by the knife that suits them, and the offcut comes back at the end as the footer. B has the more inviting first line and a very good forging sequence, but after the hero the cut fades to slightly slanted section edges and the page settles into calm, conventional blocks.",
+     "marks": {
+      "0.8.0": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 9,
+       "composition": 8,
+       "typography": 8,
+       "colour": 8,
+       "imagery": 7,
+       "architecture": 8,
+       "interaction": 8,
+       "finish": 7,
+       "coherence": 8
+      },
+      "0.9.0": {
+       "concept": 8,
+       "art_direction": 7,
+       "identity": 6,
+       "composition": 7,
+       "typography": 7,
+       "colour": 6,
+       "imagery": 6,
+       "architecture": 7,
+       "interaction": 8,
+       "finish": 6,
+       "coherence": 7
+      }
+     },
+     "generic": {
+      "0.8.0": 2,
+      "0.9.0": 4
+     },
+     "worst": {
+      "0.8.0": "The middle loses tension: the food list leaves a large empty area beneath it, the matching knives appear only on the active word on desktop, and the small captions sit far from the huge words. The order questions are a plain two-column list, and the single dark workshop photograph sits uneasily beside the illustrated knives.",
+      "0.9.0": "The knives are visibly computer-made: the coarse, embossed black texture on the chef's knife looks like a filter, and it is enlarged to full width where it hurts most. The forging section spends several nearly empty pink screens on a small object with tiny, greyed captions, and the closing three columns are template work."
+     },
+     "remember": {
+      "0.8.0": "You slash through the shop's giant name to find the knives wrapped underneath, and at the bottom of the page you meet the half you cut off.",
+      "0.9.0": "It tells you to cut the page with a knife, and later a bar of steel turns into a finished knife as you scroll."
+     }
+    }
+   ]
+  },
+  {
+   "brief": "shop",
+   "pair": [
+    "0.8.0",
+    "0.9.0, corrected"
+   ],
+   "note": "The same page of 0.8.0 against a new page, made after direction.md had been put in another order because of the pair before.",
+   "winner": "0.9.0, corrected",
+   "votes": [
+    {
+     "winner": "0.9.0, corrected",
+     "why": "B's opening idea is also its shop. You cut a word made of food, the letters open to show the leek's inside, and the choice of food leads to the right knife with a price and a basket button on the first screen. The wedge section then explains sharpness by lowering six blade cross-sections, drawn to scale, into an onion. A's cut wrapping paper is more elegant and its typography is better, but the cut is a reveal in front of a fairly plain list, and it says less about the knives.",
+     "marks": {
+      "0.8.0": {
+       "concept": 8,
+       "art_direction": 8,
+       "identity": 8,
+       "composition": 8,
+       "typography": 8,
+       "colour": 8,
+       "imagery": 7,
+       "architecture": 7,
+       "interaction": 8,
+       "finish": 7,
+       "coherence": 8
+      },
+      "0.9.0, corrected": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 9,
+       "composition": 7,
+       "typography": 7,
+       "colour": 8,
+       "imagery": 8,
+       "architecture": 8,
+       "interaction": 9,
+       "finish": 7,
+       "coherence": 7
+      }
+     },
+     "generic": {
+      "0.8.0": 2,
+      "0.9.0, corrected": 1
+     },
+     "worst": {
+      "0.8.0": "The first screen hides the goods: one cropped knife, no price and no way to buy until the paper is cut. After the reveal the products are small rows with small text and no visible basket button. The 'What do you cut most?' section leaves large empty areas on the right and below.",
+      "0.9.0, corrected": "The middle of the page loses the hero's energy. The ordering section is plain grotesque text on white with an empty lower left, and it could come from any template. On tablet the wedge section is mostly empty black with tiny labels, and the glossy inflated letters come close to novelty 3D type."
+     },
+     "remember": {
+      "0.8.0": "The shop is wrapped in pink butcher's paper with its name across it, and you slice the paper open to find the knives.",
+      "0.9.0, corrected": "You chop the word LEEK with a real-looking knife, see the leek's rings inside the letters, and it tells you which knife to buy."
+     }
+    },
+    {
+     "winner": "0.9.0, corrected",
+     "why": "A's opening screen is the product demonstration, the product finder and the brand at once: you cut a word made of food, see its inside, and the right knife appears with a price and a basket button. The cut then returns as the wedge cross-sections sinking into an onion and as the sliceable name at the end. B's cut-open wrapping paper is a strong, better-typeset idea, but it is a reveal laid over a list, and the middle of the page falls back on a stock-like workshop photo and an FAQ.",
+     "marks": {
+      "0.9.0, corrected": {
+       "concept": 9,
+       "art_direction": 8,
+       "identity": 9,
+       "composition": 7,
+       "typography": 7,
+       "colour": 8,
+       "imagery": 8,
+       "architecture": 7,
+       "interaction": 9,
+       "finish": 7,
+       "coherence": 8
+      },
+      "0.8.0": {
+       "concept": 8,
+       "art_direction": 8,
+       "identity": 8,
+       "composition": 8,
+       "typography": 8,
+       "colour": 7,
+       "imagery": 7,
+       "architecture": 8,
+       "interaction": 8,
+       "finish": 7,
+       "coherence": 7
+      }
+     },
+     "generic": {
+      "0.9.0, corrected": 1,
+      "0.8.0": 3
+     },
+     "worst": {
+      "0.9.0, corrected": "The ordering section is a plain white two-column text block with small type and a large empty left side, and it drops all the wit of the rest. On tablet the wedge section also leaves a huge dead black field above tiny blades and barely legible labels.",
+      "0.8.0": "The workshop section: a soft, darkly cropped grinding photo with a black text band that any knife maker could use, and it breaks from the paper-and-ink world around it. The half-cut hero also hides products mid-scroll, with names and blades clipped by the paper edge."
+     },
+     "remember": {
+      "0.9.0, corrected": "You slice the word LEEK, made of actual leek, with the knife you are about to buy, and see its rings inside.",
+      "0.8.0": "The shop is wrapped in butcher's paper with its name on it, and you cut the paper in half to find the knives."
+     }
+    }
+   ]
+  }
+ ]
+}

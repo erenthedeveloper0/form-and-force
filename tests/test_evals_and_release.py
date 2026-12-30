@@ -21,7 +21,7 @@ class EvalDiscovery(unittest.TestCase):
         self.assertIn("Total: 27 paid agent session(s)", evals.plan(cases, ablation="none"))
 
     def test_command_keeps_report_local_and_sets_ceiling(self):
-        args = mock.Mock(max_cost_usd=5.0, runs=1, case=None, ablation="none", scaffold=True, publish=False)
+        args = mock.Mock(max_cost_usd=5.0, runs=1, case=None, ablation="none", scaffold=True, publish=False, trust_plugin=False)
         cmd = evals.command(".", args)
         self.assertEqual(cmd[:4], ["claude", "plugin", "eval", "."])
         for flag in ("--no-publish", "--max-cost-usd", "--scaffold", "--ablation"):
@@ -30,6 +30,11 @@ class EvalDiscovery(unittest.TestCase):
     def run_quiet(self, argv):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             return evals.main(argv)
+
+    def test_trust_is_only_said_when_it_was_asked_for(self):
+        for asked in (False, True):
+            args = mock.Mock(max_cost_usd=5.0, runs=1, case=None, ablation="none", scaffold=False, publish=False, trust_plugin=asked)
+            self.assertEqual("--trust-plugin" in evals.command(".", args), asked)
 
     def test_list_never_starts_a_process(self):
         with mock.patch("subprocess.call", side_effect=AssertionError("must not run")):

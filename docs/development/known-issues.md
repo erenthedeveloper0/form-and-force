@@ -7,8 +7,10 @@ What is wrong or limited, and known. Fixed things are in the [changelog](../../C
 | What | Note |
 |---|---|
 | The comparison with Claude alone is small: a few briefs, one run each, judged by a model. It was made with 0.6.0; the versions since have none | [Evaluation](evaluation.md) says exactly what was done |
-| Whether sessions choose braver directions by themselves since 0.8.0 is not known. The three sites made with it were guided and corrected by its maker | If the page you get is the usual one, say so: "This could be anybody's. Which three sites did you think of, and which is the one you are afraid of?" |
-| Whether the experiments of 0.9.0 make sessions think further, or make them copy an experiment, is not known. Of the three sites made with it one started from an experiment, two from nothing | If a page shows an experiment of the kit with another word on it, say so: "This is the kit's idea. What does *my* subject do?" |
+| 0.9.0 has not been shown to make better pages than 0.8.0. As first proposed it lost both pairs of a blind comparison; corrected, it won one, by little, on a brief that had been built before | [The numbers](evaluation.md#090-against-080). A second run of each brief would say more than anything else |
+| The five pages of that comparison were none of them the usual site. But of four pages for a knife shop, one of them made by hand for 0.8.0, three are cut open by the visitor: what comes to the model first comes to it again | If the page you get is the usual one, say so: "This could be anybody's. Which three sites did you think of, and which is the one you are afraid of?" |
+| Unguided, the kit is looked at and not used: five pages of five took nothing from it, and no session watched a part move before it chose. Nor did any copy an experiment | Say it, if you want one: "Show me the strongest thing in the kit for this, moving, before you decide." |
+| Whether the experiments of 0.9.0 make sessions think further is not known. Of the three sites made by hand with it one started from an experiment, two from nothing | If a page shows an experiment of the kit with another word on it, say so: "This is the kit's idea. What does *my* subject do?" |
 | The model marks its own pages too kindly | A fresh agent with only the pictures sees more. The skill offers it and does not start one uninvited |
 | Pages with a large scene are heavy | Three.js alone is about 180 KB compressed. The scene should be worth it |
 

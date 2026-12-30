@@ -114,10 +114,14 @@ def shoot(args):
             page = next((p for p in (d / "index.html", d / "dist/index.html", d / "site/index.html") if p.exists()), None)
             print(f"{d.parent.name}/{d.name}: {'rendering' if page else 'NO PAGE'}")
             if page:
-                jobs.append(subprocess.Popen(["node", str(ROOT / "skills/form-and-force/scripts/look.mjs"), str(page),
-                                              "--out", str(d.parent / "shots" / d.name)], stdout=subprocess.DEVNULL))
-    for j in jobs:
+                shots = d.parent / "shots" / d.name
+                jobs.append((subprocess.Popen(["node", str(ROOT / "skills/form-and-force/scripts/look.mjs"), str(page),
+                                               "--out", str(shots)], stdout=subprocess.DEVNULL), shots))
+    for j, shots in jobs:
         j.wait()
+        if len(list((shots / "desktop").glob("*.jpg"))) == 1:
+            print(f"{shots.parent.parent.name}/{shots.name}: ONE SCREEN ONLY. It does not scroll, or is one screen long. If it has more to turn to, the judges "
+                  "will not see it: photograph each of its pages into a folder of its own beside this one, judge that pair as well, and report both.")
 
 
 JUDGE = """You sit on the jury of a web design award. Two finished websites were made for the same one-line client brief:

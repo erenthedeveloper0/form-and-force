@@ -8,6 +8,7 @@ How to get from one line of brief to a site that could not be anybody else's. Wo
 3. Turn it into decisions
 4. The signature
 5. The sequence
+6. When the verb gives nothing: nine turns
 
 ## 1. What is true only here
 
@@ -58,7 +59,11 @@ Everything follows from the signature and its world, so decide once, in a few li
 
 ## 4. The signature
 
-What happens on this site and on no other. It is about the subject, it works by touch and by keyboard, and it gets a third of your effort. It is found, not chosen from a list of effects:
+What happens on this site and on no other. It is about the subject, it works by touch and by keyboard, and it gets a third of your effort.
+
+**How far does it reach?** To the last screen. An idea that is spent when the first screen is over was a hero, and what follows it is the site everybody would get. It can be a *moment* (one scene does it), a *behaviour* (everything here answers in this way: the name, the menu, the list, the form, the end) or *the way the site is built* (there is no page without it). Ask for the widest it can carry without being stretched. Then say what it does in the middle **that it has not done before**, and what has become of it at the end. The same picture again with other words is not reach, and neither is an echo of its shape in the edges.
+
+**It is found**, not chosen from a list of effects:
 
 1. **Take the subject's verb.** What does it do, or what is done with it? It pours, folds, tunes, ferments, is weighed, develops in a dark room, is handed over. "Innovates" is no verb.
 2. **Take a piece of the page that has to be there anyway**: the name, the first picture, the list of works, a price, the seam between two sections, the menu, the loader, the last line.
@@ -72,25 +77,7 @@ What happens on this site and on no other. It is about the subject, it works by 
 | A film archive, *develops* | the first picture | Nothing is on the screen but red light; the picture comes up in the tray | One shader |
 | A law firm, *finds the sentence* | the whole page | A page of dense text, and the one clause that matters is already underlined | No motion at all |
 
-The last row counts: a still screen can be it. So can one line of type, or silence where the trade shouts.
-
-**When the verb gives nothing, try a turn.** These are what is left of the kit's strongest experiments when their objects are taken away. Each is an answer to an ordinary piece of a page, and each has room for a thousand others:
-
-| Turn | In place of | For instance |
-|---|---|---|
-| The page's own furniture does the subject's work | A decoration beside the content | The awning closes over the screen and leaves the maker's name open |
-| The wait is an attitude, not an amount | A bar, a percentage | What loads turns round to look at the visitor |
-| What was needed to make it stays, and is used | A loader that is thrown away | The construction lines are the grid the text hangs on |
-| One thing stays while everything in it changes | A timeline, a slider | The same room, furnished again for every decade |
-| The proof is the picture of the offer | Offer here, logos there | Every finished job is one stem of the flower, and can be counted |
-| The words do it | A picture beside a text | The colour comes with the word that names it |
-| Where two meet is the content | Three equal cards | What the firm does lies where its trades overlap |
-| What the visitor did stays in the thing | "Thank you", confetti | One more token goes round under the clock's hands |
-| It has weight, and falls back | A panel that slides | The end of the page is a shutter one pulls up |
-
-`kit.mjs show` names the turn of each experiment and three other things it could be ([kit §2](kit.md)).
-
-**How far does it reach?** The same idea can be a *moment* (one scene does it), a *behaviour* (everything here answers in this way: the menu, the list, the form, the end) or *the way the site is built* (there is no page without it). Ask for the widest it can carry without being stretched. In one section of eight it is a component, and the other seven are the site everybody would get.
+The last row counts: a still screen can be it. So can one line of type, or silence where the trade shouts. When the verb gives nothing, §6 has nine turns to try.
 
 **Ask it four things.** Does the still picture of it hold? Does it delay what somebody came for? Is it still pleasant the tenth time? Does a thumb get something of the same worth?
 
@@ -120,3 +107,21 @@ Write the page as a list of screens, each one line: *what is there → what it d
 **Then read only the fourth column**, from top to bottom: that is what one sees while scrolling, and a page planned as a stack of screens has nothing in it. *The photograph shrinks to the picture beside the text · cut · the list runs over the edge of the dark · cut · we go in through the window · its floor is the ground of the last screen.* A cut is a rest, and a page of nothing but cuts is a stack. Where the story goes on, something goes on with it: a thing, an edge, a light, a direction ([motion §6](motion.md)). Decide it now, because it changes both screens: the first has to end with what the second begins with.
 
 Steps, features, logos, testimonials, prices, questions, call to action: use one of these because the visitor needs it here, never because it comes next. Five excellent screens are better than nine.
+
+## 6. When the verb gives nothing: nine turns
+
+These are what is left of the kit's strongest experiments when their objects are taken away. Each is an answer to an ordinary piece of a page, and each has room for a thousand others:
+
+| Turn | In place of | For instance |
+|---|---|---|
+| The page's own furniture does the subject's work | A decoration beside the content | The awning closes over the screen and leaves the maker's name open |
+| The wait is an attitude, not an amount | A bar, a percentage | What loads turns round to look at the visitor |
+| What was needed to make it stays, and is used | A loader that is thrown away | The construction lines are the grid the text hangs on |
+| One thing stays while everything in it changes | A timeline, a slider | The same room, furnished again for every decade |
+| The proof is the picture of the offer | Offer here, logos there | Every finished job is one stem of the flower, and can be counted |
+| The words do it | A picture beside a text | The colour comes with the word that names it |
+| Where two meet is the content | Three equal cards | What the firm does lies where its trades overlap |
+| What the visitor did stays in the thing | "Thank you", confetti | One more token goes round under the clock's hands |
+| It has weight, and falls back | A panel that slides | The end of the page is a shutter one pulls up |
+
+`kit.mjs show` names the turn of each experiment and three other things it could be ([kit §2](kit.md)).

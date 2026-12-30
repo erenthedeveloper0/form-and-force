@@ -129,6 +129,18 @@ class Meaning(unittest.TestCase):
                 missed = [f'{w["need"]} -> {g["ready"][:3]}' for w, g in got if w.get("any") and (g["weak"] or not set(w["any"]) & set(g["ready"][:3]))]
                 self.assertGreaterEqual(sum(bool(w.get("any")) for w, _ in got) - len(missed), self.AT_LEAST[name], missed)
 
+    def test_one_thing_and_many_of_it_are_the_same_wish(self):
+        """'A tide' found the line of the tide and 'tides' found nothing, until a paid session asked for knives."""
+        pairs = [("a tide", "tides"), ("a knife", "knives"), ("a wave", "waves"), ("a loaf", "loaves")]
+        out = run([NODE, "--input-type=module", "-e", CARRIED, (SCRIPTS / "kit.mjs").as_uri()], input=json.dumps([w for p in pairs for w in p] + ["cutting"]))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        got = [g["ready"] for g in json.loads(out.stdout)]
+        for i, (one, many) in enumerate(pairs):
+            self.assertEqual(got[2 * i], got[2 * i + 1], f"{one} / {many}")
+        self.assertIn("word-on-the-line", got[1])
+        self.assertIn("cut-and-whole", got[3])
+        self.assertIn("cut-and-whole", got[-1])
+
     def test_what_a_wish_hardly_says_is_not_sold_as_an_answer(self):
         plain = [g["weak"] for w, g in self.got["intent"] + self.got["intent_fresh"] if w.get("none")]
         self.assertEqual(plain, [True] * len(plain))

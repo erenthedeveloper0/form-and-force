@@ -105,6 +105,12 @@ class Core(unittest.TestCase):
         self.assertLess(len(text.split()), 2000, "move detail into a reference")
         self.assertEqual(re.findall(r"^\*\*(\d+)\. .+?\*\*", text, re.M), [str(i) for i in range(1, 9)], "the site's landing page shows these eight")
 
+    def test_what_a_signature_owes_the_whole_page_is_read_first(self):
+        """A paid session read the first 7,000 characters of direction.md, and its idea was spent after the first screen."""
+        text = (REFS / "direction.md").read_text(encoding="utf-8")
+        self.assertLess(text.index("**How far does it reach?**") + 700, 7000)
+        self.assertLess(text.index("## 5. The sequence"), text.index("| Turn | In place of |"), "what is for the odd case stands last")
+
     def test_every_tool_part_and_section_named_exists(self):
         kit = {e["id"] for e in json.loads((self.SKILL / "scripts" / "catalog.json").read_text(encoding="utf-8"))["entries"]}
         for f in self.TEXTS:

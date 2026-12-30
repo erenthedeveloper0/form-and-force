@@ -158,7 +158,9 @@ expected, and 0.9.0 adds experiments to think further from, asks before the plan
 what Claude would invent against the best thing the kit already holds. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
 three of eight briefs, one run each, judged blind twice. The page made with the skill was preferred in six votes of six (mean marks 8.5, 8.3 and 8.2
 of 10, against 7.9, 6.6 and 7.6). The [evaluation](docs/development/evaluation.md) has everything the judges
-said, also about what was worse. **No version since has been compared**, only looked at by its maker.
+said, also about what was worse. **No version since has been compared with Claude alone.** 0.9.0 was compared with 0.8.0, on two briefs: as first
+proposed it lost both, and after a correction it won the one that was built again, by little. That does not show that it is better, and the
+[numbers](docs/development/evaluation.md#090-against-080) are there in full.
 
 ### Verified
 
