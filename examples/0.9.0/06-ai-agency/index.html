@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" class="plain">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>And Then: an AI agency. You push once.</title>
+<meta name="description" content="And Then is an AI agency. We line up the work that comes back every day, so that one push is enough and the rest falls into place.">
+<meta name="theme-color" content="#d42e10">
+<link rel="preload" href="fonts/PaytoneOne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GolosText-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = ''</script>
+<script src="stones.js" defer></script>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<p class="unseen" id="told" role="status"></p>
+
+<header>
+  <a class="name" href="#top">And Then</a>
+  <nav aria-label="On this page"><a href="#top"><i></i><span>One push</span></a><a href="#order"><i></i><span>One order</span></a><a href="#gap"><i></i><span>The gap</span></a><a href="#ask"><i></i><span>Questions</span></a><a href="#you"><i></i><span>Yours</span></a></nav>
+</header>
+
+<main>
+  <section id="top" class="open">
+    <button id="push" type="button">Push the first stone</button>
+    <div class="ground">
+      <h1>You push once. <br>The rest falls into place.</h1>
+      <p id="say">And Then is an AI agency. We line up the work that comes back every day, so that it runs by itself, from the first e-mail to the last invoice.</p>
+    </div>
+  </section>
+
+  <section id="order" class="order">
+    <h2>One order. Twelve seconds.</h2>
+    <ol>
+      <li><p><time>06:12:04</time> An e-mail comes in from Rotterdam. “Same as last time, but blue.”</p></li>
+      <li><p><time>06:12:05</time> And then it is read. Last time was forty chairs.</p></li>
+      <li><p><time>06:12:08</time> And then somebody counts. There are thirty-one blue ones in the hall.</p></li>
+      <li><p><time>06:12:11</time> And then the other nine turn up, in Ghent.</p></li>
+      <li><p><time>06:12:16</time> And then Rotterdam has its answer: all forty, on Thursday.</p></li>
+      <li><p><time>07:55:00</time> And then Marijke comes in, sees that it is done, and makes coffee.</p></li>
+    </ol>
+  </section>
+
+  <section id="gap" class="gap">
+    <div class="ground">
+      <h2>Here it stops. On purpose.</h2>
+      <p id="case">A customer wants €4,200 back. There is no rule for that, and we did not ask a machine to make one up. The stone stays missing until a person puts it there.</p>
+      <p class="choice"><button type="button" data-put="PAID">Pay it back</button><button type="button" data-put="TALK">Ring her first</button><button type="button" id="undo" hidden>Take the stone out again</button></p>
+    </div>
+    <div class="stage"></div>
+  </section>
+
+  <section id="ask" class="ask">
+    <h2>Push a question.</h2>
+    <dl>
+      <div><dt>How long does it take to set up?</dt><dd>Nine weeks. Then one push.</dd></div>
+      <div><dt>What does it cost?</dt><dd>€38,000 once. Then 4 cents an order.</dd></div>
+      <div><dt>What if something new comes in?</dt><dd>It stops, and rings you.</dd></div>
+      <div><dt>Whose is it in the end?</dt><dd>Yours: stones, plan and keys.</dd></div>
+      <div><dt>And who is out of a job?</dt><dd>The task is. Marijke is not.</dd></div>
+    </dl>
+  </section>
+
+  <section id="you" class="you">
+    <div class="stage"></div>
+    <div class="ground">
+      <h2>Tomorrow it stands again, by itself.</h2>
+      <form id="yours">
+        <label for="chore">What do you do every single Monday?</label>
+        <span><input id="chore" name="chore" maxlength="8" autocomplete="off" spellcheck="false" placeholder="invoices"><button type="submit">Set it up</button></span>
+      </form>
+      <p id="owed">One customer is still waiting for €4,200. <a href="#gap">Decide</a></p>
+      <p><a id="mail" href="mailto:hello@andthen.example">hello@andthen.example</a></p>
+      <p class="small">And Then, Leeuwarden, where people know about dominoes. A sample, made to try out a way of designing: there is no such agency, no Marijke and no chairs. The prices are made up too.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
-# Five sites from 0.9.0
+# Six sites from 0.9.0
 
-They were made on 2026-12-29 and 30 while 0.9.0 was developed, by the model that worked on the skill, following the skill, and corrected many times. The first three were to answer one question: does the skill still lead to sites that are its own, now that it also holds twenty-four experiments? So each had to work in another way than sites of its trade do, and none may be a show of parts. The last two were made after judges had said what was missing in pages of this version. Each had to answer *what does the page say after one has done something that it did not say before?*
+They were made between 2026-12-29 and 31 while 0.9.0 was developed, by the model that worked on the skill, following the skill, and corrected many times. The first three were to answer one question: does the skill still lead to sites that are its own, now that it also holds twenty-four experiments? So each had to work in another way than sites of its trade do, and none may be a show of parts. The last three were made after judges had said what was missing in pages of this version. Each had to answer *what does the page say after one has done something that it did not say before?*
 
 | Site | What it is | From the kit | From the experiments |
 |---|---|---|---|
@@ -9,6 +9,7 @@ They were made on 2026-12-29 and 30 while 0.9.0 was developed, by the model that
 | [One Metre](#one-metre) | A wire that is sold straight | `studio`, as it is | The thought of `one-line-many-verbs` |
 | [Fairly Sure](#fairly-sure) | An AI that reads delivery notes, and says how sure it is | Nothing | Nothing |
 | [Sill](#sill) | Architects who draw the openings first | `window-light`, turned | Nothing |
+| [And Then](#and-then) | An AI agency, and one push that does the rest | Nothing | Nothing |
 
 ### Asked a second time
 
@@ -20,7 +21,7 @@ On 2026-12-30 the first three were asked again, after the skill had been told to
 | Torso | `set-in-words` for the head; `raking-light` for the wound | **Made**, and one piece **set in**. The kit had a conservator's lamp all along. The first time nobody asked for it, and the chapter had a photograph in which nothing happened |
 | One Metre | `studio`; the experiment `one-line-many-verbs` | **Set in** and **turned**, as before |
 
-All five are samples. The bath, the magazine, the wire, the firm and the architects do not exist; what the essay says about museums and restorers does, and its sources stand at its foot. Nobody but their maker has judged them, and they are no comparison with Claude alone.
+All six are samples. The bath, the magazine, the wire, the firm, the architects and the agency do not exist; what the essay says about museums and restorers does, and its sources stand at its foot. Nobody but their maker has judged them, and they are no comparison with Claude alone.
 
 These folders are for people to look at. The skill does not know them: they are in no catalogue, no search finds them, and a test keeps it so.
 
@@ -32,7 +33,7 @@ Serve the folder:
 python3 -m http.server --directory examples/0.9.0 8000   # then http://localhost:8000/01-spatial/
 ```
 
-*One Metre* fetches Three.js from jsDelivr. The others need nothing but their folder. A double click on an `index.html` opens them too, only that in *Torso* the text then does not run round the heads and the lamp stays off: a browser does not read a picture's outline or its points from disk.
+*One Metre* and *And Then* fetch Three.js from jsDelivr. The others need nothing but their folder. A double click on an `index.html` opens them too, only that in *Torso* the text then does not run round the heads and the lamp stays off: a browser does not read a picture's outline or its points from disk.
 
 ## Marl Street Baths
 
@@ -129,3 +130,23 @@ python3 -m http.server --directory examples/0.9.0 8000   # then http://localhost
 | Taken | `window-light`, turned: that light gets softer the further it has come, and keeps quiet under the words. There it is a window at the side of a page. Here it is a room with a floor, through a hole that somebody cuts |
 | Seen and mended | The sun lay on the words. The floor was a narrow strip on a wide screen. The highest opening was cut off by the top edge, and the bar at the top kept the hand from the wall. Whoever only scrolled saw the same room five times |
 | Weak in it | The seven buildings are a sentence each, and one never sees them. What lies outside is a grey line of hills. Without WebGL there is only the text on a dark ground. A thumb can cut in the upper half of the screen only, because the lower half has to scroll |
+
+## And Then
+
+![A red floor full of standing dominoes seen from above. Some are dark, and they spell TODO. In front of them stand a few large pink ones in a row, and on the first is written Push, with an arrow. Beside them: You push once. The rest falls into place](06-ai-agency/first-screen.webp)
+
+![The same floor a moment later. A slanting line runs through it. Above it the stones have fallen, lie pink and green, and spell the end of DONE; below it they still stand and spell the beginning of TODO](06-ai-agency/in-use.webp)
+
+![The last screen. The stones stand again, and now they spell INVOICES, the word that is written in the field below them. At the left: Tomorrow it stands again, by itself. Send us invoices](06-ai-agency/the-end.webp)
+
+| | |
+|---|---|
+| The sites everybody would get | The plain one: a dark screen, a glowing ball, three services, a row of logos. The clever one: a chat box as the first screen, which answers what one types |
+| The idea | The agency sells one push. The work is in setting up the stones, and they do that part |
+| The signature | One pushes the first domino. The row runs out of the screen and comes back as a field of some three thousand stones, and TODO falls into DONE. What stands has the colour of the floor, what has fallen has a colour of its own |
+| How far it reaches | One customer's order runs down the page as a chain, and every fallen stretch is a step of it, with its time. Then a stone is missing: a customer wants her money back, there is no rule for that, and the run waits until the visitor puts the stone in. What falls after it says PAID or TALK, by what one chose. The questions are five long stones with the answer on their backs. At the end the field stands again, and sets up the word one types for one's own Monday. Whoever left the gap open is reminded of it there. The way round is five small stones that fall as one passes |
+| How it is made | Three.js, one mesh for all the stones, and a falling stone that leans on the next one at the angle at which the two really touch. The colours of front and back, and the shade between neighbours, are worked out in the shader. The page scrolls as any page does |
+| Found in the kit | `path-traveller`, `one-letter-out` and `one-line-many-verbs` were nearest. None has a thing that sets off the next |
+| Taken | Nothing |
+| Seen and mended | Now and then a push did nothing: the first picture after it carried a time from before it. The run stopped before it came to the gap. The page grew shorter when a choice was made, and all below it jumped. A word was lost if one typed it while the stones were still rising. Without the stones the first screen was an empty red wall, and is a large headline now |
+| Weak in it | A row of dominoes is an old picture for one thing that leads to another; what is its own is how far the page goes with it. A word may have eight letters, and on a telephone they get long and thin. What is written on the long stones is drawn, and stands as text only for a screen reader. Turned round, a telephone loads the page anew. Without WebGL or jsDelivr there is the text, and nothing to push |

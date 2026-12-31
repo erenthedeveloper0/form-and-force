@@ -24,7 +24,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 - **The browser's own**: three joins between sections are written with scroll-driven animation. View transitions, and kit parts that use either where the browser has them, are still to do.
 - **More on the lit stage**: 3D models from open collections with fitting materials, and a camera that follows the scroll.
 - **From experiment to part.** An experiment that several pages have built anew, each in its own way, has an engine that could become a part. None has yet.
-- **Kit parts that nobody takes.** The kit was chosen by its maker's judgement, and of the last fourteen test sites seven took nothing from it and five a single part, one of them only when it was asked a second time. What real sessions use and what they leave is the better argument for the next cut.
+- **Kit parts that nobody takes.** The kit was chosen by its maker's judgement, and of the last fifteen test sites eight took nothing from it and five a single part, one of them only when it was asked a second time. What real sessions use and what they leave is the better argument for the next cut.
 
 ## Next: coverage
 
