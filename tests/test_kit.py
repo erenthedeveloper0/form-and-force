@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from support import KIT, NODE, SCRIPTS, SKILL, load, node, require, run
+from support import KIT, NODE, SCRIPTS, SKILL, load, needs_browser, node, require, run
 
 BOOK = load(SCRIPTS / "catalog.json")
 CATALOG, RETIRED = BOOK["entries"], BOOK["retired"]
@@ -213,6 +213,34 @@ class Command(unittest.TestCase):
             asks = {"section": "a whole screen to take apart", "idea": f"experiment, {e['place'][0]}"}.get(e["kind"]) or e["voice"]
             self.assertIn(f"  {e['id']} ({asks}): {e['does']}", out.stdout)
         self.assertEqual(out.stdout.count("OPEN WITH READ: "), len(list((KIT / "overview").glob("*.jpg"))))
+
+    def test_a_session_that_cuts_an_answer_short_still_learns_that_there_are_pictures(self):
+        """Three paid sessions read `look` through head, and the pictures stood below what they kept: none of them ever saw the kit."""
+        env = {"FF_LIBRARY": str(self.dir / "library")}
+        self.assertLess(node("kit.mjs", "look").stdout.rindex("OPEN WITH READ: "), 1500)
+        for command in (("find", "a wet road under a lamp"), ("for", "a distillery: years of waiting in the dark", "a night train")):
+            blind = node("kit.mjs", *command, env={**env, "FF_CHROMIUM_PATH": "/nowhere/chrome", "FF_PLAYWRIGHT_DIR": "/nowhere"}).stdout
+            first = re.match(r"OPEN WITH READ: (\S+\.jpg)  \(([\w-]+(?:, [\w-]+)*)\)\n", blind)
+            self.assertTrue(first and Path(first[1]).is_file(), blind[:300])
+            for name in first[2].split(", "):
+                self.assertIn(f"{name} (", blind[first.end():], "what is shown is spoken of below")
+            words = node("kit.mjs", *command, "--words", env=env).stdout
+            self.assertNotIn("OPEN WITH READ", words)
+            self.assertTrue(blind.endswith(words), "the words are the same with and without the pictures")
+        self.assertNotIn("OPEN WITH READ", node("kit.mjs", "find", "zzzz qqqq", env=env).stdout, "nothing found, nothing to look at")
+
+    @needs_browser
+    def test_the_answers_come_in_one_picture_made_once(self):
+        env = {"FF_LIBRARY": str(self.dir / "library")}
+        said = node("kit.mjs", "for", "a distillery: years of waiting in the dark", "a night train", env=env).stdout
+        got = re.match(r"OPEN WITH READ: (\S+\.jpg)\n", said)
+        self.assertTrue(got, said[:300])
+        file = Path(got[1])
+        self.assertTrue(file.is_relative_to(self.dir), "beside the library the person has chosen")
+        made = file.stat().st_mtime_ns
+        self.assertGreater(file.stat().st_size, 30000)
+        self.assertEqual(node("kit.mjs", "for", "a distillery: years of waiting in the dark", "a night train", env=env).stdout, said)
+        self.assertEqual(file.stat().st_mtime_ns, made)
 
     def test_what_the_kit_cannot_do_is_said(self):
         out = node("kit.mjs", "find", "zzzz qqqq")

@@ -5,6 +5,12 @@
 //
 // Usage:
 //   node look.mjs <file | folder | url> [--out <folder>] [--only desktop,phone,scroll] [--stops 12] [--at <css selector>]
+//   node look.mjs <file | folder | url> --use "drag 80%,45% 20%,45%; key ArrowRight x2; click .next; type #name \"Ada\"" [--only phone] [--at …]
+//
+// --use is the page with somebody at it: the steps are taken with a mouse at 1440 px and with a thumb at 390, every one of them is
+// photographed, and a step the page does not answer is a fault. Steps: drag <from> <to> [<to> …] [in <ms>], click <what>, hover
+// <what>, type <where> "words", key <Key> [x3], wheel <px>, scroll <px | 50% | what>, wait <ms>. A place is 80%,45% of the screen, or
+// a selector. It writes use.jpg and use-phone.jpg; how a movement runs, in slow motion, is motion_strip.mjs.
 //
 // Writes desktop.jpg, tablet.jpg, phone.jpg and scroll.jpg into --out (default .ff/look). In scroll.jpg each row is one join, or one
 // scene that is held, in five moments of the way down; --only scroll-phone films them on a phone. --at photographs one section only.
@@ -22,6 +28,7 @@ import { waitSettled, CLIPPED_TEXT, IMAGE_FACTS } from './page_probes.mjs';
 import { DETAILS } from './details.mjs';
 import { filmJoins } from './joins.mjs';
 import { readSkeleton, WAY_ROUND } from './skeleton.mjs';
+import { readSteps, tellUse, use } from './use.mjs';
 import { optionError } from './input.mjs';
 
 const JOINS = { scroll: 'desktop', 'scroll-phone': 'phone' };
@@ -135,20 +142,33 @@ export async function look(target, { out = path.join('.ff', 'look'), only = [...
   } finally { await browser.close(); await open.close(); }
 }
 
+// The page with a visitor at it: the same steps by mouse and by thumb.
+export async function lookInUse(target, steps, { out = path.join('.ff', 'look'), only = ['desktop', 'phone'], at = null } = {}) {
+  const open = await openTarget(target), browser = await launch('look', undefined, { args: SCENE_GL });
+  try { fs.mkdirSync(out, { recursive: true }); return await Promise.all(only.map((kind) => use(browser, open.url, steps, out, { kind, size: SIZES[kind], at }))); } finally { await browser.close(); await open.close(); }
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   if (!argv.length || argv.some((a) => a === '--help' || a === '-h')) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(2).filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(argv.length ? 0 : 1); }
-  const bad = optionError(argv, { values: ['out', 'only', 'stops', 'at'] }); if (bad) { console.error('look: ' + bad); process.exit(2); }
+  const bad = optionError(argv, { values: ['out', 'only', 'stops', 'at', 'use'] }); if (bad) { console.error('look: ' + bad); process.exit(2); }
   const val = (k, d) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : d);
   const target = argv.find((a, i) => !a.startsWith('--') && !String(argv[i - 1] || '').startsWith('--')), out = val('--out', path.join('.ff', 'look'));
   const only = val('--only', 'desktop,tablet,phone,scroll').split(',').filter((k) => SIZES[k] || (JOINS[k] && !val('--at')));
   if (!target || !only.length) { console.error('Usage: node look.mjs <file | folder | url> [--only desktop,tablet,phone,scroll,scroll-phone]'); process.exit(1); }
+  if (val('--use') !== undefined) {
+    const { steps, error } = readSteps(val('--use')); if (error) { console.error(`look: --use ${error}`); process.exit(2); }
+    let runs; try { runs = await lookInUse(target, steps, { out, only: argv.includes('--only') ? only.filter((k) => SIZES[k]) : ['desktop', 'phone'], at: val('--at', null) }); } catch (e) { console.error(`look: could not use ${target}: ${String(e.message).split('\n')[0]}`); process.exit(2); }
+    const bad = new Map(); for (const u of runs) for (const f of u.faults) bad.set(f, [...(bad.get(f) || []), u.kind]);
+    return console.log(`OPEN THESE WITH READ, then judge:\n${runs.map((u) => `  ${u.file}`).join('\n')}\n\n${tellUse(runs)}\n${bad.size ? `\nFAULTS\n${[...bad].map(([f, k]) => `  ${k.length < runs.length ? `[${k.join(', ')}] ` : ''}${f}`).join('\n')}` : '\nEvery step was answered.'}\n\nASKS\n  Read the row as a visitor: after the second step, does the page say something it did not say before, or has it only shown the next thing?`);
+  }
   let r; try { r = await look(target, { out, only, stops: +val('--stops', 14), at: val('--at', null) }); } catch (e) { console.error(`look: could not see ${target}: ${String(e.message).split('\n')[0]}`); process.exit(2); }
   const seen = only.filter((k) => SIZES[k]), films = r.films.flatMap((f) => f.files), pair = (a, b) => [...a].map(([f, k]) => `  ${k.length && k.length < seen.length ? `[${k.join(', ')}] ` : ''}${f}`).join('\n') + b;
   console.log(`OPEN THESE WITH READ, then judge:\n${[...seen.map((k) => path.join(out, `${k}.jpg`)), ...films].map((f) => `  ${f}`).join('\n')}`);
+  if (!val('--at')) console.log(`\nNobody has touched the page in these${r.views[0]?.frames.length === 1 ? ', and it does not scroll: whatever else it has is NOT in them' : ''}. Its signature in use, by mouse and by thumb:\n  node look.mjs ${target} --use "drag 80%,50% 20%,50%; key ArrowRight; click <selector>"`);
   const wide = r.views[0], asks = [], faults = new Map(), details = new Map(), add = (to, f, k) => to.set(f, [...(to.get(f) || []), k]);
   if (wide) {
-    if (!val('--at')) console.log(`\n${wide.frames.length} screens at ${wide.size.width}; ${wide.words} words; type: ${wide.fonts.join(', ')}; largest headline ${wide.largest} px`);
+    if (!val('--at')) console.log(`\n${wide.frames.length} screen${wide.frames.length > 1 ? 's' : ''} at ${wide.size.width}; ${wide.words} words; type: ${wide.fonts.join(', ')}; largest headline ${wide.largest} px`);
     if (wide.built?.length) { const runs = []; wide.built.forEach((t, i) => { const last = runs.at(-1); if (last && last.t === t) last.to = i + 1; else runs.push({ t, from: i + 1, to: i + 1 }); }); console.log(`\nBUILT, without its subject\n${runs.map((r) => `  ${r.from === r.to ? r.from : `${r.from}-${r.to}`}  ${r.t}`).join('\n')}`); }
     if (wide.opened && !val('--at')) console.log(`The page has an opening, which these pictures leave out. See it: node motion_strip.mjs ${target} --trigger load --span 4000 --rate 1 --frames 12`);
     const empty = wide.frames.filter((f) => bare(f, wide.size.width)).map((f) => f.n); asks.push(...new Set(wide.asks)); if (empty.length > 1) asks.unshift(`screens ${empty.join(', ')} have neither a picture nor any large type. Pauses, or holes?`);

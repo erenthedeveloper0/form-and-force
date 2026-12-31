@@ -41,7 +41,7 @@ What Claude does well without help is also clear from its own pages: ideas, stru
 | `concept`, `concept_check`, `deal` with the deck of lenses, structures and narratives, `direction_check`, `sketch_board` | [direction.md](../../skills/form-and-force/references/direction.md): three worlds, and where they come from |
 | `benchmark` and the list of Sites of the Year | The library |
 | `foundation`, `force` (F.O.R.C.E.), `compose`, `uniqueness`, `layout_signature`, the ledger, the project history | `kit.mjs find`, and [critique.md](../../skills/form-and-force/references/critique.md) |
-| `flow`, `storyboard`, `assemble`, `seams` | [direction.md §4](../../skills/form-and-force/references/direction.md), and building in one hand |
+| `flow`, `storyboard`, `assemble`, `seams` | [direction.md §5](../../skills/form-and-force/references/direction.md), and building in one hand |
 | `jury_score`, `jurors`, `review`, `taste`, `design_facts`, `feedback` | `look.mjs` and the scale in critique.md. The checks for words that collide or cannot be read stayed, in `audit_page` |
 | `copy` | The section on words in [craft.md](../../skills/form-and-force/references/craft.md) |
 | `assets.mjs art` (generated still pictures) | Real material, the `studio`, or a drawing |
@@ -363,15 +363,31 @@ Before the merge 0.9.0 was built against 0.8.0 on two briefs and judged blind. I
 | "Mach mir eine Website" did not wake the skill, in 0.8.0 either | The hook hears *website*, *site* and *portfolio* after the small words of German, Dutch, French and Portuguese. It asks, and leaves the decision to the model | |
 | The tools for paid runs photographed one of six pages, and could not start where nobody can say yes to a question | `shoot` says when it has one screen only, and `evals.py` takes `--trust-plugin` | |
 
+### What the logs of those sessions showed
+
+The verdicts say which page was better. The logs of the five sessions say what each of them read, ran and skipped, and that is where the reasons are. They were gone through on 2026-12-30, command by command, and the judges' words were read again for what decided.
+
+| Found | Decision | Given up |
+|---|---|---|
+| Three sessions ran `kit.mjs look` and kept the first 16,000 to 22,000 characters of it. The paths of its pictures stood after some 20,000. `kit.mjs for` had no picture at all. So "nobody took anything from the kit" was said by sessions that had never been shown it | **What is to be seen stands in the first line.** `look` begins with its five pictures. `for` and `find` put three moments of every entry they name into one picture and begin with that. Nothing pushes: the text for taking a part is as it was | About two seconds the first time a question is asked |
+| Four of five sessions wrote a browser script of their own to try their signature, with its own server, its own drag and its own contact sheet. Two of five ran `look.mjs` at all, so three never saw a list of faults | **`look.mjs --use "<steps>"`**: the signature in use, by mouse and by thumb, a picture for each step, and what the page did not answer. Every ordinary look ends by naming it | One more module. It does not replace `interaction_check`, which looks for triggers that leak |
+| Five votes of eight turned on the same thing: the better page *says something else* after one has done something, and the weaker one takes a layer away and shows the next. The other three turned on how far the idea reaches, which the text had already been mended for | **"What does it change?"** is asked of every signature, within the part of `direction.md` that all sessions have read. The word for the other kind is *curtain* | A curtain can be right, and now has to be defended |
+| The clever idea came to everybody: of four knife shops three are cut open | **Two sites everybody would get** are written down, the plain one and the one in which the trade's verb is done to the page. The verb may stay | |
+| On the shop pages five comments of eight named the plain facts among what is weakest: orders and questions in small columns on an empty ground. On the agency's pages nobody did | A paragraph on the plain facts in the sequence, and `look.mjs` asks about such a screen, but only when the rest of the page shows something | It asks, and does not call it a fault: a page made of text is a decision |
+
+To make room, the text about where a signature comes from (made, turned, set in) went from five paragraphs to one. The signature is now the third section of the file and the decisions about light and type the fourth, because the decisions follow from it.
+
+**Tried on two sites** made for this ([examples](../../examples/0.9.0/README.md#fairly-sure)). An AI company's page is one text that lets go of what it is not sure of, until "It never makes mistakes" says "It makes mistakes": made. In an architect's dark room one cuts an opening and gets the light, the colour and the building that belong to it: turned, from `window-light`. The picture of the answers did what it was meant to do there, and also showed a hole: `for` had not named that part for *an opening cut into a dark room*. `--use` found that the Tab key left the first page before it came to its ruler, that the switch of *Torso* did nothing where one tries it first, and that the wire of *One Metre* ran out of the screen when it was straightened. Two faults of its own were found in the same way and mended: it had called the words of a radio button covered by their own field, and had scrolled things under a bar that stands at the top. What it does not show is what a session makes of all this without its maker.
+
 ## Open questions
 
-- **Is 0.9.0 better than 0.8.0?** Not shown. It lost twice as first proposed and won once after the correction. Four more builds of the same two briefs would say whether that was the correction or luck.
-- **How does the kit come to be used where it is stronger?** Unguided sessions ask it, read a line or two and make their own, and none has watched a part move first. That may have been right for these two briefs. It may also be that one's own always looks better in words.
+- **Is 0.9.0 better than 0.8.0?** Not shown. It lost twice as first proposed and won once after the correction. Four more builds of the same two briefs would say whether that was the correction or luck. What was changed after that, from the logs, has not been compared at all.
+- **How does the kit come to be used where it is stronger?** Unguided sessions asked it, read a line or two and made their own, and none had seen a picture of it. Now the first line of every answer is one. Whether a session opens it, and whether that changes what it makes, is the next thing to see. More than that should not be done for the kit before it is known.
 - **Do experiments widen, or do they tempt?** They do not tempt, as far as three sessions show: none rebuilt one. Whether they made anybody think further cannot be seen in the pages.
-- **One idea for one trade.** Three of four pages for a knife shop cut the page open. The site everybody would get is written down first so as not to make it; the *idea* everybody would have is not.
+- **One idea for one trade.** Three of four pages for a knife shop cut the page open. The idea everybody would have is now written down beside the site everybody would get. Whether that is enough to leave it is not known.
 - Asking for more can produce pages that are only stranger, slower or harder to use. The text names that as a fault. Whether it holds is not known.
 - None of the versions since 0.6.0 has been compared blind with Claude alone, and only 0.9.0 with the version before it. Whether they make better pages is an expectation.
-- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, 0.7.3 adds eight about which the same is true, the three sites of 0.8.0 took none, two of the three of 0.9.0 took one each, and the five that nobody guided took none.
+- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, 0.7.3 adds eight about which the same is true, the three sites of 0.8.0 took none, two of the first three of 0.9.0 took one each, one of the two after them turned one, and the five that nobody guided took none.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?
 - The library is one reviewer's reading, most of it studios and products. Shops, public services and long texts are thin.

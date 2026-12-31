@@ -78,6 +78,7 @@ function set() {
   }
   added.forEach((p, i) => { p.from = { x: W * (phone ? 1.05 : 1.02) + (i % 7) * 26, y: p.y - 40 - (i % 5) * 34 }; p.at = i / added.length; });
 }
+let nose = 0, whole = 0, switched = false, then = 0;
 const ease = (t) => 1 - Math.pow(1 - t, 3), clamp = (v) => Math.min(1, Math.max(0, v));
 function paint(now) {
   const t = still.matches ? 99 : (now - began) / 1000 - 1.5, room = cover.offsetHeight - innerHeight, p = still.matches ? 0 : clamp(scrollY / (room || 1));
@@ -89,7 +90,10 @@ function paint(now) {
     if (k > 0) { const q = Math.min(1, k / c.time); y = c.y + (c.fy - c.y) * q * q; x = c.x + (c.fx - c.x) * q; r = c.rot * q; a += (.95 - a) * q; if (q === 1) { const b = k - c.time; if (b < .22) y -= Math.sin(b / .22 * Math.PI) * 7 * (1 - c.w / 90); } }
     ctx.fillStyle = `rgba(${STONE},${a})`; ctx.save(); ctx.translate(x + c.w / 2, y); ctx.rotate(r); ctx.fillText(c.word, -c.w / 2, 0); ctx.restore();
   }
-  if (p > .06) { const q = (p - .06) / .62; ctx.fillStyle = PLASTER; for (const a of added) { const e = ease(clamp((q - a.at * .7) / .3)); if (e <= 0) continue; ctx.font = `600 ${a.big}px Fredoka`; const x = a.from.x + (a.x - a.from.x) * e, y = a.from.y + (a.y - a.from.y) * e + Math.sin(e * Math.PI) * -46; ctx.save(); ctx.translate(x, y); ctx.rotate((1 - e) * .9); if (e > .9) { ctx.globalAlpha = (e - .9) * 10; ctx.fillStyle = '#47584d'; ctx.fillRect(-a.big * .14, -a.big * .74, a.w + a.big * .28, a.big * .96); ctx.globalAlpha = 1; ctx.fillStyle = PLASTER; } ctx.fillText(a.word, 0, 0); ctx.restore(); } }
+  // The nose comes with the scroll, until the reader has used the switch: then the head does what the words do.
+  if (switched) { const step = Math.min(.05, (now - then) / 1000) / 1.1; nose = still.matches || Math.abs(whole - nose) <= step ? whole : nose + Math.sign(whole - nose) * step; moving ||= nose !== whole; } else nose = Math.max(0, (p - .06) / .62);
+  then = now;
+  if (nose > 0) { const q = nose; ctx.fillStyle = PLASTER; for (const a of added) { const e = ease(clamp((q - a.at * .7) / .3)); if (e <= 0) continue; ctx.font = `600 ${a.big}px Fredoka`; const x = a.from.x + (a.x - a.from.x) * e, y = a.from.y + (a.y - a.from.y) * e + Math.sin(e * Math.PI) * -46; ctx.save(); ctx.translate(x, y); ctx.rotate((1 - e) * .9); if (e > .9) { ctx.globalAlpha = (e - .9) * 10; ctx.fillStyle = '#47584d'; ctx.fillRect(-a.big * .14, -a.big * .74, a.w + a.big * .28, a.big * .96); ctx.globalAlpha = 1; ctx.fillStyle = PLASTER; } ctx.fillText(a.word, 0, 0); ctx.restore(); } }
   return moving;
 }
 let asked = false; const ask = () => { if (!asked) { asked = true; requestAnimationFrame(frame); } };
@@ -118,7 +122,7 @@ const pulse = (w) => !still.matches && w.animate([{ scale: 1 }, { scale: 1.3 }, 
 const sync = () => { const out = W_.filter((w) => w.item.getAttribute('aria-pressed') !== 'true').length; radios[0].checked = out === W_.length; radios[1].checked = out === 0; };
 const all = (inn) => { let k = 0; W_.forEach((w) => put(w, inn, near(w) ? 45 * k++ : 0)); sync(); };
 W_.forEach((w) => { w.classList.add('out'); w.item.setAttribute('aria-pressed', false); });
-radios.forEach((r) => (r.onchange = () => { hand = true; all(r.value === 'restored'); say.textContent = r.value === 'restored' ? 'All words are in' : 'The words are out; they stand in the case'; }));
+radios.forEach((r) => (r.onchange = () => { hand = switched = true; whole = +(r.value === 'restored'); then = performance.now(); ask(); all(r.value === 'restored'); say.textContent = r.value === 'restored' ? 'All words are in' : 'The words are out; they stand in the case'; }));
 
 // The chapters tell the story once: what was lost, put in, and taken out again.
 const chapters = () => {

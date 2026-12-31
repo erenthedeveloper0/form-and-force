@@ -55,7 +55,7 @@ function readLink(s) { if (!s || s.length !== M || [...s].some((c) => !SIGNS.inc
 const link = new URLSearchParams(location.search).get('wire'); if (!readLink(link)) { for (let i = 0; i < M; i++) bends[i] = GREET(i); fromBends(-(bends.reduce((a, b) => a + b, 0) - Math.PI) / 2); } readMine(); SHAPES.yours = yours;
 
 /* ---- the scene ------------------------------------------------------------------------------------------------------- */
-let grab = -1, cam = null, redraw = () => {}, mark = null, hot = -1;
+let grab = -1, back = 1, cam = null, redraw = () => {}, mark = null, hot = -1;
 window.ffScenes = {
   wire({ THREE, lathe, slab, pbr, wake }) {
     redraw = () => { readMine(); wake(); if (grab > -1) $('#was').textContent = 'This was a fish.'; };
@@ -100,6 +100,8 @@ window.ffScenes = {
     const update = (k, { t, dt }) => {
       if (open < 1) { open = Math.min(1, open + (t > .35 ? dt / 1.9 : 0)); wake(); }
       const s = k * (ORDER.length - 1), cm = bend(s).toFixed(1); if (cm !== said) { said = cm; const o = $('#length'); if (o) o.textContent = `${cm} cm`; }
+      // Straight, it is longer than this close view is wide: one steps back until both its ends are to be seen.
+      if (cam && grab < 0) { const at = (x) => { const v = a3.set(x, 0, .5).unproject(cam).sub(cam.position); return cam.position.x - cam.position.z / v.z * v.x; }, reach = Math.max(...[P[0], P[N * 3]].map(Math.abs)), want = Math.abs(s - 5) < .4 ? Math.min(1, Math.min(-at(-1), at(1)) * .95 / reach) : 1; back = still.matches ? want : back + (want - back) * Math.min(1, dt * 7); if (Math.abs(want - back) > .001) wake(); else back = want; thing.scale.setScalar(back); }
       for (const [name, o] of Object.entries(stand)) { const near = 1 - Math.abs(s - ORDER.indexOf(name)), on = clamp((near - .62) / .3), at = o.userData.at; o.visible = on > 0; if (o.visible) o.position.set(at[0], at[1] + Math.pow(1 - on, 2) * 2.4, at[2]); }
       const c = stand.candle; if (c.visible) { flame.castShadow = pool.castShadow = false; if (!still.matches && Math.abs(s - 2) < .1) wake(); const lit = clamp((1 - Math.abs(s - 2) - .86) / .1), f = still.matches ? 1 : 1 + .09 * Math.sin(t * 9.1) * Math.sin(t * 5.3) + .05 * Math.sin(t * 17.7); light.intensity = 1.5 * lit * f; flame.scale.set(lit * (1.04 - .04 * f), lit * f, lit); flame.rotation.z = still.matches ? 0 : Math.sin(t * 2.3) * .06; halo.material.opacity = .62 * lit * f; pool.material.opacity = .5 * lit * f; wax.material.emissiveIntensity = .95 * lit * f; }
     };
@@ -129,7 +131,7 @@ addEventListener('DOMContentLoaded', () => {
   // the hand
   if (new URLSearchParams(location.search).has('wire')) $('#was').textContent = 'This was a fish.';
   const hands = $('.hands'), spoken = $('#spoken'); let dx = 0, dy = 0;
-  const ground = (e) => { if (!cam) return null; const r = $('.ff-studio-view canvas').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = 1 - (e.clientY - r.top) / r.height * 2, v = cam.position.clone().set(x, y, .5).unproject(cam).sub(cam.position), t = -cam.position.z / v.z; return [cam.position.x + v.x * t, cam.position.y + v.y * t]; };
+  const ground = (e) => { if (!cam) return null; const r = $('.ff-studio-view canvas').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = 1 - (e.clientY - r.top) / r.height * 2, v = cam.position.clone().set(x, y, .5).unproject(cam).sub(cam.position), t = -cam.position.z / v.z; return [(cam.position.x + v.x * t) / back, (cam.position.y + v.y * t) / back]; };
   const nearest = (p) => { let b = 0, d = 1e9; mine.forEach((q, i) => { const e = Math.hypot(q[0] - p[0], q[1] - p[1]); if (e < d) { d = e; b = i; } }); return [b, d]; };
   hands.addEventListener('pointerdown', (e) => { const p = ground(e); if (!p) return; const [i, d] = nearest(p); if (d > (e.pointerType === 'touch' ? .34 : .22)) return; grab = i; hot = i; dx = mine[i][0] - p[0]; dy = mine[i][1] - p[1]; hands.setPointerCapture(e.pointerId); e.preventDefault(); redraw(); });
   hands.addEventListener('touchstart', (e) => { const t = e.touches[0], p = ground(t); if (p && nearest(p)[1] < .34) e.preventDefault(); }, { passive: false });

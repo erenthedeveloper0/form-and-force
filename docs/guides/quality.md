@@ -20,8 +20,14 @@ In 10 to 40 seconds this writes `desktop.jpg`, `tablet.jpg` and `phone.jpg`, eac
 2. **The day after**: what would somebody remember of this page tomorrow, and in which words? "There is this site where you…" If the sentence ends in a colour, a typeface or a mood, there is no signature yet, however good the page looks.
 3. **The move**: could this screen stand on ten other companies' sites with the words changed? Each is marked *only here*, *with changes* or *anywhere*. What could stand anywhere is drawn again, unless the visitor needs exactly that form.
 4. **Beside the best**: the first screen next to a reference. What does theirs have at this size that ours has not?
-5. **The signature, in use**: dragged to both ends, let go half way, taken by keys and by thumb, given what nobody expects. In the three sites made for 0.8.0 the worst faults were found this way and were in no picture.
-6. **The weakest screen** is the next piece of work. It gets better or goes.
+5. **The signature, in use**: dragged to both ends, let go half way, taken by keys and by thumb, given what nobody expects. In the three sites made for 0.8.0 the worst faults were found this way and were in no picture. One command does it and photographs every step:
+
+   ```bash
+   node look.mjs index.html --use "drag 80%,50% 20%,50%; key ArrowRight x3; click .next"
+   ```
+
+   A step the page does not answer is a fault. Then the pictures are read as a visitor: does the page say something after the second step that it did not say before?
+6. **The weakest screen** is the next piece of work. It gets better or goes. Look first at the plain facts, prices, questions and orders in small columns on an empty ground; `look.mjs` asks about such a screen when the rest of the page shows something.
 7. **Say it as the picture shows it**, then change it: large things first (idea, picture, composition), then type and colour, then the joins between the sections, and last the details, line by line.
 8. Look again. Two rounds at least, until a round finds nothing one would be embarrassed by and something one would show to a friend. A page that has become more complicated and not more worth telling has got worse.
 

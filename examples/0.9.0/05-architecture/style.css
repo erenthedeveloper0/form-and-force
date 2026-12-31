@@ -1,0 +1,27 @@
+@font-face{font-family:"Sofia Sans";src:url(fonts/SofiaSans-var.woff2) format("woff2");font-weight:400 600;font-display:block}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(fonts/SofiaSansExtraCondensed-var.woff2) format("woff2");font-weight:500 800;font-display:block}
+:root{--pad:clamp(18px,2.6vw,44px)}
+*{box-sizing:border-box;margin:0}html{background:#0c0b0a}
+body{font:500 17px/1.4 "Sofia Sans",system-ui,sans-serif;color:#fbf6ea}
+a{color:inherit}:focus-visible{outline:2px solid #fff;outline-offset:4px}
+header{position:fixed;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:start;padding:14px var(--pad);text-shadow:0 0 18px #0006;pointer-events:none}header a{pointer-events:auto}
+header a:first-child{font:800 44px/.8 "Sofia Sans Extra Condensed";text-decoration:none;letter-spacing:-.01em}
+.day{height:620vh}.room{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+canvas,#wall,#lines{position:absolute;inset:0;width:100%;height:100%}
+#wall{cursor:crosshair;touch-action:none;bottom:37%;height:auto}#wall:focus-visible{outline-offset:-6px}
+#lines{pointer-events:none;overflow:visible}#lines path{stroke:#fff;stroke-width:1;fill:none;opacity:.75}#lines text{fill:#fff;font:600 15px "Sofia Sans";text-anchor:middle}#lines text.v{text-anchor:start}
+.said{position:absolute;left:var(--pad);bottom:calc(var(--foot,96px) + 20px);width:min(48vw,760px);pointer-events:none;text-shadow:0 0 30px #0007}
+h1,h2{font:800 clamp(58px,8.6vw,148px)/.8 "Sofia Sans Extra Condensed";letter-spacing:-.015em;text-wrap:balance}
+#what{margin-top:.8em;font-size:clamp(17px,1.4vw,21px);max-width:36ch;min-height:4.2em}
+#hour{position:absolute;right:var(--pad);bottom:calc(var(--foot,96px) + 20px);width:min(30ch,38vw);font-size:clamp(17px,1.4vw,21px);min-height:7em;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 0 30px #0007;pointer-events:none}#hour b{font:700 40px/1 "Sofia Sans Extra Condensed";display:block}
+#works{position:absolute;inset:auto var(--pad) 0;height:96px;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #fff8;transition:opacity .5s}
+#works button{position:relative;border:0;background:none;color:inherit;font:600 16px/1 "Sofia Sans";text-align:left;text-shadow:0 0 12px #0009;padding:0;cursor:pointer;display:flex;align-items:end;gap:10px;padding-bottom:16px}
+#works i{display:block;position:relative;width:max(var(--w)*1px,6px);height:52px;flex:none}#works i::before{content:"";position:absolute;left:0;bottom:calc(var(--s)*1px);width:calc(var(--w)*1px);height:calc(var(--h)*1px);background:currentColor;transition:background .3s,box-shadow .3s}
+#works button[aria-pressed=true]{font-weight:700}#works button[aria-pressed=true] i::before,#works button:hover i::before{background:#ffd98a;box-shadow:0 0 22px 5px #ffc35e88}
+.night{position:absolute;left:var(--pad);bottom:var(--pad);width:min(44vw,680px);opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.night>p{margin-top:1em;font-size:clamp(17px,1.4vw,21px);max-width:40ch}.night .to{display:flex;flex-wrap:wrap;gap:.2em 1em;font:700 clamp(34px,3.6vw,60px)/1 "Sofia Sans Extra Condensed";max-width:none}.night .to a{text-decoration-thickness:2px;text-underline-offset:.14em}.night .note{font-size:15px;opacity:.75}
+.dark .night{opacity:1;visibility:visible}.dark :is(.said,#hour,#works,#lines){opacity:0;visibility:hidden}.said,#hour,#lines{transition:opacity .5s}
+@media (max-width:760px){#wall{bottom:52%}.said{width:auto;right:var(--pad);bottom:calc(var(--foot) + 104px)}#what{min-height:4.4em;margin-top:.5em}h1,h2{font-size:62px}#hour{right:auto;width:auto;margin-right:var(--pad);left:var(--pad);min-height:0;height:88px;font-size:16px;justify-content:flex-start;bottom:calc(var(--foot) + 6px)}#hour b{font-size:24px}
+:root{--foot:78px}#works{height:78px}#works button{font-size:0;padding-bottom:10px}#works i{transform:scale(.8);transform-origin:0 100%}.night{width:auto;right:var(--pad)}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+header a{padding-block:4px}

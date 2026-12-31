@@ -5,7 +5,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 ## Now: more evidence
 
 - **0.9.0 against 0.8.0 once more, and against Claude alone.** The [first comparison](docs/development/evaluation.md#090-against-080) had two briefs: 0.9.0 lost both as first proposed, and won one of them after a correction. A second build of each brief with each version says whether the correction holds. No version since 0.6.0 has been compared with Claude alone.
-- **A kit that is seen before it is refused.** Sessions that nobody guides ask the kit and make their own without having watched a part move. Whether a page gets better when they do look is worth a pair.
+- **A kit that is seen before it is refused.** Sessions that nobody guided asked the kit, and had cut its answers off before the pictures. The pictures come first now. Whether sessions open them, and whether a page gets better for it, is worth a pair. So is the question *what does it change?*, which came in with them.
 - **The other briefs.** The [comparison](docs/development/evaluation.md) has eight, and only some of them have been built. The rest, and a second run of each, say whether the first results hold.
 - **People as judges.** The judge is a model. The same pairs, without names, shown to designers and to people who are not.
 - **What the second round is worth.** A page with the skill costs more. The same briefs with one round and with two show how much of the gain comes from looking again.
@@ -24,7 +24,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 - **The browser's own**: three joins between sections are written with scroll-driven animation. View transitions, and kit parts that use either where the browser has them, are still to do.
 - **More on the lit stage**: 3D models from open collections with fitting materials, and a camera that follows the scroll.
 - **From experiment to part.** An experiment that several pages have built anew, each in its own way, has an engine that could become a part. None has yet.
-- **Kit parts that nobody takes.** The kit was chosen by its maker's judgement, and of the last twelve test sites six took nothing from it and four a single part, one of them only when it was asked a second time. What real sessions use and what they leave is the better argument for the next cut.
+- **Kit parts that nobody takes.** The kit was chosen by its maker's judgement, and of the last fourteen test sites seven took nothing from it and five a single part, one of them only when it was asked a second time. What real sessions use and what they leave is the better argument for the next cut.
 
 ## Next: coverage
 

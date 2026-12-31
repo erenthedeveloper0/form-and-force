@@ -15,8 +15,12 @@ What was found, what was decided and what was given up is in [decisions](docs/de
 - **A question before the plan**: is there one thing here that is truly distinctive, belongs to this subject and is met early? If all there is would be a usual hero, a menu, a gallery and a reveal, the directions are thought again.
 - **`kit.mjs find` knows four more places of a page**: what is offered, who they are, the proof, and what the visitor should do.
 - **`studio` hands its scene `wake()`**, for a thing that moves only while somebody touches it.
-- **Three websites** made with this version ([examples](examples/0.9.0/README.md)): a public bath whose rooms stand in one line, each warmer than the last, and one walks through; an essay about broken noses that has holes in it; and one metre of wire that is bent into everything the page needs. The first took nothing from the kit, the second has a conservator's lamp from it in one chapter, and the third lies on a part of it and thinks an experiment further. Each says what is weak in it.
+- **Five websites** made with this version ([examples](examples/0.9.0/README.md)): a public bath whose rooms stand in one line, each warmer than the last, and one walks through; an essay about broken noses that has holes in it; and one metre of wire that is bent into everything the page needs. The first took nothing from the kit, the second has a conservator's lamp from it in one chapter, and the third lies on a part of it and thinks an experiment further. Two came last, to try what a signature changes: an AI company whose page lets go of every claim it is not sure of, and an architect's dark room into which one cuts an opening. Each says what is weak in it.
 - **`kit.mjs for "<subject: what it does, how it feels>"`** finds what already stands for an idea, before there is a plan. Every entry now says which verbs and feelings it embodies: a drawer *keeps and investigates*, a photograph coming up in the tray *waits and remembers*. Without words it prints the seventeen things the kit is about, from waiting to farewell.
+- **`look.mjs --use "<steps>"`**: the page in use. It drags, clicks, types, presses keys and scrolls as a visitor would, with a mouse and with a thumb, photographs the page after each step, and names what the page did not answer, what lay in the way and where the focus went. Four of five paid sessions had written a script of their own for this.
+- **`kit.mjs for` and `find` begin with a picture** of what they name, three moments of each entry, and `kit.mjs look` with its five. Three paid sessions had cut the answer off before they came to a path, so none ever saw the kit. `--words` leaves the pictures out.
+- **"What does it change?"** is asked of every signature: after it, does the page say something it did not say before? One that only uncovers the next layer is called a curtain. Five votes of the eight in the comparison turned on this.
+- **A place for the plain facts.** A strong page falls back at its prices, questions and orders, in small columns: the judges said so of the shops, in five comments of eight. The text says so where the sequence is written, and `look.mjs` asks about such a screen when the rest of the page shows something.
 - **Three answers to the strongest direction**: *made* (all Claude's own), *turned* (the best thing in the kit, changed until only this subject could have it) and *set in* (that thing as it is, in a composition of Claude's). The best is taken, and none is the default.
 
 ### Changed
@@ -24,13 +28,17 @@ What was found, what was decided and what was given up is in [decisions](docs/de
 - **`kit.mjs look` lists the experiments apart from the parts**, and draws a fifth picture. `find` names them under its answer, never in it.
 - **`kit.mjs add` refuses an experiment**, and `kit.mjs check` fails on a page that still is one.
 - **How far a signature has to reach is the first thing `direction.md` says about it**: into the middle, where it does something it has not done before, and to the end. A paid session had stopped reading before it came to that passage, and its idea was over after the first screen. The nine turns stand last in the file.
-- The core text has 1,999 words (0.8.0: 1,933). What came in took the place of something.
+- **Two sites everybody would get** are written down before anything else, and no longer one: the plain one, and the clever one, in which the trade's verb is done to the page. Three of four pages for knife shops had been cut open.
+- **The signature comes before the decisions** about light, type and space in `direction.md`, because they follow from it. The text about where it comes from is a paragraph now.
+- The core text has 1,998 words (0.8.0: 1,933). What came in took the place of something.
 - The package has 5.6 MB (0.8.0: 5.0 MB).
 
 ### Fixed
 - **The hook hears "add a testimonials section to src/pages/index.astro"**. It heard "to our homepage" and not the name of a file.
 - **The hook hears "Mach mir eine Website"**, "Maak een website" and "Fais-moi un site". It knew the German words for a website and not that Germans say *Website*.
-- **`kit.mjs for` knows one and many of a thing**: *tides* are a tide, *knives* a knife, and *cutting* is a cut. No wish of its tests has lost its answer.
+- **`kit.mjs for` knows one and many of a thing**: *tides* are a tide, *knives* a knife, and *cutting* is a cut. No wish of its tests has lost its answer. And *an opening cut into a dark room* now finds `window-light`.
+- **`look.mjs` no longer takes paper for a picture.** A tiled ground is the ground, and a picture that is only just coming into the screen belongs to the next one. Two screens of plain text were called pictures because of that.
+- **Two of the example sites answer where they did not**: the switch in *Torso* now mends the head on the first screen, and the wire of *One Metre* stays inside the screen when it is straightened.
 - **The tools for paid runs**: `side_by_side.py shoot` says when a page gave it only one screen, and `evals.py run --trust-plugin` starts where no terminal can answer whether the folder is trusted.
 - `kit.mjs find` took every wish with the word *people* for a page about a team, and did not hear that "a hero nobody else has" asks for something unusual.
 - `assets.mjs get`: one picture that is refused no longer costs all the others, "too many requests" is waited for as long as the collection asks, and the contact sheet shows each picture whole.

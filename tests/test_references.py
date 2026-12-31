@@ -109,6 +109,7 @@ class Core(unittest.TestCase):
         """A paid session read the first 7,000 characters of direction.md, and its idea was spent after the first screen."""
         text = (REFS / "direction.md").read_text(encoding="utf-8")
         self.assertLess(text.index("**How far does it reach?**") + 700, 7000)
+        self.assertLess(text.index("**What does it change?**") + 700, 7000)
         self.assertLess(text.index("## 5. The sequence"), text.index("| Turn | In place of |"), "what is for the odd case stands last")
 
     def test_every_tool_part_and_section_named_exists(self):

@@ -137,6 +137,7 @@ The tools also run on their own:
 ```bash
 cd skills/form-and-force/scripts
 node look.mjs https://example.com                         # every screen, the ways between them, faults, details
+node look.mjs index.html --use "drag 80%,50% 20%,50%"     # one step of a visitor, by mouse and by thumb, photographed
 node library.mjs find "one product on black" --role hero  # screens that do it
 node assets.mjs search "fog over concrete"                # licensed photographs on a contact sheet
 node library.mjs awwwards "architecture, quiet"           # sites shown on Awwwards, with the honours their pages name

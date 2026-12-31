@@ -28,7 +28,8 @@ export const SCREEN = () => {
     const tag = el.tagName.toLowerCase();
     if (['script', 'style', 'noscript', 'path', 'g', 'defs'].includes(tag)) continue;
     const r = el.getBoundingClientRect(); const c = getComputedStyle(el);
-    const bg = /url\(/.test(c.backgroundImage);
+    // Paper, linen, grain: a tile laid under everything is the ground the page stands on, and no picture.
+    const tiled = /url\(/.test(c.backgroundImage) && !/no-repeat/.test(c.backgroundRepeat) && !/cover|contain|100%/.test(c.backgroundSize), bg = /url\(/.test(c.backgroundImage) && !tiled;
     if (['img', 'video', 'canvas', 'svg', 'iframe'].includes(tag) || bg) {
       if (r.width * r.height > W * H * 0.004 && seen(el, r) && !(tag === 'canvas' && blank(el))) media.push({ what: bg ? 'background' : tag, x: pc(r.left, W), y: pc(r.top, H), w: pc(r.width, W), h: pc(r.height, H), ratio: Math.round((r.width / r.height) * 100) / 100, radius: parseFloat(c.borderRadius) || 0 });
       continue;

@@ -62,6 +62,10 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | Piazzolla | `examples/0.9.0/02-editorial/fonts/Piazzolla-var.woff2` | 2018 The Piazzolla Project Authors | [`Piazzolla-OFL.txt`](examples/0.9.0/02-editorial/fonts/Piazzolla-OFL.txt) |
 | Fredoka | `examples/0.9.0/02-editorial/fonts/Fredoka-var.woff2` | 2016 The Fredoka Project Authors | [`Fredoka-OFL.txt`](examples/0.9.0/02-editorial/fonts/Fredoka-OFL.txt) |
 | Archivo | `examples/0.9.0/03-experimental-product/fonts/Archivo-var.woff2` | 2020 The Archivo Project Authors | [`Archivo-OFL.txt`](examples/0.9.0/03-experimental-product/fonts/Archivo-OFL.txt) |
+| Hepta Slab | `examples/0.9.0/04-ai-company/fonts/HeptaSlab-var.woff2` | 2018 The Hepta Slab Project Authors | [`HeptaSlab-OFL.txt`](examples/0.9.0/04-ai-company/fonts/HeptaSlab-OFL.txt) |
+| Nothing You Could Do | `examples/0.9.0/04-ai-company/fonts/NothingYouCouldDo-400.woff2` | 2010 Kimberly Geswein | [`NothingYouCouldDo-OFL.txt`](examples/0.9.0/04-ai-company/fonts/NothingYouCouldDo-OFL.txt) |
+| Reenie Beanie | `examples/0.9.0/04-ai-company/fonts/ReenieBeanie-400.woff2` | 2010 James Grieshaber | [`ReenieBeanie-OFL.txt`](examples/0.9.0/04-ai-company/fonts/ReenieBeanie-OFL.txt) |
+| Sofia Sans, Sofia Sans Extra Condensed | `examples/0.9.0/05-architecture/fonts/SofiaSans-var.woff2`, `SofiaSansExtraCondensed-var.woff2` | 2019 The Sofia Sans Project Authors | [`SofiaSans-OFL.txt`](examples/0.9.0/05-architecture/fonts/SofiaSans-OFL.txt), [`SofiaSansExtraCondensed-OFL.txt`](examples/0.9.0/05-architecture/fonts/SofiaSansExtraCondensed-OFL.txt) |
 
 ### The kit's experiments
 

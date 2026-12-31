@@ -24,6 +24,7 @@
 //                                                  under reduced motion), surfaces draw, destroy leaves nothing behind
 //   node kit.mjs list [--kind …] [--json]
 //
+// find and for lay three moments of each answer beside each other as one picture, and print its path first (--words: no picture).
 // check exits 1 when something failed, 2 when it could not run.
 
 import fs from 'node:fs';
@@ -43,7 +44,7 @@ const cmd = argv[0] && !argv[0].startsWith('-') ? argv[0] : 'help';
 const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const flag = (n) => argv.includes('--' + n);
 const die = (m, c = 2) => { console.error('kit: ' + m); process.exit(c); };
-const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json', '--fresh'].includes(all[i - 1])));
+const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json', '--fresh', '--words'].includes(all[i - 1])));
 
 export const part = (id) => PARTS.find((p) => p.id === id);
 const entry = (id) => CATALOG.entries.find((x) => x.id === id);
@@ -180,10 +181,32 @@ export function carriers(wish, { n = 4, tried = 2 } = {}) {
 }
 const isAbout = (k) => CATALOG.entries.filter((e) => e.about?.includes(k)).sort((a, b) => a.about.indexOf(k) - b.about.indexOf(k) || (b.voice === 'loud') - (a.voice === 'loud'));
 const aboutLine = (k) => `  ${ABOUT[k][0]}: ${isAbout(k).map((e) => (idea(e) ? `${e.id}*` : e.id)).join(', ')}`;
-function carry() {
+// Answers one can see. Three moments of every entry ship with the skill; those of an answer are cut out of the sheets and laid
+// under the words that were asked, as one picture, and its path is the first line that is printed: whoever reads only the
+// beginning of an answer has to learn there that there is something to look at. Without a browser the sheets themselves are named.
+const SHEETS = path.join(KIT, 'overview'), sheets = () => (fs.existsSync(SHEETS) ? fs.readdirSync(SHEETS).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(SHEETS, f)) : []);
+async function pictured(rows) {
+  if (flag('words') || !fs.existsSync(path.join(SHEETS, 'index.json'))) return;
+  const index = JSON.parse(fs.readFileSync(path.join(SHEETS, 'index.json'), 'utf8')), at = new Map(Object.entries(index).flatMap(([file, its]) => Object.entries(its).map(([id, box]) => [id, { file, box }]))), most = rows.length > 3 ? 4 : 6, shown = new Set();
+  const asked = rows.map(({ need, its }) => ({ need, ids: its.map((e) => e.id).filter((id) => at.has(id) && !shown.has(id)).slice(0, most).filter((id) => shown.add(id)) })).filter((x) => x.ids.length); if (!asked.length) return;
+  const { HOME } = await import('./library.mjs'), { createHash } = await import('node:crypto'), used = [...new Set([...shown].map((id) => at.get(id).file))], out = path.join(HOME, '..', 'kit', 'asked', `${createHash('sha256').update(JSON.stringify([asked, CATALOG.version, [...shown].map((id) => at.get(id))])).digest('hex').slice(0, 12)}.jpg`);
+  let why = null;
+  if (!fs.existsSync(out)) {
+    const { tryLaunch, renderHtml, dataUri, esc } = await import('./browser.mjs'), { browser, why: none } = await tryLaunch(); why = none;
+    if (browser) try {
+      const strip = (id) => { const { file, box: [x, y, w, h] } = at.get(id), e = entry(id); return `<figure><figcaption><b>${id}</b> ${idea(e) ? 'an experiment' : e.kind === 'section' ? 'a whole screen to take apart' : e.voice}</figcaption><i class="s${used.indexOf(file)}" style="width:${w}px;height:${h}px;background-position:-${x}px -${y}px"></i></figure>`; };
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      await renderHtml(browser, `<style>${used.map((f, i) => `.s${i}{background-image:url(${dataUri(path.join(SHEETS, f))})}`).join('')}body{margin:0;padding:8px 12px 14px;width:1442px;background:#5f5f5f;color:#fff;font:500 14px/1.2 system-ui}h2{font:600 17px/1.2 system-ui;margin:14px 0 8px}main{display:grid;grid-template-columns:712px 712px;gap:9px 18px}figure{margin:0}figcaption{padding:0 0 3px}i{display:block}</style>${asked.map(({ need, ids }) => `<h2>${esc(need)}</h2><main>${ids.map(strip).join('')}</main>`).join('')}`, out, { quality: 80 });
+    } catch (e) { why = String(e.message).split('\n')[0]; } finally { await browser.close(); }
+  }
+  if (!why) return console.log(`OPEN WITH READ: ${out}\n  Three moments of each thing named below. Look first: a line of words cannot show what moves.\n`);
+  console.log(`${used.map((f) => `OPEN WITH READ: ${path.join(SHEETS, f)}  (${[...shown].filter((id) => at.get(id).file === f).join(', ')})`).join('\n')}\n  Three moments of each thing named below. Look first: a line of words cannot show what moves.\n`);
+}
+async function carry() {
   const needs = needsOf(positional()); if (!needs.length || (needs.length === 1 && !needs[0])) return console.log(`What the things here are about (* an experiment). Which of these is your subject, before it is anything else?\n${Object.keys(ABOUT).map(aboutLine).join('\n')}\n\nThen in its own words: node kit.mjs for "a distillery: years of waiting in the dark"`);
   const n = Number(opt('n', needs.length > 1 ? 3 : 4)), all = needs.map((need) => ({ need, ...carriers(need, { n }) }));
   if (flag('json')) return console.log(JSON.stringify(all, null, 1));
+  await pictured(all.map(({ need, ready, tried }) => ({ need, its: [...ready, ...tried] })));
   const tell = (e) => console.log(`    ${brief(e)}\n      answers to: ${e.why.join(', ')}. ${e.principle}${e.known ? ` ${e.known}` : ''}`);
   for (const { need, ready, tried, weak } of all) {
     console.log(`"${need}"`);
@@ -193,18 +216,19 @@ function carry() {
     console.log('');
   }
   const open = all.some((x) => x.weak) ? Object.keys(ABOUT) : [...new Set(all.flatMap((x) => x.about))].slice(0, 6);
-  if (open.length) console.log(`Words find words, and you know better what the subject is about (* an experiment):\n${open.map(aboutLine).join('\n')}\n`);
   console.log(THREE);
+  if (open.length) console.log(`\nWords find words, and you know better what the subject is about (* an experiment):\n${open.map(aboutLine).join('\n')}`);
 }
 const THREE = `Now three answers to the strongest direction, a sentence each: what happens, and what the visitor does.
   made    your own, as if nothing of this were here
   turned  the best of these, changed until only this subject could have it
   set in  the best of these as it is, inside a composition that is yours
 See the piece move first (node kit.mjs look <id>). Take the answer somebody would tell a friend about. Neither making nor taking is the better habit: do not draw again, worse, what is here and right, and do not take what the subject does not do.`;
-function search() {
+async function search() {
   const needs = needsOf(positional()); if (!needs.length) die('say what should happen: node kit.mjs find "the picture of the first screen goes on into the next section"');
   const n = Number(opt('n', needs.length > 1 ? 5 : 8)), all = needs.map((need) => ({ need, ...candidates(need, { kind: opt('kind'), n }), ideas: opt('kind') ? [] : experiments(need, needs.length > 1 ? 2 : 3) }));
   if (flag('json')) return console.log(JSON.stringify(needs.length > 1 ? all.map(({ need, good, more, ideas }) => ({ need, good, more, ideas })) : all[0].good, null, 1));
+  await pictured(all.map(({ need, good, more, ideas }) => ({ need, its: [...good, ...more.slice(0, Math.max(0, 3 - good.length)), ...ideas] })));
   for (const { need, good, more, byHand, orByHand, place, ideas } of all) {
     if (needs.length > 1) console.log(`"${need}"`);
     if (byHand) console.log(`  Not kept here on purpose (${byHand.was.toLowerCase()}). ${byHand.now}`);
@@ -278,15 +302,16 @@ export async function played(id, { page, base, dir }) {
   return strips;
 }
 // Without a name: the whole kit at a glance, sorted by where in a page a thing does its work.
-const SHEETS = path.join(KIT, 'overview'), sheets = () => (fs.existsSync(SHEETS) ? fs.readdirSync(SHEETS).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(SHEETS, f)) : []);
 function glance() {
-  const parts = CATALOG.entries.filter((e) => !idea(e)), first = parts.filter((e) => e.reach), group = (name, all) => all.length && console.log(`${name}\n${all.map((e) => `  ${brief({ ...e, reach: '' })}`).join('\n')}\n`);
-  group('Can be how the whole site works, and is then decided before any screen (its way round, its scroll, its frame)', first);
   const order = Object.keys(PLACES), tried = CATALOG.entries.filter(idea);   // in the order one meets them on a page
+  const parts = CATALOG.entries.filter((e) => !idea(e)), first = parts.filter((e) => e.reach);
+  // The pictures first: this list is long, and whoever cuts it short has to have seen where they are.
+  for (const f of sheets()) console.log(`OPEN WITH READ: ${f}`);
+  console.log(`  ${parts.length} things that are ready and ${tried.length} experiments, three moments of each. Open these before the list below: a line of words cannot show what moves. Hold each of your three sites against them: which gets stronger by one of these, by two joined, by one changed? What had you not thought possible? Then ask for each direction in its own words, its subject, its verb and its feeling: node kit.mjs for "<direction>" "<direction>". Two of them moving: node kit.mjs look <id> <id>\n`);
+  const group = (name, all) => all.length && console.log(`${name}\n${all.map((e) => `  ${brief({ ...e, reach: '' })}`).join('\n')}\n`);
+  group('Can be how the whole site works, and is then decided before any screen (its way round, its scroll, its frame)', first);
   group('Tried once: what a site could be remembered by. To think further, to join, to take one thing from; not to install, and not to repeat', tried);
   for (const place of order) group(PLACES[place][0], parts.filter((e) => !e.reach && e.place[0] === place).sort((a, b) => (b.voice === 'loud') - (a.voice === 'loud')));
-  for (const f of sheets()) console.log(`OPEN WITH READ: ${f}`);
-  console.log(`\n${parts.length} things that are ready and ${tried.length} experiments; the pictures show three moments of each. Hold each of your three sites against them: which gets stronger by one of these, by two joined, by one changed? What had you not thought possible? Then ask for each direction in its own words, its subject, its verb and its feeling: node kit.mjs for "<direction>" "<direction>". Two of them moving: node kit.mjs look <id> <id>`);
 }
 async function look() {
   const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) return glance();
@@ -549,10 +574,10 @@ async function check() {
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
 const isMain = !!process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 if (isMain) {
-  const wrong = optionError(argv, { values: ['kind', 'n', 'to', 'widths', 'out', 'root'], flags: ['json', 'fresh'] });
+  const wrong = optionError(argv, { values: ['kind', 'n', 'to', 'widths', 'out', 'root'], flags: ['json', 'fresh', 'words'] });
   if (wrong) die(wrong);
-  if (cmd === 'find') search();
-  else if (cmd === 'for') carry();
+  if (cmd === 'find') await search();
+  else if (cmd === 'for') await carry();
   else if (cmd === 'list') list();
   else if (cmd === 'show') show();
   else if (cmd === 'look') await look();

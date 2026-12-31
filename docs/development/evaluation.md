@@ -95,7 +95,7 @@ Everything the judges wrote is in [results-0.9.0.json](../../evals/side-by-side/
 - **The safe pick is gone, in both versions.** A laid table whose cloths one pulls away, an agency that folds its page until another sentence is left, a shop one cuts open: no page is the one everybody would get, and the judges say so in the marks for it.
 - **An idea was spent after the first screen.** In the shop of 0.9.0 the visitor cuts the page open, and afterwards the cut is only the slant of some edges; in that of 0.8.0, with the same idea, it returns in the name, in the words and at the end. That session had read the first 7,000 characters of `direction.md`. The passage on how far a signature has to reach began at 6,900 in 0.8.0 and at 8,700 in 0.9.0, behind the nine turns. It stands first in its section now, and the turns last in the file. The next session read 9,000 characters, and in its page the cut returns twice. It also had the two faults mended that are named [below](#what-was-compared-for-nothing), so what helped, and whether it was more than luck, cannot be told apart.
 - **Both versions thought of the same thing.** Two builds of the shop, and [Eggen](../../examples/README.md) before them, cut the page open. An idea that comes to the model every time is not one that belongs to nobody else.
-- **Nobody took anything from the kit**: five pages of five. Two of the three sessions with 0.9.0 asked `kit.mjs for`, one read a part's entry, none looked at one moving, and then they made their own. So nothing was put together from parts, which was the worse of the two fears, and the kit is weighed in words only.
+- **Nobody took anything from the kit**: five pages of five. Two of the three sessions with 0.9.0 asked `kit.mjs for`, one read a part's entry, none looked at one moving, and then they made their own. So nothing was put together from parts, which was the worse of the two fears, and the kit is weighed in words only. The logs say why: the paths of the kit's pictures stood behind some 20,000 characters, and three sessions had cut the answer off before them ([below](#read-in-the-logs)).
 - **A page that does not scroll is photographed once.** The tool says so now. The second row was made by going through that page's own menu, one picture for each entry, with the same prompt.
 - **Where 0.8.0 was worse:** in its page for the agency a button and the menu stay on the screen and lie over headlines and text. All four votes on that pair name it.
 
@@ -122,8 +122,8 @@ Everything about 0.9.0 that can be asked without a paid session was asked of 0.8
 |---|---|---|
 | The 285 wishes of `kit_needs.json` that were there before | | 267 are answered exactly as before. 14 name a place of a page that 0.8.0 did not know (what is offered, who they are, the proof, what to do), and get what stands there. 4 have the word *people* in them, which used to mean a page about a team. No part that was right has left an answer |
 | Reading the whole kit once (`kit.mjs look`) | 2,200 words | 3,000 words |
-| The core text | 1,933 words | 1,999 words |
-| The package | 209 files, 5.0 MB | 234 files, 5.6 MB |
+| The core text | 1,933 words | 1,998 words |
+| The package | 209 files, 5.0 MB | 235 files, 5.6 MB |
 
 Fourteen requests as people write them, from "make me a portfolio website" to "write a SQL migration", were given to the hook of both versions, and what the sites among them need was asked of the search. The hook answers all fourteen alike, except one that it now hears: "add a testimonials section to src/pages/index.astro". Two wishes missed what was there for them and were mended ([decisions](decisions.md#090-experiments-to-think-further)). That shows what a session would find. What it would make of it, only a session shows.
 
@@ -137,6 +137,28 @@ The balance between what is made and what is there was corrected on 2026-12-30, 
 | The three sites of 0.9.0, asked again | One uses the kit | Two do. All three are still remembered by something that no part does |
 
 The three sessions with 0.9.0 were run after that ([above](#090-against-080)): they go on inventing, and took nothing. Two more things were found by them and mended. `for` did not know that *tides* are a tide and *knives* a knife. And the hook did not hear "Mach mir eine Website", because it knew only the German words for it.
+
+### Read in the logs
+
+On 2026-12-30 the logs of the five sessions were read command by command, and the judges' reasons once more. What was changed for it is in [decisions](decisions.md#what-the-logs-of-those-sessions-showed); all of it came **after** the comparison, so no number on this page speaks for it.
+
+| Counted in five sessions | |
+|---|---|
+| Were told where the kit's pictures are, before they cut the answer off | 0 |
+| Wrote a browser script of their own to try the page | 4 |
+| Ran `look.mjs` | 2 |
+| Searched the library | 0 |
+| Read of `direction.md` | The first 7,000 to 14,000 characters |
+
+What could be asked for nothing after the change:
+
+| Asked | Answer |
+|---|---|
+| The new question about plain facts, on the five pages of those sessions | It names two screens: the ordering section of the corrected shop, which both its judges had named, and the closing columns of the first shop, which one of two had named. It misses the questions of the shop of 0.8.0, which two judges had named, and asks nothing about the agency's pages, where nobody had complained of it |
+| `--use` on four pages of those sessions and on the first three sites of 0.9.0 | Runs on all seven, in 10 to 30 seconds. It found two faults in the three sites, which are mended ([examples](../../examples/0.9.0/README.md)) |
+| `kit.mjs for`, two directions, with the picture | 2.2 seconds the first time, 0.25 after that, 0.1 with `--words` |
+| The wishes of `kit_needs.json` | All tests of the search pass as before |
+| Two new sites for two briefs of this comparison, `ai` and `architecture` | Made by hand with the changed text, by the model that changed it. They show that the text leads somewhere. They are **no** evidence that it does so for others, and were not judged |
 
 ## Going on
 

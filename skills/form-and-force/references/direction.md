@@ -5,8 +5,8 @@ How to get from one line of brief to a site that could not be anybody else's. Wo
 ## Contents
 1. What is true only here
 2. Three sites that work differently
-3. Turn it into decisions
-4. The signature
+3. The signature
+4. Turn it into decisions
 5. The sequence
 6. When the verb gives nothing: nine turns
 
@@ -16,7 +16,7 @@ Before any idea, find five or six concrete facts: things one could photograph, c
 
 ## 2. Three sites that work differently
 
-**First the site everybody would get.** Write it in a line: what fills its first screen, what comes after what, how one gets round, what moves. Look at it kindly; it is not bad, it is only everywhere. This skill has one of its own: a photograph or a scene to the edges, large words over it, then more of the same going past. Whatever you do next should not share its skeleton.
+**First the two sites everybody would get**, a line for each. *The plain one*: what fills its first screen, what comes after what, how one gets round. This skill has one of its own: a picture to the edges, large words over it, then more of the same going past. *The clever one*: the trade's verb, done to the page. For a knife maker the page is cut open; for a baker something rises. It comes to you first, and it came to everybody else first. The verb may be right. Then let it happen to something nobody thinks of, or have another consequence.
 
 **Then three that differ in how they work.** Go down the left column and ask of this subject what the answer could be:
 
@@ -29,82 +29,66 @@ Before any idea, find five or six concrete facts: things one could photograph, c
 | **What a picture does** | Lies behind the words | Could it be cut, entered, put in order, assembled, worn, or be made by the content? |
 | **What is kept** | A visit | Does the visitor make, choose or leave something? |
 
-Two of three must differ in at least two rows. One of them goes as far as the subject can bear: the version you would make if somebody else had to build it.
+Two of three must differ in at least two rows. One goes as far as the subject can bear: the version you would make if somebody else had to build it. **Give each a world**, a place, a light, a material, a pace, taken from the subject's own process, scale, tools, or a form people know and take seriously here (a file, a score, a chart). An architecture studio might be a day on site in which the sun crosses one model; the step from a door handle to a city; or only the drawings that lost.
 
-**Give each a world**: a place, a light, a material, a distance to things, a pace. It comes from the subject's own process, the place it lives in, its scale, an object it already makes, a form people know and take seriously here (a file, a score, a chart), one spot at three times, or the opposite of the trade's habit. An architecture studio might be a day on site, in which the sun crosses one model; the step from a door handle to a city; the working model on the table, whose roof comes off and is the navigation; or no buildings at all, only the drawings that lost.
+**Look at the kit** with the three in hand ([kit §1](kit.md)): its pictures, then each direction in its own words, `kit.mjs for "a distillery: years of waiting in the dark"`. Something there may already be the hard half of the boldest. Then judge, in this order:
 
-**Walk through the kit** with the three in hand ([kit §1](kit.md)): the whole list once, then each direction in its own words, `kit.mjs for "a distillery: years of waiting in the dark"`. Something there may already be the hard half of the boldest. Then judge, in this order:
-
-- **Would it be told?** Finish the sentence "there is this site where you…". If what follows is a look, or the name of an effect, it is not there yet.
+- **Would it be told?** Finish the sentence "there is this site where you…". A look, or the name of an effect, is not an ending to it.
 - **Would a rival sign it?** Swap the name. If it still works, it is a template with a slogan.
-- **Is it felt before it is understood?** An idea that needs labels, scales and arrows makes a diagram. Can you say what the first ten seconds are like, and what the still of them shows?
+- **Is it felt before it is understood?** An idea that needs labels and arrows makes a diagram. What are the first ten seconds like, and what does the still of them show?
 - **Does it last?** One joke is a hero. A signature has room for the work, the people, the facts and the way out.
 - **Does it fit the visitor?** Somebody in pain looking for a clinic needs calm and a telephone number; distinctive then means the best-made quiet page they have seen.
-- **Can you make it look right?** Asked last, because it decides the *size*: three things in place of twelve, one scene in place of five, a drawing you can do well in place of a model you cannot. If only the great version works and you cannot make that, take the next idea, not the usual site.
+- **Can you make it look right?** Asked last, because it decides the *size*: one scene in place of five, a drawing you can do well in place of a model you cannot. If only the great version works and you cannot make it, take the next idea, not the usual site.
 
 If two are close, take the one you are a little afraid of.
 
-## 3. Turn it into decisions
+## 3. The signature
+
+What happens on this site and on no other. It is about the subject, it works by touch and by keyboard, and it gets a third of your effort.
+
+**What does it change?** This decides between a good one and a great one. A gesture that takes one layer away to show the next is a curtain: beautiful once, known the second time. After a strong one *the content is different*, and says something about the subject that it did not say before. The page is folded, the middle of the headline is gone, and the sentence that is left is the better idea. A word made of food is cut, one sees its inside, and it names the knife it wants. A heap of letters sorts itself, and one has understood what the firm does. Write down what stands there before and after, for three places on the page. Three times the same pair is a curtain.
+
+**How far does it reach?** To the last screen. An idea that is spent when the first screen is over was a hero, and what follows it is the site everybody would get. It can be a *moment*, a *behaviour* (the name, the menu, the list, the form, the end all answer in this way) or *the way the site is built*. Ask for the widest it can carry. Then say what it does in the middle **that it has not done before**, and what has become of it at the end. The same picture with other words is not reach, and neither is an echo of its shape in the edges.
+
+**It is found**, not chosen from a list of effects. Take the subject's *verb*: it pours, folds, ferments, is weighed, is handed over ("innovates" is no verb). Take a *piece of the page that has to be there anyway*: the name, a price, the list of works, the seam between two sections, the menu, the last line. Let the one happen to the other, as literally as you can, and say what the visitor's hand or scroll has to do with it.
+
+| Subject, verb | Done to | The signature | Size |
+|---|---|---|---|
+| A bakery, *proves* | the opening hours | The day's loaves stand in a row and rise as the hour comes nearer | CSS and a clock |
+| A piano tuner, *listens* | the list of services | Each line is a string: slack until it is pointed at, then it comes true, and one hears it if one wants | SVG, a spring, Web Audio |
+| A structural engineer, *carries* | the headline | The headline is a beam. Drag the load along it and it bends as much as it would | Canvas, one real formula |
+| A law firm, *finds the sentence* | the whole page | A page of dense text, and the one clause that matters is already underlined | No motion at all |
+
+The last row counts: a still screen can be it, and so can silence where the trade shouts. When the verb gives nothing, §6 has nine turns to try.
+
+**Ask it four things.** Does the still picture of it hold? Does it delay what somebody came for? Is it still pleasant the tenth time? Do a thumb, and somebody who only scrolls, get something of the same worth? **Its right size** is as far as this subject and this visitor can bear, made perfectly. When time runs short, cut the number of things and never the idea.
+
+**Where does it come from?** From you or from the kit, whichever is stronger; see the kit's piece before you judge it. **Made**: nothing there does what the verb does, or it would need so much changing that its reason is gone. It loses when it is the kit's piece again, a week younger and less finished. **Turned**: the mechanism is the subject's own act and the example is not, so it gets another path, another material, another thing that answers. It loses when only words and pictures were changed. **Set in**: it is exactly the act, and hard to do as well (a lit stage, a low lamp over stone), inside a composition that is yours. It loses when it would be the only thing one remembers, and any other site could have it too. None of the three is the braver answer.
+
+**Before the plan, one gate.** *Is there one thing here that is truly distinctive, belongs to this subject and is met early?* A usual hero, a menu, a gallery and a reveal on scroll may stand round it. If they are all there is, go back to §2 with a bolder question; a plan does not repair it.
+
+## 4. Turn it into decisions
 
 Everything follows from the signature and its world, so decide once, in a few lines, and hold it:
 
 - **Light and ground**: where the light comes from, its colour, how the ground changes down the page.
 - **Pictures**: one source, one treatment, one distance rule.
-- **Type**: the voice of this subject. A display face with a character you can defend in half a sentence, and a plain one. Pass over the first three faces that come to mind; they came to mind last time as well.
-- **Space**: the one compositional habit of the site (everything hangs from the left edge; pictures always touch the frame; words stand on a horizon).
+- **Type**: a display face with a character you can defend in half a sentence, and a plain one. Pass over the first three faces that come to mind; they came to mind last time as well.
+- **Space**: the one compositional habit of the site (everything hangs from the left edge; words stand on a horizon).
 - **Motion**: how things in this world move: heavy, elastic, drifting, mechanical, not at all.
-- **What runs through the whole site**: how one gets about, the light it is seen in, a mark that is there from the loader to the last line. It changes every screen, so it is settled here and not added at the end. `kit.mjs look` begins with the parts that can work like this. Three plain links and one steady light can be right, when something else carries the site; a header that nobody decided never is.
-- **The signature**, and how far it reaches. §4.
+- **What runs through the whole site**: how one gets about, the light it is seen in, a mark that is there from the loader to the last line. It changes every screen, so it is settled here. A header nobody decided on is never right.
 - **Never**: two things this site will not do.
-
-## 4. The signature
-
-What happens on this site and on no other. It is about the subject, it works by touch and by keyboard, and it gets a third of your effort.
-
-**How far does it reach?** To the last screen. An idea that is spent when the first screen is over was a hero, and what follows it is the site everybody would get. It can be a *moment* (one scene does it), a *behaviour* (everything here answers in this way: the name, the menu, the list, the form, the end) or *the way the site is built* (there is no page without it). Ask for the widest it can carry without being stretched. Then say what it does in the middle **that it has not done before**, and what has become of it at the end. The same picture again with other words is not reach, and neither is an echo of its shape in the edges.
-
-**It is found**, not chosen from a list of effects:
-
-1. **Take the subject's verb.** What does it do, or what is done with it? It pours, folds, tunes, ferments, is weighed, develops in a dark room, is handed over. "Innovates" is no verb.
-2. **Take a piece of the page that has to be there anyway**: the name, the first picture, the list of works, a price, the seam between two sections, the menu, the loader, the last line.
-3. **Let the one happen to the other**, as literally as you can, and say what the visitor's hand or scroll has to do with it.
-
-| Subject, verb | Done to | The signature | Size |
-|---|---|---|---|
-| A bakery, *proves* | the opening hours | The day's loaves stand in a row and rise as the hour comes nearer | CSS and a clock |
-| A piano tuner, *listens* | the list of services | Each line of the list is a string: slack until it is pointed at, then it comes true, and one hears it if one wants | SVG, a spring, Web Audio |
-| A structural engineer, *carries* | the headline | The headline is a beam. Drag the load along it and it bends as much as it would | Canvas, one real formula |
-| A film archive, *develops* | the first picture | Nothing is on the screen but red light; the picture comes up in the tray | One shader |
-| A law firm, *finds the sentence* | the whole page | A page of dense text, and the one clause that matters is already underlined | No motion at all |
-
-The last row counts: a still screen can be it. So can one line of type, or silence where the trade shouts. When the verb gives nothing, §6 has nine turns to try.
-
-**Ask it four things.** Does the still picture of it hold? Does it delay what somebody came for? Is it still pleasant the tenth time? Does a thumb get something of the same worth?
-
-**The right size** is as far as this subject and this visitor can bear, made perfectly. A clinic's may be how calmly the telephone number stands there; a festival's is the whole page. When time or skill runs short, cut the number of things and never the idea.
-
-**Where does it come from?** From you or from the kit, and it is worth a minute to know which is stronger. Put three answers to the same direction side by side, a sentence each, and see the kit's piece move before you judge it (`kit.mjs look <id>`):
-
-| | What it is | Wins when | Loses when |
-|---|---|---|---|
-| **Made** | A composition, a component, a drawing, a way round that nobody has built | The verb does something nothing in the kit does. Or the kit's piece needs so much changing that its reason is gone | It is the kit's piece again, a week younger and less finished |
-| **Turned** | A strong piece, or an experiment's thought, changed until only this subject could have it: another path, another material, another thing that answers | The mechanism is the subject's own act and the example is not | Only its words and pictures were changed |
-| **Set in** | A piece as it is, inside a composition that is yours | It is exactly the act, and hard to do as well: a lit stage, a low lamp over stone | It would be the only thing one remembers, and any other site could have it too |
-
-For the verbs above: the film archive's tray is `darkroom`, set in; the beam under a load begins as `hung-line`, turned from a rope into steel; the loaves that rise with the clock are made. None of the three is the braver answer. Over many sites most of what is remembered will be made or turned, because subjects differ more than kits do; on one site, one good reason decides.
-
-**Before the plan, one gate.** *Is there one thing here that is truly distinctive, belongs to this subject and is met early?* A usual hero, a menu, a gallery, a row of features and a reveal on scroll may stand round it. If they are all there is, go back to §2 with a bolder question; a plan does not repair it.
 
 ## 5. The sequence
 
 Write the page as a list of screens, each one line: *what is there → what it does to the reader → how it differs from the last one → what goes on into the next → how it is made*. The last is written after the others and never decides them. Then question every line: could this screen stand on another company's site with the name changed? Then it is not designed yet.
 
-- **The opening** answers what this is within a breath, and gives a reason to move. It need not say everything.
-- **The middle** is where generated pages die, and where a good signature is thinned out by the sections everybody knows. Put the second-best idea there, or the signature again, doing something it has not done before. Change the distance: after a wide view a detail, after a full screen an empty one, after reading something to do.
-- **Facts people came for** (work, price, place, hours, how it works) come as part of the world, at the point where the reader wants them, in their most useful form. A price can be a sentence, a list of works can be a strip of slits, a team can be one photograph.
+- **The opening** answers what this is within a breath, and gives a reason to move.
+- **The middle** is where generated pages die, and where a good signature is thinned out by the sections everybody knows. Put the second-best idea there, or the signature again, doing something new. Change the distance: after a wide view a detail, after a full screen an empty one, after reading something to do.
+- **The plain facts** (order, price, terms, questions, services, hours) are where a strong page falls back: two columns of small type on an empty ground, and the world is gone. They need the idea more than the hero does. Let it do to them what it does: the price list lies on the scale, the questions are answered by the thing itself, the hours are the loaves. Or give them three good lines beside something that is there already, and no screen of their own.
 - **The end** closes what the opening opened: the same object from behind, the same place at night, the last line as large as the first. Then the way to act.
 
-**Then read only the fourth column**, from top to bottom: that is what one sees while scrolling, and a page planned as a stack of screens has nothing in it. *The photograph shrinks to the picture beside the text · cut · the list runs over the edge of the dark · cut · we go in through the window · its floor is the ground of the last screen.* A cut is a rest, and a page of nothing but cuts is a stack. Where the story goes on, something goes on with it: a thing, an edge, a light, a direction ([motion §6](motion.md)). Decide it now, because it changes both screens: the first has to end with what the second begins with.
+**Then read only the fourth column**, from top to bottom: that is what one sees while scrolling. *The photograph shrinks to the picture beside the text · cut · the list runs over the edge of the dark · cut · we go in through the window · its floor is the ground of the last screen.* A cut is a rest, and a page of nothing but cuts is a stack. Where the story goes on, something goes on with it: a thing, an edge, a light, a direction ([motion §6](motion.md)). Decide it now, because the first screen has to end with what the second begins with.
 
 Steps, features, logos, testimonials, prices, questions, call to action: use one of these because the visitor needs it here, never because it comes next. Five excellent screens are better than nine.
 

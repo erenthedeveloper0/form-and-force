@@ -90,7 +90,7 @@ class Plans(unittest.TestCase):
 
     def test_what_is_better_written_by_hand_is_said_beside_what_the_kit_has(self):
         """Something that left the kit answers part of the need: one line says how to write it, and the parts stay first."""
-        out = run([NODE, str(SCRIPTS / "kit.mjs"), "find", "a wet road lit by a lamp that follows the pointer"]).stdout
+        out = run([NODE, str(SCRIPTS / "kit.mjs"), "find", "a wet road lit by a lamp that follows the pointer", "--words"]).stdout
         self.assertRegex(out.split("\n")[0], r"^  raking-light ")
         self.assertIn("Or in a few lines of your own (", out)
 

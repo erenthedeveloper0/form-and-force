@@ -28,9 +28,9 @@ In an existing project Claude reads before it writes: framework, components, tok
 <span data-count="kit">112</span> entries: <span data-count="moments">39</span> moments in GSAP and the DOM and <span data-count="surfaces">31</span> surfaces in WebGL and canvas, which are installed, <span data-count="sections">18</span> sections, whole screens, which are read, and <span data-count="ideas">24</span> experiments, which are thought further. It is small on purpose: an entry stays when a page would be better for having it, and what Claude writes as well by itself is not in it. Claude walks through it once, with three directions in hand and none chosen, and asks for each of them in its own words, while that can still change the choice. Later it asks for the whole plan at once, screens and joins alike. The kit never says what a page should be. It gets a fair hearing all the same: some seven parts in ten of the thinking are Claude's and three come from here, which is a weight and not a number of parts.
 
 ```bash
-kit.mjs look                              # the whole kit: a line each, and five pictures of all of it
+kit.mjs look                              # the whole kit: five pictures of all of it, and a line each
 kit.mjs for "a distillery: years of waiting in the dark"                                 # what already stands for such an idea
-kit.mjs find "a gallery one can turn" "the hero picture goes on into the next section"   # what answers each need, in words
+kit.mjs find "a gallery one can turn" "the hero picture goes on into the next section"   # what answers each need, as a picture and in words
 kit.mjs look coil procession              # the parts moving, as pictures
 kit.mjs show coil                         # markup, options, what it is not for, the file to read
 kit.mjs add coil --to public/ff-kit

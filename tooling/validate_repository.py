@@ -158,10 +158,12 @@ ALLOWED_MEDIA = {
     "examples/firn/site/fonts/MonaSans.woff2": "Mona Sans, SIL OFL 1.1 (examples/firn/site/fonts/MonaSans-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
     **{f"examples/firn/site/img/{file}.webp": "computed for the page: when the frost reaches each point (upper half) and how thick it is (lower half)" for file in ("frost", "frost-tall")},
     **{f"examples/0.9.0/{site}/{shot}.webp": f"examples/0.9.0/{site}, photographed here" for site, shots in (
-        ("01-spatial", ("first-screen", "in-use", "the-end")), ("02-editorial", ("first-screen", "in-use", "the-lamp")), ("03-experimental-product", ("first-screen", "in-use"))) for shot in shots},
+        ("01-spatial", ("first-screen", "in-use", "the-end")), ("02-editorial", ("first-screen", "in-use", "the-lamp")), ("03-experimental-product", ("first-screen", "in-use")),
+        ("04-ai-company", ("first-screen", "in-use", "the-end")), ("05-architecture", ("first-screen", "in-use", "the-end"))) for shot in shots},
     "examples/0.9.0/01-spatial/fonts/Federo-400.woff2": "Federo, SIL OFL 1.1 (examples/0.9.0/01-spatial/fonts/Federo-OFL.txt), the complete font from google/fonts, compressed only: its name is reserved",
     **{f"examples/0.9.0/{site}/fonts/{face}-var.woff2": f"{face}, SIL OFL 1.1 (examples/0.9.0/{site}/fonts/{face}-OFL.txt), the Latin subset as served by Google Fonts"
-       for site, face in (("02-editorial", "Piazzolla"), ("02-editorial", "Fredoka"), ("03-experimental-product", "Archivo"))},
+       for site, face in (("02-editorial", "Piazzolla"), ("02-editorial", "Fredoka"), ("03-experimental-product", "Archivo"), ("04-ai-company", "HeptaSlab"), ("05-architecture", "SofiaSans"), ("05-architecture", "SofiaSansExtraCondensed"))},
+    **{f"examples/0.9.0/04-ai-company/fonts/{face}-400.woff2": f"{face}, SIL OFL 1.1 (examples/0.9.0/04-ai-company/fonts/{face}-OFL.txt), the Latin subset as served by Google Fonts" for face in ("NothingYouCouldDo", "ReenieBeanie")},
     **{f"examples/0.9.0/02-editorial/img/{head}.webp": "CC0 1.0, The Metropolitan Museum of Art by way of Wikimedia Commons; page and changes in examples/0.9.0/02-editorial/img/credits.json"
        for head in ("elder", "woman", "man", "wound")},
     "examples/0.9.0/02-editorial/img/wound-height.webp": "computed from wound.webp beside it: how high the surface of the stone lies, with relief only where it is broken",
