@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wumm, a small speaker. Scroll to turn it up</title>
+<meta name="description" content="A loudspeaker whose page has a volume. At two the tea notices, at six the china leaves, at ten the fuse goes. Wumm does not need the socket.">
+<meta name="theme-color" content="#ffc91f">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#order">Go to the order</a>
+<main id="stage">
+  <section class="scene" id="wumm" data-ink="#17130a" data-key="#17130a">
+    <canvas aria-hidden="true"></canvas>
+    <h1 class="word">Wumm</h1>
+    <div class="say"><p class="line">A small speaker. <br>Scroll to turn it up.</p></div>
+  </section>
+
+  <section class="scene" id="tea" data-ink="#fff">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="word">Tea</h2>
+    <div class="say"><p class="line">At two, the tea notices.</p>
+    <p>Wumm lies on its back and plays upwards. Everybody at the table hears the same.</p></div>
+  </section>
+
+  <section class="scene" id="salt" data-ink="#fff">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="word">Salt</h2>
+    <div class="say"><p class="line">At four, the salt finds its place.</p>
+    <p>On a ringing plate every grain walks until it stands where nothing moves. Ernst Chladni showed it in 1787. Each note has a figure of its own.</p></div>
+  </section>
+
+  <section class="scene" id="china" data-ink="#fff">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="word">China</h2>
+    <div class="say"><p class="line">At six, the china leaves.</p>
+    <p>94 decibels, from something that weighs 1.2 kilos. It has rubber feet. Your plates do not.</p></div>
+  </section>
+
+  <section class="scene" id="wall" data-ink="#10231c">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="word">Wall</h2>
+    <div class="say"><p class="line">At eight, the neighbours join in.</p>
+    <p>There is a night setting. It takes the bass out after ten. Next door asked for it.</p></div>
+  </section>
+
+  <section class="scene" id="ten" data-ink="#fff6ea">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="word">10</h2>
+    <div class="say"><p class="line">At ten, everything.</p></div>
+  </section>
+
+  <section class="scene" id="dark" data-ink="#ffc91f">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="word">14 h</h2>
+    <div class="say"><p class="line">That was the fuse.</p>
+    <p>Wumm does not need the socket. It plays for another 14 hours.</p></div>
+  </section>
+
+  <section class="scene" id="order" data-ink="#17130a" data-key="#17130a">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="word">Wumm, at zero</h2>
+    <div class="note" id="note"><p>To 3B,</p><p id="ask">which speaker was that??</p><p>I want one.</p><p class="from">3A</p></div>
+    <form class="buy" id="buy">
+      <p class="line"><span id="sum">€240</span></p>
+      <p>Yellow, 19 centimetres across, 1.2 kilos. With a cable, and a card for the people next door.</p>
+      <fieldset><legend class="sr">How many</legend>
+        <label><input type="radio" name="n" value="1" checked><span>One for me</span></label>
+        <label><input type="radio" name="n" value="2"><span>And one for 3A</span></label>
+      </fieldset>
+      <button>Order</button>
+      <p class="small" id="done" role="status">A sample: Wumm does not exist, and nothing is sold here.</p>
+    </form>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i></i><b id="num">0</b></div>
+  <button class="sound" id="sound" aria-pressed="false">Sound is off</button>
+  <a href="#order" id="go">Order</a>
+</div>
+<div id="track" aria-hidden="true"></div>
+<script src="wumm.js" defer></script>
+</body>
+</html>

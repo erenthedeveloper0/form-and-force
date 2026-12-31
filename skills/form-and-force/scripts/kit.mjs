@@ -219,11 +219,11 @@ async function carry() {
   console.log(THREE);
   if (open.length) console.log(`\nWords find words, and you know better what the subject is about (* an experiment):\n${open.map(aboutLine).join('\n')}`);
 }
-const THREE = `Now three answers to the strongest direction, a sentence each: what happens, and what the visitor does.
+const THREE = `Hold them against your own directions: does one of these make one of yours larger, or show that something in it can be done? Then it is worth seeing move (node kit.mjs look <id>). If not, your idea stands as it is, and goes on being
   made    your own, as if nothing of this were here
-  turned  the best of these, changed until only this subject could have it
-  set in  the best of these as it is, inside a composition that is yours
-See the piece move first (node kit.mjs look <id>). Take the answer somebody would tell a friend about. Neither making nor taking is the better habit: do not draw again, worse, what is here and right, and do not take what the subject does not do.`;
+  turned  with a piece of this in it, changed until only this subject could have it
+  set in  with a piece of this as it is, inside a composition that is yours
+Take what somebody would tell a friend about. Neither making nor taking is the better habit: do not draw again, worse, what is here and right, and do not take what the subject does not do.`;
 async function search() {
   const needs = needsOf(positional()); if (!needs.length) die('say what should happen: node kit.mjs find "the picture of the first screen goes on into the next section"');
   const n = Number(opt('n', needs.length > 1 ? 5 : 8)), all = needs.map((need) => ({ need, ...candidates(need, { kind: opt('kind'), n }), ideas: opt('kind') ? [] : experiments(need, needs.length > 1 ? 2 : 3) }));

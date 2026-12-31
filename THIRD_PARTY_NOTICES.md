@@ -68,6 +68,8 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | Sofia Sans, Sofia Sans Extra Condensed | `examples/0.9.0/05-architecture/fonts/SofiaSans-var.woff2`, `SofiaSansExtraCondensed-var.woff2` | 2019 The Sofia Sans Project Authors | [`SofiaSans-OFL.txt`](examples/0.9.0/05-architecture/fonts/SofiaSans-OFL.txt), [`SofiaSansExtraCondensed-OFL.txt`](examples/0.9.0/05-architecture/fonts/SofiaSansExtraCondensed-OFL.txt) |
 | Golos Text | `examples/0.9.0/06-ai-agency/fonts/GolosText-var.woff2` | 2019 The Golos Text Project Authors | [`GolosText-OFL.txt`](examples/0.9.0/06-ai-agency/fonts/GolosText-OFL.txt) |
 | Paytone One | `examples/0.9.0/06-ai-agency/fonts/PaytoneOne-400.woff2` | 2011 The Paytone Project Authors, with the Reserved Font Names "Paytone" and "Paytone One" | [`PaytoneOne-OFL.txt`](examples/0.9.0/06-ai-agency/fonts/PaytoneOne-OFL.txt) |
+| Anybody | `examples/0.9.0/07-speaker/fonts/Anybody-var.woff2` | 2020 The Anybody Project Authors | [`Anybody-OFL.txt`](examples/0.9.0/07-speaker/fonts/Anybody-OFL.txt) |
+| Covered By Your Grace | `examples/0.9.0/07-speaker/fonts/CoveredByYourGrace-400.woff2` | 2010 Kimberly Geswein | [`CoveredByYourGrace-OFL.txt`](examples/0.9.0/07-speaker/fonts/CoveredByYourGrace-OFL.txt) |
 
 ### The kit's experiments
 

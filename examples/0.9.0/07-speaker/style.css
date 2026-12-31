@@ -1,0 +1,82 @@
+@font-face{font-family:Any;src:url(fonts/Anybody-var.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Pen;src:url(fonts/CoveredByYourGrace-400.woff2) format("woff2");font-display:swap}
+:root{--yellow:#ffc91f;--ink:#17130a;--pad:clamp(18px,2.4vw,40px);--key:#fff}
+*{box-sizing:border-box;margin:0}
+html{background:var(--yellow);color:var(--ink);font:500 clamp(17px,1.35vw,21px)/1.42 Any,system-ui,sans-serif;font-stretch:95%;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;z-index:9;top:12px;left:12px;padding:12px 18px;background:#17130a;color:#fff}
+
+/* without script: seven posters, one under the other, and the order */
+.scene{position:relative;display:grid;align-content:end;gap:2vh;min-height:80svh;padding:var(--pad);overflow:hidden}
+.scene canvas{display:none}
+.word{font-weight:900;font-size:clamp(70px,22vw,400px);line-height:.8;text-transform:uppercase;font-stretch:80%}
+.line{font-size:clamp(28px,3vw,50px);line-height:1.04;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.say,.buy{text-wrap:pretty}.say{max-width:24em;display:grid;gap:.7em}
+#wumm{background:var(--yellow)}#order{background:#f1ecdf}#tea{background:#2348d8;color:#fff}#salt{background:#15131c;color:#fff}#china{background:#d8341c;color:#fff}
+#wall{background:#9fd8bd;color:#10231c}#ten{background:#ff7db4;color:#1c0714}#dark{background:#070606;color:var(--yellow)}
+html:not(.js) .bar,html:not(.js) #track{display:none}
+
+/* with script: one stage, and the page is as long as the volume goes */
+.js #stage{position:fixed;inset:0;height:100svh;overflow:hidden}
+.js .scene{position:absolute;inset:0;min-height:0;padding:0;display:block;opacity:0;pointer-events:none;contain:strict}
+.js .scene.on{opacity:1;pointer-events:auto}
+.js .scene canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.js .word{font-size:1rem;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.js .say{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 112px);width:min(24em,38vw)}
+.js #wumm .say,.js #ten .say{width:auto}
+.js #ten .line,.bar[data-at=ten] .knob,.bar[data-at=ten] .sound{background:#17130a;color:#fff6ea}
+.js #ten .say{justify-items:start}
+.js #ten .line{padding:.22em .4em .3em}.bar[data-at=ten] .sound{padding:10px 16px}
+
+/* less motion: the same scenes as posters, one under the other */
+.js.calm #stage{position:static;height:auto;overflow:visible}.calm #track{display:none}
+.js.calm .scene{position:relative;inset:auto;height:100svh;opacity:1;pointer-events:auto}
+
+.bar{position:fixed;z-index:5;left:var(--pad);right:var(--pad);bottom:var(--pad);height:88px;display:flex;align-items:center;gap:22px;color:var(--key);pointer-events:none;font-weight:700}
+.bar>*{pointer-events:auto}
+.knob{position:relative;width:88px;height:88px;border-radius:50%;border:4px solid;display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.knob:active{cursor:grabbing}
+.knob b{font-size:36px;font-weight:900;line-height:1;font-stretch:90%}
+.knob i{position:absolute;inset:0;transform:rotate(var(--turn,-135deg))}
+.knob i::after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:20px;margin-left:-4px;background:currentColor}
+.bar button,.bar a{font:inherit;color:inherit;background:none;border:0;padding:10px 2px;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px}
+.bar a{margin-left:auto;padding:14px 26px;background:var(--key);text-decoration:none}
+.bar a::before{content:"Order";color:var(--on,#17130a)}.bar a{font-size:0}.bar a::before{font-size:clamp(17px,1.35vw,21px)}
+.bar a[hidden]{display:none}
+
+.note{position:absolute;right:5vw;top:6vh;width:min(23vw,340px);padding:26px 28px 22px;background:#fffdf3;color:#1b2fb0;font:400 clamp(28px,2.7vw,44px)/1 Pen,cursive;rotate:4deg;box-shadow:0 1px 1px #0002,0 18px 30px -12px #0005;display:grid;gap:.3em}
+.note .from{justify-self:end}
+.buy{position:absolute;left:var(--pad);top:7vh;width:min(27em,40vw);display:grid;gap:14px;justify-items:start}
+.buy .line{font-size:min(16.5vw,38vh);line-height:.8;font-weight:900;font-stretch:88%;letter-spacing:-.02em;margin:.05em 0 .12em -.03em}
+.buy fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.buy label span{display:block;padding:11px 18px;border:3px solid var(--ink);font-weight:700;cursor:pointer}
+.buy label{position:relative}.buy input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.buy input:checked+span{background:var(--ink);color:var(--yellow)}
+.buy input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.buy button{font:inherit;font-weight:900;font-size:1.25em;padding:14px 34px;border:0;background:#d8341c;color:#fff;cursor:pointer}
+.buy button:hover{background:#17130a}
+.small{font-size:max(14px,.8em)}
+html:not(.js) .note,html:not(.js) .buy{position:static;width:auto;rotate:none}
+
+@media (min-width:761px) and (min-aspect-ratio:1/1){.js #tea .say{width:min(21em,26vw)}}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .js .say{width:auto;right:var(--pad);bottom:calc(var(--pad) + 92px)}
+  .bar{height:72px;gap:16px}.knob{width:72px;height:72px}.knob b{font-size:30px}.bar a{padding:12px 20px}
+  .note{top:1.6svh;right:12px;width:44vw;padding:14px 16px;font-size:25px}
+  .buy{top:auto;bottom:calc(var(--pad) + 84px);width:auto;right:var(--pad);gap:10px}
+  .buy .line{font-size:21vw}.small{margin-bottom:4px}
+}
+/* a phone held sideways: one line of words under the picture, and the whole order above the knob */
+@media (max-height:560px) and (min-aspect-ratio:1/1){
+  :root{--pad:14px}
+  .js .scene .say{bottom:74px;width:min(36em,58vw);max-width:none;gap:3px;font-size:14px;line-height:1.3}
+  .line{font-size:21px;white-space:nowrap}#wumm .line{font-size:17px}
+  .bar{height:52px;gap:14px;font-size:15px}.knob{width:52px;height:52px;border-width:3px}.knob b{font-size:21px}.knob i::after{height:13px;width:6px;margin-left:-3px;top:-3px}
+  .bar a{padding:10px 18px}.bar button{padding:8px 2px}
+  .buy{top:12px;gap:7px;font-size:14px;line-height:1.3}.buy .line{font-size:20vh}.buy label span{padding:6px 12px;border-width:2px}.buy button{padding:7px 24px}.small{font-size:12px}
+  .note{top:3vh;font-size:21px;padding:14px 16px}
+}
+@media (prefers-reduced-motion:no-preference){.note{transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}.note.new{rotate:-3deg}}

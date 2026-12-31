@@ -51,7 +51,7 @@ A single shader needs no library (§6). Reach for three.js when there is geometr
 
 ## 3. A rule from the subject
 
-A generated visual is a rule plus parameters. Take both from facts ([direction.md](direction.md) §2), so the result belongs to this project and to no other.
+A generated visual is a rule plus parameters. Take both from facts ([direction.md](direction.md) §1), so the result belongs to this project and to no other.
 
 - **Geometry from the subject's own shapes:** a plan, a weave, a contour, a waveform, a cross-section, a route.
 - **Parameters from measures:** a count becomes density, a duration becomes period, a tolerance becomes jitter, a ratio becomes proportion.

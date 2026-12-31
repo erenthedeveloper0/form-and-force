@@ -160,6 +160,31 @@ What could be asked for nothing after the change:
 | The wishes of `kit_needs.json` | All tests of the search pass as before |
 | Two new sites for two briefs of this comparison, `ai` and `architecture` | Made by hand with the changed text, by the model that changed it. They show that the text leads somewhere. They are **no** evidence that it does so for others, and were not judged |
 
+### Seen as rows of stamps
+
+On 2026-12-31 thirteen pages were photographed screen by screen at 1440 px and laid out small, in rows: the two sites of 0.8.0 the maintainer likes best and a third, the six of 0.9.0, and four of the unguided pages of the comparison. What was changed for it is in [decisions](decisions.md#what-had-made-it-tame).
+
+The largest type on a screen, from the first to the last, in px. Letters that are drawn on a canvas are not counted, and some of the pages draw theirs, *And Then* among them, so this says something only together with the pictures:
+
+| Page | |
+|---|---|
+| Eggen, 0.8.0, by hand | 552 to 715 |
+| Okay, 0.8.0, by hand | 287, 609, 373, 286, four times 45, 210 |
+| `shop` of 0.8.0, unguided | 484, 537, 136, 136, 56, 508, 458 |
+| `agency` of 0.8.0, unguided | 202 to 293 |
+| One Metre, 0.9.0, by hand | 250 to 393 |
+| Torso, Fairly Sure, Sill, Marl Street Baths, 0.9.0, by hand | 16 to 190 |
+
+`look.mjs` compares each screen with the first of its row at 640 points, and asks when four or more in a row differ by less than 22 of 255 on average. That number was set on these thirteen pages, so it describes them and proves nothing about others:
+
+| Asked | Not asked |
+|---|---|
+| *And Then*, screens 2 to 6; *Fairly Sure*, screens 9 to 13 | The other eleven, among them Okay, Eggen and both pages of 0.8.0 that won |
+
+It misses one that people see: three screens of forging in the shop of 0.9.0. By number they cannot be told from Eggen in the middle of a cut, and a rule that named them would have named Eggen too. *Wumm*, which was made afterwards, is not asked.
+
+**Nothing was compared blind for this.** The text was changed because of what was read and seen, and the next pair will say whether it helps others than its maker.
+
 ## Going on
 
 Give new builds of the same brief another `--tag`; nothing is overwritten. If a change to the skill is meant to improve pages, build a pair before and after it. When people judge, take the names off, exchange the sides, and write down each choice before talking about it.

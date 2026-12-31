@@ -23,6 +23,8 @@ class Steps(unittest.TestCase):
         got = steps("drag 80%,45% 20%,45% 10%,80% in 900; click nav a:nth-child(2); type #name \"Ada; Lovelace\"; key ArrowRight x3\nscroll 50%; wheel -300; wait 400")["steps"]
         self.assertEqual([s["how"] for s in got], ["drag", "click", "type", "key", "scroll", "wheel", "wait"])
         self.assertEqual((got[0]["places"], got[0]["ms"]), (["80%,45%", "20%,45%", "10%,80%"], 900))
+        self.assertNotIn("words", got[1], "a selector without quotes is a selector")
+        self.assertEqual(steps("click \"And one for 3A\"")["steps"][0], {"said": "click \"And one for 3A\"", "how": "click", "where": "And one for 3A", "words": True})
         self.assertEqual(got[1]["where"], "nav a:nth-child(2)", "a selector may have spaces in it")
         self.assertEqual((got[2]["where"], got[2]["text"]), ("#name", "Ada; Lovelace"), "what stands in quotes is one thing")
         self.assertEqual((got[3]["key"], got[3]["times"]), ("ArrowRight", 3))
@@ -94,6 +96,12 @@ class InUse(unittest.TestCase):
     def test_words_under_their_own_field_are_no_obstacle(self):
         said = self.use("click text=Restored", "--only", "desktop")
         self.assertIn("Every step was answered.", said)
+
+    def test_a_thing_can_be_named_by_the_words_on_it(self):
+        said = self.use("click \"Restored\"; click \"Pull the lever 3 times\"", "--only", "desktop")
+        self.assertRegex(said, r"1  click \"Restored\": .* of the screen changed")
+        self.assertNotIn("step 1 ", said)
+        self.assertIn("step 2 (click \"Pull the lever 3 times\") could not be done: nothing of that name can be seen there", said)
 
     def test_a_thumb_neither_hovers_nor_has_keys(self):
         said = self.use("hover #bar; key ArrowRight", "--only", "phone")

@@ -28,6 +28,18 @@ export const WAY_ROUND = () => {
   return name && level && links.length < 9 ? links.length : 0;
 };
 
+// Four screens or more that are one stamp: the same ground, the same frame, and only the words or one small thing in it change.
+// Blind judges marked a page down for it ("the composition hardly changes over six screens"). The line was drawn on thirteen pages:
+// it finds such a stretch in two, and in none of the five that were liked best. Three screens are not asked about, because a page
+// that is being cut open looks like that on the way.
+const ALIKE = 22, SCREENS = 4;
+const apart = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
+export function sameAgain(stamps, frames = []) {
+  const runs = [], n = (i) => frames[i]?.n ?? i + 1;
+  for (let i = 0; i < stamps.length; i++) { let j = i; while (j + 1 < stamps.length && apart(stamps[i], stamps[j + 1]) < ALIKE) j++; if (j - i + 1 >= SCREENS) { runs.push(`${n(i)} to ${n(j)}`); i = j; } }
+  return runs.length ? [`screens ${runs.join(' and ')} are one picture to somebody who scrolls past: the same ground, the same frame, and only the words or a small thing in it change. What is there to *see* on the last of them that was not on the first? Let what changes take the whole screen, give each its own event, or make one screen of them.`] : [];
+}
+
 // The page as a list of skeletons, and what is usual in it. `way` is what WAY_ROUND found.
 export function readSkeleton(frames, way = 0) {
   const all = frames.map(skeletonOf), asks = [], first = all[0];

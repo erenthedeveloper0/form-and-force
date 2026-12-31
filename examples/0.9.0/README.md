@@ -1,6 +1,8 @@
-# Six sites from 0.9.0
+# Seven sites from 0.9.0
 
-They were made between 2026-12-29 and 31 while 0.9.0 was developed, by the model that worked on the skill, following the skill, and corrected many times. The first three were to answer one question: does the skill still lead to sites that are its own, now that it also holds twenty-four experiments? So each had to work in another way than sites of its trade do, and none may be a show of parts. The last three were made after judges had said what was missing in pages of this version. Each had to answer *what does the page say after one has done something that it did not say before?*
+They were made between 2026-12-29 and 31 while 0.9.0 was developed, by the model that worked on the skill, following the skill, and corrected many times. The first three were to answer one question: does the skill still lead to sites that are its own, now that it also holds twenty-four experiments? So each had to work in another way than sites of its trade do, and none may be a show of parts. The next three were made after judges had said what was missing in pages of this version. Each had to answer *what does the page say after one has done something that it did not say before?*
+
+The last was made on 2026-12-31 for another reason. The maintainer had laid this version beside [Okay and Eggen](../README.md#okay) from 0.8.0 and found it tame, and it was: its own text had told Claude to go past the very kind of idea those two are ([decisions](../../docs/development/decisions.md#what-had-made-it-tame)). *Wumm* is the first site made with the corrected text.
 
 | Site | What it is | From the kit | From the experiments |
 |---|---|---|---|
@@ -10,6 +12,7 @@ They were made between 2026-12-29 and 31 while 0.9.0 was developed, by the model
 | [Fairly Sure](#fairly-sure) | An AI that reads delivery notes, and says how sure it is | Nothing | Nothing |
 | [Sill](#sill) | Architects who draw the openings first | `window-light`, turned | Nothing |
 | [And Then](#and-then) | An AI agency, and one push that does the rest | Nothing | Nothing |
+| [Wumm](#wumm) | A loudspeaker, and a page with a volume | Nothing | Nothing |
 
 ### Asked a second time
 
@@ -21,7 +24,7 @@ On 2026-12-30 the first three were asked again, after the skill had been told to
 | Torso | `set-in-words` for the head; `raking-light` for the wound | **Made**, and one piece **set in**. The kit had a conservator's lamp all along. The first time nobody asked for it, and the chapter had a photograph in which nothing happened |
 | One Metre | `studio`; the experiment `one-line-many-verbs` | **Set in** and **turned**, as before |
 
-All six are samples. The bath, the magazine, the wire, the firm, the architects and the agency do not exist; what the essay says about museums and restorers does, and its sources stand at its foot. Nobody but their maker has judged them, and they are no comparison with Claude alone.
+All seven are samples. The bath, the magazine, the wire, the firm, the architects, the agency and the loudspeaker do not exist; what the essay says about museums and restorers does, and its sources stand at its foot. Nobody but their maker has judged them, and they are no comparison with Claude alone.
 
 These folders are for people to look at. The skill does not know them: they are in no catalogue, no search finds them, and a test keeps it so.
 
@@ -150,3 +153,28 @@ python3 -m http.server --directory examples/0.9.0 8000   # then http://localhost
 | Taken | Nothing |
 | Seen and mended | Now and then a push did nothing: the first picture after it carried a time from before it. The run stopped before it came to the gap. The page grew shorter when a choice was made, and all below it jumped. A word was lost if one typed it while the stones were still rising. A pointer that lay just on the edge between two questions made the stone flutter without end: `look.mjs --use` could not click it, and that gave it away. Without the stones the first screen was an empty red wall, and is a large headline now |
 | Weak in it | A row of dominoes is an old picture for one thing that leads to another; what is its own is how far the page goes with it. A word may have eight letters, and on a telephone they get long and thin. What is written on the long stones is drawn, and stands as text only for a screen reader. Turned round, a telephone loads the page anew. Without WebGL or jsDelivr there is the text, and nothing to push |
+
+## Wumm
+
+![Eight screens of one page, two in a row. Yellow with WUMM in black, and a loudspeaker under the letters. Blue with a cup of tea, and TEA rippling in it. Black with white salt in a pattern of loops. Red with letters of painted china falling off a shelf. Green with a cracked wall and bricks behind it. A black 10 in rings of coloured paper. Black with 14 H glowing yellow. Pale with the price, the speaker, broken china and a note from the neighbour](07-speaker/every-screen.webp)
+
+![The first screen. WUMM from edge to edge in black on yellow. A large loudspeaker lies under the two middle letters, and where they cross it they turn yellow. Below: A small speaker. Scroll to turn it up. In the corner a knob that stands at 0](07-speaker/first-screen.webp)
+
+![A red screen. The letters C, H and I of white china with blue flowers stand on a shelf; N and A lie in shards on the floor. At six, the china leaves](07-speaker/in-use.webp)
+
+![The last screen. €240, a large yellow loudspeaker from above, and round it the shards, the salt, the ring a cup left and the picture from the wall. On it a note: To 3B, which speaker was that?? I want one. 3A](07-speaker/the-end.webp)
+
+| | |
+|---|---|
+| The site everybody would get | A dark screen, a speaker that turns slowly in a cone of light, "Sound, reimagined", three features, the technical data |
+| The brief | *"Make our new wireless speaker feel like a world-class digital experience."* One of the eight of the [comparison](../../docs/development/evaluation.md) |
+| The idea | A loudspeaker shakes things. So the page has a volume, and the scroll is the knob |
+| The signature | From 0 to 10, and the louder it gets the more of the page is shaken. Everything moves to one beat, 110 to the minute |
+| What comes of it | A new thing on every screen. At nothing the cone lifts the letters of the name. At two the tea has rings, and then it jumps out of the cup. At four the salt that spelled SALT walks into the figures Ernst Chladni showed in 1787. At six the letters of CHINA hop to the edge of their shelf and break. At eight somebody knocks back through the wall. At ten the number goes outwards in rings. Then the fuse goes, and only the speaker still plays, because it does not need the socket: that is how one learns of its battery |
+| How far it reaches | Each change of screen is a wave that comes out of the loudspeaker. The knob in the corner is the way round: one drags it, or presses the arrow keys. The last screen is the morning after, with the shards, the salt, the ring of the cup and the fallen picture lying round the speaker, and a note from next door asking which one that was. Who orders one for the neighbour as well gets the answer to the note |
+| How it is made | One small WebGL context and five shaders, a canvas for each scene, no library. The shards are cut before anything falls. The salt has 46,000 grains, and each knows its four places. The rings are the distance of every point from the number. On an Apple M5 all of it ran at 60 frames a second, at 1440 px with twice the density and on a phone's screen |
+| Found in the kit | It was asked for each of three directions. `letter-flood`, `colour-with-the-words`, `procession` and `one-letter-out` were nearest; for grains that form a figure it said that it has nothing. Nothing there makes a sound visible |
+| Taken | Nothing |
+| Seen and mended | The letters were black on a dark cone, and nobody could read the name; now they turn yellow where they cross it. The salt was a cloud, because every grain walked too far. The china letters stood in each other's way. Keys pressed quickly were lost. Shaking showed the edge of the page. On a phone the porcelain had no floor to break on, and held sideways the words lay over the letters and the order was cut off. And `look.mjs --use` could not click a thing by the words on it, which was a fault of the tool and is mended there |
+| Weak in it | It is loud, and for a brand that wants to be quiet it would be wrong. The words in the pictures are drawn, and stand as text only for a screen reader. On a phone the name breaks into WU and MM. The figures of the salt come from the formula for a square plate, and a real plate of this shape would show others. A slow computer gets a coarser picture. It was looked at in Chromium and WebKit; Firefox could not be tried here. The sound was switched on by a script, and nobody has listened to it |
+| Without | With reduced motion the scenes stand under one another as eight finished posters, and nothing beats. Without WebGL or JavaScript they are eight coloured sheets with large words, and the order |

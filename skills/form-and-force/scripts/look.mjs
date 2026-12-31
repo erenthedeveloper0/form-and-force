@@ -9,8 +9,8 @@
 //
 // --use is the page with somebody at it: the steps are taken with a mouse at 1440 px and with a thumb at 390, every one of them is
 // photographed, and a step the page does not answer is a fault. Steps: drag <from> <to> [<to> …] [in <ms>], click <what>, hover
-// <what>, type <where> "words", key <Key> [x3], wheel <px>, scroll <px | 50% | what>, wait <ms>. A place is 80%,45% of the screen, or
-// a selector. It writes use.jpg and use-phone.jpg; how a movement runs, in slow motion, is motion_strip.mjs.
+// <what>, type <where> "words", key <Key> [x3], wheel <px>, scroll <px | 50% | what>, wait <ms>. A place is 80%,45% of the screen,
+// a selector, or in quotes the words on it. It writes use.jpg and use-phone.jpg; how a movement runs, in slow motion, is motion_strip.mjs.
 //
 // Writes desktop.jpg, tablet.jpg, phone.jpg and scroll.jpg into --out (default .ff/look). In scroll.jpg each row is one join, or one
 // scene that is held, in five moments of the way down; --only scroll-phone films them on a phone. --at photographs one section only.
@@ -23,11 +23,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launch, SCENE_GL, openTarget, sleep } from './browser.mjs';
-import { FLAT, walk, montage, unreadable } from './capture.mjs';
+import { FLAT, walk, montage, stamps, unreadable } from './capture.mjs';
 import { waitSettled, CLIPPED_TEXT, IMAGE_FACTS } from './page_probes.mjs';
 import { DETAILS } from './details.mjs';
 import { filmJoins } from './joins.mjs';
-import { readSkeleton, WAY_ROUND } from './skeleton.mjs';
+import { readSkeleton, sameAgain, WAY_ROUND } from './skeleton.mjs';
 import { readSteps, tellUse, use } from './use.mjs';
 import { optionError } from './input.mjs';
 
@@ -101,7 +101,7 @@ async function one(browser, url, kind, out, { stops, at }) {
     fs.mkdirSync(dir, { recursive: true }); const file = path.join(dir, '01.jpg'); await page.screenshot({ path: file, type: 'jpeg', quality: 84 }); shot = { height: size.height, frames: [{ n: 1, file, type: [], media: [{ w: 100, h: 100 }] }] };
   } else { way = kind === 'desktop' ? await page.evaluate(WAY_ROUND).catch(() => 0) : 0; shot = await walk(page, { stops, dir, every: 0.92, wait: 550, ink: true }); }
   const facts = await page.evaluate(READ, { phone: kind === 'phone' });
-  if (kind === 'desktop' && !at) { const s = readSkeleton(shot.frames, way); facts.built = s.list; facts.asks.unshift(...s.asks); }
+  if (kind === 'desktop' && !at) { const s = readSkeleton(shot.frames, way); facts.built = s.list; facts.asks.unshift(...sameAgain(await stamps(browser, shot.frames).catch(() => []), shot.frames), ...s.asks); }
   const cut = await page.evaluate(CLIPPED_TEXT).catch(() => null), cutList = Array.isArray(cut) ? cut : cut?.samples || []; if (cutList.length) facts.faults.push(`letters cut off: ${cutList.slice(0, 3).map((c) => (typeof c === 'string' ? c : c.text || JSON.stringify(c))).join('; ').slice(0, 200)}`);
   facts.details = await page.evaluate(DETAILS, at).catch(() => []);
   const pics = await page.evaluate(IMAGE_FACTS).catch(() => ({ soft: [], distorted: [] })); if (pics.distorted.length) facts.faults.push(`pictures out of proportion: ${pics.distorted.slice(0, 2).join('; ')}`); if (pics.soft.length) facts.details.push(`pictures shown larger than their files, so they are soft: ${pics.soft.slice(0, 2).join('; ')}`);
@@ -160,11 +160,11 @@ async function main() {
     const { steps, error } = readSteps(val('--use')); if (error) { console.error(`look: --use ${error}`); process.exit(2); }
     let runs; try { runs = await lookInUse(target, steps, { out, only: argv.includes('--only') ? only.filter((k) => SIZES[k]) : ['desktop', 'phone'], at: val('--at', null) }); } catch (e) { console.error(`look: could not use ${target}: ${String(e.message).split('\n')[0]}`); process.exit(2); }
     const bad = new Map(); for (const u of runs) for (const f of u.faults) bad.set(f, [...(bad.get(f) || []), u.kind]);
-    return console.log(`OPEN THESE WITH READ, then judge:\n${runs.map((u) => `  ${u.file}`).join('\n')}\n\n${tellUse(runs)}\n${bad.size ? `\nFAULTS\n${[...bad].map(([f, k]) => `  ${k.length < runs.length ? `[${k.join(', ')}] ` : ''}${f}`).join('\n')}` : '\nEvery step was answered.'}\n\nASKS\n  Read the row as a visitor: after the second step, does the page say something it did not say before, or has it only shown the next thing?`);
+    return console.log(`OPEN THESE WITH READ, then judge:\n${runs.map((u) => `  ${u.file}`).join('\n')}\n\n${tellUse(runs)}\n${bad.size ? `\nFAULTS\n${[...bad].map(([f, k]) => `  ${k.length < runs.length ? `[${k.join(', ')}] ` : ''}${f}`).join('\n')}` : '\nEvery step was answered.'}\n\nASKS\n  Read the row as a visitor: what came of it, step by step? Another sentence, another picture, another joke; or the same event again? And how much of the screen took part in it?`);
   }
   let r; try { r = await look(target, { out, only, stops: +val('--stops', 14), at: val('--at', null) }); } catch (e) { console.error(`look: could not see ${target}: ${String(e.message).split('\n')[0]}`); process.exit(2); }
   const seen = only.filter((k) => SIZES[k]), films = r.films.flatMap((f) => f.files), pair = (a, b) => [...a].map(([f, k]) => `  ${k.length && k.length < seen.length ? `[${k.join(', ')}] ` : ''}${f}`).join('\n') + b;
-  console.log(`OPEN THESE WITH READ, then judge:\n${[...seen.map((k) => path.join(out, `${k}.jpg`)), ...films].map((f) => `  ${f}`).join('\n')}`);
+  console.log(`OPEN THESE WITH READ, then judge:\n${[...seen.map((k) => path.join(out, `${k}.jpg`)), ...films].map((f) => `  ${f}`).join('\n')}${val('--at') ? '' : '\nFirst as a row of stamps: at which screen would somebody stop, and what is the largest thing on each?'}`);
   if (!val('--at')) console.log(`\nNobody has touched the page in these${r.views[0]?.frames.length === 1 ? ', and it does not scroll: whatever else it has is NOT in them' : ''}. Its signature in use, by mouse and by thumb:\n  node look.mjs ${target} --use "drag 80%,50% 20%,50%; key ArrowRight; click <selector>"`);
   const wide = r.views[0], asks = [], faults = new Map(), details = new Map(), add = (to, f, k) => to.set(f, [...(to.get(f) || []), k]);
   if (wide) {

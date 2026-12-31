@@ -52,6 +52,14 @@ screens, as they came out:
 Judges who saw only pictures and did not know about the skill put the page on the right forward each
 time. [How it was done, what it cost and what it does not show](docs/development/evaluation.md).
 
+And this is what it aims at: one idea, taken from what the subject *does*, as large as the screen, with
+something new on every screen. A loudspeaker shakes things, so its page has a volume, and the scroll is the knob:
+
+![One page in eight pictures: WUMM over a yellow loudspeaker, TEA rippling in a cup, salt in the figure of a sound, china letters falling off a shelf, a cracked wall, a ten in rings of paper, 14 H glowing in the dark, and the morning after](examples/0.9.0/07-speaker/every-screen.webp)
+
+[Wumm](examples/0.9.0/README.md#wumm) was made by hand while 0.9.0 was developed, over several rounds, and not from one
+sentence. So were [Okay and Eggen](examples/README.md#okay). Every example says how it was made and what is weak in it.
+
 **Contents**: [The idea](#the-idea) · [What it gives](#what-it-gives) · [Install](#install) ·
 [Quick start](#quick-start) · [Status](#status) · [Validate](#validate) · [Documentation](#documentation) ·
 [Contributing](#contributing) · [License](#license)
@@ -70,7 +78,7 @@ What Claude often lacks when it makes a website is not advice:
 | **Having seen the best.** It designs from memory, which is an average | A library of <span data-count="screens">125</span> screens from <span data-count="sites">54</span> award-level sites, searched in words, opened as pictures, measured so that a section can be rebuilt; and <span data-count="moves">19</span> movements, with a command that films a live site |
 | **The hard parts.** Living type, a lit object or a scene that follows the scroll takes an afternoon, so a card takes its place | A small kit of parts that already work, seen moving before one is chosen: to take, to change, to join, or to learn from and make something of one's own |
 | **Eyes.** It judges its page from the code, or from one screenshot | One command that photographs every screen at three widths, films the ways between them, names what is broken and what is nearly right, and asks about habits |
-| **The second idea.** It takes the first good one, on the skeleton every site has | It names the site everybody would get, thinks of three that *work* differently, and chooses the one somebody would tell a friend about. <span data-count="ideas">24</span> experiments show how far an ordinary piece of a page can go: they are there to be thought further, not to be used |
+| **The second idea.** It takes the first good one, on the skeleton every site has | It names the site everybody would get, does what the subject does to the page itself, thinks of three sites that *work* differently, and chooses the one somebody would tell a friend about. <span data-count="ideas">24</span> experiments show how far an ordinary piece of a page can go: they are there to be thought further, not to be used |
 | **A second round.** It stops soon after the first version that works | A short text that says what a jury would say, asks what one would remember tomorrow, and asks to look again |
 
 Nothing is mandatory. There are no stages to complete, no files to fill in, no gate, and no look of its
@@ -221,7 +229,7 @@ skills/form-and-force/   the skill: everything that ships to users
   assets/kit/            the parts, with a page that shows each of them running
 .claude-plugin/ hooks/   plugin manifest, marketplace, and the one hook that loads the skill
 docs/ site/              the documentation, readable here and built into the site
-examples/                sixteen pages, each with how it was made and what is weak in it
+examples/                twenty-three pages, each with how it was made and what is weak in it
 tests/ evals/            free tests; paid evaluations and the published comparison
 research/                the sources and measurements behind the skill
 brand/ tooling/          the identity; validation, packaging, release

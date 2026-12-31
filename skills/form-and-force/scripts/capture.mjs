@@ -108,6 +108,18 @@ export async function unreadable(browser, frames) {
   return out;
 }
 
+// Every screen as a stamp of 32 x 20 points: what is left of it when it is seen from across the room.
+export async function stamps(browser, frames) {
+  const page = await browser.newPage(), out = [];
+  try {
+    for (const f of frames) out.push(await page.evaluate(async (src) => {
+      const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = 32; c.height = 20; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
+      x.drawImage(im, 0, 0, 32, 20); return [...x.getImageData(0, 0, 32, 20).data].filter((v, i) => i % 4 < 3);
+    }, dataUri(f.file)));
+  } finally { await page.close(); }
+  return out;
+}
+
 // Walk down a page the way a wheel does (a smooth-scroll library, a pinned scene and a lazy picture all answer to that),
 // stop `stops` times, and at each stop take a picture and the measures of what stands there.
 export async function walk(page, { stops = 8, dir, name = '', quality = 80, every = null, wait = 900, banner = false, ink = false } = {}) {

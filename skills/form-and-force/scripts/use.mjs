@@ -10,7 +10,7 @@ import { sleep } from './browser.mjs';
 import { INK, montage, unreadable } from './capture.mjs';
 import { waitSettled, waitStill } from './page_probes.mjs';
 
-export const STEPS = 'drag <from> <to> [<to> …] [in <ms>] · click <what> · hover <what> · type <where> "words" · key <Key> [x3] · wheel <px> · scroll <px | 50% | what> · wait <ms>, where a place is 80%,45% of the screen or a selector';
+export const STEPS = 'drag <from> <to> [<to> …] [in <ms>] · click <what> · hover <what> · type <where> "words" · key <Key> [x3] · wheel <px> · scroll <px | 50% | what> · wait <ms>, where a place is 80%,45% of the screen, a selector, or "the words on it"';
 const POINT = /^(-?\d+(?:\.\d+)?)%,(-?\d+(?:\.\d+)?)%$/, NAMES = ['drag', 'click', 'hover', 'type', 'key', 'wheel', 'scroll', 'wait'];
 const cut = (text, at) => { const out = ['']; let quote = null; for (const c of text) { if (quote) { if (c === quote) quote = null; } else if (c === '"' || c === "'") quote = c; if (!quote && at.test(c)) out.push(''); else out[out.length - 1] += c; } return out.map((x) => x.trim()).filter(Boolean); };
 const plain = (t) => t.replace(/^(["'])([^]*)\1$/, '$2');
@@ -30,15 +30,18 @@ export function readSteps(text) {
     } else if (how === 'type') { const text = /(["'])([^]*)\1$/.exec(after); steps.push(text ? { said, how, where: after.slice(0, text.index).trim() || null, text: text[2] } : { said, how, where: rest.length > 1 ? rest[0] : null, text: rest.slice(rest.length > 1 ? 1 : 0).join(' ') }); }
     else if (how === 'key') { const n = /^x(\d+)$/.exec(rest[1] || ''); if (rest.length > 1 && !n) return wrong('a key is pressed once, or several times with x3 behind it'); steps.push({ said, how, key: rest[0], times: n ? Math.min(60, +n[1]) : 1 }); }
     else if (how === 'wheel' || how === 'wait') { const n = Number(rest[0]); if (!Number.isFinite(n) || (how === 'wait' && n < 0)) return wrong(`${how} takes a number`); steps.push({ said, how, n }); }
-    else steps.push({ said, how, where: plain(after) });
+    else { const where = plain(after); steps.push({ said, how, where, ...(where !== after ? { words: true } : {}) }); }
   }
   return steps.length ? { steps } : { error: `it is empty. The steps are: ${STEPS}` };
 }
 
+// What a step names: a selector, or in quotes also the words a visitor reads there.
+const named = async (page, { where, words }) => { const by = page.locator(where).filter({ visible: true }); return (words && !(await by.count().catch(() => 0)) ? page.getByText(where).filter({ visible: true }) : by).first(); };
+
 // Where a hand would take hold of it: a share of the screen, or the middle of the part of a thing that can be seen.
-async function place(page, what) {
+async function place(page, what, words = false) {
   const { width: W, height: H } = page.viewportSize(), p = POINT.exec(what); if (p) return [Math.min(W - 1, Math.max(0, (p[1] / 100) * W)), Math.min(H - 1, Math.max(0, (p[2] / 100) * H))];
-  const it = page.locator(what).filter({ visible: true }).first(); await it.scrollIntoViewIfNeeded({ timeout: 3000 }); const b = await it.boundingBox();
+  const it = await named(page, { where: what, words }); await it.scrollIntoViewIfNeeded({ timeout: 3000 }); const b = await it.boundingBox();
   return [(Math.max(0, b.x) + Math.min(W, b.x + b.width)) / 2, (Math.max(0, b.y) + Math.min(H, b.y + b.height)) / 2];
 }
 // The finger is sent as the browser gets it from a screen, so that touch-action and a scroll that takes over are what they are for a visitor.
@@ -110,12 +113,12 @@ export async function use(browser, url, steps, out, { kind, size, at = null }) {
       try {
         if (s.how === 'drag') await drag(page, held, s, async () => { during = await differs(last, await shoot(`${i + 1}  half way`, false)); });
         else if (s.how === 'click' && POINT.test(s.where)) { const p = await place(page, s.where); if (touch) await page.touchscreen.tap(...p); else await page.mouse.click(...p); }
-        else if (s.how === 'click') await press(page.locator(s.where).filter({ visible: true }).first(), touch);
-        else if (s.how === 'hover') await page.mouse.move(...await place(page, s.where), { steps: 12 });
+        else if (s.how === 'click') await press(await named(page, s), touch);
+        else if (s.how === 'hover') await page.mouse.move(...await place(page, s.where, s.words), { steps: 12 });
         else if (s.how === 'type') { if (s.where) { const it = page.locator(s.where).filter({ visible: true }).first(); await it.click({ timeout: 3500 }); await page.keyboard.press('ControlOrMeta+a'); } await page.keyboard.type(s.text, { delay: 22 }); }
         else if (s.how === 'key') for (let k = 0; k < s.times; k++) { await page.keyboard.press(s.key); await sleep(70); }
         else if (s.how === 'wheel') { await page.mouse.move(size.width / 2, size.height * 0.55); for (let k = 0; k < 10; k++) { await page.mouse.wheel(0, s.n / 10); await sleep(30); } }
-        else if (s.how === 'scroll') { const px = /^(\d+(?:\.\d+)?)(%|px)?$/.exec(s.where); if (px || /^(top|end)$/.test(s.where)) await page.evaluate(([v, share]) => scrollTo({ top: share ? (document.documentElement.scrollHeight - innerHeight) * v : v, behavior: 'instant' }), px ? [px[2] === '%' ? px[1] / 100 : +px[1], px[2] === '%'] : [s.where === 'end' ? 1 : 0, true]); else await page.locator(s.where).first().evaluate((e) => e.scrollIntoView({ block: e.getBoundingClientRect().height > innerHeight * 0.7 ? 'start' : 'center', behavior: 'instant' })); }
+        else if (s.how === 'scroll') { const px = /^(\d+(?:\.\d+)?)(%|px)?$/.exec(s.where); if (px || /^(top|end)$/.test(s.where)) await page.evaluate(([v, share]) => scrollTo({ top: share ? (document.documentElement.scrollHeight - innerHeight) * v : v, behavior: 'instant' }), px ? [px[2] === '%' ? px[1] / 100 : +px[1], px[2] === '%'] : [s.where === 'end' ? 1 : 0, true]); else await (s.words ? await named(page, s) : page.locator(s.where).first()).evaluate((e) => e.scrollIntoView({ block: e.getBoundingClientRect().height > innerHeight * 0.7 ? 'start' : 'center', behavior: 'instant' })); }
       } catch (e) {
         const text = String(e.message), by = /<([a-z][^>]{0,90})>[^\n]*(?:from <[^\n]*> )?intercepts pointer events/.exec(text), why = /Unknown key/.test(text) ? `there is no key called ${s.key}` : by ? `<${by[1]}> lies over it` : /waiting for|Timeout|null/.test(text) ? 'nothing of that name can be seen there' : text.split('\n')[0].slice(0, 140);
         fault(`step ${i + 1} (${s.said}) could not be done: ${why}`); told.push({ i: i + 1, said: s.said, failed: true }); if (s.how === 'drag') await held.up().catch(() => null); last = await shoot(n); continue;

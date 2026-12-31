@@ -5,7 +5,7 @@ What the project intends to work on, in rough order. These are intentions, not c
 ## Now: more evidence
 
 - **0.9.0 against 0.8.0 once more, and against Claude alone.** The [first comparison](docs/development/evaluation.md#090-against-080) had two briefs: 0.9.0 lost both as first proposed, and won one of them after a correction. A second build of each brief with each version says whether the correction holds. No version since 0.6.0 has been compared with Claude alone.
-- **A kit that is seen before it is refused.** Sessions that nobody guided asked the kit, and had cut its answers off before the pictures. The pictures come first now. Whether sessions open them, and whether a page gets better for it, is worth a pair. So is the question *what does it change?*, which came in with them.
+- **A kit that is seen before it is refused.** Sessions that nobody guided asked the kit, and had cut its answers off before the pictures. The pictures come first now. Whether sessions open them, and whether a page gets better for it, is worth a pair. So is the text of 2026-12-31, which [lets the obvious verb win and asks for it large](docs/development/decisions.md#what-had-made-it-tame): one site has been made with it, by its maker.
 - **The other briefs.** The [comparison](docs/development/evaluation.md) has eight, and only some of them have been built. The rest, and a second run of each, say whether the first results hold.
 - **People as judges.** The judge is a model. The same pairs, without names, shown to designers and to people who are not.
 - **What the second round is worth.** A page with the skill costs more. The same briefs with one round and with two show how much of the gain comes from looking again.

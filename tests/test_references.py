@@ -109,8 +109,21 @@ class Core(unittest.TestCase):
         """A paid session read the first 7,000 characters of direction.md, and its idea was spent after the first screen."""
         text = (REFS / "direction.md").read_text(encoding="utf-8")
         self.assertLess(text.index("**How far does it reach?**") + 700, 7000)
-        self.assertLess(text.index("**What does it change?**") + 700, 7000)
+        for owed in ("**What comes of it?**", "**How large is it?**"):
+            self.assertLess(text.index(owed) + 700, 7000, owed)
         self.assertLess(text.index("## 5. The sequence"), text.index("| Turn | In place of |"), "what is for the odd case stands last")
+
+    def test_the_text_does_not_talk_an_idea_down(self):
+        """0.9.0 first told every session to leave the trade's verb behind and called its gesture a curtain. That verb made the
+        best pages of 0.8.0, and the pages after it were smaller and argued in words."""
+        core, direction = self.TEXTS[0].read_text(encoding="utf-8"), (REFS / "direction.md").read_text(encoding="utf-8")
+        for text in (core, direction):
+            self.assertIn("as literally as you can", text)
+            for word in ("curtain", "Go past both", "clever one", "make it smaller"):
+                self.assertNotIn(word.lower(), text.lower())
+        self.assertIn("without asking yet how it is made", core)
+        self.assertIn("as large as the screen takes", core)
+        self.assertLess(direction.index("as literally as you can"), direction.index("kit.mjs for"), "the idea comes before the kit is asked")
 
     def test_every_tool_part_and_section_named_exists(self):
         kit = {e["id"] for e in json.loads((self.SKILL / "scripts" / "catalog.json").read_text(encoding="utf-8"))["entries"]}

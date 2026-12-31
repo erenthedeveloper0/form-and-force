@@ -15,7 +15,7 @@ The parts are few on purpose. Whatever you can write well in twenty lines is not
 
 ## 1. The idea first, then the workshop
 
-**Walk through it once**, with your three directions in hand and none of them chosen ([direction §2](direction.md)). It begins with five pictures, three moments of every entry; the lines under them begin with what can be the way a whole site works, then the experiments, then the parts by their place in a page:
+**Walk through it once**, with your three directions in hand and none of them chosen ([direction §3](direction.md)). It begins with five pictures, three moments of every entry; the lines under them begin with what can be the way a whole site works, then the experiments, then the parts by their place in a page:
 
 ```bash
 kit.mjs look                                   # five pictures to open with Read, then what each one does, a line each
@@ -23,7 +23,7 @@ kit.mjs look                                   # five pictures to open with Read
 
 **Open the pictures before you read the lines**, here and wherever an answer of the kit begins with `OPEN WITH READ`. Sessions that only read the lines have passed over every single part; a line of words makes a lamp over stone and a tab bar sound alike.
 
-It is there to widen what you think possible, and early enough to change the choice. Hold each direction against the list: one entry may be the hard half of the boldest of the three, two joined may be something nobody has, and a drawer or a wall that you took for a section may be the whole site. If it changes your idea, ask whether the idea got better or only easier.
+It is there to widen what you think possible, and early enough to change the choice. Hold each direction against the list: one entry may be the hard half of the boldest of the three, two joined may be something nobody has, and a drawer or a wall that you took for a section may be the whole site. If it changes your idea, ask whether the idea got better or only easier. An idea that was larger before you came here goes back out as large as it was.
 
 **Then ask for each direction in its own words**: who it is, what it does, how it should feel. That finds what a thing *stands for*, and it is the question to ask before there is a plan. Its answers lie beside each other in one picture, under your own words:
 
@@ -32,7 +32,7 @@ kit.mjs for "a distillery: years of waiting in the dark" "a mediator: two sides 
 kit.mjs for                                    # seventeen lines: what the things here are about, from waiting to farewell
 ```
 
-Words find only words. The seventeen lines are there because you know better: a tunnel dug from both ends is *two that meet*, a hearing aid is *looking closely*. For what may carry the site, set three answers side by side, **made**, **turned** and **set in** ([direction §3](direction.md)). Two habits spoil that comparison. One takes what is there because it is quick. The other passes over it unseen because making feels more like one's own, and then draws a lamp over stone that is worse than the one in the drawer.
+Words find only words. The seventeen lines are there because you know better: a tunnel dug from both ends is *two that meet*, a hearing aid is *looking closely*. What comes back is there to make one of your three stronger, and is not a fourth to choose. Of what a site is remembered by, some seven parts in ten will be yours and three will have begun here: a weight, and never a count. Two habits spoil it. One takes what is there because it is quick. The other passes over it unseen because making feels more like one's own, and then draws a lamp over stone that is worse than the one in the drawer.
 
 What goes **through the whole site** (a mark that is header, rail and ending, a menu, an hour of the day) is the frame of every screen and cannot be put on at the end.
 

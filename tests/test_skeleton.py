@@ -68,6 +68,35 @@ class Skeleton(unittest.TestCase):
         self.assertEqual(read([full, full, {**facts, "type": [words(14)] + facts["type"][1:]}])["asks"], [], "giant words are something to see")
 
 
+ALIKE = """
+import fs from 'node:fs';
+const { sameAgain } = await import(process.argv[1]);
+console.log(JSON.stringify(JSON.parse(fs.readFileSync(0, 'utf8')).map((s) => sameAgain(s))));
+"""
+
+
+@require(NODE, "node")
+class OnePictureForSeveralScreens(unittest.TestCase):
+    def test_only_a_stretch_of_four_screens_or_more_is_asked_about(self):
+        # A stamp of one grey point is enough: what counts is how far each screen is from the first of its stretch.
+        pages = {
+            "every screen another ground": ([10, 90, 200, 40, 160], None),
+            "three alike, as while a page is cut open": ([100, 108, 114, 220, 30], None),
+            "four alike": ([200, 60, 70, 75, 66, 180], "screens 2 to 5 "),
+            "slowly away from where it began": ([10, 28, 46, 64, 82, 100], None),
+            "two stretches, one to the very end": ([5, 5, 5, 5, 90, 200, 201, 202, 203], "screens 1 to 4 and 6 to 9 "),
+            "one screen": ([50], None),
+            "nothing was photographed": ([], None),
+        }
+        out = run([NODE, "--input-type=module", "-e", ALIKE, (SCRIPTS / "skeleton.mjs").as_uri()], input=json.dumps([[[g] for g in greys] for greys, _ in pages.values()]))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        for (page, (_, said)), asks in zip(pages.items(), json.loads(out.stdout)):
+            with self.subTest(page=page):
+                self.assertEqual(len(asks), 1 if said else 0)
+                if said:
+                    self.assertTrue(asks[0].startswith(said), asks[0])
+
+
 PAGE = """<!doctype html><meta charset="utf-8"><title>Three</title><style>body{margin:0}header{display:flex;justify-content:space-between;padding:16px}nav{display:flex;gap:16px}
 h1{font-size:220px;margin:0}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}</style>
 <header><a href="#">Name</a><nav><a href="#a">One</a><a href="#b">Two</a><a href="#c">Three</a></nav></header><h1>Paper</h1><canvas id="c" width="300" height="200"></canvas>
@@ -95,6 +124,20 @@ class Ground(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 Path(tmp, "index.html").write_text(GROUND.replace("HOW", how), encoding="utf-8")
                 self.assertIn("  1  " + said, run([NODE, str(SCRIPTS / "look.mjs"), tmp, "--only", "desktop", "--out", str(Path(tmp, "look"))]).stdout)
+
+
+ROW = """<!doctype html><html lang="en"><meta charset="utf-8"><title>Row</title><style>body{margin:0}section{height:100vh}h2{font-size:200px;margin:0}</style>SECTIONS"""
+
+
+@needs_browser
+class Stamps(unittest.TestCase):
+    def test_look_says_when_the_ground_never_changes_and_only_then(self):
+        for grounds, said in ((["#fff"] * 4, True), (["#fff", "#c02", "#046", "#fd0"], False)):
+            with tempfile.TemporaryDirectory() as tmp:
+                page = ROW.replace("SECTIONS", "".join(f'<section style="background:{g}"><h2>{w}</h2></section>' for g, w in zip(grounds, ("Tea", "Rye", "Ash", "Oak"))))
+                Path(tmp, "index.html").write_text(page, encoding="utf-8")
+                out = run([NODE, str(SCRIPTS / "look.mjs"), tmp, "--only", "desktop", "--out", str(Path(tmp, "look"))]).stdout
+                self.assertEqual("are one picture to somebody who scrolls past" in out, said, out)
 
 
 if __name__ == "__main__":
