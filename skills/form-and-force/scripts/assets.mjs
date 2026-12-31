@@ -72,7 +72,7 @@ async function get(url, { json = true, tries = 3 } = {}) {
       // A limit that lasts for hours is not waited for, and not asked again: the next request would only be refused as well.
       const wait = Number(r.headers?.get?.('retry-after')) || 0;
       if (r.status === 429 && wait > 60) throw Object.assign(new Error(`HTTP 429, free again in ${wait >= 5400 ? `${Math.round(wait / 3600)} hours` : `${Math.ceil(wait / 60)} minutes`}`), { wait });
-      if (r.status === 429 || r.status >= 500) { last = new Error(`HTTP ${r.status}`); await sleep(800 * (i + 1)); continue; }
+      if (r.status === 429 || r.status >= 500) { last = new Error(`HTTP ${r.status}`); if (i < tries - 1) await sleep(wait * 1000 || (r.status === 429 ? 3000 : 800) * (i + 1)); continue; }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       if (!json) return Buffer.from(await r.arrayBuffer());
       const d = await r.json();
@@ -193,7 +193,7 @@ async function search() {
     const thumbs = await Promise.all(mixed.map(async (c) => { try { return await pull(c.thumb); } catch { try { return c.full ? await pull(c.full) : ''; } catch { return ''; } } }));
     const cells = mixed.map((c, i) => `<figure><div class="im">${thumbs[i] ? `<img src="${thumbs[i]}">` : '<i>no preview</i>'}</div><figcaption><b>${esc(c.id)}</b> ${c.width}×${c.height} · ${esc(c.licence)}<br>${esc(c.title.slice(0, 60))}</figcaption></figure>`).join('');
     sheet = path.join(DIR, `sheet-${q.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}.jpg`);
-    await renderHtml(browser, `<!doctype html><style>body{margin:0;padding:16px;background:#111;color:#ddd;font:12px/1.35 system-ui;display:grid;grid-template-columns:repeat(4,340px);gap:14px;width:max-content}figure{margin:0}.im{width:340px;height:240px;background:#222;display:grid;place-items:center;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover}b{color:#fff}</style>${cells}`, sheet);
+    await renderHtml(browser, `<!doctype html><style>body{margin:0;padding:16px;background:#111;color:#ddd;font:12px/1.35 system-ui;display:grid;grid-template-columns:repeat(4,340px);gap:14px;width:max-content}figure{margin:0}.im{width:340px;height:300px;background:#222;position:relative}.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}b{color:#fff}</style>${cells}`, sheet);
     await browser.close();
   }
   console.log(`${mixed.length} licensed photographs for "${q}" (${[...new Set(mixed.map((c) => c.source))].join(' + ')}):`);
@@ -237,10 +237,12 @@ async function fetchChosen() {
   for (const id of ids) {
     const c = all[id];
     if (!c) { console.log(`  ${id}: not among the candidates (search again)`); continue; }
-    let url = c.full;
-    if (c.source === 'commons') { const [p] = await commonsInfo([c.file], Math.min(c.width, 2400)); url = p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url; }
-    let buf;
-    try { buf = await get(url, { json: false }); } catch (e) { console.log(`  ${id}: download failed (${e.message})`); continue; }
+    let url = c.full, buf;
+    // One picture that does not come must not cost the others.
+    try {
+      if (c.source === 'commons') { const [p] = await commonsInfo([c.file], Math.min(c.width, 2400)); url = p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url; }
+      buf = await get(url, { json: false });
+    } catch (e) { console.log(`  ${id}: download failed (${e.message})${/429$/.test(e.message) ? '; ask again for this one in a minute' : ''}`); continue; }
     const name = `${c.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'image'}-${id}`;
     const files = [];
     if (page) {
@@ -252,7 +254,7 @@ async function fetchChosen() {
     const entry = { id, files, title: c.title, creator: c.creator, licence: c.licence, licenceUrl: c.licenceUrl, source: c.landing, credit, generated: false, query: c.query };
     done.push(entry);
     console.log(`  ${id}: ${files.map((f) => f.file).join(', ')}\n      credit: ${credit}`);
-    const most = Math.max(...files.map((f) => f.width)); if (most < 1600) console.log(`      ${most} px wide is all this source gives: soft across a whole screen, good at up to ${Math.round(most / 1.5 / 10) * 10} px`);
+    const most = Math.max(...files.map((f) => f.width)); if (most < 1600 && Math.max(...widths) > most) console.log(`      ${most} px wide is all this source gives: soft across a whole screen, good at up to ${Math.round(most / 1.5 / 10) * 10} px`);
   }
   if (browser) await browser.close();
   keepCredits(creditsFile, done);

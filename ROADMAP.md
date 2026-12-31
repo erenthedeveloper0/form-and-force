@@ -4,7 +4,8 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 ## Now: more evidence
 
-- **0.8.0 against 0.7.3, and against Claude alone.** First of all whether sessions now choose directions that work differently, or only say so. Movement, the signature, a smaller kit, its new surfaces and sections, the joins between them, and the parts that run through a whole site were made by building and looking, and have not been compared blind yet. The commands are in [evaluation](docs/development/evaluation.md#going-on).
+- **0.9.0 against 0.8.0 once more, and against Claude alone.** The [first comparison](docs/development/evaluation.md#090-against-080) had two briefs: 0.9.0 lost both as first proposed, and won one of them after a correction. A second build of each brief with each version says whether the correction holds. No version since 0.6.0 has been compared with Claude alone.
+- **A kit that is seen before it is refused.** Sessions that nobody guided asked the kit, and had cut its answers off before the pictures. The pictures come first now. Whether sessions open them, and whether a page gets better for it, is worth a pair. So is the text of 2026-12-31, which [lets the obvious verb win and asks for it large](docs/development/decisions.md#what-had-made-it-tame): one site has been made with it, by its maker.
 - **The other briefs.** The [comparison](docs/development/evaluation.md) has eight, and only some of them have been built. The rest, and a second run of each, say whether the first results hold.
 - **People as judges.** The judge is a model. The same pairs, without names, shown to designers and to people who are not.
 - **What the second round is worth.** A page with the skill costs more. The same briefs with one round and with two show how much of the gain comes from looking again.
@@ -22,7 +23,8 @@ What the project intends to work on, in rough order. These are intentions, not c
 
 - **The browser's own**: three joins between sections are written with scroll-driven animation. View transitions, and kit parts that use either where the browser has them, are still to do.
 - **More on the lit stage**: 3D models from open collections with fitting materials, and a camera that follows the scroll.
-- **Kit parts that nobody takes.** The kit was chosen by its maker's judgement, and of the last nine test sites five took nothing from it and two took a single part. What real sessions use and what they leave is the better argument for the next cut.
+- **From experiment to part.** An experiment that several pages have built anew, each in its own way, has an engine that could become a part. None has yet.
+- **Kit parts that nobody takes.** The kit was chosen by its maker's judgement, and of the last fifteen test sites eight took nothing from it and five a single part, one of them only when it was asked a second time. What real sessions use and what they leave is the better argument for the next cut.
 
 ## Next: coverage
 

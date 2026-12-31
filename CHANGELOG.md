@@ -2,6 +2,56 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.9.0] - 2026-12-29
+
+Experiments to think further. The kit held parts that are ready and screens to take apart, and both answer the question *what can I use?* This release adds twenty-four pieces that answer another one: *how far can an ordinary part of a page go when the subject does its work?* A loader that turns round to look at the visitor, a footer that is a shutter one pulls up, a clock whose hands sweep the guests about. None of them is a template, and none can be installed. What is taken from one is its thought, and the page gets a building of its own.
+
+**And it is braver than its own first draft.** As first proposed this version was tamer than 0.8.0: its text told Claude to go past the obvious verb of a subject, which is the idea that had made [Okay and Eggen](examples/README.md#okay). Now the text asks for that verb first, as literally as possible, as large as the screen takes, and with something new to come of it on every screen. [Wumm](examples/0.9.0/README.md#wumm), a loudspeaker whose page has a volume, is the first site made that way.
+
+What was found, what was decided and what was given up is in [decisions](docs/development/decisions.md#090-experiments-to-think-further). **An earlier state of it was compared blind with 0.8.0, on two briefs, and not with Claude alone**: as first proposed it lost both, and after a first correction it won the one that was built again, by little ([evaluation](docs/development/evaluation.md#090-against-080)). The text as it is now has not been compared. None of this shows that it makes better pages.
+
+### Added
+- **24 experiments**, a third kind of entry in the kit ([the list](docs/reference/kit.md#experiments)), for the opening, the bar, the first screen, who they are, what they offer, the work, the proof, what to do, and the end. Each says how its engine works, three other things it could be, what is weak in it, what makes it dull, and how to prove it.
+- **How far each kind has come** stands in the catalogue and in `kit.mjs show`: a checked part, a complete section, or an experiment. The experiments were played at two widths and with reduced motion, and that is all.
+- **Nine turns** for the moment when a subject's verb gives no idea: what the experiments have in common when their objects are taken away.
+- **A question before the plan**: is there one thing here that is truly distinctive, belongs to this subject and is met early? If all there is would be a usual hero, a menu, a gallery and a reveal, the directions are thought again.
+- **`kit.mjs find` knows four more places of a page**: what is offered, who they are, the proof, and what the visitor should do.
+- **`studio` hands its scene `wake()`**, for a thing that moves only while somebody touches it.
+- **Seven websites** made with this version ([examples](examples/0.9.0/README.md)): a public bath whose rooms stand in one line, each warmer than the last, and one walks through; an essay about broken noses that has holes in it; and one metre of wire that is bent into everything the page needs. The first took nothing from the kit, the second has a conservator's lamp from it in one chapter, and the third lies on a part of it and thinks an experiment further. Three came after the comparison: an AI company whose page lets go of every claim it is not sure of, an architect's dark room into which one cuts an opening, and an AI agency where one pushes a domino and three thousand turn TODO into DONE. The last is *Wumm*: the scroll is the volume of a loudspeaker, and from 0 to 10 it ripples the tea, dances the salt into figures, shakes the china off its shelf, wakes the neighbour and blows the fuse. Each says what is weak in it.
+- **`kit.mjs for "<subject: what it does, how it feels>"`** finds what already stands for an idea, before there is a plan. Every entry now says which verbs and feelings it embodies: a drawer *keeps and investigates*, a photograph coming up in the tray *waits and remembers*. Without words it prints the seventeen things the kit is about, from waiting to farewell.
+- **`look.mjs --use "<steps>"`**: the page in use. It drags, clicks, types, presses keys and scrolls as a visitor would, with a mouse and with a thumb, photographs the page after each step, and names what the page did not answer, what lay in the way and where the focus went. Four of five paid sessions had written a script of their own for this.
+- **`kit.mjs for` and `find` begin with a picture** of what they name, three moments of each entry, and `kit.mjs look` with its five. Three paid sessions had cut the answer off before they came to a path, so none ever saw the kit. `--words` leaves the pictures out.
+- **Two questions make a page of an idea.** *What comes of it?* On each screen another word, another picture, another joke. *How large is it?* As large as the screen takes, and understood before a word is read. Five votes of the eight in the comparison turned on the first, and the second is what the liked pages share.
+- **The page as a row of stamps.** Before faults and details one looks at all screens small, in a row, and asks at which somebody would stop. `look.mjs` says so, and asks when four or more screens are nearly one picture.
+- **A place for the plain facts.** A strong page falls back at its prices, questions and orders, in small columns: the judges said so of the shops, in five comments of eight. The text says so where the sequence is written, and `look.mjs` asks about such a screen when the rest of the page shows something.
+- **Three words for where each thing comes from**: *made* (all Claude's own), *turned* (the best thing in the kit, changed until only this subject could have it) and *set in* (that thing as it is, in a composition of Claude's). They are asked when the plan is made, not while the idea is being found, and none is the default.
+
+### Changed
+- **The balance between Claude and the kit.** Some seven parts in ten of the thinking are Claude's and three come from the kit, as a weight and never as a count. The text used to lean one way: it called a plan with nothing from the kit a good plan, and kept the kit for what stands round the memorable thing. Those sentences are gone, and no "kit first" took their place ([decisions](docs/development/decisions.md#the-balance)).
+- **`kit.mjs look` lists the experiments apart from the parts**, and draws a fifth picture. `find` names them under its answer, never in it.
+- **`kit.mjs add` refuses an experiment**, and `kit.mjs check` fails on a page that still is one.
+- **How far a signature has to reach is the first thing `direction.md` says about it**: into the middle, where it does something it has not done before, and to the end. A paid session had stopped reading before it came to that passage, and its idea was over after the first screen. The nine turns stand last in the file.
+- **The subject's verb is asked for first, and as literally as possible**: a knife cuts, a translator weighs, a loudspeaker shakes. The idea that comes first may win, and is then taken further than anybody would.
+- **The signature stands second in `direction.md`**, before the three directions and the decisions about light, type and space, because both follow from it.
+- **If the memorable thing does not hold after two honest tries**, fewer things are made. The text used to say *smaller*.
+- The core text has 1,996 words (0.8.0: 1,933). What came in took the place of something.
+- The package has 5.6 MB (0.8.0: 5.0 MB).
+
+### Fixed
+- **`look.mjs --use` clicks what is named by its words**: `click "Send it"`. It took them for a selector, and reported that nothing of that name can be seen.
+- **The hook hears "add a testimonials section to src/pages/index.astro"**. It heard "to our homepage" and not the name of a file.
+- **The hook hears "Mach mir eine Website"**, "Maak een website" and "Fais-moi un site". It knew the German words for a website and not that Germans say *Website*.
+- **`kit.mjs for` knows one and many of a thing**: *tides* are a tide, *knives* a knife, and *cutting* is a cut. No wish of its tests has lost its answer. And *an opening cut into a dark room* now finds `window-light`.
+- **`look.mjs` no longer takes paper for a picture.** A tiled ground is the ground, and a picture that is only just coming into the screen belongs to the next one. Two screens of plain text were called pictures because of that.
+- **Two of the example sites answer where they did not**: the switch in *Torso* now mends the head on the first screen, and the wire of *One Metre* stays inside the screen when it is straightened.
+- **The tools for paid runs**: `side_by_side.py shoot` says when a page gave it only one screen, and `evals.py run --trust-plugin` starts where no terminal can answer whether the folder is trusted.
+- `kit.mjs find` took every wish with the word *people* for a page about a team, and did not hear that "a hero nobody else has" asks for something unusual.
+- `assets.mjs get`: one picture that is refused no longer costs all the others, "too many requests" is waited for as long as the collection asks, and the contact sheet shows each picture whole.
+- `ARCHITECTURE.md` counted ten example pages where there were sixteen, and `CONTRIBUTING.md` said that the kit holds no photograph.
+
+### Upgrading
+Nothing to do. Parts and sections are what they were, and parts that a project has keep working. `kit.mjs find --json` with several needs has one more field, `ideas`.
+
 ## [0.8.0] - 2026-12-27
 
 How a site works, before what it looks like. The skill made pages that were well made and expected, and this release looks for the reason in its own texts. It was there: three directions had to look different and never to *work* differently, the kit was read after the choice had been made, and what could be made safely decided what was made. All thirteen example sites open with one picture to the edges. This release changes the point at which a direction is chosen, and adds no stage, no gate and no part.

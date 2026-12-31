@@ -9,7 +9,8 @@
 //   </section>
 // The thing is a model ("src":"chair/chair.gltf"; assets.mjs material brings CC0 ones) or a function of yours, before the kit starts:
 //   window.ffScenes = { jug({ THREE, lathe, slab, pbr, load }) { const m = new THREE.Mesh(lathe([[0,0],[.3,0],[.36,.4],[.2,.9],[.24,1]]), pbr({ color: '#cdbfa6', rough: 0.55 })); return m; } };
-// It returns an object, or { object, update(k, { t, dt, shot, THREE }) } with k from 0 (first shot) to 1 (last). lathe(profile) turns a
+// It returns an object, or { object, update(k, { t, dt, shot, THREE }) } with k from 0 (first shot) to 1 (last). It is also handed wake(): call it
+// when something moves now and then (a hand bends it, a flame burns in one shot), and frames come until it has been quiet for a moment. lathe(profile) turns a
 // profile of [radius, height]; slab(w, h, d, edge) is a box whose edges catch light; pbr({ map, normal, rough, metal, ao, repeat, …}) takes
 // numbers or files. The whole is set on the ground and scaled to a height of 1 ("fit":false leaves it), so shots are in heights of the thing.
 // A shot: turn and up (degrees round it and above it), away (heights), at (what it looks at, [0,0.5,0]), lens (mm, 50), put (where the thing stands
@@ -83,9 +84,10 @@ export default async function mount(el, o, { still, whileSeen, three }) {
     const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(d - 2 * e, 1e-4), bevelEnabled: true, bevelThickness: e, bevelSize: e, bevelSegments: 5 }); g.translate(0, 0, -(d - 2 * e) / 2); return keep(g);
   }
   const load = (url) => new GLTFLoader().loadAsync(new URL(url, document.baseURI).href).then((g) => g.scene);
+  let woke = -1e4, now = 0, raf = 0, before = 0, seen = false, over = false, dirty = true, time = 0;
   const recipe = !wantsModel && (o.scene ? (window.ffScenes || {})[o.scene] : null);
   if (!wantsModel && !recipe) throw new Error(`no scene "${o.scene || ''}": give opts.src, or window.ffScenes.${o.scene || 'name'} before the kit starts`);
-  const made = wantsModel ? await load(o.src) : await recipe({ THREE, lathe, slab, pbr, load, scene, renderer, el });
+  const made = wantsModel ? await load(o.src) : await recipe({ THREE, lathe, slab, pbr, load, scene, renderer, el, wake: () => { woke = performance.now(); if (seen) ask(); } });
   const thing = made.isObject3D ? made : made.object, update = made.isObject3D ? null : made.update;
   await Promise.all(wait).catch((e) => console.warn(`ff-kit: studio: a texture did not load (${e.message || e.type || 'error'})`));
   thing.traverse((n) => { if (n.isMesh) { n.castShadow = n.receiveShadow = true; } });
@@ -153,16 +155,15 @@ export default async function mount(el, o, { still, whileSeen, three }) {
     renderer.toneMappingExposure = m('glow'); const key = m('key'); if (Math.abs(key - keyTurn) > 0.4) { keyTurn = key; scene.environmentRotation.y = key * RAD; return true; } return false;
   }
 
-  let now = 0, raf = 0, before = 0, seen = false, over = false, dirty = true, time = 0;
   const draw = () => renderer.render(scene, camera);
   function tick(ms) {
     raf = 0; if (over) return;
     const dt = clamp((ms - before) / 1000, 0.001, 0.05); before = ms; const to = place(), k = still ? 1 : 1 - Math.exp(-dt * 6.5);
     now = Math.abs(to - now) < 0.0006 ? to : mix(now, to, k); nod.x = mix(nod.x, nod.wx, k * 0.6); nod.y = mix(nod.y, nod.wy, k * 0.6);
-    const turned = aim(now), alive = !!update && (o.moves || dirty || now !== to); if (!still) time += dt;
+    const turned = aim(now), lively = o.moves || ms - woke < 160, alive = !!update && (lively || dirty || now !== to); if (!still) time += dt;
     if (update) update(shots.length > 1 ? now / (shots.length - 1) : 0, { t: time, dt, shot: Math.round(now), THREE });
-    if (turned || alive) gather(o.moves || now !== to ? 16 : FULL); draw(); dirty = false;
-    if (seen && (now !== to || Math.abs(nod.x - nod.wx) + Math.abs(nod.y - nod.wy) > 0.02 || (o.moves && !still && !document.documentElement.classList.contains('ff-paused')))) ask();
+    if (turned || alive) gather(lively || now !== to ? 16 : FULL); draw(); dirty = false;
+    if (seen && (now !== to || Math.abs(nod.x - nod.wx) + Math.abs(nod.y - nod.wy) > 0.02 || ms - woke < 160 || (o.moves && !still && !document.documentElement.classList.contains('ff-paused')))) ask();
     else if (update && !o.moves) { gather(FULL); draw(); }
   }
   const ask = () => { if (!raf && !over) raf = requestAnimationFrame(tick); };

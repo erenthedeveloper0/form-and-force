@@ -14,7 +14,7 @@ ceiling, and it keeps the HTML report local (--no-publish) unless you add --publ
 Usage:
   python3 tooling/evals.py [list] [--runs N] [--ablation none] [--case GLOB]
   python3 tooling/evals.py run --confirm-paid --max-cost-usd 5 [--runs 1] [--case GLOB]
-                               [--ablation none] [--scaffold] [--publish]
+                               [--ablation none] [--scaffold] [--publish] [--trust-plugin]
 """
 import argparse
 import fnmatch
@@ -108,6 +108,8 @@ def command(root, args):
         cmd.append("--scaffold")
     if not args.publish:
         cmd.append("--no-publish")
+    if args.trust_plugin:
+        cmd.append("--trust-plugin")
     return cmd
 
 
@@ -120,6 +122,8 @@ def main(argv=None):
                     help="'none' skips the no-plugin baseline arm and halves the sessions")
     ap.add_argument("--scaffold", action="store_true", help="let cases run their scaffold scripts")
     ap.add_argument("--publish", action="store_true", help="allow the CLI to publish the report to claude.ai")
+    ap.add_argument("--trust-plugin", action="store_true",
+                    help="answer the CLI's trust question for this folder; needed where nobody can answer it (no terminal)")
     ap.add_argument("--max-cost-usd", type=float, help="required for run: stop starting runs past this estimate")
     ap.add_argument("--confirm-paid", action="store_true", help="required for run: acknowledge the model calls are billed")
     args = ap.parse_args(argv)

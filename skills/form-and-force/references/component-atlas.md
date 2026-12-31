@@ -30,7 +30,7 @@ Where the kit has a tested implementation, the entry names it ("Kit part: `open-
 
 A few entries are **cross-references**: one line that points to the entry or reference that covers the component ("See …"), with its own severity and evidence, instead of repeating it.
 
-This file is for the parts that have to work: controls, forms, tables, states. There an alternative must earn every bit of complexity, and a conventional component that is the right answer is made excellent, not different. **What the site is remembered by is not looked up here.** For an opening, a way round, an index, a gallery or an ending, begin with [direction §4](direction.md) and the list of `kit.mjs look`; come back for its states and its keys.
+This file is for the parts that have to work: controls, forms, tables, states. There an alternative must earn every bit of complexity, and a conventional component that is the right answer is made excellent, not different. **What the site is remembered by is not looked up here.** For an opening, a way round, an index, a gallery or an ending, begin with [direction §2](direction.md) and the list of `kit.mjs look`; come back for its states and its keys.
 
 ## Contents
 

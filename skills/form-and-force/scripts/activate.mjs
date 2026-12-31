@@ -51,6 +51,8 @@ const ABROAD = new RegExp([
   String.raw`\b(?:sitios?\s+web|p[áa]ginas?\s+(?:web|de\s+(?:inicio|aterrizaje|destino))|tienda\s+(?:online|en\s+l[íi]nea)|portafolio)\b`,               // Spanish
   String.raw`\b(?:sites?\s+(?:web|internet|vitrine)|pages?\s+(?:web|d['’]accueil|d['’]atterrissage)|boutique\s+en\s+ligne)\b`,                           // French
   String.raw`\b(?:webseiten?|webauftritt|internetseiten?|internetauftritt|startseite|landingpages?|onlineshops?)\b`,                                    // German
+  // Many write "website" or "site" in their own language: "Mach mir eine Website", "Maak een website", "Fais-moi un site". The small word before it tells.
+  String.raw`(?<!\p{L})(?:(?:m?ein|uns(?:er)?)(?:e[nrms]?)?|een|mijn|onze|une?|mon|notre|uma?|meu|nosso)\s+(?:\p{L}+\s+){0,2}?(?:web\s?sites?|web\s?shops?|home\s?pages?|landing\s?pages?|portfolios?|sites?)(?!\p{L})`,
   String.raw`\b(?:sit[oi]\s+(?:web|internet)|sito|pagin[ae]\s+web|negozio\s+online|portfolio\s+online)\b`,                                            // Italian
   String.raw`\b(?:p[áa]ginas?\s+(?:web|inicial|de\s+(?:destino|entrada))|loja\s+(?:online|virtual)|s[íi]tio\s+web|webwinkel|websites?je)\b`,            // Portuguese, Dutch
   String.raw`\b(?:webbplats|webbsida|hemsida|hjemmesider?|nettsider?|nettsted|verkkosivu\p{L}*|kotisivu\p{L}*)`,                                         // Nordic
@@ -110,6 +112,8 @@ const NAMED_SECTION = new RegExp(String.raw`^\s*(?:(?:please\s+)?(?:design|build
 // "Add a testimonials section to my homepage", "Redesign the pricing on our landing page": the page is where the part goes, not what
 // is asked for. The words between the verb and the part (group 1) may not name a page: "a landing page with a hero" is a page.
 const PART_OF_PAGE = new RegExp(String.raw`\b(?:add|insert|put|place|include|design|build|make|create|give|${IMPROVE})\b([^.!?]{0,60}?)\b(?:section|hero|header|footer|nav(?:igation|bar)?|menu|gallery|faqs?|testimonials?|pricing(?:\s+table)?|timeline)\b[^.!?]{0,40}?\b(?:to|on|in|into|of|for)\s+(?:my|our|the|this|their)\s+(?:[\w'’-]+\s+){0,4}?${SURFACE}\b`, 'i');
+// "Add a testimonials section to src/pages/index.astro", "Add a pricing section": the page is a file, or goes without saying.
+const ADDED_SECTION = new RegExp(String.raw`\b(?:add|insert|put|place|include)\s+(?:(?:a|an|the|our|my|one|another)\s+)?(?:[\w-]+\s+){0,2}?(?:${KINDS}|cta|call[\s-]to[\s-]action|newsletter|logos?)\s+section\b(?:\s*[.!]?\s*$|[^.!?]{0,30}?\b(?:to|on|in|into|of)\s+\S*\.(?:html?|astro|[jt]sx|vue|svelte|php|liquid|erb)\b)`, 'i');
 const LONG = 1200;   // characters; past this a prompt is a document, and documents mention everything
 
 // Classify one prompt. Returns { kind, scope, why, sure }: sure is false when the words only raise the question.
@@ -159,6 +163,7 @@ function classifyWords(prompt) {
   if (NAMED_SECTION.test(p) && !whole && !has('improve')) return { kind: 'section', scope: 'M', why: 'one section, named' };
   const into = PART_OF_PAGE.exec(p);
   if (into && !RX.surface.test(into[1]) && !has('doc')) return { kind: 'section', scope: 'M', why: 'one part, for a page that is there' };
+  if (ADDED_SECTION.test(p) && !has('doc')) return { kind: 'section', scope: 'M', why: 'one section, for a page that is there' };
   if ((has('make') || opens) && has('surface') && !existing && !has('improve')) {
     if (has('part') && !whole) return { kind: 'section', scope: 'M', why: 'one part of a page' };
     return { kind: 'site', scope: scopeFor(), why: 'a site or page from scratch' };

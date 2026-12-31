@@ -20,6 +20,7 @@ const BEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'tooling', 'kit_overview
 const pick = (id, strips) => {
   if (BEST[id]) return BEST[id].map(([s, i]) => strips[s]?.frames[i]).filter(Boolean);
   const by = Object.fromEntries(strips.map((s) => [s.label, s.frames])), at = (f, ...k) => k.map((n) => f[Math.min(f.length - 1, Math.round(n * (f.length - 1)))]);
+  if (by['as it loads']) return by['in use'] ? [at(by['as it loads'], 1)[0], ...at(by['in use'], 0.4, 1)] : by.scrolled ? at(by.scrolled, 0.1, 0.5, 0.9) : at(by['as it loads'], 0.15, 0.5, 1);
   if (by['as the page loads']) return at(by['as the page loads'], 0.12, 0.45, 0.95);
   if (by['as it stands']) return [at(by['as it stands'], 1)[0], at(by['under a hand'], 0.5)[0], at(by.scrolled || by['under a hand'], by.scrolled ? 0.6 : 0.8)[0]];
   if (by['between two pages']) return at(by['between two pages'], 0, 0.45, 0.9);
@@ -39,16 +40,21 @@ try {
   await Promise.all(Array.from({ length: 6 }, async () => { while (todo.length) await one(todo.shift()); }));
   if (!failed) {
     // Sheets of about sixteen, cut only between two places.
-    const groups = [['opening', 'first'], ['work', 'story'], ['product', 'data', 'words'], ['between', 'way', 'ground', 'end']];
-    fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
-    for (const [n, places] of groups.entries()) {
+    const groups = [['opening', 'first'], ['work', 'story'], ['product', 'data', 'words'], ['between', 'way', 'ground', 'end']], tried = (e) => e.kind === 'idea';
+    // The experiments have a sheet of their own: they are looked at for what they could become, not for what they are.
+    const all = [...groups.map((places) => ({ name: places.join('-'), places, its: (e) => !tried(e) })), { name: 'experiments', places: ['opening', 'way', 'first', 'about', 'services', 'work', 'proof', 'action', 'end'], its: tried }];
+    fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true }); const index = {};
+    for (const [n, { name, places, its: here }] of all.entries()) {
       // A part that has a page to itself is shown once, under both names.
       const its = (e) => e.kind !== 'section' && CATALOG.entries.find((s) => s.kind === 'section' && pageOf(e.id) === path.join(SKILL, s.source)), told = new Set(CATALOG.entries.map((e) => its(e)?.id).filter(Boolean));
-      const cell = (e) => `<figure><figcaption><b>${e.id}</b> ${e.voice === 'loud' ? 'loud' : e.kind === 'section' ? 'page to read' : ''}${its(e) ? ` &nbsp;in the page <b>${its(e).id}</b>` : ''}</figcaption><div>${[0, 1, 2].map((i) => `<img src="data:image/jpeg;base64,${fs.readFileSync(path.join(KEEP, e.id, `${i}.jpg`)).toString('base64')}">`).join('')}</div></figure>`;
-      const html = `<style>body{margin:0;padding:10px 12px 14px;width:${WIDE * 6 + 26}px;background:#5f5f5f;color:#fff;font:500 14px/1.2 system-ui}h2{font:600 17px/1 system-ui;margin:14px 0 8px}main{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}figure{margin:0}figcaption{padding:0 0 3px}b{font-weight:700}div{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}img{display:block;width:100%}</style>${places.map((p) => `<h2>${PLACES[p][0]}</h2><main>${CATALOG.entries.filter((e) => e.place[0] === p && !told.has(e.id)).map(cell).join('')}</main>`).join('')}`;
-      const out = path.join(OUT, `${n + 1}-${places.join('-')}.jpg`); await renderHtml(browser, html, out, { quality: 74 }); console.log(`${path.relative(ROOT, out)}  ${Math.round(fs.statSync(out).size / 1024)} KB`);
+      const cell = (e) => `<figure data-id="${[e.id, its(e)?.id].filter(Boolean).join(' ')}"><figcaption><b>${e.id}</b> ${e.voice === 'loud' ? 'loud' : e.kind === 'section' ? 'page to read' : tried(e) ? PLACES[e.place[0]][0].toLowerCase() : ''}${its(e) ? ` &nbsp;in the page <b>${its(e).id}</b>` : ''}</figcaption><div>${[0, 1, 2].map((i) => `<img src="data:image/jpeg;base64,${fs.readFileSync(path.join(KEEP, e.id, `${i}.jpg`)).toString('base64')}">`).join('')}</div></figure>`;
+      const html = `<style>body{margin:0;padding:10px 12px 14px;width:${WIDE * 6 + 26}px;background:#5f5f5f;color:#fff;font:500 14px/1.2 system-ui}h2{font:600 17px/1 system-ui;margin:14px 0 8px}main{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}figure{margin:0}figcaption{padding:0 0 3px}b{font-weight:700}div{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}img{display:block;width:100%}</style>${here === tried ? `<h2>Experiments: built once, to think further</h2><main>${CATALOG.entries.filter(tried).map(cell).join('')}</main>` : places.map((p) => `<h2>${PLACES[p][0]}</h2><main>${CATALOG.entries.filter((e) => here(e) && e.place[0] === p && !told.has(e.id)).map(cell).join('')}</main>`).join('')}`;
+      const out = path.join(OUT, `${n + 1}-${name}.jpg`); await renderHtml(browser, html, out, { quality: 74 });
+      // Where each one's three pictures lie on the sheet: `kit.mjs for` and `find` cut them out and lay them beside their answers.
+      const page = await browser.newPage({ viewport: { width: 3200, height: 800 } }); await page.setContent(html, { waitUntil: 'load' }); index[path.basename(out)] = Object.fromEntries((await page.evaluate(() => [...document.querySelectorAll('figure')].map((f) => { const r = f.querySelector('div').getBoundingClientRect(); return [f.dataset.id, [r.left, r.top, r.width, r.height].map((v) => Math.round(v))]; }))).flatMap(([ids, box]) => ids.split(' ').map((id) => [id, box]))); await page.close();
+      console.log(`${path.relative(ROOT, out)}  ${Math.round(fs.statSync(out).size / 1024)} KB`);
     }
-    fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(Object.fromEntries(groups.map((g, n) => [`${n + 1}-${g.join('-')}.jpg`, CATALOG.entries.filter((e) => g.includes(e.place[0])).map((e) => e.id)])), null, 1) + '\n');
+    fs.writeFileSync(path.join(OUT, 'index.json'), `{\n${Object.entries(index).map(([f, ids]) => ` ${JSON.stringify(f)}: {\n${Object.entries(ids).map(([id, box]) => `  ${JSON.stringify(id)}: ${JSON.stringify(box)}`).join(',\n')}\n }`).join(',\n')}\n}\n`);
   }
 } finally { await browser.close(); await server.close(); }
 process.exit(failed ? 1 : 0);

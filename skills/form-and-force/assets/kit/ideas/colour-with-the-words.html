@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: colour-with-the-words</title>
+<!-- Kit idea "colour-with-the-words", an experiment to think from and not a part to install. A grey still life beside a text: reading the name of a pigment lets its colour run into the picture, and pressing the word takes it out again.
+     The engine: The picture is held once in grey and once more for each pigment with everything else cut away. A ragged front, a circle with four waves on its edge, grows from the side the word stands on and uncovers that layer. Words are marked by a line across the window, two thirds down. With a photograph the layers come from its hues, in a small shader.
+     A step on from Monet 100, by übernatural: a grey picture, then a coloured one. The words that each release one pigment are made here. node kit.mjs show colour-with-the-words says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#e4e3df}body{margin:0;color:#7a7975;font:400 clamp(34px,4.25vw,72px)/1.13 Newsreader,serif;letter-spacing:-.028em}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#p{padding:46vh 40px 56vh}p{margin:0 0 .8em}p i{font-style:normal;transition:color .5s}.r{color:#1d1c1a}
+button{font:inherit;letter-spacing:inherit;border:0;background:none;padding:0;color:inherit;cursor:pointer;transition:color .9s;text-align:left}button.in{color:var(--c)}:focus-visible{outline:2px solid #1d1c1a;outline-offset:3px}
+#pic{position:sticky;top:0;height:100vh}canvas{width:100%;height:100%;display:block}
+@media(max-width:760px){main{display:block}#pic{height:46vh;z-index:2}#p{padding:16vh 18px 50vh;font-size:33px}main{display:flex;flex-direction:column}#pic{order:-1}}
+</style></head>
+<body data-ff-idea="colour-with-the-words">
+<main><div id="p"></div><div id="pic"><canvas aria-hidden="true"></canvas></div></main>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('#pic'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d');
+const PIG={madder:'#b3261e',weld:'#c98a00',woad:'#24508f',malachite:'#1f7a57',ochre:'#b0602a'};
+const TX=['Every colour we sell was once a plant, a stone or a mistake.','The red is [madder], a root that has to lie in the ground for three years before it is worth the digging.','Yellow is [weld], cut in June. It smells of nothing and it stays for two hundred summers.','[Woad] goes into the vat green. It turns blue in the air, in front of you, while you hold it.','There is one green we do not grow. It is [malachite], ground by hand and slowly, because it pales if you hurry.','What is left is [ochre]. You wash the hill out of it.'];
+$('#p').innerHTML=TX.map(t=>'<p>'+t.replace(/\[(\w+)\]([.,]?)/g,(m,w,e)=>`<button data-p="${w.toLowerCase()}" style="--c:${PIG[w.toLowerCase()]}" aria-pressed="false">${w}</button>${e}`).split(/(<button.*?<\/button>)/).map(s=>s[0]==='<'?s:s.split(/(\s+)/).map(w=>w.trim()?`<i>${w}</i>`:w).join('')).join('')+'</p>').join('');
+const bs=[...document.querySelectorAll('button')],ws=[...document.querySelectorAll('#p i')],K=Object.keys(PIG),st={};K.forEach(k=>st[k]={v:0,t:0,off:0,o:[.2,.5]});
+// turned vessels: height along the side, radius
+const V=[{p:'ochre',x:.17,y:.77,s:1.02,f:[[0,.075],[.03,.082],[.2,.088],[.27,.06],[.32,.03],[.46,.026],[.47,.034],[.49,.034]]},{p:'woad',x:.37,y:.75,s:1.2,f:[[0,.05],[.02,.056],[.08,.07],[.2,.085],[.3,.07],[.36,.034],[.4,.028],[.44,.05],[.455,.054]]},{p:'madder',x:.6,y:.76,s:1.35,f:[[0,.062],[.02,.068],[.24,.066],[.29,.05],[.32,.024],[.44,.021],[.45,.03],[.465,.03]]},{p:'weld',x:.79,y:.785,s:1,f:[[0,.06],[.03,.078],[.12,.098],[.22,.09],[.3,.06],[.34,.054],[.37,.066]],h:1},{p:'malachite',x:.49,y:.87,s:1,f:[[0,.04],[.015,.046],[.03,.05],[.06,.098],[.1,.122],[.125,.128]]},{p:'madder',x:.255,y:.89,s:.9,f:[[0,.02],[.015,.045],[.05,.062],[.09,.055],[.105,.03],[.108,.012]]},{p:'weld',x:.73,y:.9,s:.86,f:[[0,.02],[.015,.044],[.05,.06],[.085,.052],[.1,.026],[.103,.01]]}];
+let W,H,A={},GR,U;const mk=()=>{const k=document.createElement('canvas');k.width=W;k.height=H;return k},rnd=i=>{const s=Math.sin(i*78.233)*43758.5;return s-Math.floor(s)};
+function vessel(g,v,col){const X=v.x*W,Y=v.y*H,u=U*v.s;const pt=v.f.map(([h,r])=>[h*u,r*u]),side=(s,go)=>{for(let i=1;i<pt.length;i++){const a=go?pt[i-1]:pt[pt.length-i],b=go?pt[i]:pt[pt.length-1-i],m=(a[0]+b[0])/2;g.bezierCurveTo(X+s*a[1],Y-m,X+s*b[1],Y-m,X+s*b[1],Y-b[0])}};
+ if(v.h){g.strokeStyle=col;g.lineWidth=u*.026;g.beginPath();g.ellipse(X+u*.1,Y-u*.23,u*.062,u*.085,.15,-1.5,1.6);g.stroke()}
+ g.beginPath();g.moveTo(X+pt[0][1],Y);side(1,true);const top=pt[pt.length-1];g.lineTo(X-top[1],Y-top[0]);side(-1,false);g.closePath();const mr=Math.max(...pt.map(p=>p[1])),l=g.createLinearGradient(X-mr,0,X+mr,0);[[0,-.12],[.22,.26],[.36,.34],[.6,-.04],[.86,-.4],[1,-.3]].forEach(([o,a])=>l.addColorStop(o,shade(col,a)));g.fillStyle=l;g.fill();g.save();g.clip();for(let i=0;i<260;i++){g.fillStyle=rnd(i)>.5?'#ffffff12':'#00000014';g.fillRect(X-mr+rnd(i+3)*mr*2,Y-rnd(i+7)*top[0],u*.03+rnd(i+1)*u*.07,1+rnd(i+5)*2)}g.fillStyle='#ffffff38';g.beginPath();g.ellipse(X-mr*.4,Y-top[0]*.42,mr*.07,top[0]*.2,.03,0,7);g.fill();g.restore();
+ if(top[1]>u*.02){g.beginPath();g.ellipse(X,Y-top[0],top[1],top[1]*.2,0,0,7);g.fillStyle=shade(col,-.55);g.fill();g.strokeStyle=shade(col,.35);g.lineWidth=u*.005;g.stroke()}}
+const hex=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),shade=(s,a)=>`rgb(${hex(s).map(v=>Math.round(a>0?v+(255-v)*a:v*(1+a)))})`;
+function build(){const d=Math.min(1.6,devicePixelRatio);W=cv.width=cv.clientWidth*d;H=cv.height=cv.clientHeight*d;U=Math.min(H*.98,W*1.15);K.forEach(k=>{A[k]=mk()});const base=mk(),b=base.getContext('2d');
+ const w=b.createLinearGradient(0,0,W,H*.7);w.addColorStop(0,'#d9d8d4');w.addColorStop(1,'#b9b8b4');b.fillStyle=w;b.fillRect(0,0,W,H);const t=b.createLinearGradient(0,H*.7,0,H);t.addColorStop(0,'#a3a29e');t.addColorStop(1,'#c6c5c0');b.fillStyle=t;b.fillRect(0,H*.7,W,H);for(let i=0;i<900;i++){b.fillStyle=rnd(i)>.5?'#ffffff16':'#00000010';b.fillRect(rnd(i+2)*W,rnd(i+4)*H,30+rnd(i+6)*W*.12,1+rnd(i)*2.6)}
+ const order=[...V].sort((a,z)=>a.y-z.y);order.forEach(v=>{const u=U*v.s,r=Math.max(...v.f.map(f=>f[1]))*u,X=v.x*W,Y=v.y*H;b.save();b.globalAlpha=.34;b.fillStyle='#23221f';b.beginPath();b.ellipse(X+r*1.25,Y+r*.02,r*2,r*.24,0,0,7);b.fill();b.restore()});
+ // ground colours belong to pigments too: the table is ochre, the wall takes a breath of woad
+ const oc=A.ochre.getContext('2d');oc.fillStyle='#c98654';oc.globalAlpha=.8;oc.fillRect(0,H*.7,W,H);const wo=A.woad.getContext('2d');wo.globalAlpha=.42;wo.fillStyle='#8fa9c9';wo.fillRect(0,0,W,H*.7);wo.globalAlpha=1;oc.globalAlpha=1;
+ order.forEach((v,i)=>{vessel(b,v,PIG[v.p]);K.forEach(k=>{const g=A[k].getContext('2d');if(k===v.p){vessel(g,v,PIG[k])}else{g.globalCompositeOperation='destination-out';vessel(g,v,'#000000');g.globalCompositeOperation='source-over'}})});
+ GR=mk();const g=GR.getContext('2d');g.filter='grayscale(1) contrast(.86) brightness(1.12)';g.drawImage(base,0,0);g.filter='none';
+ if(!('filter'in CanvasRenderingContext2D.prototype)){const q=g.getImageData(0,0,W,H),a=q.data;for(let i=0;i<a.length;i+=4){const m=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=a[i+1]=a[i+2]=m}g.putImageData(q,0,0)}
+}
+function front(g,o,r,seed,t){g.beginPath();for(let i=0;i<=72;i++){const a=i/72*6.2832,n=1+.16*Math.sin(a*3+seed)+.09*Math.sin(a*7+seed*2.1+t)+.05*Math.sin(a*17+seed*3.3)+.025*Math.sin(a*39+seed),x=o[0]*W+Math.cos(a)*r*n,y=o[1]*H+Math.sin(a)*r*n;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()}
+function draw(t){c.globalAlpha=1;c.drawImage(GR,0,0);K.forEach((k,i)=>{const s=st[k];if(s.v<.004)return;const r=s.v*Math.hypot(W,H)*1.25,h=t/2600*(still?0:1);c.save();front(c,s.o,r*1.02+4,i*2+1,h);c.clip();c.globalAlpha=.55;c.drawImage(A[k],0,0);c.restore();c.save();front(c,s.o,Math.max(0,r*.985-3),i*2+1,h);c.clip();c.drawImage(A[k],0,0);c.restore()})}
+function read(){const line=innerHeight*(innerWidth<760?.8:.62),pr=cv.getBoundingClientRect();ws.forEach(w=>w.classList.toggle('r',still||w.getBoundingClientRect().top<line));bs.forEach(b=>{const s=st[b.dataset.p],r=b.getBoundingClientRect(),on=(still||r.top+r.height/2<line)&&!s.off;if(on&&!s.t){s.o=innerWidth<760?[(r.left+r.width/2)/innerWidth,1.02]:[-.02,Math.min(.95,Math.max(.05,(r.top+r.height/2)/innerHeight))]}s.t=on?1:0;b.classList.toggle('in',on);b.setAttribute('aria-pressed',on)})}
+bs.forEach(b=>b.onclick=()=>{const s=st[b.dataset.p];s.off=!s.off;read();if(still){K.forEach(k=>st[k].v=st[k].t);draw(0)}});
+build();read();addEventListener('resize',()=>{build();read();still&&draw(0)});addEventListener('scroll',read,{passive:true});let tl=0;if(still){K.forEach(k=>st[k].v=st[k].t);draw(0)}else requestAnimationFrame(function f(t){const dt=Math.min(.04,(t-tl)/1000);tl=t;let mv=0;K.forEach(k=>{const s=st[k],d=s.t-s.v;if(Math.abs(d)>.001){s.v+=Math.sign(d)*Math.min(Math.abs(d),dt*(s.t?.5:.9));mv=1}});if(mv||t%900<20||!f.n){f.n=1;draw(t)}requestAnimationFrame(f)});
+}</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: stem-fan</title>
+<!-- Kit idea "stem-fan", an experiment to think from and not a part to install. Each finished garden is one thin stem of a great umbel; choosing a service makes its own stems stand up and name themselves while the others lean away.
+     The engine: Every stem has three numbers, angle, length and bend, with a home for each and a second goal when its service is chosen. The angle is a spring of its own stiffness, so the bunch opens unevenly. The names are drawn along the last direction of the stem and turned over on the left half.
+     A step on from Quynh Folio, by Quynh Cao: a fan of stems that is a clock. Services, jobs and their names at the tips are made here. node kit.mjs show stem-fan says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#ebe3cc;color:#17432b;font:400 18px/1.4 Literata,serif}canvas{position:fixed;inset:0;width:100%;height:100%}
+ul{position:fixed;left:34px;top:50%;translate:0 -54%;list-style:none;margin:0;padding:0}button{font:400 clamp(38px,5.4vw,92px)/1.08 Literata,serif;letter-spacing:-.045em;color:inherit;background:none;border:0;padding:.02em 0;cursor:pointer;text-align:left;transition:color .3s,translate .6s cubic-bezier(.16,1,.3,1)}ul.any button{color:#17432b66}button:is(:hover,[aria-pressed=true]){color:#17432b!important;translate:.18em 0}button:focus-visible{outline:2px solid #17432b;outline-offset:2px}
+p{position:fixed;left:36px;bottom:26px;margin:0;max-width:34ch;min-height:2.8em}header{position:fixed;left:36px;top:24px;font-weight:500}
+@media(max-width:760px){ul{left:18px;top:64px;translate:none}button{font-size:38px}p{left:0;right:0;bottom:0;max-width:none;padding:10px 18px 12px;background:#ebe3cc;font-size:16px}header{left:18px;top:18px}}
+</style></head>
+<body data-ff-idea="stem-fan">
+<canvas aria-hidden="true"></canvas><header>Umbel, garden makers since 2009</header><ul></ul><p aria-live="polite"></p>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('canvas'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d');
+const S=[['Small gardens','Nothing over forty square metres. The work is all in what you leave out.','Orchard Row,Pemberton,Two Steps,The Slip,Fernlea,Back of the Bakery,Ada’s,No. 9,Coalhole,Laundry Yard,Mews End,The Triangle,Kiln Lane,Prior’s,Little Acre,Tin House,Saltbox,Alder Court,Half Moon'],['Roofs','Thin soil, hard wind and the best light in the city.','Linen Works,St Anne’s,Pier House,Gasholder,Meridian,The Depot,Tollgate,Foundry,Atlas,Signal Box'],['Walled gardens','We rebuild the wall first and wait a winter.','Harrow Hall,Easton,Priory,Kelda,Marl,The Abbot’s,Long Barn,Whitcombe,Overy,Sallow,Thorne,Lowick,Old Rectory,Applegarth'],['Street trees','Planted at night, watered by the neighbours.','Canal St,Union Sq,Baker’s Hill,Station Rd,Quayside,Ropewalk,Lamb St,Market,Vine St,Chapel,Temple,Fleece Yard,North Parade,Albion,Mill Rd,Tanner St']];
+const T=[];const max=Math.max(...S.map(s=>s[2].split(',').length));S.forEach((s,k)=>s[2].split(',').forEach((n,i,a)=>T.push({k,i,n,c:a.length})));T.forEach((o,i)=>o.key=Math.sin(i*12.9898)*43758.5%1);T.sort((a,b)=>a.key-b.key);const N=T.length,rnd=i=>{const s=Math.sin(i*78.233)*43758.5;return s-Math.floor(s)};
+T.forEach((o,i)=>{o.home=(i/(N-1)-.5)*3.02;o.r0=.8+rnd(i)*.2;o.b0=(rnd(i+50)-.5)*.5;o.a=0;o.v=0;o.r=.02;o.b=o.b0;o.m=0;o.d=Math.abs(i/(N-1)-.5)*600+rnd(i+9)*260});
+const ul=$('ul');ul.innerHTML=S.map(s=>`<li><button aria-pressed="false">${s[0]}</button></li>`).join('');const B=[...document.querySelectorAll('button')],txt=$('p');txt.textContent=`One stem for every garden we have finished. There are ${N}.`;
+let sel=-1,pin=-1,W,H,X,Y,R,ph,cnt=N,tl=0,t0=0;
+const fit=()=>{const d=Math.min(2,devicePixelRatio);W=innerWidth;H=innerHeight;ph=W<760;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);X=ph?W*.5:W*.675;Y=ph?H*.83:H*.9;R=ph?W*.44:Math.min(H*.7,W*.275)};
+function pick(k){if(k===sel)return;sel=k;ul.classList.toggle('any',k>-1);B.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));txt.textContent=k<0?`One stem for every garden we have finished. There are ${N}.`:S[k][1];if(still)snap()}
+B.forEach((b,i)=>{b.onpointerenter=e=>e.pointerType==='mouse'&&pick(i);b.onpointerleave=()=>pick(pin);b.onfocus=()=>pick(i);b.onblur=()=>pick(pin);b.onclick=()=>{pin=pin===i?-1:i;pick(pin<0&&!b.matches(':hover')?-1:i)}});
+const goal=o=>{if(sel<0)return[o.home,o.r0,o.b0,0];if(o.k===sel){const w=Math.min(1.5,o.c*.088);return[(o.i/(o.c-1)-.5)*w,.86+(o.i%2)*.035,(o.i/(o.c-1)-.5)*.1,1]}const s=Math.sign(o.home)||1;return[s*(1.08+Math.abs(o.home)*.42),o.r0*.86,o.b0*1.4+s*.4,-1]};
+const snap=()=>{T.forEach(o=>{const g=goal(o);[o.a,o.r,o.b,o.m]=g});draw(1e6)};
+function draw(t){c.clearRect(0,0,W,H);c.lineCap='round';const wind=still?0:Math.sin(t/1700)*.012;
+ // the stalk they all spring from
+ c.strokeStyle='#17432b';c.lineWidth=ph?3:5;c.beginPath();c.moveTo(X+R*.07,H+10);c.quadraticCurveTo(X+R*.05,Y+R*.1,X,Y);c.stroke();
+ [...T].sort((a,b)=>a.m-b.m).forEach(o=>{const on=Math.max(0,o.m),off=Math.max(0,-o.m),a=o.a+wind*(1+o.b*3),L=R*o.r,tx=X+Math.sin(a)*L,ty=Y-Math.cos(a)*L,mx=X+Math.sin(a*.55+o.b*.5)*L*.55,my=Y-Math.cos(a*.55+o.b*.5)*L*.55;c.globalAlpha=1-off*.72;c.strokeStyle='#17432b';c.lineWidth=(ph?.8:1.05)+on*.8;c.beginPath();c.moveTo(X,Y);c.quadraticCurveTo(mx,my,tx,ty);c.stroke();
+  // the small umbel at the tip
+  const dir=Math.atan2(ty-my,tx-mx),q=R*.052*(.35+.65*Math.min(1,o.r/o.r0*1.05)),n=9;c.lineWidth=.8+on*.3;c.fillStyle=on>.5?'#f0a100':'#17432b';for(let i=0;i<n;i++){const u=dir+(i/(n-1)-.5)*2.3,l=q*(1+.12*Math.cos(i*2.1)),x=tx+Math.cos(u)*l,y=ty+Math.sin(u)*l;c.beginPath();c.moveTo(tx,ty);c.lineTo(x,y);c.stroke();c.beginPath();c.arc(x,y,(ph?1.5:2.1)+on*(ph?1:2.1),0,7);c.fill()}
+  if(on>.6&&!(ph&&o.c>12&&o.i%2)){c.globalAlpha=(on-.6)*2.5;c.fillStyle='#17432b';c.font=`500 ${ph?12:15}px Literata`;c.save();c.translate(tx+Math.cos(dir)*(q+(ph?6:10)),ty+Math.sin(dir)*(q+(ph?6:10)));const flip=Math.cos(dir)<0;c.rotate(flip?dir+Math.PI:dir);c.textAlign=flip?'right':'left';c.textBaseline='middle';c.fillText(o.n,0,0);c.restore()}c.globalAlpha=1});
+ const goalN=sel<0?N:S[sel][2].split(',').length;cnt+=(goalN-cnt)*(still?1:.14);c.fillStyle='#ebe3cc';c.beginPath();c.arc(X,Y,R*.125,0,7);c.fill();c.strokeStyle='#17432b';c.lineWidth=1.5;c.stroke();c.fillStyle='#17432b';c.font=`500 ${R*.13}px Literata`;c.textAlign='center';c.textBaseline='middle';c.fillText(Math.round(cnt),X,Y+R*.008)}
+fit();document.fonts.ready.then(()=>{if(still){snap();addEventListener('resize',()=>{fit();snap()})}else{addEventListener('resize',fit);requestAnimationFrame(function f(t){t0||=t;const dt=Math.min(.03,(t-tl)/1000);tl=t;T.forEach((o,i)=>{if(t-t0<o.d)return;const g=goal(o);o.v+=((g[0]-o.a)*(44+rnd(i)*26)-o.v*8.6)*dt;o.a+=o.v*dt;const e=1-Math.exp(-dt*(4+rnd(i+3)*2));o.r+=(g[1]-o.r)*e;o.b+=(g[2]-o.b)*e;o.m+=(g[3]-o.m)*e});draw(t);requestAnimationFrame(f)})}});
+}</script>
+</body>
+</html>

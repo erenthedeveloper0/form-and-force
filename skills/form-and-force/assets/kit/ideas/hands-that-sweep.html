@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: hands-that-sweep</title>
+<!-- Kit idea "hands-that-sweep", an experiment to think from and not a part to install. A wall clock with real hands that push a heap of numbered tokens round, one for everybody who is coming; pressing the button drops yours in.
+     The engine: Round bodies with position physics at 160 steps a second: move, then push overlapping pairs apart three times. A hand is a line with a thickness that pushes whatever it meets. The second hand is quickened to eleven seconds a round so that something happens while one looks.
+     A step on from Loopsii, by Stas Bondar, read about in the maker's article: the hands of a clock push a number. The tokens and the one that is yours are made here. node kit.mjs show hands-that-sweep says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#f6b79a;color:#1c1a2e;font:400 20px/1.4 "Hanken Grotesk",sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%}
+#l{position:fixed;left:34px;top:50%;translate:0 -50%;width:42vw}h2{font:500 min(7.7vw,14.5vh)/.94 Besley,serif;letter-spacing:-.045em;margin:0 0 20px}p{margin:0 0 26px;max-width:27em}p b{font-weight:600;font-variant-numeric:tabular-nums}button{font:600 22px/1 "Hanken Grotesk",sans-serif;color:#fff;background:#e0371f;border:0;padding:22px 30px;cursor:pointer;border-radius:0}button:hover{background:#1c1a2e}button:focus-visible{outline:3px solid #1c1a2e;outline-offset:4px}
+@media(max-width:760px){#l{left:18px;right:18px;width:auto;top:auto;bottom:18px;translate:none}h2{font-size:12.4vw;margin-bottom:8px}p{font-size:17px;margin-bottom:14px}button{width:100%}}
+</style></head>
+<body data-ff-idea="hands-that-sweep">
+<canvas aria-hidden="true"></canvas><div id="l"><h2>Dinner is at eight</h2><p aria-live="polite"><b id="n">84</b> of 120 chairs are taken. Every token in the clock is somebody who is coming.</p><button>Take a chair</button></div>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('canvas'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d'),COL=[['#d8a548','#8a5c14'],['#f2ead8','#a8987a'],['#26324f','#0d1426'],['#3f7d6a','#1c4438'],['#d8a548','#8a5c14']];
+let W,H,ph,X,Y,R,rb,B=[],n=84,tl=0,mx=-999,my=0,pmx=0,pmy=0,sec=0,face;
+function fit(){const d=Math.min(2,devicePixelRatio),oR=R,oX=X,oY=Y;W=innerWidth;H=innerHeight;ph=W<760;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);R=ph?Math.min(W*.46,H*.29):Math.min(H*.455,W*.27);X=ph?W/2:W*.725;Y=ph?R+18:H/2;rb=R*.86;if(oR)B.forEach(b=>{b.x=X+(b.x-oX)*R/oR;b.y=Y+(b.y-oY)*R/oR;b.px=b.x;b.py=b.y;b.r=b.k*R});
+ // the enamel face is painted once
+ face=document.createElement('canvas');face.width=face.height=Math.ceil(R*2.2*d);const g=face.getContext('2d');g.scale(d,d);g.translate(R*1.1,R*1.1);let q=g.createLinearGradient(-R,-R,R,R);q.addColorStop(0,'#3a3f58');q.addColorStop(.4,'#141626');q.addColorStop(1,'#05060d');g.fillStyle=q;g.beginPath();g.arc(0,0,R*1.0,0,7);g.fill();g.strokeStyle='#ffffff30';g.lineWidth=2;g.beginPath();g.arc(0,0,R*.965,2.6,4.9);g.stroke();q=g.createRadialGradient(-R*.2,-R*.25,R*.1,0,0,R*.9);q.addColorStop(0,'#fffdf6');q.addColorStop(1,'#efe6d3');g.fillStyle=q;g.beginPath();g.arc(0,0,rb,0,7);g.fill();g.fillStyle='#1c1a2e';for(let i=0;i<60;i++){g.save();g.rotate(i*Math.PI/30);g.fillRect(-(i%5?1:3),-rb*.97,i%5?2:6,rb*(i%5?.03:.05));g.restore()}g.font=`500 ${R*.19}px Besley`;g.textAlign='center';g.textBaseline='middle';for(let i=1;i<13;i++){const a=i*Math.PI/6-Math.PI/2;g.fillText(i,Math.cos(a)*rb*.79,Math.sin(a)*rb*.79+R*.008)}g.font=`600 ${R*.05}px "Hanken Grotesk"`;g.fillText('The Long Table',0,-rb*.36)}
+const add=(x,y,mine)=>{const k=mine?.078:.054+((B.length*7)%5)*.0045;B.push({x,y,px:x,py:y,k,r:k*R,a:Math.random()*6,w:0,c:mine?['#e0371f','#7e1407']:COL[B.length%5],id:B.length+1,mine})};
+const hands=t=>{const d=new Date,m=d.getMinutes()+d.getSeconds()/60,h=d.getHours()%12+m/60;return[[h*Math.PI/6-Math.PI/2,.5,.03],[m*Math.PI/30-Math.PI/2,.74,.022],[sec-Math.PI/2,.80,.012]].map(([a,l,w])=>({a,l:l*R,w:w*R,x0:X-Math.cos(a)*R*.14,y0:Y-Math.sin(a)*R*.14,x1:X+Math.cos(a)*l*R,y1:Y+Math.sin(a)*l*R}))};
+function step(h){const HN=hands();for(const b of B){let vx=(b.x-b.px)*.997,vy=(b.y-b.py)*.997;const s=Math.hypot(vx,vy),mxv=R*.03;if(s>mxv){vx*=mxv/s;vy*=mxv/s}b.px=b.x;b.py=b.y;b.x+=vx;b.y+=vy+R*4.2*h*h}
+ for(let it=0;it<3;it++){for(let i=0;i<B.length;i++){const a=B[i];for(let j=i+1;j<B.length;j++){const b=B[j],dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r;if(dx>m||dx<-m||dy>m||dy<-m)continue;const q=dx*dx+dy*dy;if(q<m*m&&q>.0001){const l=Math.sqrt(q),o=(m-l)/l*.5;a.x-=dx*o;a.y-=dy*o;b.x+=dx*o;b.y+=dy*o;
+    // a little friction between two tokens
+    const tx=-dy/l,ty=dx/l,rv=((b.x-b.px)-(a.x-a.px))*tx+((b.y-b.py)-(a.y-a.py))*ty,f=rv*.06;a.x+=tx*f;a.y+=ty*f;b.x-=tx*f;b.y-=ty*f}}
+   for(const g of HN){const ux=g.x1-g.x0,uy=g.y1-g.y0,L=ux*ux+uy*uy,k=Math.max(0,Math.min(1,((a.x-g.x0)*ux+(a.y-g.y0)*uy)/L)),dx=a.x-g.x0-ux*k,dy=a.y-g.y0-uy*k,l=Math.hypot(dx,dy)||.01,m=a.r+g.w;if(l<m){a.x+=dx/l*(m-l);a.y+=dy/l*(m-l)}}
+   {const dx=a.x-mx,dy=a.y-my,l=Math.hypot(dx,dy),m=a.r+R*.09;if(l<m&&l>.01){a.x+=dx/l*(m-l)*.6;a.y+=dy/l*(m-l)*.6}}
+   {const dx=a.x-X,dy=a.y-Y,l=Math.hypot(dx,dy),m=rb-a.r-2;if(l>m&&a.in!==0){a.x=X+dx/l*m;a.y=Y+dy/l*m;const tx=-dy/l,ty=dx/l,v=(a.x-a.px)*tx+(a.y-a.py)*ty;a.px+=tx*v*.05;a.py+=ty*v*.05}}}}
+ for(const b of B)if(b.in===0&&Math.hypot(b.x-X,b.y-Y)<rb-b.r)b.in=1}
+function hand(g,col,tail){c.save();c.translate(X,Y);c.rotate(g.a);c.shadowColor='#0005';c.shadowBlur=R*.02;c.shadowOffsetY=R*.018;c.fillStyle=col;c.beginPath();if(tail){c.moveTo(-R*.2,-g.w*.8);c.lineTo(g.l,-g.w*.35);c.lineTo(g.l,g.w*.35);c.lineTo(-R*.2,g.w*.8);c.closePath();c.arc(-R*.16,0,R*.035,0,7)}else{c.moveTo(-R*.13,-g.w*.8);c.lineTo(g.l*.62,-g.w*1.05);c.quadraticCurveTo(g.l*.76,-g.w*2.1,g.l*.84,-g.w*.5);c.lineTo(g.l,0);c.lineTo(g.l*.84,g.w*.5);c.quadraticCurveTo(g.l*.76,g.w*2.1,g.l*.62,g.w*1.05);c.lineTo(-R*.13,g.w*.8);c.closePath()}c.fill();c.restore()}
+function draw(){c.clearRect(0,0,W,H);c.fillStyle='#c9764f55';c.beginPath();c.ellipse(X+R*.09,Y+R*.12,R,R,0,0,7);c.fill();c.drawImage(face,X-R*1.1,Y-R*1.1,R*2.2,R*2.2);
+ for(const b of B){c.save();c.translate(b.x,b.y);c.fillStyle='#1c1a2e44';c.beginPath();c.arc(b.r*.1,b.r*.18,b.r,0,7);c.fill();c.rotate(b.a);c.fillStyle=b.c[1];c.beginPath();c.arc(0,0,b.r,0,7);c.fill();c.fillStyle=b.c[0];c.beginPath();c.arc(0,-b.r*.05,b.r*.93,0,7);c.fill();c.strokeStyle=b.c[1];c.lineWidth=b.r*.07;c.beginPath();c.arc(0,-b.r*.05,b.r*.73,0,7);c.stroke();c.fillStyle=b.mine||b.c[0]==='#26324f'||b.c[0]==='#3f7d6a'?'#fff4dc':b.c[1];c.font=`700 ${b.r*(b.id>99?.62:.8)}px Besley`;c.textAlign='center';c.textBaseline='middle';c.fillText(b.id,0,0);c.restore();c.strokeStyle='#ffffff66';c.lineWidth=b.r*.09;c.beginPath();c.arc(b.x,b.y,b.r*.86,3.5,4.6);c.stroke()}
+ const g=hands();hand(g[0],'#1c2f86');hand(g[1],'#1c2f86');hand(g[2],'#e0371f',1);c.fillStyle='#e0371f';c.beginPath();c.arc(X,Y,R*.036,0,7);c.fill();c.fillStyle='#fff8';c.beginPath();c.arc(X-R*.01,Y-R*.012,R*.01,0,7);c.fill();
+ c.save();c.beginPath();c.arc(X,Y,rb,0,7);c.clip();c.fillStyle='#ffffff1c';c.beginPath();c.ellipse(X-R*.42,Y-R*.5,R*.72,R*.36,-.75,0,7);c.fill();c.restore()}
+$('button').onclick=()=>{if(n>=120)return;n++;$('#n').textContent=n;add(X+(Math.random()-.5)*R*.3,Y-rb*.78,1);const b=B[B.length-1];b.py=b.y-R*.012;$('button').textContent=n>=120?'The table is full':'Chair '+n+' is yours. Bring someone?';if(still){for(let i=0;i<900;i++)step(1/160);draw()}};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){mx=e.clientX;my=e.clientY}});addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')mx=-999});
+document.fonts.ready.then(()=>document.fonts.load('500 20px Besley')).then(()=>{fit();for(let i=0;i<84;i++){const a=i*2.4,q=Math.sqrt(i/84)*rb*.72;add(X+Math.cos(a)*q,Y-R*.1+Math.sin(a)*q)}sec=new Date().getSeconds()*Math.PI/30;const pre=still?1400:500;for(let i=0;i<pre;i++)step(1/160);draw();addEventListener('resize',()=>{fit();still&&draw()});if(still)return;let acc=0;requestAnimationFrame(function f(t){const dt=Math.min(.034,(t-tl)/1000);tl=t;acc+=dt;while(acc>1/160){acc-=1/160;sec+=Math.PI*2/11/160;step(1/160)}for(const b of B){const vx=b.x-b.px;b.w+=(vx*.9/b.r-b.w)*.2;b.a+=b.w}draw();requestAnimationFrame(f)})});
+}</script>
+</body>
+</html>

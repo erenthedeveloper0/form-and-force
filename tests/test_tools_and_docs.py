@@ -374,7 +374,7 @@ class Counts(Temp):
         write(root, f"{skill}/scripts/new_tool.mjs", "#!/usr/bin/env node\n")
         write(root, f"{skill}/scripts/new_shared.mjs", "export const x = 1;\n")
         data = json.loads(read(root, f"{skill}/scripts/catalog.json"))
-        data["entries"] += [{"id": f"new-{kind}", "kind": kind, "job": "New."} for kind in ("moment", "surface", "section")]
+        data["entries"] += [{"id": f"new-{kind}", "kind": kind, "job": "New."} for kind in ("moment", "surface", "section")] + [{"id": "new-idea", "kind": "idea", "does": "New.", "principle": "New.", "weak": "New."}]
         write(root, f"{skill}/scripts/catalog.json", json.dumps(data))
         data = json.loads(read(root, f"{skill}/library/index.json"))
         data["sites"].append({**data["sites"][0], "id": "new", "screens": data["sites"][0]["screens"][:1]})
@@ -384,13 +384,13 @@ class Counts(Temp):
         write(root, f"{skill}/library/moves.json", json.dumps(data))
         stale = self.sync(root, "--check")
         self.assertEqual(stale.returncode, 1)
-        for name in ("references", "tools", "sites", "screens", "moves", "kit"):
+        for name in ("references", "tools", "sites", "screens", "moves", "kit", "ideas"):
             self.assertIn(f"STALE README.md: {name}\n", stale.stdout)
         self.assertIn("STALE docs/reference/tools.md: shared-modules\n", stale.stdout)
         self.assertEqual(self.sync(root).returncode, 0)
         self.assertEqual(self.sync(root, "--check").returncode, 0)
         shown = dict(re.findall(r'<span data-count="([a-z-]+)">(\d+)</span>', read(root, "README.md") + read(root, "docs/reference/tools.md")))
-        after = {**{k: n + 1 for k, n in before.items()}, "kit": before["kit"] + 3, "patterns": before["patterns"]}
+        after = {**{k: n + 1 for k, n in before.items()}, "kit": before["kit"] + 4, "patterns": before["patterns"]}
         self.assertEqual({k: int(v) for k, v in shown.items()}, {k: after[k] for k in shown})
 
     def test_a_number_changed_by_hand_or_an_unknown_count_fails_the_check(self):

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marl Street Baths: seven rooms in one line, each warmer than the last</title>
+<meta name="description" content="A public bath whose seven rooms stand in one line, from 18 to 48 degrees. The last door leads out into the yard.">
+<meta name="theme-color" content="#d9ddd3">
+<link rel="preload" href="fonts/Federo-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='wait'</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="building" aria-hidden="true"></canvas>
+
+<nav class="glass" aria-label="Rooms, by temperature">
+  <ul>
+    <li style="--t:48"><a href="#steam"><b>48°</b> <span>Steam</span></a></li>
+    <li style="--t:42"><a href="#hot"><b>42°</b> <span>Hot pool</span></a></li>
+    <li style="--t:38"><a href="#salt"><b>38°</b> <span>Salt pool</span></a></li>
+    <li style="--t:34"><a href="#warm"><b>34°</b> <span>Warm pool</span></a></li>
+    <li style="--t:28"><a href="#long"><b>28°</b> <span>Long pool</span></a></li>
+    <li style="--t:24"><a href="#wash"><b>24°</b> <span>Wash room</span></a></li>
+    <li style="--t:18"><a href="#entrance"><b>18°</b> <span>Entrance</span></a></li>
+    <li style="--t:4"><a href="#yard"><b>4°</b> <span>Yard</span></a></li>
+  </ul>
+  <i class="mercury" aria-hidden="true"></i>
+</nav>
+
+<main>
+<section id="entrance"><div class="words">
+  <div class="wall left"><h1>Marl Street <span>Baths</span></h1></div>
+  <div class="wall right"><p>Seven rooms in one line, each warmer than the last. The door at the far end leads outside.</p><p>Every day from 7 to 22.<br>£12, for as long as you like.</p><p><a href="#wash">Come in</a></p></div>
+</div></section>
+<section id="wash"><div class="words">
+  <div class="wall left"><h2>Wash room</h2></div>
+  <div class="wall right"><p>Shoes stay here. Take a hook, a basin and a piece of soap. Sit on the stool, pour, scrub, pour.</p><p>There are forty hooks. When they are full, we close the front door until somebody goes home.</p></div>
+</div></section>
+<section id="long"><div class="words">
+  <div class="wall left"><h2>Long pool</h2><p>Twelve metres, and up to your chest. There are no lanes and there is no clock. Swim to the other side.</p></div>
+</div></section>
+<section id="warm"><div class="words">
+  <div class="wall right"><h2>Warm pool</h2><p>Thirty-four degrees is as warm as your skin. After a while you cannot tell where you stop and the water begins.</p></div>
+</div></section>
+<section id="salt"><div class="words">
+  <div class="wall left"><h2>Salt pool</h2><p>There is so much salt in it that you cannot sink. Lie down on the water. Do not shave the day before.</p></div>
+</div></section>
+<section id="hot"><div class="words">
+  <div class="wall right"><h2>Hot pool</h2><p>Five minutes, then out. Not if you are pregnant or have a weak heart.</p></div>
+</div></section>
+<section id="steam"><div class="words">
+  <div class="wall left"><h2>Steam</h2><p>There is a door at the end of this room. Wave your hand.</p></div>
+</div></section>
+<section id="yard">
+  <div class="snow"><h2>Yard</h2><p>Four degrees. Stand here until you are cold, and then go back in the way you came. That is the whole idea.</p>
+  <dl><div><dt>Where</dt><dd>9 Marl Street, behind the tram depot</dd></div><div><dt>When</dt><dd>Every day from 7 to 22, last ticket at 20.30</dd></div><div><dt>How much</dt><dd>£12, under sixteen £6. You pay at the door, there is no booking.</dd></div><div><dt>Bring</dt><dd>A towel</dd></div></dl>
+  <p><a href="#hot">Back into the warm</a></p>
+  <p class="note">Marl Street Baths is a sample, made to show Form &amp; Force. There is no such bath, which is a pity.</p></div>
+</section>
+</main>
+<script src="building.js"></script>
+</body>
+</html>

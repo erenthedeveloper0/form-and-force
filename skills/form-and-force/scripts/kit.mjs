@@ -2,16 +2,21 @@
 // SPDX-License-Identifier: MIT
 // The kit: hard parts that already work, for when one of them is better than what would be written by hand.
 //
-// Two kinds of entry. A *part* (a moment or a surface: motion, WebGL, a held scene, a lit 3D stage) is a file that has been played
+// Three kinds of entry. A *part* (a moment or a surface: motion, WebGL, a held scene, a lit 3D stage) is a file that has been played
 // at two widths, with reduced motion and after destroy; `add` copies it into the project, which owns it from then on.
 // A *page to read* (a section) shows one unusual way to put something, with its markup and styles in
-// one file: open it, look at it, take what serves. Nothing here has a look: words, pictures, type and colour are yours.
+// one file: open it, look at it, take what serves. An *experiment* (an idea) was built once to see whether it holds: how its engine
+// works, what else it could be, what is weak in it. It is thought further and built anew, never installed.
+// Nothing here has a look: words, pictures, type and colour are yours.
 //
 // Usage:
 //   node kit.mjs look                              the whole kit at a glance: what every entry does, by its place in a page, and pictures
-//   node kit.mjs find "<what should happen>" ["<the next one>" …] [--n 6] [--kind moment|surface|section] [--json]
+//   node kit.mjs find "<what should happen>" ["<the next one>" …] [--n 6] [--kind moment|surface|section|idea] [--json]
 //                                                  the nearest entries, a line each; several needs at once: every screen and seam of a plan
-//   node kit.mjs show <id>                         what it does, markup, options, needs, still and narrow behaviour, and the file to read
+//   node kit.mjs for "<subject: what it does, how it should feel>" ["<the next direction>" …] [--n 4] [--json]
+//                                                  what here could carry such an idea: found by what a thing stands for, not by what it does
+//   node kit.mjs show <id>                         what it does, markup, options, needs, still and narrow behaviour, and the file to read;
+//                                                  of an experiment its engine, its weak points and what else it could be
 //   node kit.mjs look <id…> [--fresh]              it moving, as a row of pictures from the kit's own page: look before you take
 //   node kit.mjs add <part…> [--to <dir>]          copy the loader and these parts (default: public/ff-kit, else ff-kit)
 //   node kit.mjs check <url|file|dir> [--widths 1440,390] [--json] [--out <dir>]
@@ -19,6 +24,7 @@
 //                                                  under reduced motion), surfaces draw, destroy leaves nothing behind
 //   node kit.mjs list [--kind …] [--json]
 //
+// find and for lay three moments of each answer beside each other as one picture, and print its path first (--words: no picture).
 // check exits 1 when something failed, 2 when it could not run.
 
 import fs from 'node:fs';
@@ -38,13 +44,13 @@ const cmd = argv[0] && !argv[0].startsWith('-') ? argv[0] : 'help';
 const opt = (n, d = null) => { const i = argv.indexOf('--' + n); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const flag = (n) => argv.includes('--' + n);
 const die = (m, c = 2) => { console.error('kit: ' + m); process.exit(c); };
-const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json', '--fresh'].includes(all[i - 1])));
+const positional = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--') && !['--json', '--fresh', '--words'].includes(all[i - 1])));
 
 export const part = (id) => PARTS.find((p) => p.id === id);
 const entry = (id) => CATALOG.entries.find((x) => x.id === id);
 const VOICE = { loud: "loud: the one thing a page is remembered by", scene: 'carries its own section', quiet: 'quiet: stands beside anything' };
 const FOLDER = { moment: 'moments', surface: 'surfaces' };
-const noPart = (id) => { const e = entry(id), was = CATALOG.retired[id]; return was ? `${id} left the kit: Claude writes it as well by hand, or something here does it better. ${was.now}` : e ? `${id} is a ${e.kind}: a page to read and take from, not a part to install. node kit.mjs show ${id}` : `nothing here is called "${id}". node kit.mjs find "<what is needed>"`; };
+const noPart = (id) => { const e = entry(id), was = CATALOG.retired[id]; return was ? `${id} left the kit: Claude writes it as well by hand, or something here does it better. ${was.now}` : e ? `${id} is ${e.kind === 'idea' ? 'an experiment: something to think further and build anew' : `a ${e.kind}: a page to read and take from`}, not a part to install. node kit.mjs show ${id}` : `nothing here is called "${id}". node kit.mjs find "<what is needed>"`; };
 // Files several parts share: copied beside them, and inlined once in the bundle.
 const SHARED = [{ file: 'surfaces/gl.js', name: '__gl' }, { file: 'surfaces/ground.js', name: '__ground' }, { file: 'moments/stage.js', name: '__stage' }, { file: 'moments/shapes.js', name: '__shapes' }, { file: 'moments/outline.js', name: '__outline' }, { file: 'moments/loading.js', name: '__loading' }];   // one that uses another comes after it
 const relOf = (p) => path.join(p.kind === 'surface' ? 'surfaces' : 'moments', `${p.id}.js`);
@@ -57,7 +63,8 @@ const fileOf = (p) => path.join(KIT, p.kind === 'surface' ? 'surfaces' : 'moment
 
 const line = (e) => `${e.id.padEnd(24)} ${e.kind.padEnd(12)}${e.does}`;
 const REACH = { site: ', through the whole site', page: ', can be how the whole site works' };
-const brief = (e) => `${e.id} (${e.voice || 'a whole screen to take apart'}${REACH[e.reach] || ''}): ${e.does}`;
+const idea = (e) => e.kind === 'idea';
+const brief = (e) => `${e.id} (${e.voice || (idea(e) ? `experiment, ${e.place[0]}` : 'a whole screen to take apart')}${REACH[e.reach] || ''}): ${e.does}`;
 function list() {
   const all = CATALOG.entries.filter((e) => !opt('kind') || e.kind === opt('kind'));
   if (flag('json')) return console.log(JSON.stringify(all, null, 1));
@@ -76,22 +83,26 @@ const LOOSE = /\b(above|below|between|through|into|under|over|behind|beside|seen
 export const PLACES = {
   opening: ['While it loads', /\b(pre-?load\w*|load(er|ing)|splash|intro|entrance|wait(ing)?)\b/i], end: ['The end of the page', /\b(footer|foot|last (screen|scene|section)|(end|bottom) of the (page|site)|closing|farewell)\b/i],
   way: ['Ways round the site', /\b(menu|navigation|navigate|nav|table of contents|wayfinding|ways? (a?round|through) the (site|page|pages))\b/i], between: ['Between two sections', /\b(transitions?|seam|next (scene|section|chapter|picture)|between (two|the|sections|chapters|pages))\b/i],
+  services: ['What is offered', /\b(services?|what (we|they|you|i) (do|offer)|offerings?|menu of|disciplines|capabilities|expertise|trades)\b/i],
   first: ['The first screen', /\b(hero|first (screen|impression|view)|above the fold|home ?page|landing|opening (screen|image|scene))\b/i], ground: ['What lies behind', /\b(background|backdrop|ground|wallpaper)\b/i],
-  product: ['One thing, shown', /\b(product|features?|configurator|object)\b/i], work: ['A body of work', /\b(gallery|projects?|portfolio|archive|works|collection|exhibits?|case stud(y|ies)|team|people|members|staff|crew|services|menu of)\b/i],
+  product: ['One thing, shown', /\b(product|features?|configurator|object)\b/i], work: ['A body of work', /\b(gallery|projects?|portfolio|archive|works|collection|exhibits?|case stud(y|ies)|team|(our|the|your) people|members|staff|crew)\b/i],
   data: ['Figures and years', /\b(numbers|figures|data|statistics|timeline|history|years|charts?)\b/i], words: ['Words alone', /\b(headline|typograph\w*|lettering|manifesto|quote|paragraph|statement|type)\b/i], story: ['Told along the way', /\b(story\w*|narrat\w*|chapters?|scroll\w*)\b/i],
+  about: ['Who they are', /\b(about (us|page|section)|who (we|they) are|our (story|history|house)|origins?|founders?|biograph\w+)\b/i], proof: ['Why one should believe it', /\b(proof|testimonials?|reviews?|awards?|prizes|clients?|customers? (say|said|quotes?)|quotes|endorsements?|partners|logo wall|trust\w*)\b/i],
+  action: ['What the visitor should do', /\b(call to action|cta|contact (us|page|form|section|area)|(to )?book (a|an|now|your)|booking|sign ?-?up|subscribe|newsletter|rsvp|enquir\w+|inquir\w+|appointment|reserv(e|ation)s?|order (form|now)|get in touch)\b/i],
 };
 // Turns of phrase whose words, taken one by one, mean nothing here or something else.
 const MEANT = [[/\b(get|gets|getting|find|finds|finding|move|moving|go|going) (their |your |one's |a |the )?(way )?(a?round|about|through) (the |a )?(web)?(site|pages)\b/gi, 'navigation'], [/\bfrom (one )?page to (the )?(page|next)\b/gi, 'page transition'], [/\b(from top to bottom|from (the )?(first|start|beginning)( \w+)? to (the )?(last|end)|all the way down|(down|through(out)?) the (whole |entire )?page|the whole way)\b/gi, 'through sections stays'],
-  [/\b(visible|seen|shown|there) (all )?at once\b/gi, 'side by side'], [/\b(depending on when|whenever|different (each|every) (time|visit|hour))\b/gi, 'time of day hour'], [/\bwhile (you|one|they|people|we) waits?\b/gi, 'loading'], [/\b(rummag\w+|leaf(s|ing)? through|flip(s|ping)? through)\b/gi, 'archive folders'], [/\bpick\w* up\b/gi, 'drag'], [/\blike (a |an )?(talk|talking|chat|conversation)\b|\bas a conversation\b/gi, 'conversation answer sentence'], [/\b(secret|for the curious|easter egg|rewards? curiosity)\b/gi, 'hidden'], [/\b(everything|the whole (site|page)|the (site|page) itself) is (one|a single)\b/gi, 'whole site one']];
+  [/\b(visible|seen|shown|there) (all )?at once\b/gi, 'side by side'], [/\b(depending on when|whenever|different (each|every) (time|visit|hour))\b/gi, 'time of day hour'], [/\bwhile (you|one|they|people|we) waits?\b/gi, 'loading'], [/\b(rummag\w+|leaf(s|ing)? through|flip(s|ping)? through)\b/gi, 'archive folders'], [/\bpick\w* up\b/gi, 'drag'], [/\b(whether|if) (they|you|people|guests|somebody|one) (will |can |are |is )?(come|comes|coming|attend\w*)\b/gi, 'rsvp guests'], [/\blike (a |an )?(talk|talking|chat|conversation)\b|\bas a conversation\b/gi, 'conversation answer sentence'], [/\b(secret|for the curious|easter egg|rewards? curiosity)\b/gi, 'hidden'], [/\b(everything|the whole (site|page)|the (site|page) itself) is (one|a single)\b/gi, 'whole site one']];
 // Somebody who asks for the unusual has said that the ordinary answer is not wanted. The word itself names nothing in the kit.
-const BOLD = /\b(unusual|unexpected|unconventional|unforgettable|memorable|surprising|striking|signature|distinctive|original|radical|experimental|remarkable|extraordinary|never seen|nobody has seen( before)?|not the usual|unlike any\w*|new way|worth opening)\b/gi;
+const BOLD = /\b(unusual|unexpected|unconventional|unforgettable|memorable|surprising|striking|signature|distinctive|original|radical|experimental|remarkable|extraordinary|never seen|nobody (else )?has( seen)?( before)?|not the usual|unlike any\w*|new way|worth opening)\b/gi;
 export const placeOf = (need) => Object.keys(PLACES).find((k) => PLACES[k][1].test(need)) || null;
-export const at = (place) => CATALOG.entries.filter((e) => e.place.includes(place)).sort((a, b) => a.place.indexOf(place) - b.place.indexOf(place) || (b.voice === 'loud') - (a.voice === 'loud'));
+export const at = (place, ideas = false) => CATALOG.entries.filter((e) => idea(e) === ideas && e.place.includes(place)).sort((a, b) => a.place.indexOf(place) - b.place.indexOf(place) || (b.voice === 'loud') - (a.voice === 'loud'));
 export function answers(wish, { kind = null, n = 5 } = {}) {
   const bold = wish.search(BOLD) >= 0, need = MEANT.reduce((t, [from, to]) => t.replace(from, to), bold && words(wish.replace(BOLD, ' ')).length ? wish.replace(BOLD, ' ') : wish);
-  const from = [...CATALOG.entries.map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also, does: e.does, idea: e.job, use: e.principle, see: e.needs, asks: e.asks, e })),
+  // Experiments are asked for by themselves, so that what somebody tried never pushes what has been checked out of an answer.
+  const from = [...CATALOG.entries.filter((e) => idea(e) === (kind === 'idea')).map((e) => ({ id: e.id, name: e.name, role: e.kind, tags: e.tags, also: e.also, does: e.does, idea: e.job, use: e.principle, see: e.needs, asks: e.asks, e })),
     ...(kind ? [] : Object.entries(CATALOG.retired).map(([id, r]) => ({ id, name: r.was, role: 'retired', tags: [], also: r.words, does: '', idea: '', use: '', see: '', asks: '', r }))),
-    { id: 'ordinary', name: CATALOG.ordinary.was, role: 'retired', tags: [], also: CATALOG.ordinary.words, does: '', idea: '', use: '', see: '', asks: '', r: CATALOG.ordinary }];
+    ...(kind === 'idea' ? [] : [{ id: 'ordinary', name: CATALOG.ordinary.was, role: 'retired', tags: [], also: CATALOG.ordinary.words, does: '', idea: '', use: '', see: '', asks: '', r: CATALOG.ordinary }])];
   const place = placeOf(need) || placeOf(wish);
   const asked = say(need), called = (s) => [s.id, s.name, ...s.also.split(',')].some((t) => { const own = say(t); return own === asked || ((s.id === 'ordinary' || own.trim().includes(' ')) && asked.includes(own)) || (asked.trim().includes(' ') && own.includes(asked)); });
   const bare = need.replace(LOOSE, ' '), core = words(bare).length ? bare : need, said = core.split(/\s+/).map((w) => words(w)).filter((w) => w.length);
@@ -114,34 +125,148 @@ export const needsOf = (said) => (said.some((x) => /\s/.test(x.trim())) ? said :
 export function candidates(need, { kind = null, n = 6 } = {}) {
   const { good, near, byHand, orByHand = null, place, floor } = answers(need, { kind, n: Math.min(n, 5) });
   if (byHand && !good.length) return { good, more: [], byHand, orByHand, place };
-  // A wish for a place ("an ending", "between these two") gets what works there; any other gets what its words came near to.
-  const there = place ? [...near.filter((e) => e.place.includes(place)), ...at(place)].filter((e) => !kind || e.kind === kind) : near.filter((e) => floor.has(e.id));
+  // A wish for a place ("an ending", "between these two") gets what works there; any other gets what its words came near to,
+  // and so does a place for which there is hardly anything.
+  const worded = near.filter((e) => floor.has(e.id)), stands = place ? at(place, kind === 'idea') : [];
+  const there = place ? [...near.filter((e) => e.place.includes(place)), ...stands, ...(stands.length < 3 ? worded : [])].filter((e) => !kind || e.kind === kind) : worded;
   return { good, more: [...new Set(there)].filter((e) => !good.includes(e)).slice(0, Math.max(place ? 3 : 0, n - good.length)), byHand, orByHand, place };
 }
-function search() {
+// What somebody once tried in this place, or near these words: a second, shorter answer beside the parts.
+export function experiments(need, n = 3) {
+  const { good, place } = answers(need, { kind: 'idea', n }), plain = answers(need, { n: 1 });
+  return [...new Set([...good, ...(place && !(plain.byHand && !plain.good.length) ? at(place, true) : [])])].slice(0, n);
+}
+// The other way to ask. A direction begins with a subject, its verb and a feeling ("a distillery: years of waiting in the dark"),
+// and none of these words says what should happen on a screen. So every entry says what it stands for (`means`), an experiment
+// for whom else it could be (`elsewhere`), and most of them which of these seventeen things they are about (`about`). Words only
+// reach so far; whoever reads the seventeen lines knows that a mediator is two that meet.
+export const ABOUT = {
+  time: ['Time: waiting, ripening, growing old', 'time wait patience patient ripe age old ancient mediaeval medieval year century generation history slow ferment mature grow endure season decade tradition anniversary heritage hour long inherit genealogist ancestor'],
+  loss: ['Loss: what goes, and what comes back', 'loss lost lose vanish disappear evaporate dust ash forget remember memory fade demolish destroy break broken crumble extinct mourn ruin decay erase repair restore mend recycle reuse return again gone thrown smoke mist'],
+  two: ['Two that meet', 'two both pair twin mediate mediator match meet agree opposite face facing between bridge border translate translator language join together partner couple mirror duel neighbour reconcile dialogue'],
+  weight: ['Weight, tension, a force that holds', 'weight heavy carry hold pull push rope tension load strong balance fall gravity force strain lift twist bend muscle anchor crane jump string'],
+  close: ['Looking closely', 'small detail precise precision exact inspect close trace careful fine tiny measure examine eye look patient research sharp diagnose observe microscope hear listen'],
+  inside: ['What is inside, and how it is built', 'inside open cut construct build plan anatomy machine mechanism structure engineer bridge invent develop surgeon layer architecture assemble fit'],
+  hidden: ['What is hidden, and comes to light', 'secret hide hidden uncover reveal discover find dig behind door mystery blur veil under underneath unknown quiet detective trace treasure mask'],
+  passage: ['A way from here to there', 'travel journey cross way road route arrive leave migrate deliver guide map ferry parcel courier ship move walk climb coast harbour sail train flight reach trace send drift balloon tunnel street'],
+  many: ['Many that are one', 'many thousand hundred crowd swarm community together field seed collection town choir ensemble team everybody family everyone neighbourhood crew join share million'],
+  hand: ['Made by hand, before one\'s eyes', 'hand make maker craft tool weave print carve stitch sew knit bake workshop handmade mend twist rope wig basket paint build repair cook tailor'],
+  matter: ['Raw matter', 'earth stone wood paper cloth leather clay sand salt ice snow rough raw metal marble wool crystal glacier bread cheese rock rust mineral skin wax soil'],
+  wet: ['Water, heat, what flows and changes its shape', 'water wet warm warmth bath pool liquid melt flow pour mix drop boil oil wine fire glass sea river sweat steam ice cream drink heat hot wave rain brew oyster swim distil'],
+  night: ['Night, lamps, the hours of a day', 'night dark lamp light dawn dusk evening day moon star shadow sleep candle awake morning hour clear cinema moth glow sun'],
+  voice: ['A voice, a word, a promise', 'voice speak word write sign tell sing promise letter language story poem speech court record report read name talk hear noise sound silence reporter interview'],
+  keeping: ['Keeping, sorting, choosing', 'archive keep store order sort file choose select edit collect collector library museum catalogue preserve locker storage pharmacy curate seed'],
+  play: ['Play, company, a joke', 'play joke funny children child clown toy pet silly cheeky game laugh puzzle crossword magic fun animal dog cat trick humour party'],
+  stage: ['A stage, an entrance, a farewell', 'theatre perform dance opera show stage applause farewell goodbye funeral premiere actor stunt circus concert parade costume wig wedding ceremony launch celebrate'],
+};
+// Tides are a tide, knives a knife, and cutting is a cut: `words` leaves short ones as they are, and a direction is full of them.
+const CARRY = [['means', 4], ['elsewhere', 3.5], ['asks', 2], ['principle', 1.5], ['also', 1], ['does', 1]], bare = (w) => w.replace(/^(.{3,})s$/, (m, r) => (r.endsWith('s') ? m : r)).replace(/e$/, '').replace(/([^aeiou])\1$/, '$1').replace(/^(kni|wol|shel|loa|thie|hoo)v$/, '$1f'), NEVER = new Set(words('after before later always never other same whole much many more most back down out off away come came go went gone get give take put bring let say one small big new good way maker make made work company tool product table search software app user everything').map(bare));
+const roots = (t, all = false) => new Set(words(t).map(bare).filter((w) => all || !NEVER.has(w))), textOf = (e, f) => (f === 'elsewhere' ? Object.entries(e.elsewhere || {}).flat().join(' ') : e[f] || '');
+const HARDLY = 0.3;    // fewer of its words than that mean anything here: a coincidence, and said as one
+let bags = null, notions = null;
+export function carriers(wish, { n = 4, tried = 2 } = {}) {
+  bags ||= CATALOG.entries.map((e) => ({ e, by: CARRY.map(([f, w]) => [roots(textOf(e, f)), w, f]) })); notions ||= Object.entries(ABOUT).map(([k, [, t]]) => [k, roots(t, true)]);
+  const said = String(wish).split(/[^\p{L}\p{N}'’-]+/u).filter(Boolean).map((w) => ({ w: w.toLowerCase(), k: [...roots(w)], wide: [...roots(w, true)] })).filter((x) => x.wide.length), own = (f) => f === 'means' || f === 'elsewhere';
+  const touched = Object.fromEntries(notions.map(([k, set]) => [k, said.filter((x) => x.wide.some((r) => set.has(r))).map((x) => x.w)]).filter(([, w]) => w.length));
+  const rare = said.map(({ k }) => (k.length ? Math.log(1 + bags.length / (1 + bags.filter((b) => b.by.some(([bag, , f]) => own(f) && k.some((x) => bag.has(x)))).length)) : 0));
+  const all = bags.map(({ e, by }) => {
+    const at = said.map(({ k }) => by.filter(([bag]) => k.some((x) => bag.has(x)))), about = (e.about || []).filter((k) => touched[k]), why = [...said.filter((_, i) => at[i].some(([, , f]) => own(f))).map((x) => x.w), ...about.flatMap((k) => touched[k])];
+    const word = at.reduce((sum, hits, i) => sum + rare[i] * Math.max(0, ...hits.map(([, w]) => w)), 0), idea2 = about.reduce((sum, k) => sum + 6 * touched[k].length / (1 + e.about.indexOf(k) * 0.25), 0);
+    return { e, about, why: [...new Set(why)], score: (word + idea2) * (e.reach || e.voice === 'loud' ? 1.12 : e.voice === 'quiet' ? 0.8 : 1) };   // what can carry a page comes before what stands beside one
+  }).filter((x) => x.why.length).sort((a, b) => b.score - a.score || a.e.id.localeCompare(b.e.id));
+  const known = said.filter((x) => Object.values(touched).flat().includes(x.w) || all.some((a) => a.why.includes(x.w))).length, met = known / (said.length || 1), weak = met < HARDLY || !!answers(wish, { n: 1 }).byHand; if (weak) { n = Math.min(n, 2); tried = 1; }
+  // Five openings are one answer: what works in another place of a page comes before the next of the same.
+  const pick = (from, k) => { const out = [], left = from.filter((x) => x.score >= (all[0]?.score || 0) * 0.4); while (out.length < k && left.length) { const kin = (x) => out.filter((o) => o.e.place[0] === x.e.place[0]).length, worth = (x) => x.score * 0.9 ** kin(x); left.sort((a, b) => worth(b) - worth(a)); out.push(left.shift()); } return out.map((x) => ({ ...x.e, why: x.why })); };
+  return { ready: pick(all.filter((x) => !idea(x.e)), n), tried: pick(all.filter((x) => idea(x.e)), tried), about: Object.keys(touched), met, weak };
+}
+const isAbout = (k) => CATALOG.entries.filter((e) => e.about?.includes(k)).sort((a, b) => a.about.indexOf(k) - b.about.indexOf(k) || (b.voice === 'loud') - (a.voice === 'loud'));
+const aboutLine = (k) => `  ${ABOUT[k][0]}: ${isAbout(k).map((e) => (idea(e) ? `${e.id}*` : e.id)).join(', ')}`;
+// Answers one can see. Three moments of every entry ship with the skill; those of an answer are cut out of the sheets and laid
+// under the words that were asked, as one picture, and its path is the first line that is printed: whoever reads only the
+// beginning of an answer has to learn there that there is something to look at. Without a browser the sheets themselves are named.
+const SHEETS = path.join(KIT, 'overview'), sheets = () => (fs.existsSync(SHEETS) ? fs.readdirSync(SHEETS).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(SHEETS, f)) : []);
+async function pictured(rows) {
+  if (flag('words') || !fs.existsSync(path.join(SHEETS, 'index.json'))) return;
+  const index = JSON.parse(fs.readFileSync(path.join(SHEETS, 'index.json'), 'utf8')), at = new Map(Object.entries(index).flatMap(([file, its]) => Object.entries(its).map(([id, box]) => [id, { file, box }]))), most = rows.length > 3 ? 4 : 6, shown = new Set();
+  const asked = rows.map(({ need, its }) => ({ need, ids: its.map((e) => e.id).filter((id) => at.has(id) && !shown.has(id)).slice(0, most).filter((id) => shown.add(id)) })).filter((x) => x.ids.length); if (!asked.length) return;
+  const { HOME } = await import('./library.mjs'), { createHash } = await import('node:crypto'), used = [...new Set([...shown].map((id) => at.get(id).file))], out = path.join(HOME, '..', 'kit', 'asked', `${createHash('sha256').update(JSON.stringify([asked, CATALOG.version, [...shown].map((id) => at.get(id))])).digest('hex').slice(0, 12)}.jpg`);
+  let why = null;
+  if (!fs.existsSync(out)) {
+    const { tryLaunch, renderHtml, dataUri, esc } = await import('./browser.mjs'), { browser, why: none } = await tryLaunch(); why = none;
+    if (browser) try {
+      const strip = (id) => { const { file, box: [x, y, w, h] } = at.get(id), e = entry(id); return `<figure><figcaption><b>${id}</b> ${idea(e) ? 'an experiment' : e.kind === 'section' ? 'a whole screen to take apart' : e.voice}</figcaption><i class="s${used.indexOf(file)}" style="width:${w}px;height:${h}px;background-position:-${x}px -${y}px"></i></figure>`; };
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      await renderHtml(browser, `<style>${used.map((f, i) => `.s${i}{background-image:url(${dataUri(path.join(SHEETS, f))})}`).join('')}body{margin:0;padding:8px 12px 14px;width:1442px;background:#5f5f5f;color:#fff;font:500 14px/1.2 system-ui}h2{font:600 17px/1.2 system-ui;margin:14px 0 8px}main{display:grid;grid-template-columns:712px 712px;gap:9px 18px}figure{margin:0}figcaption{padding:0 0 3px}i{display:block}</style>${asked.map(({ need, ids }) => `<h2>${esc(need)}</h2><main>${ids.map(strip).join('')}</main>`).join('')}`, out, { quality: 80 });
+    } catch (e) { why = String(e.message).split('\n')[0]; } finally { await browser.close(); }
+  }
+  if (!why) return console.log(`OPEN WITH READ: ${out}\n  Three moments of each thing named below. Look first: a line of words cannot show what moves.\n`);
+  console.log(`${used.map((f) => `OPEN WITH READ: ${path.join(SHEETS, f)}  (${[...shown].filter((id) => at.get(id).file === f).join(', ')})`).join('\n')}\n  Three moments of each thing named below. Look first: a line of words cannot show what moves.\n`);
+}
+async function carry() {
+  const needs = needsOf(positional()); if (!needs.length || (needs.length === 1 && !needs[0])) return console.log(`What the things here are about (* an experiment). Which of these is your subject, before it is anything else?\n${Object.keys(ABOUT).map(aboutLine).join('\n')}\n\nThen in its own words: node kit.mjs for "a distillery: years of waiting in the dark"`);
+  const n = Number(opt('n', needs.length > 1 ? 3 : 4)), all = needs.map((need) => ({ need, ...carriers(need, { n }) }));
+  if (flag('json')) return console.log(JSON.stringify(all, null, 1));
+  await pictured(all.map(({ need, ready, tried }) => ({ need, its: [...ready, ...tried] })));
+  const tell = (e) => console.log(`    ${brief(e)}\n      answers to: ${e.why.join(', ')}. ${e.principle}${e.known ? ` ${e.known}` : ''}`);
+  for (const { need, ready, tried, weak } of all) {
+    console.log(`"${need}"`);
+    if (weak) console.log(`  Hardly a word of this is known here${ready.length || tried.length ? '; these meet one of them' : ''}. The lines below say what the things here are about.`);
+    if (ready.length) { console.log(weak ? '  Ready:' : '  Ready, and could carry it:'); ready.forEach(tell); }
+    if (tried.length) { console.log('  Tried once, to think further:'); tried.forEach(tell); }
+    console.log('');
+  }
+  const open = all.some((x) => x.weak) ? Object.keys(ABOUT) : [...new Set(all.flatMap((x) => x.about))].slice(0, 6);
+  console.log(THREE);
+  if (open.length) console.log(`\nWords find words, and you know better what the subject is about (* an experiment):\n${open.map(aboutLine).join('\n')}`);
+}
+const THREE = `Hold them against your own directions: does one of these make one of yours larger, or show that something in it can be done? Then it is worth seeing move (node kit.mjs look <id>). If not, your idea stands as it is, and goes on being
+  made    your own, as if nothing of this were here
+  turned  with a piece of this in it, changed until only this subject could have it
+  set in  with a piece of this as it is, inside a composition that is yours
+Take what somebody would tell a friend about. Neither making nor taking is the better habit: do not draw again, worse, what is here and right, and do not take what the subject does not do.`;
+async function search() {
   const needs = needsOf(positional()); if (!needs.length) die('say what should happen: node kit.mjs find "the picture of the first screen goes on into the next section"');
-  const n = Number(opt('n', needs.length > 1 ? 5 : 8)), all = needs.map((need) => ({ need, ...candidates(need, { kind: opt('kind'), n }) }));
-  if (flag('json')) return console.log(JSON.stringify(needs.length > 1 ? all.map(({ need, good, more }) => ({ need, good, more })) : all[0].good, null, 1));
-  for (const { need, good, more, byHand, orByHand, place } of all) {
+  const n = Number(opt('n', needs.length > 1 ? 5 : 8)), all = needs.map((need) => ({ need, ...candidates(need, { kind: opt('kind'), n }), ideas: opt('kind') ? [] : experiments(need, needs.length > 1 ? 2 : 3) }));
+  if (flag('json')) return console.log(JSON.stringify(needs.length > 1 ? all.map(({ need, good, more, ideas }) => ({ need, good, more, ideas })) : all[0].good, null, 1));
+  await pictured(all.map(({ need, good, more, ideas }) => ({ need, its: [...good, ...more.slice(0, Math.max(0, 3 - good.length)), ...ideas] })));
+  for (const { need, good, more, byHand, orByHand, place, ideas } of all) {
     if (needs.length > 1) console.log(`"${need}"`);
     if (byHand) console.log(`  Not kept here on purpose (${byHand.was.toLowerCase()}). ${byHand.now}`);
     for (const e of good) console.log(`  ${brief(e)}${needs.length === 1 ? `\n      needs: ${e.needs}${e.not ? `\n      not: ${e.not}` : ''}${e.known ? `\n      ${e.known}` : ''}` : ''}`);
     if (more.length) console.log(`${place ? `  ${PLACES[place][0]}, ${good.length ? 'also' : 'whatever it is called'}:` : good.length ? '  Further off, by its words:' : '  Nothing answers to these words. Nearest, if one of them is what is meant:'}\n${more.map((e) => `    ${brief(e)}`).join('\n')}`);
     if (orByHand) console.log(`  Or in a few lines of your own (${orByHand.was.toLowerCase()}): ${orByHand.now}`);
-    if (!good.length && !more.length && !byHand && !orByHand) console.log('  Nothing in the kit is made for that. It is yours to make: references/motion-craft.md, references/creative-coding.md.');
+    if (ideas.length) console.log(`  Tried once, to think further (show <id>: its engine, and what else it could be):\n${ideas.map((e) => `    ${brief(e)}`).join('\n')}`);
+    if (!good.length && !more.length && !byHand && !orByHand && !ideas.length) console.log('  Nothing in the kit is made for that. It is yours to make: references/motion-craft.md, references/creative-coding.md.');
     console.log('');
   }
-  if (all.some((x) => x.good.length || x.more.length)) console.log('The order is a guess from words; judge by the lines. Then see the likely ones move (node kit.mjs look <id> <id>), and read one before you decide (show <id>: limits, options, the source).\nTake it, change it, join two, take only its idea, or make your own, whichever makes the better screen. Which of these would somebody tell a friend about? None? Then draw that one yourself, and use the kit for what stands round it. Words find words: what you mean may stand under others in the whole list, a line for each: node kit.mjs look');
+  if (all.some((x) => x.good.length || x.more.length || x.ideas.length)) console.log('The order is a guess from words; judge by the lines. Then see the likely ones move (node kit.mjs look <id> <id>), and read one before you decide (show <id>: limits, options, the source).\nTake it, change it, join two, take only its idea, or make your own, whichever makes the better screen; what the page is remembered by can come from here as well as from you. This finds what a thing does. By what it stands for ("a distillery: years of waiting"): node kit.mjs for. The whole list, a line for each: node kit.mjs look');
 }
 
 // What a part does cannot be read from a sentence. Its page in the kit is played once and filmed: as it arrives, as the page
 // is scrolled past it, and under a hand, whichever of these it answers to. Kept beside the library's own pictures.
 const PAGES = () => [...fs.readdirSync(KIT).filter((f) => /^gallery.*\.html$/.test(f)).sort((a, b) => b.length - a.length).map((f) => path.join(KIT, f)), ...CATALOG.entries.filter((e) => !FOLDER[e.kind]).map((e) => path.join(HERE, '..', e.source))];
 export const pageOf = (id) => (FOLDER[entry(id).kind] ? PAGES().find((f) => fs.readFileSync(f, 'utf8').includes(`data-ff="${id}"`)) : path.join(HERE, '..', entry(id).source));
+// One step of what the catalogue calls play: a thing hovered, clicked, written in, set, pulled from one point to another, an end of the page, or nothing but a moment to wait.
+async function use(page, [how, where, what]) {
+  const first = (x) => page.locator(x).filter({ visible: true }).first(), go = async (y) => { await page.evaluate((to) => scrollTo({ top: to, behavior: 'instant' }), y); };
+  if (how === 'top') { await go(0); await new Promise((r) => setTimeout(r, 300)); } else if (how === 'end') { await go(1e6); await new Promise((r) => setTimeout(r, 1500)); }
+  else if (how === 'drag') { await page.mouse.move(...where); await page.mouse.down(); await page.mouse.move(...what, { steps: 14 }); }
+  else if (how === 'set') await page.locator(where).first().evaluate((n, v) => { n.value = v; n.dispatchEvent(new Event('input', { bubbles: true })); }, what);
+  else if (how === 'type') { await first(where).click(); await page.keyboard.type(String(what), { delay: 14 }); } else if (where) await first(where)[how]();
+}
 // One entry, played on its own page of the kit: strips of pictures, for `look` and for the overview the kit is shipped with.
 export async function played(id, { page, base, dir }) {
   const { sleep } = await import('./browser.mjs'), { filmHand, filmScroll, filmTime } = await import('./film.mjs'), p = entry(id), own = !FOLDER[p.kind], file = pageOf(id), tags = new Set(p.tags);
     const url = new URL(path.relative(KIT, file).split(path.sep).join('/'), base).href, strips = [];
+    if (idea(p)) {                                         // an experiment: how it comes, the way down when it is long, what a hand does in it, and the same on a phone
+      await page.goto(url, { waitUntil: 'commit' }); strips.push({ label: 'as it loads', frames: await filmTime(page, { dir, name: 'load', frames: 12, gap: 460 }) });
+      const long = () => page.evaluate(() => document.documentElement.scrollHeight - innerHeight), down = await long(); if (down > 200) strips.push({ label: 'scrolled', frames: await filmScroll(page, { dir, name: 'scroll', frames: 12, from: 0, to: down }) });
+      const frames = []; for (const [k, step] of (p.play || []).entries()) { await use(page, step); frames.push(...await filmTime(page, { dir, name: `use-${k}`, frames: 3, gap: 420 })); await page.mouse.up(); }
+      if (frames.length) strips.push({ label: 'in use', frames });
+      await page.setViewportSize({ width: 390, height: 800 }); await page.reload({ waitUntil: 'load' }); await sleep(3800); const tall = await long();
+      strips.push({ label: 'on a phone', frames: tall > 200 ? await filmScroll(page, { dir, name: 'phone', frames: 6, from: 0, to: tall }) : await filmTime(page, { dir, name: 'phone', frames: 2, gap: 500 }) });
+      return strips;
+    }
     // What stands inside the opening on its page is played as the page loads; everything else where it stands.
     if (tags.has('loader') && (p.kind === 'moment' || new RegExp(`data-ff="opening"[^]{0,400}?data-ff="${id}"`).test(fs.readFileSync(file, 'utf8')))) { await page.goto(url, { waitUntil: 'commit' }); strips.push({ label: 'as the page loads', frames: await filmTime(page, { dir, name: 'load', frames: 18, gap: 260 }) }); if (p.reach === 'site' && tags.has('scroll') && p.kind === 'moment') { const long = await page.evaluate(() => document.documentElement.scrollHeight); strips.push({ label: 'down the whole page', frames: await filmScroll(page, { dir, name: 'scroll', frames: 12, from: 0, to: long - 800 }) }); } }
     else if (own) {                                        // a layout to read: the screen as it stands, what a hand changes in it, the rest of it, and the same on a phone
@@ -163,11 +288,9 @@ export async function played(id, { page, base, dir }) {
       if (tags.has('scroll') || (p.gsap || []).includes('ScrollTrigger')) { const pinned = await page.evaluate((x) => { const n = document.querySelector(`[data-ff="${x}"]`), s = n && n.closest('.pin-spacer'); return s ? s.getBoundingClientRect().height : 0; }, id); strips.push({ label: 'scrolled past', frames: await filmScroll(page, { dir, name: 'scroll', frames: 12, from: Math.max(0, at.top - (pinned ? 0 : 640)), to: at.top + (pinned ? pinned - 800 : Math.max(200, at.h - 160)) }) }); }
       // What only shows itself when it is used in a certain way says so in the catalogue ("play"): written in, sent, turned.
       if (p.play) {
-        const frames = [], first = (x) => page.locator(x).filter({ visible: true }).first();
-        for (const [k, [how, where, what]] of p.play.entries()) {
-          if (how === 'top') { await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await sleep(300); continue; }
-          if (how === 'set') await page.locator(where).first().evaluate((n, v) => { n.value = v; n.dispatchEvent(new Event('input', { bubbles: true })); }, what);
-          else if (how === 'type') { await first(where).click(); await page.keyboard.type(String(what), { delay: 14 }); } else if (where) await first(where)[how]();
+        const frames = [];
+        for (const [k, step] of p.play.entries()) {
+          await use(page, step); if (step[0] === 'top') continue;
           frames.push(...await filmTime(page, { dir, name: `use-${k}`, frames: 3, gap: 420 }));
         }
         strips.push({ label: 'in use', frames });
@@ -179,13 +302,16 @@ export async function played(id, { page, base, dir }) {
   return strips;
 }
 // Without a name: the whole kit at a glance, sorted by where in a page a thing does its work.
-const SHEETS = path.join(KIT, 'overview'), sheets = () => (fs.existsSync(SHEETS) ? fs.readdirSync(SHEETS).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(SHEETS, f)) : []);
 function glance() {
-  const first = CATALOG.entries.filter((e) => e.reach), group = (name, all) => all.length && console.log(`${name}\n${all.map((e) => `  ${brief({ ...e, reach: '' })}`).join('\n')}\n`);
-  group('Can be how the whole site works, and is then decided before any screen (its way round, its scroll, its frame)', first);
-  for (const place of Object.keys(PLACES)) group(PLACES[place][0], CATALOG.entries.filter((e) => !e.reach && e.place[0] === place).sort((a, b) => (b.voice === 'loud') - (a.voice === 'loud')));
+  const order = Object.keys(PLACES), tried = CATALOG.entries.filter(idea);   // in the order one meets them on a page
+  const parts = CATALOG.entries.filter((e) => !idea(e)), first = parts.filter((e) => e.reach);
+  // The pictures first: this list is long, and whoever cuts it short has to have seen where they are.
   for (const f of sheets()) console.log(`OPEN WITH READ: ${f}`);
-  console.log(`\n${CATALOG.entries.length} things; the pictures show three moments of each. Hold each of your three sites against them: which gets stronger by one of these, by two joined, by one changed? What had you not thought possible? Nothing here has to be used, and what the site is remembered by may be made for it alone. Two of them moving: node kit.mjs look <id> <id>`);
+  console.log(`  ${parts.length} things that are ready and ${tried.length} experiments, three moments of each. Open these before the list below: a line of words cannot show what moves. Hold each of your three sites against them: which gets stronger by one of these, by two joined, by one changed? What had you not thought possible? Then ask for each direction in its own words, its subject, its verb and its feeling: node kit.mjs for "<direction>" "<direction>". Two of them moving: node kit.mjs look <id> <id>\n`);
+  const group = (name, all) => all.length && console.log(`${name}\n${all.map((e) => `  ${brief({ ...e, reach: '' })}`).join('\n')}\n`);
+  group('Can be how the whole site works, and is then decided before any screen (its way round, its scroll, its frame)', first);
+  group('Tried once: what a site could be remembered by. To think further, to join, to take one thing from; not to install, and not to repeat', tried);
+  for (const place of order) group(PLACES[place][0], parts.filter((e) => !e.reach && e.place[0] === place).sort((a, b) => (b.voice === 'loud') - (a.voice === 'loud')));
 }
 async function look() {
   const ids = [...new Set(positional().flatMap((x) => x.split(/[\s,]+/)).filter(Boolean))]; if (!ids.length) return glance();
@@ -215,7 +341,14 @@ function show() {
   const said = () => { console.log(`Needs:    ${e.needs}`); if (e.not) console.log(`Not:      ${e.not}`); if (e.voice) console.log(`Voice:    ${VOICE[e.voice]}${e.known ? `. ${e.known}` : ''}`); if (e.reach) console.log(e.reach === 'site' ? 'Reach:    the whole site. Every page and every screen has to agree with it, so it is decided before the first of them' : 'Reach:    a section, or the way the whole site works: its index, its scroll and its way round in one. The second is the stronger use'); console.log(`Reduced:  ${e.reduced}\nNarrow:   ${e.narrow}`); if (e.access) console.log(`Access:   ${e.access}`); for (const [id, when] of Object.entries(e.rather || {})) console.log(`Rather:   ${id}, if ${when}`); for (const [id, then] of Object.entries(e.joins || {})) console.log(`Joined:   with ${id}: ${then}`); };
   if (!FOLDER[e.kind]) {
     const file = path.resolve(HERE, '..', e.source);
-    console.log(`${e.id} (${e.kind}): ${e.does}\n\n${e.job}\n${e.principle}\n`); said();
+    console.log(`${e.id} (${CATALOG.kinds[e.kind].state}): ${e.does}\n\n${e.job}\n${e.principle}\n`);
+    if (idea(e)) {
+      const all = (name, items) => items?.length && console.log(`${name}\n${items.map((x) => `  ${x}`).join('\n')}`);
+      console.log(`Engine:   ${e.build}`); all('It could also be', Object.entries(e.elsewhere).map(([who, what]) => `${who}: ${what}`)); console.log(''); said();
+      console.log(`Cost:     ${e.cost}\nWeak:     ${e.weak}\nFlat:     ${e.flat.join(' / ')}\nProve it: ${e.prove.join(' / ')}\nLeave:    ${e.leave}\nAfter:    ${e.after}`);
+      return console.log(`\nRead it:  ${file}\nSee it:   node kit.mjs look ${e.id}\n\n${CATALOG.kinds.idea.state[0].toUpperCase()}${CATALOG.kinds.idea.state.slice(1)}. ${CATALOG.kinds.idea.means}`);
+    }
+    said();
     console.log(`\nRead it:  ${file}\nSee it:   node kit.mjs look ${e.id}`);
     if (e.uses?.length) console.log(`Parts:    node kit.mjs add ${e.uses.join(' ')}`);
     return console.log('Take how it is put together. Its words, colours, faces and drawings belong to an example.');
@@ -406,6 +539,7 @@ async function check() {
     const canvases = await page.evaluate(CANVAS_DRAWN);
     for (const c of canvases) if (!c.drawn) fail(`${label}: the ${c.part} surface drew nothing`);
     if (r === runs[0] && !path.resolve(target).startsWith(path.resolve(KIT))) for (const f of await page.evaluate(STAND_INS, fs.readdirSync(path.join(KIT, 'photographs')).filter((f) => /^sample-/.test(f)))) fail(`${f} is a picture of the kit's own example: put this page's picture there`);
+    if (r === runs[0] && !path.resolve(target).startsWith(path.resolve(KIT))) { const still = await page.evaluate(() => document.querySelector('[data-ff-idea]')?.dataset.ffIdea); if (still) fail(`this is still the kit's experiment ${still}: an experiment is thought further and built anew, with this page's own subject, words and drawing`); }
     const life = await page.evaluate(LIFECYCLE_READ, { idleMs: 0 });
     const after = await page.evaluate(AFTER_DESTROY);
     if (after.scrollTriggers) fail(`${label}: ${after.scrollTriggers} ScrollTrigger(s) left after destroyAll()`);
@@ -440,9 +574,10 @@ async function check() {
 // Compared as real paths: a script reached through a symlink (a linked plugin folder, macOS /var) is still the one run.
 const isMain = !!process.argv[1] && (() => { try { return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url)); } catch { return false; } })();
 if (isMain) {
-  const wrong = optionError(argv, { values: ['kind', 'n', 'to', 'widths', 'out', 'root'], flags: ['json', 'fresh'] });
+  const wrong = optionError(argv, { values: ['kind', 'n', 'to', 'widths', 'out', 'root'], flags: ['json', 'fresh', 'words'] });
   if (wrong) die(wrong);
-  if (cmd === 'find') search();
+  if (cmd === 'find') await search();
+  else if (cmd === 'for') await carry();
   else if (cmd === 'list') list();
   else if (cmd === 'show') show();
   else if (cmd === 'look') await look();

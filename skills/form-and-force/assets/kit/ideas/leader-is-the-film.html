@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: leader-is-the-film</title>
+<!-- Kit idea "leader-is-the-film", an experiment to think from and not a part to install. In a list of client and title the dotted line between them is cut from the film itself; under the hand its bars grow tall, and pressed they widen until the picture is the screen.
+     The engine: Every row is a set of bars used as one clip over the same picture, which stays where it is and drifts. A row has three springs, place, height and growth. To open, the bars go to equal columns of the whole window one after another; the picture does not change size, only what one sees of it.
+     A step on from Inkfish, by DashDigital: bars cut from the film between client and title. The leader that grows into them and opens is made here. node kit.mjs show leader-is-the-film says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#f2f2f0;color:#0c0c0c;font:500 18px/1.2 "Host Grotesk",sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:fixed;z-index:2;left:26px;right:26px;top:20px;display:flex;justify-content:space-between}ul{position:fixed;left:0;right:0;top:0;bottom:0;margin:0;padding:0;list-style:none}.js ul{visibility:hidden}li{position:absolute;left:0;right:0}
+li button{position:absolute;inset:0;width:100%;font:500 clamp(24px,3.35vw,58px)/1 "Host Grotesk",sans-serif;letter-spacing:-.045em;color:inherit;background:none;border:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:0 26px;transition:color .3s,opacity .3s}li button:focus-visible{outline:2px solid #0c0c0c;outline-offset:-3px}.any li button{opacity:.58}.any li.on button{opacity:1}
+.open ul{pointer-events:none}.open li button{opacity:0!important}#x{position:fixed;z-index:3;left:0;right:0;bottom:0;padding:26px;color:#fff;display:none;justify-content:space-between;align-items:end}.open #x{display:flex;animation:x .35s .4s both}@keyframes x{from{opacity:0}}header{transition:color .3s}@media(prefers-reduced-motion:reduce){.open #x{animation:none}}#x h2{margin:0;font-weight:500;font-size:clamp(48px,10vw,180px);letter-spacing:-.06em;line-height:.84}#x button{font:500 20px/1 "Host Grotesk",sans-serif;color:inherit;background:none;border:0;border-bottom:2px solid;padding:12px 0;cursor:pointer;white-space:nowrap}#x button:focus-visible{outline:2px solid #fff;outline-offset:4px}.open header{color:#fff;transition-delay:.35s}
+@media(max-width:700px){li button{padding:0 16px;font-size:20px}header{left:16px;right:16px;top:14px;font-size:16px}#x{padding:16px;flex-direction:column;align-items:start;gap:12px}}
+</style></head>
+<body data-ff-idea="leader-is-the-film">
+<header><b style="font-weight:500">Long Room Pictures</b><span>Eight films</span></header><canvas aria-hidden="true"></canvas><ul></ul><div id="x"><h2></h2><button>Back to the list</button></div>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('canvas'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d');
+const F=[['Sahel Rail','The Slow Express','curve'],['Kew','A Leaf Has Two Sides','leaf'],['Nordlys','Ice, Then Water','ice'],['Osaka Gas','Who Is Still Up','offices'],['Lund','Nine Hundred Steps','spiral'],['Atelier Brun','Bent, Not Broken','wood'],['Rocha','What the Sea Kept','rock'],['Flare','Four Seconds','smoke']];
+const ul=$('ul');ul.innerHTML=F.map(f=>`<li><button><span>${f[0]}</span><span>${f[1]}</span></button></li>`).join('');const li=[...ul.children],bt=li.map(l=>l.firstChild),R=F.map((f,i)=>{const im=new Image;im.src=`../photographs/sample-${f[2]}.webp`;im.onload=()=>still&&L.length&&draw(0);return{im,h:0,y:0,v:0,g:0}});
+let W,H,ph,sel=-1,pin=-1,op=0,ov=0,oi=-1,tl=0,L=[];
+function fit(){const d=Math.min(2,devicePixelRatio);W=innerWidth;H=innerHeight;ph=W<700;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);L=bt.map(b=>{const[a,z]=b.children;return[a.offsetLeft+a.offsetWidth+(ph?10:22),z.offsetLeft-(ph?10:22)]})}
+const base=()=>{const top=ph?58:70,av=H-top-14,n=F.length,big=sel<0?0:Math.min(av*.42,ph?200:320),rest=(av-big)/(sel<0?n:n-1);let y=top;return R.map((r,i)=>{const h=i===sel?big:rest,o=[y,h];y+=h;return o})};
+// all bars of a row are windows onto one picture that stays where it is and drifts
+function pic(im,al,z){if(!im.naturalWidth)return;const k=Math.max(W/im.naturalWidth,H/im.naturalHeight)*(1.12+z),w=im.naturalWidth*k,h=im.naturalHeight*k;c.globalAlpha=al;c.drawImage(im,(W-w)/2+(still?0:Math.sin(clock/3800)*W*.03),(H-h)/2+(still?0:Math.cos(clock/4600)*H*.03),w,h);c.globalAlpha=1}
+let clock=0;function draw(t){clock=t;c.clearRect(0,0,W,H);const N=ph?13:30;R.forEach((r,i)=>{const[x0,x1]=L[i],w=Math.max(0,x1-x0),mid=r.y+r.h/2,o=i===oi?op:0;if(op>0&&i!==oi&&op>.98)return;const thin=ph?2:3,hh=thin+(Math.min(r.h*.82,r.h-10)-thin)*r.g;c.save();c.beginPath();
+  for(let j=0;j<N;j++){const p=w/N,s=.9*Math.pow(1-j/N,1.25)+.045,wob=still?0:.12*r.g*Math.sin(t/420-j*.42);let bw=p*Math.min(.96,Math.max(.03,s+wob*(1-j/N))),bx=x0+j*p,by=mid-hh/2,bh=hh;if(r.g<.02&&!o){bw=p*.5*(1-j/N)+1.4}
+   if(o){const q=Math.min(1,Math.max(0,o*1.7-j/N*.7)),e=1-Math.pow(1-q,3),P=W/N;bx=bx+(j*P-bx)*e;bw=bw+(P+1-bw)*e;by=by+(0-by)*e;bh=bh+(H-bh)*e}c.rect(bx,by,bw,bh)}
+  c.clip();if(r.g>.02||o)pic(r.im,1,.1*(1-r.g));else{c.fillStyle=getComputedStyle(document.body).color;c.globalAlpha=sel>-1?.5:1;c.fillRect(0,r.y,W,r.h)}c.restore()});
+ if(op>.5){const g=c.createLinearGradient(0,H*.5,0,H);g.addColorStop(0,'#0000');g.addColorStop(1,`rgba(0,0,0,${.62*(op*2-1)})`);c.fillStyle=g;c.fillRect(0,H*.5,W,H);const q=c.createLinearGradient(0,0,0,H*.2);q.addColorStop(0,`rgba(0,0,0,${.45*(op*2-1)})`);q.addColorStop(1,'#0000');c.fillStyle=q;c.fillRect(0,0,W,H*.2)}}
+const put=()=>R.forEach((r,i)=>{li[i].style.top=r.y+'px';li[i].style.height=r.h+'px'});
+const pick=i=>{if(oi>-1&&op>.01)return;sel=i;ul.classList.toggle('any',i>-1);li.forEach((l,j)=>l.classList.toggle('on',j===i));if(still)now()};
+const now=()=>{base().forEach(([y,h],i)=>{const r=R[i];r.y=y;r.h=h;r.g=i===sel?1:0});op=ov;put();draw(0)};
+const open=i=>{oi=i;ov=1;$('#x h2').textContent=F[i][1];ul.inert=true;document.body.classList.add('open');$('#x button').focus({preventScroll:true});if(still)now()},close=()=>{if(oi<0)return;ov=0;ul.inert=false;document.body.classList.remove('open');bt[oi].focus({preventScroll:true});if(still){now()}};
+bt.forEach((b,i)=>{b.onpointerenter=e=>e.pointerType==='mouse'&&pick(i);b.onfocus=()=>pick(i);b.onclick=()=>{pick(i);open(i)}});$('#x button').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close();const k={ArrowDown:1,ArrowUp:-1}[e.key];if(k&&!ov){e.preventDefault();bt[(sel+k+F.length)%F.length].focus()}});
+document.fonts.ready.then(()=>{fit();ul.style.visibility='visible';sel=0;pick(0);if(still){now();addEventListener('resize',()=>{fit();now()})}else{sel=-1;base().forEach(([y,h],i)=>{R[i].y=y;R[i].h=h});sel=0;addEventListener('resize',fit);requestAnimationFrame(function f(t){const dt=Math.min(.03,(t-tl)/1000);tl=t;const e=1-Math.exp(-dt*9);base().forEach(([y,h],i)=>{const r=R[i];r.y+=(y-r.y)*e;r.h+=(h-r.h)*e;r.g+=((i===sel?1:0)-r.g)*e});op+=Math.sign(ov-op)*Math.min(Math.abs(ov-op),dt*(ov?1.05:1.5));put();draw(t);requestAnimationFrame(f)})}});
+}</script>
+<!-- Photographs: CC0 or public domain, see photographs/credits.json. -->
+</body>
+</html>

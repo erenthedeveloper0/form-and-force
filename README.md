@@ -52,6 +52,14 @@ screens, as they came out:
 Judges who saw only pictures and did not know about the skill put the page on the right forward each
 time. [How it was done, what it cost and what it does not show](docs/development/evaluation.md).
 
+And this is what it aims at: one idea, taken from what the subject *does*, as large as the screen, with
+something new on every screen. A loudspeaker shakes things, so its page has a volume, and the scroll is the knob:
+
+![One page in eight pictures: WUMM over a yellow loudspeaker, TEA rippling in a cup, salt in the figure of a sound, china letters falling off a shelf, a cracked wall, a ten in rings of paper, 14 H glowing in the dark, and the morning after](examples/0.9.0/07-speaker/every-screen.webp)
+
+[Wumm](examples/0.9.0/README.md#wumm) was made by hand while 0.9.0 was developed, over several rounds, and not from one
+sentence. So were [Okay and Eggen](examples/README.md#okay). Every example says how it was made and what is weak in it.
+
 **Contents**: [The idea](#the-idea) · [What it gives](#what-it-gives) · [Install](#install) ·
 [Quick start](#quick-start) · [Status](#status) · [Validate](#validate) · [Documentation](#documentation) ·
 [Contributing](#contributing) · [License](#license)
@@ -70,7 +78,7 @@ What Claude often lacks when it makes a website is not advice:
 | **Having seen the best.** It designs from memory, which is an average | A library of <span data-count="screens">125</span> screens from <span data-count="sites">54</span> award-level sites, searched in words, opened as pictures, measured so that a section can be rebuilt; and <span data-count="moves">19</span> movements, with a command that films a live site |
 | **The hard parts.** Living type, a lit object or a scene that follows the scroll takes an afternoon, so a card takes its place | A small kit of parts that already work, seen moving before one is chosen: to take, to change, to join, or to learn from and make something of one's own |
 | **Eyes.** It judges its page from the code, or from one screenshot | One command that photographs every screen at three widths, films the ways between them, names what is broken and what is nearly right, and asks about habits |
-| **The second idea.** It takes the first good one, on the skeleton every site has | It names the site everybody would get, thinks of three that *work* differently, and chooses the one somebody would tell a friend about |
+| **The second idea.** It takes the first good one, on the skeleton every site has | It names the site everybody would get, does what the subject does to the page itself, thinks of three sites that *work* differently, and chooses the one somebody would tell a friend about. <span data-count="ideas">24</span> experiments show how far an ordinary piece of a page can go: they are there to be thought further, not to be used |
 | **A second round.** It stops soon after the first version that works | A short text that says what a jury would say, asks what one would remember tomorrow, and asks to look again |
 
 Nothing is mandatory. There are no stages to complete, no files to fill in, no gate, and no look of its
@@ -78,14 +86,14 @@ own: no palette, no typeface, no template.
 
 ## What it gives
 
-`SKILL.md` is about 1,900 words and always read. Everything else is opened when its question comes up.
+`SKILL.md` is just under 2,000 words and always read. Everything else is opened when its question comes up.
 
 | Part | What is in it | Read more |
 | --- | --- | --- |
 | Direction | The site everybody would get, and three that work in other ways: how to find an idea only this subject could have, and the signature people will describe to a friend | [Guide](docs/guides/direction.md) |
 | The library | Each screen by what stands there and what it teaches. `find` costs a few hundred tokens; `look` photographs the live site on your machine, `film` shows it moving; `compare` lays it beside your page. Before a new site you are asked once: a reference from Awwwards, or a direction of its own | [Guide](docs/guides/references.md) |
 | Material | Photographs, surfaces, light, models and icons from open collections with their credits; drawings from real measures and real maps | [Guide](docs/guides/building.md) |
-| The kit | <span data-count="kit">88</span> pieces: <span data-count="moments">39</span> GSAP moments, <span data-count="surfaces">31</span> WebGL and canvas surfaces that give a picture, a word or a page a body (cast glass, wood type, marbled paper, a photograph in cut paper), and <span data-count="sections">18</span> unusual whole screens to take apart | [Reference](docs/reference/kit.md) |
+| The kit | <span data-count="kit">112</span> pieces: <span data-count="moments">39</span> GSAP moments, <span data-count="surfaces">31</span> WebGL and canvas surfaces that give a picture, a word or a page a body (cast glass, wood type, marbled paper, a photograph in cut paper), <span data-count="sections">18</span> unusual whole screens to take apart, and <span data-count="ideas">24</span> experiments to build anew | [Reference](docs/reference/kit.md) |
 | Motion | What moves, why, how heavy it is and in what order; openings that become the page; timings from one decision, GSAP without leaks, a filmstrip of a movement | [Guide](docs/guides/motion.md) |
 | Looking | Every screen as a picture and every join as film, then faults, details and questions; a scale that says what good looks like | [Guide](docs/guides/quality.md) |
 | Depth | <span data-count="references">22</span> references in all, among them typography, creative coding, accessibility, performance and an atlas of <span data-count="patterns">180</span> interface patterns | [Library](docs/reference/library.md) |
@@ -137,9 +145,11 @@ The tools also run on their own:
 ```bash
 cd skills/form-and-force/scripts
 node look.mjs https://example.com                         # every screen, the ways between them, faults, details
+node look.mjs index.html --use "drag 80%,50% 20%,50%"     # one step of a visitor, by mouse and by thumb, photographed
 node library.mjs find "one product on black" --role hero  # screens that do it
 node assets.mjs search "fog over concrete"                # licensed photographs on a contact sheet
 node library.mjs awwwards "architecture, quiet"           # sites shown on Awwwards, with the honours their pages name
+node kit.mjs for "a distillery: years of waiting"         # what already stands for such an idea
 node kit.mjs find "a picture that turns into another"     # parts that already work
 node kit.mjs look image-dissolve                          # and one of them moving
 ```
@@ -150,13 +160,16 @@ More in the [Quick start](docs/quick-start.md).
 
 ## Status
 
-**0.8.0, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, 0.7.0 took away nearly half of the
+**0.9.0, pre-1.0.** The skill was rebuilt in 0.6.0; 0.6.1 added movement, 0.7.0 took away nearly half of the
 old kit, 0.7.1 gave screens a body, 0.7.2 made the kit easier to find and films what happens between the sections,
-0.7.3 added what runs through a whole site, and 0.8.0 asks how a site *works* before what it looks like, because the pages had become well made and
-expected. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
+0.7.3 added what runs through a whole site, 0.8.0 asks how a site *works* before what it looks like, because the pages had become well made and
+expected, and 0.9.0 adds experiments to think further from, asks before the plan whether there is a signature at all, and weighs
+what Claude would invent against the best thing the kit already holds. Its tools and texts are covered by tests. The comparison with Claude alone was made with **0.6.0**:
 three of eight briefs, one run each, judged blind twice. The page made with the skill was preferred in six votes of six (mean marks 8.5, 8.3 and 8.2
 of 10, against 7.9, 6.6 and 7.6). The [evaluation](docs/development/evaluation.md) has everything the judges
-said, also about what was worse. **No version since has been compared**, only looked at by its maker.
+said, also about what was worse. **No version since has been compared with Claude alone.** 0.9.0 was compared with 0.8.0, on two briefs: as first
+proposed it lost both, and after a correction it won the one that was built again, by little. That does not show that it is better, and the
+[numbers](docs/development/evaluation.md#090-against-080) are there in full.
 
 ### Verified
 
@@ -216,7 +229,7 @@ skills/form-and-force/   the skill: everything that ships to users
   assets/kit/            the parts, with a page that shows each of them running
 .claude-plugin/ hooks/   plugin manifest, marketplace, and the one hook that loads the skill
 docs/ site/              the documentation, readable here and built into the site
-examples/                sixteen pages, each with how it was made and what is weak in it
+examples/                twenty-three pages, each with how it was made and what is weak in it
 tests/ evals/            free tests; paid evaluations and the published comparison
 research/                the sources and measurements behind the skill
 brand/ tooling/          the identity; validation, packaging, release

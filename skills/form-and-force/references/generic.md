@@ -22,7 +22,7 @@ A page looks generated when it could be anybody's. Every element below has been 
 | One word of the headline in italics or in the accent colour | Say the sentence better |
 | Cream ground, high-contrast serif, terracotta accent; or near-black with one acid colour; or violet to blue | Take ground and accent from the main picture or the material of the subject |
 | The faces that come to mind first (Inter, Space Grotesk, Instrument Serif, Playfair, Fraunces, Syne) | Look for one with the subject's voice; keep one of these only if you can say why |
-| Flat colour blocks taking turns down the page | It is a system, not a picture. Bring in something with light and depth, or commit until it is a poster |
+| Flat colour blocks taking turns down the page | Commit until each is a poster, with one thing in it as large as the screen takes; or bring in something with light and depth |
 | Blobs, orbs, floating glass, a rotating shape, drifting particles | What is it a picture of? Show that |
 | A marquee of words with stars between | What is so urgent that it has to run? |
 | Every block fades up on entering | Let it stand there. Spend the movement in one place |
@@ -36,6 +36,8 @@ A page looks generated when it could be anybody's. Every element below has been 
 | A clock with the city, coordinates, "scroll" with an arrow, "available for work" | Only if somebody needs it |
 | Cute fragments: "No fluff. Just craft." "Built slowly. On purpose." | A plain sentence with a fact in it |
 | The idea explained by dimension lines, ticks, legends and captions | Make it felt. Keep the annotation only if the subject is measurement |
+| A clever idea, small, in the middle of an empty field, with a paragraph beside it that says what it means | Take the paragraph away and make the thing three times as large. If nobody gets it now, it was the paragraph that was clever |
+| One view for the whole page: the same ground, the same frame, and only the words change | What is there to *see* on the fourth screen that was not on the third? |
 
 ## The other failure
 

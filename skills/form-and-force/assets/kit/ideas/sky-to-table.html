@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: sky-to-table</title>
+<!-- Kit idea "sky-to-table", an experiment to think from and not a part to install. The first screen and what follows are one tall drawn place; scroll lowers the view from the sky past ship and roofs to the table at the window, where the button lies on the chart.
+     The engine: Seven layers in one canvas, each with its own depth: its y is minus the progress times the height times its factor, so the table comes more than twice as far as the sky. Every colour is a pair, day and night, mixed by one number. The button is a real link moved with the table.
+     A step on from ERA Residence, by The First The Last: a view that goes down by layers, by day and by night. The pilot's table and the button on the chart are made here. node kit.mjs show sky-to-table says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28..96,500&family=Albert+Sans:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*{box-sizing:border-box}html{background:#0b1c33}body{margin:0;color:#fff;font:400 17px/1.4 "Albert Sans",sans-serif}
+#run{height:270vh}#s{position:sticky;top:0;height:100vh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;left:0;right:0;top:0;margin:0;text-align:center;font:500 min(20.5vw,41vh)/.8 "Bodoni Moda",serif;letter-spacing:-.06em;will-change:transform;padding-top:15vh;transform-origin:50% 0}
+.sub{position:absolute;left:32px;right:32px;top:26px;display:flex;justify-content:space-between;align-items:center;z-index:2}button{font:500 17px/1 "Albert Sans",sans-serif;color:inherit;border:0;padding:14px 18px;cursor:pointer;background:#0b1c33;border-radius:99px}button span{opacity:.7}button[aria-pressed=true] .n,button[aria-pressed=false] .d{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.js :is(h1,#go){visibility:hidden}#go{position:absolute;left:50%;top:0;color:#fff;background:#d22f27;width:min(21vh,150px);height:min(21vh,150px);border-radius:50%;display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:500;font-size:19px;line-height:1.15;will-change:transform}#go:hover{background:#ee3d33}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sub b{background:#0b1c33;padding:9px 18px;border-radius:99px}@media(max-width:700px){.sub{left:14px;right:14px;top:14px}.sub b,button{font-size:15px;padding:12px 13px;line-height:1}}
+</style></head>
+<body data-ff-idea="sky-to-table">
+
+<div id="run"><div id="s"><canvas aria-hidden="true"></canvas><h1>Lookout</h1><div class="sub"><b style="font-weight:500">Harbour pilots of Skerry</b><button aria-pressed="false"><span class="d">By day</span>&ensp;<span class="n">By night</span></button></div><a id="go" href="#pilot">Call a<br>pilot</a></div></div>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('#run'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d'),h=$('h1'),go=$('#go');let W,H,U,p=0,q=0,n=0,nt=0,tl=0;
+const fit=()=>{const d=Math.min(2,devicePixelRatio);W=innerWidth;H=innerHeight;U=H/800;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+const hx=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),mix=(a,b)=>{const A=hx(a),B=hx(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*n))})`},r=i=>{const s=Math.sin(i*91.7)*4371.3;return s-Math.floor(s)};
+const poly=(f,...v)=>{c.fillStyle=f;c.beginPath();for(let i=0;i<v.length;i+=2)i?c.lineTo(v[i],v[i+1]):c.moveTo(v[i],v[i+1]);c.fill()},el=(f,x,y,a,b)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()};
+function draw(t){const D=k=>-p*H*k,ph=W<700,Z=U*(ph?.8:1);
+ // sky
+ const g=c.createLinearGradient(0,D(.7)-H*.1,0,H*.93+D(.76));[[0,'#1d5fb0','#071227'],[.5,'#5aa2d8','#10284f'],[.82,'#c7dfe2','#2b4672'],[1,'#ffd9a3','#54597f']].forEach(([o,a,b])=>g.addColorStop(o,mix(a,b)));c.fillStyle=g;c.fillRect(0,0,W,H);
+ if(n>.05){c.globalAlpha=n;for(let i=0;i<90;i++)el('#fff',r(i)*W,r(i+300)*H*.8+D(.5),.6+r(i+9)*1.1,.6+r(i+9)*1.1);c.globalAlpha=1}
+ const sx=W*.8,sy=H*(.74)+D(.66);el(mix('#fff3d2','#f7f1dc'),sx,sy-n*H*.42,34*Z,34*Z);if(n>.02){c.globalAlpha=n;el(mix('#10284f','#0c1f42'),sx-15*Z,sy-n*H*.42-8*Z,31*Z,31*Z);c.globalAlpha=1}
+ // long flat clouds
+ for(let i=0;i<5;i++){const y=H*(.46+i*.085)+D(.58),x=((r(i+40)*1.5+t/(still?1e12:9e5+i*2e5))%1.5-.3)*W;c.globalAlpha=.55;c.fillStyle=mix('#fff4e0','#3a5384');c.beginPath();c.roundRect(x,y,(230+i*90)*Z,(9+i*2)*Z,9);c.roundRect(x+80*Z,y+10*Z,(170+i*40)*Z,7*Z,7);c.fill();c.globalAlpha=1}
+ // far coast and lighthouse
+ let y=H*.95+D(.785);c.fillStyle=mix('#6d93ab','#1b3052');c.beginPath();c.moveTo(0,y);for(let x=0;x<=W;x+=W/16)c.lineTo(x,y-(18+34*r(Math.round(x/W*16)+2))*Z);c.lineTo(W,y+90);c.lineTo(0,y+90);c.fill();
+ const lx=W*(ph?.2:.17);poly(mix('#fbf6ea','#a9b3c9'),lx-9*Z,y+4,lx-6*Z,y-92*Z,lx+6*Z,y-92*Z,lx+9*Z,y+4);c.fillStyle='#d22f27';c.fillRect(lx-7.6*Z,y-66*Z,15.2*Z,18*Z);c.fillRect(lx-8.6*Z,y-30*Z,17.2*Z,18*Z);c.fillRect(lx-8*Z,y-108*Z,16*Z,5*Z);c.fillStyle=mix('#ffe9a6','#fff6c9');c.fillRect(lx-5*Z,y-104*Z,10*Z,12*Z);
+ if(n>.05){const a=Math.sin(t/1800)*.5;c.save();c.globalAlpha=n*.22;c.translate(lx,y-98*Z);c.rotate(a*.35);poly('#fff3b8',0,0,W*1.1,-46*Z,W*1.1,40*Z);c.restore()}
+ // sea
+ y=H*.965+D(.8);const s=c.createLinearGradient(0,y,0,y+H*.55);s.addColorStop(0,mix('#8fc0c9','#33507a'));s.addColorStop(1,mix('#14618a','#07162e'));c.fillStyle=s;c.fillRect(0,y,W,H*1.2);
+ for(let i=0;i<70;i++){const k=r(i+70),yy=y+8*Z+k*k*H*.36,w=(12+k*70)*Z;c.fillStyle=i%3?mix('#d9f0ec','#5f7fae'):mix('#0f557c','#0a2244');c.globalAlpha=.5;c.fillRect(((r(i)*1.2+Math.sin(t/2600+i)*.012*(still?0:1)))*W-30,yy,w,(1+k*2.6)*Z)}c.globalAlpha=1;
+ // the ship that is waiting
+ const bx=W*(ph?.62:.6)-(p-.4)*70*Z,by=y+92*Z+(still?0:Math.sin(t/1300)*2);poly('#d22f27',bx-150*Z,by-8*Z,bx+158*Z,by-14*Z,bx+136*Z,by+26*Z,bx-138*Z,by+26*Z);poly(mix('#1a2433','#050a14'),bx-154*Z,by-34*Z,bx+176*Z,by-42*Z,bx+158*Z,by-8*Z,bx-150*Z,by-4*Z);
+ const bc=['#e9c24d','#f3ecdc','#3f7f8f','#c9552d'];for(let i=0;i<9;i++)for(let j=0;j<2+(i*7)%3;j++){c.fillStyle=mix(bc[(i*3+j)%4],['#6d5c2d','#6f7383','#1e3f50','#5e2a1d'][(i*3+j)%4]);c.fillRect(bx-70*Z+i*23*Z,by-49*Z-j*13*Z,21.5*Z,12*Z)}c.fillStyle=mix('#fbf6ea','#8f9bb8');c.fillRect(bx-140*Z,by-92*Z,48*Z,58*Z);c.fillRect(bx-146*Z,by-100*Z,60*Z,12*Z);for(let i=0;i<4;i++)for(let j=0;j<3;j++){c.fillStyle=mix('#2a4256','#ffd87d');c.fillRect(bx-134*Z+i*11*Z,by-82*Z+j*15*Z,6*Z,7*Z)}c.fillStyle='#d22f27';c.fillRect(bx-126*Z,by-128*Z,18*Z,28*Z);
+ // roofs of the quay
+ y=H*1.36+D(1.02);const rf=[['#b8472a','#3a1f2b'],['#8d3a2c','#2c1a29'],['#d2693a','#4a2832'],['#54636d','#152439']],wl=[['#f0e3c8','#4a5474'],['#dfb36a','#4a4450'],['#e8d9c6','#414a68'],['#9fb7bd','#26395a']];
+ for(let row=0;row<2;row++){const w=(row?168:128)*Z,cnt=Math.ceil(W/w)+2;for(let i=-1;i<cnt;i++){const k=(i*5+row*3+20)%4,x=i*w-row*w*.4,b=y+row*92*Z+r(i+row*31)*36*Z,ht=(row?66:52)*Z;poly(mix(...rf[k]),x-4*Z,b,x+w*.5,b-ht,x+w+4*Z,b);poly(mix(...wl[k]),x+4*Z,b,x+w-4*Z,b,x+w-4*Z,b+260*Z,x+4*Z,b+260*Z);if(i%2){c.fillStyle=mix('#7a3324','#241624');c.fillRect(x+w*.68,b-ht*1.02,15*Z,40*Z)}
+   for(let a=0;a<3;a++){const lit=r(i*7+a+row*50)>.38;c.fillStyle=lit?mix('#33526a','#ffce6b'):mix('#33526a','#101d36');c.fillRect(x+w*(.17+a*.25),b+20*Z,w*.14,30*Z);c.fillRect(x+w*(.17+a*.25),b+66*Z,w*.14,30*Z)}el(mix('#33526a',i%3?'#101d36':'#ffce6b'),x+w*.5,b-ht*.42,7*Z,7*Z)}}
+ // the sill, the table and what lies on it: nearest, fastest
+ y=H*2.02+D(1.44);const T=y;c.fillStyle=mix('#f6f1e4','#6d7ba0');c.fillRect(0,T-26*Z,W,26*Z);c.fillStyle=mix('#d5cdbb','#46557c');c.fillRect(0,T-5*Z,W,9*Z);const tg=c.createLinearGradient(0,T,0,T+H*.5);tg.addColorStop(0,mix('#26515a','#0c1d2b'));tg.addColorStop(1,mix('#17363d','#07111b'));c.fillStyle=tg;c.fillRect(0,T+4*Z,W,H);
+ c.strokeStyle=mix('#1b434b','#0a1824');c.lineWidth=2;for(let i=1;i<6;i++){c.beginPath();c.moveTo(0,T+i*i*13*Z);c.lineTo(W,T+i*i*13*Z);c.stroke()}
+ const X=W*.5,cw=Math.min(W*.44,430*Z),y0=T+26*Z,y1=T+372*Z;c.save();c.fillStyle='#0003';c.beginPath();c.moveTo(X-cw*.86,y0+10*Z);c.lineTo(X+cw*.9,y0+10*Z);c.lineTo(X+cw*1.24,y1);c.lineTo(X-cw*1.16,y1);c.fill();c.beginPath();c.moveTo(X-cw*.88,y0);c.lineTo(X+cw*.88,y0);c.lineTo(X+cw*1.2,y1);c.lineTo(X-cw*1.2,y1);c.closePath();c.fillStyle=mix('#f7efda','#c8ab7c');c.fill();c.clip();
+ c.fillStyle=mix('#a8d3dc','#6f8d96');c.beginPath();c.moveTo(X-cw*1.3,y1);c.bezierCurveTo(X-cw*.7,T+150*Z,X-cw*.3,T+190*Z,X-cw*.1,T+110*Z);c.bezierCurveTo(X+cw*.2,T+20*Z,X+cw*.7,T+90*Z,X+cw*1.3,T+30*Z);c.lineTo(X+cw*1.4,y1);c.fill();c.strokeStyle=mix('#3f8ba0','#3b5a68');c.lineWidth=1.3*Z;for(let i=1;i<6;i++){c.beginPath();c.moveTo(X-cw*1.3+i*46*Z,y1);c.bezierCurveTo(X-cw*.6+i*30*Z,T+(150+i*26)*Z,X-cw*.2,T+(190+i*24)*Z,X+i*18*Z,T+(110+i*22)*Z);c.bezierCurveTo(X+cw*.3,T+(30+i*24)*Z,X+cw*.7,T+(90+i*22)*Z,X+cw*1.3,T+(40+i*20)*Z);c.stroke()}
+ c.setLineDash([12*Z,8*Z]);c.strokeStyle='#d22f27';c.lineWidth=3.4*Z;c.beginPath();c.moveTo(X+cw*1.1,T+128*Z);c.bezierCurveTo(X+cw*.6,T+210*Z,X+cw*.3,T+130*Z,X,T+176*Z);c.stroke();c.setLineDash([]);c.restore();
+ // enamel mug, brass dividers, lamp
+ const m=X-cw*(ph?.82:1.42),my=T+96*Z;el('#0004',m+24*Z,my+58*Z,66*Z,15*Z);c.strokeStyle=mix('#fbf8ef','#c9c0b0');c.lineWidth=11*Z;c.beginPath();c.ellipse(m-50*Z,my+8*Z,21*Z,25*Z,0,1.2,5.1);c.stroke();poly(mix('#fbf8ef','#d9cdb6'),m-46*Z,my-42*Z,m+46*Z,my-42*Z,m+39*Z,my+52*Z,m-39*Z,my+52*Z);el(mix('#fbf8ef','#d9cdb6'),m,my+52*Z,39*Z,11*Z);poly(mix('#dfe6e4','#a3937c'),m+20*Z,my-42*Z,m+46*Z,my-42*Z,m+39*Z,my+56*Z,m+18*Z,my+61*Z);el('#1f4fa0',m,my-42*Z,48*Z,13*Z);el('#3a1d10',m,my-41*Z,41*Z,9.5*Z);
+ if(!still){c.strokeStyle='#ffffff55';c.lineWidth=5*Z;for(const o of[-12,10]){c.beginPath();for(let i=0;i<14;i++){const yy=my-54*Z-i*7*Z,xx=m+o*Z+Math.sin(i/2.6-t/520+o)*i*.8*Z;i?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.globalAlpha=.6;c.stroke();c.globalAlpha=1}}
+ if(!ph){const d=X+cw*1.3,dy=T+44*Z;c.lineCap='round';c.strokeStyle=mix('#c9952f','#e0ab4c');c.lineWidth=9*Z;c.beginPath();c.moveTo(d-58*Z,dy+206*Z);c.lineTo(d,dy);c.lineTo(d+70*Z,dy+182*Z);c.stroke();c.strokeStyle='#f2efe6';c.lineWidth=3.4*Z;c.beginPath();c.moveTo(d-58*Z,dy+206*Z);c.lineTo(d-67*Z,dy+236*Z);c.moveTo(d+70*Z,dy+182*Z);c.lineTo(d+81*Z,dy+212*Z);c.stroke();el(mix('#8d6417','#a87a28'),d,dy,17*Z,17*Z);el(mix('#f0cd78','#ffe09a'),d-3*Z,dy-3*Z,8*Z,8*Z);c.lineCap='butt'}
+ if(n>.02){const lg=c.createRadialGradient(X,T-60*Z,10,X,T+150*Z,W*.55);lg.addColorStop(0,`rgba(255,196,92,${.42*n})`);lg.addColorStop(1,'rgba(255,170,60,0)');c.globalCompositeOperation='lighter';c.fillStyle=lg;c.fillRect(0,T-160*Z,W,H);c.globalCompositeOperation='source-over'}
+ const gs=go.offsetWidth;go.style.transform=`translate(-50%,${T+176*Z-gs*.5}px) scaleY(.86)`;go.style.visibility=T+90*Z>H?'hidden':'visible';h.style.transform=`translateY(${D(.78)}px)`;h.style.visibility='visible';h.style.opacity=ph?Math.max(0,Math.min(1,1-(p-.04)/.1)):1;   // on a phone the name would pass under the two buttons
+}
+const btn=$('button');btn.onclick=()=>{nt=nt?0:1;btn.setAttribute('aria-pressed',!!nt);if(still){n=nt;draw(0)}};
+const read=()=>q=Math.min(1,Math.max(0,scrollY/($('#run').offsetHeight-innerHeight)));addEventListener('scroll',read,{passive:true});
+fit();read();document.fonts.ready.then(()=>{if(still){const f=()=>{p=q>.4?1:0;draw(0)};f();addEventListener('scroll',f);addEventListener('resize',()=>{fit();f()})}else{addEventListener('resize',fit);requestAnimationFrame(function f(t){const dt=Math.min(.04,(t-tl)/1000);tl=t;const e=q<.5?2*q*q:1-2*(1-q)*(1-q);p+=((q*.45+e*.55)-p)*(1-Math.exp(-dt*7));n+=(nt-n)*(1-Math.exp(-dt*4));draw(t);requestAnimationFrame(f)})}});
+}</script>
+</body>
+</html>

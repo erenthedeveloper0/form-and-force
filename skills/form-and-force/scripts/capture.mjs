@@ -28,7 +28,8 @@ export const SCREEN = () => {
     const tag = el.tagName.toLowerCase();
     if (['script', 'style', 'noscript', 'path', 'g', 'defs'].includes(tag)) continue;
     const r = el.getBoundingClientRect(); const c = getComputedStyle(el);
-    const bg = /url\(/.test(c.backgroundImage);
+    // Paper, linen, grain: a tile laid under everything is the ground the page stands on, and no picture.
+    const tiled = /url\(/.test(c.backgroundImage) && !/no-repeat/.test(c.backgroundRepeat) && !/cover|contain|100%/.test(c.backgroundSize), bg = /url\(/.test(c.backgroundImage) && !tiled;
     if (['img', 'video', 'canvas', 'svg', 'iframe'].includes(tag) || bg) {
       if (r.width * r.height > W * H * 0.004 && seen(el, r) && !(tag === 'canvas' && blank(el))) media.push({ what: bg ? 'background' : tag, x: pc(r.left, W), y: pc(r.top, H), w: pc(r.width, W), h: pc(r.height, H), ratio: Math.round((r.width / r.height) * 100) / 100, radius: parseFloat(c.borderRadius) || 0 });
       continue;
@@ -103,6 +104,18 @@ export async function unreadable(browser, frames) {
       }
       return bad;
     }, { src: dataUri(f.file), ink: f.ink, n: f.n })));
+  } finally { await page.close(); }
+  return out;
+}
+
+// Every screen as a stamp of 32 x 20 points: what is left of it when it is seen from across the room.
+export async function stamps(browser, frames) {
+  const page = await browser.newPage(), out = [];
+  try {
+    for (const f of frames) out.push(await page.evaluate(async (src) => {
+      const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = 32; c.height = 20; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
+      x.drawImage(im, 0, 0, 32, 20); return [...x.getImageData(0, 0, 32, 20).data].filter((v, i) => i % 4 < 3);
+    }, dataUri(f.file)));
   } finally { await page.close(); }
   return out;
 }

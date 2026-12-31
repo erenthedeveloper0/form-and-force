@@ -58,6 +58,22 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | Gabarito | `examples/okay/site/fonts/Gabarito-400-900.woff2` | 2023 The Gabarito Project Authors | [`Gabarito-OFL.txt`](examples/okay/site/fonts/Gabarito-OFL.txt) |
 | Big Shoulders Display | `examples/eggen/site/fonts/BigShouldersDisplay-100-900.woff2` | 2019 The Big Shoulders Project Authors | [`BigShouldersDisplay-OFL.txt`](examples/eggen/site/fonts/BigShouldersDisplay-OFL.txt) |
 | Wittgenstein | `examples/eggen/site/fonts/Wittgenstein-400-900.woff2` | 2023 The Wittgenstein Project Authors | [`Wittgenstein-OFL.txt`](examples/eggen/site/fonts/Wittgenstein-OFL.txt) |
+| Federo | `examples/0.9.0/01-spatial/fonts/Federo-400.woff2` | 2011 Cyreal, with the Reserved Font Name "Federo" | [`Federo-OFL.txt`](examples/0.9.0/01-spatial/fonts/Federo-OFL.txt) |
+| Piazzolla | `examples/0.9.0/02-editorial/fonts/Piazzolla-var.woff2` | 2018 The Piazzolla Project Authors | [`Piazzolla-OFL.txt`](examples/0.9.0/02-editorial/fonts/Piazzolla-OFL.txt) |
+| Fredoka | `examples/0.9.0/02-editorial/fonts/Fredoka-var.woff2` | 2016 The Fredoka Project Authors | [`Fredoka-OFL.txt`](examples/0.9.0/02-editorial/fonts/Fredoka-OFL.txt) |
+| Archivo | `examples/0.9.0/03-experimental-product/fonts/Archivo-var.woff2` | 2020 The Archivo Project Authors | [`Archivo-OFL.txt`](examples/0.9.0/03-experimental-product/fonts/Archivo-OFL.txt) |
+| Hepta Slab | `examples/0.9.0/04-ai-company/fonts/HeptaSlab-var.woff2` | 2018 The Hepta Slab Project Authors | [`HeptaSlab-OFL.txt`](examples/0.9.0/04-ai-company/fonts/HeptaSlab-OFL.txt) |
+| Nothing You Could Do | `examples/0.9.0/04-ai-company/fonts/NothingYouCouldDo-400.woff2` | 2010 Kimberly Geswein | [`NothingYouCouldDo-OFL.txt`](examples/0.9.0/04-ai-company/fonts/NothingYouCouldDo-OFL.txt) |
+| Reenie Beanie | `examples/0.9.0/04-ai-company/fonts/ReenieBeanie-400.woff2` | 2010 James Grieshaber | [`ReenieBeanie-OFL.txt`](examples/0.9.0/04-ai-company/fonts/ReenieBeanie-OFL.txt) |
+| Sofia Sans, Sofia Sans Extra Condensed | `examples/0.9.0/05-architecture/fonts/SofiaSans-var.woff2`, `SofiaSansExtraCondensed-var.woff2` | 2019 The Sofia Sans Project Authors | [`SofiaSans-OFL.txt`](examples/0.9.0/05-architecture/fonts/SofiaSans-OFL.txt), [`SofiaSansExtraCondensed-OFL.txt`](examples/0.9.0/05-architecture/fonts/SofiaSansExtraCondensed-OFL.txt) |
+| Golos Text | `examples/0.9.0/06-ai-agency/fonts/GolosText-var.woff2` | 2019 The Golos Text Project Authors | [`GolosText-OFL.txt`](examples/0.9.0/06-ai-agency/fonts/GolosText-OFL.txt) |
+| Paytone One | `examples/0.9.0/06-ai-agency/fonts/PaytoneOne-400.woff2` | 2011 The Paytone Project Authors, with the Reserved Font Names "Paytone" and "Paytone One" | [`PaytoneOne-OFL.txt`](examples/0.9.0/06-ai-agency/fonts/PaytoneOne-OFL.txt) |
+| Anybody | `examples/0.9.0/07-speaker/fonts/Anybody-var.woff2` | 2020 The Anybody Project Authors | [`Anybody-OFL.txt`](examples/0.9.0/07-speaker/fonts/Anybody-OFL.txt) |
+| Covered By Your Grace | `examples/0.9.0/07-speaker/fonts/CoveredByYourGrace-400.woff2` | 2010 Kimberly Geswein | [`CoveredByYourGrace-OFL.txt`](examples/0.9.0/07-speaker/fonts/CoveredByYourGrace-OFL.txt) |
+
+### The kit's experiments
+
+`skills/form-and-force/assets/kit/ideas/*.html` were made for this project, with their drawings. Many started from an idea seen on somebody's website: the catalogue names it under `after`, with what was made here. No code, picture or text of those sites is included. One, `leader-is-the-film`, and others with photographs use the samples below. Their typefaces are loaded from Google Fonts and are not part of the package.
 
 ### Photographs in the kit
 
@@ -163,7 +179,7 @@ The site's landing page links to the repository with the GitHub mark in its top 
 | Playwright and Chromium | Apache-2.0 (Playwright); Chromium's own licences | Optional, for the rendered tools and the brand renderer. Never bundled. `browser.mjs setup`, when someone runs it, installs `playwright-core` into the skill's own user cache (never globally, never into a project) and downloads Chromium only when no browser is installed; otherwise the tools drive the Chrome, Edge, Chromium or Brave already on the machine |
 | GSAP and its plugins (ScrollTrigger, SplitText, Flip, Observer, Draggable, InertiaPlugin, ScrambleTextPlugin and others) | GSAP's Standard "No Charge" License | The kit's loader (`assets/kit/ff-kit.js`) loads GSAP 3.15.1 from jsDelivr in the visitor's browser, only the plugins a page's parts need. Not bundled. A project can serve its own copy instead (`<meta name="ff-gsap">`) |
 | Lenis | MIT | Loaded from jsDelivr (1.3.31) by the kit's loader only when a page asks for smooth scrolling. Not bundled |
-| Three.js | MIT | Loaded from jsDelivr (0.188.0) by the kit's `studio` part in the visitor's browser. Not bundled. A project can serve its own copy instead |
+| Three.js | MIT | Loaded from jsDelivr (0.188.0) by the kit's `studio` part, and by the example `examples/0.9.0/06-ai-agency`, in the visitor's browser. Not bundled. A project can serve its own copy instead |
 | Typefaces | Each face's own licence | The skill distributes no font file and names none. An agent that uses it chooses faces for the project and brings their licence along |
 | Websites in the reference library | Their owners' | `library/index.json` names and links each site and describes in our words what a reviewer saw. No picture, text or code of theirs is in this repository. `library.mjs look` photographs a public page on the user's machine, for the user's own study |
 | Photographs from Wikimedia Commons, the WordPress Photo Directory and Openverse | Each image's own licence: CC0, public domain, CC BY or CC BY-SA only | Found and downloaded by `assets.mjs` into the user's project, at the user's request, with the credit line each licence requires written to `credits.json`. The only ones in this repository are those of the kit's own pages and the [examples](#photographs-and-scanned-surfaces-in-the-examples) |

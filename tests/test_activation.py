@@ -28,6 +28,10 @@ ACTIVATES = [
     ("Build a WebGL hero with a shader background", "motion", "M"),
     ("Review the design of my landing page", "review", "review"),
     ("Critique this website's accessibility", "review", "review"),
+    # The page is a file, or goes without saying.
+    ("Add a testimonials section to src/pages/index.astro", "section", "M"),
+    ("add a pricing section to src/app/page.tsx", "section", "M"),
+    ("Add a testimonials section", "section", "M"),
     # The examples the 0.5.0 brief gave, word for word.
     ("Make me a portfolio site.", "site", "L"),
     ("Build a creative studio website.", "site", "L"),
@@ -78,6 +82,10 @@ STAYS_SILENT = [
     "Add a loading spinner to the submit button",
     "Improve the developer experience of our CLI",
     "An about section for the README",
+    "Add a pricing section to the README",
+    "Add a features section to docs/index.html",
+    "Add a history section to the config parser",
+    "Add a section to the test file",
     "Write a features section of the documentation",
     "The specs section of the config parser throws",
     "Create an interactive prompt for the setup script",
@@ -173,6 +181,13 @@ class PlainRequests(unittest.TestCase):
             self.assertNotEqual(got["kind"], "none", prompt)
         here = json.loads(node("activate.mjs", self.STARTS[-1], "--json").stdout)
         self.assertEqual(here["kind"], "site", '"this folder" is not a page to redesign')
+
+    def test_website_is_a_word_in_other_languages_too(self):
+        for prompt in ("Mach mir eine Website für mein Café", "Erstelle eine moderne Website", "Ich brauche ein Portfolio", "Maak een website voor mijn bakkerij", "Fais-moi un site pour mon café", "Faça um site para o meu café"):
+            got = json.loads(node("activate.mjs", prompt, "--json").stdout)
+            self.assertEqual((got["kind"], got["sure"]), ("site", False), prompt)
+        for prompt in ("Schreibe eine SQL-Migration", "Was ist eine API?", "count requests per site", "un-minify the site bundle"):
+            self.assertEqual(json.loads(node("activate.mjs", prompt, "--json").stdout)["kind"], "none", prompt)
 
     def test_engineering_does_not(self):
         for prompt in self.SILENT:

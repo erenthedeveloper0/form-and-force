@@ -80,7 +80,7 @@ class Entries(unittest.TestCase):
     def test_reach_access_and_play_have_their_form(self):
         ids = {e["id"] for e in self.entries}
         for reach, most in (("site", 12), ("page", 22)):   # through the whole site, or able to be how the site works
-            named = [e["id"] for e in self.entries if e.get("reach") == reach]
+            named = [e["id"] for e in self.entries if e.get("reach") == reach and e["kind"] != "idea"]
             self.assertTrue(named)
             self.assertLess(len(named), most, f"{reach}: a mark that everything has says nothing")
         for e in self.entries:
@@ -90,8 +90,8 @@ class Entries(unittest.TestCase):
                 self.assertGreater(len(how), 12, f'{e["id"]} + {other}')
             self.assertTrue(e.get("access", "x").strip(), e["id"])
             for step in e.get("play", []):
-                self.assertIn(step[0], ("top", "set", "type", "click", "hover", "wait"), e["id"])
-                self.assertEqual(len(step), {"top": 1, "set": 3, "type": 3, "wait": 1}.get(step[0], 2), (e["id"], step))
+                self.assertIn(step[0], ("top", "end", "set", "type", "click", "hover", "drag", "wait"), e["id"])
+                self.assertEqual(len(step), {"top": 1, "end": 1, "set": 3, "type": 3, "drag": 3, "wait": 1}.get(step[0], 2), (e["id"], step))
 
 
 @needs_browser

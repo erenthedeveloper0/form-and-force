@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: squared-sheets</title>
+<!-- Kit idea "squared-sheets", an experiment to think from and not a part to install. Each project lands as a crooked press sheet with crop marks, is pushed square against a steel edge, and its margins fall away until the picture fills the screen.
+     The engine: One progress for each sheet, cut into stretches: fall, square up (a cosine that dies away about the corner it touches), rest, trim. The picture is held at full size all the time behind a clip-path whose four insets go to nothing, so it never jumps. The offcuts are four plain boxes that turn and fall.
+     A step on from The Line Studio, seen in four steps down its page. The printer's table, the steel edge and the knife are made here. node kit.mjs show squared-sheets says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#20242b}body{margin:0;color:#15171c;font:400 16px/1.35 Archivo,sans-serif}#run{position:relative}#s{position:sticky;top:0;height:100vh;overflow:hidden}
+.lay{position:absolute;z-index:50;left:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,#6d747e,#e4e7ea 35%,#a2a9b2 60%,#5b626c)}.lay::after{content:"";position:absolute;inset:0 -12px 0 auto;width:12px;background:linear-gradient(90deg,#0006,#0000)}
+article{position:absolute;inset:0 0 0 22px;transform-origin:0 100%;will-change:transform}.pap{position:absolute;inset:-14vh -14vw -14vh 0;background:#f4f3ef;box-shadow:0 -8px 40px #0005}
+.pic{position:absolute;inset:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l))}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+/* white words on a full picture: it darkens where they stand */.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#000c,#0000 46%),linear-gradient(0deg,#000a,#0000 22%);opacity:0;transition:opacity .3s}.full .pic::after{opacity:1}
+.m{position:absolute;pointer-events:none;border:1px solid #1d3fd1}.m.t span{bottom:auto;top:100%;padding:4px 0 0}.m.b{border-style:dashed;border-color:#15171c}.m span{position:absolute;left:0;bottom:100%;font-size:13px;padding-bottom:3px;white-space:nowrap;color:#1d3fd1}.m.b span{color:#15171c}.x{position:absolute;width:44px;height:44px;translate:-50% -50%}.bar{position:absolute;display:flex;right:7vw;bottom:3.6vh}.bar i{width:26px;height:18px}
+h2{position:absolute;left:4.4vw;top:4.6vh;margin:0;font-weight:640;font-stretch:80%;font-size:min(6vw,12vh);line-height:.9;letter-spacing:-.04em;z-index:3;transition:color .16s;max-width:min(26vw,4.6em)}.meta{position:absolute;left:4.6vw;bottom:3.6vh;z-index:3;margin:0;display:flex;gap:30px;transition:color .3s}.meta a{color:inherit;text-underline-offset:4px;font-weight:600;padding:8px 0;margin:-8px 0}a:focus-visible{outline:3px solid #ff6a13;outline-offset:3px}.full h2,.full .meta{color:#fff}
+.off{position:absolute;background:#f4f3ef;box-shadow:0 6px 18px #0004;opacity:0}
+@media(max-width:700px){.lay{width:12px}article{left:12px}h2{font-size:15vw;top:6vh;left:18px;max-width:80vw}.meta{left:18px;flex-wrap:wrap;gap:2px 18px;right:14px}.bar{display:none}.m.t span{padding-top:11px}}
+</style></head>
+<body data-ff-idea="squared-sheets">
+<div id="run"><div id="s"><div class="lay" aria-hidden="true"></div></div></div>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('#run'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const J=[['Spiral stair at Lund','spiral','594 × 841 mm','Two inks and a varnish'],['Glasshouse, June','leaf','420 × 594 mm','Three greens, one of them wrong'],['The last glacier tour','ice','700 × 1000 mm','Cyan, then cyan again'],['Night shift','offices','841 × 1189 mm','Printed at night, of course']];
+const run=$('#run'),s=$('#s');run.style.height=(J.length*190+60)+'vh';
+s.insertAdjacentHTML('beforeend',J.map((j,i)=>`<article style="z-index:${i+1}"><div class="pap"></div><div class="pic"><img alt="" src="../photographs/sample-${j[1]}.webp"></div><div class="m b"><span>Bleed 3 mm</span></div><div class="m t"><span>Trim ${j[2]}</span></div>${[0,1,2,3].map(()=>'<svg class="x" viewBox="-22 -22 44 44" aria-hidden="true"><path d="M-20 0H20M0-20V20" stroke="#15171c" fill="none"/><circle r="9" fill="none" stroke="#15171c"/></svg>').join('')}<div class="bar" aria-hidden="true"><i style="background:#009fe3"></i><i style="background:#e6007e"></i><i style="background:#ffed00"></i><i style="background:#15171c"></i><i style="background:#ff6a13"></i></div>${[0,1,2,3].map(()=>'<div class="off"></div>').join('')}<h2>${j[0]}</h2><p class="meta"><span>${j[3]}</span><a href="#sheet-${i+1}">See the run</a></p></article>`).join(''));
+const A=[...document.querySelectorAll('article')].map(e=>({e,pic:e.querySelector('.pic'),b:e.querySelector('.b'),t:e.querySelector('.t'),x:[...e.querySelectorAll('.x')],off:[...e.querySelectorAll('.off')],img:e.querySelector('img'),bar:e.querySelector('.bar'),k:i=>0,p:0}));let W,H,ph;
+const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))),out=k=>1-Math.pow(1-k,3),io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function set(o,i,p){const land=cl(p,0,.36),hit=cl(p,.36,.5),open=io(cl(p,.62,.93)),first=i===0&&!still;
+ // it falls in crooked, meets the steel edge with one corner, and is pushed square
+ const rot=still?0:land<1?11.5-out(land)*4.5:7*Math.pow(1-out(hit),1)*Math.cos(hit*5.2),y=still?(p>0?0:110):(1-out(land))*112,x=still?0:land<1?(1-land)*5:0;
+ o.e.style.transform=`translate(${x}vw,${y}vh) rotate(${rot}deg)`;o.e.style.visibility=p<=0?'hidden':'visible';
+ const l=ph?W*.09:W*.36,r=ph?W*.09:W*.09,t=H*(ph?.3:.1),b=H*(ph?.2:.13),m=1-open;o.pic.style.cssText=`--l:${l*m}px;--r:${r*m}px;--t:${t*m}px;--b:${b*m}px`;o.img.style.transform=`scale(${1.16-.16*open})`;
+ const box=(e,g)=>e.style.cssText=`left:${l-g}px;right:${r-g}px;top:${t-g}px;bottom:${b-g}px;opacity:${1-cl(p,.6,.68)}`;box(o.t,0);box(o.b,ph?9:16);const g=ph?26:42;[[l-g,t-g],[W-r+g,t-g],[l-g,H-b+g],[W-r+g,H-b+g]].forEach(([X,Y],k)=>o.x[k].style.cssText=`left:${X}px;top:${Y}px;opacity:${1-cl(p,.6,.68)}`);if(o.bar)o.bar.style.opacity=1-cl(p,.6,.68);
+ // the knife: four strips fall away
+ const f=cl(p,.62,.9);[[0,0,l,H],[W-r,0,r,H],[l,0,W-l-r,t],[l,H-b,W-l-r,b]].forEach(([X,Y,w,h],k)=>{const q=cl(f,k*.09,.7+k*.09),e=o.off[k];e.style.cssText=`left:${X}px;top:${Y}px;width:${w}px;height:${h}px;opacity:${!still&&q>0&&q<1?1:0};transform:translate(${[-1,1,.3,-.3][k]*q*q*W*.16}px,${q*q*H*1.25}px) rotate(${[-1,1,-.5,.6][k]*q*34}deg)`});
+ o.e.classList.toggle('full',open>.8)}
+function fit(){W=innerWidth-(innerWidth<700?12:22);H=innerHeight;ph=innerWidth<700}
+let cur=0,tl=0;const read=()=>scrollY/innerHeight/1.9;
+const all=v=>A.forEach((o,i)=>set(o,i,i===0?.5+Math.max(0,v)*.5/ .78:cl(v,i-.36,i+.78)));
+fit();if(still){const f=()=>{const v=read();A.forEach((o,i)=>{const p=v>=i-.25?(v>i+.35?1:.5):0;set(o,i,p)})};f();addEventListener('scroll',f);addEventListener('resize',()=>{fit();f()})}else{addEventListener('resize',fit);cur=read();requestAnimationFrame(function f(t){const dt=Math.min(.04,(t-tl)/1000);tl=t;cur+=(read()-cur)*(1-Math.exp(-dt*9));all(cur);requestAnimationFrame(f)})}
+}</script>
+<!-- Photographs: CC0 or public domain, see photographs/credits.json. -->
+</body>
+</html>

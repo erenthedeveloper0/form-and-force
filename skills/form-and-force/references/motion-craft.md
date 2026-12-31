@@ -69,7 +69,7 @@ Take the first row that does the job.
 | A change of view or layout with continuity | View Transitions API, with a fallback that simply changes |
 | A line that comes from behind a mask, a picture that opens, an index that re-sorts | A few lines of your own: §6, §7 and §9 below. The kit leaves these out on purpose |
 | A hard moment the kit has (a wall one goes through, words that run round an outline, a gallery with weight) | The kit part, `kit.mjs add <id>` ([kit.md](kit.md) §1) |
-| Pinning, scrubbed multi-step timelines, precise sequencing the kit does not cover | GSAP with ScrollTrigger, built as in [kit.md](kit.md) §5 |
+| Pinning, scrubbed multi-step timelines, precise sequencing the kit does not cover | GSAP with ScrollTrigger, built as in [kit.md](kit.md) §6 |
 | Springs, layout animation and exit animation in React; gestures | Motion, if the project already has it |
 | A field, a material, a scene | Canvas or WebGL ([creative-coding.md](creative-coding.md)) |
 

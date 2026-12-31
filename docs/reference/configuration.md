@@ -23,7 +23,7 @@ For this repository's tests, `FF_REQUIRE_NODE=1` makes tests that need Node fail
 | Search results for pictures and materials | `.ff/assets/` | Contact sheets and their data |
 | Audits, filmstrips, interaction checks | `.ff/audit/`, `.ff/motion/`, `.ff/interactions/` where the project has a `.ff` folder, else in the system's temporary folder; or `--out` | |
 | Reference pictures, and the references you add | `~/.form-and-force/library/` | Yours; never sent anywhere. What was read from Awwwards lies in `awwwards/` there |
-| Films of the kit's parts | `~/.form-and-force/kit/` | Made by `kit.mjs look` from the kit's own pages. Safe to delete |
+| Films of the kit's parts, and the pictures of its answers | `~/.form-and-force/kit/` | Made by `kit.mjs look`, `for` and `find` from the kit's own pages. Safe to delete |
 | The browser driver | `~/.cache/form-and-force/playwright/` | After `browser.mjs setup`. Safe to delete |
 
 Add `.ff/` to the project's ignore file. Pictures you chose, kit parts and pages go where the project keeps such files.

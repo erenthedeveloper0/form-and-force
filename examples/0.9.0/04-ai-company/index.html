@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairly Sure: it reads handwritten delivery notes, and says how sure it is</title>
+<meta name="description" content="An AI that reads handwritten delivery notes for hauliers. You set how sure it has to be; what it is not sure of goes to Ines.">
+<link rel="preload" href="fonts/HeptaSlab-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="copies" aria-hidden="true"><i class="white"></i><i class="yellow"></i><i class="pink"></i></div>
+<header><a href="#top">Fairly Sure</a><p id="copy">Pink copy: what we say at trade fairs</p><a href="tel:+441174960123">Call Ines</a></header>
+<div class="gauge"><p id="why" role="status"></p><div class="rule"><label class="sr" for="sure">How sure must it be, in percent</label><input id="sure" type="range" min="50" max="100" step="1" value="50"><div id="ticks" aria-hidden="true"></div><output id="pct" for="sure">50 %</output></div></div>
+<main id="top">
+  <section class="claims" aria-label="What we do, and how sure we are of it">
+    <div class="stage">
+      <h1 class="sr">Our AI reads handwritten delivery notes, in eleven languages, for 4p a page. It makes mistakes. You need Ines, who checks what it is not sure of. We keep your notes for 30 days, in Bristol. We are four people.</h1>
+      <div id="text" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="note" id="note" aria-label="A delivery note, read">
+    <div class="stage">
+      <h2 id="verdict"></h2>
+      <div class="paper"><p class="form">Delivery note <b>20417</b></p><dl id="fields"></dl></div>
+    </div>
+  </section>
+  <section class="end" id="ines" aria-label="Ines">
+    <p id="mended"></p>
+    <div class="foot"><p class="hand">that is better. ring me, I pick up myself<br>Ines</p><p><a class="tel" href="tel:+441174960123">0117 496 0123</a></p><p class="small">Monday to Friday, 6 to 16, because lorries are early. Fairly Sure is a sample, made to try out a way of designing. There is no such firm, and no Ines at that number.</p></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Examples
 
-Sixteen pages. They were not made in the same way, and each says how it was made and what is weak in it.
+The seven sites that were made with 0.9.0 stand by themselves in [0.9.0](0.9.0/README.md): a bath one walks through, an essay with holes in it, a metre of wire, a text that lets go of what it is not sure of, a dark room one cuts an opening into, three thousand dominoes one pushes over, and a loudspeaker whose page has a volume. Below are sixteen earlier pages. They were not made in the same way, and each says how it was made and what is weak in it.
 
 | Page | What it is | How it was made | From the kit |
 |---|---|---|---|

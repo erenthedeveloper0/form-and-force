@@ -71,7 +71,7 @@ def ported(kit):
     return rows
 
 
-KINDS = {"moments": "moment", "surfaces": "surface", "sections": "section"}
+KINDS = {"moments": "moment", "surfaces": "surface", "sections": "section", "ideas": "idea"}
 
 
 def counts():
@@ -106,6 +106,8 @@ def generate(name):
         def lives(e):
             return ", ".join([f"WebGL {e['webgl']}" if isinstance(e.get("webgl"), int) else "WebGL"] * bool(e.get("webgl")) + (["Three.js"] if e["id"] == "studio" else ["GSAP"] * bool(e.get("gsap")))) or "none"
         rows = [e for e in data("scripts", "catalog.json")["entries"] if e["kind"] == KINDS[name[4:]]]
+        if name == "kit-ideas":
+            return table(["Id", "What it does", "The thought behind it", "Weak in it"], [[f"`{e['id']}`", e["does"], e["principle"], e["weak"]] for e in rows])
         if any("voice" in e for e in rows):
             return table(["Id", "Asks for", "What it does", "Not for", "Libraries"], [[f"`{e['id']}`", e.get("voice", ""), e["job"], e.get("not") or "", lives(e)] for e in rows])
         return table(["Id", "What it does", "Not for"], [[f"`{e['id']}`", e["job"], e.get("not") or ""] for e in rows])

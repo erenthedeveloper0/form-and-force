@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea: face-in-the-bar</title>
+<!-- Kit idea "face-in-the-bar", an experiment to think from and not a part to install. A cat lies on the navigation bar, looks at the link one is about to press, lays its ears back when one scrolls and falls asleep when nothing happens.
+     The engine: The head is the same ball of points as in turns-to-meet-you, with yaw and pitch on two springs, so the eyes lead and the head follows. A few numbers are its whole temper: seconds since the last movement (sleep), speed of the scroll (ears), time of the last blink. A canvas lies over the end of the bar and takes no clicks; the bar keeps room for it.
+     A step on from MindMarket, by Louis Paquet: faces in the bar. The cat, its sleep and its ears are made here. node kit.mjs show face-in-the-bar says what else it could be, and what to leave behind. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}html{background:#33193a}body{margin:0;color:#f1e6d3;font:400 18px/1.4 "Familjen Grotesk",sans-serif}
+header{position:fixed;z-index:3;left:24px;right:24px;top:104px;background:#f1e6d3;color:#33193a;display:grid;grid-template-columns:auto 1fr auto;align-items:center;min-height:64px;padding:0 178px 0 22px}
+/* the strip over the bar belongs to the cat: the page goes under it and does not show again above */
+body::before{content:"";position:fixed;z-index:2;inset:0 0 auto;height:136px;background:#33193a}
+header b{font-size:22px;letter-spacing:-.02em}nav{display:flex;justify-content:center;gap:clamp(14px,3.4vw,52px)}header button,header a{font:500 18px/1 "Familjen Grotesk",sans-serif;color:inherit;background:none;border:0;padding:23px 0;cursor:pointer;text-decoration:none;border-bottom:3px solid #0000;border-top:3px solid #0000}
+header button:hover,header button[aria-expanded=true],header a:hover{border-bottom-color:#e8541c}:focus-visible{outline:3px solid #e8541c;outline-offset:-3px}
+#drop{position:absolute;left:0;right:0;top:100%;background:#f1e6d3;border-top:1px solid #33193a40;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.16,1,.3,1)}#drop.on{grid-template-rows:1fr}#drop>div{overflow:hidden;min-height:0}
+#drop dl{margin:0;padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}#drop dt{font-size:30px;line-height:1;font-weight:500;letter-spacing:-.02em}#drop dd{margin:6px 0 0;opacity:.8}
+canvas{position:fixed;z-index:4;pointer-events:none;top:0;left:0}
+main{padding:0 46px}.a{min-height:100vh;display:flex;flex-direction:column;justify-content:end;padding-bottom:44px}h1{font-weight:500;font-size:clamp(54px,11.4vw,190px);line-height:.86;letter-spacing:-.055em;margin:0 0 28px}.a p{max-width:34ch;margin:0;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:clamp(24px,4.4vw,64px);letter-spacing:-.035em;margin-bottom:90px}td{border-top:1px solid #f1e6d355;padding:14px 0;line-height:1.05}td:last-child{text-align:right;color:#ff8a57}caption{text-align:left;font-size:18px;letter-spacing:0;padding-bottom:14px}
+@media(max-width:700px){body::before{height:116px}header{left:12px;right:12px;padding:0 14px;top:84px;grid-template-columns:1fr auto}header{padding-right:14px!important}header>b{display:none}nav{gap:18px;justify-content:start}header button,header a{font-size:16px}main{padding:0 18px}#drop dl{grid-template-columns:1fr;gap:12px}#drop dt{font-size:22px}#drop dd{margin:0}header>a{display:none}}
+</style></head>
+<body data-ff-idea="face-in-the-bar">
+
+<header><b>Night Line</b><nav aria-label="Main"><button aria-expanded="false" aria-controls="drop">Routes</button><button aria-expanded="false" aria-controls="drop">Berths</button><button aria-expanded="false" aria-controls="drop">Dining</button></nav><a href="#fares">Buy a berth</a><div id="drop"><div><dl></dl></div></div></header>
+<canvas aria-hidden="true"></canvas>
+<main><section class="a"><h1>Fall asleep in Lyon, wake up in Rome</h1><p>Six sleeper trains, one resident cat. It walks the corridor at ten and takes the seat you wanted.</p></section>
+<section id="fares"><table><caption>Leaving tonight</caption><tr><td>20:14</td><td>Lyon to Rome</td><td>3 berths</td></tr><tr><td>21:02</td><td>Basel to Naples</td><td>11 berths</td></tr><tr><td>21:47</td><td>Paris to Vienna</td><td>full</td></tr><tr><td>22:30</td><td>Turin to Bari</td><td>6 berths</td></tr></table></section></main>
+<script>{
+// Out of sight nothing is drawn: a frame that is asked for then waits until the screen is back. Look at the section's own root when it stands in a longer page.
+let away=false;const held=[],requestAnimationFrame=f=>away?held.push(f):window.requestAnimationFrame(f);new IntersectionObserver(([e])=>{away=!e.isIntersecting;if(!away)held.splice(0).forEach(f=>window.requestAnimationFrame(f))}).observe(document.querySelector('body'));
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('canvas'),c=cv.getContext('2d'),hd=$('header'),B=[...document.querySelectorAll('nav button')];
+const D=[[['Rome','9 h 40, by the coast'],['Vienna','11 h, under the Alps'],['Naples','12 h, breakfast at sea']],[['Alone','One bed, one window'],['For two','Beds that face each other'],['For four','Curtains, and good manners']],[['Until one','Soup, eggs, red wine'],['From six','Coffee at your door'],['Always','Water, and something for the cat']]];
+let open=-1;const drop=$('#drop');B.forEach((b,i)=>b.onclick=()=>{open=open===i?-1:i;B.forEach((x,j)=>x.setAttribute('aria-expanded',j===open));if(open>-1)$('dl').innerHTML=D[i].map(([a,z])=>`<div><dt>${a}</dt><dd>${z}</dd></div>`).join('');drop.classList.toggle('on',open>-1);blinkAt=performance.now();alive()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open>-1){B[open].focus();B[open].click()}});
+let R=52,S=270,ox=0,oy=0,yaw=0,pitch=0,vy=0,vp=0,ty=0,tp=0,wind=0,sleep=0,last=0,blinkAt=-999,nextB=1800,tl=0,sy=0,phase=0;
+function fit(){const d=Math.min(2,devicePixelRatio);R=innerWidth<700?35:47;S=R*6.6;cv.width=S*d;cv.height=S*d;cv.style.width=cv.style.height=S+'px';c.setTransform(d,0,0,d,0,0);const r=hd.getBoundingClientRect();ox=r.right-S+R*.35;oy=r.top-S*.5;cv.style.transform=`translate(${ox}px,${oy}px)`}
+const cx=()=>S*.42,cy=()=>S*.5-R*.98;
+const P=(lo,la,r=1)=>{const a=lo+yaw,x=Math.cos(la)*Math.sin(a)*r,z0=Math.cos(la)*Math.cos(a)*r,y0=Math.sin(la)*r;return[cx()+x*R*1.12,cy()-(y0*Math.cos(pitch)-z0*Math.sin(pitch))*R*.92,z0*Math.cos(pitch)+y0*Math.sin(pitch)]};
+const path=(p,f)=>{c.beginPath();p.forEach((q,i)=>{const v=P(...q);i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1])});c.closePath();c.fillStyle=f;c.fill()},ring=(lo,la,rx,ry,r=1)=>Array.from({length:24},(_,i)=>[lo+Math.cos(i/3.82)*rx,la+Math.sin(i/3.82)*ry,r]);
+const O='#f0672b',O2='#b83e10',BN='#fbeedb',K='#33193a';
+function cat(t){c.clearRect(0,0,S,S);const b=S*.5,br=still?0:Math.sin(t/(sleep>.5?1300:900))*R*.03,X=cx();c.lineCap='round';
+ // tail hangs over the bar
+ const sw=Math.sin(phase)*R*(.5-.35*sleep),tx=X+R*2.72;c.strokeStyle=O;c.lineWidth=R*.4;c.beginPath();c.moveTo(X+R*2.1,b-R*.32);c.bezierCurveTo(tx+R*.3,b-R*.3,tx+R*.1,b+R*.6,tx-R*.1+sw*.4,b+R*1.15);c.quadraticCurveTo(tx-R*.1+sw*.7,b+R*1.6,tx+sw,b+R*1.72);c.stroke();c.strokeStyle=BN;c.beginPath();c.moveTo(tx+sw*.85,b+R*1.68);c.lineTo(tx+sw,b+R*1.72);c.stroke();
+ // the loaf
+ c.fillStyle=O;c.beginPath();c.moveTo(X-R*.75,b);c.bezierCurveTo(X-R*.9,b-R*.9,X+R*.2,b-R*1.5-br,X+R*1.15,b-R*1.42-br);c.bezierCurveTo(X+R*2.5,b-R*1.35-br,X+R*2.75,b-R*.5,X+R*2.5,b);c.fill();
+ c.strokeStyle=O2;c.lineWidth=R*.12;for(let i=0;i<4;i++){const x=X+R*(1.05+i*.38);c.beginPath();c.moveTo(x,b-R*(1.36-i*i*.045)-br);c.quadraticCurveTo(x+R*.12,b-R*.95,x+R*.02,b-R*.66);c.stroke()}
+ c.fillStyle=BN;for(const s of[-.42,.3]){c.beginPath();c.ellipse(X+s*R,b-R*.09,R*.29,R*.15,0,0,7);c.fill()}
+ // ears, laid back by the wind of the scroll
+ const w=Math.max(-1,Math.min(1,wind)),ea=Math.abs(w)*.55+sleep*.12,fl=Math.max(0,Math.sin(t/310)-.985)*14;for(const s of[-1,1]){const o=s*(.62+ea*.45),h=1.52-ea*.35-(s>0?fl*.3:0);path([[s*.24,1.02,1],[o,1.02-ea*.4,h],[s*1.06,.5,1]],O);path([[s*.42,.98,1.01],[o,.98-ea*.4,h*.9],[s*.88,.62,1.01]],'#e78f74')}
+ c.fillStyle=O;c.beginPath();c.ellipse(X,cy(),R*1.12,R*.94,0,0,7);c.fill();c.save();c.clip();
+ for(const[x,l]of[[0,.5],[-.24,.38],[.24,.38]]){path([[x-.05,1.25],[x+.05,1.25],[x*.8+.02,1.25-l*1.2],[x*.8-.02,1.25-l*1.2]],O2)}for(const s of[-1,1])for(const y of[-.02,-.24])path([[s*1.5,y+.05],[s*1.02,y+.01],[s*1.5,y-.06]],O2);
+ path(ring(-.2,-.44,.3,.27),BN);path(ring(.2,-.44,.3,.27),BN);path(ring(0,-.74,.24,.2),BN);c.restore();
+ const bt=(t-blinkAt)/170,bl=Math.max(bt<1&&bt>0?Math.sin(bt*3.14):0,sleep);
+ for(const s of[-1,1]){const h=.23*(1-bl);if(h>.03){path(ring(s*.46,.1,.235,h),'#c7e05a');path(ring(s*.46+.02,.1,.085,h*.93),K);const q=P(s*.46+.09,.17);c.fillStyle='#fff';c.beginPath();c.arc(q[0],q[1],R*.045,0,7);c.fill()}else{const a=P(s*.24,.06),m=P(s*.46,-.03),z=P(s*.68,.08);c.strokeStyle=K;c.lineWidth=R*.055;c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(m[0],m[1]+R*.04,z[0],z[1]);c.stroke()}}
+ path([[-.1,-.24,1.04],[.1,-.24,1.04],[0,-.37,1.05]],'#d9486a');c.strokeStyle=K;c.lineWidth=R*.04;const n=P(0,-.37,1.05),l=P(-.19,-.55,1.02),r=P(.19,-.55,1.02),m=P(0,-.5,1.04);c.beginPath();c.moveTo(l[0],l[1]);c.quadraticCurveTo(m[0]-R*.05,m[1]+R*.1,m[0],m[1]);c.lineTo(n[0],n[1]);c.moveTo(m[0],m[1]);c.quadraticCurveTo(m[0]+R*.05,m[1]+R*.1,r[0],r[1]);c.stroke();
+ c.strokeStyle='#fbeedbcc';c.lineWidth=1.4;for(const s of[-1,1])for(let i=-1;i<2;i++){const a=P(s*.42,-.42+i*.07),z=P(s*1.12,-.34+i*.15,1.62);c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo((a[0]+z[0])/2,(a[1]+z[1])/2-R*.07,z[0]+w*s*4,z[1]+Math.abs(w)*6);c.stroke()}
+}
+const alive=()=>{last=performance.now()},aim=(x,y)=>{const dx=(x-ox-cx())/innerWidth,dy=(y-oy-cy())/innerHeight;ty=Math.max(-1.15,Math.min(1.05,dx*2.1));tp=Math.max(-.62,Math.min(.5,-dy*1.5+.02));alive()};
+addEventListener('pointermove',e=>aim(e.clientX,e.clientY));addEventListener('pointerdown',e=>aim(e.clientX,e.clientY));document.addEventListener('focusin',e=>{const r=e.target.getBoundingClientRect();aim(r.left+r.width/2,r.top+r.height/2)});
+addEventListener('scroll',()=>{wind+=(scrollY-sy)/160;sy=scrollY;tp=-.25;alive()},{passive:true});
+function f(t){const dt=Math.min(.034,(t-tl)/1000);tl=t;vy+=((ty-yaw)*90-vy*13)*dt;yaw+=vy*dt;const s=t-last>9000?1:0;sleep+=(s-sleep)*dt*(s?1:9);vp+=(((sleep>.4?-.34:tp)-pitch)*80-vp*13)*dt;pitch+=vp*dt;wind*=Math.exp(-dt*5);phase+=dt*(1.6-sleep*1.1);if(t>nextB){blinkAt=t;nextB=t+1900+Math.random()*3600}cat(t);requestAnimationFrame(f)}
+fit();addEventListener('resize',()=>{fit();still&&cat(0)});aim(innerWidth*.3,innerHeight*.75);
+if(still){const step=()=>{yaw=Math.round(ty*1.5)/1.5;pitch=tp>-.2?0:-.3;cat(0)};step();for(const e of['pointermove','focusin'])document.addEventListener(e,step)}else requestAnimationFrame(f);
+}</script>
+</body>
+</html>

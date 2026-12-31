@@ -105,6 +105,26 @@ class Core(unittest.TestCase):
         self.assertLess(len(text.split()), 2000, "move detail into a reference")
         self.assertEqual(re.findall(r"^\*\*(\d+)\. .+?\*\*", text, re.M), [str(i) for i in range(1, 9)], "the site's landing page shows these eight")
 
+    def test_what_a_signature_owes_the_whole_page_is_read_first(self):
+        """A paid session read the first 7,000 characters of direction.md, and its idea was spent after the first screen."""
+        text = (REFS / "direction.md").read_text(encoding="utf-8")
+        self.assertLess(text.index("**How far does it reach?**") + 700, 7000)
+        for owed in ("**What comes of it?**", "**How large is it?**"):
+            self.assertLess(text.index(owed) + 700, 7000, owed)
+        self.assertLess(text.index("## 5. The sequence"), text.index("| Turn | In place of |"), "what is for the odd case stands last")
+
+    def test_the_text_does_not_talk_an_idea_down(self):
+        """0.9.0 first told every session to leave the trade's verb behind and called its gesture a curtain. That verb made the
+        best pages of 0.8.0, and the pages after it were smaller and argued in words."""
+        core, direction = self.TEXTS[0].read_text(encoding="utf-8"), (REFS / "direction.md").read_text(encoding="utf-8")
+        for text in (core, direction):
+            self.assertIn("as literally as you can", text)
+            for word in ("curtain", "Go past both", "clever one", "make it smaller"):
+                self.assertNotIn(word.lower(), text.lower())
+        self.assertIn("without asking yet how it is made", core)
+        self.assertIn("as large as the screen takes", core)
+        self.assertLess(direction.index("as literally as you can"), direction.index("kit.mjs for"), "the idea comes before the kit is asked")
+
     def test_every_tool_part_and_section_named_exists(self):
         kit = {e["id"] for e in json.loads((self.SKILL / "scripts" / "catalog.json").read_text(encoding="utf-8"))["entries"]}
         for f in self.TEXTS:
@@ -113,7 +133,8 @@ class Core(unittest.TestCase):
                 self.assertEqual({t for t in re.findall(r"\b([a-z_]+\.mjs)\b", text) if not (self.SKILL / "scripts" / t).is_file()}, set(), "a tool that is not there")
                 for ids in re.findall(r"kit\.mjs (?:look|show|add) ((?:[a-z]+(?:-[a-z]+)*[ `]?)+)`", text):
                     self.assertEqual(set(ids.split()) - kit, set(), "a part the kit does not have")
-                for number, ref in re.findall(r"\[[^\]]*§(\d+)\]\((?:references/)?([a-z-]+\.md)\)", text):
+                named = re.findall(r"\[[^\]]*§(\d+)\]\((?:references/)?([a-z-]+\.md)\)", text) + [(n, ref) for ref, n in re.findall(r"\]\((?:references/)?([a-z-]+\.md)\),? §(\d+)", text)]
+                for number, ref in named:
                     self.assertRegex((REFS / ref).read_text(encoding="utf-8"), rf"(?m)^## {number}\. ", f"{ref} has no section {number}")
 
 

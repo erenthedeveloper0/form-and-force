@@ -41,7 +41,7 @@ What Claude does well without help is also clear from its own pages: ideas, stru
 | `concept`, `concept_check`, `deal` with the deck of lenses, structures and narratives, `direction_check`, `sketch_board` | [direction.md](../../skills/form-and-force/references/direction.md): three worlds, and where they come from |
 | `benchmark` and the list of Sites of the Year | The library |
 | `foundation`, `force` (F.O.R.C.E.), `compose`, `uniqueness`, `layout_signature`, the ledger, the project history | `kit.mjs find`, and [critique.md](../../skills/form-and-force/references/critique.md) |
-| `flow`, `storyboard`, `assemble`, `seams` | [direction.md §4](../../skills/form-and-force/references/direction.md), and building in one hand |
+| `flow`, `storyboard`, `assemble`, `seams` | [direction.md §5](../../skills/form-and-force/references/direction.md), and building in one hand |
 | `jury_score`, `jurors`, `review`, `taste`, `design_facts`, `feedback` | `look.mjs` and the scale in critique.md. The checks for words that collide or cannot be read stayed, in `audit_page` |
 | `copy` | The section on words in [craft.md](../../skills/form-and-force/references/craft.md) |
 | `assets.mjs art` (generated still pictures) | Real material, the `studio`, or a drawing |
@@ -272,12 +272,143 @@ That is a small gain and no more. On the 40 wishes that were used for the work i
 
 These sites were made by whoever made the release, and looked at and used many times. They show that the changed method leads somewhere else than before. They do not show that a one-line prompt does.
 
+## 0.9.0: experiments to think further
+
+The owner brought thirty pieces, made outside the project: preloaders, bars, first screens, ways to say who somebody is and what they offer, lists of work, proof, calls to action, ends of a page. Each took an ordinary part of a site and let the subject do its work. The request was to make them part of the skill **without making the skill a box of templates**, and to keep everything that 0.8.0 does well.
+
+All thirty were read as code and filmed as they arrive, are scrolled, are used, and stand on a telephone. Six were left out by the owner. The other twenty-four hold.
+
+**What was found:**
+
+| Question | Answer |
+|---|---|
+| Are they parts of the kit? | No. Each is one drawing for one invented company, with its words in its script. As parts they would be the same cat on every bar. The kit's own rule, that a part has no look, shuts them out |
+| Does the kit have them already? | Their places hardly. It had much for the opening, the first screen and the work, a form for what a visitor should do, and nothing under "testimonials", "what we offer" or "who we are" but the advice to write it by hand |
+| What is worth keeping, then? | The thought, once the objects are taken away. *What was needed to make it stays, and is used. The proof is the picture of the offer. What the visitor did stays in the thing.* And some engines that can carry another picture |
+
+**What was decided:**
+
+| Decision | Because | Given up |
+|---|---|---|
+| **A third kind of entry: the experiment.** It is found, shown and filmed like the others, and never installed. `add` refuses it, and `check` fails on a page that still is one | Only so can it widen what Claude thinks possible without becoming what every page looks like | Speed. A part is in a page in a minute, and an experiment has to be built anew |
+| **Every kind says how far it has come**: a checked part, a complete section, an experiment | They were played at two widths and with reduced motion, and that is all. Nobody should take them for more | |
+| **Each names three other things it could be**, what is weak in it, what makes it dull and how to prove it | A cat on a bar teaches cats. "The furniture notices what one is about to do", with a gull in a harbour, a follow spot in a theatre and a metronome in a music school beside it, teaches the thought | Longer entries. They are read one at a time |
+| **They stand apart in every answer**, under the parts | What somebody tried must never push out what has been checked. 267 of the 285 older wishes are answered exactly as before, and none has lost a right answer | |
+| **Nine turns, in [direction.md §6](../../skills/form-and-force/references/direction.md)**: what the experiments have in common, as a table for the moment when the subject's verb gives nothing | The thoughts are worth more than the pages. Whoever reads them need not open one | |
+| **One question before the plan**: is there one thing here that is truly distinctive, about this subject, and met early? If not, back to the directions | 0.8.0 builds the signature first and did not ask whether there is one. A plan does not repair a page that has none | It is a question and no gate in a script, so it can be answered too kindly |
+| **`find` knows four more places of a page**: what is offered, who they are, the proof, what to do | A brief has those words in it, and the kit had answers under other names | |
+| **No new stage, no agent, no question to the user** | 0.8.0's reasons still hold. The core text grew by 47 words, and what came in took the place of something | |
+
+**What the audit of the skill found**, beside the kit, and what was done:
+
+| Found | Done |
+|---|---|
+| "Add a testimonials section to our homepage" woke the skill, and the same with a file name in place of "our homepage" did not | The hook knows a named section for a page that is a file |
+| A wish with *people* in it was taken for a page about a team; "nobody else has" was not heard as asking for the unusual; a wedding whose guests say whether they come found no way to answer | Mended in the search, and the wishes are in its tests |
+| `assets.mjs get` gave up on every picture when one was refused, waited too shortly when a collection said "too many requests", and its contact sheet cut the pictures it was there to show | One failure costs one picture, the wait is the one that was asked for, and the sheet shows each picture whole |
+| `studio` could stand still or move all the time, and not move only when somebody touches it | The scene is handed `wake()` |
+| `direction.md` had grown past the length from which a table of contents is asked for | It has one |
+| [Architecture](../../ARCHITECTURE.md) counted ten example pages where there were sixteen, and [Contributing](../../CONTRIBUTING.md) said that the kit holds no photograph, which stopped being true when its pages got some | Corrected |
+
+**Tried on three sites**, one for each kind of answer the skill may give ([examples](../../examples/0.9.0/README.md)). A bath one walks through took nothing from anywhere, and is one drawing from the first screen to the last. An essay with holes in it had two near neighbours in the kit and needed another thing: there the text turns into a picture, and here it is one from the start and breaks. A metre of wire lies on `studio` and thinks an experiment further: there one drawn line becomes five things, and here one real length is bent into them, the titles are equally long too, and the visitor bends it. The experiment's drawing, springs and code are not in it. That is what an experiment is for, and it is one case.
+
+They also say what the skill still does not do by itself. The search did not find that experiment when it was asked for. The first marble head could not be recognised, the lamps of the bath hung in the air, and the titles stood over the wire. All of it was seen in pictures and by hand, and nothing of it would have been reported by a script.
+
+### The balance
+
+Before 0.9.0 was merged the owner asked for a correction: some seven parts in ten of the creative thinking should be Claude's and three should come from the kit, **as a weight and never as a count**. The kit is to be recognised where it holds something exceptional, without becoming the box that pages are put together from. No part was to be added for it.
+
+**What was found:**
+
+| Question | Answer |
+|---|---|
+| Was the kit passed over? | Yes. Of the last twelve test sites seven took nothing. For *Torso*, an essay about broken marble, the kit had `raking-light`, the low lamp by which conservators look at stone. It was not used, and it was not turned down either: the account of the site does not name it |
+| Does the text lean? | Yes, always to the same side. It said that a plan with nothing from the kit is a good plan, that nothing at all is a good answer, that one's own is often the best, and `find` ended with the advice to draw the memorable thing oneself *and use the kit for what stands round it*. Nothing said the opposite |
+| Can the kit be found at that moment? | Hardly. The skill asks for a subject, its verb and a feeling, and `find` only knows what *happens* on a screen. For "a perfume house, slow and dark, something that evaporates" it offered a footer with lit windows, for a piano tuner nothing. Of 40 such wishes 9 had a fitting entry among the first three |
+
+**What was decided:**
+
+| Decision | Because | Given up |
+|---|---|---|
+| **Three answers to the strongest direction**: *made*, *turned*, *set in*. A sentence each, and the best is taken | It puts the kit and the original beside each other at the one moment when both can still win. It took the place of five words for how a thing is made, and is no new stage | It is a comparison in the head. A session can write a weak second and third answer to a choice already made. *Since 2026-12-31 it is asked when the plan is made, [not while the idea is being found](#what-had-made-it-tame)* |
+| **Every entry says what it stands for** (`means`), most of them what they are about (`about`), and **`kit.mjs for`** asks for that | A drawer is found by *a seed bank keeps everything for later*, and nobody who thinks of a seed bank types *drawer* | 112 entries have two more fields to keep true |
+| **Seventeen short lists under the answer**: time, loss, two that meet, weight, what is hidden | Words find only words. Whoever reads the lists knows that a tunnel dug from both ends is *two that meet* | Some 300 words when all of them are printed. Usually it is six lines |
+| **The sentences that leaned were taken out**, and none that leans the other way was put in | "Use the kit first" is how pages become the same. Both habits are named now: taking because it is quick, and passing over because making feels more like one's own | |
+| **The numbers stand in the text as a weight**, and no script counts | A count would be met by putting parts in | Nobody can prove that a session keeps to it |
+| **`find` answers as before** | All 337 older wishes get the same answer, entry for entry | Two commands where there was one |
+
+**How well `for` finds.** Three sets were written, one after the other. The middle column is the search as it was:
+
+| Wishes | `find` | `for`, when first asked | What the number is worth |
+|---|---|---|---|
+| 40, looked at while the index was made | 9 | 36 | Little: whoever wrote them wrote the index |
+| 30, written when the index was frozen | 0 | 11 | It showed that words alone do not reach. The seventeen things were made because of it, and the set was used up for that (20 since) |
+| 26, written last and measured once | 6 | 13 | This is the honest one: twice as often as before, and still only half |
+
+Three of three ordinary wishes in the last set (a sign-in, a price table, a list of invoices) were refused.
+
+**Tried on what was there.** The three sites of 0.9.0 were asked again ([examples](../../examples/0.9.0/README.md#asked-a-second-time)). The bath stays all its own, the wire stays set in and turned, and the essay got its lamp. The lamp was not right as it came. It took the grain of the photograph for the surface of the stone and made sand of the polished skin, and the plain photograph was better until it was given a drawing of the heights. *As it is* means the part, and never its material.
+
+Then the eight briefs of the [comparison](evaluation.md) were taken through the choice on paper, one direction each: five were better made, two turned (construction lines that stay for the architect; the line of the tide for the magazine about the sea) and one set in (the speaker on the lit stage). That was done by whoever made the change and says that the choice can come out in all three ways. It says nothing about what sessions will choose.
+
+### What the first paid comparison changed
+
+Before the merge 0.9.0 was built against 0.8.0 on two briefs and judged blind. It lost both ([the numbers](evaluation.md#090-against-080)). What followed from it:
+
+| Found | Decision | Given up |
+|---|---|---|
+| A session read the first 7,000 characters of `direction.md` and never came to how far a signature has to reach. Its idea was spent after the first screen, and both judges said so. 0.9.0 had put nine turns in front of that passage | **What every page needs stands first, what only the odd one needs stands last.** The reach opens the section on the signature and says what is owed to the middle and the end; the turns are the last section of the file. A test holds the order | The turns are met by fewer sessions |
+| Five pages of five took nothing from the kit | **Nothing.** No page was worse for it by the judges' word, and a sentence that pushes would be met by putting parts in | The kit's three parts in ten are thinking and not yet building |
+| *tides* did not find the line of the tide, nor *knives* the turned vessel that is cut open | `for` knows one and many of a thing, and *cutting* for *cut*. Not *filing* for *file*: that sent a tax adviser to the drawer | *baking* still does not find what *bake* does |
+| "Mach mir eine Website" did not wake the skill, in 0.8.0 either | The hook hears *website*, *site* and *portfolio* after the small words of German, Dutch, French and Portuguese. It asks, and leaves the decision to the model | |
+| The tools for paid runs photographed one of six pages, and could not start where nobody can say yes to a question | `shoot` says when it has one screen only, and `evals.py` takes `--trust-plugin` | |
+
+### What the logs of those sessions showed
+
+The verdicts say which page was better. The logs of the five sessions say what each of them read, ran and skipped, and that is where the reasons are. They were gone through on 2026-12-30, command by command, and the judges' words were read again for what decided.
+
+| Found | Decision | Given up |
+|---|---|---|
+| Three sessions ran `kit.mjs look` and kept the first 16,000 to 22,000 characters of it. The paths of its pictures stood after some 20,000. `kit.mjs for` had no picture at all. So "nobody took anything from the kit" was said by sessions that had never been shown it | **What is to be seen stands in the first line.** `look` begins with its five pictures. `for` and `find` put three moments of every entry they name into one picture and begin with that. Nothing pushes: the text for taking a part is as it was | About two seconds the first time a question is asked |
+| Four of five sessions wrote a browser script of their own to try their signature, with its own server, its own drag and its own contact sheet. Two of five ran `look.mjs` at all, so three never saw a list of faults | **`look.mjs --use "<steps>"`**: the signature in use, by mouse and by thumb, a picture for each step, and what the page did not answer. Every ordinary look ends by naming it | One more module. It does not replace `interaction_check`, which looks for triggers that leak |
+| Five votes of eight turned on the same thing: the better page *says something else* after one has done something, and the weaker one takes a layer away and shows the next. The other three turned on how far the idea reaches, which the text had already been mended for | **"What does it change?"** is asked of every signature, within the part of `direction.md` that all sessions have read. The word for the other kind is *curtain* | A curtain can be right, and now has to be defended. *Taken back a day later, [below](#what-had-made-it-tame)* |
+| The clever idea came to everybody: of four knife shops three are cut open | **Two sites everybody would get** are written down, the plain one and the one in which the trade's verb is done to the page. The verb may stay | *Taken back a day later, [below](#what-had-made-it-tame)* |
+| On the shop pages five comments of eight named the plain facts among what is weakest: orders and questions in small columns on an empty ground. On the agency's pages nobody did | A paragraph on the plain facts in the sequence, and `look.mjs` asks about such a screen, but only when the rest of the page shows something | It asks, and does not call it a fault: a page made of text is a decision |
+
+To make room, the text about where a signature comes from (made, turned, set in) went from five paragraphs to one. The signature is now the third section of the file and the decisions about light and type the fourth, because the decisions follow from it.
+
+**Tried on two sites** made for this ([examples](../../examples/0.9.0/README.md#fairly-sure)). An AI company's page is one text that lets go of what it is not sure of, until "It never makes mistakes" says "It makes mistakes": made. In an architect's dark room one cuts an opening and gets the light, the colour and the building that belong to it: turned, from `window-light`. The picture of the answers did what it was meant to do there, and also showed a hole: `for` had not named that part for *an opening cut into a dark room*. `--use` found that the Tab key left the first page before it came to its ruler, that the switch of *Torso* did nothing where one tries it first, and that the wire of *One Metre* ran out of the screen when it was straightened. Two faults of its own were found in the same way and mended: it had called the words of a radio button covered by their own field, and had scrolled things under a bar that stands at the top. What it does not show is what a session makes of all this without its maker.
+
+A third came on 2026-12-31, because the maintainer asked for an AI agency: one pushes a domino, and three thousand stones turn TODO into DONE ([example](../../examples/0.9.0/README.md#and-then)). The strongest things in the kit were weighed against it and nothing there sets off the next thing, so it is made. `look.mjs` found that what lay below a choice moved when it was made. That a push now and then did nothing was found only by pushing twelve times in a row: `--use` tries each step once.
+
+### What had made it tame
+
+On 2026-12-31, before the merge, the maintainer laid 0.9.0 beside the two sites of 0.8.0 they think most of, [Okay](../../examples/README.md#okay) and [Eggen](../../examples/README.md#eggen), and found that it no longer led to anything like them. The blind comparison had said the same: 0.8.0 was put forward on both briefs. So the two texts were read side by side, line by line, and the pages as a visitor sees them who scrolls past.
+
+| Found | Decision | Given up |
+|---|---|---|
+| **The text forbade its own best idea.** 0.9.0 had every session write down *the clever one, in which the trade's verb is done to the page*, gave the knives that cut it open as the example, and said to go past it. That is Eggen, and the recipe two paragraphs further on asked for exactly this. What is common in four builds of one brief is not common in the world | **The verb is asked for first, and as literally as possible.** One site everybody would get is written down, the plain one. *The idea that comes first may win* | Two shops for knives may both be cut open |
+| ***Curtain* was the name of a fault**, and Eggen is one: each cut shows the next layer. What the judges had praised was that something new comes, and the text had made of it that the page must say something else | **"What comes of it on each screen?"** Another word, another picture, another joke | |
+| **The encouragement had gone**, a few words at a time, to make room under 2,000: that a direction is thought *without asking yet how it is made*, that a world may be given to each, that what the kit has no equal for is often the best reason to make it, that everything is optional | It is back, and other sentences went | The core text is at its limit |
+| **The kit stood where the idea is found.** Made, turned and set in were weighed at the moment of inspiration, with the shares of seven and three | They are asked when the plan is made. The kit is still walked through before the choice, with its pictures. The weight of [seven to three](#the-balance) stands, in `kit.md` | |
+| **Nothing asked for size.** On the sites the maintainer likes one thing fills nearly every screen. On five of the six made with 0.9.0 the largest type on any screen is under 200 px at 1440 (one of them draws its letters, which are not counted), where Eggen has 550 to 710 and Okay up to 600. The clever idea stood small in an empty field with a paragraph that explained it. A sentence for the case that something fails even said to make it *smaller* | **"How large is it?"** stands beside the question how far it reaches. The signature is built as large as the screen takes, and understood before a word is read. If time runs out there are fewer things, not a safer one | Loud is easier to ask for than good. A quiet page that is right may now have to defend itself, and the text says that restraint is a direction too |
+| **Nobody looked at the page as a whole.** Two of the six are one picture for five screens and more, which no fault, detail or question had named | **The sheet is seen as a row of stamps** before anything else, and `look.mjs` asks when four or more screens are nearly one picture ([how it was set](evaluation.md#seen-as-rows-of-stamps)) | It is a question. A page that keeps one object on one ground is meant to be asked |
+
+The order in `direction.md` is now: what is true only here, the signature, three sites, the decisions, the sequence, the nine turns. A session that stops reading after 5,000 characters has the recipe, what comes of it, how large it is and how far it reaches. A test holds that order, and another that the text does not again talk the verb down.
+
+**Tried on one site** ([Wumm](../../examples/0.9.0/README.md#wumm)), for a brief of the comparison set. A loudspeaker shakes, so its page is shaken, from 0 to 10. The verb was the first idea, the kit was asked for three directions and had nothing that makes a sound visible, and the site is made. `look.mjs --use` could not click a choice by the words on it, and can now.
+
+What this does not show: that a session without its maker gets there. Okay and Eggen were made by hand as well and corrected many times. No page has been built and judged with this text, because the maintainer had not set a ceiling for paid runs.
+
 ## Open questions
 
-- **Does 0.8.0 take the skill out of its safe picks when nobody guides it?** The three sites say that the text can lead there. A session that starts from one line may still choose the usual site and call it bold. The same briefs with 0.7.3 and with 0.8.0, judged blind and with the question "what do you remember?", would answer it.
+- **Is 0.9.0 better than 0.8.0?** Not shown. It lost twice as first proposed and won once after the correction. Four more builds of the same two briefs would say whether that was the correction or luck. What was changed after that, from the logs and [for the tameness](#what-had-made-it-tame), has not been compared at all.
+- **How does the kit come to be used where it is stronger?** Unguided sessions asked it, read a line or two and made their own, and none had seen a picture of it. Now the first line of every answer is one. Whether a session opens it, and whether that changes what it makes, is the next thing to see. More than that should not be done for the kit before it is known.
+- **Do experiments widen, or do they tempt?** They do not tempt, as far as three sessions show: none rebuilt one. Whether they made anybody think further cannot be seen in the pages.
+- **One idea for one trade.** Three of four pages for a knife shop cut the page open. Leaving it was tried and made the pages tamer. The verb may win now, and what comes of it has to be the page's own. Whether two builds of one brief then differ enough is not known.
 - Asking for more can produce pages that are only stranger, slower or harder to use. The text names that as a fault. Whether it holds is not known.
-- None of the versions since 0.6.0 has been compared blind, with Claude alone or with the version before. Whether they make better pages is an expectation.
-- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, 0.7.3 adds eight about which the same is true, and the three sites of 0.8.0 took none.
+- None of the versions since 0.6.0 has been compared blind with Claude alone, and only 0.9.0 with the version before it. Whether they make better pages is an expectation.
+- What stayed in the kit and what left it is one maker's judgement of what they saw. Which parts sessions take, and whether those pages win, would say more. 0.7.2 made them easier to find and cannot say whether they are taken more often, 0.7.3 adds eight about which the same is true, the three sites of 0.8.0 took none, two of the first three of 0.9.0 took one each, one of the four after them turned one, and the five that nobody guided took none.
 - Three briefs are few, and the judges are models. People should judge.
 - A page costs more with the skill. How much of that is the second round, and is it worth it for a small site?
 - The library is one reviewer's reading, most of it studios and products. Shops, public services and long texts are thin.

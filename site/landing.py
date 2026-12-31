@@ -129,13 +129,13 @@ class Landing:
 
     def workshop(self):
         """The bench: parts of the kit, running, one at a time."""
-        kit = json.loads(self.read(live.CATALOG))["entries"]
+        kit = [e for e in json.loads(self.read(live.CATALOG))["entries"] if e["kind"] != "idea"]   # an experiment is not a part that is ready
         tools = []
         for name, *_ in table_rows(self.read(TOOLS), "Tools"):
             tool = plain(re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", name))
             if tool != "activate":   # the hook's own script: nobody runs it
                 tools.append(f"<li><code>{esc(tool)}.mjs</code></li>")
-        heading = (f'<h2 id="workshop-title" class="workshop-title">Real parts, running</h2><p class="workshop-lead">Seven of the {len(kit)} things in the kit, '
+        heading = (f'<h2 id="workshop-title" class="workshop-title">Real parts, running</h2><p class="workshop-lead">Seven of the {len(kit)} things in the kit that are ready, '
                    'as they ship. Nothing here is a picture of an effect.</p>')
         return f'''<section class="workshop" id="workshop" aria-labelledby="workshop-title">
   {live.bench(self.read, "", self.site.kit, self.site.kit_source, heading)}
