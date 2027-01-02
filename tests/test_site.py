@@ -162,10 +162,12 @@ class Build(unittest.TestCase):
             checked = 0
             for page in Path(out).rglob("*.html"):
                 rel = page.relative_to(out).as_posix()
+                if rel.startswith("assets/kit-"):
+                    continue        # the kit's own pages, as they ship: their folder is named after what is in it
                 for ref in re.findall(r'(?:href|src|srcset)="([^"#]+)', page.read_text(encoding="utf-8")):
                     if not re.match(r"[a-z][a-z0-9+.-]*:", ref):
                         checked += check(rel, ref)
-            for css in ("assets/site.css", "assets/landing.css"):
+            for css in ("assets/site.css", "assets/landing.css", "assets/worlds.css", "assets/heads.css"):
                 for ref in re.findall(r"url\([\"']?([^\"')]+)", Path(out, css).read_text(encoding="utf-8")):
                     if not ref.startswith("data:"):
                         checked += check(css, ref)
@@ -207,7 +209,7 @@ def contrast(a, b):
 
 
 class Look(unittest.TestCase):
-    """What the site's design promises: legible colours, titles that fit, no photographs, and the kit as it ships."""
+    """What the site's design promises: legible colours, and titles that fit in every face."""
 
     @classmethod
     def setUpClass(cls):
@@ -215,57 +217,44 @@ class Look(unittest.TestCase):
         cls.tokens = json.loads(Path(ROOT, "brand", "source", "tokens.json").read_text(encoding="utf-8"))
 
     def test_text_can_be_read_on_every_ground(self):
-        for name, ground in self.palette["grounds"].items():
-            for theme, c in ground.items():
-                for text in ("on", "soft"):
-                    self.assertGreaterEqual(contrast(c[text], c["ground"]), 4.5, f"{text} on {name}, {theme}")
+        nav = json.loads(Path(ROOT, "site", "nav.json").read_text(encoding="utf-8"))
+        self.assertEqual([s["ground"] for s in nav["sections"]], list(self.palette["grounds"]), "every section has a face of its own")
+        for name, c in self.palette["grounds"].items():
+            for text in ("on", "soft"):
+                self.assertGreaterEqual(contrast(c[text], c["ground"]), 4.5, f"{text} on {name}")
         for theme in ("light", "dark"):
             t = {**self.tokens["theme"][theme], **self.palette["theme"][theme]}
             for text in ("text", "muted", "accent"):
                 self.assertGreaterEqual(contrast(t[text], t["canvas"]), 4.5, f"{text}, {theme}")
             self.assertGreaterEqual(contrast(t["key-on"], t["key"]), 4.5, f"buttons, {theme}")
-        ink = self.palette["grounds"]["force"]["light"]
-        self.assertGreaterEqual(contrast(ink["on"], self.palette["force"]), 4.5, "what is pressed")
+        self.assertGreaterEqual(contrast(self.palette["grounds"]["brand"]["on"], self.palette["force"]), 4.5, "what is pressed")
 
     def test_titles_are_as_wide_as_the_page_and_never_wider(self):
         import form
+        import heads
         nav = json.loads(Path(ROOT, "site", "nav.json").read_text(encoding="utf-8"))
-        first = [re.search(r"^# (.+)$", Path(ROOT, p["source"]).read_text(encoding="utf-8"), re.M) for s in nav["sections"] for p in s["pages"]]
-        titles = [re.sub(r"[`*]", "", m.group(1)) for m in first if m]
+        titles = []
+        for section in nav["sections"]:
+            for page in section["pages"]:
+                m = re.search(r"^# (.+)$", Path(ROOT, page["source"]).read_text(encoding="utf-8"), re.M)
+                if m:
+                    titles.append((re.sub(r"[`*]", "", m.group(1)).partition(": ")[0], section["ground"]))
         self.assertGreater(len(titles), 60)
-        for title in titles + ["DECIDE", "BUILD", "JUDGE", "Nothing here"]:
-            axis, size = form.fit(title)
-            self.assertTrue(form.NARROW <= axis <= form.WIDE and size <= form.LARGEST, title)
-            em = sum(a + (b - a) * (axis - form.NARROW) / (form.WIDE - form.NARROW)
-                     for a, b in (form.WIDTHS.get(c, form.WIDTHS["n"]) for c in title)) / 1000 - 2 * form.inset(axis)
-            self.assertLessEqual(em * size, 100, title)
-            if size < form.LARGEST and axis < form.WIDE:
-                self.assertGreater(em * size, 98.5, title)
-
-    def test_the_contour_gives_every_section_its_place(self):
-        import form
-        spans = form.spans([("a", "A", 10), ("b", "B", 4000), ("c", "C", 300)])
-        self.assertAlmostEqual(sum(w for _, w in spans), 1000, places=3)
-        self.assertGreater(min(w for _, w in spans), 20, "a short section can still be pointed at")
-        self.assertGreater(spans[1][1], spans[2][1])
-
-    def test_there_is_no_photograph_in_the_design(self):
-        with tempfile.TemporaryDirectory() as out:
-            result = run([sys.executable, os.path.join(ROOT, "site", "build.py"), "--out", out])
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertNotIn("<img", Path(out, "index.html").read_text(encoding="utf-8"))
-            for css in ("site.css", "landing.css"):
-                self.assertNotRegex(Path(out, "assets", css).read_text(encoding="utf-8"), r"\.(webp|jpe?g|png|avif|gif)")
-            pictures = {p.name for p in Path(out, "assets").rglob("*") if p.suffix in (".webp", ".jpg", ".png", ".avif", ".gif")}
-            self.assertEqual(pictures, {"apple-touch-icon.png", "social-preview.jpg"}, "an icon and the card other sites show")
-            # The parts on the bench are the ones people install, byte for byte.
-            kit = next(Path(out, "assets").glob("kit-*"))
-            parts = [p for p in kit.rglob("*") if p.is_file()]
-            self.assertGreater(len(parts), 9)
-            for part in parts:
-                source = Path(ROOT, "skills", "form-and-force", "assets", "kit", part.relative_to(kit))
-                self.assertEqual(part.read_bytes(), source.read_bytes(), part.name)
-                self.assertNotRegex(part.read_text(encoding="utf-8").split("export default", 1)[0], r"export const meta = \{[^}]*gsap", f"{part.name} would load a library from another host")
+        for title, face in titles + [("Nothing here", "picture")]:
+            style, _ = heads.fitted(title, face)
+            wide, phone = (float(re.search(rf"--{name}:([\d.]+)", style).group(1)) for name in ("em", "em2"))
+            if face == "brand":         # the variable face: pressed together or let out first, and then set in the size that fits
+                axis, size = form.fit(title)
+                em = sum(a + (b - a) * (axis - form.NARROW) / (form.WIDE - form.NARROW)
+                         for a, b in (form.WIDTHS.get(c, form.WIDTHS["n"]) for c in title)) / 1000
+                self.assertTrue(form.NARROW <= axis <= form.WIDE and size <= form.LARGEST, title)
+                self.assertLessEqual(em, wide + 0.01, title)
+                continue
+            words = title.split()
+            self.assertLessEqual(max(heads.em(w, face) for w in re.split(r"(?<=-)|\s", title)), phone, f"a word of {title} would break on a phone")
+            self.assertLessEqual(phone, wide + 0.001, title)
+            lines = [heads.em(" ".join(words[:k]), face) <= wide and heads.em(" ".join(words[k:]), face) <= wide for k in range(1, len(words) + 1)]
+            self.assertTrue(any(lines), f"{title} needs more than two lines on a wide screen")
 
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_the_eight_characters_are_what_the_tool_prints(self):
@@ -276,6 +265,85 @@ class Look(unittest.TestCase):
             for key, value in values.items():
                 got = {k: printed[key][k] for k in value} if isinstance(value, dict) else printed[key]
                 self.assertEqual(got, value, f"{action}: {key}")
+
+
+class Show(unittest.TestCase):
+    """What stands on the site: every page headed by a part of the kit, the kit as it ships, and no picture without its source."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.folder.cleanup)
+        cls.out = Path(cls.folder.name)
+        result = run([sys.executable, os.path.join(ROOT, "site", "build.py"), "--out", str(cls.out)])
+        assert result.returncode == 0, result.stdout + result.stderr
+        cls.nav = json.loads(Path(ROOT, "site", "nav.json").read_text(encoding="utf-8"))
+        cls.catalog = {e["id"]: e for e in json.loads(Path(ROOT, "skills", "form-and-force", "scripts", "catalog.json").read_text(encoding="utf-8"))["entries"]}
+        cls.pages = {p["url"]: (cls.out / p["url"]).read_text(encoding="utf-8") for s in cls.nav["sections"] for p in s["pages"]}
+        cls.landing = (cls.out / "index.html").read_text(encoding="utf-8")
+
+    def test_every_page_is_headed_by_a_part_of_the_kit(self):
+        import heads
+        self.assertEqual(set(heads.HEADS), {url[len("docs/"):-len(".html")] for url in self.pages}, "one head for every page, and none left over")
+        self.assertGreaterEqual(len({part for part, _, _ in heads.HEADS.values()}), 35, "different parts")
+        for url, text in self.pages.items():
+            part = heads.HEADS[url[len("docs/"):-len(".html")]][0]
+            head = text.split('<div class="head-under">', 1)[0]
+            self.assertIn(f'data-ff="{part}"', head, url)
+            self.assertIn(f"node kit.mjs add {part}", text, f"{url} says what heads it")
+            self.assertNotRegex(head.split("<header class=\"head", 1)[1], r"<<|\{[a-z]+\}", f"{url}: a slot of its head is not filled")
+
+    def test_the_table_shows_everything_in_the_kit_and_plays_it_on_its_own_page(self):
+        shown = dict(re.findall(r'data-play="([^"]+)" data-page="([^"]+)"', self.pages["docs/reference/kit.html"]))
+        self.assertEqual(set(shown), set(self.catalog))
+        kit = next(self.out.glob("assets/kit-*"))
+        for part, page in shown.items():
+            self.assertTrue((kit / page.partition("?")[0].partition("#")[0]).is_file(), f"{part}: {page}")
+
+    def test_the_kit_is_the_one_people_install(self):
+        kit = next(self.out.glob("assets/kit-*"))
+        parts = [p for p in kit.rglob("*") if p.is_file()]
+        self.assertGreater(len(parts), 100)
+        for part in parts:
+            source = Path(ROOT, "skills", "form-and-force", "assets", "kit", part.relative_to(kit))
+            if part.suffix == ".html":      # a page gets two lines: where the site keeps GSAP, and that it is not to be indexed
+                text = re.sub(r'<meta name="robots" content="noindex"><meta name="ff-gsap" content="[^"]*">', "", part.read_text(encoding="utf-8"), count=1)
+                self.assertEqual(text, source.read_text(encoding="utf-8"), part.name)
+            else:
+                self.assertEqual(part.read_bytes(), source.read_bytes(), part.name)
+
+    def test_nothing_is_loaded_from_another_host(self):
+        # The kit's own pages do ask others for typefaces. They are played only after somebody has pressed the button that says so.
+        for name, text in {**self.pages, "index.html": self.landing}.items():
+            self.assertNotRegex(text, r'<(?:img|script|iframe|source|video)[^>]*\s(?:src|srcset)="(?:https?:)?//', name)
+            self.assertNotRegex(text, r'<link rel="(?:stylesheet|preload|preconnect)"[^>]*href="(?:https?:)?//', name)
+        for css in ("site.css", "landing.css", "worlds.css", "heads.css"):
+            self.assertNotRegex((self.out / "assets" / css).read_text(encoding="utf-8"), r"url\([\"']?(?:https?:)?//", css)
+        self.assertIn("Google Fonts", self.pages["docs/reference/kit.html"])
+        self.assertNotIn("<iframe", self.pages["docs/reference/kit.html"])
+
+    def test_every_picture_has_a_source_a_size_and_words(self):
+        from worlds import BORROWED, OURS, PROOF
+        kit = "skills/form-and-force/assets/kit/photographs"
+        named = self.landing.split('id="credits"', 1)[1]
+        for picture in sorted((self.out / "assets" / "pictures").iterdir()):
+            name = picture.name
+            place = next((p for p in (f"site/pictures/{name}", f"{kit}/{name}", BORROWED.get(name, ""), OURS.get(name, ""), f"{PROOF}/{name}") if p and Path(ROOT, p).is_file()), None)
+            self.assertIsNotNone(place, name)
+            if name in OURS or place.startswith(PROOF):
+                continue
+            record = json.loads(Path(ROOT, place).with_name("credits.json").read_text(encoding="utf-8"))
+            if isinstance(record, dict) and any(r["file"] == Path(place).name for r in record.get("made_here", [])):
+                continue
+            rows = record["photographs"] if isinstance(record, dict) else record
+            row = next(r for r in rows if r.get("file") == Path(place).name or any(Path(place).name == (f if isinstance(f, str) else f["file"]) for f in r.get("files", [])))
+            page = row.get("page") or row.get("source") or row.get("landing")
+            self.assertIn(page.replace("&", "&amp;"), named, f"{name} is not named on the landing page")
+        for name, text in {**self.pages, "index.html": self.landing}.items():
+            for img in re.findall(r"<img [^>]*assets/pictures/[^>]*>", text):
+                self.assertRegex(img, r'\salt="', f"{name}: {img[:90]}")
+                if name != "index.html":        # on the landing page every picture stands in a box of a given size
+                    self.assertRegex(img, r'\swidth="\d+[\d.]*"', f"{name}: {img[:90]}")
 
 
 class DocsSync(unittest.TestCase):

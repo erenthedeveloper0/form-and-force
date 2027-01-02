@@ -163,9 +163,13 @@ Used only by the [example pages](examples/README.md); the skill package does not
 | `scripts/page_probes.mjs` | [scripts / perf.mjs](https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/scripts/perf.mjs) | reimplemented | Only the even scroll: one short run inside the audit, a fact that names the section, never a failure. |
 <!-- /generated -->
 
-### The GitHub mark
+### GSAP, on the site
 
-The site's landing page links to the repository with the GitHub mark in its top bar, as GitHub's logo guidelines allow for linking to GitHub. It is GitHub's trademark and is not covered by this repository's licence.
+`site/vendor/gsap/` holds GSAP 3.15.1 and its plugins ScrollTrigger, Flip and MotionPathPlugin, unchanged, as npm publishes them: Copyright 2026, GreenSock. They are under GSAP's Standard "No Charge" License (https://gsap.com/standard-license), not under this repository's MIT licence. The documentation site serves them itself, so that it asks no other host for them. They are no part of the skill, and the skill's package does not contain them.
+
+### Photographs on the site
+
+`site/pictures/` holds six photographs under CC0 1.0 from the WordPress Photo Directory. Their authors and pages are in `site/pictures/credits.json`, and the site's landing page names them. How the other pictures there were made is in `site/pictures/README.md`.
 
 ### The brand storyboard
 
@@ -177,7 +181,7 @@ The site's landing page links to the repository with the GitHub mark in its top 
 |---|---|---|
 | Node.js | MIT | Runs the skill's tools. Installed by the user |
 | Playwright and Chromium | Apache-2.0 (Playwright); Chromium's own licences | Optional, for the rendered tools and the brand renderer. Never bundled. `browser.mjs setup`, when someone runs it, installs `playwright-core` into the skill's own user cache (never globally, never into a project) and downloads Chromium only when no browser is installed; otherwise the tools drive the Chrome, Edge, Chromium or Brave already on the machine |
-| GSAP and its plugins (ScrollTrigger, SplitText, Flip, Observer, Draggable, InertiaPlugin, ScrambleTextPlugin and others) | GSAP's Standard "No Charge" License | The kit's loader (`assets/kit/ff-kit.js`) loads GSAP 3.15.1 from jsDelivr in the visitor's browser, only the plugins a page's parts need. Not bundled. A project can serve its own copy instead (`<meta name="ff-gsap">`) |
+| GSAP and its plugins (ScrollTrigger, SplitText, Flip, Observer, Draggable, InertiaPlugin, ScrambleTextPlugin and others) | GSAP's Standard "No Charge" License | The kit's loader (`assets/kit/ff-kit.js`) loads GSAP 3.15.1 from jsDelivr in the visitor's browser, only the plugins a page's parts need. Not bundled with the skill. A project can serve its own copy instead (`<meta name="ff-gsap">`), as this repository's site does ([above](#gsap-on-the-site)) |
 | Lenis | MIT | Loaded from jsDelivr (1.3.31) by the kit's loader only when a page asks for smooth scrolling. Not bundled |
 | Three.js | MIT | Loaded from jsDelivr (0.188.0) by the kit's `studio` part, and by the example `examples/0.9.0/06-ai-agency`, in the visitor's browser. Not bundled. A project can serve its own copy instead |
 | Typefaces | Each face's own licence | The skill distributes no font file and names none. An agent that uses it chooses faces for the project and brings their licence along |

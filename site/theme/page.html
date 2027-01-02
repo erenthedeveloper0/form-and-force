@@ -2,13 +2,18 @@
 <html lang="en">
 <head>
 {{@head}}
+<link rel="preload" href="{{root}}assets/fonts/{{face}}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{kit}}ff-kit.css">
+<link rel="stylesheet" href="{{root}}assets/heads.css">
+<meta name="ff-gsap" content="{{gsap}}">
 <meta name="color-scheme" content="light dark">
 <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('ff-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
 <script src="{{root}}assets/site.js" defer></script>
 <script src="{{root}}assets/live.js" defer></script>
+<script src="{{root}}assets/heads.js" defer></script>
 {{jsonld}}
 </head>
-<body class="layout-{{layout}}" data-root="{{root}}">
+<body class="layout-{{layout}}" data-root="{{root}}" data-kit="{{kit}}">
 <a class="skip" href="#content">Skip to content</a>
 {{@bar}}
 <main id="content" tabindex="-1">

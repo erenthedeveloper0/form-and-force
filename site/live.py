@@ -2,11 +2,13 @@
 """The live demonstrations: real parts of the kit, running, and the motion tool's own figures, played.
 
 The bench mounts the files the skill ships (skills/form-and-force/assets/kit),
-copied as they are, with words from the kit's own catalogue. Only parts that
-load no library and need no photograph are on it, so the site still asks no
-other host for anything. The characters are what motion_tokens.mjs prints for
-its eight actions, kept in site/theme/characters.json; a test compares them
-with the tool. Standard library only.
+copied as they are, with words from the kit's own catalogue. The table of the
+kit (plane) shows every entry, and the projector plays the kit's own page for it
+in a frame. Those pages ask Google Fonts for their typefaces, and a few ask
+jsDelivr for a library, so nothing of them is loaded until somebody has pressed
+the button that says so. Everything else on the site comes from the site. The
+characters are what motion_tokens.mjs prints for its eight actions, kept in
+site/theme/characters.json; a test compares them with the tool. Standard library only.
 """
 import hashlib
 import html
@@ -19,8 +21,6 @@ KIT = "skills/form-and-force/assets/kit"
 CATALOG = "skills/form-and-force/scripts/catalog.json"
 CHARACTERS = "site/theme/characters.json"
 BENCH = ("liquid-mark", "hung-line", "woven-name", "slit-sheet", "marbled", "wood-type", "engraving")
-SEAMS = ("waterline", "necked-tabs")        # parts the site itself is built with
-SHARED = ("surfaces/gl.js", "surfaces/ground.js")
 SHORT = {"liquid-mark": "Liquid", "hung-line": "Rope", "woven-name": "Cloth", "slit-sheet": "Slits", "marbled": "Marbling",
          "wood-type": "Wood type", "engraving": "Engraving"}
 TRY = {"liquid-mark": "Pull it.", "hung-line": "Take hold of the line, or scroll past it.", "woven-name": "Type a name. Every one has its own cloth.",
@@ -101,31 +101,67 @@ def values(c):
     return "".join(f'<div><dt>{k}</dt><dd>{esc(v)}</dd></div>' for k, v in rows)
 
 
-def copy_kit(root, out):
-    """Copy the parts the site runs, as they ship. Their folder is named after what is in them, so a new kit has a new address."""
-    files = ["ff-kit.js", "ff-kit.css", *SHARED]
-    for p in (*BENCH, *SEAMS):
-        files.append(next(f"{d}/{p}.js" for d in ("moments", "surfaces") if os.path.isfile(os.path.join(root, KIT, d, f"{p}.js"))))
-    # What a part imports comes with it.
-    queue, seen = list(files), set(files)
-    while queue:
-        f = queue.pop()
-        if not f.endswith(".js") or f == "ff-kit.js":
-            continue
-        with open(os.path.join(root, KIT, f), encoding="utf-8") as fh:
-            for ref in re.findall(r"(?:from|import)\s+'(\.{1,2}/[^']+)'", fh.read()):
-                target = os.path.normpath(os.path.join(os.path.dirname(f), ref)).replace(os.sep, "/")
-                if target not in seen:
-                    seen.add(target)
-                    queue.append(target)
+STRIPS = "site/pictures/strips.json"
+AT = "projector"
+
+
+def pages(read, root):
+    """On which of the kit's own pages every entry is played: its gallery for a part, its own file for a section or an experiment."""
+    catalog, folder = parts(read), os.path.join(root, KIT)
+    own = [e["source"].split("assets/kit/", 1)[1] for e in catalog.values() if e["kind"] not in ("moment", "surface")]
+    galleries = sorted((n for n in os.listdir(folder) if re.fullmatch(r"gallery.*\.html", n)), key=lambda n: (-len(n), n)) + own
+    text = {n: read(f"{KIT}/{n}") for n in galleries}
+    out = {i: next((n for n in galleries if f'data-ff="{i}"' in text[n]), None) if e["kind"] in ("moment", "surface") else e["source"].split("assets/kit/", 1)[1]
+           for i, e in catalog.items()}
+    missing = [i for i, page in out.items() if not page]
+    if missing:
+        raise ValueError(f"no page of the kit plays {', '.join(missing)}")
+    return out
+
+
+def plane(read, root):
+    """Everything in the kit on a table larger than the screen (the kit's own open-plane), and the projector that plays it."""
+    catalog, where, strips, cells = parts(read), pages(read, root), json.loads(read(STRIPS)), []
+    for row, ids in enumerate(strips):
+        for k, i in enumerate(ids):
+            x, y = (k % 14) * 17.4 + (row % 2) * 4 + (k * 7 % 5) * 0.5, (row * 2 + k // 14) * 13.4 + (k * 5 % 7) * 0.45
+            cells.append(f'<li style="--x:{x:g};--y:{y:g};--w:15.6"><a href="#row-{i}" data-play="{i}" data-page="{where[i]}" data-kind="{catalog[i]["kind"]}" data-does="{esc(catalog[i]["does"])}" data-ff-say="Play">'
+                         f'<i role="img" aria-label="{esc(catalog[i]["name"])}" style="--k:{k};--of:{len(ids)};--strip:var(--strip-{row + 1})"></i><span>{i}</span></a></li>')
+    if len(cells) != len(catalog):
+        raise ValueError(f"{STRIPS} shows {len(cells)} things, the kit has {len(catalog)}")
+    return (f'<section class="fill plane" data-ff="open-plane" data-ff-opts=\'{{"depth":0}}\' aria-label="Everything in the kit"><button type="button" data-ff-list>Show as a list</button><ul data-ff-plane>{"".join(cells)}</ul></section>'
+            f'<dialog class="{AT}" aria-labelledby="{AT}-name"><header><h2 id="{AT}-name"></h2><p class="{AT}-does"></p><p class="{AT}-get"><code></code></p>'
+            f'<div><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><button type="button" data-close>Close</button></div></header>'
+            f'<div class="{AT}-stage"><p class="{AT}-ask"><button type="button">Play it here</button> <span>The kit’s own page opens in this frame, as it ships. It fetches its typefaces from Google Fonts, and a few pages a library from jsDelivr. Nothing else on this site asks another host for anything.</span></p></div></dialog>')
+
+
+def copy_kit(root, out, gsap=""):
+    """Copy the kit as it ships, licences included: its parts for the site, and its own pages for the projector.
+
+    The folder is named after what is in it, so a new kit has a new address. The parts are copied byte for byte. The
+    pages get two lines in their head: where this site keeps GSAP, and that a search engine should pass them by.
+    """
+    base, seen = os.path.join(root, KIT), []
+    for folder, _, names in os.walk(base):
+        rel = os.path.relpath(folder, base).replace(os.sep, "/")
+        if rel.split("/")[0] == "overview":
+            continue        # pictures of the kit for those who cannot see it run
+        seen += [n if rel == "." else f"{rel}/{n}" for n in names if not n.startswith(".") and n.endswith((".js", ".css", ".html", ".txt", ".webp", ".svg", ".json"))]
     digest = hashlib.sha256()
     for f in sorted(seen):
-        with open(os.path.join(root, KIT, f), "rb") as fh:
+        with open(os.path.join(base, f), "rb") as fh:
             digest.update(f.encode() + fh.read())
     folder = f"assets/kit-{digest.hexdigest()[:10]}/"
     if out:
         for f in sorted(seen):
             target = os.path.join(out, folder, f)
             os.makedirs(os.path.dirname(target), exist_ok=True)
-            shutil.copyfile(os.path.join(root, KIT, f), target)
+            if f.endswith(".html"):
+                with open(os.path.join(base, f), encoding="utf-8") as fh:
+                    text = fh.read()
+                up = "../" * (f.count("/") + 2)
+                with open(target, "w", encoding="utf-8") as fh:
+                    fh.write(re.sub(r"(<meta charset=[^>]*>)", rf'\1<meta name="robots" content="noindex"><meta name="ff-gsap" content="{up}{gsap}">', text, count=1, flags=re.I))
+            else:
+                shutil.copyfile(os.path.join(base, f), target)
     return folder

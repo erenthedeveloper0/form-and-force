@@ -3,38 +3,24 @@
 <head>
 {{@head}}
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#bcbbe6">
+<meta name="theme-color" content="#07060a">
+<meta name="ff-gsap" content="{{gsap}}">
+<script>document.documentElement.classList.add('js');try{sessionStorage.ffOpened||matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash||document.documentElement.classList.add('ff-opening')}catch(e){}</script>
+<link rel="stylesheet" href="{{kit}}ff-kit.css">
 <link rel="stylesheet" href="{{root}}assets/landing.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="{{root}}assets/worlds.css">
 <script src="{{root}}assets/site.js" defer></script>
-<script src="{{root}}assets/live.js" defer></script>
-<script src="{{root}}assets/field.js" defer></script>
-<script src="{{root}}assets/landing.js" defer></script>
+<script src="{{root}}assets/show.js" defer></script>
+<script src="{{root}}assets/worlds.js" defer></script>
 {{jsonld}}
 </head>
-<body class="layout-landing" data-root="./">
+<body class="layout-landing" data-root="./" data-kit="{{kit}}">
+{{opening}}
 <a class="skip" href="#content">Skip to content</a>
-{{@bar}}
 <main id="content" tabindex="-1">
 {{main}}
 </main>
-<footer class="end ground-ink">
-  <div class="end-field"><canvas aria-hidden="true"></canvas><p class="end-word" aria-hidden="true">Yours</p></div>
-  <form class="end-press">
-    <label for="your-word">Press a word of your own</label>
-    <input id="your-word" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Yours">
-    <button type="submit">Press</button>
-  </form>
-  <ul class="end-links">
-    <li><a href="{{docs}}">Documentation</a></li>
-    <li><a href="{{repository}}" rel="noopener">Source on GitHub</a></li>
-    <li><a href="{{changelog}}">Changelog</a></li>
-    <li><a href="docs/project/roadmap.html">Roadmap</a></li>
-    <li><a href="docs/development/contributing.html">Contributing</a></li>
-  </ul>
-  <p class="end-note">Form &amp; Force {{version}}. MIT License. No telemetry: your word stays in this window.</p>
-</footer>
-{{@index}}
+{{end}}
 {{@search}}
 </body>
 </html>

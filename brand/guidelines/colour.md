@@ -62,7 +62,7 @@ The colours a fold passes through as it turns toward the light, darkest first.
 
 The documentation site uses two themes, written into its CSS from `tokens.json` (`theme.dark` and `theme.light`). The dark theme sits on night; the light theme is the storyboard's silver, lightened for reading.
 
-The site then goes its own way in two things, both in [`site/theme/palette.json`](../../site/theme/palette.json): it uses ink, lavender and silver as flat grounds, and it replaces the accent with one colour of its own, *force* (`#ff3b14`). They belong to the site and not to the brand: nothing else may use them.
+The site then goes its own way in two things, both in [`site/theme/palette.json`](../../site/theme/palette.json): its sections have flat grounds, seven of them borrowed from the seven invented websites on its landing page and one of the brand's own lavender, and it replaces the accent with one colour of its own, *force* (`#ff3b14`). They belong to the site and not to the brand: nothing else may use them.
 
 | Token | Dark | Light | Used for |
 |---|---|---|---|

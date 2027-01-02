@@ -123,6 +123,11 @@ class Mutations(unittest.TestCase):
         self.assertError("text hygiene", "docs/development/testing.md", "trailing whitespace")
         self.assertError("text hygiene", "CHANGELOG.md", "CR line endings")
 
+    def test_a_changed_vendored_file(self):
+        for rel in vr.VENDORED:
+            write(self.root, rel, read(self.root, rel) + "// one more line\n")
+            self.assertError("text hygiene", rel, "differs from the file its authors published")
+
     def test_conflict_marker(self):
         write(self.root, "SECURITY.md", read(self.root, "SECURITY.md") + "<<<<<<< HEAD\nours\n=======\ntheirs\n>>>>>>> branch\n")
         self.assertError("text hygiene", "SECURITY.md:", "merge conflict marker")

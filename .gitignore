@@ -45,6 +45,7 @@ desktop.ini
 
 # Build and packaging output (rebuild with: python3 tooling/package_skill.py)
 dist/
+site/pictures/.frames/
 build/
 *.zip
 

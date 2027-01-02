@@ -1,0 +1,163 @@
+{
+ "photographs": [
+  {
+   "id": "wp-271760",
+   "files": [
+    {
+     "file": "deck.webp",
+     "width": 1800,
+     "height": 1349
+    }
+   ],
+   "title": "A pink and orange sky reflects on the blue deck of a ferry.",
+   "creator": "CHiSA",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://wordpress.org/photos/photo/6226b33d87/",
+   "credit": "“A pink and orange sky reflects on the blue deck of a ferry.” by CHiSA, CC0 1.0, via WordPress Photo Directory",
+   "generated": false,
+   "query": "ferry night sea"
+  },
+  {
+   "id": "wp-271763",
+   "files": [
+    {
+     "file": "wake.webp",
+     "width": 1600,
+     "height": 1199
+    }
+   ],
+   "title": "A ferry leaves a foamy white wake across the deep blue sea.",
+   "creator": "CHiSA",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://wordpress.org/photos/photo/3126b33d8c/",
+   "credit": "“A ferry leaves a foamy white wake across the deep blue sea.” by CHiSA, CC0 1.0, via WordPress Photo Directory",
+   "generated": false,
+   "query": "ferry night sea"
+  },
+  {
+   "id": "wp-223675",
+   "files": [
+    {
+     "file": "baguettes.webp",
+     "width": 1500,
+     "height": 1000
+    }
+   ],
+   "title": "Many freshly baked golden-brown baguettes bread loaves dusted with flour rest on a metal cooling rack.",
+   "creator": "Jackson Monichan",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://wordpress.org/photos/photo/7406a28fc9/",
+   "credit": "“Many freshly baked golden-brown baguettes bread loaves dusted with flour rest on a metal cooling rack.” by Jackson Monichan, CC0 1.0, via WordPress Photo Directory",
+   "generated": false,
+   "query": "bread loaf flour"
+  },
+  {
+   "id": "wp-191471",
+   "files": [
+    {
+     "file": "dough.webp",
+     "width": 1600,
+     "height": 1200
+    }
+   ],
+   "title": "Round dough balls covered in flour are neatly arranged on a floured surface, with a rolling pin nearby.",
+   "creator": "Tawhid Sadman",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://wordpress.org/photos/photo/99169d2662/",
+   "credit": "“Round dough balls covered in flour are neatly arranged on a floured surface, with a rolling pin nearby.” by Tawhid Sadman, CC0 1.0, via WordPress Photo Directory",
+   "generated": false,
+   "query": "bread loaf flour"
+  },
+  {
+   "id": "wp-40954",
+   "files": [
+    {
+     "file": "frozen.webp",
+     "width": 1800,
+     "height": 1354
+    }
+   ],
+   "title": "A photo of water in a blue swimming pool with a layer of ice on the surface, reflecting sunlight.",
+   "creator": "Javier Casares",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://wordpress.org/photos/photo/543653a030/",
+   "credit": "“A photo of water in a blue swimming pool with a layer of ice on the surface, reflecting sunlight.” by Javier Casares, CC0 1.0, via WordPress Photo Directory",
+   "generated": false,
+   "query": "winter swimming ice water"
+  },
+  {
+   "id": "wp-43215",
+   "files": [
+    {
+     "file": "loaf.webp",
+     "width": 988,
+     "height": 805
+    }
+   ],
+   "title": "sourdough loaf of bread",
+   "creator": "Mary Jane Duford",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://wordpress.org/photos/photo/576654da75/",
+   "credit": "“sourdough loaf of bread” by Mary Jane Duford, CC0 1.0, via WordPress Photo Directory",
+   "generated": false,
+   "query": "sourdough bread",
+   "changes": "cut out of its background"
+  }
+ ],
+ "made_here": [
+  {
+   "file": "thumb.webp",
+   "what": "One thumbprint pressed into clay, computed for this site over the clay of examples/hark (its colours)"
+  },
+  {
+   "file": "thumb-form.webp",
+   "what": "The same thumbprint as heights, for the kit's raking-light"
+  },
+  {
+   "file": "changing.webp",
+   "what": "A changing room put together from the kit's sample pictures: the figure, the cane chair and the helmet"
+  },
+  {
+   "file": "plan.svg",
+   "what": "The plan of a house, drawn for this site"
+  },
+  {
+   "file": "made-first.webp",
+   "what": "This site's swimming club as it stood in its first round"
+  },
+  {
+   "file": "made-fault.webp",
+   "what": "The same, with the fault its photograph showed"
+  },
+  {
+   "file": "made-after.webp",
+   "what": "The same, as it stands"
+  },
+  {
+   "file": "strip-1.webp",
+   "what": "Pictures of the kit's own pages, one for each of its entries, in the order of strips.json"
+  },
+  {
+   "file": "strip-2.webp",
+   "what": "Pictures of the kit's own pages, one for each of its entries, in the order of strips.json"
+  },
+  {
+   "file": "strip-3.webp",
+   "what": "Pictures of the kit's own pages, one for each of its entries, in the order of strips.json"
+  },
+  {
+   "file": "strip-4.webp",
+   "what": "Pictures of the kit's own pages, one for each of its entries, in the order of strips.json"
+  },
+  {
+   "file": "atlas.webp",
+   "what": "The names of the 180 patterns in the component atlas, printed on one sheet by tooling/site_pictures.mjs"
+  }
+ ]
+}
