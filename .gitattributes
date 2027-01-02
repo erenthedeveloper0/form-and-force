@@ -10,3 +10,6 @@
 *.zip  binary
 *.woff binary
 *.woff2 binary
+
+# Other people's code, byte for byte as they published it: no conversion, and our rules of spacing do not apply.
+site/vendor/** -text -whitespace
