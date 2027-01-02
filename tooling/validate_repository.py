@@ -17,6 +17,7 @@ Exit 0 when there are no errors, 1 otherwise.
 """
 import argparse
 import ast
+import base64
 import hashlib
 import json
 import os
@@ -106,6 +107,9 @@ MEDIA_EXTENSIONS = {
 }
 # Media files cleared for redistribution: path -> provenance. Add an entry only with a license basis.
 ALLOWED_MEDIA = {
+    **{f"site/pictures/{file}.webp": "CC0 1.0, WordPress Photo Directory; author and page in site/pictures/credits.json" for file in ("deck", "wake", "baguettes", "dough", "frozen", "loaf")},
+    **{f"site/pictures/{file}.webp": "made here, from the files of this repository and CC0 pictures (site/pictures/README.md)" for file in
+       ("thumb", "thumb-form", "changing", "made-first", "made-fault", "made-after", "strip-1", "strip-2", "strip-3", "strip-4", "atlas")},
     "brand/source/storyboard.png": "the Form & Force branding storyboard, supplied by the maintainer as the source of the brand",
     "brand/fonts/PlusJakartaSans.woff2": "Plus Jakarta Sans, SIL OFL 1.1 (brand/fonts/PlusJakartaSans-OFL.txt), subset by brand/source/type.py",
     "brand/fonts/JetBrainsMono.woff2": "JetBrains Mono, SIL OFL 1.1 (brand/fonts/JetBrainsMono-OFL.txt), subset by brand/source/type.py",
@@ -197,6 +201,14 @@ def kit_media(root):
 
 
 # Files allowed past MAX_FILE_BYTES, with the reason.
+# Other people's code, kept exactly as it was published: our rules of spacing do not apply to it, and not one byte of it may
+# change. SHA-384 in base64, the same values the kit's loader gives a browser for these files (assets/kit/ff-kit.js).
+VENDORED = {
+    "site/vendor/gsap/gsap.min.js": "3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f",
+    "site/vendor/gsap/ScrollTrigger.min.js": "H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j",
+    "site/vendor/gsap/Flip.min.js": "xR88kf2b8M3o5d6ggk7esxOrWIOpcbo46xvxry4lyanM4R2V7ZMwCgrEwNOfsQt0",
+    "site/vendor/gsap/MotionPathPlugin.min.js": "0PduWGnsKRJBzpu9A/sXL5KEIA1ukwvw/hQ0ygysO756Lfz8NyWKvPuWuwVjdJFX",
+}
 LARGE_FILES = {"brand/source/storyboard.png": "the maintainer's original storyboard, kept byte for byte"}
 MAX_FILE_BYTES = 1024 * 1024
 
@@ -593,6 +605,10 @@ def check_text_hygiene(root, files):
         if not is_text(rel):
             continue
         raw = Path(root, rel).read_bytes()
+        if rel in VENDORED:
+            if base64.b64encode(hashlib.sha384(raw).digest()).decode() != VENDORED[rel]:
+                out.append(err(rel, "differs from the file its authors published; fetch it again instead of changing it"))
+            continue
         try:
             text = raw.decode("utf-8")
         except UnicodeDecodeError as e:

@@ -1,14 +1,64 @@
 {
-  "$comment": "What the site adds to brand/source/tokens.json. The grounds are the brand's own colours used flat, as a printed sheet is; force is the site's one colour of its own, and it marks only what something is acting on: the hand, the place one is at, what can be pressed. tests/test_site.py checks every pair of text and ground.",
+  "$comment": "What the site adds to brand/source/tokens.json. Force is the site's one colour of its own, and it marks only what something is acting on: the hand, the place one is at, what can be pressed. The grounds are the faces of the seven sites on the landing page and the brand's own, one for each section of the documentation: ground, what is written on it, and a softer second. They are the same in both themes, as a printed cover is. tests/test_site.py checks every pair of text and ground.",
   "force": "#ff3b14",
   "theme": {
-    "light": { "accent": "#bd2806", "accent-quiet": "#ff3b14", "selection": "#ffb9a8", "code": "#0d0c16", "key": "#07060a", "key-on": "#bcbbe6" },
-    "dark": { "accent": "#ff7452", "accent-quiet": "#ff3b14", "selection": "#7a1f0b", "code": "#17161f", "key": "#bcbbe6", "key-on": "#07060a" }
+    "light": {
+      "accent": "#bd2806",
+      "accent-quiet": "#ff3b14",
+      "selection": "#ffb9a8",
+      "code": "#0d0c16",
+      "key": "#07060a",
+      "key-on": "#bcbbe6"
+    },
+    "dark": {
+      "accent": "#ff7452",
+      "accent-quiet": "#ff3b14",
+      "selection": "#7a1f0b",
+      "code": "#17161f",
+      "key": "#bcbbe6",
+      "key-on": "#07060a"
+    }
   },
   "grounds": {
-    "lavender": { "light": { "ground": "#bcbbe6", "on": "#07060a", "soft": "#2d2b45" }, "dark": { "ground": "#1b1a33", "on": "#d9d8f7", "soft": "#a9a8cf" } },
-    "force": { "light": { "ground": "#ff3b14", "on": "#07060a", "soft": "#1c0803" }, "dark": { "ground": "#34100a", "on": "#ffc4b5", "soft": "#e39a87" } },
-    "ink": { "light": { "ground": "#07060a", "on": "#bcbbe6", "soft": "#979aaa" }, "dark": { "ground": "#020204", "on": "#bcbbe6", "soft": "#979aaa" } },
-    "silver": { "light": { "ground": "#d3d2df", "on": "#07060a", "soft": "#34334a" }, "dark": { "ground": "#17161f", "on": "#e8e7eb", "soft": "#a3a2b3" } }
+    "ferry": {
+      "ground": "#081029",
+      "on": "#ffb14a",
+      "soft": "#c9d6f2"
+    },
+    "bakery": {
+      "ground": "#ffc93c",
+      "on": "#5b0f1b",
+      "soft": "#5b2a10"
+    },
+    "potter": {
+      "ground": "#b04a2b",
+      "on": "#ffe9d6",
+      "soft": "#ffe9d6"
+    },
+    "museum": {
+      "ground": "#0d3b2e",
+      "on": "#f6e9d2",
+      "soft": "#c9d8c4"
+    },
+    "swim": {
+      "ground": "#c9eef2",
+      "on": "#0b22c9",
+      "soft": "#12306e"
+    },
+    "architect": {
+      "ground": "#e8e4da",
+      "on": "#17150f",
+      "soft": "#4a463a"
+    },
+    "picture": {
+      "ground": "#0b090a",
+      "on": "#ff3a55",
+      "soft": "#e6d9cf"
+    },
+    "brand": {
+      "ground": "#bcbbe6",
+      "on": "#07060a",
+      "soft": "#2d2b45"
+    }
   }
 }
